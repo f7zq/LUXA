@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Default Movie Poster</title>
+  <desc id="desc">Abstract blue placeholder for a movie poster.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#dfeeff" />
+      <stop offset="100%" stop-color="#edf4ff" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1200" fill="url(#bg)" />
+  <circle cx="400" cy="420" r="220" fill="#93c5fd" opacity="0.28" />
+  <circle cx="275" cy="310" r="130" fill="#60a5fa" opacity="0.16" />
+  <circle cx="560" cy="660" r="170" fill="#2563eb" opacity="0.12" />
+  <rect x="140" y="840" width="520" height="140" rx="20" fill="#ffffff" opacity="0.85" />
+  <text x="400" y="915" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="700" fill="#0f172a">Movie</text>
+</svg>

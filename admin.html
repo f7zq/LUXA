@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="manifest" href="icon/manifest.json" />
+    <link rel="icon" href="icon/icon-192.png" sizes="192x192" />
+    <link rel="icon" href="icon/icon-512.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="icon/icon-192.png" />
+    <link rel="shortcut icon" href="icon/favicon.ico" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/admin.js"></script>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div class="container admin-header-inner">
+          <div class="brand">Admin Dashboard</div>
+        </div>
+      </header>
+
+      <main class="container admin-layout">
+        <section class="panel form-panel">
+          <div class="panel-heading-row">
+            <h2>Add Movie</h2>
+          </div>
+
+          <form id="movieForm" class="movie-form" novalidate>
+            <div class="field-group">
+              <label for="movieNameInput">Movie Name</label>
+              <input id="movieNameInput" name="movieName" type="text" placeholder="Inception" />
+            </div>
+
+            <div class="field-group">
+              <label for="posterUrlInput">Movie Poster URL</label>
+              <input
+                id="posterUrlInput"
+                name="posterUrl"
+                type="url"
+                placeholder="https://example.com/poster.jpg"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="posterFileInput">Upload Poster Image (optional)</label>
+              <input id="posterFileInput" name="posterFile" type="file" accept="image/*" />
+              <div id="selectedPoster" class="muted" style="font-size:0.9rem;margin-top:6px;">No poster selected.</div>
+            </div>
+
+            <div class="field-group">
+              <label for="videoUrlInput">Video/Streaming URL</label>
+              <input
+                id="videoUrlInput"
+                name="videoUrl"
+                type="url"
+                placeholder="https://example.com/video.mp4"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="videoFileInput">Upload Video (or use Video URL)</label>
+              <input id="videoFileInput" name="videoFile" type="file" accept="video/*" />
+              <div id="selectedFile" class="muted" style="font-size:0.9rem;margin-top:6px;">No file selected.</div>
+              <progress id="uploadProgress" value="0" max="100" style="display:none;width:100%;margin-top:8px;"></progress>
+            </div>
+
+            <div class="button-row">
+              <button type="button" id="fetchMovieButton" class="button secondary">Fetch Movie Data</button>
+              <button type="submit" id="saveMovieButton" class="button primary">Add Movie</button>
+            </div>
+
+            <div id="movieFormMessage" class="form-message" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-heading-row">
+            <h2>Movie Preview</h2>
+          </div>
+          <div id="moviePreview" class="movie-preview empty-state">
+            <p>Movie data will appear here.</p>
+          </div>
+        </section>
+      </main>
+
+      <section class="container admin-section">
+        <div class="panel table-panel">
+          <div class="panel-heading-row">
+            <h2>Movie Management</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Poster</th>
+                  <th>Title</th>
+                  <th>Rating</th>
+                  <th>Year</th>
+                  <th>Video URL</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="movieTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="container admin-section">
+        <div class="panel ad-panel">
+          <div class="panel-heading-row">
+            <h2>Advertisement Management</h2>
+          </div>
+
+          <form id="adForm" class="ad-form" novalidate>
+            <div class="field-group">
+              <label for="adUrlInput">Advertisement URL</label>
+              <input
+                id="adUrlInput"
+                name="adUrl"
+                type="url"
+                placeholder="https://example.com/ad"
+              />
+            </div>
+
+            <label class="checkbox-row" for="adEnabledInput">
+              <input id="adEnabledInput" type="checkbox" checked />
+              <span>Enable advertisement</span>
+            </label>
+
+            <div class="button-row">
+              <button type="submit" class="button primary">Save Advertisement</button>
+            </div>
+
+            <div id="adFormMessage" class="form-message" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
