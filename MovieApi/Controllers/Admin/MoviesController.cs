@@ -190,19 +190,95 @@ namespace MovieApi.Controllers.Admin
                 {
                     await file.CopyToAsync(stream);
                 }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new ApiResponse<object>
+                {
+                    Success = false,
+                    Message = "Failed to save file.",
+                    Errors = new[] { ex.Message }
+                });
+            }
 
+            // delete previous uploaded file if exists and is local
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(movie.Poster) &&
+                    movie.Poster.StartsWith(
+                        "/uploads/posters/",
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    var prev = movie.Poster
+                        .Replace(
+                            "/",
+                            Path.DirectorySeparatorChar.ToString())
+                        .TrimStart(Path.DirectorySeparatorChar);
+
+                    var prevPath = Path.Combine(
+                        Directory.GetCurrentDirectory(),
+                        "wwwroot",
+                        prev.Replace(
+                            Path.AltDirectorySeparatorChar,
+                            Path.DirectorySeparatorChar));
+
+                    if (System.IO.File.Exists(prevPath))
+                    {
+                        System.IO.File.Delete(prevPath);
+                    }
+                }
+            }
+            catch
+            {
+                // Ignore deletion errors
+            }
+
+            // Set new Poster path
+            movie.Poster = $"/uploads/posters/{fileName}";
+
+            await _db.SaveChangesAsync();
+
+            return Ok(new ApiResponse<object>
+            {
+                Success = true,
+                Message = "Poster uploaded successfully",
+                Data = new
+                {
+                    posterUrl = movie.Poster
+                }
+            });
+        } // <-- تم إغلاق دالة UploadPoster هنا بشكل صحيح
+
+        // الدوال المساعدة أصبحت مستقلة هنا
         private static async Task<bool> IsLikelyVideoFile(IFormFile file)
         {
             try
             {
                 using var stream = file.OpenReadStream();
                 var header = new byte[12];
+
                 var read = await stream.ReadAsync(header, 0, header.Length);
-                // mp4/quicktime -> 'ftyp' at position 4
-                if (read >= 8 && header[4] == 'f' && header[5] == 't' && header[6] == 'y' && header[7] == 'p') return true;
-                // webm/mkv -> EBML header 0x1A45DFA3
-                if (read >= 4 && header[0] == 0x1A && header[1] == 0x45 && header[2] == 0xDF && header[3] == 0xA3) return true;
-                // fallback: check content type maybe
+
+                // MP4 / QuickTime -> 'ftyp' at position 4
+                if (read >= 8 &&
+                    header[4] == 'f' &&
+                    header[5] == 't' &&
+                    header[6] == 'y' &&
+                    header[7] == 'p')
+                {
+                    return true;
+                }
+
+                // WebM / MKV -> EBML header
+                if (read >= 4 &&
+                    header[0] == 0x1A &&
+                    header[1] == 0x45 &&
+                    header[2] == 0xDF &&
+                    header[3] == 0xA3)
+                {
+                    return true;
+                }
+
                 return true;
             }
             catch
@@ -217,47 +293,56 @@ namespace MovieApi.Controllers.Admin
             {
                 using var stream = file.OpenReadStream();
                 var header = new byte[12];
+
                 var read = await stream.ReadAsync(header, 0, header.Length);
-                if (read >= 3 && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF) return true; // jpg
-                if (read >= 8 && header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E && header[3] == 0x47) return true; // png
-                if (read >= 6 && header[0] == 0x47 && header[1] == 0x49 && header[2] == 0x46) return true; // gif
-                if (read >= 12 && header[0] == 0x52 && header[1] == 0x49 && header[2] == 0x46 && header[8] == 0x57 && header[9] == 0x45 && header[10] == 0x42 && header[11] == 0x50) return true; // webp
-                return false;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new ApiResponse<object> { Success = false, Message = "Failed to save file.", Errors = new[] { ex.Message } });
-            }
 
-            // delete previous uploaded file if exists and is local
-            try
-            {
-                if (!string.IsNullOrWhiteSpace(movie.Poster) && movie.Poster.StartsWith("/uploads/posters/", StringComparison.OrdinalIgnoreCase))
+                // JPG
+                if (read >= 3 &&
+                    header[0] == 0xFF &&
+                    header[1] == 0xD8 &&
+                    header[2] == 0xFF)
                 {
-                    var prev = movie.Poster.Replace("/", Path.DirectorySeparatorChar.ToString()).TrimStart(Path.DirectorySeparatorChar);
-                    var prevPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", prev.Replace(Path.AltDirectorySeparatorChar, Path.DirectorySeparatorChar));
-                    if (System.IO.File.Exists(prevPath))
-                    {
-                        System.IO.File.Delete(prevPath);
-                    }
+                    return true;
                 }
+
+                // PNG
+                if (read >= 8 &&
+                    header[0] == 0x89 &&
+                    header[1] == 0x50 &&
+                    header[2] == 0x4E &&
+                    header[3] == 0x47)
+                {
+                    return true;
+                }
+
+                // GIF
+                if (read >= 6 &&
+                    header[0] == 0x47 &&
+                    header[1] == 0x49 &&
+                    header[2] == 0x46)
+                {
+                    return true;
+                }
+
+                // WEBP
+                if (read >= 12 &&
+                    header[0] == 0x52 &&
+                    header[1] == 0x49 &&
+                    header[2] == 0x46 &&
+                    header[8] == 0x57 &&
+                    header[9] == 0x45 &&
+                    header[10] == 0x42 &&
+                    header[11] == 0x50)
+                {
+                    return true;
+                }
+
+                return false;
             }
             catch
             {
-                // ignore deletion errors
+                return false;
             }
-
-            // set new Poster on movie (public relative path)
-            movie.Poster = $"/uploads/posters/{fileName}";
-            await _db.SaveChangesAsync();
-
-            return Ok(new ApiResponse<object> { Success = true, Message = "Poster uploaded successfully", Data = new { posterUrl = movie.Poster } });
         }
     }
 }
