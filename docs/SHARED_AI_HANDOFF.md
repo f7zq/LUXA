@@ -809,6 +809,15 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed migration 161 engine is real but unpublished/empty; t083 tests synthetic mechanics, not actual CEFR/B2 content quality. Read-only. |
 
+### Migration override correction — final post_create drops banned-word guard — 2026-12-06 (read-only; P1/P2)
+- Correction to the previous moderation nuance: migration 132 adds `app.reject_banned(p_body)` to `api.post_create()`, but migration 152 later replaces that function. The final `api.post_create()` in migration 152 calls rate limit, checks length, applies `app.is_new_member()`/`app.spam_signal()`, inserts the post and returns `app.post_json()`; it does **not** call `app.reject_banned()`.
+- Therefore banned-word rejection remains on the final `api.post_edit`, `api.comment_add`, `api.comment_edit`, `api.chat_send` and `api.chat_edit` definitions from migration 132, but is missing from the final post creation function. It is also absent from `story_add`, `suggestion_add`, `set_status_line` and `profile_update`.
+- This is a migration-order regression: an earlier guard exists in the repository but is no longer part of the effective function after migration 152. The final-state audit must compare the last `CREATE OR REPLACE FUNCTION` definition for every security/content-sensitive RPC, not just search for a guard anywhere in the migration history.
+- Apply the shared banned-word check in the final post_create and every public text writer; add a regression test that applies the entire migration chain and verifies banned text is rejected from create/edit/comment/chat/story/suggestion/profile/status paths.
+- No content, banned-word list, function, or migration was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Corrected moderation analysis: migration 152 overrides migration 132's post_create and omits reject_banned; final post creation has no banned-word check. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
