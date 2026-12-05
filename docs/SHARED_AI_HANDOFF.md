@@ -618,6 +618,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found post_edit does not rerun spam/review checks or reset review_state; approved posts can be edited into spam without re-review. Read-only. |
 
+### Moderation nuance: banned-word guard vs spam-review guard — 2026-12-06
+- Clarification to the post-edit finding: migration 132 later redefines `api.post_edit` and does call `app.reject_banned(p_body)`. Therefore banned words are checked on post edits. The bypass is specifically that `post_edit` does not rerun `app.spam_signal()`, does not reapply new-member link restrictions (`app.is_new_member` / `app.has_link`), and does not reset an approved post to `review_state='pending'`.
+- Migration 132's banned-word guard is applied to posts, comments, chat and their edits. The later community writers `api.story_add`, `api.suggestion_add`, `api.set_status_line`, and `api.profile_update` do not call `app.reject_banned()`. Stories have a manual approval step; suggestions are returned to all authenticated members, and profile bio/status text is publicly displayed. These are additional text-moderation coverage gaps (P2) and should be included in the unified server-side content-safety policy.
+- The moderation fix should distinguish: (1) hard banned-word rejection, (2) spam/new-member risk signals that create a pending review, and (3) moderator approval state. Apply the appropriate checks to every user-authored public text surface and its edit path.
+- No banned-word list, moderation rule, content, or function was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Refined post-edit finding: banned-word check exists, but spam/new-member/review-state checks do not; identified other public text surfaces without reject_banned. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
