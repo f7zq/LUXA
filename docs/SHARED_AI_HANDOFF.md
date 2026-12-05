@@ -446,6 +446,15 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Retried Git checkout; DNS resolution for github.com failed. Recorded the exact blocker and verification commands not run. |
 
+### Kids-mode visibility in per-game leaderboard — 2026-12-06 (read-only)
+- Migration 018's general `api.leaderboard()` explicitly filters `p.kids_mode=false`, matching the comment that Kids Mode accounts do not appear on public boards.
+- The later `api.game_board(p_game)` in migration 105 selects top scores from `app.game_scores` and calls `app.display_of(s.user_id)`, which returns the profile username and display name. It does not join/filter `app.profiles.kids_mode`. Migration 160 redefines `api.game_score`/game access but does not replace `api.game_board`; the current final game board therefore still exposes Kids Mode participants to other authenticated users.
+- The game access helper and `api.game_score` do not categorically block Kids Mode; some games may be intentionally allowed to kids, so the correct fix is to filter their identities/results from public per-game boards (or use a non-identifying aggregate), not assume kids cannot submit scores.
+- This is a **P1 child-privacy issue**: the global leaderboard hides children but the per-game leaderboard can reveal their username/display name. Add tests that create a Kids Mode account with a game score and assert it never appears in any public/per-game board.
+- No leaderboard function, score row, child profile, or policy was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found per-game leaderboard lacks the Kids Mode exclusion present in the general leaderboard and exposes display names for scored child accounts. Source-only; no live request. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
