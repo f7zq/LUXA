@@ -1,0 +1,42 @@
+{
+  "learn_content": {
+    "rows": 3111,
+    "bytes": 4801736
+  },
+  "learn_path": {
+    "rows": 3111,
+    "bytes": 341024
+  },
+  "dictionary": {
+    "rows": 2977,
+    "bytes": 2171913
+  },
+  "library_items": {
+    "rows": 1,
+    "bytes": 396
+  },
+  "bus_words": {
+    "rows": 272,
+    "bytes": 10122
+  },
+  "games": {
+    "rows": 10,
+    "bytes": 1364
+  },
+  "daily_questions": {
+    "rows": 1,
+    "bytes": 228
+  },
+  "success_stories": {
+    "rows": 1,
+    "bytes": 390
+  },
+  "events": {
+    "rows": 6,
+    "bytes": 2336
+  },
+  "settings_text": {
+    "rows": 45,
+    "bytes": 5474
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "luxa-backend",
+  "private": true,
+  "type": "module",
+  "description": "Migrations and database tests for LUXA.",
+  "scripts": {
+    "test": "node tests/run-all.mjs",
+    "check:security": "node scripts/check-sql-security.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}

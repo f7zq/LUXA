@@ -1,0 +1,97 @@
+/* LUXA visual consistency pass — additive overrides; legacy component contracts remain intact. */
+:root {
+  --layout-max: 1680px;
+  --rail-width: 236px;
+  --aside-width: 270px;
+  --layout-gap: clamp(18px, 1.8vw, 28px);
+  --surface-raised: color-mix(in srgb, var(--surface) 92%, var(--gold-soft));
+}
+body {
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgba(216,177,94,.075), transparent 34%),
+    radial-gradient(ellipse at 100% 18%, rgba(216,177,94,.035), transparent 30%);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  min-height: var(--topbar-h);
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 28px rgba(0,0,0,.08);
+}
+.app-shell {
+  width: min(100%, var(--layout-max));
+  grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--aside-width);
+  gap: var(--layout-gap);
+  padding-inline: clamp(18px, 2.2vw, 36px);
+}
+.page, .route { min-width: 0; }
+.left-rail, .right-rail { min-width: 0; }
+.left-rail { padding-inline: 0; }
+.side-nav-group { padding: 5px; border: 1px solid transparent; border-radius: 17px; }
+.side-nav-heading { padding-inline: 11px; }
+.side-link { border: 1px solid transparent; }
+.side-link:hover { border-color: var(--line-soft); transform: none; }
+.side-link[aria-current="page"] {
+  border-color: var(--gold-line);
+  box-shadow: inset -3px 0 0 var(--gold), 0 5px 16px rgba(0,0,0,.06);
+}
+.rail-widget, .card, .profile-hero {
+  box-shadow: 0 10px 28px rgba(0,0,0,.055);
+}
+.rail-widget { border-color: var(--line); }
+.rail-widget + .rail-widget { margin-top: 1px; }
+.daily-widget { background: radial-gradient(circle at 100% 0%, rgba(216,177,94,.14), transparent 52%), var(--surface); }
+.discovery-icon.games-icon { background: var(--gold-soft); color: var(--accent-text); }
+.discovery-icon.groups-icon { background: rgba(216,177,94,.09); color: var(--accent-text); }
+.discovery-icon.learn-icon { background: var(--gold-soft); color: var(--accent-text); }
+.landing-hero {
+  background: radial-gradient(ellipse at 82% 45%, rgba(216,177,94,.14), transparent 43%), linear-gradient(135deg,var(--surface),var(--bg-2));
+}
+.profile-cover-art,
+.profile-cover-art.cover-default {
+  background: radial-gradient(circle at 15% 25%, rgba(255,225,157,.32), transparent 28%),
+    radial-gradient(circle at 86% 5%, rgba(216,177,94,.18), transparent 35%),
+    linear-gradient(120deg,#4b3920,#191714 56%,#332817);
+}
+.profile-cover-art.cover-sea {
+  background: radial-gradient(circle at 20% 25%, rgba(255,225,157,.28), transparent 30%),
+    linear-gradient(120deg,#5a482b,#22201b 58%,#44351e);
+}
+.profile-cover-art.cover-gold {
+  background: radial-gradient(circle at 20% 26%, rgba(255,236,180,.36), transparent 28%),
+    linear-gradient(120deg,#66502c,#29251d 55%,#74603a);
+}
+.profile-tabs a[aria-current="page"], .profile-tabs a.active {
+  color: var(--accent-text);
+  background: var(--gold-soft);
+  border-color: var(--gold-line);
+}
+/* Keep long content readable and prevent nested layouts from forcing horizontal overflow. */
+.card, .rail-widget, .profile-post, .profile-hero, .post { min-width: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (min-width: 1400px) {
+  .app-shell { grid-template-columns: 236px minmax(560px, 1fr) 270px; }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .app-shell { grid-template-columns: 210px minmax(0, 1fr); max-width: 1160px; gap: 20px; }
+  .right-rail { display: none; }
+}
+@media (min-width: 860px) and (max-width: 1199px) {
+  .app-shell { grid-template-columns: 196px minmax(0, 1fr); gap: 18px; padding-inline: 18px; }
+  .side-link { gap: 9px; padding-inline: 10px; font-size: 12px; }
+}
+@media (max-width: 859px) {
+  .app-shell { display: block; padding-inline: 12px; }
+  .topbar { padding-inline: 12px; }
+  .right-rail, .left-rail { display: none; }
+  .page { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px); }
+  .tabbar { padding-bottom: calc(5px + env(safe-area-inset-bottom)); }
+  .mobile-more-panel { max-height: min(62dvh, 520px); overflow-y: auto; }
+}
+@media (max-width: 380px) {
+  .app-shell { padding-inline: 9px; }
+  .topbar { padding-inline: 9px; }
+  .landing-page { padding-inline: 10px; }
+  .profile-stat-row span { font-size: 8px; }
+}

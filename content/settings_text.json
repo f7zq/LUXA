@@ -1,0 +1,272 @@
+[
+  {
+    "key": "accent",
+    "value": "navy",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "ads_enabled",
+    "value": "0",
+    "updated_at": "2026-12-04T08:35:57.298236+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "ads_publisher",
+    "value": "",
+    "updated_at": "2026-12-04T08:35:57.298236+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "ads_test",
+    "value": "0",
+    "updated_at": "2026-12-04T08:35:57.298236+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_active",
+    "value": "1",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_body_ar",
+    "value": "سجّل قبل ٢٠ ديسمبر وابدأ من أول أسبوع.",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_body_en",
+    "value": "Join before 20 December and start in the first week.",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_from",
+    "value": "",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_href",
+    "value": "/pricing",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_title_ar",
+    "value": "كورس المحادثة الجديد",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_title_en",
+    "value": "The new speaking course",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "banner_to",
+    "value": "",
+    "updated_at": "2026-12-04T07:01:01.461201+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "bot_daily_adult",
+    "value": "30",
+    "updated_at": "2026-12-03T06:31:37.989687+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "bot_daily_kids",
+    "value": "15",
+    "updated_at": "2026-12-03T06:31:37.989687+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "bot_daily_minor",
+    "value": "30",
+    "updated_at": "2026-12-03T06:31:37.989687+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "bot_enabled",
+    "value": "1",
+    "updated_at": "2026-12-03T06:31:37.989687+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "bot_gap_keep_days",
+    "value": "90",
+    "updated_at": "2026-12-03T06:31:37.989687+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "bot_max_tokens",
+    "value": "400",
+    "updated_at": "2026-12-03T06:31:37.989687+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "bot_support_hint",
+    "value": "",
+    "updated_at": "2026-12-03T06:31:37.989687+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "contact_address",
+    "value": "",
+    "updated_at": "2026-12-03T22:58:46.863138+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "contact_email",
+    "value": "",
+    "updated_at": "2026-12-03T23:06:56.484356+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "contact_phone",
+    "value": "",
+    "updated_at": "2026-12-03T22:58:46.863138+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "export_keep_weeks",
+    "value": "8",
+    "updated_at": "2026-12-04T08:00:06.100558+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "export_schedule_ar",
+    "value": "كل سبت ٣:٠٠ الفجر بتوقيت القاهرة",
+    "updated_at": "2026-12-04T08:00:06.100558+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "export_schedule_en",
+    "value": "Every Saturday, 3:00 AM Cairo time",
+    "updated_at": "2026-12-04T08:00:06.100558+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "founder_bio",
+    "value": "",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "lang_enabled",
+    "value": "1",
+    "updated_at": "2026-12-04T07:23:00.404981+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "new_comment_cap",
+    "value": "15",
+    "updated_at": "2026-12-04T13:27:18.770548+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "new_days",
+    "value": "7",
+    "updated_at": "2026-12-04T13:27:18.770548+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "page_privacy_body",
+    "value": "",
+    "updated_at": "2026-12-04T07:24:17.344217+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "pay_enabled",
+    "value": "0",
+    "updated_at": "2026-12-03T01:01:59.842154+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "pay_instructions_ar",
+    "value": "",
+    "updated_at": "2026-12-03T01:01:59.842154+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "pay_review_hours",
+    "value": "24",
+    "updated_at": "2026-12-03T01:01:59.842154+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "pay_wallet_number",
+    "value": "",
+    "updated_at": "2026-12-03T01:01:59.842154+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "preview_mode",
+    "value": "0",
+    "updated_at": "2026-12-03T23:57:37.596764+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "preview_owner_no_mfa",
+    "value": "0",
+    "updated_at": "2026-12-04T01:43:38.801993+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "receipt_keep_days_after_view",
+    "value": "3",
+    "updated_at": "2026-12-03T01:04:22.477815+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "registration_open",
+    "value": "1",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "site_tagline",
+    "value": "",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "site_title",
+    "value": "LUXA",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "support_contact",
+    "value": "",
+    "updated_at": "2026-12-03T01:01:59.842154+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "support_enabled",
+    "value": "0",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "support_message",
+    "value": "",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "support_period",
+    "value": "once",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  },
+  {
+    "key": "support_thanks",
+    "value": "0",
+    "updated_at": "2026-12-03T14:44:40.622008+00:00",
+    "updated_by": null
+  }
+]

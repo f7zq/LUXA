@@ -1,0 +1,33 @@
+import type { Dict } from '../i18n';
+export const arGames: Dict = {
+  games: 'الألعاب', gTitle: 'ألعاب LUXA التعليمية', gIntro: 'عشر ألعاب لتعلّم الإنجليزية والتدرّب عليها. تُحفظ النتائج ونقاط الخبرة.',
+  gPlay: 'العب', gBest: 'أحسن نتيجة', gPlays: 'مرات', gLocked: 'مقفولة لحد ما تفتح مستواها', gPremiumOnly: 'متاحة لمشتركي Premium', gUnavailable: 'اللعبة متوقفة حاليًا', gScore: 'نتيجتك', gXp: 'XP', gAgain: 'العب تاني', gExit: 'خرج', gBoard: 'لوحة الصدارة', gNone: 'لسه محدش لعب.',
+  gTime: 'الوقت', gRight: 'صحيح', gWrong: 'خطأ', gDone: 'اكتملت الجولة', gPick: 'اختر', gListen: 'استمع مرة أخرى', gListenPrompt: 'استمع إلى الكلمة الإنجليزية، ثم اختر كتابتها الصحيحة.', gListenUnsupported: 'لا يدعم هذا المتصفح تشغيل النطق الصوتي. يمكنك استخدام بقية الألعاب.',
+  gRoom: 'الغرف الجماعية', gRoomIntro: 'أنشئ غرفة لتحدي الحروف وشارك رمزها مع أصدقائك. بقية الألعاب الجماعية ستُتاح بعد اكتمال محركاتها.', gGroupGames: 'الألعاب الجماعية', gGroupGamesIntro: 'تحدي الحروف الجماعي متاح الآن. بقية الألعاب تظهر هنا كقيد التطوير ولن تسمح بإنشاء غرف قبل اكتمال محركاتها.',
+  gCreate: 'أنشئ غرفة', gMultiplayerSoon: 'قريبًا — لم تكتمل اللعبة الجماعية', gJoin: 'انضم باستخدام الرمز', gCode: 'الرمز', gLeave: 'غادر الغرفة', gStart: 'ابدأ', gPlayers: 'المشاركون', gHost: 'المضيف', gWaiting: 'في انتظار بدء المضيف', gPlaying: 'قيد اللعب',
+  gRoomFull: 'الغرفة ممتلئة.', gStarted: 'بدأت الغرفة بالفعل.', gClosed: 'أُغلقت الغرفة.', gNotFound: 'لم يُعثر على غرفة بهذا الرمز.', gTooMany: 'لديك ثلاث غرف مفتوحة بالفعل.',
+  gBot: 'العب ضد الروبوت', gBotScore: 'الروبوت', gWin: 'لقد تغلبت على الروبوت', gLose: 'تغلب عليك الروبوت', gDraw: 'تعادل', gBotNote: 'تجري محاكاة اللعب ضد الروبوت على جهازك، ولا تُحتسب له نقاط في لوحة الصدارة.',
+  busTitle: 'تحدي الحروف', busLetter: 'الحرف', busStop: 'إيقاف الجولة', busRound: 'الجولة', busWaiting: 'في انتظار بدء المضيف للجولة', busSubmitted: 'تم الإرسال', busObject: 'اعتراض', busObjected: 'قُبل الاعتراض', busNextRound: 'الجولة التالية', busDone: 'اكتملت الجولات', busPoints: 'نقاط الجولة', busShare: 'إجابة مكررة', busEmpty: 'لا توجد إجابات',
+  gNeedContent: 'افتح درسًا يحتوي على مفردات أولًا حتى تتمكن من لعب هذه اللعبة.',
+  gLeague: 'الدوري الأسبوعي', gLeagueIntro: 'لكل لعبة دوري أسبوعي. يصعد أصحاب المراكز الثلاثة الأولى إلى المستوى الأعلى، ويتراجع أصحاب المراكز الثلاثة الأخيرة. تبدأ النقاط من جديد كل أسبوع.',
+  gTier: 'الفئة', gPoints: 'نقطة', gRating: 'تقييمك', gRank: 'ترتيبك', gOf: 'من',
+  gLeagueNone: 'العب أي لعبة للانضمام إلى دوريها.', gTable: 'جدول الترتيب', gTableClose: 'إغلاق الجدول',
+  gPromote: 'الصعود', gRelegate: 'الهبوط', gNoPoints: 'لا توجد نقاط في هذه الفئة حتى الآن.',
+  gTabSolo: 'الألعاب الفردية', gTabGroup: 'الألعاب الجماعية', gTabLeagues: 'الدوريات والترتيب', gTabRooms: 'غرفي',
+};
+export const enGames: Dict = {
+  games: 'Games', gTitle: 'LUXA Learning Games', gIntro: 'Ten games to practise and learn English. Results and experience points are saved.',
+  gPlay: 'Play', gBest: 'Best', gPlays: 'plays', gLocked: 'Opens at its level', gPremiumOnly: 'Premium members only', gUnavailable: 'Currently unavailable', gScore: 'Your score', gXp: 'XP', gAgain: 'Play again', gExit: 'Exit', gBoard: 'Leaderboard', gNone: 'Nobody has played yet.',
+  gTime: 'Time', gRight: 'Correct', gWrong: 'Wrong', gDone: 'Round complete', gPick: 'Choose', gListen: 'Listen again', gListenPrompt: 'Listen to the English word, then choose its correct spelling.', gListenUnsupported: 'This browser does not support speech playback. You can still play the other games.',
+  gRoom: 'Group rooms', gRoomIntro: 'Create a Bus Complete room and share its code with friends. Other group games will be enabled when their multiplayer engines are complete.', gGroupGames: 'Group games', gGroupGamesIntro: 'Bus Complete is currently playable. The other games remain visible as in progress and cannot create rooms until their multiplayer engines are complete.',
+  gCreate: 'Open a room', gMultiplayerSoon: 'Coming soon — multiplayer engine in progress', gJoin: 'Join with a code', gCode: 'Code', gLeave: 'Leave', gStart: 'Start', gPlayers: 'players', gHost: 'Host', gWaiting: 'Waiting for the host to start', gPlaying: 'Playing',
+  gRoomFull: 'The room is full.', gStarted: 'The room already started.', gClosed: 'The room is closed.', gNotFound: 'No room with that code.', gTooMany: 'You already have 3 open rooms.',
+  gBot: 'Play a bot', gBotScore: 'Bot', gWin: 'You beat the bot', gLose: 'The bot beat you', gDraw: 'A draw', gBotNote: 'The bot plays on your device, and nothing is scored against it.',
+  busTitle: 'Bus complete', busLetter: 'Letter', busStop: 'Stop', busRound: 'Round', busWaiting: 'Waiting for the host to start the round', busSubmitted: 'submitted', busObject: 'Object', busObjected: 'Objection accepted', busNextRound: 'Next round', busDone: 'All rounds done', busPoints: 'Round points', busShare: 'someone wrote the same', busEmpty: 'empty',
+  gNeedContent: 'Open a lesson with words first to play this game.',
+  gLeague: 'Weekly league', gLeagueIntro: 'Every game has a weekly league. The top three in a tier move up, the last three move down, and the points start from zero each week.',
+  gTier: 'Tier', gPoints: 'points', gRating: 'Your rating', gRank: 'Rank', gOf: 'of',
+  gLeagueNone: 'Play any game to join its league.', gTable: 'Tier table', gTableClose: 'Close the table',
+  gPromote: 'Promotion', gRelegate: 'Relegation', gNoPoints: 'No points in this tier yet.',
+  gTabSolo: 'Solo games', gTabGroup: 'Group games', gTabLeagues: 'Leagues & rankings', gTabRooms: 'My rooms',
+};

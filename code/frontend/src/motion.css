@@ -1,0 +1,23 @@
+/* Motion layer (user 49460538). Only transform and opacity are animated, so nothing shifts layout. Everything is off for prefers-reduced-motion. */
+@keyframes m-route{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes m-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes m-sheet{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-item{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes m-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes m-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.route{animation:m-route 220ms var(--ease) both}
+.btn,.iconbtn,.tab,.dnav a,.avatar{transition:transform 120ms var(--ease),background-color var(--dur),color var(--dur),border-color var(--dur),filter var(--dur)}
+.btn:active:not([disabled]),.iconbtn:active,.tab:active,.dnav a:active,.avatar:active{transform:scale(.95)}
+.scrim{animation:m-fade 160ms ease-out both}
+.dialog{animation:m-sheet 220ms var(--ease) both}
+@media (min-width:600px){.dialog{animation-name:m-pop}}
+.field .err{animation:m-fade 180ms ease-out both}
+.input[aria-invalid="true"]{animation:m-shake 320ms ease-in-out 1}
+.dnav a[aria-current="page"]::after{transform-origin:center;animation:m-line 260ms var(--ease) both}
+.sitemap-group a,.avatars .avatar,.prose>*{animation:m-item 260ms var(--ease) both}
+.sitemap-group a:nth-child(2),.avatars .avatar:nth-child(2),.prose>*:nth-child(2){animation-delay:40ms}
+.sitemap-group a:nth-child(3),.avatars .avatar:nth-child(3),.prose>*:nth-child(3){animation-delay:80ms}
+.sitemap-group a:nth-child(4),.avatars .avatar:nth-child(4),.prose>*:nth-child(4){animation-delay:120ms}
+.sitemap-group a:nth-child(n+5),.avatars .avatar:nth-child(n+5),.prose>*:nth-child(n+5){animation-delay:160ms}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

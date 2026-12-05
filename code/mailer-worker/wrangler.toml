@@ -1,0 +1,13 @@
+# The mail runner: a cron Worker that drains the app's email queue every five minutes and sends through Brevo's HTTP
+# API. Secrets (BREVO_KEY, SUPABASE_SERVICE_KEY, RUN_KEY) are set with `wrangler secret put`, never in this file.
+name = "luxa-mailer"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+SMTP_FROM = "no-reply@luxa.academy"
+SMTP_NAME = "LUXA"
+SUPABASE_URL = "https://apzpclgbyhnddfpniyso.supabase.co"

@@ -1,0 +1,68 @@
+/* LUXA design tokens. Single source of truth for color, type, space, radius. */
+@font-face{font-family:"LUXA Arabic";font-weight:400;font-display:swap;src:url(fonts/noto-kufi-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"LUXA Arabic";font-weight:600;font-display:swap;src:url(fonts/noto-kufi-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"LUXA Arabic";font-weight:700;font-display:swap;src:url(fonts/noto-kufi-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"LUXA Latin";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"LUXA Latin";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"LUXA Latin";font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+/* The active visual palette lives here only. Layout components and pages must consume these tokens. */
+:root,:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b0b0d;--bg-2:#111114;--surface:#17171b;--surface-2:#202025;--line:#39363b;--line-soft:#2a282d;
+  --text:#f5f2eb;--text-2:#c6c0b4;--text-3:#928b80;
+  --gold:#d8b15e;--gold-ink:#211706;--gold-soft:rgba(216,177,94,.14);--gold-line:rgba(216,177,94,.38);--accent-text:#e9c879;
+  --danger:#ff8d91;--danger-bg:rgba(255,141,145,.12);--ok:#5fe0ad;--ok-bg:rgba(95,224,173,.12);--warn:#ffc278;
+  --brand-navy:#101012;--brand-navy-2:#29231a;--brand-gold:#d8b15e;--font-logo:"LUXA Latin",system-ui,sans-serif;
+  --focus:#f0d28a;--shadow:0 18px 50px rgba(0,0,0,.38);--scrim:rgba(0,0,0,.76);
+  --style-gold:#f2c66d;--style-navy:#7db5ff;--style-green:#55d6bd;--style-rose:#ff9ab3;--style-blue:#87caff;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f5ef;--bg-2:#f0ece2;--surface:#ffffff;--surface-2:#fbf9f4;--line:#e5dcc9;--line-soft:#eee7d9;
+  --text:#211f1a;--text-2:#5e594f;--text-3:#817969;
+  --gold:#8b641d;--gold-ink:#ffffff;--gold-soft:rgba(139,100,29,.10);--gold-line:rgba(139,100,29,.28);--accent-text:#765316;
+  --danger:#b83245;--danger-bg:rgba(184,50,69,.08);--ok:#167d58;--ok-bg:rgba(22,125,88,.08);--warn:#a65b0b;
+  --brand-navy:#171512;--brand-navy-2:#30291d;--brand-gold:#8b641d;
+  --focus:#795719;--shadow:0 16px 42px rgba(46,35,15,.10);--scrim:rgba(20,17,12,.48);
+  --style-gold:#a87518;--style-navy:#285d9b;--style-green:#087e70;--style-rose:#a23a64;--style-blue:#286d9d;
+}
+:root{--qr-bg:#fff;
+  --maxw:1500px;--topbar-h:72px;--tabbar-h:68px;--r-sm:10px;--r-md:15px;--r-lg:22px;--ease:cubic-bezier(.2,.7,.2,1);--dur:180ms;
+  --font-ar:"LUXA Arabic","Noto Kufi Arabic",system-ui,sans-serif;
+  --font-en:"LUXA Latin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:var(--font-ar);
+  --fs:1;                       /* user font scale: 0.9 / 1 / 1.12 / 1.25 */
+  --t-xs:calc(.75rem*var(--fs));--t-sm:calc(.8125rem*var(--fs));--t-md:calc(.9375rem*var(--fs));
+  --t-lg:calc(1.125rem*var(--fs));--t-xl:calc(1.4rem*var(--fs));--t-2xl:calc(1.8rem*var(--fs));
+  --lh:1.8;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --r-pill:999px;
+  --tap:44px;
+}
+:root[lang="en"]{--font:var(--font-en),var(--font-ar);--lh:1.6}
+:root[data-fs="sm"]{--fs:.9}:root[data-fs="lg"]{--fs:1.12}:root[data-fs="xl"]{--fs:1.25}
+
+/* The owner's accent (phase 12): a closed list, so every palette keeps the contrast the tokens were checked for. */
+:root[data-accent="navy"]{--gold:#5b8cff;--gold-ink:#06101f;--gold-soft:rgba(91,140,255,.14);--gold-line:rgba(91,140,255,.42);--accent-text:#9dbcff}
+:root[data-accent="green"]{--gold:#6fd0a0;--gold-ink:#04120c;--gold-soft:rgba(111,208,160,.14);--gold-line:rgba(111,208,160,.42);--accent-text:#8fe0b8}
+:root[data-accent="rose"]{--gold:#e08aa8;--gold-ink:#1a0a11;--gold-soft:rgba(224,138,168,.14);--gold-line:rgba(224,138,168,.42);--accent-text:#f0aec4}
+:root[data-theme="light"][data-accent="navy"]{--gold:#1c3f8f;--gold-soft:rgba(28,63,143,.1);--gold-line:rgba(28,63,143,.4);--accent-text:#1a3a80}
+:root[data-theme="light"][data-accent="green"]{--gold:#17683f;--gold-soft:rgba(23,104,63,.1);--gold-line:rgba(23,104,63,.4);--accent-text:#14603a}
+:root[data-theme="light"][data-accent="rose"]{--gold:#9c2f57;--gold-soft:rgba(156,47,87,.1);--gold-line:rgba(156,47,87,.4);--accent-text:#8f2a4f}
+
+/* Accessibility (phase 12): a stronger contrast, wider spacing for a reader who finds text hard to follow, and motion
+   off on request rather than only when the system asks. Each is one attribute on the root, so no component knows. */
+:root[data-contrast="high"]{--line:#5a6a8c;--line-soft:#3d4a68;--text:#ffffff;--text-2:#dfe5f1;--text-3:#c9d2e3;
+  --gold:#f0c86a;--gold-line:rgba(240,200,106,.7);--accent-text:#f5d488;--focus:#b9d2ff}
+:root[data-theme="light"][data-contrast="high"]{--line:#8a7a52;--line-soft:#b3a480;--text:#0b1020;--text-2:#242c40;--text-3:#31394f;
+  --gold:#6b4a00;--gold-line:rgba(107,74,0,.75);--accent-text:#5c3f00;--focus:#0d3f9e}
+:root[data-contrast="high"] .card,:root[data-contrast="high"] .btn,:root[data-contrast="high"] .chip{border-width:2px}
+:root[data-contrast="high"] .muted,:root[data-contrast="high"] .faint{color:var(--text-2)}
+:root[data-dys="on"]{--lh:2}
+:root[data-dys="on"] body{letter-spacing:.035em;word-spacing:.16em;line-height:2;text-align:start}
+:root[data-dys="on"] p,:root[data-dys="on"] li,:root[data-dys="on"] .card{text-align:start}
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* Data saving (phase 12): the same stillness as reduced motion, for a member who turned it on rather than for a system. */
+:root[data-saver="saver"] *,:root[data-saver="saver"] *::before,:root[data-saver="saver"] *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important}

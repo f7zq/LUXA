@@ -1,0 +1,34 @@
+﻿# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+build/
+**/build/
+coverage/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+!env.example
+!.env.*.example
+
+# Private keys and certificates
+*.pem
+*.p12
+*.jks
+*.keystore
+
+# Local tooling
+.wrangler/
+.supabase/
+.cache/
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,12 @@
+/* The offline page is a static file, so it carries its own tiny stylesheet: the app's hashed CSS is not guaranteed
+   to be in the cache when a navigation misses. Same palette as the dark theme, no images, no scripts. */
+:root{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0a1220;color:#f0f6fa;
+  font-family:"LUXA Arabic","Noto Kufi Arabic",system-ui,sans-serif;text-align:center}
+.card{max-width:420px;padding:28px 22px;border:1px solid #263a52;border-radius:18px;background:#121f32}
+.logo{font-family:Inter,system-ui,sans-serif;font-size:22px;letter-spacing:.14em;color:#55d6bd;margin-bottom:18px}
+h1{font-size:20px;line-height:1.5;margin-bottom:10px}
+p{font-size:14px;line-height:1.8;color:#b7c7d5}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:20px;padding:0 22px;border-radius:999px;
+  border:1px solid #55d6bd;background:#55d6bd;color:#0a1220;font-weight:700;text-decoration:none}

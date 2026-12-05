@@ -1,0 +1,22 @@
+/* Printing, and saving as PDF, from the page itself (phase 12). Arabic prints correctly because the browser draws it,
+   so a member gets a real PDF of a certificate or a lesson without any file being built or stored on the server.
+   Everything that is navigation or a control disappears; what is left is the page on white paper. */
+@media print {
+  :root, :root[data-theme="dark"], :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fff; --bg-2: #fff; --surface: #fff; --surface-2: #fff; --line: #cfcfcf; --line-soft: #e2e2e2;
+    --text: #111; --text-2: #333; --text-3: #444; --gold-soft: #f4f4f4; --gold-line: #bbb; --accent-text: #111;
+    --shadow: none; --scrim: transparent;
+  }
+  html, body { background: #fff !important; color: #111 !important; }
+  .topbar, .tabbar, .dnav, .robotdock, .robot3d-still, .sitefoot, .foot, .skip, .panelend, .totop, .fab,
+  .noprint, button, .btn, .chip, .seg, .segbtn { display: none !important; }
+  main, .page, .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .route { padding-top: 0 !important; }
+  .card, .story, .prose, section { break-inside: avoid; box-shadow: none !important; }
+  .card { border: 1px solid #cfcfcf !important; background: #fff !important; }
+  a { color: #111 !important; text-decoration: none !important; }
+  a[href]::after { content: ""; }
+  img { max-width: 100% !important; }
+  @page { margin: 14mm; }
+}
