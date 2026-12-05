@@ -322,6 +322,15 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed the expected canonical product/UX/QA documents are absent from the repository; recorded the documentation foundation required after Phase 0. |
 
+### Static contrast and keyboard-focus review — 2026-12-06 (read-only)
+- Calculated WCAG contrast from current tokens: primary text/accent colors are strong in both themes, but light-theme `--text-3: #817969` against `--bg: #f7f5ef` is approximately 3.95:1, below the 4.5:1 AA target for normal text. This token is used by several small labels, metadata strings, top-search text, placeholders and feed hints. Darken it (for example toward `#746d60`, approximately 4.7:1) or reserve it for decorative/non-text uses; then recheck all accent combinations.
+- Default borders are intentionally subtle: light `--line` against the page background is about 1.25:1 and against white surfaces about 1.36:1. This may be acceptable for decorative card separation, but input/control boundaries and other essential state indicators need a separate 3:1 non-text contrast review.
+- The global base stylesheet provides a visible `:focus-visible` outline, but `.profile-tabs a:focus-visible` explicitly sets `outline:none` and only changes to `--line-soft`; `.profile-stat-button:focus-visible` uses the same low-contrast line token for its outline. These controls need a clearly visible focus ring.
+- High-contrast mode changes text and border tokens and is a useful mitigation, but it does not replace default-theme AA contrast. No browser-based WCAG audit, keyboard walkthrough, or screen-reader test was run.
+- No tokens, CSS rules, or accessibility settings were changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Calculated theme-token contrast and found light-theme faint text below AA plus weak keyboard focus styles on profile tabs/stat controls. Static-only; no visual/accessibility runtime QA. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
