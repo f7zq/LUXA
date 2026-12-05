@@ -551,6 +551,15 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Re-reviewed latest partner PR head 2034bcac: pagination guard fixed, hashtag filter remains stale, mobile Learn remains primary; new frontend CI ran twice and failed with 11 lint errors before build. No partner changes. |
 
+### CI stage-level results — PR #1 head 2034bcac — 2026-12-06
+- GitHub Actions successfully completed `npm ci` on Node 22.
+- These checks passed before lint: architecture (75 unique routes, one app root/router/shared shell, one global CSS entry point and token source), Arabic/English translation parity, and UI contracts (route splitting, keyboard robot movement/sizing, safe search, no global swipe hijack, grouped admin dashboard, responsive shell and Arabic copy).
+- ESLint then failed with 11 errors and 0 warnings. Because `npm run check` is fail-fast, TypeScript typecheck and Vite production build did not execute. No backend tests or SQL scan are included in this workflow.
+- The install emitted an npm deprecation warning for locked `eslint@9.39.5` (“no longer supported”). Review and move to a supported ESLint release/config before relying on this workflow.
+- This is the first verified execution evidence in the audit: architecture/translations/UI-contract passed; lint failed; typecheck/build/backend tests remain unverified. Keep the status precise.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extracted exact CI step results: npm ci + architecture + translation + UI-contract passed; ESLint failed 11 errors; build/typecheck not reached; locked ESLint version emits unsupported-version warning. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
