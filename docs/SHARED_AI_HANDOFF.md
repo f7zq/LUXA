@@ -410,6 +410,16 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found chat retention sweep runs only when chat_list is called, with no scheduled invocation in the inspected migrations/worker. Recorded P2 retention timing mismatch. Read-only. |
 
+### Scheduled retention and account-purge review — 2026-12-06 (read-only)
+- Migration 116 defines `app.purge_expired()` and an authenticated owner/admin `api.admin_purge_expired()` wrapper. The function deletes expired moderation archives, read notifications, login attempts, typing pulses, verification hits, bot usage/events, public hits, sent mail, monitor records, finished game lobbies and used recovery codes; it also calls `app.purge_due_closures()` for 30-day account closures.
+- The only inspected database cron jobs are the mail job (migration 084, later disabled by migration 085) and hourly monitor job (migration 134). The Cloudflare mailer worker's scheduled handler only calls `mail_pending` and `mail_done`. No scheduled invocation of `app.purge_expired()` or `app.purge_due_closures()` was found.
+- Consequently, expired accounts and other retained data are purged only when an owner/admin invokes `api.admin_purge_expired()`; there is no source-confirmed automatic daily purge. This conflicts with the privacy notice's promise that closed accounts are erased after 30 days and may leave other expired data retained beyond its stated period. This is a **P1 privacy/retention launch blocker** until a monitored scheduled purge is configured or the notice/process is corrected.
+- The chat-specific `app.chat_sweep()` is also demand-driven by `api.chat_list()` and is not called by `app.purge_expired()`; see the separate chat-retention finding.
+- Recommended: schedule a narrowly scoped trusted retention job (database cron or authenticated server worker), make it idempotent, record last-run/success/failure and row counts, alert on missed runs, and test due-account purge without deleting active accounts. Keep production scheduling changes out of this audit.
+- No purge, cron schedule, account row, or retention setting was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found expired-data/account purge is only exposed as a manual owner/admin RPC; no scheduled call exists in inspected DB cron or mailer worker. Recorded P1 mismatch with 30-day deletion promise. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
