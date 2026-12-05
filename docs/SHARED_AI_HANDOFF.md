@@ -660,6 +660,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found device blocking is client-side and fail-open; general RPCs do not require a registered/unblocked device. Recorded P2 anti-abuse limitation. Read-only. |
 
+### Block functionality is chat-only — 2026-12-06 (read-only; P2)
+- The only member block model found is `app.chat_blocks` with `api.chat_block(username,on)`, exposed in the Chat UI as `chatBlock()`. It protects private chat/DM room access.
+- No global `user_blocks` relationship or profile-level block action was found. The feed query, public profile, profile posts and follow RPC do not consult `chat_blocks`. Blocking someone in chat therefore does not hide their feed posts/profile or prevent all social interactions.
+- This is a social safety/product gap rather than a confirmed unauthorized access bug: the UI should distinguish “block messages” from “block user”. For an Instagram/Facebook-style social network, add a global block relationship with symmetric visibility/follow/mention/DM rules, and preserve a separate mute option.
+- No block record, schema, profile, or API was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed current block action is chat-only; feed/profile/follow surfaces do not consult it. Recorded P2 social-safety gap. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
