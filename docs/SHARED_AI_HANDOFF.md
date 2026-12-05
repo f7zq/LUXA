@@ -818,6 +818,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Corrected moderation analysis: migration 152 overrides migration 132's post_create and omits reject_banned; final post creation has no banned-word check. Read-only. |
 
+### Baseline frontend CI comparison — 2026-12-06 (correction to PR lint attribution)
+- The isolated Phase 0 workflow ran against `main`-equivalent frontend source on `work/luxa-social-experience` (only the handoff/workflow files differ from main). `npm ci` passed; architecture, translation parity and UI-contract checks passed; ESLint failed with **10 errors, 0 warnings**. TypeScript and Vite build were not reached.
+- PR #1 head `2034bcac` ran the same check and failed with **11 errors, 0 warnings**. Comparing the two runs shows the main baseline already has one `Layout.tsx` setState-in-effect error; the PR adds **one additional** setState-in-effect error in `Layout.tsx`. Earlier notes attributing two new errors to the PR were too strong and are superseded by this comparison.
+- Existing baseline errors: `Curriculum.tsx` (1), `ResourceControl.tsx` inline style (1), `Layout.tsx` (1), `RobotDock.tsx` refs during render (4 diagnostics) + inline style (1), `Feed.tsx` (1), `Profile.tsx` (1). The PR adds one further `Layout.tsx` diagnostic.
+- The isolated workflow's backend job is still running at the time of this update; its test and SQL-scan conclusions are not yet available. Do not report backend pass/fail until the job completes.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Ran baseline frontend checks on isolated branch: 10 existing lint errors; PR #1 has 11, adding one new Layout lint error. Corrected prior attribution. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
