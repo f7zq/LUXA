@@ -560,6 +560,16 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extracted exact CI step results: npm ci + architecture + translation + UI-contract passed; ESLint failed 11 errors; build/typecheck not reached; locked ESLint version emits unsupported-version warning. |
 
+### Pending-post moderation source/test contradiction — 2026-12-06 (read-only; P1)
+- Migration 152's final `api.post_create()` marks new-member posts or spam-signalled posts as `review_state='pending'`, but returns only `app.post_json(v,me)`.
+- The final `app.post_json()` definition in migration 094 does not include a `pending` property and does not return null for a pending post owned by someone else. The final `api.feed_list()` in migration 016 selects every non-deleted, scheduled-eligible post and does not filter `review_state`.
+- Therefore the current SQL source appears to expose pending posts in the feed to all authenticated members, and the create response cannot satisfy the UI/test contract that expects `pending=true`. This is a moderation bypass, not merely a missing badge.
+- Test `t074_spam_detection.mjs` explicitly expects `api.post_create()` to return `pending=true` and expects another user's `api.feed_list()` not to include that post. Those assertions contradict the final function definitions inspected here. The test has not been run in this environment; it is likely to fail against the current full migration chain.
+- Fix at the database boundary: return the pending flag to the author, filter pending posts from all other readers in `feed_list`/post JSON, and enforce the same visibility rule in comments, reactions, poll voting, reposts and direct post lookups. Add tests for author visibility, other-member invisibility, staff review/approval, and all secondary endpoints.
+- No post, review state, SQL function, or test file was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Compared final post_create/post_json/feed_list definitions with t074; found pending state not returned or filtered despite test expectations. Source-level P1 moderation gap; test not executed. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
