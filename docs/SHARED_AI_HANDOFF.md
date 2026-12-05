@@ -253,7 +253,7 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 
 ## 12. Change History
 
-| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Added verified repository counts, stale deployment checklist findings, test-harness limitations, static SQL-check scope, and execution-environment blocker. Read-only audit; no application/DB changes. |
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `4711833f61bbda46cd5f46b60fced8e6e732c92b` | Added verified repository counts, stale deployment checklist findings, test-harness limitations, static SQL-check scope, and execution-environment blocker. Read-only audit; no application/DB changes. |
 | Date | Author | Branch | Commit SHA | Update |
 |---|---|---|---|---|
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `21572f05a62d9027086caf49b2d2f67885870875` | Created and verified `docs/SHARED_AI_HANDOFF.md`. Phase 0 remains in progress; no application code or database changes. |
