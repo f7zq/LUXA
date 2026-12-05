@@ -709,6 +709,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found chat-images SELECT policy grants every authenticated user direct bucket read/list; chat_sweep deletes message rows but not Storage objects; route cache is private 5m. Recorded P1 privacy and retention issue. Read-only. |
 
+### Receipt retention trigger — 2026-12-06 (read-only; P2)
+- Migration 072's `api.admin_payment_orders()` performs receipt cleanup only when the owner opens the payment queue. It clears the receipt path and deletes the Storage object `receipt_keep_days_after_view` (default 3 days) after the first owner view; the SQL comment explicitly says an unviewed receipt remains stored.
+- No scheduled receipt sweep was found. Payment is disabled by default, so this is latent until payments are enabled; before enabling payments, document that unviewed receipts remain until reviewed, and decide on a maximum absolute retention window plus a scheduled purge.
+- The built-in privacy fallback does not list payment receipt images as a collected data category. Live owner-configured legal text remains unverified.
+- No receipt, payment setting, object, or schedule was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed receipt objects are purged only after owner first view plus configured days; never-viewed receipts persist and no scheduled sweep exists. P2, latent while payments disabled. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
