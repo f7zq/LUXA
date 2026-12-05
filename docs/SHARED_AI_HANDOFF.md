@@ -598,6 +598,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found the whole-site Kids package lock is only surfaced in api.me/UI and is not enforced by require_active; out-of-list RPCs can bypass it. t041/t042 do not test protected RPC denial. Read-only. |
 
+### Pending-post exposure on public profile surfaces — 2026-12-06
+- Additional read-path confirmation for the pending-post issue: migration 153's `api.profile_posts(username)` selects all author posts with `deleted_at IS NULL` and does not filter `review_state`. It is granted to both `anon` and `authenticated`, so a pending post can also appear on an anonymous public profile page.
+- The comment in migration 153 describes this as returning the same “published” posts as the feed, but the SQL condition does not enforce publication/review approval.
+- Migration 015's `api.comment_add`, `api.react` and `api.poll_vote` check that the post exists and is not deleted, but do not check `review_state`; other members can interact with a pending post once they know its ID. The same visibility predicate must be reused across feed, public profile, repost source lookup, comments, reactions, polls and direct post reads.
+- This expands the pending moderation finding: it is exposed through both the authenticated feed and the anonymous public profile, and is interactable. No function or post was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed pending posts are also returned by anon-accessible profile_posts and remain comment/react/vote targets because those RPCs check deletion but not review_state. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
