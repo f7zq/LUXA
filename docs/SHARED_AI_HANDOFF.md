@@ -570,6 +570,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Compared final post_create/post_json/feed_list definitions with t074; found pending state not returned or filtered despite test expectations. Source-level P1 moderation gap; test not executed. |
 
+### Additional Kids Mode public text path — status line — 2026-12-06
+- Migration 094 adds `api.set_status_line(text)`, which writes a member-controlled 100-character status line using `app.rate_limit('status_line',10)`. That scope is not in `app.kids_public_voice_scopes()`, so Kids Mode is not blocked.
+- `api.status_line(username)` is a public-rate-limited read function and returns the status line for any completed profile. The profile UI exposes the editor to every member viewing their own profile and renders the line on the public profile. This is another public-text path that bypasses the Kids Mode public-voice guard.
+- Include `status_line` in the structural Kids Mode authorization review and test under-15 writes plus anonymous reads. Do not rely on the ten fixed scopes remaining complete as features are added.
+- No status line, function, or profile was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Added public status-line writer/reader to the Kids Mode bypass inventory; the status_line rate-limit scope is not blocked. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
