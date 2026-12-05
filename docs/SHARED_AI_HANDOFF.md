@@ -103,24 +103,33 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - Confirmed existing implementations for authentication, feed, posts, comments, reactions, polls, profiles, follows, messaging, communities, individual games, learning paths/content, admin/moderation, notifications, XP, achievements, and the 3D robot.
 - Confirmed migration 161 concerns the 90-day curriculum engine, migration 162 the supported multiplayer engine, and migration 163 scheduled post management.
 - Recorded initial risks: browser token storage, incomplete media upload lifecycle, curriculum publication/approval, limited multiplayer engine scope, incomplete visual QA, unverified test execution, Arabic copy consistency, and missing GitHub Actions workflows.
+- Additional Phase 0 inspection (read-only, pinned to baseline `29e57c091c44624f0269e6f3f95fd7ac4e297314`):
+  - Frontend scripts: `build` runs `tsc --noEmit && vite build`; `lint` runs ESLint with zero warnings; `check` runs architecture, translation, UI-contract, lint, and build checks.
+  - Backend scripts: `test` runs `tests/run-all.mjs`; `check:security` runs a static SQL scan. Neither script has been executed in this audit session.
+  - `AuthProvider.tsx` obtains its session through `auth/api.ts`; `auth/api.ts` stores the access and refresh tokens through `src/storage.ts`, which uses browser `localStorage`. API calls attach the access token as a Bearer header. The same-origin Pages proxy removes cookies and forwards the request to Supabase. This is a material security-review item, not a confirmed exploit; assess XSS exposure, CSP, token lifetime/rotation, and safer session options before proposing changes.
+  - The Pages proxy keeps the Supabase URL and anon key in server environment variables, routes `/api/*` to Supabase, and includes selected attempt-rate limits. The sampled proxy code's IP-ban check is intentionally fail-open if the check cannot answer; confirm that this is acceptable for the relevant threat model.
+  - Sampled upload endpoints include private chat-image and payment-receipt routes with server-side size/signature checks and resource reservations. A general feed-post image/video upload route was not found in the inspected `functions/api` route list; verify all related RPCs and storage policies before concluding the feature is absent.
+  - Migration 161 explicitly leaves the 90-day plan unpublished until all 90 days are mapped and validated. Migration 162 enforces Bus Complete as the only supported room engine. Migration 163 adds owner-scoped scheduled-post listing/cancellation.
+  - Sampled security migrations 002, 040, 125, and 138 show RLS enablement, default privilege revocations, staff AAL2 checks, and a storage receipt-read helper. This is not yet proof that every table, policy, and SECURITY DEFINER function across 163 migrations is safe.
 - No application code, database, migration, or RLS policy has been changed.
 
 ### Pending Work
-- Review API handlers and server-side authorization in detail.
-- Inspect migrations and RLS policies for sensitive user, messaging, media, points, and administrative data.
-- Review dependency manifests, lockfiles, and package scripts.
+- Continue reviewing API handlers and server-side authorization in detail.
+- Complete the full migration/RLS review; the sampled migrations below are preliminary, not a complete policy audit.
 - Review frontend pages and shared components for UX and design issues.
-- Verify whether build, TypeScript, lint, and backend tests can actually run.
+- Obtain a runnable checkout/environment to execute the declared checks and backend tests.
 - Perform browser-based visual QA if a usable running environment is available.
 - Identify safe Phase 1 files and shared-file conflict risks.
 - Deliver the final Phase 0 report.
 
 ### Build and Test Results
 - Repository inventory: completed.
-- Full build: not verified.
-- TypeScript check: not verified.
-- ESLint: not verified.
-- Backend tests: not verified as executed.
+- Full build: not run; GitHub source inspection only, no checked-out execution environment in this session.
+- TypeScript check: not run.
+- ESLint: not run.
+- Architecture/translation/UI-contract checks: not run.
+- Backend tests: not run.
+- Static SQL security script: inspected, not run.
 - Browser visual QA: pending.
 - Production database tests: not performed.
 - The existence of test files is not evidence that tests passed.
@@ -228,3 +237,4 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 | Date | Author | Branch | Commit SHA | Update |
 |---|---|---|---|---|
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `21572f05a62d9027086caf49b2d2f67885870875` | Created and verified `docs/SHARED_AI_HANDOFF.md`. Phase 0 remains in progress; no application code or database changes. |
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extended the Phase 0 audit notes with frontend/backend check scripts, token-storage flow, proxy behavior, sampled upload routes, and preliminary migration findings. No application code or database changes. |
