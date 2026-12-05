@@ -772,6 +772,33 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found Kids Mode uses year-only self-declared age with immutable birth year; backend threshold under15 conflicts with fallback legal copy under13; no guardian consent flow found. Read-only. |
 
+### Phase 0 interim risk index — 2026-12-06 (not final; source-only)
+**P1 — fix before any public launch / feature expansion**
+1. Kids Mode is not a server-enforced whole-site lock: `app.require_active()` omits `app.kids_locked()`; out-of-scope RPCs such as profile update, stories, suggestions, status line, team creation, bot_begin and free game APIs can be called directly while the UI reports the child account as locked.
+2. Child safety is one-directional/incomplete: adults can follow Kids Mode profiles and create DM requests to children; pending requests cannot be accepted/declined by the child; existing accepted DM rooms do not prevent adult sends after a profile is switched to Kids Mode. Public profile and per-game leaderboard expose child identity; onboarding defaults location visibility on.
+3. Kids Mode public-voice scope list omits later public writers (profile bio/location, status line, success stories, suggestions); adult-target visibility and profile/leaderboard surfaces do not consistently filter children. Age is self-declared by year only, immutable, under-15 in code vs under-13 in fallback legal copy; no guardian-consent workflow was found.
+4. Chat image Storage SELECT policy grants every authenticated user direct bucket read/list; route-only room checks are bypassable. Chat sweep deletes message rows but not image objects; cache is private 5m.
+5. Pending posts are not filtered from `feed_list` or anon-accessible `profile_posts`; `post_create` does not return the pending flag expected by UI/test. `t074` assertions contradict final SQL and are likely to fail when backend tests run. Post edits do not rerun spam/new-member link checks or reset review state.
+6. Bot exam/challenge help gate runs only in the Pages Function, after cached-answer return; direct `bot_begin` RPC bypasses it, and gateway gate errors fail open. Locked kids can also call bot APIs directly.
+7. Game/lobby scores are client-submitted without authoritative proof; lobby score can award XP repeatedly; daily XP cap has a concurrency race. Per-game leaderboard does not hide Kids Mode accounts.
+8. Account closure UI sends a password parameter the SQL function does not accept; the database function has no fresh-auth/password/AAL2 proof despite the UI prompt.
+
+**P2 — address before production hardening**
+- Chat block is chat-only and does not fully stop sends in existing rooms; no global user block or profile-level report flow.
+- New-member link restrictions do not cover public chat or edit paths; banned-word checks do not cover every public text surface.
+- AI bot message history has no age-based purge/user delete; bot-gap and receipt cleanup are demand-driven; chat images have no object cleanup.
+- Tokens are stored in localStorage; refresh coordination is per-tab; device ban is client-enforced/fail-open; selected proxy IP-ban/attempt checks fail open.
+- Closed-profile residual RPCs expose status line/profile extras/member-of-month data after the primary public profile is hidden.
+- Frontend CI runs only on PR branch, duplicates push/PR runs and fails 11 lint errors; backend tests/SQL scan/build were not executed. Backend has no lockfile; no branch protection was found.
+- UI issues: mobile nav still prioritizes Learn; PR hashtag filter retains old items after tag change; inline styles conflict with CSP; duplicate CSS override layers and contrast/focus issues remain.
+- Feature gaps: no social Explore route, no media feed upload, no ephemeral Stories/Reels, no group DMs or club feed/chat, only Bus Complete multiplayer engine, and 90-day curriculum is not fully published/mapped.
+
+**Verification blockers / status**
+- Phase 0 remains open. No app code, SQL, RLS, Storage policy, production data, or deployment has been changed by Assistant A.
+- A shallow Git checkout was attempted and failed because the execution container cannot resolve `github.com`; no local `npm ci`, frontend build, backend test runner, SQL security scan, browser screenshot QA, or live Supabase test has been run.
+- The only executed CI evidence is PR #1 head `2034bcac2d48e368fadcf1321b81678e02d915b8`: `npm ci`, architecture, translation parity and UI-contract checks passed; ESLint failed with 11 errors; typecheck and Vite build were not reached. Backend tests/SQL scan are not in that workflow.
+- PR #1 remains Draft/unmerged. Keep it separate; do not merge or deploy until the above P1 blockers and required tests are resolved.
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
