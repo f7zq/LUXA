@@ -1,6 +1,6 @@
 // Community feed: text posts, polls, reactions, nested comments, follow. The server decides every permission;
 // the page only hides what it would refuse. Reactions are words, not emoji (no emoji in the interface).
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useSettings } from '../settings';
 import { useTitle } from '../useTitle';
@@ -199,6 +199,9 @@ export function Feed() {
   const [busy, setBusy] = useState(false);
   // A post the member just deleted: the server keeps it five minutes, so the page offers the way back.
   const [undo, setUndo] = useState<number | null>(null);
+  const feedRequest = useRef(0);
+  const loadingMore = useRef(false);
+  const [moreBusy, setMoreBusy] = useState(false);
   const [rules, setRules] = useState<api.Rules | null>(null);
   const roles = me?.roles ?? [];
   const owner = roles.includes('owner') || roles.includes('admin');
@@ -215,7 +218,15 @@ export function Feed() {
   };
   useEffect(() => {
     let on = true;
-    api.feedList(null, following, tag).then((r) => { if (on) { setItems(r.items); setMore(r.items.length >= 20); } }).catch(() => { if (on) { setItems([]); setMsg(t('errGeneric')); } });
+    const requestId = ++feedRequest.current;
+    api.feedList(null, following, tag).then((r) => {
+      if (on && requestId === feedRequest.current) {
+        setItems((current) => current === null ? r.items : current);
+        setMore(r.items.length >= 20);
+      }
+    }).catch(() => {
+      if (on && requestId === feedRequest.current) { setItems((current) => current ?? []); setMsg(t('errGeneric')); }
+    });
     return () => { on = false; };
   }, [following, tag, t]);
 
@@ -258,7 +269,12 @@ export function Feed() {
       }
       const sched = scheduledDate ? scheduledDate.toISOString() : null;
       const p = await api.postCreate(text.trim(), o.length ? o : null, o.length ? 24 : null, null, sched);
-      if (sched) { setMsg(t('feedScheduled')); if (scheduledOpen) await loadScheduled(); } else { setItems((a) => [p, ...(a ?? [])]); setMsg(p.pending ? t('feedPending') : ''); }
+      if (sched) { setMsg(t('feedScheduled')); if (scheduledOpen) await loadScheduled(); } else {
+        // Invalidate an older list request so it cannot overwrite the just-published post.
+        feedRequest.current += 1;
+        setItems((current) => [p, ...(current ?? []).filter((item) => item.id !== p.id)]);
+        setMsg(p.pending ? t('feedPending') : '');
+      }
       setText(''); setOpts([]); setWhen(''); setPreview(false); if (draftKey) store.set(draftKey, null);
     } catch (e) {
       const m = String((e as Error)?.message ?? '');
@@ -272,10 +288,20 @@ export function Feed() {
       .then((r) => { setItems(r.items); setMore(r.items.length >= 20); setUndo(null); setMsg(''); })
       .catch(() => { setUndo(null); setMsg(t('feedUndoGone')); });
   };
-  const loadMore = () => {
+  const loadMore = async () => {
     const last = (items ?? []).filter((i) => !i.pinned).slice(-1)[0];
-    if (!last) return;
-    api.feedList(last.id, following, tag).then((r) => { setItems((a) => [...(a ?? []), ...r.items.filter((x) => !(a ?? []).some((y) => y.id === x.id))]); setMore(r.items.length >= 20); }).catch(() => setMsg(t('errGeneric')));
+    if (!last || loadingMore.current) return;
+    loadingMore.current = true;
+    setMoreBusy(true);
+    try {
+      const r = await api.feedList(last.id, following, tag);
+      setItems((current) => {
+        const existing = new Set((current ?? []).map((item) => item.id));
+        return [...(current ?? []), ...r.items.filter((item) => !existing.has(item.id))];
+      });
+      setMore(r.items.length >= 20);
+    } catch { setMsg(t('errGeneric')); }
+    finally { loadingMore.current = false; setMoreBusy(false); }
   };
   const swap = (x: api.Post) => setItems((a) => (a ?? []).map((y) => (y.id === x.id ? x : y)));
 
@@ -380,7 +406,7 @@ export function Feed() {
       {items === null ? <div className="stack"><div className="skeleton" /><div className="skeleton" /></div> : null}
       {items && !items.length ? <p className="card muted">{t('feedNone')}</p> : null}
       {items?.map((p, i) => <Fragment key={p.id}><PostCard p={p} staff={staff} owner={owner} onChange={swap} onGone={(id, mine) => { setItems((a) => (a ?? []).filter((y) => y.id !== id)); setUndo(mine ? id : null); }} /><AdEvery slot="feed" index={i} /></Fragment>)}
-      {more ? <button type="button" className="btn" onClick={loadMore}>{t('feedMore')}</button> : null}
+      {more ? <button type="button" className="btn" disabled={moreBusy} onClick={() => void loadMore()}>{moreBusy ? t('loading') : t('feedMore')}</button> : null}
       <div className="panelend" />
     </div>
   );
