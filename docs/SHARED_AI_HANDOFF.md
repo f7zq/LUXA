@@ -401,6 +401,15 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed one-to-one-only private threads and clubs with membership but no per-club feed/chat; recorded group-DM and community-space feature gaps. Read-only. |
 
+### Chat retention scheduler review — 2026-12-06 (read-only)
+- Migration 017 defines `app.chat_sweep()` to retain only the latest configured public-room messages and delete private-room messages after the configured seen/unseen windows (defaults: 24 hours after seen, 7 days if unseen).
+- In the inspected final call graph, `app.chat_sweep()` is invoked by `api.chat_list()` when a member opens/refreshes a chat. The current `api.chat_list` definition in migration 137 still invokes it. No cron schedule or call from the scheduled retention sweep was found: migration 116's expired-data cleanup does not delete `app.chat_msgs`, and the mailer worker only calls `mail_pending`/ `mail_done`.
+- Therefore chat retention is demand-driven, not time-driven. If nobody opens a chat, expired messages and public messages beyond the last-500 cap may remain in the database past the retention period until a later chat-list request triggers cleanup. This is a privacy/retention implementation mismatch (P2), not proof that an active user can read another room.
+- Recommended: include `app.chat_sweep()` in a trusted scheduled retention job with a monitored execution record, or revise the notice to state the actual cleanup trigger and maximum delay. Add tests for seen/unseen expiry and public cap under scheduled execution.
+- No cron job, retention function, chat data, or privacy notice was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found chat retention sweep runs only when chat_list is called, with no scheduled invocation in the inspected migrations/worker. Recorded P2 retention timing mismatch. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
