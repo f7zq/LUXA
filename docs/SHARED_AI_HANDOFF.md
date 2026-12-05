@@ -392,6 +392,15 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Corrected the feature inventory: written success stories exist in Community Hub, while ephemeral media Stories/Reels remain unimplemented. Preserved existing Hub feature scope. |
 
+### Group/community interaction scope — 2026-12-06 (read-only)
+- The current private chat model is one-to-one: `app.dm_threads` stores two participants (`a` and `b`), and `api.chat_rooms()` builds each private room around the other participant. No group-DM thread/member model or group-chat route was found.
+- Interest clubs in migration 096 support listing, join and leave only. They do not have club-specific posts, discussion threads, media, or chat. The weekly discussion is a single scheduled post in the main feed, not a separate channel per club.
+- Teams are a separate competitive feature with captain/member roles and team-vs-team challenges; they are not general-purpose group messaging or community spaces.
+- Therefore the current app has one-to-one DMs, public/announcement rooms, interest-club membership, weekly discussion and competitive teams, but not Facebook-style group chats or member-run community feeds. These are product-development gaps for the social-connections phase.
+- No chat schema, club feature, route, or API was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed one-to-one-only private threads and clubs with membership but no per-club feed/chat; recorded group-DM and community-space feature gaps. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
