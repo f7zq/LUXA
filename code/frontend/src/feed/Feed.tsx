@@ -230,7 +230,14 @@ export function Feed() {
     return () => { on = false; };
   }, [following, tag, t]);
 
-  const switchTab = (f: boolean) => { if (f !== following) { setItems(null); setFollowing(f); } };
+  const switchTab = (f: boolean) => {
+    if (f !== following) {
+      // Invalidate in-flight pagination immediately, before the next effect runs.
+      feedRequest.current += 1;
+      setItems(null);
+      setFollowing(f);
+    }
+  };
   const loadScheduled = async () => {
     setScheduledItems(null); setScheduledLoadError(false);
     try { const r = await api.scheduledPosts(); setScheduledItems(r.items ?? []); }
@@ -293,8 +300,11 @@ export function Feed() {
     if (!last || loadingMore.current) return;
     loadingMore.current = true;
     setMoreBusy(true);
+    const requestId = feedRequest.current;
     try {
       const r = await api.feedList(last.id, following, tag);
+      // A tab/filter change may have replaced the feed while this page was loading.
+      if (requestId !== feedRequest.current) return;
       setItems((current) => {
         const existing = new Set((current ?? []).map((item) => item.id));
         return [...(current ?? []), ...r.items.filter((item) => !existing.has(item.id))];
