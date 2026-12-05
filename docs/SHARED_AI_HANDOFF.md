@@ -689,6 +689,16 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Expanded Kids lock bypass evidence to bot_begin, free game_list/game_score and team creation; these APIs do not check kids_locked. Read-only. |
 
+### AI conversation and gap-queue retention — 2026-12-06 (read-only; P2)
+- `app.bot_messages` stores every user/bot turn with `user_id`, mode, body, provider and timestamp. The current schema has no per-user delete-history RPC and the in-app API exposes only `bot_history(limit)` (read-only, latest 100).
+- Migration 116's `app.purge_expired()` deletes old `bot_usage` and `bot_events`, but does not delete `app.bot_messages`. Account purge eventually removes user-owned rows through account deletion/cascades, but an active user's bot conversation history has no defined age-based deletion in the inspected SQL.
+- The built-in privacy fallback discloses that robot message text is sent to an outside AI provider, but its “data we collect” and retention sections do not explicitly describe bot conversation history or its retention/deletion control. The “private chat 24h/7d” wording may be read as DMs; it does not clearly cover AI bot history.
+- `app.bot_gaps` is described as expiring after a configured keep window (default 90 days), but migration 061 deletes expired gaps only when the owner calls `api.admin_bot_gaps()`; no scheduled purge for that table was found. The broader `api.admin_purge_expired()` also does not delete bot gaps.
+- This is a **P2 privacy/retention gap**. Define bot-history retention, add a user-controlled clear-history operation if appropriate, purge bot messages/gaps on a monitored schedule, and align the effective legal page with the actual retention behavior. Confirm whether provider-side retention is configurable and disclose it accurately.
+- No bot message, gap, usage row, legal text, or retention job was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found bot conversation history has no age-based purge or user delete RPC; bot gap expiry is demand-driven by owner page visits. Recorded P2 privacy/retention gap. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
