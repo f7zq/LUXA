@@ -394,3 +394,11 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 8% 0%,rgba
   .cm>.row.between{align-items:flex-start;flex-wrap:wrap;gap:8px}
   .cm>.row.between>.nameline{min-width:0;flex:1 1 100%}
 }
+
+
+/* Social-first sidebar: community entry points lead; learning remains one discovery destination. */
+.social-widget{background:radial-gradient(circle at 100% 0%,rgba(216,177,94,.12),transparent 52%),var(--surface);border-color:var(--gold-line)}
+.social-widget-links{display:grid;gap:7px;margin-top:12px}
+.social-widget-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:8px 11px;border:1px solid var(--line-soft);border-radius:11px;color:var(--text-2);font-size:12px;font-weight:750;text-decoration:none;transition:background var(--dur),border-color var(--dur),color var(--dur)}
+.social-widget-links a:hover{background:var(--gold-soft);border-color:var(--gold-line);color:var(--accent-text)}
+.social-widget-links a span{color:var(--accent-text)}
