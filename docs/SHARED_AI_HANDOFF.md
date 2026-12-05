@@ -278,6 +278,17 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Reviewed locked frontend engines, backend lockfile absence, Three.js type/runtime version alignment, lack of frontend E2E/CI, and dependency-audit limitations. Read-only. |
 
+### Account-closure reauthentication review — 2026-12-06 (read-only)
+- The account-data UI asks the member to enter their current password, but `auth/api.ts` implements `deleteAccount(password)` as `rpc('delete_my_account', { p_confirm: 'DELETE', password })`. The RPC helper forwards the JSON body unchanged.
+- The final database definition in migration 056 (replacing migration 051) exposes only `api.delete_my_account(p_confirm text)`. It checks the literal confirmation word, authenticated user presence, root-owner exclusion, and a five-per-minute rate limit; it does not verify a password, recent `auth.users.last_sign_in_at`, JWT `iat`, AAL, or any reauthentication proof. The generic Pages proxy does not add such a check.
+- The extra `password` JSON key is not a declared function argument, so the frontend call may fail PostgREST function resolution; regardless, the password is not validated by the SQL function. A caller with a valid bearer session can invoke the declared RPC with only `p_confirm='DELETE'`, so the apparent password prompt is not a server-enforced barrier.
+- Account closure retains data for 30 days and removes current sessions; it is reversible only through the owner restore path before the purge window. This is a **P1 account-security issue** because a stolen valid session can close an account without a fresh password check. No exploitation or live request was attempted.
+- Test `t046_account_retention.mjs` tests the confirmation word, 30-day retention, session revocation, owner restore and purge; it does not test recent-auth/password requirements or the frontend RPC argument shape.
+- Recommended fix in a later implementation phase: reauthenticate through Supabase Auth using the entered password, then have the database function independently require a sufficiently recent trusted auth timestamp/AAL before closing; pass only the declared `p_confirm` argument to the RPC. Add direct-RPC tests proving an old session is rejected and a freshly reauthenticated session succeeds. Do not rely on a UI-only password prompt.
+- No code, migration, session, production data, or deployment changes were made.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Identified missing server-enforced reauthentication for account closure: UI collects password but RPC signature does not accept/verify it; a valid session can call closure with confirmation only. Recorded P1 and test gap. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
