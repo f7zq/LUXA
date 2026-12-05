@@ -762,6 +762,16 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found no profile-level report action/RPC; current report flows are content/message scoped. Recorded P2 safety gap. Read-only. |
 
+### Age-threshold precision and policy mismatch — 2026-12-06 (read-only; P1)
+- Migration 047 determines Kids Mode from `extract(year from current_date) - p_birth_year < 15`; onboarding collects only a birth year, not a full date or privacy-preserving age assertion. This can misclassify a user around their birthday by up to one year.
+- Migration 062 makes birth year immutable after profile completion, so a user who enters an incorrect year has no self-service correction path.
+- The fallback privacy/legal copy describes special handling for children under 13, while the backend Kids Mode threshold is under 15 and the package lock applies to that group. The policy threshold, actual audience and consent process are therefore inconsistent.
+- Owner approval of an under-15 package is not parental/guardian consent. No verified guardian-consent workflow was found in the inspected source. If the product accepts children below the applicable digital-consent age, this requires a reviewed guardian-consent and age-assurance design before launch; do not treat a self-declared birth year or owner package approval as equivalent.
+- This is a **P1 child-safety/compliance policy gap**. Preserve privacy by default while the age policy is clarified; avoid collecting more identifying data than necessary. Use a reviewed age-assurance approach, provide a correction/support path, align the legal text and backend threshold, and test birthday boundary cases.
+- No birth year, age setting, consent record, legal copy, or profile was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found Kids Mode uses year-only self-declared age with immutable birth year; backend threshold under15 conflicts with fallback legal copy under13; no guardian consent flow found. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
