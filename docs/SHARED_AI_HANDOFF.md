@@ -606,6 +606,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed pending posts are also returned by anon-accessible profile_posts and remain comment/react/vote targets because those RPCs check deletion but not review_state. Read-only. |
 
+### Post-edit moderation bypass — 2026-12-06 (read-only; P1)
+- The final `api.post_edit(p_id,p_body)` definition in migration 015 checks ownership, a 15-minute edit window, rate limit and body length, then updates `body` and `edited_at`. It does not call `app.spam_signal()`, re-run the new-member review rule, or change `review_state`.
+- Migration 152 applies spam/new-member review only during `api.post_create()`. There is no update trigger in migration 151 that re-evaluates edited post bodies. An already-approved post can therefore be changed to spam/abusive content inside the edit window while retaining its approved state.
+- This is a **P1 moderation bypass** alongside the pending-post visibility issue. Re-run the same content/moderation checks on every edit; if the edit triggers review, hide the revised body from other readers until staff approval (preserve an audit copy of the previous approved version). Add a test that creates an approved post, edits it to a spam-signalled body, and verifies it is no longer visible to other members until approved.
+- No post, review state, function, or test file was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found post_edit does not rerun spam/review checks or reset review_state; approved posts can be edited into spam without re-review. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
