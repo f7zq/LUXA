@@ -9,9 +9,11 @@ import { useAuth } from '../auth/AuthProvider';
 import { Icon } from './Icon';
 import { AdsProvider } from '../ads/AdsProvider';
 import { AdConsentBar } from '../ads/AdSlot';
+import { notifList } from '../chat/api';
 
 const GEAR = 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z';
 const SEARCH = 'm21 21-4.3-4.3M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0z';
+const BELL = 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0';
 const MOBILE_PRIMARY = new Set(['home', 'learn', 'community', 'games', 'chat']);
 
 export function Layout() {
@@ -20,9 +22,20 @@ export function Layout() {
   const [open, setOpen] = useState(false);
   const [showUp, setShowUp] = useState(false);
   const [mobileMore, setMobileMore] = useState(false);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
   const loc = useLocation();
   const navigate = useNavigate();
   useEffect(() => { setMobileMore(false); }, [loc.pathname]);
+  useEffect(() => {
+    if (status !== 'in') { setUnreadNotifications(0); return; }
+    let active = true;
+    const refreshUnread = () => {
+      void notifList().then((box) => { if (active) setUnreadNotifications(Math.max(0, Number(box.unread) || 0)); }).catch(() => undefined);
+    };
+    refreshUnread();
+    const timer = window.setInterval(refreshUnread, 30000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [status]);
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target;
@@ -55,6 +68,7 @@ export function Layout() {
         <Link className="brand" to="/" aria-label="LUXA"><span className="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 10v22c0 3 2 5 5 5h15"/><path d="M14 10 31 14"/><circle cx="14" cy="10" r="3.5"/><circle cx="31" cy="14" r="4.5"/><circle cx="34" cy="37" r="3.5"/></svg></span><span className="brand-copy"><span className="word">LUXA</span><small>LEARN · PLAY · CONNECT</small></span></Link>
         {status === 'in' ? <Link className="top-search" to="/search"><Icon d={SEARCH} /><span>{lang === 'ar' ? 'ابحث عن أشخاص أو ألعاب أو مواضيع...' : 'Search people, games and topics...'}</span><kbd>Ctrl / ⌘ K</kbd></Link> : <span className="top-tagline">{lang === 'ar' ? 'شبكتك الاجتماعية للتعلّم واللعب' : 'A social world built for learning'}</span>}
         <div className="actions-end">
+          {status === 'in' ? <Link className="top-notifications" to="/notifications" aria-label={t('notifTitle')} title={t('notifTitle')}><Icon d={BELL} />{unreadNotifications > 0 ? <span className="notification-count" aria-label={String(unreadNotifications)}>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span> : null}</Link> : null}
           {status === 'in' ? <Link className="header-avatar" to="/account" aria-label={t('account')}>{(me?.display_name || me?.username || 'L').slice(0, 1).toLocaleUpperCase()}</Link> : <><Link className="btn ghost sm" to="/login">{lang === 'ar' ? 'دخول' : 'Sign in'}</Link><Link className="btn primary sm" to="/register">{lang === 'ar' ? 'انضم مجانًا' : 'Join free'}</Link></>}
           <button className="iconbtn" type="button" aria-label={t('settings')} title={t('settings')} onClick={() => setOpen(true)}><Icon d={GEAR} /></button>
         </div>
