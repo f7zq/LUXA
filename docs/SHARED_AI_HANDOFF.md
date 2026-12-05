@@ -668,6 +668,17 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed current block action is chat-only; feed/profile/follow surfaces do not consult it. Recorded P2 social-safety gap. Read-only. |
 
+### AI bot exam/challenge help gate bypass — 2026-12-06 (read-only; P1)
+- Migration 069's comment says a student in an unfinished test or running challenge must receive a fixed refusal, never a model answer. It implements `app.bot_help_blocked()` and `api.bot_help_blocked()`.
+- The final `api.bot_begin()` in migration 141 does not call `app.bot_help_blocked()`. It can return a cached approved answer (`action='answer'`) immediately or reserve a model turn. The Cloudflare `functions/api/bot.ts` calls the gate only after `bot_begin` and only after the cached-answer early return. Thus cached answers are returned during tests/challenges.
+- The gate is also only in the Pages Function, while `api.bot_begin` and `api.bot_finish` are executable by authenticated users through the same generic Supabase RPC proxy. A user can call `bot_begin` directly and bypass the Pages Function gate; the database does not enforce the exam/challenge restriction.
+- The Pages Function explicitly catches a `bot_help_blocked` RPC failure and continues the model turn (“the turn continues”), so a transient gate outage is fail-open as well.
+- This is a **P1 assessment-integrity issue**. Move the gate into `api.bot_begin()` before cache lookup, usage reservation or any response; enforce it in any direct finish/cache path as needed. Return the fixed refusal from the database and do not create a model reservation. Keep the Pages Function check as defense in depth, but fail closed if it cannot read the gate. Add tests for cached answers, uncached model calls, direct RPC calls, gate errors, unfinished tests and running challenges.
+- Provider API keys are correctly held in the server environment; the database returns only provider names/endpoints/model/key-env names, not secret values. Preserve this separation.
+- No bot message, usage row, provider key, function, or test was changed; no live bypass was attempted.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found bot exam/challenge gate is outside bot_begin, cached answers bypass it, direct RPC bypasses Pages Function, and gateway fails open if gate RPC errors. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
