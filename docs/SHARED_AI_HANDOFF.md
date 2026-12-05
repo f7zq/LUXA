@@ -351,6 +351,14 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Reviewed data export scope, account-closure restore claim, privacy-notice accuracy, ads state, microphone claims and self-declared child age. Recorded incomplete export and P1 child-safety/compliance launch gate. Read-only. |
 
+### Child age-policy implementation cross-check — 2026-12-06 (read-only)
+- Migration 047 sets `kids_mode = (age < 15)`, not under 13. The privacy notice and terms currently say only under-13 users enter Kids Mode. This means 13- and 14-year-old accounts are treated differently by the live source than the public notice describes.
+- Migration 062 fixed the earlier onboarding upsert: once a profile is completed, `api.complete_profile` rejects a changed birth year. This prevents an existing member from changing their age through that RPC, but the age is still self-declared at signup and is not independently verified. A new account can still provide a false birth year; no parent/guardian verification flow was found.
+- For users under 15, the server currently locks the entire site until an owner grants an active under-18 package; the owner alert/approval process is not parental consent. The Kids Mode write scopes also block follow, posts, comments, reactions, polls, chat and DM requests/answers, not merely the broad “chat and public posting” wording in the notice.
+- Keep the child-safety launch blocker open. Align the actual age threshold, terms/privacy copy, and access restrictions, and decide whether a verified guardian consent/age-assurance flow or a minimum-age gate is required. No account, age rule, policy, or database data was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Cross-checked migrations 047/062/059 against legal copy: implementation treats under-15 as Kids Mode, birth year is immutable after onboarding but self-declared, and owner approval is not parental consent. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
