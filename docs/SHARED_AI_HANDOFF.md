@@ -72,7 +72,7 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - Date: 2026-12-06
 - Branch: `work/luxa-social-experience`
 - Last verified baseline before this handoff commit: `29e57c091c44624f0269e6f3f95fd7ac4e297314`
-- Handoff file commit: to be recorded after GitHub confirms creation.
+- Handoff file commit: `21572f05a62d9027086caf49b2d2f67885870875`.
 
 ### Current Task
 - Phase 0 — Project Audit.
@@ -227,4 +227,4 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 
 | Date | Author | Branch | Commit SHA | Update |
 |---|---|---|---|---|
-| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `29e57c091c44624f0269e6f3f95fd7ac4e297314` (baseline before handoff commit) | Created initial shared handoff. Phase 0 remains in progress; no application code or database changes. |
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `21572f05a62d9027086caf49b2d2f67885870875` | Created and verified `docs/SHARED_AI_HANDOFF.md`. Phase 0 remains in progress; no application code or database changes. |
