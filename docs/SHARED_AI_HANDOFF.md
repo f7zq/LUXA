@@ -651,6 +651,15 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found new-member link restrictions are enforced on post/comment creation but not public chat or edit endpoints; recorded P2 consistency gap. Read-only. |
 
+### Device-ban enforcement boundary — 2026-12-06 (read-only; P2)
+- `AuthProvider.deviceAllowed()` calls `api.registerDevice(hash)` after loading `api.me()`. It signs the user out only when that RPC returns HTTP 403; every other error is deliberately treated as allowed. It also ignores the returned `accounts_on_device` count.
+- Migration 064's `api.register_device(hash)` validates the caller/hash, applies a rate limit and checks `app.blocked_devices`, but it is a separate RPC. The general `app.require_active()` gate and the feature RPCs do not verify that the current device hash is registered or not blocked.
+- Therefore the device block is a client-enforced friction control, not a server-side authorization boundary: a custom client can skip the registration call and invoke other authenticated RPCs with its session. A network/server error also fails open in the normal UI. Device hashes are client-supplied and spoofable.
+- Keep this classified as an anti-abuse limitation (P2), not proof of account compromise. If device bans must be security-enforced, bind a server-issued device token/session to authenticated requests and check it in the common server authorization gate; otherwise describe the feature as best-effort duplicate-device detection.
+- No device row, blocked-device record, auth session, or code was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found device blocking is client-side and fail-open; general RPCs do not require a registered/unblocked device. Recorded P2 anti-abuse limitation. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
