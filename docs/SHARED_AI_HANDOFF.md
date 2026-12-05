@@ -132,6 +132,7 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - No live Supabase credentials or production database access were used; no migration was applied and no production data was accessed.
 
 ### Pending Work
+- Additional source review of scheduled-post/poll creation: migration 135 explicitly trims and rejects blank poll options and options longer than 120 characters, but migration 144 later replaces `api.post_create` and retains only the 2–4 array-count check. No later migration through 163 restores those validations. This is a source-confirmed validation regression to cover with a focused test; no fix has been applied during Phase 0.
 - Continue reviewing API handlers and server-side authorization in detail.
 - Complete the full migration/RLS review, including every SECURITY DEFINER function, grants, and storage policies; sampled/selected migrations are not a complete audit.
 - Review frontend pages and shared components for UX and design issues.
@@ -230,6 +231,8 @@ If two assistants need the same file, pause and agree on one owner or split the 
 ## 10. User Approval Required
 
 Explicit user approval is required before:
+The user gave standing authorization on 2026-12-06 to continue the approved LUXA roadmap without repeated routine confirmation. Assistants should proceed automatically when a phase's documented gate and QA evidence are satisfied. This does not waive Phase 0's read-only scope, actual verification requirements, or the need to stop for destructive actions, production data/secrets/deployment changes, major product/architecture changes, or other irreversible/high-impact decisions.
+
 - Advancing from one project phase to another.
 - Merging, rebasing, cherry-picking, or transferring commits/files across branches.
 - Deleting or replacing existing functionality, content, or data.
@@ -255,6 +258,7 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `4711833f61bbda46cd5f46b60fced8e6e732c92b` | Added verified repository counts, stale deployment checklist findings, test-harness limitations, static SQL-check scope, and execution-environment blocker. Read-only audit; no application/DB changes. |
 | Date | Author | Branch | Commit SHA | Update |
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Continued read-only Phase 0 review: identified poll-option validation regression in final `api.post_create` definition (migration 144 supersedes migration 135 checks). Recorded user's standing authorization for automatic progression after verified phase gates; no application/DB changes. |
 |---|---|---|---|---|
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `21572f05a62d9027086caf49b2d2f67885870875` | Created and verified `docs/SHARED_AI_HANDOFF.md`. Phase 0 remains in progress; no application code or database changes. |
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extended Phase 0 source review: read migrations 161–163, backend test runner, frontend check script, and auth storage/client code; recorded XP-submission and scheduled-post lifecycle review items. No application code or database changes. |
