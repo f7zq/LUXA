@@ -246,6 +246,16 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Reviewed release documentation, migration/test inventory, mail-worker environment bindings, CSP and service-worker behavior. Recorded stale deployment instructions and configuration naming drift. Read-only; no app/DB/deployment changes. |
 
+### Review of partner PR #1 — 2026-12-06 (read-only; PR remains Draft)
+- The PR's feed initial-load race fix has a filter-change regression: `Feed.tsx` only replaces the feed when `current === null`, but `tag` changes through hashtag links such as `/community?tag=...` without clearing `items`. The new response is therefore discarded whenever an existing feed is already present. The following-tab handler clears state, but the hashtag route does not.
+- The PR's pagination request does not capture/check the current feed generation. If a load-more request is in flight while the user changes feed filter/tag, the old response can append results from the previous filter to the new feed. Add a generation guard/cancelation for pagination and reset the busy flag safely when filters change.
+- The PR changes `nav.ts` so Learn/Train are grouped under Discover, but `Layout.tsx` retains `MOBILE_PRIMARY = new Set(['home','learn','community','games','chat'])`; Learn still appears in the mobile primary tab bar. This is inconsistent with the PR's stated social-first mobile hierarchy. Decide whether Learn belongs in More/Discover or deliberately remains a primary mobile destination.
+- The PR's English landing-page copy still claims that LUXA brings “stories” together, although the inspected frontend has no Stories route/module. This is a shipped-capability copy mismatch; either remove the claim or implement the feature in a later phase.
+- Positive PR changes: top-bar notification access uses the existing notification API, the unread refresh cleans up its interval on unmount/sign-out, profile editor long-text/mobile wrapping is improved, and the right rail promotes the actual Community Hub and Chat routes. These still need build, lint, runtime and responsive QA.
+- No edits, comments, cherry-picks, merges, or commits were made to PR #1 or the partner branch. These are review findings for coordination before any integration.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Read-only review of partner PR #1 found hashtag-filter state replacement and stale pagination race gaps, mobile Learn tab hierarchy mismatch, and English landing copy claiming unimplemented Stories. No PR/partner branch changes. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
