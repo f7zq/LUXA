@@ -578,6 +578,15 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Added public status-line writer/reader to the Kids Mode bypass inventory; the status_line rate-limit scope is not blocked. Read-only. |
 
+### Location privacy default in onboarding — 2026-12-06 (read-only; P1)
+- `code/frontend/src/auth/pages/Welcome.tsx` initializes `const [hide, setHide] = useState(false)`. The required country and governorate fields are submitted with that value unless the member manually turns on the “hide location” switch.
+- Migration 047 stores `coalesce(p_hide,false)`; migration 062 keeps the location switch editable for completed profiles, including Kids Mode accounts. The anon-accessible `api.public_profile()` returns country/governorate whenever `hide_location=false`.
+- Thus the default onboarding path publishes a member's country and governorate to anyone who knows the username unless they opt out. This is privacy-by-default in the wrong direction and materially increases risk for minors, especially given self-declared age and the other Kids Mode gaps.
+- Recommended default: initialize `hide=true` in onboarding and use a database-side default/guard so clients cannot accidentally omit the privacy choice. For Kids Mode, force `hide_location=true` on every profile update and never return location fields from public profile RPCs. For adults, require an explicit opt-in before exposing country/governorate. Add anon-profile tests for both defaults and attempts by Kids Mode accounts to unhide.
+- No user profile, location setting, UI state, or SQL function was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found onboarding defaults hide_location=false while public_profile returns country/governorate when not hidden; recorded P1 privacy-by-default and child location exposure. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
