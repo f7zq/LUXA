@@ -228,6 +228,24 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Reviewed security-test coverage and harness limitations; confirmed no test currently exercises actual Storage RLS policy evaluation or bot-help-gate RPC failure. Source-only; no app/DB changes. |
 
+### Release documentation and environment configuration review — 2026-12-06 (read-only; current head `7ff983abce56d916acbb44ea792c03d0cad521a7`)
+- The current tree contains 163 migrations and 85 numbered backend tests (`t001`–`t085`). `code/README.md` correctly describes 163/85, but `code/DEPLOY-CHECKLIST.md` still instructs applying only through migration 160 and running t001–t082/78 tests. It also has older update text referring to 83 tests and migrations 001–160. Following the checklist would omit migrations 161–163 and tests 083–085.
+- `LUXA-FINAL-ONE-PASS-REVIEW-2026-12-05.md` still describes the 90-day engine as not implemented and cites 83 tests/migration 160, while current source contains migration 161's engine, migration 162's multiplayer gate, migration 163's scheduled-post management, and tests t083–t085. Treat that review as historical, not current acceptance evidence. The 90-day plan is still unpublished pending owner-curated mapping/content.
+- `BUILD-STATUS.md` is more current: it records migrations 161–163 and t083–t085 while stating PGlite assertions, full build/typecheck/lint, browser QA, and deployment remain unverified. Its static scan figures are historical snapshots, not proof of a new run in this audit.
+- `BUILD-NOTES-VNEXT.md` describes a teal/slate visual identity, while current tokens and the latest owner-approved product direction are black/gold. This is historical branding drift; use current approved direction and actual CSS tokens as source of truth.
+- `code/mailer-worker/wrangler.toml` declares a fixed Supabase project URL in `[vars]`, while deployment instructions describe setting `SUPABASE_URL` for the worker. Confirm the intended project binding per deployment to avoid unintentionally sending worker RPCs to a stale/staging project.
+- `code/env.example` names `SUPABASE_SERVICE_ROLE_KEY`, while the mail worker and deployment checklist expect `SUPABASE_SERVICE_KEY`; its comments also reference old `services/mailer-worker` and `services/proxy` paths rather than the current tree. Align the example and deployment guide before operator handoff.
+- `code/frontend/public/_headers` defines CSP, HSTS, frame denial, MIME sniffing and referrer protections. `sw.js` explicitly bypasses `/api/*` and caches only static shell/assets; these are positive source controls. Live response headers and browser behavior were not tested.
+- The migration runner applies only explicitly supplied SQL files in the order passed. It has no built-in inventory/sequence check to prevent omission of late migrations; deployment instructions must provide the complete ordered list and verify resulting migration state.
+- No deployment, environment secret, database, migration, or application code was changed. These are source/documentation findings only.
+
+### Updated pending work
+- Replace/revise the stale deployment checklist and historical release review after Phase 0, using the current migration/test inventory and verified test results.
+- Resolve mail-worker environment URL/key naming before deployment; do not change production bindings as part of this audit.
+- Keep the 90-day plan unpublished until the full day-by-day content and prerequisite map are reviewed and all acceptance tests pass.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Reviewed release documentation, migration/test inventory, mail-worker environment bindings, CSP and service-worker behavior. Recorded stale deployment instructions and configuration naming drift. Read-only; no app/DB/deployment changes. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
