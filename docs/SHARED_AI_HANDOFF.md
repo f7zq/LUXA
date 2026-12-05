@@ -121,6 +121,16 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - Reconfirmed `src/storage.ts` catches storage failures but persists session JSON through `localStorage`; `auth/api.ts` refreshes tokens and sends bearer tokens through same-origin API calls. This is an exposure/design concern requiring XSS/CSP review, not a demonstrated exploit.
 - No application code, database, migration, or RLS policy has been changed.
 
+### Additional verified findings — 2026-12-06 (read-only)
+- Rechecked the exact branch tree at `6498d7133c46f0416e69829378bd1a61a2a25ed0`: 3,818 repository paths; 161 TS/TSX files and 7 CSS files under `code/frontend/src`; 163 SQL files under `code/backend/migrations`; 85 numbered backend tests (`t001`–`t085`); 6 Pages Function TypeScript files plus 2 standalone Worker entrypoints (`code/proxy/worker.js` and `code/mailer-worker/src/index.js`); no `.github/workflows/` files.
+- The frontend has `code/frontend/package-lock.json`; no backend package lock was found. Frontend `npm ci` has a lockfile available; backend instructions currently use `npm install`.
+- `code/DEPLOY-CHECKLIST.md` is stale against the current tree: it still instructs applying migrations only through 160 and refers to 78/82/83-test snapshots, while the current repository contains 163 migration SQL files and 85 numbered tests. The migration numbering gap at 077 remains documented; do not invent a missing migration.
+- The frontend `check.sh` is fail-fast and runs architecture, translation, UI-contract, ESLint, and production build checks. The backend test runner executes numbered tests sequentially in separate Node processes. The PGlite harness applies migrations twice and provides stand-ins for cron/net; this is useful automated coverage but is not equivalent to live Supabase staging verification.
+- The SQL security script is a narrow static check: it checks balanced dollar-quote tags and requires `SET search_path=''` on detected SECURITY DEFINER functions. It does not prove complete RLS coverage, policy correctness, grants, storage-bucket policies, or application-level authorization.
+- Sampled RLS/security migrations (002, 040, 053, 125, and 138) contain meaningful hardening, but a complete table-by-table policy/grant/function review remains outstanding. No claim that all RLS is safe is made.
+- Attempted to obtain a runnable checkout using `git clone --depth 1 --branch work/luxa-social-experience https://github.com/f7zq/LUXA.git`; the environment could not resolve `github.com` (DNS/network failure). This is an environment blocker, not a build or test failure. No build/test command was executed.
+- No live Supabase credentials or production database access were used; no migration was applied and no production data was accessed.
+
 ### Pending Work
 - Continue reviewing API handlers and server-side authorization in detail.
 - Complete the full migration/RLS review, including every SECURITY DEFINER function, grants, and storage policies; sampled/selected migrations are not a complete audit.
@@ -243,6 +253,7 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 
 ## 12. Change History
 
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Added verified repository counts, stale deployment checklist findings, test-harness limitations, static SQL-check scope, and execution-environment blocker. Read-only audit; no application/DB changes. |
 | Date | Author | Branch | Commit SHA | Update |
 |---|---|---|---|---|
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `21572f05a62d9027086caf49b2d2f67885870875` | Created and verified `docs/SHARED_AI_HANDOFF.md`. Phase 0 remains in progress; no application code or database changes. |
