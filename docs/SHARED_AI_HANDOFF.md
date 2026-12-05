@@ -699,6 +699,16 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found bot conversation history has no age-based purge or user delete RPC; bot gap expiry is demand-driven by owner page visits. Recorded P2 privacy/retention gap. Read-only. |
 
+### Chat-image Storage authorization and orphan retention — 2026-12-06 (read-only; P1)
+- Migration 137 creates a private `chat-images` bucket and says the path should only come back from `api.chat_image_open()`, which checks room access before the Pages route serves the object.
+- However, the actual `storage.objects` SELECT policy is `USING (bucket_id='chat-images') TO authenticated`. It has no folder-owner, room-membership, message-existence, or `chat_image_open` predicate. Any authenticated user can directly list/read objects in this bucket through the Storage API, bypassing the protected `/api/chat-image` route.
+- The chat-image route's response is also cached as `private, max-age=300` without a verified auth-aware cache key; this can preserve an image in the same browser after access changes. Prefer `Cache-Control: no-store` for private chat media.
+- `app.chat_sweep()` in migration 017 deletes old public/private `app.chat_msgs` rows only. It does not delete corresponding `storage.objects` rows. Migration 159 handles upload reservations/quotas, and migration 072 cleans expired receipt objects, but no chat-image object cleanup was found. Therefore images can remain in Storage after their message row has expired/deleted, and the broad SELECT policy continues to expose them.
+- This is a **P1 privacy issue** with two independent fixes: (1) replace the broad SELECT policy with an authorization design that cannot be bypassed by direct Storage API requests (or serve only short-lived signed URLs after room membership checks), and (2) add idempotent deletion of chat-image objects when messages expire/delete, with a scheduled orphan sweep. Test two unrelated users, a blocked member, a removed member, expired messages, and direct Storage list/download—not only the Pages route.
+- The route's existing server-side MIME/signature/size validation is a positive control; preserve it. No bucket policy, object, message, cache header, or function was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found chat-images SELECT policy grants every authenticated user direct bucket read/list; chat_sweep deletes message rows but not Storage objects; route cache is private 5m. Recorded P1 privacy and retention issue. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
