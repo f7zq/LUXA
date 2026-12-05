@@ -16,7 +16,7 @@
 - Do not edit shared files without first checking ownership and coordinating the intended changes.
 - No database schema, migration, RLS, production data, secrets, or deployment changes without explicit user approval and coordination.
 - Phase 0 is **audit-only**: inspect and report; do not modify application code or database assets.
-- Do not advance to the next phase without explicit user approval and verified QA.
+- Advance through the approved roadmap automatically when the documented phase gate and QA evidence are satisfied, under the user's standing authorization (2026-12-06).
 - Do not claim that a build, test, security check, or deployment passed unless it was actually run and its result recorded.
 - Preserve existing functionality, content, and user data. No destructive cleanup without approval.
 - Never commit credentials, access tokens, private keys, or real user data.
@@ -48,7 +48,7 @@
 | 8 | Integration & QA | End-to-end integration, regression, accessibility, security and visual QA |
 | 9 | Launch | Release readiness and deployment |
 
-No phase advancement without user approval.
+Advance to the next phase automatically after its documented acceptance gate and QA evidence are satisfied, under the user's standing authorization. Do not skip gates or claim unrun checks passed.
 
 ## 4. Vertical-Slice Delivery Standard
 
@@ -140,7 +140,7 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - Perform browser-based visual QA if a usable running environment is available.
 - Identify safe Phase 1 files and shared-file conflict risks.
 - Deliver the final Phase 0 report.
-- User has explicitly asked to build LUXA; Phase 1 implementation remains gated until Phase 0 is closed with the required audit/QA evidence and the user approves phase advancement.
+- User has explicitly authorized continuous execution and automatic routine phase progression. Phase 1 remains gated until Phase 0 is closed with the required audit/QA evidence; once satisfied, proceed without another routine approval request.
 
 ### Build and Test Results
 - Repository inventory: completed.
@@ -156,6 +156,14 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 
 ### Message to Assistant B
 Please read this entire handoff before working. Reply by updating **Section 6** with your exact branch, commit SHA, task, files, completed work, pending work, and actual test results. Do not edit ChatGPT's active audit scope or shared files without coordination. During Phase 0, keep all work read-only.
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extended Phase 0 source audit: traced XP cap concurrency and client-submitted game/lobby scores; confirmed poll validation regression; reviewed resource quota/reservation/storage policy controls. Clarified standing authorization and protected high-impact decisions. Read-only; no app/DB changes. |
+
+### Additional audit findings — 2026-12-06 (read-only; verified at branch head ff1e9c84abcac7392d14626e5e0c91874c5fcf61)
+- Re-read the exact XP and multiplayer definitions in migrations 018, 105, and 162. `app.award_xp` reads the current Cairo-day XP sum and inserts the remaining award without an evident per-user/day lock or atomic reservation. Concurrent award transactions may therefore race the configured 300 XP daily cap; this is a source-level concurrency risk, not a demonstrated runtime exploit. The function explicitly exempts `treasure` from that cap, and `api.treasure_claim` uses a `(user_id,day)` primary key to limit a claim to one per day.
+- Migration 105 `api.game_score` accepts a client-provided score within numeric bounds, inserts it, and awards XP; migration 162 `api.lobby_score` similarly accepts a client-provided score and awards XP on every accepted submission while retaining only the maximum member score. The SQL reviewed does not independently validate that the client actually completed the game or earned the submitted score. This is a competitive-integrity/reward-abuse risk, not evidence of account or database compromise. A future implementation should use server-authoritative validation or signed, replay-resistant result proofs and idempotent reward accounting.
+- Confirmed the poll validation regression by comparing migrations 135 and 144: migration 135 trims options and rejects null/blank or over-120-character values; migration 144 replaces `api.post_create` and retains only the 2–4 option-count check. No later restoration was identified in the reviewed final migration chain through 163.
+- Reviewed migration 159 resource controls: the owner-only settings RPC requires staff AAL2; upload reservation serializes quota checks with an exclusive table lock; upload metadata size must match the reservation; and Storage insert/update policies require the reservation. The configured default storage quota is 500 MiB and applies to tracked Storage objects/reservations, not database rows or deployed bundle size. These are positive controls in source; deployment/runtime policy behavior remains untested.
+- Source access only. No migration was applied; no application, production data, secrets, or deployment was changed. Build, lint, backend tests, and browser QA remain not run because there is still no runnable checkout in this environment.
 
 ## 6. Assistant B — Other ChatGPT
 
@@ -228,12 +236,12 @@ If two assistants need the same file, pause and agree on one owner or split the 
 - Check the latest branch head before every write. If it has moved unexpectedly, stop and reconcile first.
 - Database migrations, RLS policies, production data, secrets, and deployment configuration require explicit approval and coordinated ownership.
 
-## 10. User Approval Required
+## 10. Standing Authorization and Protected Decisions
 
-Explicit user approval is required before:
-The user gave standing authorization on 2026-12-06 to continue the approved LUXA roadmap without repeated routine confirmation. Assistants should proceed automatically when a phase's documented gate and QA evidence are satisfied. This does not waive Phase 0's read-only scope, actual verification requirements, or the need to stop for destructive actions, production data/secrets/deployment changes, major product/architecture changes, or other irreversible/high-impact decisions.
+The user gave explicit standing authorization on 2026-12-06 to continue LUXA work without repeated routine confirmation, including future roadmap work. Assistants must proceed automatically through approved phases when each documented gate and QA requirement is actually satisfied. Do not ask for routine approval to perform ordinary implementation, tests, documentation, or phase progression.
 
-- Advancing from one project phase to another.
+This standing authorization does not justify unsafe or irreversible actions without a concrete, scoped decision and safeguards. Stop and obtain specific confirmation before destructive deletion/replacement of user data or existing functionality, production database/schema/migration/RLS changes, secrets or credential handling, production deployment or visibility changes, cross-branch merge/rebase/cherry-pick/transfer, or major product/architecture changes. Phase 0 remains read-only. Never claim verification that was not performed.
+
 - Merging, rebasing, cherry-picking, or transferring commits/files across branches.
 - Deleting or replacing existing functionality, content, or data.
 - Changing database schema, migrations, RLS, production data, or secrets.
