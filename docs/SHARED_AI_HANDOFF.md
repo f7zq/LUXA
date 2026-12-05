@@ -438,6 +438,14 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Clarified that legal-copy findings apply to built-in fallback strings; live owner-configured Supabase legal pages were not inspected. Read-only. |
 
+### Local verification environment attempt — 2026-12-06
+- Retried a shallow checkout of `work/luxa-social-experience` into `/tmp/LUXA-audit` using `git clone --depth 1 --branch work/luxa-social-experience https://github.com/f7zq/LUXA.git`; it failed before checkout with `Could not resolve host: github.com`.
+- The GitHub repository connector remains available for source inspection and documentation commits, but the current execution container cannot resolve GitHub and therefore cannot materialize the complete working tree or install dependencies.
+- As a result, no local `npm ci`, `npm run check`, `npm run build`, backend test runner, SQL static checker, browser screenshot test, or live Supabase test has been run in this audit. Do not report any of these as passing.
+- To unblock executable verification, a current ZIP/check-out of the exact branch or a network-enabled local/CI runner will be required. Continue source-level Phase 0 work while this environment remains blocked; do not substitute stale ZIP contents for the current GitHub head.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Retried Git checkout; DNS resolution for github.com failed. Recorded the exact blocker and verification commands not run. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
