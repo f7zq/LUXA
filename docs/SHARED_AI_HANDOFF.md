@@ -755,6 +755,13 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed Kids Mode test covers child as caller but not adult-to-child targets; recorded missing reverse-direction tests. |
 
+### Profile-level user reporting — 2026-12-06 (read-only; P2)
+- The inspected Profile page exposes profile editing/follow/connections and does not expose a report-user action. Existing report surfaces cover posts and chat messages, but no profile-level `report_user` RPC/UI path was found.
+- For a social-first network, users need a way to report impersonation, harassment, unsafe child contact, profile bio/status content and other account-level abuse even when there is no individual post/message to report. Add profile reporting with reason/evidence, deduplication, rate limits and staff review; ensure report metadata is private to the reporter and moderation staff.
+- No report, account, moderation row, or UI was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found no profile-level report action/RPC; current report flows are content/message scoped. Recorded P2 safety gap. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
