@@ -430,6 +430,14 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Corrected retention audit after finding migration 051's conditional daily pg_cron job for closed accounts; retained separate P2 concern for unscheduled broader purge and demand-driven chat sweep. Read-only. |
 
+### Legal-copy evidence boundary — 2026-12-06
+- The privacy and terms observations above are based on the built-in fallback strings in `code/frontend/src/pages/legal.ts`. `Legal.tsx` calls `publicPage(kind)`; a non-empty owner-configured `public_page` body replaces the built-in sections.
+- The live Supabase value for `privacy` and `terms` was not inspected. Therefore age-threshold, ads, AI, microphone, data-collection and retention wording mismatches are confirmed in the repository fallback copy, but whether the published site currently displays those exact strings is unverified.
+- Before treating the privacy notice as launch-approved, retrieve the effective public-page values from staging, compare them against actual data flows and settings, and version the approved text. Do not overwrite an owner-configured legal page without review.
+- No legal text or Supabase setting was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Clarified that legal-copy findings apply to built-in fallback strings; live owner-configured Supabase legal pages were not inspected. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
