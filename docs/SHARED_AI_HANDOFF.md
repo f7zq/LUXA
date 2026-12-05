@@ -826,6 +826,14 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Ran baseline frontend checks on isolated branch: 10 existing lint errors; PR #1 has 11, adding one new Layout lint error. Corrected prior attribution. |
 
+### CSP and future media-capture constraints — 2026-12-06 (read-only)
+- `code/frontend/public/_headers` sets a strict CSP: `style-src 'self'` with no `unsafe-inline`, and `img-src 'self' data: blob:`; it also sets `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`.
+- This is a positive security/privacy baseline. It also explains why React inline `style={{...}}` props are explicitly rejected by ESLint and may be blocked by the browser; convert them to CSS classes/custom properties set through an approved stylesheet strategy.
+- The current policy intentionally denies camera/microphone capture. File-based image/video uploads do not inherently require camera/mic permission, but if Stories/Reels later include in-browser recording, add narrowly scoped permission policy and explicit consent UX as part of that feature—not a broad CSP relaxation.
+- No headers, permissions, styles, or media features were changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Verified strict CSP and disabled camera/mic permissions; recorded the inline-style and future media-capture implications. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
