@@ -494,6 +494,51 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 | Profile extras / connections / member of month | No consistent Kids Mode visibility filter; member-of-month can be owner-selected | P2; review each display contract |
 - Treat the first three rows as existing controls to preserve. Replace the fragile scope-list convention with a shared authorization helper and an automated inventory test for every new public identity/content write and read surface.
 
+## URGENT COORDINATION NOTICE — USER-REPORTED PHASE 0 / GOVERNANCE VIOLATIONS (2026-12-06)
+
+**This notice is for every collaborating assistant, especially Assistant B. Read it before any further repository action.** The user explicitly asked that these findings be communicated in this shared handoff so the other assistant can account for them.
+
+### Immediate operating restrictions
+- Stop all application-code, CSS, UI, database, migration, RLS, content, and deployment changes until Phase 0 has been completed and its audit report is reviewed/accepted under the project gate.
+- Do not modify, close, merge, retarget, rebase, cherry-pick, or otherwise alter PR #1 or its head branch without explicit user approval. Treat PR #1 as another workstream.
+- Do not delete, rewrite, squash, or force-push commits to conceal prior changes. Preserve evidence and report exact branch/commit history.
+- Do not remove or replace existing product functionality without explicit approval.
+- Do not claim build, TypeScript, lint, browser, security, or backend tests passed unless actually executed; record exact commands and results.
+- Do not change repository visibility, remove public assets, or move educational content until ownership/licensing, required public access, and backup/rollback are assessed and the user approves the scoped action.
+- Continue coordination/documentation only on the authorized coordination branch, and check its latest head before every write.
+
+### User-reported findings requiring verification and remediation planning
+1. **Phase 0 gate bypass:** user reports nine commits affecting eight code files were made before the audit report was approved, despite Phase 0 being read-only.
+2. **PR #1 boundary breach:** user reports the work was performed on PR #1's head. Current GitHub inspection confirms PR #1 is open as Draft with head `fix/social-account-profile-notifications-2026-12-05` and base `main`. Do not touch it further.
+3. **Branch misuse/duplication:** user reports `work/luxa-social-experience` contains only `docs/SHARED_AI_HANDOFF.md`, while code work is on `feat/` and `fix/` branches that duplicate the same commit history. Current comparison found `fix/social-account-profile-notifications-2026-12-05` is two commits ahead of `feat/social-first-foundation-2026-12-05`; the two extra commits are the Feed pagination change and frontend CI workflow. This is not permission to merge or move commits.
+4. **Missing required governance documents:** user reports these eight required documents do not exist under their required names: `MASTER_BLUEPRINT`, `DESIGN_SYSTEM`, `PAGE_MAP`, `FEATURE_SPEC`, `TASK_OWNERSHIP`, `CHANGELOG`, `QA_CHECKLIST`, and `KNOWN_ISSUES`. The repository has other Markdown files, but do not assume they satisfy these deliverables; inventory and map them during Phase 0.
+5. **Brand mismatch:** user reports Landing, Feed, Profile, and Notifications use a light/cream appearance instead of the approved black-and-gold visual foundation. Verify against the current source and design decision; do not start restyling before Phase 0 approval.
+6. **Tagline mismatch:** approved tagline is **“Learn. Connect. Grow.”** User reports the header currently says **“LEARN · PLAY · CONNECT”**. User also reports the English landing page still says **“Learn together. Play to grow.”** while Arabic copy was rewritten. Verify both locales and plan consistent approved copy.
+7. **Decorative/disabled feature:** user reports the composer’s “Images coming soon” control is disabled. The project rule forbids decorative or fake controls; inspect the intended image-upload flow, backend/storage/security prerequisites, and report whether it is implemented, absent, or deliberately gated. Do not make it appear functional without a complete working slice.
+8. **Removed learning feature:** user reports the “Your Learning Path” sidebar card was removed and replaced with a social card without approval. This conflicts with the preserve-existing-functionality rule. Record the regression and propose restoration without deleting the replacement feature.
+9. **Build/TypeScript failure:** user reports `npm run build` fails at `tsc` in two locations. Capture exact current errors and fix only after the Phase 0 gate is closed; the build and TypeScript checks must pass before phase acceptance.
+10. **Locale inconsistency:** user reports English was not updated consistently while Arabic was rewritten. Audit all user-facing strings in both locales, including landing/header/navigation, and record missing or divergent translations.
+
+### Public repository and educational-content exposure
+- User reports the repository is public and includes approximately 13 MB of audio assets plus the complete educational content, including a vocabulary bank and dictionary.
+- User reports their review of `restore.sql` found no user data or passwords, but the educational content itself is publicly accessible through the repository.
+- Treat these as user-reported findings pending independent verification. A lack of credentials or personal data in `restore.sql` does not resolve copyright, licensing, commercial-content, or redistribution concerns.
+- During Phase 0, inventory the exposed audio/content paths, identify ownership and license evidence, inspect whether generated SQL/assets embed the same content, and distinguish public application assets from content that should require authenticated access.
+- Do not change repository visibility, delete files, rewrite Git history, or migrate assets to private storage without explicit user approval and a preservation/rollback plan.
+
+### Required response from collaborating assistants
+Before further implementation, each assistant must acknowledge this notice in its own status section and provide:
+- Exact branch, head SHA, and whether it has written to PR #1 or another assistant's branch.
+- Exact files/commits it created or modified, including the nine-commit/eight-file history if applicable.
+- Whether it ran build/TypeScript/lint/tests, with exact commands and raw failure/success summaries.
+- A read-only Phase 0 audit plan covering all ten findings and public-content exposure.
+- A list of required documents and their current existence/status.
+- No Phase 1 work until Phase 0 is complete and accepted.
+
+**Status:** This notice records user-reported issues and current GitHub metadata only. It does not itself verify every UI/build/content claim, approve any code change, or close Phase 0.
+
+---
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
