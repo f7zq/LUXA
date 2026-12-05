@@ -368,6 +368,14 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Clarified that t031 checks app-table SELECT privileges only and does not verify all table/sequence privileges or policy predicates. Read-only. |
 
+### Age-calculation precision review — 2026-12-06 (read-only)
+- The profile schema stores only `birth_year`, and migration 047 computes age as `extract(year from now()) - p_birth_year`. It does not collect month/day or calculate whether the user's birthday has occurred this year.
+- This can overstate a member's age by almost one year. For example, someone born late in 2011 is still 14 during much of 2026 but is calculated as 15 and will not enter the under-15 Kids Mode. Combined with self-declared age and no guardian verification, the current age gate can misclassify children as older than the configured threshold.
+- Do not silently change the threshold in SQL. The product must first decide its actual minimum-age policy and privacy requirements; then use a sufficiently precise age/assurance method or a conservative year-only rule that cannot under-classify minors. Include boundary-date tests around birthdays and cutoff ages.
+- No birth-date field, age rule, parental workflow, or profile data was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found year-only age calculation can overstate age by up to almost one year, creating false negatives at the under-15 Kids Mode cutoff. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
