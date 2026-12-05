@@ -539,6 +539,18 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 ---
 
+### Partner PR #1 — latest head and CI results — 2026-12-06
+- PR #1's current head is `2034bcac2d48e368fadcf1321b81678e02d915b8` on `fix/social-account-profile-notifications-2026-12-05`. The old alias `feat/social-first-foundation-2026-12-05` remains at `0ae23e0996948c8a635333c352abf7bfbd66bf30`; the two partner branch names have diverged. PR #1 remains Draft and unmerged.
+- The latest Feed patch now captures/checks `feedRequest.current` in `loadMore`, so the earlier stale-pagination append finding is fixed in this head. The hashtag-filter replacement issue remains: when `tag` changes on the same `/community` pathname, the effect fetches the new results but only calls `setItems` when `current === null`; existing old-tag items remain displayed. Reset/replace the list for a filter-generation change without reintroducing the publish race.
+- `Layout.tsx` still defines `MOBILE_PRIMARY = new Set(['home','learn','community','games','chat'])`. With the reordered `NAV`, the mobile primary bar is Home, Community, Games, Chat, Learn; Learning is still a primary tab despite the PR document saying Learning/Training move under Discover & Learn. Decide and align the mobile hierarchy and the PR description.
+- The partner added `.github/workflows/luxa-frontend-ci.yml`, which runs `npm ci` and `npm run check` on Node 22. GitHub created two identical check runs for the same PR head (push + pull_request triggers); both failed with 11 ESLint errors and zero warnings.
+- Confirmed lint errors: `Curriculum.tsx:29` (setState in effect), `ResourceControl.tsx:89` (inline style violates CSP rule), `Layout.tsx:28,30` (new notification effect sets state synchronously in effect), `RobotDock.tsx:110` (reads ref during render, repeated rule reports), `RobotDock.tsx:141` (inline style), `Feed.tsx:258` (setState in effect), and `Profile.tsx:51` (setState in effect). Only the two `Layout.tsx` diagnostics are newly introduced by this PR; the other diagnostics are in unchanged source lines/files or pre-existing lines in the edited Feed file.
+- Because `npm run check` stops at lint, TypeScript build and Vite production build were not reached. No passing build result exists. The workflow covers frontend only; it does not run the 85 backend tests or SQL security scan. It also uses `actions/checkout@v4` and `setup-node@v4`, which emitted Node 20 deprecation warnings on the runner.
+- Positive: introducing CI exposes real failures early, and the feed pagination generation guard is an improvement. Keep PR Draft; fix all lint errors (including baseline errors), repair the remaining hashtag filter issue, align mobile nav, add backend test/security CI, then require successful checks before marking ready.
+- No changes were made to the partner branch, PR metadata, or workflow.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Re-reviewed latest partner PR head 2034bcac: pagination guard fixed, hashtag filter remains stale, mobile Learn remains primary; new frontend CI ran twice and failed with 11 lint errors before build. No partner changes. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
