@@ -305,6 +305,15 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Expanded CSS audit from layering observation to concrete repeated selector ownership across global stylesheets. Static-only; no visual QA or CSS edits. |
 
+### Git branch protection and CI state — 2026-12-06 (read-only)
+- Branch inventory: `main` is `29e57c091c44624f0269e6f3f95fd7ac4e297314` and currently reports `protected=false`; `work/luxa-social-experience` is based directly on main and is 21 commits ahead/0 behind. The compare API confirms the only changed path on our work branch versus main is `docs/SHARED_AI_HANDOFF.md`; no application or migration code has been modified during this Phase 0 audit.
+- The partner's two branch names, `feat/social-first-foundation-2026-12-05` and `fix/social-account-profile-notifications-2026-12-05`, currently point to the same commit `0ae23e0996948c8a635333c352abf7bfbd66bf30`, which is PR #1's head. PR #1 remains Draft and unmerged.
+- A separate `master` branch exists at `f8273053e011188b70d0e3359779bb616f2afcab`; GitHub reports no common ancestor between `main` and `master`. Treat it as a legacy/unrelated history and do not merge it into current work without a separate forensic review.
+- The partner PR head has zero GitHub check runs and zero commit statuses. Combined with no `.github/workflows` directory and no branch protection on `main`, there is currently no repository-enforced CI or required-review gate. This increases the importance of keeping work on isolated branches and running the full verification matrix before any merge.
+- No branch protection, ruleset, PR state, branch ref, or CI configuration was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Verified branch inventory, work-branch docs-only diff, duplicate partner branch refs, unrelated legacy master history, no PR checks, and unprotected main. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
