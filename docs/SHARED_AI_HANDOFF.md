@@ -626,6 +626,15 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Refined post-edit finding: banned-word check exists, but spam/new-member/review-state checks do not; identified other public text surfaces without reject_banned. Read-only. |
 
+### New-member link controls across chat and edit paths — 2026-12-06 (read-only; P2)
+- `api.post_create` applies `app.is_new_member(me)` and rejects links for new members; `api.comment_add` does the same and also applies a daily comment cap.
+- Migration 132's final `api.chat_send` applies banned-word rejection, the 30/minute rate limit, and public-room slow mode, but does not apply `app.is_new_member`/`app.has_link`. New accounts can therefore post links in the public chat despite the new-member link restrictions on feed posts/comments.
+- The final `api.post_edit`, `api.comment_edit`, and `api.chat_edit` re-check banned words but do not reapply new-member link restrictions or spam-signal review. This lets an account create an allowed text first and add links in an edit (within the edit window).
+- This is a **P2 spam/moderation gap**. Decide whether link restrictions should cover public chat and edits; if yes, apply a shared content policy consistently on create/edit and add tests for new accounts, established accounts, staff exemptions, and the edit window.
+- No chat message, post, comment, moderation rule, or function was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found new-member link restrictions are enforced on post/comment creation but not public chat or edit endpoints; recorded P2 consistency gap. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
