@@ -72,8 +72,8 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - Date: 2026-12-06
 - Branch: `work/luxa-social-experience`
 - Last verified baseline before this handoff commit: `29e57c091c44624f0269e6f3f95fd7ac4e297314`
-- Latest verified branch head before this update: `d8ad39aa7e052c29f1ceebaa433916593992ef02`.
-- Handoff file blob before this update: `5c0f2917e79eab07ae077122b8eed5763de58ee8`.
+- Latest verified branch head before this update: `40c9a1ad6da2ff016706cc0feaa3b03f4eead83b`.
+- Handoff file blob before this update: `287773bd20c6acd30e2b5f0addc89bbb9f2e6bbe`.
 
 ### Current Task
 - Phase 0 — Project Audit.
@@ -167,6 +167,29 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 - Source access only. No migration was applied; no application, production data, secrets, or deployment was changed. Build, lint, backend tests, and browser QA remain not run because there is still no runnable checkout in this environment.
 
 - Test-source review: `t084_supported_multiplayer_only.mjs` verifies refusal of unsupported game rooms and successful Bus Complete room creation/join/listing, but does not exercise `lobby_score` XP idempotency or score authenticity. `t015_points.mjs` verifies the daily cap sequentially and treasure's once-per-day behavior, but has no concurrent cap test and predates game XP coverage. `t081_resource_control.mjs` provides useful PGlite coverage for owner/AAL2 controls, reservations, exact size matching, quota accounting, fail-closed behavior, and release of reservations. These tests were read, not executed in this environment.
+
+### Additional frontend, product-scope, and API review — 2026-12-06 (read-only; branch head `40c9a1ad6da2ff016706cc0feaa3b03f4eead83b`)
+- Revalidated branch separation: `work/luxa-social-experience` is at `40c9a1ad6da2ff016706cc0feaa3b03f4eead83b`. PR #1 remains open Draft, base `main` at `29e57c091c44624f0269e6f3f95fd7ac4e297314`, head `fix/social-account-profile-notifications-2026-12-05` at `0ae23e0996948c8a635333c352abf7bfbd66bf30`. Do not assume PR changes exist in the coordination branch.
+- Inspected the exact PR #1 changed-file list and patch. It contains notification top-bar access, feed request-generation/pagination guards, social-first navigation, a community/chat right-rail widget, and more formal Arabic landing copy. These changes are isolated in the partner PR and must not be copied/merged until a coordinated branch integration is approved.
+- On the coordination branch, signed-in Home already renders the feed, but desktop navigation still places Learn/Train in the first group, the mobile primary tabs include Learn, and the right rail prominently promotes the learning path. This conflicts with the approved social-first hierarchy; PR #1 contains a proposed correction, not yet part of this branch.
+- The coordination-branch Arabic landing copy still uses Egyptian colloquial phrasing (e.g. “اتعلم”, “مش مجرد موقع تعليم”, “عندك حساب؟”). The PR patch revises these strings toward Modern Standard Arabic. This is a localization/brand consistency issue, not a runtime defect.
+- Feed scope is currently text posts, polls, reposts, comments, reactions, and scheduling. The `Post` type and feed RPC client contain no media fields or upload path. The frontend tree has no Stories/Reels modules; the only inspected upload handlers are staff-only chat-image and private payment-receipt flows. Therefore image/video posts, Stories, and Reels remain feature work; do not present them as already implemented. Storage/RPC policies should still be checked before concluding no dormant backend capability exists.
+- CSS is layered in the order `tokens.css`, `base.css`, `components.css`, `rebrand.css`, then `design-system.css`; both latter files contain overlapping layout/component overrides. This creates a cascade/ownership maintenance risk and warrants consolidation after visual regression coverage exists, not a blind stylesheet rewrite.
+- Theme settings support dark/light/system and accessibility preferences, but the server-controlled accent currently allows gold, navy, green, and rose. The approved visual direction is black/gold; confirm whether non-gold accents are intentional product customization before simplifying the theme controls.
+- Pages proxy source confirms IP-ban lookup and selected rate-limit prechecks fail open on RPC/network errors. This is not by itself a bypass of the per-feature SQL authorization/rate limits; trace each protected RPC and its database-side limiter before classifying severity. Treat the proxy checks as best-effort defense-in-depth, not guaranteed enforcement.
+- Bot request admission is fail-closed when `bot_begin` fails, but the subsequent `bot_help_blocked` check catches errors and continues to the model. The system prompt still instructs the model not to answer during tests/challenges, but the explicit server-side block is fail-open under database/RPC failure. Recommend failing closed for this gate and adding tests for RPC failure; no change applied.
+- Sampled upload flows enforce incremental byte limits, MIME/signature checks, user authentication, reservation RPCs, and Storage RLS reservation checks. Runtime Supabase bucket configuration and real deployment behavior remain unverified.
+- No application, SQL, migration, RLS, production data, secret, or deployment changes were made. All findings are source-level only; build, lint, tests, browser QA, and live Supabase checks remain unrun.
+
+### Updated pending work
+- Finish table-by-table RLS/policy/grant review and SECURITY DEFINER authorization tracing across the complete final migration chain; the current sample is not exhaustive.
+- Trace the bot_help_blocked fail-open path and proxy fail-open controls to the final SQL functions and add targeted failure-mode tests in a later implementation phase.
+- Complete social-surface inventory: verify dormant backend media/story/reel support, and map the required end-to-end upload lifecycle before designing UI.
+- Review all main frontend routes and responsive states; identify a stable screenshot/visual regression workflow.
+- Reconcile PR #1's social-first UI changes with the coordination branch only after branch ownership and a safe integration plan are documented; do not merge or cherry-pick during Phase 0.
+- Review the allowed accent customization against the approved black/gold identity and record the decision before Phase 1 theme work.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Revalidated branch/PR separation; reviewed navigation, landing copy, feed scope, CSS cascade, upload handlers, proxy fail-open checks, and bot test-block behavior. Recorded feature gaps and source-level risks. Read-only; no app/DB changes. |
 
 ## 6. Assistant B — Other ChatGPT
 
