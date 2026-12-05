@@ -314,6 +314,14 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Verified branch inventory, work-branch docs-only diff, duplicate partner branch refs, unrelated legacy master history, no PR checks, and unprotected main. Read-only. |
 
+### Project documentation inventory — 2026-12-06 (read-only)
+- The current repository has only `docs/SHARED_AI_HANDOFF.md` under `docs/`. The canonical product documents expected for controlled implementation are not present as standalone maintained artifacts: `LUXA_MASTER_BLUEPRINT.md`, `LUXA_DESIGN_SYSTEM.md`, `LUXA_PAGE_MAP.md`, `LUXA_FEATURE_SPEC.md`, `LUXA_TASK_OWNERSHIP.md`, `LUXA_CHANGELOG.md`, `LUXA_QA_CHECKLIST.md`, and `LUXA_KNOWN_ISSUES.md`.
+- Historical status files (`BUILD-STATUS.md`, `BUILD-NOTES-VNEXT.md`, `FINAL-RELEASE-STATUS.md`, prior review reports, and the partner PR notes) contain useful evidence but overlap and disagree on current status. They are not a substitute for a current single-source product blueprint and acceptance register.
+- Create/normalize these documents after Phase 0, preserving existing history and linking to the evidence rather than deleting old reports. The master blueprint should define social-first product hierarchy; page map should list actual routes and planned routes separately; feature spec should distinguish shipped, partial, planned, and disabled; QA checklist should include exact automated/manual evidence.
+- No documentation other than the shared handoff was changed during this audit.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed the expected canonical product/UX/QA documents are absent from the repository; recorded the documentation foundation required after Phase 0. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
