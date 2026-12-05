@@ -728,6 +728,16 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found status_line/profile_extras/member_of_month can still expose data for closed profiles although public_profile/profile_posts hide them. P2 consistency gap. Read-only. |
 
+### Account-closure RPC contract and reauthentication — 2026-12-06 (read-only; P1)
+- `code/frontend/src/auth/pages/Data.tsx` requires the user to type `DELETE` and enter a password, then calls `api.deleteAccount(pw)`.
+- `code/frontend/src/auth/api.ts` sends `rpc('delete_my_account', { p_confirm: 'DELETE', password })`.
+- The final database function in migration 056 is `api.delete_my_account(p_confirm text)`; it accepts only the confirmation string, calls `app.rate_limit`, closes the account and deletes active sessions. It does not accept or verify the supplied password, check a recent `auth_time`, or require AAL2. The migration comment says password proof is handled by an API layer, but the Pages proxy only forwards the RPC and does not reauthenticate.
+- The extra `password` argument likely causes PostgREST function resolution to fail (PGRST202-style argument mismatch); this has not been executed against a live Supabase instance. Even if a client sends only `p_confirm`, the database function allows account closure without fresh password/MFA proof.
+- This is a **P1 account-security/functionality issue**. Define one explicit reauthentication contract: either verify the current password through Supabase Auth and pass a short-lived server-verifiable proof, or require a recent AAL2/auth_time claim. Do not send raw passwords to a generic RPC or log them. Align UI/API/SQL argument names and add tests for stale session, wrong password, valid reauth, direct RPC, and session revocation.
+- No account was closed, password was transmitted, or function changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found Data page sends a password argument not accepted by delete_my_account; DB closure lacks fresh-auth proof despite UI prompt. P1; live call not made. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
