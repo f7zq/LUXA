@@ -297,6 +297,14 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Identified five-minute browser-cache exposure risk for authenticated chat images; contrasted with receipt route's no-store policy. Source-only; no runtime reproduction or code change. |
 
+### CSS cascade inventory — 2026-12-06 (read-only)
+- A static selector inventory across the seven global stylesheets confirms repeated ownership beyond a simple token override. Examples include `.app-shell`, `.left-rail`, `.right-rail`, `.side-link`, `.rail-widget`, `.landing-page`, `.landing-hero`, `.card`, `.profile-hero`, `.profile-cover-art`, `.topbar`, `.page`, `.tabbar`, `.postbody`, `.cm`, and `.robotdock` appearing in more than one stylesheet.
+- The global import order is `tokens.css` → `base.css` → `components.css` → `rebrand.css` → `design-system.css` → `motion.css` → `print.css`; later definitions can override earlier ones based on specificity/order. The repeated selector inventory confirms the cascade-maintenance concern, but does not by itself prove a visible defect.
+- Keep `tokens.css` as the single design-token source. In a later UI phase, assign each component family one stylesheet owner, move responsive variants beside their component rules, and remove only demonstrably dead/duplicate declarations after screenshot regression coverage is available.
+- No CSS was edited and no visual browser test was run.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Expanded CSS audit from layering observation to concrete repeated selector ownership across global stylesheets. Static-only; no visual QA or CSS edits. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
