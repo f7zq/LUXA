@@ -455,6 +455,16 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found per-game leaderboard lacks the Kids Mode exclusion present in the general leaderboard and exposes display names for scored child accounts. Source-only; no live request. |
 
+### Public profile visibility for Kids Mode accounts — 2026-12-06 (read-only)
+- Migration 014 grants `api.public_profile(text)` to both `anon` and `authenticated`. The function selects any completed profile by username and does not filter `kids_mode`; it returns username, display name, avatar key, level, role, location fields when the member's hide-location switch is off, and learning counters (streak, mastered words, lessons, answers, correct answers and certificates).
+- The profile page calls this public RPC before loading other profile surfaces. Therefore a Kids Mode account is not hidden from the public profile endpoint, even though the child-protection design restricts public posting/following/chat and the team feature deliberately hides kids teams/rosters from non-members.
+- Combined with migration 105's per-game leaderboard exposing Kids Mode users' username/display name, this creates a discoverability path from an in-product game board to a public child profile. The profile endpoint itself is also callable anonymously if the username is known.
+- This is a **P1 child-privacy issue if Kids Mode is intended to prevent public identification of minors**. Product must decide whether child profiles should be private/non-enumerable and visible only to self/approved guardians or approved child-team members. At minimum, public profile output must not reveal child identity/location/progress without an explicit, reviewed child-safety policy. Preserve a safe self-profile view.
+- The public profile function is intentionally public for adult profiles, so do not revoke it globally or break adult profile pages; implement and test a child-specific visibility branch. Add anon and authenticated tests for under-15 profiles, hide-location true/false, and attempts to discover a child via game boards.
+- No profile function, role, policy, or user data was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found anon-accessible public_profile does not filter Kids Mode; combined with game leaderboard identity exposure this can reveal child profile identity and learning stats. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
