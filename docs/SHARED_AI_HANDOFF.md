@@ -376,6 +376,13 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found year-only age calculation can overstate age by up to almost one year, creating false negatives at the under-15 Kids Mode cutoff. Read-only. |
 
+### Social discovery / Explore route audit — 2026-12-06 (read-only)
+- The current route map has no dedicated `/explore` route or Explore page. The only `/search` route renders `library/Search.tsx`, whose own source describes one search across the dictionary, lessons and library; its result kinds are word, lesson, story, dialogue and article. It does not search people, posts, hashtags, communities, trending topics or social media.
+- The `community` route is the feed (with optional tag query), while `community/hub` and `community/online` are separate. This is not a replacement for an Instagram-style discovery surface. A true Explore surface remains feature development: discover people and communities, trending posts/topics, learning challenges, and eventually Reels/Stories once those content systems exist.
+- No route, search index, API, or component was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed the existing Search is educational content search, not social Explore; recorded missing social discovery surface. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
