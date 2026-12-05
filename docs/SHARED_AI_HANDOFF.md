@@ -834,6 +834,33 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Verified strict CSP and disabled camera/mic permissions; recorded the inline-style and future media-capture implications. Read-only. |
 
+### Corrections and verified execution results — 2026-12-06
+
+#### Kids Mode DM visibility correction
+- Correction to the earlier adult-to-child note: migration 059 explicitly makes `api.chat_rooms()` return an empty array for a Kids Mode account. Therefore a pending adult-created DM request does **not** appear in the child's room list. The adult can still create the pending thread and `app.notify()` still writes the recipient notification; the child cannot accept/decline through `api.dm_answer()` because the `dm_ans` scope is blocked for a child.
+- More importantly, `api.chat_list(room_id)` in migration 017 has no Kids Mode check. It relies on `app.room_ok()`, which checks membership and accepted room status but not `kids_mode`. `api.chat_send()` similarly blocks a child sender through the `chat` scope but does not reject an adult sender whose recipient is a Kids Mode account. If an accepted room exists when the account is switched to Kids Mode, a child who knows/retains that room ID can call `chat_list` directly and read messages; the adult can continue writing.
+- This confirms the required fix is not just hiding rooms: revoke/close accepted DM rooms on Kids Mode transition and enforce both participant states in `chat_list`, `chat_send`, and the room authorization helper. Pending requests to child accounts should be rejected at creation or routed to an approved guardian/contact flow, not left as an unresolvable notification.
+- No chat room, notification, message, or account was changed.
+
+#### Migration 158 seed dependency and backend test run
+- Isolated workflow run `47582903272` completed with backend tests failing: **34/85 test files passed; 51 failed**. The repeated failure is PostgreSQL FK error `23503`: `learn_path.requires='f10'` references a missing `app.learn_path(activity_id='f10')` while migration 158 is being applied.
+- The source data files `content/learn_path.json` and `content/learn_content.json` each contain 3,111 rows and include `f10`. However, `code/backend/tests/harness.mjs` creates an empty database and applies SQL migrations twice; it never loads either JSON seed file. `code/backend/apply-migrations.mjs` only applies SQL files. `code/DEPLOY-CHECKLIST.md` instructs applying migrations in order but does not document a pre-158 seed import.
+- Therefore the exact finding is a **fresh-database reproducibility/deployment dependency**: migration 158 assumes the Foundation seed has already been imported, but no automated/documented import step was found. The 34 passing tests do not prove the complete chain; the 51 failures are dominated by the same migration setup error. Do not claim migration 158 is intrinsically invalid on an already-seeded database; it fails on the empty migration-only harness and a clean deployment unless the seed is loaded first.
+- Required resolution: choose one authoritative, versioned seed process; ensure it runs after the relevant tables exist but before migration 158; make it idempotent; document it in the deployment checklist; and make the test harness reproduce the exact production order. Alternatively make migration 158 self-contained. Add a clean-database integration test that applies the documented setup from zero.
+- The original workflow placed SQL scan after `npm test`, so the scan was skipped on test failure. The audit workflow has now been split into independent frontend, backend-test and SQL-security jobs. The new run is pending; no SQL-scan result is claimed yet.
+
+#### Post-create moderation clarification
+- Migration 152's final `api.post_create()` **does** explicitly reject links from new members with `app.is_new_member(me) AND app.has_link(p_body)`; it also marks new-member/spam-signal posts as pending. Earlier wording that could imply this link check was absent on create is superseded.
+- The final function still omits `app.reject_banned(p_body)`, so banned-word filtering is missing from new post creation. It returns `app.post_json()`, which omits `pending`; `api.feed_list()` (migration 015) and `api.profile_posts()` (migration 153) do not filter `review_state='pending'`. Test `t074_spam_detection.mjs` expects a pending flag and hidden pending posts, so it is inconsistent with the final function/query behavior.
+- Post-edit still does not rerun spam/new-member link checks or reset moderation state. Preserve the distinction: create blocks new-member links; edit does not.
+
+#### Backend test result summary
+- Failed test files in run `47582903272`: `t025_medals`, and `t031` through `t085` except `t026`–`t030`. The failure pattern is consistent with each affected test applying the full migration chain against an unseeded test DB; confirm individual root causes after fixing the seed fixture.
+- Frontend baseline run on the same branch (only docs/workflow differ from main): `npm ci` passed; architecture, translation parity and UI-contract checks passed; ESLint failed with 10 errors and 0 warnings. PR #1 had 11 errors; it adds one further `Layout.tsx` diagnostic. TypeScript and Vite build were not reached.
+- No live Supabase database, staging deployment, production data, Storage policy, or browser visual test was used.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Corrected Kids Mode DM behavior; documented direct chat_list bypass for accepted rooms; verified 34/85 backend tests pass due missing Foundation seed in migration-only harness; found deploy checklist omits pre-158 seed import; split SQL scan into independent CI job; clarified post_create new-member link check vs missing banned-word check. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
