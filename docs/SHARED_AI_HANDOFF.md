@@ -72,7 +72,8 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - Date: 2026-12-06
 - Branch: `work/luxa-social-experience`
 - Last verified baseline before this handoff commit: `29e57c091c44624f0269e6f3f95fd7ac4e297314`
-- Handoff file commit: `21572f05a62d9027086caf49b2d2f67885870875`.
+- Latest verified branch head before this update: `d8ad39aa7e052c29f1ceebaa433916593992ef02`.
+- Handoff file blob before this update: `5c0f2917e79eab07ae077122b8eed5763de58ee8`.
 
 ### Current Task
 - Phase 0 — Project Audit.
@@ -111,16 +112,24 @@ Do not deliver decorative or fake UI that is presented as a working feature.
   - Sampled upload endpoints include private chat-image and payment-receipt routes with server-side size/signature checks and resource reservations. A general feed-post image/video upload route was not found in the inspected `functions/api` route list; verify all related RPCs and storage policies before concluding the feature is absent.
   - Migration 161 explicitly leaves the 90-day plan unpublished until all 90 days are mapped and validated. Migration 162 enforces Bus Complete as the only supported room engine. Migration 163 adds owner-scoped scheduled-post listing/cancellation.
   - Sampled security migrations 002, 040, 125, and 138 show RLS enablement, default privilege revocations, staff AAL2 checks, and a storage receipt-read helper. This is not yet proof that every table, policy, and SECURITY DEFINER function across 163 migrations is safe.
+- Read migrations 161–163 in full (read-only):
+  - Migration 161's daily assessment uses an 80% pass threshold and server-side session scoring. Publication is gated on 90 mapped days, assessment material, and prerequisite mapping. The actual production curriculum remains unpublished until owner configuration; no publication or DB action was attempted.
+  - Migration 162 blocks room creation/join/start/score for games other than Bus Complete. A review concern remains in `api.lobby_score`: each accepted score submission calls `app.award_xp`, while the member score is only updated with `greatest(score,p_score)`. Verify whether downstream XP deduplication/limits prevent repeated submissions from farming XP; do not label this exploitable until the called XP implementation and transaction behavior are traced.
+  - Migration 163 limits scheduled-post listing to the authenticated author's future posts and cancellation to the author's own future post. Cancellation deletes the scheduled post row; verify dependent poll/media cleanup and audit expectations in the relevant constraints/triggers before treating this as a safe lifecycle.
+- Read the backend test runner and confirmed it discovers numbered test files and executes them sequentially with Node; execution itself remains pending.
+- Read `code/frontend/check.sh`: it runs architecture, translation, UI-contract, lint, and build checks sequentially with fail-fast behavior.
+- Reconfirmed `src/storage.ts` catches storage failures but persists session JSON through `localStorage`; `auth/api.ts` refreshes tokens and sends bearer tokens through same-origin API calls. This is an exposure/design concern requiring XSS/CSP review, not a demonstrated exploit.
 - No application code, database, migration, or RLS policy has been changed.
 
 ### Pending Work
 - Continue reviewing API handlers and server-side authorization in detail.
-- Complete the full migration/RLS review; the sampled migrations below are preliminary, not a complete policy audit.
+- Complete the full migration/RLS review, including every SECURITY DEFINER function, grants, and storage policies; sampled/selected migrations are not a complete audit.
 - Review frontend pages and shared components for UX and design issues.
 - Obtain a runnable checkout/environment to execute the declared checks and backend tests.
 - Perform browser-based visual QA if a usable running environment is available.
 - Identify safe Phase 1 files and shared-file conflict risks.
 - Deliver the final Phase 0 report.
+- User has explicitly asked to build LUXA; Phase 1 implementation remains gated until Phase 0 is closed with the required audit/QA evidence and the user approves phase advancement.
 
 ### Build and Test Results
 - Repository inventory: completed.
@@ -237,4 +246,4 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 | Date | Author | Branch | Commit SHA | Update |
 |---|---|---|---|---|
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | `21572f05a62d9027086caf49b2d2f67885870875` | Created and verified `docs/SHARED_AI_HANDOFF.md`. Phase 0 remains in progress; no application code or database changes. |
-| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extended the Phase 0 audit notes with frontend/backend check scripts, token-storage flow, proxy behavior, sampled upload routes, and preliminary migration findings. No application code or database changes. |
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extended Phase 0 source review: read migrations 161–163, backend test runner, frontend check script, and auth storage/client code; recorded XP-submission and scheduled-post lifecycle review items. No application code or database changes. |
