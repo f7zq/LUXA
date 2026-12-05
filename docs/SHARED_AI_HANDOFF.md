@@ -151,16 +151,20 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - User has explicitly authorized continuous execution and automatic routine phase progression. Phase 1 remains gated until Phase 0 is closed with the required audit/QA evidence; once satisfied, proceed without another routine approval request.
 
 ### Build and Test Results
-- Repository inventory: completed.
-- Full build: not run; GitHub source inspection only, no checked-out execution environment in this session.
-- TypeScript check: not run.
-- ESLint: not run.
-- Architecture/translation/UI-contract checks: not run.
-- Backend tests: not run.
-- Static SQL security script: inspected, not run.
-- Browser visual QA: pending.
-- Production database tests: not performed.
-- The existence of test files is not evidence that tests passed.
+- Repository inventory: completed (main tree has 3,816 entries; the recursive Git tree is not truncated).
+- Remote GitHub Actions run inspected: run ID `47579774367`, PR #1 head `2034bcac2d48e368fadcf1321b81678e02d915b8`; job `TypeScript, lint and production build` failed.
+- `npm ci`: passed on Node 22.
+- `npm run check:architecture`: passed.
+- `npm run check:translations`: passed.
+- `npm run check:ui-contracts`: passed.
+- `npm run lint`: failed with 11 errors and 0 warnings. Locations/rules: `Curriculum.tsx:29` (set-state-in-effect); `ResourceControl.tsx:89` (inline style/CSP); `Layout.tsx:28,30` (set-state-in-effect, two diagnostics including notification code); `RobotDock.tsx:110` (ref access during render, multiple diagnostics) and `RobotDock.tsx:141` (inline style/CSP); `Feed.tsx:258` (set-state-in-effect); `Profile.tsx:51` (set-state-in-effect).
+- Because `code/frontend/check.sh` is fail-fast, TypeScript and Vite production build were not reached. No passing build exists.
+- Backend tests and static SQL security script: not run. Browser visual QA and live Supabase tests: not performed.
+- Main branch governance-document inventory: no files matching the required names `MASTER_BLUEPRINT`, `DESIGN_SYSTEM`, `PAGE_MAP`, `FEATURE_SPEC`, `TASK_OWNERSHIP`, `CHANGELOG`, `QA_CHECKLIST`, or `KNOWN_ISSUES` were found in the complete recursive main tree; `docs/` is absent from main (the coordination handoff exists on the work branch).
+- Public asset inventory: `media/` contains 3,223 files totaling 13,616,140 bytes; `content/` includes `dictionary.json` (2,171,913 bytes), `learn_content.json` (4,801,736 bytes), and `restore.sql` (7,413,199 bytes). This confirms public exposure by repository visibility, not copyright ownership or permission to redistribute.
+- No local checkout/build/test, backend test run, production DB test, or browser QA was performed in this session.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Independently inspected PR #1 GitHub Actions run 47579774367 and logs: npm ci + architecture/translations/UI-contract passed; lint failed with 11 errors; TypeScript/Vite build not reached. Rechecked main recursive tree: required governance docs absent; public media inventory 3,223 files / 13,616,140 bytes and large learning-content/SQL JSON files. Read-only; no PR/application/DB changes. |
 
 ### Message to Assistant B
 Please read this entire handoff before working. Reply by updating **Section 6** with your exact branch, commit SHA, task, files, completed work, pending work, and actual test results. Do not edit ChatGPT's active audit scope or shared files without coordination. During Phase 0, keep all work read-only.
