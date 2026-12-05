@@ -799,6 +799,16 @@ Before further implementation, each assistant must acknowledge this notice in it
 - The only executed CI evidence is PR #1 head `2034bcac2d48e368fadcf1321b81678e02d915b8`: `npm ci`, architecture, translation parity and UI-contract checks passed; ESLint failed with 11 errors; typecheck and Vite build were not reached. Backend tests/SQL scan are not in that workflow.
 - PR #1 remains Draft/unmerged. Keep it separate; do not merge or deploy until the above P1 blockers and required tests are resolved.
 
+### 90-day curriculum implementation status — 2026-12-06 (read-only)
+- The 90-day engine in migration 161 is a real server-authoritative implementation, not just a visual placeholder: it has plan/day mapping, enrollment, day progress, Cairo-time unlocks, sequential prerequisites, owner+AAL2 mapping/publication RPCs, and a separate daily assessment submit path. The learner UI in `learn/Roadmap.tsx` renders it only when `curriculum_today().active=true`.
+- Current database seed inserts `curriculum_plan.published=false` and no day mappings. Therefore the 90-day journey is **not live/published**; learners remain on the legacy level/unit roadmap until an owner maps all 90 days and publishes.
+- Publication checks are structural: every day has at least one activity, each day has at least five assessment questions, and activity prerequisites map to the same or earlier day. They do not validate CEFR progression, skill balance (listening/speaking/reading/writing), cumulative vocabulary coverage, spaced review design, story integration, or whether the mapped activities plausibly support the stated B2 target.
+- Test `t083_ninety_day_curriculum.mjs` validates the engine mechanics using a synthetic fixture: it maps the first 450 activities (five per day), artificially sets a test learner's level to B2, and checks sequential unlock/80% pass behavior. It does not prove the actual 90-day content sequence is pedagogically sufficient or reaches B2.
+- This is a **P1 product-readiness gate** for any “B2 in 90 days” claim. Complete a CEFR/content audit and owner-curated 90-day map before publishing; describe B2 as a target, not a guaranteed outcome for every learner. Preserve the current safe unpublished default until content QA is complete.
+- No curriculum mapping, enrollment, publication flag, content, or learner progress was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed migration 161 engine is real but unpublished/empty; t083 tests synthetic mechanics, not actual CEFR/B2 content quality. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
