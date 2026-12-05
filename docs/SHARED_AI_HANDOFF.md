@@ -200,6 +200,28 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Revalidated branch/PR separation; reviewed navigation, landing copy, feed scope, CSS cascade, upload handlers, proxy fail-open checks, and bot test-block behavior. Recorded feature gaps and source-level risks. Read-only; no app/DB changes. |
 
+### Security-test coverage review — 2026-12-06 (read-only; current head `367d858401d6210c65c9de11dde54d1b24642684`)
+- Read backend tests `t002`, `t003`, `t031`, `t035`, `t061`, `t081`, `t084`, `t085`, `t008`, and `t053`. Source coverage includes own-session boundaries, role/AAL2 checks, recovery-code reuse/guess limits, account export/deletion, API execution grants, app-table RLS enablement/direct-grant denial, admin-function authorization, upload reservation helpers, supported multiplayer engine selection, scheduled-post author privacy, and bot daily quota/masking/usage flows.
+- `t031_anon_surface.mjs` explicitly says the PGlite harness has no Supabase `storage` schema and skips migration `006b_storage_receipts.sql`; its app-table RLS sweep does not prove Storage bucket policy correctness.
+- `t081_resource_control.mjs` creates a simplified `storage.objects` table but does not enable RLS on it. It calls `api.resource_storage_may_upload` directly to test reservation/path/size decisions. It does not execute actual Supabase Storage RLS policy evaluation, bucket configuration, or object upload/download behavior. Therefore the broad `chat_images_read` policy from migration 137 is not caught by the current test harness.
+- `t035_staff_surface.mjs` and `t061_admin_guard.mjs` provide broad admin role/AAL2 checks, including moderator-versus-owner separation. These are valuable source tests but were not executed in this environment.
+- `t084_supported_multiplayer_only.mjs` verifies unsupported game-room refusal and Bus Complete room create/join/list. It does not test score authenticity, duplicate XP reward idempotency, or concurrent XP-cap behavior.
+- `t085_scheduled_post_management.mjs` verifies owner-only future scheduled-post listing/cancellation and anonymous denial. It does not verify compensating cleanup for a scheduled post's dependent objects or upload failure paths.
+- `t008_bot.mjs` and `t053_bot_families.mjs` cover database-side quotas, masking, role/AAL2 settings, no-answer behavior, and usage accounting. They do not test the edge-function `bot_help_blocked` RPC failing; the handler currently catches that failure and continues to the model.
+- The SQL static checker only validates dollar-quote balance and `SET search_path=''` for detected SECURITY DEFINER functions. It does not prove that each function checks the correct actor/role, validates ownership, or that every RLS policy and grant is correct.
+- These tests were read only; none were executed. PGlite is an in-memory PostgreSQL-compatible harness with mocked `auth`, `cron`, and `net` behavior, not a live Supabase integration environment.
+
+### Updated verification matrix
+- Source review: expanded across shared frontend shell, feed API, proxy handlers, bot edge function, resource controls, selected security migrations, and selected security tests.
+- Backend security tests: source-reviewed selected files; execution pending.
+- Storage RLS: helper logic source-reviewed; actual policy enforcement is not represented by current PGlite tests.
+- Bot test/challenge block: SQL function and edge-function path source-reviewed; RPC failure behavior lacks a test.
+- Live Supabase staging: not available/not performed.
+- Browser visual/responsive QA: not performed.
+- Build, TypeScript, lint, architecture, translation, UI-contract, backend tests, and SQL checker: not run.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Reviewed security-test coverage and harness limitations; confirmed no test currently exercises actual Storage RLS policy evaluation or bot-help-gate RPC failure. Source-only; no app/DB changes. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
