@@ -717,6 +717,17 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed receipt objects are purged only after owner first view plus configured days; never-viewed receipts persist and no scheduled sweep exists. P2, latent while payments disabled. |
 
+### Closed-account residual profile RPCs — 2026-12-06 (read-only; P2)
+- Positive control: the final `api.public_profile()` in migration 155 does filter `app.is_closed(id)` and banned accounts, and migration 153's `profile_social_stats()` / `profile_posts()` also filter closed profiles.
+- However, separate read RPCs do not apply the same closed-account predicate:
+  - `api.status_line(username)` in migration 094 returns the status line for any completed profile.
+  - `api.profile_extras(username)` in migration 096 returns status line, interests, titles, medals, badges, member-of-month and daily goal for any completed profile.
+  - `api.member_of_month()` returns `app.display_of(user_id)` for the selected row without checking whether that account is closed.
+- These functions are not all anonymously executable, but authenticated users can still query residual profile data after an account is closed, even though the primary public profile says “not found”. This is a **P2 account-closure privacy inconsistency**. Reuse one `app.profile_is_public(user_id)` predicate across all public/profile read RPCs and test closed-account denial for every endpoint.
+- No account, profile data, or function was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found status_line/profile_extras/member_of_month can still expose data for closed profiles although public_profile/profile_posts hide them. P2 consistency gap. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
