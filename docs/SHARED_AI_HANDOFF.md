@@ -383,6 +383,15 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed the existing Search is educational content search, not social Explore; recorded missing social discovery surface. Read-only. |
 
+### Clarification: existing text success stories vs social Stories — 2026-12-06
+- Correction to the earlier shorthand “no Stories modules”: `community/Hub.tsx` does contain a `stories` tab and `api.addStory(title, body)` flow for written member success stories (minimum title/body lengths and moderation workflow). The educational library/search also has story content.
+- What is absent is the Instagram-style ephemeral/media Stories product: no photo/video story capture/upload, story viewer/ring, expiry/visibility lifecycle, replies/reactions or story-specific moderation/storage flow was found. Reels/video posts are also absent. Do not say LUXA has no stories at all; say it has written success stories but not ephemeral social-media Stories.
+- The partner PR's English landing-page use of the word “stories” may accurately refer to written success stories; treat it as ambiguous copy, not a confirmed false claim. If it intends Instagram-style media Stories, the wording overstates current capability.
+- The Community Hub already has real question-of-the-day, discussion, interest clubs, suggestions, written success stories and member-of-the-month surfaces. Preserve these existing features; social-first work should integrate and improve them rather than rebuild them.
+- No UI, content or route was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Corrected the feature inventory: written success stories exist in Community Hub, while ephemeral media Stories/Reels remain unimplemented. Preserved existing Hub feature scope. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
