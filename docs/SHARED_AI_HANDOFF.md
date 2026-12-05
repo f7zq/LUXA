@@ -587,6 +587,17 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found onboarding defaults hide_location=false while public_profile returns country/governorate when not hidden; recorded P1 privacy-by-default and child location exposure. Read-only. |
 
+### Server-side Kids package lock enforcement gap — 2026-12-06 (read-only; P1)
+- Migration 046 describes a whole-site Kids Mode lock: a new under-15 account should receive only the lock-information page until an under-18 package is active. `app.kids_locked(user)` is used by `api.me()` and `api.kids_lock_info()` to report this state.
+- The shared write gate `app.require_active()` in migration 012 checks only `user_standing.banned_at` and `suspended_until`; it does not call `app.kids_locked()`. Migration 059's `app.rate_limit()` calls `require_active()` and blocks kids only when the scope is one of the ten entries in `kids_public_voice_scopes()`.
+- Many other authenticated RPCs use scopes outside that list and do not call `app.kids_locked()` directly. Confirmed examples include `api.profile_update('profile_update')`, `api.set_status_line('status_line')`, `api.story_add('story_add')`, `api.suggestion_add('suggestion_add')`, and `api.team_create('team_create')`. These functions can still pass the common rate-limit/active-account gate while the account has no active kids package. The UI lock alone is not an authorization boundary.
+- This is a **P1 access-control issue**: the owner-approved package lock can be bypassed by direct RPC calls for actions that are not in the fixed kids public-voice scope list. The location/profile/story findings above are concrete consequences; other gated features should be inventoried too.
+- Test `t041_kids_lock.mjs` verifies that `api.me()` reports locked state and that package assignment/lapse toggles it, but it does not attempt any feature RPC while locked. Test `t042` verifies owner approval/cancel but also does not test the deny-by-default behavior of the locked account.
+- Recommended fix: enforce `app.require_unlocked()` (or an explicit capability check) inside every protected API function, with a small allowlist for `api.me` and `api.kids_lock_info`. Do not rely on UI route guards or a list of rate-limit scope strings. Add an inventory test that calls every non-allowlisted feature RPC as a locked child and asserts denial, then verifies the same action succeeds after owner package activation.
+- No package, profile, API function, or migration was changed; no direct RPC exploit was executed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found the whole-site Kids package lock is only surfaced in api.me/UI and is not enforced by require_active; out-of-list RPCs can bypass it. t041/t042 do not test protected RPC denial. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
