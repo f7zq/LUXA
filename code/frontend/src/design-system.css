@@ -95,3 +95,52 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .landing-page { padding-inline: 10px; }
   .profile-stat-row span { font-size: 8px; }
 }
+
+
+/* Consolidated account entry and reliable top-level notification access. */
+.top-notifications {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid var(--line-soft);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text-2);
+  text-decoration: none;
+}
+.top-notifications:hover, .top-notifications:focus-visible {
+  border-color: var(--gold-line);
+  background: var(--gold-soft);
+  color: var(--accent-text);
+}
+.top-notifications svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.notification-count {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-end: -6px;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding-inline: 4px;
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  background: #b83d36;
+  color: white;
+  font: 800 10px/1 var(--font-en);
+}
+.profile-edit-form { width: 100%; max-width: 680px; }
+.profile-edit-form label { min-width: 0; }
+.profile-edit-form .input { width: 100%; min-width: 0; }
+.profile-primary-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-section, .profile-post, .profile-about-grid > div { min-width: 0; }
+.profile-post-body, .profile-about-text, .postbody { overflow-wrap: anywhere; white-space: pre-wrap; }
+@media (max-width: 560px) {
+  .top-notifications { width: 36px; height: 36px; flex-basis: 36px; border-radius: 11px; }
+  .profile-primary-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-primary-actions .btn { min-width: 0; white-space: normal; }
+  .profile-edit-form > .row { flex-wrap: wrap; }
+}
