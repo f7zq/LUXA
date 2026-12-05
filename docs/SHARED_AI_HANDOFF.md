@@ -359,6 +359,15 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Cross-checked migrations 047/062/059 against legal copy: implementation treats under-15 as Kids Mode, birth year is immutable after onboarding but self-declared, and owner approval is not parental consent. Read-only. |
 
+### RLS test assertion scope clarification — 2026-12-06 (read-only)
+- `t031_anon_surface.mjs` describes its app-table sweep as proving neither anon nor authenticated has direct table access, but the actual assertion calls `has_table_privilege(role, table, 'select')` only. It does not explicitly test INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, or sequence privileges.
+- The test checks `relrowsecurity` for each current `app` table, but does not enumerate `pg_policies`, verify policy roles/commands/USING/WITH CHECK predicates, check FORCE RLS, or prove the intended row-level behavior for each table. It also excludes Supabase Storage and does not validate default privileges for future tables/functions.
+- Migration 002's broad `REVOKE ALL ON ALL TABLES IN SCHEMA app FROM anon, authenticated` is a strong baseline, and later migrations may add targeted grants; however, the test should assert all effective privileges after the full migration chain rather than relying on comments or one SELECT privilege.
+- Add a comprehensive privilege matrix test using `has_table_privilege` for all relevant table privileges and `has_sequence_privilege` for sequences; enumerate policies and assert expected roles/commands/predicates or add representative behavior tests for each sensitive table family. Keep Storage policy tests in a real Supabase staging suite.
+- This clarifies a test coverage gap; no database grant, RLS policy, or test file was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Clarified that t031 checks app-table SELECT privileges only and does not verify all table/sequence privileges or policy predicates. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
