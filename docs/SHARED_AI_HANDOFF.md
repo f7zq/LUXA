@@ -679,6 +679,16 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found bot exam/challenge gate is outside bot_begin, cached answers bypass it, direct RPC bypasses Pages Function, and gateway fails open if gate RPC errors. Read-only. |
 
+### More direct-RPC examples of the Kids package lock bypass — 2026-12-06
+- Additional confirmed examples beyond profile/story writers:
+  - `api.bot_begin()` uses `app.rate_limit('bot_begin',20)` and does not call `app.kids_locked()`; `bot_begin` is granted to authenticated users. A locked child can request cached bot answers or reserve a model turn directly, bypassing the UI lock.
+  - `app.game_access_allowed(user,game)` in migration 160 checks only free/premium/disabled game mode and premium entitlement; it does not check `app.kids_locked()`. The final `api.game_list()` and `api.game_score()` use this helper, and `game_score` uses a non-kids-blocked rate-limit scope. A locked child can therefore reach free-game APIs and submit scores directly.
+  - `api.team_create()` and other team/community RPCs also use non-kids-blocked scopes and lack an explicit package-lock check.
+- This confirms the lock gap is not limited to profile/privacy actions: it can expose AI, games/XP and social/community functionality to an account that the server reports as locked. The lock must be checked centrally before all feature operations, not only at page routing or selected write scopes.
+- No bot turn, game score, XP row, team, or package state was changed; no direct RPC was executed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Expanded Kids lock bypass evidence to bot_begin, free game_list/game_score and team creation; these APIs do not check kids_locked. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
