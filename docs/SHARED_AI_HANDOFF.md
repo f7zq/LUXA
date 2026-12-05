@@ -738,6 +738,17 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found Data page sends a password argument not accepted by delete_my_account; DB closure lacks fresh-auth proof despite UI prompt. P1; live call not made. |
 
+### Adult-to-child follow and DM directionality — 2026-12-06 (read-only; P1)
+- Migration 155's final `api.follow_set()` calls `app.rate_limit('follow')`, which blocks a Kids Mode caller, but it does not reject a target profile where `kids_mode=true`. An adult account can follow a child profile and generate a follow notification.
+- Migration 017's `api.dm_request()` similarly blocks a child caller via `app.rate_limit('dm_req')` but does not reject a child target. An adult can create a pending DM thread with a child and generate a DM notification.
+- `api.chat_rooms()` returns pending threads to both participants. `api.dm_answer()` uses the Kids Mode-blocked `dm_ans` scope, so the child cannot accept or decline the incoming request through the API. This leaves an adult-initiated request visible without a child-controlled resolution path.
+- The existing accepted-room path is also not target-safe: `app.room_ok()` checks only thread membership/status, and `api.chat_send()` checks the sender's `chat` scope but does not reject sending to a Kids Mode participant. If an accepted DM room exists when an account is switched to Kids Mode, the adult participant can continue sending messages.
+- The chat block is not a complete substitute: `api.chat_send()` does not check `app.chat_blocks`; the message-list query hides blocked authors from the blocker, but the sender can still send and trigger notifications in an existing accepted room. The current block is therefore closer to message filtering/new-request prevention than a complete two-way block.
+- This is a **P1 child-safety issue**. Apply symmetric target-and-caller checks: do not allow adult follow, DM request, accepted DM messaging, or notifications to a Kids Mode account unless a reviewed guardian/approved-contacts model explicitly permits it. When Kids Mode is enabled, close/revoke existing DM threads. Add tests for adult→child and child→adult directions, existing accepted rooms, pending requests, block behavior, and notification suppression.
+- No follow, DM thread, message, block record, or profile was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found adult accounts can follow/DM-request Kids Mode accounts; pending requests cannot be resolved by child, and existing accepted rooms do not block adult sends to a child. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
