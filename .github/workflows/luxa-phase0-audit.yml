@@ -1,0 +1,62 @@
+name: LUXA Phase 0 Audit
+
+on:
+  push:
+    branches:
+      - work/luxa-social-experience
+
+permissions:
+  contents: read
+
+concurrency:
+  group: luxa-phase0-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: code/frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: code/frontend
+        run: npm ci
+
+      - name: Run frontend checks
+        working-directory: code/frontend
+        run: npm run check
+
+  backend:
+    name: Backend migration tests and SQL scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install backend test dependency without generating a lockfile
+        working-directory: code/backend
+        run: npm install --no-save --no-package-lock --ignore-scripts @electric-sql/pglite@0.6.1
+
+      - name: Run complete backend migration test suite
+        working-directory: code/backend
+        run: npm test
+
+      - name: Run static SQL security scan
+        working-directory: code/backend
+        run: npm run check:security
