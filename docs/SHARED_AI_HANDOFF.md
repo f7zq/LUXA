@@ -479,6 +479,21 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found Kids Mode bypasses in success-story, suggestion and profile-update RPCs because later write scopes are absent from the ten-scope guard; profile update can unhide child location. Also found incomplete public-profile visibility filtering and missing tests. Read-only. |
 
+### Kids Mode public-surface coverage matrix — 2026-12-06
+| Surface | Current source behavior | Assessment |
+|---|---|---|
+| General XP leaderboard | Explicitly filters `kids_mode=false` | Positive control |
+| Online-now list | Excludes kids from returned users and from the current user's eligibility | Positive control |
+| Team list / team roster | Kids see only approved kids teams; adults do not receive kids team rosters | Positive control |
+| Chat, DMs, feed posts, comments, reactions, votes, follows | Guarded only when their `app.rate_limit` scope is in the ten-item Kids Mode scope list | Positive for the original ten scopes; fragile for new RPCs |
+| Per-game leaderboard | No `kids_mode` filter; returns `app.display_of(user_id)` | P1 identity exposure |
+| Public profile | Anon + authenticated; no `kids_mode` filter; returns identity and learning counters | P1 if Kids Mode is meant to prevent public identification |
+| Profile edit | `profile_update` scope is not blocked; accepts public bio and `hide_location=false` | P1: can expose child location/bio |
+| Written success stories | `story_add` scope is not blocked; approved stories show author | P1/P2 public-voice bypass |
+| Suggestions | `suggestion_add` scope is not blocked; list shows author/body to authenticated users | P2 public-voice/identity exposure |
+| Profile extras / connections / member of month | No consistent Kids Mode visibility filter; member-of-month can be owner-selected | P2; review each display contract |
+- Treat the first three rows as existing controls to preserve. Replace the fragile scope-list convention with a shared authorization helper and an automated inventory test for every new public identity/content write and read surface.
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
