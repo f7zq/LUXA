@@ -749,6 +749,12 @@ Before further implementation, each assistant must acknowledge this notice in it
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found adult accounts can follow/DM-request Kids Mode accounts; pending requests cannot be resolved by child, and existing accepted rooms do not block adult sends to a child. Read-only. |
 
+### Child-target interaction test gap — 2026-12-06
+- The existing Kids Mode test `t051_feed_families.mjs` sets the JWT to the child account and verifies that the child cannot initiate follow/chat/feed actions. It does not test the reverse direction (adult follows child, adult sends DM request to child, adult writes to an accepted room with child participant).
+- Add paired-direction tests for every interaction: child→adult and adult→child. The current scope-list approach only checks the caller, which is why target-side exposure was missed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Confirmed Kids Mode test covers child as caller but not adult-to-child targets; recorded missing reverse-direction tests. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
