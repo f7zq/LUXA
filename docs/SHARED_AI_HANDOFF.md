@@ -420,6 +420,16 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found expired-data/account purge is only exposed as a manual owner/admin RPC; no scheduled call exists in inspected DB cron or mailer worker. Recorded P1 mismatch with 30-day deletion promise. Read-only. |
 
+### Correction: account-closure purge has a conditional daily cron — 2026-12-06
+- Correction to the immediately preceding retention note: migration 051 does schedule `app.purge_due_closures()` daily at 03:15 UTC under job name `luxa_purge_closed`, after attempting `CREATE EXTENSION IF NOT EXISTS pg_cron`. The DO block catches failures; if `pg_cron` is unavailable, the job is not created and the owner panel is expected to show the backlog.
+- Therefore it was incorrect to state categorically that account closure has no scheduled purge. The 30-day account-erasure mechanism is implemented conditionally. The live database's `pg_extension` and `cron.job` state were not inspected, so confirm the job exists and monitor its last successful run in staging/production before relying on the promise.
+- The separate `app.purge_expired()` function in migration 116 is not invoked by `luxa_purge_closed`; it is exposed through the owner/admin `api.admin_purge_expired()` RPC. This handles moderation archive and other retention rows. No automatic schedule for that broader sweep was found, so those records may exceed their configured retention until the owner/admin runs it. Keep this as a P2 retention-operations gap.
+- The chat-specific `app.chat_sweep()` remains demand-driven by chat-list requests and is not called by either purge function.
+- The privacy notice's self-service restore wording remains inaccurate: migration 051's `api.admin_restore_account(uuid)` is owner-only. The account closure reauthentication gap remains P1 and is separate from purge scheduling.
+- This correction supersedes the prior claim that account purge is wholly manual. No cron job, database extension, account row, or retention setting was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Corrected retention audit after finding migration 051's conditional daily pg_cron job for closed accounts; retained separate P2 concern for unscheduled broader purge and demand-driven chat sweep. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
