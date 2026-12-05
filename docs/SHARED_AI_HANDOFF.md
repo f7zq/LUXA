@@ -465,6 +465,20 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found anon-accessible public_profile does not filter Kids Mode; combined with game leaderboard identity exposure this can reveal child profile identity and learning stats. Read-only. |
 
+### Kids Mode write-scope bypasses — 2026-12-06 (read-only; P1)
+- Migration 059 enforces Kids Mode by adding exactly ten scopes to `app.kids_public_voice_scopes()`: `post`, `post_edit`, `comment`, `react`, `vote`, `follow`, `chat`, `chat_edit`, `dm_req`, and `dm_ans`. `app.rate_limit()` blocks Kids Mode users only when the caller uses one of those exact scope strings.
+- Later migration 096 adds public-content writers that call `app.rate_limit()` with new, unlisted scopes:
+  - `api.story_add()` uses `story_add` and creates a written success story whose author identity is returned by `api.stories_list()`.
+  - `api.suggestion_add()` uses `suggestion_add`; `api.suggestions_list()` returns the suggestion body and `app.display_of(author)` to all authenticated members.
+  These are not in the ten-scope Kids Mode block list, and neither function has a separate `kids_mode` check. A Kids Mode account can therefore publish content through these surfaces despite the public-posting restriction.
+- Migration 155 adds `api.profile_update()`, which uses `app.rate_limit('profile_update',12)` (also not in the Kids Mode list) and accepts a public bio plus `p_hide_location=false`. The UI exposes the bio/location switch on the member's own profile without a Kids Mode restriction. Migration 155's public profile endpoint returns country/governorate whenever `hide_location=false`. A child can therefore publish a bio and deliberately reveal their saved country/governorate through the public profile.
+- `api.public_profile()` is granted to anon and authenticated and does not filter Kids Mode; `api.profile_extras()` and `api.profile_connections()` also do not apply a Kids Mode visibility filter. `api.member_of_month()` can display a selected child's identity if the owner chooses one. `api.game_board()` independently exposes Kids Mode game participants. Positive controls: `api.online_now()` excludes kids on both sides, `api.teams_list()` hides kids teams from adults and gives kids no public team list, and the general XP leaderboard filters `kids_mode=false`.
+- Test `t051_feed_families.mjs` verifies the ten fixed scopes and confirms the original feed/chat writes are blocked, but it does not test later `story_add`, `suggestion_add`, or `profile_update` paths. The migration 059 comment that future writers are covered is therefore not true for new scopes unless the list/test is updated.
+- This is a **P1 child-safety/privacy issue**. Fix should be structural, not another fragile string list: a shared server-side `app.require_non_kids_public_voice()`/capability check used by every public content/profile write, plus a child-specific profile privacy policy that keeps location hidden and prevents public bio/story/suggestion exposure. Add an inventory test that discovers every public user-content write RPC and requires an explicit Kids Mode policy. Preserve safe read/learning access and abuse-report/block functionality.
+- No child profile, location, public content, migration, or API function was changed. No live exploit was attempted.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Found Kids Mode bypasses in success-story, suggestion and profile-update RPCs because later write scopes are absent from the ten-scope guard; profile update can unhide child location. Also found incomplete public-profile visibility filtering and missing tests. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
