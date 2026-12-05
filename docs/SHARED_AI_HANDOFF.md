@@ -289,6 +289,14 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Identified missing server-enforced reauthentication for account closure: UI collects password but RPC signature does not accept/verify it; a valid session can call closure with confirmation only. Recorded P1 and test gap. Read-only. |
 
+### Authenticated chat-image HTTP cache review — 2026-12-06 (read-only)
+- The Pages GET handler `code/frontend/functions/api/chat-image.ts` authorizes each request through `api.chat_image_open`, but its successful image response sets `Cache-Control: private, max-age=300` and does not set `Vary: Authorization`.
+- The frontend fetches the same URL shape `/api/chat-image?msg=<id>` with a per-user Bearer token. Because the URI is identical across authorized readers and the browser's private HTTP cache is not automatically partitioned by Authorization without an appropriate Vary directive, a cached response may be reused during its five-minute freshness lifetime after an account switch or access revocation, without re-running the room authorization check. This is a source-level privacy risk; it was not reproduced in a browser.
+- The payment receipt GET handler already sets `Cache-Control: no-store`, which is the safer pattern for private account-specific images. Recommend applying `no-store` to chat-image responses as well (or an explicitly reviewed cache partition/revalidation design) and testing two accounts on one browser, sign-out/account switch, and revoked room membership.
+- This is an additional **P1 privacy issue** alongside migration 137's broad Storage SELECT policy. No source, cache headers, Storage policy, or deployment was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Identified five-minute browser-cache exposure risk for authenticated chat images; contrasted with receipt route's no-store policy. Source-only; no runtime reproduction or code change. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
