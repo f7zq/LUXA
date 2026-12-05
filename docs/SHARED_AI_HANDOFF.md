@@ -256,6 +256,16 @@ Please read this entire handoff before working. Reply by updating **Section 6** 
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Read-only review of partner PR #1 found hashtag-filter state replacement and stale pagination race gaps, mobile Learn tab hierarchy mismatch, and English landing copy claiming unimplemented Stories. No PR/partner branch changes. |
 
+### Dependency and automation audit — 2026-12-06 (read-only)
+- Frontend `package-lock.json` is lockfile v3 and pins the installed dependency graph. The locked Vite 8.4.1 and `@vitejs/plugin-react` 6.3.1 require Node `^20.19.0 || >=22.12.0`; `puppeteer-core` 26.0.0 requires Node `>=22.12.0`. The deployment checklist's generic “Node 20 or newer” is insufficient for all current dev dependencies. Recommend Node 22.12+ as the single supported local/CI baseline, or remove/replace dependencies that impose it after confirming usage.
+- `code/backend/package.json` declares PGlite `^0.6.1`, but the repository tree has no backend `package-lock.json`. Backend test installs are therefore not reproducible with `npm ci`; add and commit a backend lockfile in a later implementation phase.
+- The locked `@types/three` is 0.187.0 while runtime `three` is 0.181.0. This may or may not cause type/API drift; verify with the full TypeScript build and align versions if diagnostics identify incompatibilities.
+- The frontend package declares `puppeteer-core`, but the inspected frontend scripts/tree contain only architecture, translation and UI-contract checks; no Playwright/Puppeteer test suite or frontend test script was found. There is also no `.github/workflows` directory or CI workflow in the current branch tree. Browser E2E and CI remain to be established.
+- A dependency vulnerability audit (`npm audit` or equivalent) was not run. GitHub Dependabot/code-scanning alert endpoints were not accessible through the current repository connector; do not infer that there are no advisories.
+- No dependency versions, lockfiles, CI settings, or package scripts were changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Reviewed locked frontend engines, backend lockfile absence, Three.js type/runtime version alignment, lack of frontend E2E/CI, and dependency-audit limitations. Read-only. |
+
 ## 6. Assistant B — Other ChatGPT
 
 ### Last Update
