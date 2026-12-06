@@ -17,6 +17,7 @@ import { Learn } from './screens/Learn';
 import { Profile } from './screens/Profile';
 import { ProfileAchievements } from './screens/ProfileAchievements';
 import { ProfileSettings } from './screens/ProfileSettings';
+import { Notifications } from './screens/Notifications';
 import { Admin, AdminReports } from './screens/Admin';
 import { Shell } from './ui/Shell';
 import { useI18n } from './i18n';
@@ -38,6 +39,7 @@ const BUILT: Record<string, ComponentType> = {
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/profile/settings': ProfileSettings,
+  '/notifications': Notifications,
   '/admin': Admin,
   '/admin/reports': AdminReports,
   '/messages': Messages,

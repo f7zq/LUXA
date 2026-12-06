@@ -1743,3 +1743,51 @@ export const profile = {
     cancel: 'إلغاء',
   },
 };
+
+export const notifications = {
+  title: 'الإشعارات',
+  unreadUnit: 'غير مقروء',
+  markAll: 'علّم الكل مقروء',
+  tabs: { activity: 'النشاط', prefs: 'التفضيلات' },
+  markedAll: 'تم تعليم كل الإشعارات كمقروءة',
+  markedOne: 'تم تعليم الإشعار كمقروء',
+  items: [
+    {
+      id: 'n1',
+      name: 'سلوى عبد الرحمن',
+      initials: 'س',
+      text: 'علّقت على منشورك',
+      sub: 'منشورك عن تعلّم الكلمات من السياق',
+      time: 'قبل 12 دقيقة',
+      unread: true,
+    },
+    { id: 'n2', name: 'يوسف كامل', initials: 'ي', text: 'بدأ يتتابعك', sub: '', time: 'قبل ساعة', unread: true },
+    { id: 'n3', name: 'مجتمع القراءة', initials: 'ق', text: 'ذكرك في منشور', sub: '', time: 'قبل ساعتين', unread: true },
+    { id: 'n4', name: 'كريم فتحي', initials: 'ك', text: 'رد على تعليقك', sub: 'نفس المنشور', time: 'أمس', unread: false },
+    {
+      id: 'n5',
+      name: 'سلسلة الأيام',
+      initials: '!',
+      text: 'هتفقد سلسلتك لو ما خلصتش درس النهاردة',
+      sub: '',
+      time: 'أمس',
+      unread: false,
+    },
+    { id: 'n6', name: 'إعلان', initials: '★', text: 'ورشة النطق يوم الخميس 8 مساءً', sub: '', time: 'قبل يومين', unread: false },
+  ],
+  quiet: {
+    title: 'ساعات الهدوء',
+    sub: 'خلال هذه الساعات بتتكتّم الإشعارات دون صوت أو اهتزاز، وتنطفي بعد نهاية الساعات.',
+    from: 'من',
+    to: 'إلى',
+    on: 'مفعّل',
+    off: 'مقفّل',
+    onToast: 'اتفعّلت ساعات الهدوء',
+    offToast: 'اتقفلت ساعات الهدوء',
+  },
+  reminder: {
+    title: 'تذكير المذاكرة',
+    sub: 'حدّد الوقت اللي تفضّل يوصلك فيه تذكير الدرس، مرة واحدة في اليوم.',
+    saved: 'تم حفظ وقت التذكير',
+  },
+};
