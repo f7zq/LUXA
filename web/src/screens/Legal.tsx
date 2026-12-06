@@ -3,9 +3,8 @@ import { LegalLayout } from '../ui/LegalLayout';
 import { ConsentGate } from '../ui/ConsentGate';
 import { useI18n } from '../i18n';
 
-/* The two policy pages. Both are drawn by one screen from the dictionary, so a new section is a copy change
-   in src/content and never a layout change here. The terms page carries the agreement step; the privacy page
-   does not, because nothing is agreed there. */
+/* The terms page, drawn from the dictionary, so a new section is a copy change in src/content and never a layout
+   change here. The agreement step is part of the sign-up path only. */
 type Doc = {
   title: string;
   updated: string;
@@ -36,17 +35,16 @@ function LegalScreen({ doc, bar = false }: { doc: Doc; bar?: boolean }) {
 
 /* The agreement step belongs to the sign-up path only. Read from the sign-in form, or opened directly, the
    terms are a plain information page with the ordinary way back. */
-function useOrigin(): '/register' | '/login' | null {
+function useOrigin(): boolean {
   const [params] = useSearchParams();
-  const from = params.get('from');
-  return from === '/register' || from === '/login' ? from : null;
+  return params.get('from') === '/register';
 }
 
 export function Terms() {
   const { t } = useI18n();
   const from = useOrigin();
 
-  if (from !== '/register') return <LegalScreen doc={t.legal.terms} />;
+  if (!from) return <LegalScreen doc={t.legal.terms} />;
 
   return (
     <>
@@ -56,7 +54,3 @@ export function Terms() {
   );
 }
 
-export function Privacy() {
-  const { t } = useI18n();
-  return <LegalScreen doc={t.legal.privacy} />;
-}

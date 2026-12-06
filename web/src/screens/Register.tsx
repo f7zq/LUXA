@@ -176,12 +176,9 @@ export function Register() {
           <p className="m-0 text-[11px] leading-[1.8] text-ink3">
             {t.consentLead}{' '}
             <Link to="/terms?from=/register" className="text-ink2 underline decoration-line underline-offset-4 hover:decoration-gold">
-              {dict.auth.login.termsLink}
+              {t.termsLabel}
             </Link>{' '}
-            <Link to="/privacy?from=/register" className="text-ink2 underline decoration-line underline-offset-4 hover:decoration-gold">
-              {dict.auth.login.privacyLink}
-            </Link>
-            .
+            {t.privacyLabel}.
           </p>
         </div>
       </form>

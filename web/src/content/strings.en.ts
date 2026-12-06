@@ -154,7 +154,6 @@ export const en: Dict = {
   pending: {
     title: 'In progress',
     body: 'This screen is not built yet. Its approved images:',
-    back: 'All screens',
   },
   prefs: {
     toLight: 'Switch to the light theme',
@@ -181,9 +180,6 @@ export const en: Dict = {
       google: 'Continue with Google',
       noAccount: 'No account yet?',
       create: 'Create one',
-      termsPrefix: 'By continuing you agree to the',
-      termsLink: 'Terms of Use',
-      privacyLink: 'and the Privacy Policy',
       notice: 'This is a UI preview only. No server is connected, so signing in does nothing.',
       errEmail: 'Enter a valid email address.',
       errPassword: 'Enter your password.',
@@ -203,6 +199,8 @@ export const en: Dict = {
       haveAccount: 'Already have an account?',
       signIn: 'Sign in',
       consentLead: 'I agree to the',
+      termsLabel: 'Terms of Use',
+      privacyLabel: 'and the Privacy Policy',
       consentAria: 'Agree to the Terms of Use and the Privacy Policy',
     },
     verify: {
@@ -256,7 +254,6 @@ export const en: Dict = {
       ready: "You've reached the end. You can agree now.",
       accept: 'I agree to the terms',
       acceptedOn: 'Your agreement was recorded on this device on',
-      backLink: 'Back without agreeing',
     },
     terms: {
       title: 'Terms of Use',
@@ -316,7 +313,7 @@ export const en: Dict = {
         {
           title: 'Ending your account',
           body: [
-            'You can delete your account at any time from your profile settings. Deletion stops your access and removes your own content as the privacy policy describes.',
+            'You can delete your account at any time from your profile settings. Deletion stops your access and removes your own content.',
             'We may suspend an account that breaks these terms, telling you why where we can.',
           ],
         },
@@ -330,74 +327,6 @@ export const en: Dict = {
         {
           title: 'Contact',
           body: ['For any question about these terms write to support@luxa.example and we will reply as soon as we can.'],
-        },
-      ],
-    },
-    privacy: {
-      title: 'Privacy Policy',
-      updated: 'Last updated: December 2026',
-      intro:
-        'This policy is written plainly: what we collect, why, who we share it with, and how you control it. Collecting less data is a principle here, and we do not sell yours.',
-      sections: [
-        {
-          title: 'What we collect',
-          body: [
-            'Account details: your name, email, and profile picture if you add one.',
-            'Learning data: the lessons you start and finish, the words you review, and your practice results, so your learning path works.',
-            'Content you post: posts, comments and messages inside the platform.',
-            'Limited technical data: device type, browser and language, needed to run and protect the service.',
-          ],
-        },
-        {
-          title: 'How we use it',
-          body: [
-            'To run the platform: sign-in, saving your progress, showing you relevant content, and sending the notifications you asked for.',
-            'We use aggregated data that does not identify you to measure and improve features. We do not make decisions that affect you automatically.',
-          ],
-        },
-        {
-          title: 'What we share',
-          body: [
-            'What you post in a community is visible to the people in that community, under your name. Messages stay private between the people in the conversation.',
-            'We use service providers (hosting, email, analytics) who work on our instructions under confidentiality, and we never sell or rent your data.',
-            'We may disclose data where the law requires it, and only as much as is required.',
-          ],
-        },
-        {
-          title: 'Cookies and local storage',
-          body: [
-            'We use browser storage to remember your choices, such as language and the light or dark theme, so you do not set them again on every visit.',
-            'You can clear this data from your browser settings at any time; the platform will return to its defaults.',
-          ],
-        },
-        {
-          title: 'How long we keep it',
-          body: [
-            'We keep your account data while the account exists. After deletion we erase personal data and keep anonymous records for statistics.',
-            'Some technical logs are kept briefly to protect the service from abuse, then deleted.',
-          ],
-        },
-        {
-          title: 'Your rights',
-          body: [
-            'You can ask for a copy of your data, correct it, or delete your account entirely from your profile settings.',
-            'If your request concerns a right the in-app settings do not cover, write to us and we will respond within the period the applicable law sets.',
-          ],
-        },
-        {
-          title: 'Security',
-          body: [
-            'We encrypt connections and limit data access to the people who need it to do their work.',
-            'No system is completely secure. Use a strong, unique password, and tell us at once if you suspect your account was compromised.',
-          ],
-        },
-        {
-          title: 'Children',
-          body: ['The platform is for people aged sixteen and over. If we receive data from a younger child we delete the account.'],
-        },
-        {
-          title: 'Contact',
-          body: ['For any privacy question or a request about your data write to privacy@luxa.example.'],
         },
       ],
     },

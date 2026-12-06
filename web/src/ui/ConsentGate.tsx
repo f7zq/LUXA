@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { readConsent, saveConsent, type Consent } from '../consent';
 
@@ -48,9 +48,6 @@ export function ConsentGate({ from }: { from: string }) {
           {record ? `${copy.acceptedOn} ${agreedAt}` : atEnd ? copy.ready : copy.hint}
         </p>
         <div className="flex items-center justify-between gap-4 sm:justify-end">
-          <Link to={from} className="text-meta text-ink2 underline decoration-line underline-offset-4 hover:decoration-gold">
-            {copy.backLink}
-          </Link>
           <button
             type="button"
             onClick={accept}

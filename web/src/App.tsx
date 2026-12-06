@@ -1,8 +1,8 @@
-import { Route, Routes, Link } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import type { ComponentType } from 'react';
 import { MOCKUPS } from './mockups';
 import { Home } from './screens/Home';
-import { Privacy, Terms } from './screens/Legal';
+import { Terms } from './screens/Legal';
 import { Register } from './screens/Register';
 import { Login } from './screens/Login';
 import { Verify } from './screens/Verify';
@@ -39,28 +39,6 @@ function Pending({ route }: { route: string }) {
             </li>
           ))}
         </ul>
-        <Link to="/mockups" className="text-sm2 font-semibold text-goldBright">{t.pending.back} ←</Link>
-      </div>
-    </Shell>
-  );
-}
-
-function Board() {
-  const { t } = useI18n();
-  return (
-    <Shell path="/mockups">
-      <div className="pt-6">
-        <h1 className="m-0 text-title font-bold">{t.mockupBoard.title}</h1>
-        <p className="mb-4 mt-2 text-base2 text-ink2">{t.mockupBoard.sub}</p>
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
-          {MOCKUPS.map((m) => (
-            <Link key={m.n} to={m.route} className="card flex items-center gap-2 p-2.5">
-              <span className="font-en text-meta text-gold">{m.n}</span>
-              <span className="min-w-0 flex-1 truncate text-sm2">{m.ar}</span>
-              <span className="font-en text-[10px] text-ink3">{m.w}</span>
-            </Link>
-          ))}
-        </div>
       </div>
     </Shell>
   );
@@ -71,12 +49,10 @@ export function App() {
   return (
     <Routes>
       <Route path="/terms" element={<Terms />} />
-      <Route path="/privacy" element={<Privacy />} />
       {routes.map((r) => {
         const Screen = BUILT[r];
         return <Route key={r} path={r} element={Screen ? <Screen /> : <Pending route={r} />} />;
       })}
-      <Route path="/mockups" element={<Board />} />
       <Route path="*" element={<Pending route="*" />} />
     </Routes>
   );
