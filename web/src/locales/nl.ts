@@ -2184,19 +2184,23 @@ export const nl = {
         "answers": [
           {
             "name": "Mariam El Gendy",
-            "text": "want gaat met een tijdsduur, aangezien met een uitgangspunt."
+            "text": "want gaat met een tijdsduur, aangezien met een uitgangspunt.",
+            "member": "Mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "gedurende drie jaar, sinds 2020."
+            "text": "gedurende drie jaar, sinds 2020.",
+            "member": "Karim"
           },
           {
             "text": "Als u kunt vragen \"hoe lang?\", gebruik dan voor.",
-            "name": "Salma Adel"
+            "name": "Salma Adel",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "zit sindsdien bij de present perfect."
+            "text": "zit sindsdien bij de present perfect.",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Hoe weet ik sinds en voor elkaar?"
@@ -2205,11 +2209,13 @@ export const nl = {
         "answers": [
           {
             "name": "Hoda Samir",
-            "text": "verzamelen betekent om dingen uit verschillende plaatsen samen te brengen."
+            "text": "verzamelen betekent om dingen uit verschillende plaatsen samen te brengen.",
+            "member": "hoda_samir"
           },
           {
             "text": "Het kan ook betekenen dat je iets kunt opmaken uit wat er is gezegd.",
-            "name": "Omar Zaki"
+            "name": "Omar Zaki",
+            "member": "omar_zaki"
           }
         ],
         "text": "Wat betekent verzamelen in deze zin?"
@@ -2218,27 +2224,33 @@ export const nl = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Zet het woord in een zin uit je eigen leven."
+            "text": "Zet het woord in een zin uit je eigen leven.",
+            "member": "Nour"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Bekijk het na een dag, na drie dagen en na een week."
+            "text": "Bekijk het na een dag, na drie dagen en na een week.",
+            "member": "Mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "Beluister het in een korte video."
+            "text": "Beluister het in een korte video.",
+            "member": "Karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Gebruik kaarten in plaats van lijsten."
+            "text": "Gebruik kaarten in plaats van lijsten.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Koppel het aan een woord dat je al kent."
+            "text": "Koppel het aan een woord dat je al kent.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Leer het aan een vriend, en door het uit te leggen blijft het hangen."
+            "text": "Leer het aan een vriend, en door het uit te leggen blijft het hangen.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Wat is de beste manier om nieuwe woorden te onthouden?"
@@ -2248,7 +2260,10 @@ export const nl = {
       }
     ],
     "meta": "{a} antwoorden · {h} nuttig",
-    "emptyAnswer": "Nog geen antwoorden. Het eerste antwoord start de draad."
+    "emptyAnswer": "Nog geen antwoorden. Het eerste antwoord start de draad.",
+    "replySend": "Versturen",
+    "replyPlaceholder": "Schrijf het antwoord…",
+    "replySent": "Je antwoord is toegevoegd."
   },
   "mistakes": {
     "insteadOf": "in plaats van:",
@@ -2859,5 +2874,18 @@ export const nl = {
         "member": "ahmed"
       }
     ]
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "home": "Terug naar huis",
+    "mascotAlt": "De LUXA-mascotte",
+    "body": "Deze link bestaat niet of het adres is gewijzigd."
+  },
+  "errorPage": {
+    "title": "Er is iets misgegaan",
+    "home": "Terug naar huis",
+    "retry": "Probeer het opnieuw",
+    "mascotAlt": "De LUXA-mascotte",
+    "body": "Deze pagina kon niet worden weergegeven. Probeer het opnieuw. Als het probleem zich blijft voordoen, moet de pagina opnieuw worden geladen."
   }
 };

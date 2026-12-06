@@ -43,6 +43,7 @@ import { ProfileSettings } from './screens/ProfileSettings';
 import { Notifications } from './screens/Notifications';
 import { Admin, AdminReports } from './screens/Admin';
 import { MemberProfile } from './screens/MemberProfile';
+import { NotFound } from './screens/NotFound';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { useI18n } from './i18n';
@@ -120,7 +121,7 @@ function Pending({ route }: { route: string }) {
 export function App() {
   const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)]));
   return (
-    <RequireAuth>
+    <RequireAuth known={routes}>
     <Routes>
       <Route path="/terms" element={<Terms />} />
       <Route path="/u/:handle" element={<MemberProfile />} />
@@ -128,7 +129,7 @@ export function App() {
         const Screen = BUILT[r];
         return <Route key={r} path={r} element={Screen ? <Screen /> : <Pending route={r} />} />;
       })}
-      <Route path="*" element={<Pending route="*" />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
     </RequireAuth>
   );

@@ -2023,6 +2023,9 @@ export const questions = {
     sent: 'تم نشر سؤالك',
     needText: '⟦اكتب|اكتبي⟧ سؤالك الأول.',
   },
+  replySend: 'إرسال',
+  replyPlaceholder: 'اكتب الرد…',
+  replySent: 'أُضيف ردك.',
   list: [
     {
       id: 'q1',
@@ -2030,10 +2033,10 @@ export const questions = {
       solved: true,
       helpful: 3,
       answers: [
-        { id: 'a1', name: 'مريم الجندي', initials: 'م', text: 'for بتيجي مع المدة، وsince مع نقطة البداية.' },
-        { id: 'a2', name: 'كريم فؤاد', initials: 'ك', text: 'for three years، since 2020.' },
-        { id: 'a3', name: 'سلمى عادل', initials: 'س', text: 'لو ⟦تقدر|تقدرين⟧ ⟦تسأل|تسألين⟧ «كام مدة؟» ⟦استخدم|استخدمي⟧ for.' },
-        { id: 'a4', name: 'ياسر منير', initials: 'ي', text: 'since بتفضل مع المضارع التام.' },
+        { id: 'a1', member: 'mariam', name: 'مريم الجندي', initials: 'م', text: 'for بتيجي مع المدة، وsince مع نقطة البداية.' },
+        { id: 'a2', member: 'karim', name: 'كريم فؤاد', initials: 'ك', text: 'for three years، since 2020.' },
+        { id: 'a3', member: 'salma_adel', name: 'سلمى عادل', initials: 'س', text: 'لو ⟦تقدر|تقدرين⟧ ⟦تسأل|تسألين⟧ «كام مدة؟» ⟦استخدم|استخدمي⟧ for.' },
+        { id: 'a4', member: 'yasser_mounir', name: 'ياسر منير', initials: 'ي', text: 'since بتفضل مع المضارع التام.' },
       ],
     },
     {
@@ -2042,8 +2045,8 @@ export const questions = {
       solved: false,
       helpful: 3,
       answers: [
-        { id: 'a5', name: 'هدى سمير', initials: 'هـ', text: 'gather يعني يجمع حاجات من أماكن مختلفة.' },
-        { id: 'a6', name: 'عمر زكي', initials: 'ع', text: 'وممكن تجي بمعنى يستنتج من الكلام.' },
+        { id: 'a5', member: 'hoda_samir', name: 'هدى سمير', initials: 'هـ', text: 'gather يعني يجمع حاجات من أماكن مختلفة.' },
+        { id: 'a6', member: 'omar_zaki', name: 'عمر زكي', initials: 'ع', text: 'وممكن تجي بمعنى يستنتج من الكلام.' },
       ],
     },
     {
@@ -2052,12 +2055,12 @@ export const questions = {
       solved: true,
       helpful: 3,
       answers: [
-        { id: 'a7', name: 'نور حسن', initials: 'ن', text: '⟦اكتب|اكتبي⟧ الكلمة في جملة من حياتك.' },
-        { id: 'a8', name: 'مريم الجندي', initials: 'م', text: '⟦راجعها|راجعيها⟧ بعد يوم، وبعد ٣ أيام، وبعد أسبوع.' },
-        { id: 'a9', name: 'كريم فؤاد', initials: 'ك', text: '⟦اسمعها|اسمعيها⟧ في فيديو قصير.' },
-        { id: 'a10', name: 'سلمى عادل', initials: 'س', text: '⟦استخدم|استخدمي⟧ البطاقات بدل القوايم.' },
-        { id: 'a11', name: 'ياسر منير', initials: 'ي', text: 'اربطها بكلمة إنت عارفها.' },
-        { id: 'a12', name: 'هدى سمير', initials: 'هـ', text: 'علّمها لصاحبك، الشرح بيثبّت.' },
+        { id: 'a7', member: 'nour', name: 'نور حسن', initials: 'ن', text: '⟦اكتب|اكتبي⟧ الكلمة في جملة من حياتك.' },
+        { id: 'a8', member: 'mariam', name: 'مريم الجندي', initials: 'م', text: '⟦راجعها|راجعيها⟧ بعد يوم، وبعد ٣ أيام، وبعد أسبوع.' },
+        { id: 'a9', member: 'karim', name: 'كريم فؤاد', initials: 'ك', text: '⟦اسمعها|اسمعيها⟧ في فيديو قصير.' },
+        { id: 'a10', member: 'salma_adel', name: 'سلمى عادل', initials: 'س', text: '⟦استخدم|استخدمي⟧ البطاقات بدل القوايم.' },
+        { id: 'a11', member: 'yasser_mounir', name: 'ياسر منير', initials: 'ي', text: 'اربطها بكلمة إنت عارفها.' },
+        { id: 'a12', member: 'hoda_samir', name: 'هدى سمير', initials: 'هـ', text: 'علّمها لصاحبك، الشرح بيثبّت.' },
       ],
     },
     { id: 'q4', text: 'إمتى أستخدم present perfect بدل past simple؟', solved: false, helpful: 3, answers: [] },
@@ -2632,4 +2635,23 @@ export const sampleComments = {
   c1: [
     { member: 'karim', text: 'شكرًا على المشاركة، سأجربها هذا الأسبوع.' },
   ],
+};
+
+/* The 404 and the crash fallback. Both are reachable before any account exists, so their copy is neutral and
+   addresses nobody in a gender. */
+export const notFound = {
+  figure: '404',
+  title: 'الصفحة غير موجودة',
+  body: 'هذا الرابط غير موجود أو تغيّر عنوانه.',
+  home: 'العودة للرئيسية',
+  mascotAlt: 'شخصية LUXA',
+};
+
+export const errorPage = {
+  mark: '!',
+  title: 'حدثت مشكلة',
+  body: 'تعذّر عرض هذه الصفحة. يمكن إعادة المحاولة، وإن تكرر الخطأ يلزم إعادة فتح الصفحة.',
+  retry: 'إعادة المحاولة',
+  home: 'العودة للرئيسية',
+  mascotAlt: 'شخصية LUXA',
 };

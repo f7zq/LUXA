@@ -2096,7 +2096,10 @@ export const en: Dict = {
         cancel: 'Cancel',
         sent: 'Your question is posted',
         needText: 'Write your question first.',
-      },
+  },
+  replySend: 'Send',
+  replyPlaceholder: 'Write the reply…',
+  replySent: 'Your reply was added.',
       list: [
         {
           id: 'q1',
@@ -2104,10 +2107,10 @@ export const en: Dict = {
           solved: true,
           helpful: 3,
           answers: [
-            { id: 'a1', name: 'Mariam El Gendy', initials: 'M', text: 'for goes with a length of time, since with a starting point.' },
-            { id: 'a2', name: 'Karim Fouad', initials: 'K', text: 'for three years, since 2020.' },
-            { id: 'a3', name: 'Salma Adel', initials: 'S', text: 'If you can ask "how long?", use for.' },
-            { id: 'a4', name: 'Yasser Mounir', initials: 'Y', text: 'since sits with the present perfect.' },
+            { id: 'a1', member: 'mariam', name: 'Mariam El Gendy', initials: 'M', text: 'for goes with a length of time, since with a starting point.' },
+            { id: 'a2', member: 'karim', name: 'Karim Fouad', initials: 'K', text: 'for three years, since 2020.' },
+            { id: 'a3', member: 'salma_adel', name: 'Salma Adel', initials: 'S', text: 'If you can ask "how long?", use for.' },
+            { id: 'a4', member: 'yasser_mounir', name: 'Yasser Mounir', initials: 'Y', text: 'since sits with the present perfect.' },
           ],
         },
         {
@@ -2116,8 +2119,8 @@ export const en: Dict = {
           solved: false,
           helpful: 3,
           answers: [
-            { id: 'a5', name: 'Hoda Samir', initials: 'H', text: 'gather means to bring things together from different places.' },
-            { id: 'a6', name: 'Omar Zaki', initials: 'O', text: 'It can also mean to work something out from what was said.' },
+            { id: 'a5', member: 'hoda_samir', name: 'Hoda Samir', initials: 'H', text: 'gather means to bring things together from different places.' },
+            { id: 'a6', member: 'omar_zaki', name: 'Omar Zaki', initials: 'O', text: 'It can also mean to work something out from what was said.' },
           ],
         },
         {
@@ -2126,12 +2129,12 @@ export const en: Dict = {
           solved: true,
           helpful: 3,
           answers: [
-            { id: 'a7', name: 'Nour Hassan', initials: 'N', text: 'Put the word in a sentence from your own life.' },
-            { id: 'a8', name: 'Mariam El Gendy', initials: 'M', text: 'Review it after a day, after three days, and after a week.' },
-            { id: 'a9', name: 'Karim Fouad', initials: 'K', text: 'Hear it in a short video.' },
-            { id: 'a10', name: 'Salma Adel', initials: 'S', text: 'Use cards instead of lists.' },
-            { id: 'a11', name: 'Yasser Mounir', initials: 'Y', text: 'Link it to a word you already know.' },
-            { id: 'a12', name: 'Hoda Samir', initials: 'H', text: 'Teach it to a friend, explaining makes it stick.' },
+            { id: 'a7', member: 'nour', name: 'Nour Hassan', initials: 'N', text: 'Put the word in a sentence from your own life.' },
+            { id: 'a8', member: 'mariam', name: 'Mariam El Gendy', initials: 'M', text: 'Review it after a day, after three days, and after a week.' },
+            { id: 'a9', member: 'karim', name: 'Karim Fouad', initials: 'K', text: 'Hear it in a short video.' },
+            { id: 'a10', member: 'salma_adel', name: 'Salma Adel', initials: 'S', text: 'Use cards instead of lists.' },
+            { id: 'a11', member: 'yasser_mounir', name: 'Yasser Mounir', initials: 'Y', text: 'Link it to a word you already know.' },
+            { id: 'a12', member: 'hoda_samir', name: 'Hoda Samir', initials: 'H', text: 'Teach it to a friend, explaining makes it stick.' },
           ],
         },
         { id: 'q4', text: 'When do I use present perfect instead of past simple?', solved: false, helpful: 3, answers: [] },
@@ -2583,5 +2586,20 @@ export const en: Dict = {
     p2: [{ member: 'ahmed', text: 'Same note here about pronunciation, especially with verbs.' }],
     c0: [{ member: 'salma', text: 'I use the same method with new words.' }],
     c1: [{ member: 'karim', text: 'Thanks for sharing, I will try it this week.' }],
+  },
+  notFound: {
+    figure: '404',
+    title: 'Page not found',
+    body: 'This link does not exist, or its address has changed.',
+    home: 'Back to home',
+    mascotAlt: 'The LUXA mascot',
+  },
+  errorPage: {
+    mark: '!',
+    title: 'Something went wrong',
+    body: 'This page could not be shown. Try again, and if it keeps happening the page needs reloading.',
+    retry: 'Try again',
+    home: 'Back to home',
+    mascotAlt: 'The LUXA mascot',
   },
 };

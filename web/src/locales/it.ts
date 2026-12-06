@@ -2186,19 +2186,23 @@ export const it = {
         "answers": [
           {
             "text": "poiché va con un periodo di tempo, poiché con un punto di partenza.",
-            "name": "Mariam El Gendy"
+            "name": "Mariam El Gendy",
+            "member": "Mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "per tre anni, dal 2020."
+            "text": "per tre anni, dal 2020.",
+            "member": "Karim"
           },
           {
             "text": "Se puoi chiedere \"per quanto tempo?\", usa per.",
-            "name": "Salma Adel"
+            "name": "Salma Adel",
+            "member": "salma_adel"
           },
           {
             "text": "poiché si trova con il presente perfetto.",
-            "name": "Yasser Mounir"
+            "name": "Yasser Mounir",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Come faccio a sapere da e per a parte?"
@@ -2208,11 +2212,13 @@ export const it = {
         "answers": [
           {
             "name": "Hoda Samir",
-            "text": "raccogliere significa riunire cose provenienti da luoghi diversi."
+            "text": "raccogliere significa riunire cose provenienti da luoghi diversi.",
+            "member": "hoda_samir"
           },
           {
             "text": "Può anche significare ricavare qualcosa da ciò che è stato detto.",
-            "name": "Omar Zaki"
+            "name": "Omar Zaki",
+            "member": "omar_zaki"
           }
         ]
       },
@@ -2220,27 +2226,33 @@ export const it = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Metti la parola in una frase della tua vita."
+            "text": "Metti la parola in una frase della tua vita.",
+            "member": "nour"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Rivedilo dopo un giorno, dopo tre giorni e dopo una settimana."
+            "text": "Rivedilo dopo un giorno, dopo tre giorni e dopo una settimana.",
+            "member": "Mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "Ascoltalo in un breve video."
+            "text": "Ascoltalo in un breve video.",
+            "member": "Karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Usa le carte invece degli elenchi."
+            "text": "Usa le carte invece degli elenchi.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Collegalo a una parola che già conosci."
+            "text": "Collegalo a una parola che già conosci.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Insegnalo a un amico, spiegare lo fa restare."
+            "text": "Insegnalo a un amico, spiegare lo fa restare.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Qual è il modo migliore per ricordare nuove parole?"
@@ -2248,7 +2260,10 @@ export const it = {
       {
         "text": "Quando utilizzo il presente perfetto invece del passato semplice?"
       }
-    ]
+    ],
+    "replySend": "Inviare",
+    "replySent": "La tua risposta è stata aggiunta.",
+    "replyPlaceholder": "Scrivi la risposta..."
   },
   "mistakes": {
     "summary": {
@@ -2859,5 +2874,18 @@ export const it = {
         "text": "Stessa nota qui sulla pronuncia, specialmente con i verbi."
       }
     ]
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "home": "Ritorno a casa",
+    "body": "Questo collegamento non esiste o il suo indirizzo è cambiato.",
+    "mascotAlt": "La mascotte LUXA"
+  },
+  "errorPage": {
+    "retry": "Riprova",
+    "title": "Qualcosa è andato storto",
+    "home": "Ritorno a casa",
+    "body": "Impossibile visualizzare questa pagina. Riprova e, se il problema persiste, è necessario ricaricare la pagina.",
+    "mascotAlt": "La mascotte LUXA"
   }
 };

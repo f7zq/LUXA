@@ -7,6 +7,7 @@ import { App } from './App';
 import { I18nProvider } from './i18n';
 import { ThemeProvider } from './theme';
 import { StoreProvider } from './store';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -14,7 +15,9 @@ createRoot(document.getElementById('root')!).render(
       <ThemeProvider>
         <I18nProvider>
           <BrowserRouter>
-            <App />
+            <ErrorBoundary>
+              <App />
+            </ErrorBoundary>
           </BrowserRouter>
         </I18nProvider>
       </ThemeProvider>

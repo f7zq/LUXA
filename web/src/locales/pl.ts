@@ -2184,19 +2184,23 @@ export const pl = {
         "answers": [
           {
             "name": "Mariam El Gendy",
-            "text": "bo idzie z długim czasem, ponieważ z punktem wyjścia."
+            "text": "bo idzie z długim czasem, ponieważ z punktem wyjścia.",
+            "member": "Mariam"
           },
           {
             "name": "Karima Fouada",
-            "text": "przez trzy lata, od 2020 r."
+            "text": "przez trzy lata, od 2020 r.",
+            "member": "karim"
           },
           {
             "name": "Salmy Adel",
-            "text": "Jeśli możesz zapytać „jak długo?”, użyj for."
+            "text": "Jeśli możesz zapytać „jak długo?”, użyj for.",
+            "member": "salma_adel"
           },
           {
             "name": "Jaser Mounir",
-            "text": "ponieważ łączy się z czasem teraźniejszym idealnym."
+            "text": "ponieważ łączy się z czasem teraźniejszym idealnym.",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Jak odróżnić od i na zawsze?"
@@ -2205,11 +2209,13 @@ export const pl = {
         "answers": [
           {
             "name": "Hoda Samir",
-            "text": "zbierać oznacza łączyć rzeczy z różnych miejsc."
+            "text": "zbierać oznacza łączyć rzeczy z różnych miejsc.",
+            "member": "hoda_samir"
           },
           {
             "text": "Może to również oznaczać wypracowanie czegoś na podstawie tego, co zostało powiedziane.",
-            "name": "Omar Zaki"
+            "name": "Omar Zaki",
+            "member": "omar_zaki"
           }
         ],
         "text": "Co oznacza „zbierać” w tym zdaniu?"
@@ -2218,27 +2224,33 @@ export const pl = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Ułóż to słowo w zdaniu ze swojego życia."
+            "text": "Ułóż to słowo w zdaniu ze swojego życia.",
+            "member": "nie"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Przejrzyj go po jednym dniu, po trzech dniach i po tygodniu."
+            "text": "Przejrzyj go po jednym dniu, po trzech dniach i po tygodniu.",
+            "member": "Mariam"
           },
           {
             "name": "Karima Fouada",
-            "text": "Posłuchaj tego w krótkim filmie."
+            "text": "Posłuchaj tego w krótkim filmie.",
+            "member": "karim"
           },
           {
             "name": "Salmy Adel",
-            "text": "Używaj kart zamiast list."
+            "text": "Używaj kart zamiast list.",
+            "member": "salma_adel"
           },
           {
             "name": "Jaser Mounir",
-            "text": "Połącz go ze słowem, które już znasz."
+            "text": "Połącz go ze słowem, które już znasz.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Naucz tego przyjaciela, a wyjaśnienie sprawi, że się utrwali."
+            "text": "Naucz tego przyjaciela, a wyjaśnienie sprawi, że się utrwali.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Jaki jest najlepszy sposób na zapamiętywanie nowych słów?"
@@ -2248,7 +2260,10 @@ export const pl = {
       }
     ],
     "meta": "{a} odpowiedzi · {h} pomocne",
-    "emptyAnswer": "Nie ma jeszcze odpowiedzi. Pierwsza odpowiedź rozpoczyna wątek."
+    "emptyAnswer": "Nie ma jeszcze odpowiedzi. Pierwsza odpowiedź rozpoczyna wątek.",
+    "replySend": "Wysłać",
+    "replySent": "Twoja odpowiedź została dodana.",
+    "replyPlaceholder": "Napisz odpowiedź…"
   },
   "mistakes": {
     "summary": {
@@ -2859,5 +2874,18 @@ export const pl = {
         "text": "Dziękuję za udostępnienie, wypróbuję w tym tygodniu."
       }
     ]
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "home": "Powrót do domu",
+    "mascotAlt": "Maskotka LUXA",
+    "body": "Ten link nie istnieje lub jego adres uległ zmianie."
+  },
+  "errorPage": {
+    "home": "Powrót do domu",
+    "retry": "Spróbuj ponownie",
+    "title": "Coś poszło nie tak",
+    "mascotAlt": "Maskotka LUXA",
+    "body": "Nie można wyświetlić tej strony. Spróbuj ponownie. Jeśli problem będzie się powtarzał, konieczne będzie ponowne załadowanie strony."
   }
 };

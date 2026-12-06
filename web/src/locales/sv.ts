@@ -2184,19 +2184,23 @@ export const sv = {
         "answers": [
           {
             "text": "för går med en lång tid, eftersom med en utgångspunkt.",
-            "name": "Mariam El Gendy"
+            "name": "Mariam El Gendy",
+            "member": "mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "i tre år, sedan 2020."
+            "text": "i tre år, sedan 2020.",
+            "member": "karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Om du kan fråga \"hur länge?\", använd för."
+            "text": "Om du kan fråga \"hur länge?\", använd för.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "sedan sitter med nuet perfekt."
+            "text": "sedan sitter med nuet perfekt.",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Hur kan jag se sedan och för isär?"
@@ -2205,11 +2209,13 @@ export const sv = {
         "answers": [
           {
             "text": "samla innebär att sammanföra saker från olika platser.",
-            "name": "Hoda Samir"
+            "name": "Hoda Samir",
+            "member": "hoda_samir"
           },
           {
             "text": "Det kan också innebära att man räknar ut något utifrån det som sagts.",
-            "name": "Omar Zaki"
+            "name": "Omar Zaki",
+            "member": "omar_zaki"
           }
         ],
         "text": "Vad betyder samla i den här meningen?"
@@ -2218,27 +2224,33 @@ export const sv = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Sätt ordet i en mening från ditt eget liv."
+            "text": "Sätt ordet i en mening från ditt eget liv.",
+            "member": "nour"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Granska det efter en dag, efter tre dagar och efter en vecka."
+            "text": "Granska det efter en dag, efter tre dagar och efter en vecka.",
+            "member": "mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "Hör det i en kort video."
+            "text": "Hör det i en kort video.",
+            "member": "karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Använd kort istället för listor."
+            "text": "Använd kort istället för listor.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Länka det till ett ord du redan känner till."
+            "text": "Länka det till ett ord du redan känner till.",
+            "member": "yasser_mounir"
           },
           {
             "text": "Lär det till en vän, att förklara får det att fastna.",
-            "name": "Hoda Samir"
+            "name": "Hoda Samir",
+            "member": "hoda_samir"
           }
         ],
         "text": "Vad är det bästa sättet att komma ihåg nya ord?"
@@ -2248,7 +2260,10 @@ export const sv = {
       }
     ],
     "title": "Studentfrågor",
-    "emptyAnswer": "Inga svar än. Det första svaret startar tråden."
+    "emptyAnswer": "Inga svar än. Det första svaret startar tråden.",
+    "replySend": "Skicka",
+    "replySent": "Ditt svar har lagts till.",
+    "replyPlaceholder": "Skriv svaret..."
   },
   "mistakes": {
     "insteadOf": "i stället för:",
@@ -2859,5 +2874,18 @@ export const sv = {
         "member": "Ahmed"
       }
     ]
+  },
+  "notFound": {
+    "title": "Sidan hittades inte",
+    "body": "Den här länken finns inte, eller så har adressen ändrats.",
+    "home": "Tillbaka till hemmet",
+    "mascotAlt": "LUXA-maskoten"
+  },
+  "errorPage": {
+    "title": "Något gick fel",
+    "retry": "Försök igen",
+    "mascotAlt": "LUXA-maskoten",
+    "home": "Tillbaka till hemmet",
+    "body": "Den här sidan kunde inte visas. Försök igen, och om det fortsätter att hända måste sidan laddas om."
   }
 };

@@ -2186,19 +2186,23 @@ export const tr = {
         "answers": [
           {
             "text": "for bir başlangıç ​​noktası olduğundan belli bir süre ile gider.",
-            "name": "Meryem El Gendy"
+            "name": "Meryem El Gendy",
+            "member": "Meryem"
           },
           {
             "name": "Kerim Fouad",
-            "text": "2020'den bu yana üç yıldır."
+            "text": "2020'den bu yana üç yıldır.",
+            "member": "karim"
           },
           {
             "text": "\"Ne kadar süre?\" diye sorabiliyorsanız for kullanın.",
-            "name": "Salma Adel"
+            "name": "Salma Adel",
+            "member": "salma_adel"
           },
           {
             "text": "şimdiki mükemmel ile oturduğundan beri.",
-            "name": "Yaser Münir"
+            "name": "Yaser Münir",
+            "member": "yasser_mounir"
           }
         ],
         "text": "O zamandan bu yana ve ayrı ayrı nasıl anlarım?"
@@ -2208,11 +2212,13 @@ export const tr = {
         "answers": [
           {
             "name": "Hoda Samir",
-            "text": "toplamak, farklı yerlerden gelen şeyleri bir araya getirmek anlamına gelir."
+            "text": "toplamak, farklı yerlerden gelen şeyleri bir araya getirmek anlamına gelir.",
+            "member": "hoda_samir"
           },
           {
             "name": "Ömer Zaki",
-            "text": "Aynı zamanda söylenenlerden bir şeyler çıkarmak anlamına da gelebilir."
+            "text": "Aynı zamanda söylenenlerden bir şeyler çıkarmak anlamına da gelebilir.",
+            "member": "omar_zaki"
           }
         ]
       },
@@ -2220,27 +2226,33 @@ export const tr = {
         "answers": [
           {
             "name": "Nur Hasan",
-            "text": "Kelimeyi kendi hayatınızdan bir cümleye koyun."
+            "text": "Kelimeyi kendi hayatınızdan bir cümleye koyun.",
+            "member": "Nur"
           },
           {
             "name": "Meryem El Gendy",
-            "text": "Bir gün sonra, üç gün sonra ve bir hafta sonra gözden geçirin."
+            "text": "Bir gün sonra, üç gün sonra ve bir hafta sonra gözden geçirin.",
+            "member": "Meryem"
           },
           {
             "name": "Kerim Fouad",
-            "text": "Kısa bir videoda dinleyin."
+            "text": "Kısa bir videoda dinleyin.",
+            "member": "karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Listeler yerine kartları kullanın."
+            "text": "Listeler yerine kartları kullanın.",
+            "member": "salma_adel"
           },
           {
             "name": "Yaser Münir",
-            "text": "Bunu zaten bildiğiniz bir kelimeye bağlayın."
+            "text": "Bunu zaten bildiğiniz bir kelimeye bağlayın.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Bir arkadaşınıza öğretin, açıklamak kalıcı olmasını sağlar."
+            "text": "Bir arkadaşınıza öğretin, açıklamak kalıcı olmasını sağlar.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Yeni kelimeleri hatırlamanın en iyi yolu nedir?"
@@ -2248,7 +2260,10 @@ export const tr = {
       {
         "text": "Geçmiş basit yerine şimdiki zamanı ne zaman kullanırım?"
       }
-    ]
+    ],
+    "replySend": "Göndermek",
+    "replyPlaceholder": "Cevabı yazın…",
+    "replySent": "Cevabınız eklendi."
   },
   "mistakes": {
     "summary": {
@@ -2859,5 +2874,18 @@ export const tr = {
         "member": "Ahmet"
       }
     ]
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "home": "Eve dön",
+    "mascotAlt": "LUXA maskotu",
+    "body": "Bu bağlantı mevcut değil veya adresi değişmiş."
+  },
+  "errorPage": {
+    "retry": "Tekrar deneyin",
+    "home": "Eve dön",
+    "title": "Bir şeyler ters gitti",
+    "mascotAlt": "LUXA maskotu",
+    "body": "Bu sayfa gösterilemedi. Tekrar deneyin; bu durum devam ederse sayfanın yeniden yüklenmesi gerekir."
   }
 };

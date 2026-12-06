@@ -2184,19 +2184,23 @@ export const de = {
         "answers": [
           {
             "text": "denn geht mit einer Zeitspanne, da mit einem Ausgangspunkt.",
-            "name": "Mariam El Gendy"
+            "name": "Mariam El Gendy",
+            "member": "Mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "seit drei Jahren, seit 2020."
+            "text": "seit drei Jahren, seit 2020.",
+            "member": "karim"
           },
           {
             "text": "Wenn Sie fragen können: „Wie lange?“, verwenden Sie for.",
-            "name": "Salma Adel"
+            "name": "Salma Adel",
+            "member": "salma_adel"
           },
           {
             "text": "da sitzt mit dem present perfect.",
-            "name": "Yasser Mounir"
+            "name": "Yasser Mounir",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Wie erkenne ich seit und für auseinander?"
@@ -2205,11 +2209,13 @@ export const de = {
         "answers": [
           {
             "text": "sammeln bedeutet, Dinge von verschiedenen Orten zusammenzubringen.",
-            "name": "Hoda Samir"
+            "name": "Hoda Samir",
+            "member": "hoda_samir"
           },
           {
             "text": "Es kann auch bedeuten, aus dem Gesagten etwas herauszuarbeiten.",
-            "name": "Omar Zaki"
+            "name": "Omar Zaki",
+            "member": "omar_zaki"
           }
         ],
         "text": "Was bedeutet „versammeln“ in diesem Satz?"
@@ -2218,27 +2224,33 @@ export const de = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Fügen Sie das Wort in einen Satz aus Ihrem eigenen Leben ein."
+            "text": "Fügen Sie das Wort in einen Satz aus Ihrem eigenen Leben ein.",
+            "member": "nein"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Überprüfen Sie es nach einem Tag, nach drei Tagen und nach einer Woche."
+            "text": "Überprüfen Sie es nach einem Tag, nach drei Tagen und nach einer Woche.",
+            "member": "Mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "Hören Sie es in einem kurzen Video."
+            "text": "Hören Sie es in einem kurzen Video.",
+            "member": "karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Verwenden Sie Karten statt Listen."
+            "text": "Verwenden Sie Karten statt Listen.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Verknüpfen Sie es mit einem Wort, das Sie bereits kennen."
+            "text": "Verknüpfen Sie es mit einem Wort, das Sie bereits kennen.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Bringen Sie es einem Freund bei. Wenn Sie es erklären, bleibt es hängen."
+            "text": "Bringen Sie es einem Freund bei. Wenn Sie es erklären, bleibt es hängen.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Wie kann man sich neue Wörter am besten merken?"
@@ -2248,7 +2260,10 @@ export const de = {
       }
     ],
     "emptyAnswer": "Noch keine Antworten. Die erste Antwort startet den Thread.",
-    "meta": "{a} antwortet · {h} hilfreich"
+    "meta": "{a} antwortet · {h} hilfreich",
+    "replySend": "Schicken",
+    "replySent": "Ihre Antwort wurde hinzugefügt.",
+    "replyPlaceholder": "Schreiben Sie die Antwort ..."
   },
   "mistakes": {
     "range": "Letzte 7 Tage",
@@ -2859,5 +2874,18 @@ export const de = {
         "text": "Danke fürs Teilen, ich werde es diese Woche versuchen."
       }
     ]
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "home": "Zurück nach Hause",
+    "body": "Dieser Link existiert nicht oder seine Adresse hat sich geändert.",
+    "mascotAlt": "Das LUXA-Maskottchen"
+  },
+  "errorPage": {
+    "title": "Etwas ist schief gelaufen",
+    "retry": "Versuchen Sie es erneut",
+    "home": "Zurück nach Hause",
+    "mascotAlt": "Das LUXA-Maskottchen",
+    "body": "Diese Seite konnte nicht angezeigt werden. Versuchen Sie es erneut. Wenn das Problem weiterhin auftritt, muss die Seite neu geladen werden."
   }
 };

@@ -4,6 +4,8 @@ import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { MentionField, MentionText } from '../ui/Mention';
+import { startWithMention } from '../lib/mentions';
+import { handleOf } from '../content/members';
 
 /* 64 · 65 — /questions. أسئلة المتعلمين: زر «اطرح سؤالًا» بيفتح كتابة سؤال، وكل سؤال بيفتح إجاباته في نفس المكان.
    الأسئلة والإجابات بيانات في القاموس لأنها نص مقروء، والأعداد والبادئات بتيجي من المصفوفة نفسها. */
@@ -18,6 +20,11 @@ export function Questions() {
   const [composing, setComposing] = useState(false);
   const [draft, setDraft] = useState('');
   const [mine, setMine] = useState<{ id: string; text: string; solved: boolean; helpful: number; answers: never[] }[]>([]);
+  /* Answers are sample content, so a reply is kept here in the browser: the answer it belongs to, and the text
+     with the author's handle at its head. */
+  const [replies, setReplies] = useState<Record<string, string[]>>({});
+  const [replying, setReplying] = useState<string | null>(null);
+  const [replyDraft, setReplyDraft] = useState('');
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
@@ -124,17 +131,71 @@ export function Questions() {
                     <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{q.answersTitle}</span>
                     {item.answers.length ? (
                       <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0">
-                        {item.answers.map((a) => (
-                          <li key={a.id} className="grid grid-cols-[24px_1fr] items-start gap-2">
-                            <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2 text-[9px] font-bold text-ink2">
-                              {a.initials}
-                            </span>
-                            <span className="flex flex-col gap-0.5">
-                              <b className="text-[10.5px] font-semibold text-ink">{a.name}</b>
-                              <span className="text-[11px] leading-[1.8] text-ink2">{a.text}</span>
-                            </span>
-                          </li>
-                        ))}
+                        {item.answers.map((a) => {
+                          const member = (a as { member?: string }).member;
+                          const thread = replies[a.id] ?? [];
+                          return (
+                            <li key={a.id} className="grid grid-cols-[24px_1fr] items-start gap-2">
+                              <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2 text-[9px] font-bold text-ink2">
+                                {a.initials}
+                              </span>
+                              <span className="flex flex-col gap-0.5">
+                                <b className="text-[10.5px] font-semibold text-ink">{a.name}</b>
+                                <span className="text-[11px] leading-[1.8] text-ink2">{a.text}</span>
+                                {member ? (
+                                  <button
+                                    type="button"
+                                    aria-label={t.mentions.replyTo.replace('{name}', a.name)}
+                                    onClick={() => {
+                                      setReplying(a.id);
+                                      setReplyDraft((d) => startWithMention(d, handleOf(member)));
+                                    }}
+                                    className="mt-1 self-start rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-goldBright"
+                                  >
+                                    {t.mentions.reply}
+                                  </button>
+                                ) : null}
+                                {thread.length > 0 ? (
+                                  <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0">
+                                    {thread.map((body, i) => (
+                                      <li key={i} className="rounded-[8px] border border-line bg-surface2 px-2 py-1">
+                                        <MentionText text={body} className="text-[10.5px] leading-[1.8] text-ink2" />
+                                      </li>
+                                    ))}
+                                  </ul>
+                                ) : null}
+                                {replying === a.id ? (
+                                  <div className="mt-1 flex flex-col gap-1.5">
+                                    <MentionField
+                                      autoFocus
+                                      multiline
+                                      rows={2}
+                                      value={replyDraft}
+                                      onChange={setReplyDraft}
+                                      placeholder={q.replyPlaceholder}
+                                      fieldClassName="w-full rounded-[8px] border border-line bg-surface2 px-2 py-1.5 text-[11px] leading-[1.8] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const body = replyDraft.trim();
+                                        if (!body) return;
+                                        setReplies((r) => ({ ...r, [a.id]: [...(r[a.id] ?? []), body] }));
+                                        setReplyDraft('');
+                                        setReplying(null);
+                                        say(q.replySent);
+                                      }}
+                                      className="h-8 self-end rounded-[7px] bg-goldgrad px-3 text-[10px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
+                                      disabled={!replyDraft.trim()}
+                                    >
+                                      {q.replySend}
+                                    </button>
+                                  </div>
+                                ) : null}
+                              </span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     ) : (
                       <p className="m-0 mt-2 text-[11px] leading-[1.8] text-ink3">{q.emptyAnswer}</p>

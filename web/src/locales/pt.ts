@@ -2181,19 +2181,23 @@ export const pt = {
         "answers": [
           {
             "name": "Mariam El Gendy",
-            "text": "pois vai com um período de tempo, já que tem um ponto de partida."
+            "text": "pois vai com um período de tempo, já que tem um ponto de partida.",
+            "member": "Maria"
           },
           {
             "name": "Karim Fouad",
-            "text": "por três anos, desde 2020."
+            "text": "por três anos, desde 2020.",
+            "member": "Karim"
           },
           {
             "text": "Se você puder perguntar “quanto tempo?”, use for.",
-            "name": "Salma Adele"
+            "name": "Salma Adele",
+            "member": "salma_adel"
           },
           {
             "text": "já que fica com o presente perfeito.",
-            "name": "Yasser Mounir"
+            "name": "Yasser Mounir",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Como posso saber desde então e por quê?"
@@ -2202,11 +2206,13 @@ export const pt = {
         "answers": [
           {
             "text": "reunir significa reunir coisas de lugares diferentes.",
-            "name": "Hoda Samir"
+            "name": "Hoda Samir",
+            "member": "hoda_samir"
           },
           {
             "name": "Omar Zaki",
-            "text": "Também pode significar resolver algo a partir do que foi dito."
+            "text": "Também pode significar resolver algo a partir do que foi dito.",
+            "member": "omar_zaki"
           }
         ],
         "text": "O que reunir significa nesta frase?"
@@ -2215,27 +2221,33 @@ export const pt = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Coloque a palavra em uma frase de sua própria vida."
+            "text": "Coloque a palavra em uma frase de sua própria vida.",
+            "member": "agora"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Revise-o depois de um dia, depois de três dias e depois de uma semana."
+            "text": "Revise-o depois de um dia, depois de três dias e depois de uma semana.",
+            "member": "Maria"
           },
           {
             "name": "Karim Fouad",
-            "text": "Ouça em um pequeno vídeo."
+            "text": "Ouça em um pequeno vídeo.",
+            "member": "Karim"
           },
           {
             "name": "Salma Adele",
-            "text": "Use cartões em vez de listas."
+            "text": "Use cartões em vez de listas.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Vincule-o a uma palavra que você já conhece."
+            "text": "Vincule-o a uma palavra que você já conhece.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Ensine a um amigo, explicar faz com que fique firme."
+            "text": "Ensine a um amigo, explicar faz com que fique firme.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Qual é a melhor maneira de lembrar palavras novas?"
@@ -2248,7 +2260,10 @@ export const pt = {
     "kicker": "PERGUNTAS DOS ALUNOS",
     "noAnswers": "Ainda não há respostas",
     "helpful": "útil {h}",
-    "cta": "Faça uma pergunta"
+    "cta": "Faça uma pergunta",
+    "replySend": "Enviar",
+    "replyPlaceholder": "Escreva a resposta…",
+    "replySent": "Sua resposta foi adicionada."
   },
   "mistakes": {
     "insteadOf": "em vez de:",
@@ -2859,5 +2874,18 @@ export const pt = {
         "member": "salma"
       }
     ]
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "home": "De volta para casa",
+    "mascotAlt": "A mascote LUXA",
+    "body": "Este link não existe ou seu endereço foi alterado."
+  },
+  "errorPage": {
+    "retry": "Tente novamente",
+    "home": "De volta para casa",
+    "title": "Algo deu errado",
+    "mascotAlt": "A mascote LUXA",
+    "body": "Esta página não pôde ser exibida. Tente novamente e, se isso continuar acontecendo, a página precisará ser recarregada."
   }
 };

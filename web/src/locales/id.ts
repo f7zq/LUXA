@@ -2185,19 +2185,23 @@ export const id = {
         "answers": [
           {
             "text": "untuk berjalan dengan jangka waktu, karena dengan titik awal.",
-            "name": "Mariam El Gendy"
+            "name": "Mariam El Gendy",
+            "member": "mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "selama tiga tahun, sejak tahun 2020."
+            "text": "selama tiga tahun, sejak tahun 2020.",
+            "member": "karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Jika Anda boleh bertanya \"berapa lama?\", gunakan untuk."
+            "text": "Jika Anda boleh bertanya \"berapa lama?\", gunakan untuk.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "sejak duduk dengan present perfect."
+            "text": "sejak duduk dengan present perfect.",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Bagaimana cara mengetahui sejak dan kapan?"
@@ -2206,11 +2210,13 @@ export const id = {
         "answers": [
           {
             "name": "Hoda Samir",
-            "text": "mengumpulkan artinya menyatukan sesuatu dari tempat yang berbeda."
+            "text": "mengumpulkan artinya menyatukan sesuatu dari tempat yang berbeda.",
+            "member": "hoda_samir"
           },
           {
             "name": "Umar Zaki",
-            "text": "Ini juga bisa berarti mengerjakan sesuatu dari apa yang dikatakan."
+            "text": "Ini juga bisa berarti mengerjakan sesuatu dari apa yang dikatakan.",
+            "member": "omar_zaki"
           }
         ],
         "text": "Apa arti berkumpul dalam kalimat ini?"
@@ -2219,27 +2225,33 @@ export const id = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Masukkan kata tersebut ke dalam kalimat dari kehidupan Anda sendiri."
+            "text": "Masukkan kata tersebut ke dalam kalimat dari kehidupan Anda sendiri.",
+            "member": "kami"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Tinjaulah setelah satu hari, setelah tiga hari, dan setelah seminggu."
+            "text": "Tinjaulah setelah satu hari, setelah tiga hari, dan setelah seminggu.",
+            "member": "mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "Dengarkan dalam video singkat."
+            "text": "Dengarkan dalam video singkat.",
+            "member": "karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Gunakan kartu, bukan daftar."
+            "text": "Gunakan kartu, bukan daftar.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Tautkan ke kata yang sudah Anda ketahui."
+            "text": "Tautkan ke kata yang sudah Anda ketahui.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Ajarkan pada teman, jelaskan agar melekat."
+            "text": "Ajarkan pada teman, jelaskan agar melekat.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Apa cara terbaik untuk mengingat kata-kata baru?"
@@ -2248,7 +2260,10 @@ export const id = {
         "text": "Kapan saya menggunakan present perfect dan bukan past simple?"
       }
     ],
-    "kicker": "PERTANYAAN SISWA"
+    "kicker": "PERTANYAAN SISWA",
+    "replySend": "Mengirim",
+    "replyPlaceholder": "Tulis balasannya…",
+    "replySent": "Balasan Anda telah ditambahkan."
   },
   "mistakes": {
     "range": "7 hari terakhir",
@@ -2859,5 +2874,18 @@ export const id = {
         "text": "Terima kasih telah berbagi, saya akan mencobanya minggu ini."
       }
     ]
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "home": "Kembali ke rumah",
+    "mascotAlt": "Maskot LUXA",
+    "body": "Tautan ini tidak ada, atau alamatnya telah berubah."
+  },
+  "errorPage": {
+    "mascotAlt": "Maskot LUXA",
+    "retry": "Coba lagi",
+    "home": "Kembali ke rumah",
+    "body": "Halaman ini tidak dapat ditampilkan. Coba lagi, dan jika ini terus terjadi, halaman perlu dimuat ulang.",
+    "title": "Ada yang tidak beres"
   }
 };

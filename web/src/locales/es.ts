@@ -2184,19 +2184,23 @@ export const es = {
         "answers": [
           {
             "name": "Mariam El Gendy",
-            "text": "porque va con un período de tiempo, ya que con un punto de partida."
+            "text": "porque va con un período de tiempo, ya que con un punto de partida.",
+            "member": "maria"
           },
           {
             "name": "Karim Fouad",
-            "text": "durante tres años, desde 2020."
+            "text": "durante tres años, desde 2020.",
+            "member": "karim"
           },
           {
             "text": "Si puedes preguntar \"¿cuánto tiempo?\", úsalo para.",
-            "name": "salma adela"
+            "name": "salma adela",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "puesto que se sienta con el presente perfecto."
+            "text": "puesto que se sienta con el presente perfecto.",
+            "member": "yasser_mounir"
           }
         ],
         "text": "¿Cómo puedo saber desde y por aparte?"
@@ -2205,11 +2209,13 @@ export const es = {
         "answers": [
           {
             "name": "hoda samir",
-            "text": "Reunir significa reunir cosas de diferentes lugares."
+            "text": "Reunir significa reunir cosas de diferentes lugares.",
+            "member": "hoda_samir"
           },
           {
             "name": "Omar Zaki",
-            "text": "También puede significar sacar algo de conclusiones a partir de lo dicho."
+            "text": "También puede significar sacar algo de conclusiones a partir de lo dicho.",
+            "member": "omar_zaki"
           }
         ],
         "text": "¿Qué significa reunir en esta oración?"
@@ -2218,27 +2224,33 @@ export const es = {
         "answers": [
           {
             "name": "Nour Hasan",
-            "text": "Pon la palabra en una oración de tu propia vida."
+            "text": "Pon la palabra en una oración de tu propia vida.",
+            "member": "nour"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Revíselo después de un día, después de tres días y después de una semana."
+            "text": "Revíselo después de un día, después de tres días y después de una semana.",
+            "member": "maria"
           },
           {
             "name": "Karim Fouad",
-            "text": "Escúchalo en un breve vídeo."
+            "text": "Escúchalo en un breve vídeo.",
+            "member": "karim"
           },
           {
             "name": "salma adela",
-            "text": "Utilice tarjetas en lugar de listas."
+            "text": "Utilice tarjetas en lugar de listas.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Vincúlalo a una palabra que ya conoces."
+            "text": "Vincúlalo a una palabra que ya conoces.",
+            "member": "yasser_mounir"
           },
           {
             "name": "hoda samir",
-            "text": "Enséñeselo a un amigo, explicárselo hace que se mantenga."
+            "text": "Enséñeselo a un amigo, explicárselo hace que se mantenga.",
+            "member": "hoda_samir"
           }
         ],
         "text": "¿Cuál es la mejor manera de recordar palabras nuevas?"
@@ -2248,7 +2260,10 @@ export const es = {
       }
     ],
     "meta": "{a} respuestas · {h} útil",
-    "emptyAnswer": "Aún no hay respuestas. La primera respuesta inicia el hilo."
+    "emptyAnswer": "Aún no hay respuestas. La primera respuesta inicia el hilo.",
+    "replySend": "Enviar",
+    "replySent": "Tu respuesta fue agregada.",
+    "replyPlaceholder": "Escribe la respuesta…"
   },
   "mistakes": {
     "range": "últimos 7 días",
@@ -2859,5 +2874,18 @@ export const es = {
         "text": "Tu descripción del experimento es clara y directa. Me gustó."
       }
     ]
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "home": "De vuelta a casa",
+    "mascotAlt": "La mascota de LUXA",
+    "body": "Este enlace no existe o su dirección ha cambiado."
+  },
+  "errorPage": {
+    "title": "algo salió mal",
+    "retry": "Intentar otra vez",
+    "home": "De vuelta a casa",
+    "mascotAlt": "La mascota de LUXA",
+    "body": "Esta página no se pudo mostrar. Inténtelo de nuevo y, si continúa sucediendo, es necesario recargar la página."
   }
 };

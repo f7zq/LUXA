@@ -2186,19 +2186,23 @@ export const fr = {
         "answers": [
           {
             "text": "car cela va avec une durée, puisqu'avec un point de départ.",
-            "name": "Mariam El Gendy"
+            "name": "Mariam El Gendy",
+            "member": "mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "depuis trois ans, depuis 2020."
+            "text": "depuis trois ans, depuis 2020.",
+            "member": "Karim"
           },
           {
             "text": "Si vous pouvez demander « combien de temps ? », utilisez-le pendant.",
-            "name": "Salma Adel"
+            "name": "Salma Adel",
+            "member": "salma_adel"
           },
           {
             "text": "puisque se trouve avec le présent parfait.",
-            "name": "Yasser Mounir"
+            "name": "Yasser Mounir",
+            "member": "yasser_mounir"
           }
         ],
         "text": "Comment puis-je distinguer depuis et depuis ?"
@@ -2208,11 +2212,13 @@ export const fr = {
         "answers": [
           {
             "text": "rassembler signifie rassembler des choses provenant de différents endroits.",
-            "name": "Hoda Samir"
+            "name": "Hoda Samir",
+            "member": "hoda_samir"
           },
           {
             "text": "Cela peut aussi signifier tirer quelque chose de ce qui a été dit.",
-            "name": "Omar Zaki"
+            "name": "Omar Zaki",
+            "member": "omar_zaki"
           }
         ]
       },
@@ -2220,27 +2226,33 @@ export const fr = {
         "answers": [
           {
             "name": "Nour Hassan",
-            "text": "Mettez le mot dans une phrase de votre propre vie."
+            "text": "Mettez le mot dans une phrase de votre propre vie.",
+            "member": "nour"
           },
           {
             "name": "Mariam El Gendy",
-            "text": "Révisez-le après une journée, après trois jours et après une semaine."
+            "text": "Révisez-le après une journée, après trois jours et après une semaine.",
+            "member": "mariam"
           },
           {
             "name": "Karim Fouad",
-            "text": "Écoutez-le dans une courte vidéo."
+            "text": "Écoutez-le dans une courte vidéo.",
+            "member": "Karim"
           },
           {
             "name": "Salma Adel",
-            "text": "Utilisez des cartes au lieu de listes."
+            "text": "Utilisez des cartes au lieu de listes.",
+            "member": "salma_adel"
           },
           {
             "name": "Yasser Mounir",
-            "text": "Associez-le à un mot que vous connaissez déjà."
+            "text": "Associez-le à un mot que vous connaissez déjà.",
+            "member": "yasser_mounir"
           },
           {
             "name": "Hoda Samir",
-            "text": "Apprenez-le à un ami et expliquez-le pour que cela colle."
+            "text": "Apprenez-le à un ami et expliquez-le pour que cela colle.",
+            "member": "hoda_samir"
           }
         ],
         "text": "Quelle est la meilleure façon de mémoriser de nouveaux mots ?"
@@ -2248,7 +2260,10 @@ export const fr = {
       {
         "text": "Quand dois-je utiliser le présent parfait au lieu du passé simple ?"
       }
-    ]
+    ],
+    "replySend": "Envoyer",
+    "replySent": "Votre réponse a été ajoutée.",
+    "replyPlaceholder": "Écrivez la réponse…"
   },
   "mistakes": {
     "insteadOf": "au lieu de:",
@@ -2859,5 +2874,18 @@ export const fr = {
         "text": "Merci pour le partage, je vais l'essayer cette semaine."
       }
     ]
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "home": "Retour à la maison",
+    "mascotAlt": "La mascotte LUXA",
+    "body": "Ce lien n'existe pas, ou son adresse a changé."
+  },
+  "errorPage": {
+    "retry": "Essayer à nouveau",
+    "home": "Retour à la maison",
+    "title": "Quelque chose s'est mal passé",
+    "mascotAlt": "La mascotte LUXA",
+    "body": "Cette page n'a pas pu être affichée. Réessayez, et si cela continue, la page doit être rechargée."
   }
 };
