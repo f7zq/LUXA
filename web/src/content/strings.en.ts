@@ -1754,6 +1754,20 @@ export const en: Dict = {
         bad: 'The two passwords do not match',
         done: 'Password updated',
       },
+      browser: {
+        title: 'Browser notifications on this device',
+        sub: 'a system notification appears even when the site is in the background',
+        on: 'On for this device',
+        off: 'Off',
+        denied: 'Blocked by the browser. Open the site settings in your browser, allow notifications, then come back here.',
+        unsupported: 'This browser does not support system notifications.',
+        enable: 'Enable',
+        test: 'Send a test',
+        testTitle: 'LUXA',
+        testBody: 'A test notification from your settings.',
+        granted: 'Browser notifications are on',
+        deniedToast: 'The browser refused notification permission',
+      },
       notifPrefs: {
         title: 'Notification types',
         rows: [

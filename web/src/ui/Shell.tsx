@@ -4,6 +4,7 @@ import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
 import { UserAvatar } from './UserAvatar';
 import { useI18n } from '../i18n';
+import { NotifyHost } from './NotifyHost';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -277,6 +278,7 @@ export function Shell({
         {bare ? null : <SideColumn />}
       </div>
       <TabBar path={p} />
+      <NotifyHost />
     </div>
   );
 }

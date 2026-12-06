@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { useTheme } from '../theme';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs } from './profileParts';
+import { askPermission, permissionState, pushNotification } from '../notify';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
    كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
@@ -118,6 +119,14 @@ export function ProfileSettings() {
   });
   const [privacy, setPrivacy] = useStored('luxa-privacy', { profile: 'everyone', posts: 'followers' });
   const [sound, setSound] = useStored('luxa-sound', { effects: true, haptics: true });
+  const [perm, setPerm] = useState(permissionState());
+
+  const enableBrowser = async () => {
+    const next = await askPermission();
+    setPerm(next);
+    if (next === 'granted') say(s.browser.granted);
+    else if (next === 'denied') say(s.browser.deniedToast);
+  };
 
   const [dialog, setDialog] = useState<null | 'delete' | 'signout' | 'password'>(null);
   const [typed, setTyped] = useState('');
@@ -339,6 +348,40 @@ export function ProfileSettings() {
         </Section>
 
         <Section title={s.sections.notifications}>
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{s.browser.title}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+                {perm === 'unsupported' ? s.browser.unsupported : perm === 'denied' ? s.browser.denied : perm === 'granted' ? s.browser.on : s.browser.off}
+              </span>
+            </span>
+            {perm === 'unsupported' ? null : (
+              <Switch
+                on={perm === 'granted'}
+                label={s.browser.title}
+                onChange={() => {
+                  if (perm === 'granted') {
+                    setPerm('default');
+                    return;
+                  }
+                  void enableBrowser();
+                }}
+              />
+            )}
+          </div>
+          {perm === 'granted' ? (
+            <div className="px-3.5 py-3">
+              <button
+                type="button"
+                onClick={() =>
+                  pushNotification({ id: String(Date.now()), title: s.browser.testTitle, body: s.browser.testBody, kind: 'comments' })
+                }
+                className="h-9 w-full rounded-[10px] border border-gold/45 text-[11.5px] font-semibold text-goldBright"
+              >
+                {s.browser.test}
+              </button>
+            </div>
+          ) : null}
           {s.notifPrefs.rows.map((row) => (
             <ToggleRow
               key={row.id}
