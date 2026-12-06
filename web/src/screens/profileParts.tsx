@@ -57,10 +57,12 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
 
       <div className="flex flex-col gap-2 px-3.5 pb-3.5 pt-9">
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <span className="flex items-center gap-1.5">
+              <VerifiedBadge memberId="self" />
+              <b className="text-[15px] font-bold text-ink">{name}</b>
+            </span>
             <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
-            <b className="text-[15px] font-bold text-ink">{name}</b>
-            <VerifiedBadge memberId="self" />
           </div>
         </div>
 

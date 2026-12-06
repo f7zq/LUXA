@@ -87,8 +87,8 @@ export function Profile() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <b className="flex items-center gap-1 truncate text-[12px] font-bold text-ink">
-                        <span className="truncate">{post.name}</span>
                         {post.own ? <VerifiedBadge memberId="self" /> : null}
+                        <span className="truncate">{post.name}</span>
                       </b>
                       <span className="block text-[9.5px] text-ink3">{post.time}</span>
                     </span>
