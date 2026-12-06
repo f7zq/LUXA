@@ -55,7 +55,7 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div
         className={
-          'mx-auto flex h-topbar items-center gap-2.5 px-4 lg:h-[72px] lg:px-6 ' +
+          'mx-auto flex h-topbar items-center gap-2 px-4 lg:h-[68px] lg:px-6 ' +
           (wide ? 'lg:max-w-[1380px]' : 'lg:max-w-shell')
         }
       >
@@ -70,21 +70,21 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
           brand and the account as the desktop mockup draws it. */}
       <div className="ms-auto flex items-center gap-2.5 lg:contents">
         <Link to="/profile" aria-label={t.app.account} className="order-2 flex-none lg:order-3">
-          <UserAvatar className="h-[38px] w-[38px] rounded-full" />
+          <UserAvatar className="h-9 w-9 rounded-full" />
         </Link>
         <Link
           to="/notifications"
           aria-label={t.app.notifications}
-          className="order-3 grid h-[38px] w-[38px] flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
+          className="order-3 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
         >
-          <Icon name="bell" size={18} />
+          <Icon name="bell" size={17} />
         </Link>
         <Link
           to="/search"
           aria-label={t.app.search}
-          className="order-1 grid h-[38px] w-[38px] flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:order-2 lg:mx-auto lg:flex lg:h-[38px] lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
+          className="order-1 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:order-2 lg:mx-auto lg:flex lg:h-9 lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
         >
-          <Icon name="search" size={18} />
+          <Icon name="search" size={17} />
           <span className="hidden truncate lg:inline">{t.app.search}</span>
           <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
         </Link>
@@ -190,7 +190,7 @@ function PlusCard() {
 export function SideNav({ path }: { path: string }) {
   const { t } = useI18n();
   return (
-    <aside className="sticky top-[96px] hidden flex-col gap-[18px] lg:flex">
+    <aside className="sticky top-[92px] hidden flex-col gap-[18px] lg:flex">
       <nav className="flex flex-col gap-[18px]" aria-label={t.nav.aria}>
         {t.nav.groups.map((g) => (
           <div key={g.title} className="flex flex-col gap-1">
@@ -225,7 +225,7 @@ export function SideNav({ path }: { path: string }) {
 export function SideColumn() {
   const { t } = useI18n();
   return (
-    <aside className="sticky top-[96px] hidden flex-col gap-4 lg:flex">
+    <aside className="sticky top-[92px] hidden flex-col gap-4 lg:flex">
       <section className="card-warm p-3.5">
         <span dir="ltr" className="font-en text-[9px] font-bold uppercase tracking-[0.16em] text-gold">
           {t.side.learningKicker}

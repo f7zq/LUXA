@@ -42,7 +42,7 @@ export default {
         en: ['"LUXA Latin"', 'system-ui', 'sans-serif'],
       },
       spacing: {
-        topbar: '62px',
+        topbar: '56px',
         tabbar: '58px',
         nav: '252px',
         aux: '248px',
