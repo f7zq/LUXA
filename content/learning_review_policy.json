@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-applied",
+  "generated_on": "2026-12-06",
+  "purpose": "Review policy for vocabulary, grammar, sentences, stories and skills; not a change to the current scheduler.",
+  "intervals_days": [
+    1,
+    3,
+    7,
+    14,
+    30,
+    60,
+    120
+  ],
+  "early_retry_minutes": 5,
+  "schedule_anchor": "first successful learning event for the exact learning target",
+  "targets": [
+    "vocabulary-sense",
+    "sentence-pattern",
+    "grammar-concept",
+    "phoneme-contrast",
+    "listening-skill",
+    "story-comprehension",
+    "writing-skill",
+    "speaking-skill"
+  ],
+  "evidence_dimensions": {
+    "vocabulary": [
+      "recognition",
+      "recall",
+      "listening_recognition",
+      "sentence_use"
+    ],
+    "grammar": [
+      "recognition",
+      "form_selection",
+      "sentence_generation",
+      "transfer"
+    ],
+    "pronunciation": [
+      "sound_discrimination",
+      "isolated_production",
+      "word_production",
+      "connected_speech"
+    ],
+    "reading": [
+      "main_idea",
+      "detail",
+      "inference",
+      "vocabulary_in_context"
+    ],
+    "listening": [
+      "main_idea",
+      "detail",
+      "speaker_intent",
+      "inference"
+    ],
+    "writing": [
+      "task_completion",
+      "organization",
+      "language_control",
+      "range"
+    ],
+    "speaking": [
+      "task_completion",
+      "intelligibility",
+      "fluency",
+      "language_control",
+      "interaction"
+    ]
+  },
+  "outcomes": {
+    "again": {
+      "action": "Re-teach with a different explanation or simpler prerequisite.",
+      "schedule": "Retry after 5 minutes or later in the same study session."
+    },
+    "hard": {
+      "action": "Show one scaffolded example and a shorter practice item.",
+      "schedule": "Keep the next interval short."
+    },
+    "good": {
+      "action": "Normal progression.",
+      "schedule": "Advance to the next interval."
+    },
+    "easy": {
+      "action": "Normal progression plus a harder transfer prompt.",
+      "schedule": "Do not skip evidence of independent use."
+    }
+  },
+  "mastery_rules": {
+    "no_single_question_mastery": true,
+    "vocabulary_requires": [
+      "recognition",
+      "recall",
+      "listening_recognition",
+      "sentence_use",
+      "at_least_one_delayed_success"
+    ],
+    "minimum_delayed_reviews": 2,
+    "errors_reset_or_shorten_interval": true,
+    "skill_mastery_is_separate": true
+  },
+  "retention_after_day_90": "Continue due reviews beyond day 90; day 120 is intentionally outside the content window.",
+  "privacy": "Store only required learning evidence. Audio recording remains optional and requires explicit consent.",
+  "compatibility_warning": "Compare with the current backend review ladder before changing any scheduler."
+}
