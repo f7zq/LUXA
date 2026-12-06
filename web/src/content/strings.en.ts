@@ -2269,4 +2269,16 @@ export const en: Dict = {
       empty: 'No request with that number.',
       footnote: 'A rejected request does not stop you from trying again.',
     },
+    welcome: {
+      title: 'Finish your details',
+      photoLabel: 'Your photo',
+      changePhoto: 'Change photo',
+      nameLabel: 'The name that shows',
+      birthLabel: 'Birth year',
+      countryLabel: 'Country',
+      govLabel: 'Governorate',
+      hideLabel: 'Hide my place from the leaderboard',
+      minorNote: 'Under 18, kids mode is on: chat and public posting are closed.',
+      save: 'Save and continue',
+    },
 };

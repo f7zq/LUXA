@@ -2488,5 +2488,17 @@ export const sv = {
     "sub": "Spåra din prenumeration genom begäran nummer",
     "paidToast": "Vi har din anteckning. Granskningen kommer att bekräfta överföringen.",
     "footnote": "En avvisad begäran hindrar dig inte från att försöka igen."
+  },
+  "welcome": {
+    "title": "Avsluta dina uppgifter",
+    "govLabel": "Governorate",
+    "countryLabel": "Land",
+    "minorNote": "Under 18 år är barnläget på: chatt och offentliga inlägg är stängda.",
+    "save": "Spara och fortsätt",
+    "nameLabel": "Namnet som visar",
+    "changePhoto": "Byt foto",
+    "birthLabel": "Födelseår",
+    "photoLabel": "Ditt foto",
+    "hideLabel": "Göm min plats från topplistan"
   }
 };

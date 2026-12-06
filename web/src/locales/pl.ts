@@ -2488,5 +2488,17 @@ export const pl = {
     "footnote": "Odrzucona prośba nie powstrzymuje Cię przed ponowną próbą.",
     "paidToast": "Mamy twoją notatkę. Recenzja potwierdzi transfer.",
     "empty": "Nie ma prośby o ten numer."
+  },
+  "welcome": {
+    "countryLabel": "Kraj",
+    "govLabel": "Gubernatorstwo",
+    "save": "Zapisz i kontynuuj",
+    "title": "Dokończ swoje dane",
+    "birthLabel": "Rok urodzenia",
+    "nameLabel": "Nazwa, która pokazuje",
+    "photoLabel": "Twoje zdjęcie",
+    "changePhoto": "Zmień zdjęcie",
+    "hideLabel": "Ukryj moje miejsce w tabeli liderów",
+    "minorNote": "Poniżej 18 roku życia tryb dziecięcy jest włączony: czat i publikacje publiczne są zamknięte."
   }
 };

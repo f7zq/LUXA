@@ -2488,5 +2488,17 @@ export const nl = {
     "footnote": "Een afgewezen verzoek weerhoudt u er niet van om het opnieuw te proberen.",
     "empty": "Geen verzoek met dat nummer.",
     "paidToast": "We hebben je briefje gekregen. De beoordeling bevestigt de overdracht."
+  },
+  "welcome": {
+    "countryLabel": "Land",
+    "save": "Opslaan en doorgaan",
+    "title": "Maak uw gegevens af",
+    "govLabel": "Gouvernement",
+    "minorNote": "Onder de 18 jaar is de kindermodus ingeschakeld: chatten en openbare berichten zijn gesloten.",
+    "hideLabel": "Verberg mijn plaats op het scorebord",
+    "nameLabel": "De naam die zichtbaar is",
+    "changePhoto": "Foto wijzigen",
+    "photoLabel": "Jouw foto",
+    "birthLabel": "Geboorte jaar"
   }
 };

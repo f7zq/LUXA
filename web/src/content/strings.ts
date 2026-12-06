@@ -2294,3 +2294,16 @@ export const orders = {
   empty: 'مفيش طلب بالرقم ده.',
   footnote: 'الطلب المرفوض مش بيمنعك من إنك تجرب تاني.',
 };
+
+export const welcome = {
+  title: 'كمّل بياناتك',
+  photoLabel: 'صورتك',
+  changePhoto: 'تغيير الصورة',
+  nameLabel: 'الاسم اللي هيظهر',
+  birthLabel: 'سنة الميلاد',
+  countryLabel: 'البلد',
+  govLabel: 'المحافظة',
+  hideLabel: 'اخفي موقعي من لوحة المتصدرين',
+  minorNote: 'تحت ١٨ سنة بيتشغّل وضع الأطفال: الدردشة والنشر العام مقفولين.',
+  save: 'حفظ وكمّل',
+};

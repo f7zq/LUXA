@@ -2488,5 +2488,17 @@ export const it = {
     "sub": "Tieni traccia del tuo abbonamento in base al numero di richiesta",
     "footnote": "Una richiesta respinta non ti impedisce di riprovare.",
     "paidToast": "Abbiamo ricevuto la tua nota. La revisione confermerà il trasferimento."
+  },
+  "welcome": {
+    "govLabel": "Governatorato",
+    "title": "Completa i tuoi dettagli",
+    "save": "Salva e continua",
+    "countryLabel": "Paese",
+    "minorNote": "Minori di 18 anni, è attiva la modalità ragazzi: chat e post pubblici sono chiusi.",
+    "nameLabel": "Il nome che mostra",
+    "changePhoto": "Cambia foto",
+    "photoLabel": "La tua foto",
+    "birthLabel": "Anno di nascita",
+    "hideLabel": "Nascondi la mia posizione dalla classifica"
   }
 };

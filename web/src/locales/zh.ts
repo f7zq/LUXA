@@ -2488,5 +2488,17 @@ export const zh = {
     "kicker": "我的订单",
     "status_rejected": "被拒绝",
     "paidToast": "我们收到了你的便条。审核将确认转移。"
+  },
+  "welcome": {
+    "save": "保存并继续",
+    "changePhoto": "更改照片",
+    "countryLabel": "国家",
+    "birthLabel": "出生年份",
+    "govLabel": "省",
+    "title": "完成您的详细信息",
+    "minorNote": "18 岁以下，儿童模式开启：聊天和公开发帖关闭。",
+    "hideLabel": "在排行榜中隐藏我的位置",
+    "nameLabel": "显示的名称",
+    "photoLabel": "你的照片"
   }
 };

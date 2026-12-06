@@ -2488,5 +2488,17 @@ export const ko = {
     "empty": "해당 번호에는 요청이 없습니다.",
     "footnote": "요청이 거부되더라도 다시 시도할 수 있습니다.",
     "paidToast": "당신의 메모를 받았습니다. 검토를 통해 이전이 확인됩니다."
+  },
+  "welcome": {
+    "govLabel": "주",
+    "save": "저장하고 계속하세요",
+    "title": "세부정보를 완료하세요.",
+    "countryLabel": "국가",
+    "hideLabel": "리더보드에서 내 위치 숨기기",
+    "minorNote": "18세 미만은 키즈 모드가 켜져 있습니다. 채팅과 공개 게시가 차단됩니다.",
+    "birthLabel": "출생연도",
+    "changePhoto": "사진 변경",
+    "nameLabel": "보여주는 이름",
+    "photoLabel": "귀하의 사진"
   }
 };

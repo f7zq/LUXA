@@ -2488,5 +2488,17 @@ export const fr = {
     "reasonMismatch": "Le numéro de transaction ne correspond pas.",
     "paidToast": "Nous avons reçu votre note. L'examen confirmera le transfert.",
     "paidNoActivation": "J'ai payé mais il n'est pas actif"
+  },
+  "welcome": {
+    "govLabel": "Gouvernorat",
+    "countryLabel": "Pays",
+    "title": "Terminez vos coordonnées",
+    "birthLabel": "Année de naissance",
+    "save": "Enregistrer et continuer",
+    "changePhoto": "Changer de photo",
+    "photoLabel": "Votre photo",
+    "nameLabel": "Le nom qui montre",
+    "minorNote": "Moins de 18 ans, le mode enfants est activé : le chat et les publications publiques sont fermés.",
+    "hideLabel": "Cacher ma place dans le classement"
   }
 };

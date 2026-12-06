@@ -2488,5 +2488,17 @@ export const de = {
     "cancel": "Anfrage abbrechen",
     "newOrder": "Neue Anfrage",
     "paidToast": "Wir haben Ihre Nachricht erhalten. Die Überprüfung bestätigt die Übertragung."
+  },
+  "welcome": {
+    "title": "Vervollständigen Sie Ihre Angaben",
+    "govLabel": "Gouvernement",
+    "countryLabel": "Land",
+    "save": "Speichern und fortfahren",
+    "changePhoto": "Foto ändern",
+    "nameLabel": "Der Name, der angezeigt wird",
+    "photoLabel": "Dein Foto",
+    "birthLabel": "Geburtsjahr",
+    "hideLabel": "Verstecke meinen Platz vor der Bestenliste",
+    "minorNote": "Unter 18 Jahren ist der Kindermodus aktiviert: Chat und öffentliche Beiträge sind geschlossen."
   }
 };

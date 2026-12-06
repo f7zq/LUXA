@@ -2488,5 +2488,17 @@ export const tr = {
     "paidToast": "Notunu aldık. İnceleme transferi onaylayacaktır.",
     "empty": "Bu numarayla herhangi bir talep yok.",
     "footnote": "Reddedilen bir istek sizi tekrar denemekten alıkoymaz."
+  },
+  "welcome": {
+    "title": "Ayrıntılarınızı tamamlayın",
+    "changePhoto": "Fotoğrafı değiştir",
+    "countryLabel": "Ülke",
+    "save": "Kaydet ve devam et",
+    "govLabel": "Valilik",
+    "hideLabel": "Yerimi skor tablosundan gizle",
+    "nameLabel": "Gösterilen isim",
+    "photoLabel": "Fotoğrafınız",
+    "birthLabel": "Doğum yılı",
+    "minorNote": "18 yaş altı çocuk modu açıktır: sohbet ve herkese açık paylaşımlar kapalıdır."
   }
 };

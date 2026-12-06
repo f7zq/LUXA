@@ -2488,5 +2488,17 @@ export const ja = {
     "kicker": "私の注文",
     "footnote": "リクエストが拒否されても、再試行が妨げられることはありません。",
     "empty": "その番号ではリクエストはありません。"
+  },
+  "welcome": {
+    "save": "保存して続行",
+    "title": "詳細を完成させます",
+    "countryLabel": "国",
+    "govLabel": "県",
+    "hideLabel": "リーダーボードから自分の順位を隠す",
+    "birthLabel": "誕生年",
+    "changePhoto": "写真を変更する",
+    "nameLabel": "示す名前",
+    "photoLabel": "あなたの写真",
+    "minorNote": "18 歳未満はキッズ モードがオンになっており、チャットと公開投稿は閉鎖されています。"
   }
 };

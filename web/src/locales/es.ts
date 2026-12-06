@@ -2488,5 +2488,17 @@ export const es = {
     "canceledToast": "Solicitud cancelada",
     "footnote": "Una solicitud rechazada no le impide volver a intentarlo.",
     "empty": "No hay solicitud con ese número."
+  },
+  "welcome": {
+    "birthLabel": "año de nacimiento",
+    "save": "Guardar y continuar",
+    "title": "Termina tus datos",
+    "countryLabel": "País",
+    "changePhoto": "Cambiar foto",
+    "photoLabel": "tu foto",
+    "govLabel": "Gobernación",
+    "nameLabel": "El nombre que muestra",
+    "minorNote": "Menores de 18 años, el modo niños está activado: el chat y las publicaciones públicas están cerrados.",
+    "hideLabel": "Ocultar mi lugar en la clasificación"
   }
 };

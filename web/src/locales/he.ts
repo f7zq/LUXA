@@ -2488,5 +2488,17 @@ export const he = {
     "paidNoActivation": "שילמתי אבל זה לא פעיל",
     "sub": "עקוב אחר המנוי שלך לפי מספר בקשה",
     "reasonMismatch": "מספר העסקה אינו תואם."
+  },
+  "welcome": {
+    "title": "סיים את הפרטים שלך",
+    "countryLabel": "מְדִינָה",
+    "hideLabel": "הסתר את מקומי מלוח התוצאות",
+    "save": "שמור והמשך",
+    "nameLabel": "השם שמראה",
+    "changePhoto": "שנה תמונה",
+    "birthLabel": "שנת לידה",
+    "govLabel": "מחוז מחוז",
+    "photoLabel": "התמונה שלך",
+    "minorNote": "מתחת לגיל 18, מצב ילדים מופעל: הצ'אט והפרסום הציבורי סגורים."
   }
 };

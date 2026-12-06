@@ -2488,5 +2488,17 @@ export const pt = {
     "canceledToast": "Solicitação cancelada",
     "empty": "Nenhuma solicitação com esse número.",
     "footnote": "Uma solicitação rejeitada não impede você de tentar novamente."
+  },
+  "welcome": {
+    "govLabel": "Governatorato",
+    "save": "Salvar e continuar",
+    "countryLabel": "País",
+    "birthLabel": "Ano de nascimento",
+    "title": "Finalize seus detalhes",
+    "changePhoto": "Alterar foto",
+    "nameLabel": "O nome que mostra",
+    "photoLabel": "Sua foto",
+    "hideLabel": "Ocultar meu lugar da tabela de classificação",
+    "minorNote": "Menores de 18 anos, o modo infantil está ativado: o chat e as postagens públicas estão fechados."
   }
 };

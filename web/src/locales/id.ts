@@ -2488,5 +2488,17 @@ export const id = {
     "cancel": "Batalkan permintaan",
     "footnote": "Permintaan yang ditolak tidak menghentikan Anda untuk mencoba lagi.",
     "empty": "Tidak ada permintaan dengan nomor itu."
+  },
+  "welcome": {
+    "govLabel": "Kegubernuran",
+    "save": "Simpan dan lanjutkan",
+    "title": "Selesaikan detail Anda",
+    "countryLabel": "Negara",
+    "birthLabel": "Tahun lahir",
+    "changePhoto": "Ganti foto",
+    "photoLabel": "Foto Anda",
+    "nameLabel": "Nama yang menunjukkan",
+    "minorNote": "Di bawah 18 tahun, mode anak aktif: chat dan postingan publik ditutup.",
+    "hideLabel": "Sembunyikan tempat saya dari papan peringkat"
   }
 };
