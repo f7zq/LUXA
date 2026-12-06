@@ -2229,5 +2229,55 @@ export const pl = {
     ],
     "meta": "{a} odpowiedzi · {h} pomocne",
     "emptyAnswer": "Nie ma jeszcze odpowiedzi. Pierwsza odpowiedź rozpoczyna wątek."
+  },
+  "mistakes": {
+    "summary": {
+      "rows": [
+        {
+          "label": "Słowa wymagające sprawdzenia"
+        },
+        {
+          "label": "Ostatnie 7 dni"
+        },
+        {
+          "label": "Poprawione"
+        }
+      ],
+      "title": "Podsumowanie błędu"
+    },
+    "insteadOf": "zamiast:",
+    "range": "Ostatnie 7 dni",
+    "title": "Moje błędy",
+    "start": "Rozpocznij przegląd błędów",
+    "words": [
+      {
+        "unit": "Jednostka 3",
+        "topic": "Życie codzienne",
+        "sentence": "W tygodniu rzadko jemy poza domem.",
+        "instead": "szukać"
+      },
+      {
+        "unit": "Jednostka 4",
+        "topic": "Praca",
+        "sentence": "Osiągnęła swój cel przed latem.",
+        "instead": "bardzo się starać"
+      },
+      {
+        "topic": "Praca",
+        "unit": "Jednostka 4",
+        "instead": "przynieść",
+        "sentence": "Zabrali papiery z biurka."
+      }
+    ],
+    "cards": {
+      "note": "Zamień swoje błędy w karty zawierające obraz i dźwięk każdego słowa.",
+      "cta": "Eksportuj karty",
+      "chip": "Funkcja subskrybenta",
+      "title": "Przejrzyj karty",
+      "sent": "Karty są gotowe do eksportu"
+    },
+    "lead": "Każde słowo, które pomyliłeś, z jego znaczeniem, brzmieniem i właściwą odpowiedzią.",
+    "count": "{n} słów wymaga sprawdzenia",
+    "kicker": "MOJE BŁĘDY"
   }
 };

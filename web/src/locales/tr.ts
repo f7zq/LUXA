@@ -2229,5 +2229,55 @@ export const tr = {
         "text": "Geçmiş basit yerine şimdiki zamanı ne zaman kullanırım?"
       }
     ]
+  },
+  "mistakes": {
+    "summary": {
+      "rows": [
+        {
+          "label": "İncelenmesi gereken kelimeler"
+        },
+        {
+          "label": "Son 7 gün"
+        },
+        {
+          "label": "Düzeltildi"
+        }
+      ],
+      "title": "Hata özeti"
+    },
+    "range": "Son 7 gün",
+    "insteadOf": "yerine:",
+    "title": "hatalarım",
+    "lead": "Yanlış bildiğin her kelime, anlamı, sesi ve doğru cevabıyla.",
+    "words": [
+      {
+        "unit": "Ünite 3",
+        "topic": "Günlük yaşam",
+        "sentence": "Hafta içi nadiren dışarıda yemek yeriz.",
+        "instead": "aramak"
+      },
+      {
+        "unit": "Ünite 4",
+        "topic": "İş",
+        "sentence": "Hedefine yazdan önce ulaştı.",
+        "instead": "çok denemek"
+      },
+      {
+        "unit": "Ünite 4",
+        "topic": "İş",
+        "sentence": "Masadaki kağıtları topladılar.",
+        "instead": "getirmek"
+      }
+    ],
+    "cards": {
+      "note": "Hatalarınızı her kelimenin resmini ve sesini taşıyan kartlara dönüştürün.",
+      "chip": "Abone özelliği",
+      "cta": "Kartları dışa aktar",
+      "title": "Kartları inceleyin",
+      "sent": "Kartlar ihracata hazır"
+    },
+    "count": "{n} kelimenin incelenmesi gerekiyor",
+    "kicker": "HATALARIM",
+    "start": "Hata incelemesini başlat"
   }
 };

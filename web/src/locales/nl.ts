@@ -2229,5 +2229,55 @@ export const nl = {
     ],
     "meta": "{a} antwoorden · {h} nuttig",
     "emptyAnswer": "Nog geen antwoorden. Het eerste antwoord start de draad."
+  },
+  "mistakes": {
+    "insteadOf": "in plaats van:",
+    "range": "Laatste 7 dagen",
+    "title": "Mijn fouten",
+    "summary": {
+      "rows": [
+        {
+          "label": "Woorden die herziening behoeven"
+        },
+        {
+          "label": "Laatste 7 dagen"
+        },
+        {
+          "label": "Gecorrigeerd"
+        }
+      ],
+      "title": "Samenvatting van de fout"
+    },
+    "cards": {
+      "note": "Zet uw fouten om in kaarten met de afbeelding en het geluid van elk woord.",
+      "sent": "De kaarten zijn klaar om te exporteren",
+      "chip": "Abonneefunctie",
+      "cta": "Exporteer de kaarten",
+      "title": "Kaarten beoordelen"
+    },
+    "lead": "Elk woord dat je fout hebt, met de betekenis, de klank en het juiste antwoord.",
+    "words": [
+      {
+        "unit": "Eenheid 3",
+        "topic": "Dagelijks leven",
+        "instead": "zoeken",
+        "sentence": "Doordeweeks gaan we zelden uit eten."
+      },
+      {
+        "topic": "Werk",
+        "unit": "Eenheid 4",
+        "instead": "hard proberen",
+        "sentence": "Ze bereikte haar doel vóór de zomer."
+      },
+      {
+        "topic": "Werk",
+        "instead": "brengen",
+        "unit": "Eenheid 4",
+        "sentence": "Ze pakten de papieren van het bureau."
+      }
+    ],
+    "start": "Start de beoordeling van de fouten",
+    "count": "{n} woorden hebben herziening nodig",
+    "kicker": "MIJN FOUTEN"
   }
 };

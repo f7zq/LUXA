@@ -1,0 +1,137 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Shell } from '../ui/Shell';
+import { Toast } from '../ui/Toast';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* 66 · 67 — /mistakes. أخطائي: كل كلمة غلطت فيها بصوتها وصورتها ومعناها وبديلها،
+   وملخص الأخطاء وتصدير البطاقات على الشاشة الكبيرة. الأعداد في الملف مش في القاموس. */
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+const SUMMARY_VALUES: Record<string, number> = { need: 3, week: 3, fixed: 11 };
+
+export function Mistakes() {
+  const { t } = useI18n();
+  const m = t.mistakes;
+  const nav = useNavigate();
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const speak = (word: string) => {
+    try {
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = 'en-GB';
+      window.speechSynthesis.speak(u);
+    } catch {
+      /* no speech in this browser */
+    }
+  };
+
+  return (
+    <Shell path="/mistakes">
+      <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1fr_260px] lg:items-start lg:gap-5">
+        <div className="flex flex-col gap-3">
+          <header className="flex flex-col gap-1 pt-1">
+            <h1 className="m-0 text-title font-bold text-ink">{m.title}</h1>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{m.kicker}</span>
+            <p className="m-0 mt-1 text-[10.5px] leading-[1.85] text-ink3">{m.lead}</p>
+          </header>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <b className="text-[12px] font-bold text-ink">{fill(m.count, { n: m.words.length })}</b>
+            <span className="text-[10px] text-ink3">{m.range}</span>
+            <button
+              type="button"
+              onClick={() => nav('/review')}
+              className="order-last h-10 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk lg:order-none lg:w-auto lg:px-4"
+            >
+              {m.start}
+            </button>
+          </div>
+
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+            {m.words.map((w) => (
+              <li key={w.id}>
+                <article className="overflow-hidden rounded-[12px] border border-line bg-surface">
+                  <div className="flex items-start gap-3 p-3">
+                    <img src="/images/word.jpg" alt="" className="h-[78px] w-[90px] flex-none rounded-[8px] object-cover" />
+                    <div className="flex flex-1 flex-col gap-0.5">
+                      <b className="text-[15px] font-bold leading-tight text-ink" dir="ltr">
+                        {w.word}
+                      </b>
+                      <span className="text-[10px] text-ink3" dir="ltr">
+                        {w.phonetic}
+                      </span>
+                      <span className="text-[9.5px] text-ink3">
+                        {w.unit} · {w.topic}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => speak(w.word)}
+                      aria-label={w.word}
+                      className="mt-1 grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/55 text-goldBright"
+                    >
+                      <Icon name="play" size={13} />
+                    </button>
+                  </div>
+                  <div className="border-t border-line px-3 py-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <span className="text-[10.5px] text-ink3">
+                        {m.meaning} <b className="text-[11px] font-bold text-ink">{w.meaning}</b>
+                      </span>
+                      <span className="text-[10.5px] text-ink3">
+                        {m.insteadOf} <b className="text-[11px] font-bold text-goldBright">{w.instead}</b>
+                      </span>
+                    </div>
+                    <p className="m-0 mt-1.5 text-[10.5px] leading-[1.8] text-ink2" dir="ltr">
+                      {w.sentence}
+                    </p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
+            <h2 className="m-0 text-[12px] font-bold text-ink">{m.summary.title}</h2>
+            <ul className="m-0 mt-1 flex list-none flex-col p-0">
+              {m.summary.rows.map((row) => (
+                <li key={row.id} className="flex items-center justify-between gap-3 py-2">
+                  <span className="text-[10.5px] text-ink2">{row.label}</span>
+                  <b className="text-[12px] font-bold text-ink" dir="ltr">
+                    {SUMMARY_VALUES[row.id]}
+                  </b>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="rounded-[12px] border border-line bg-surface p-3.5">
+            <div className="flex items-start justify-between gap-2">
+              <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9px] font-semibold text-goldBright">
+                {m.cards.chip}
+              </span>
+              <b className="text-[12.5px] font-bold text-ink">{m.cards.title}</b>
+            </div>
+            <p className="m-0 mt-2 text-[10px] leading-[1.8] text-ink3">{m.cards.note}</p>
+            <button
+              type="button"
+              onClick={() => say(m.cards.sent)}
+              className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+            >
+              {m.cards.cta}
+            </button>
+          </section>
+        </div>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

@@ -2229,5 +2229,55 @@ export const sv = {
     ],
     "title": "Studentfrågor",
     "emptyAnswer": "Inga svar än. Det första svaret startar tråden."
+  },
+  "mistakes": {
+    "insteadOf": "i stället för:",
+    "title": "Mina misstag",
+    "range": "Senaste 7 dagarna",
+    "summary": {
+      "rows": [
+        {
+          "label": "Ord som behöver ses över"
+        },
+        {
+          "label": "Senaste 7 dagarna"
+        },
+        {
+          "label": "Rättad"
+        }
+      ],
+      "title": "Sammanfattning av misstag"
+    },
+    "words": [
+      {
+        "unit": "Enhet 3",
+        "instead": "att leta efter",
+        "topic": "Det dagliga livet",
+        "sentence": "Vi äter sällan ute under veckan."
+      },
+      {
+        "unit": "Enhet 4",
+        "topic": "Arbete",
+        "instead": "att försöka hårt",
+        "sentence": "Hon nådde sitt mål före sommaren."
+      },
+      {
+        "topic": "Arbete",
+        "unit": "Enhet 4",
+        "sentence": "De plockade ihop papperen från skrivbordet.",
+        "instead": "att ta med"
+      }
+    ],
+    "count": "{n} ord behöver granskas",
+    "cards": {
+      "cta": "Exportera korten",
+      "title": "Granska kort",
+      "chip": "Prenumerantfunktion",
+      "note": "Förvandla dina misstag till kort som bär varje ords bild och ljud.",
+      "sent": "Korten är redo att exporteras"
+    },
+    "kicker": "MINA FEL",
+    "lead": "Varje ord du har fel, med dess betydelse, dess ljud och rätt svar.",
+    "start": "Börja misstag granskning"
   }
 };

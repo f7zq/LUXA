@@ -2045,3 +2045,34 @@ export const questions = {
     { id: 'q4', text: 'إمتى أستخدم present perfect بدل past simple؟', solved: false, helpful: 3, answers: [] },
   ],
 };
+
+export const mistakes = {
+  title: 'أخطائي',
+  kicker: 'MY MISTAKES',
+  lead: 'كل كلمة غلطت فيها، مع معناها وصوتها وإجابتها الصحيحة.',
+  count: '{n} كلمات تحتاج مراجعة',
+  range: 'آخر 7 أيام',
+  meaning: 'المعنى',
+  insteadOf: 'بدل:',
+  start: 'ابدأ مراجعة الأخطاء',
+  summary: {
+    title: 'ملخص الأخطاء',
+    rows: [
+      { id: 'need', label: 'كلمات تحتاج مراجعة' },
+      { id: 'week', label: 'آخر 7 أيام' },
+      { id: 'fixed', label: 'تم تصحيحها' },
+    ],
+  },
+  cards: {
+    title: 'بطاقات المراجعة',
+    chip: 'ميزة للمشتركين',
+    note: 'صغّر الأخطاء في صورة بطاقات تحمل الصورة والصوت لكل كلمة.',
+    cta: 'صدّر البطاقات',
+    sent: 'جهزنا البطاقات للتصدير',
+  },
+  words: [
+    { id: 'm1', word: 'seldom', phonetic: '/ˈseldəm/', unit: 'الوحدة ٣', topic: 'الحياة اليومية', meaning: 'نادرًا', instead: 'يبحث', sentence: 'We seldom eat out during the week.' },
+    { id: 'm2', word: 'achieve', phonetic: '/əˈtʃiːv/', unit: 'الوحدة ٤', topic: 'العمل', meaning: 'يُحقّق', instead: 'يجتهد', sentence: 'She achieved her goal before the summer.' },
+    { id: 'm3', word: 'gather', phonetic: '/ˈɡæðə/', unit: 'الوحدة ٤', topic: 'العمل', meaning: 'يجمع', instead: 'يجيب', sentence: 'They gathered the papers from the desk.' },
+  ],
+};

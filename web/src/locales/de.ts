@@ -2229,5 +2229,55 @@ export const de = {
     ],
     "emptyAnswer": "Noch keine Antworten. Die erste Antwort startet den Thread.",
     "meta": "{a} antwortet · {h} hilfreich"
+  },
+  "mistakes": {
+    "range": "Letzte 7 Tage",
+    "title": "Meine Fehler",
+    "summary": {
+      "rows": [
+        {
+          "label": "Wörter, die überprüft werden müssen"
+        },
+        {
+          "label": "Letzte 7 Tage"
+        },
+        {
+          "label": "Korrigiert"
+        }
+      ],
+      "title": "Fehlerzusammenfassung"
+    },
+    "insteadOf": "anstatt:",
+    "kicker": "MEINE FEHLER",
+    "cards": {
+      "chip": "Abonnentenfunktion",
+      "cta": "Exportieren Sie die Karten",
+      "title": "Rezensionskarten",
+      "sent": "Die Karten sind zum Export bereit",
+      "note": "Verwandeln Sie Ihre Fehler in Karten, die das Bild und den Ton jedes Wortes enthalten."
+    },
+    "count": "{n} Wörter müssen überprüft werden",
+    "words": [
+      {
+        "topic": "Alltag",
+        "instead": "suchen",
+        "unit": "Einheit 3",
+        "sentence": "Unter der Woche gehen wir selten auswärts essen."
+      },
+      {
+        "topic": "Arbeiten",
+        "unit": "Einheit 4",
+        "instead": "Mühe geben",
+        "sentence": "Sie hat ihr Ziel noch vor dem Sommer erreicht."
+      },
+      {
+        "unit": "Einheit 4",
+        "topic": "Arbeiten",
+        "instead": "bringen",
+        "sentence": "Sie sammelten die Papiere vom Schreibtisch."
+      }
+    ],
+    "start": "Starten Sie die Fehlerüberprüfung",
+    "lead": "Jedes Wort, das Sie falsch verstanden haben, mit seiner Bedeutung, seinem Klang und der richtigen Antwort."
   }
 };

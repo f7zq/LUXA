@@ -2229,5 +2229,55 @@ export const es = {
     ],
     "meta": "{a} respuestas · {h} útil",
     "emptyAnswer": "Aún no hay respuestas. La primera respuesta inicia el hilo."
+  },
+  "mistakes": {
+    "range": "últimos 7 días",
+    "title": "mis errores",
+    "insteadOf": "en lugar de:",
+    "summary": {
+      "rows": [
+        {
+          "label": "Palabras que necesitan revisión"
+        },
+        {
+          "label": "últimos 7 días"
+        },
+        {
+          "label": "Corregido"
+        }
+      ],
+      "title": "Resumen de errores"
+    },
+    "cards": {
+      "cta": "exportar las tarjetas",
+      "chip": "Función de suscriptor",
+      "title": "Tarjetas de revisión",
+      "note": "Convierte tus errores en tarjetas que contengan la imagen y el sonido de cada palabra.",
+      "sent": "Las tarjetas están listas para exportar."
+    },
+    "count": "{n} palabras necesitan revisión",
+    "kicker": "MIS ERRORES",
+    "words": [
+      {
+        "unit": "Unidad 3",
+        "instead": "buscar",
+        "topic": "vida diaria",
+        "sentence": "Rara vez salimos a comer durante la semana."
+      },
+      {
+        "unit": "Unidad 4",
+        "topic": "Trabajar",
+        "sentence": "Logró su objetivo antes del verano.",
+        "instead": "esforzarse mucho"
+      },
+      {
+        "unit": "Unidad 4",
+        "topic": "Trabajar",
+        "instead": "traer",
+        "sentence": "Recogieron los papeles del escritorio."
+      }
+    ],
+    "lead": "Cada palabra que te equivocaste, con su significado, su sonido y la respuesta correcta.",
+    "start": "Iniciar la revisión de errores"
   }
 };

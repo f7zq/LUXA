@@ -2229,5 +2229,55 @@ export const pt = {
     "noAnswers": "Ainda não há respostas",
     "helpful": "útil {h}",
     "cta": "Faça uma pergunta"
+  },
+  "mistakes": {
+    "insteadOf": "em vez de:",
+    "title": "Meus erros",
+    "summary": {
+      "rows": [
+        {
+          "label": "Palavras que precisam de revisão"
+        },
+        {
+          "label": "Últimos 7 dias"
+        },
+        {
+          "label": "Corrigido"
+        }
+      ],
+      "title": "Resumo do erro"
+    },
+    "cards": {
+      "title": "Revise os cartões",
+      "chip": "Recurso de assinante",
+      "cta": "Exporte os cartões",
+      "sent": "Os cartões estão prontos para exportação",
+      "note": "Transforme seus erros em cartões que contenham a imagem e o som de cada palavra."
+    },
+    "kicker": "MEUS ERROS",
+    "range": "Últimos 7 dias",
+    "count": "{n} palavras precisam de revisão",
+    "words": [
+      {
+        "instead": "procurar",
+        "unit": "Unidade 3",
+        "sentence": "Raramente comemos fora durante a semana.",
+        "topic": "Vida diária"
+      },
+      {
+        "unit": "Unidade 4",
+        "topic": "Trabalhar",
+        "sentence": "Ela alcançou seu objetivo antes do verão.",
+        "instead": "para se esforçar"
+      },
+      {
+        "unit": "Unidade 4",
+        "topic": "Trabalhar",
+        "instead": "trazer",
+        "sentence": "Eles recolheram os papéis da mesa."
+      }
+    ],
+    "start": "Comece a revisão dos erros",
+    "lead": "Cada palavra que você errou, com seu significado, seu som e a resposta certa."
   }
 };

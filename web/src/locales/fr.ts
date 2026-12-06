@@ -2229,5 +2229,55 @@ export const fr = {
         "text": "Quand dois-je utiliser le présent parfait au lieu du passé simple ?"
       }
     ]
+  },
+  "mistakes": {
+    "insteadOf": "au lieu de:",
+    "summary": {
+      "rows": [
+        {
+          "label": "Des mots à revoir"
+        },
+        {
+          "label": "7 derniers jours"
+        },
+        {
+          "label": "Corrigé"
+        }
+      ],
+      "title": "Résumé des erreurs"
+    },
+    "title": "Mes erreurs",
+    "kicker": "MES ERREURS",
+    "count": "{n} mots doivent être révisés",
+    "words": [
+      {
+        "unit": "Unité 3",
+        "instead": "chercher",
+        "topic": "Vie quotidienne",
+        "sentence": "Nous mangeons rarement au restaurant en semaine."
+      },
+      {
+        "unit": "Unité 4",
+        "topic": "Travail",
+        "sentence": "Elle a atteint son objectif avant l’été.",
+        "instead": "faire de gros efforts"
+      },
+      {
+        "unit": "Unité 4",
+        "topic": "Travail",
+        "instead": "apporter",
+        "sentence": "Ils rassemblèrent les papiers sur le bureau."
+      }
+    ],
+    "start": "Commencer l'examen des erreurs",
+    "cards": {
+      "sent": "Les cartes sont prêtes à exporter",
+      "note": "Transformez vos erreurs en cartes contenant l’image et le son de chaque mot.",
+      "title": "Cartes de révision",
+      "chip": "Fonctionnalité d'abonné",
+      "cta": "Exporter les cartes"
+    },
+    "lead": "Chaque mot que vous vous êtes trompé, avec sa signification, sa sonorité et la bonne réponse.",
+    "range": "7 derniers jours"
   }
 };

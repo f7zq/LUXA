@@ -2033,4 +2033,34 @@ export const en: Dict = {
         { id: 'q4', text: 'When do I use present perfect instead of past simple?', solved: false, helpful: 3, answers: [] },
       ],
     },
+    mistakes: {
+      title: 'My mistakes',
+      kicker: 'MY MISTAKES',
+      lead: 'Every word you got wrong, with its meaning, its sound and the right answer.',
+      count: '{n} words need review',
+      range: 'Last 7 days',
+      meaning: 'Meaning',
+      insteadOf: 'instead of:',
+      start: 'Start the mistakes review',
+      summary: {
+        title: 'Mistake summary',
+        rows: [
+          { id: 'need', label: 'Words that need review' },
+          { id: 'week', label: 'Last 7 days' },
+          { id: 'fixed', label: 'Corrected' },
+        ],
+      },
+      cards: {
+        title: 'Review cards',
+        chip: 'Subscriber feature',
+        note: 'Turn your mistakes into cards that carry each word\u2019s picture and sound.',
+        cta: 'Export the cards',
+        sent: 'The cards are ready to export',
+      },
+      words: [
+        { id: 'm1', word: 'seldom', phonetic: '/\u02c8seld\u0259m/', unit: 'Unit 3', topic: 'Daily life', meaning: 'rarely', instead: 'to look for', sentence: 'We seldom eat out during the week.' },
+        { id: 'm2', word: 'achieve', phonetic: '/\u0259\u02c8t\u0283i\u02d0v/', unit: 'Unit 4', topic: 'Work', meaning: 'to reach', instead: 'to try hard', sentence: 'She achieved her goal before the summer.' },
+        { id: 'm3', word: 'gather', phonetic: '/\u02c8\u0261\u00e6\u00f0\u0259/', unit: 'Unit 4', topic: 'Work', meaning: 'to collect', instead: 'to bring', sentence: 'They gathered the papers from the desk.' },
+      ],
+    },
 };

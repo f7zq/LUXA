@@ -2229,5 +2229,55 @@ export const it = {
         "text": "Quando utilizzo il presente perfetto invece del passato semplice?"
       }
     ]
+  },
+  "mistakes": {
+    "summary": {
+      "rows": [
+        {
+          "label": "Parole che necessitano di revisione"
+        },
+        {
+          "label": "Ultimi 7 giorni"
+        },
+        {
+          "label": "Corretto"
+        }
+      ],
+      "title": "Riepilogo degli errori"
+    },
+    "insteadOf": "invece di:",
+    "range": "Ultimi 7 giorni",
+    "title": "I miei errori",
+    "cards": {
+      "cta": "Esporta le carte",
+      "sent": "Le carte sono pronte per l'esportazione",
+      "title": "Schede di revisione",
+      "chip": "Funzionalità dell'abbonato",
+      "note": "Trasforma i tuoi errori in carte che portano l'immagine e il suono di ogni parola."
+    },
+    "count": "{n} parole necessitano di revisione",
+    "kicker": "I MIEI ERRORI",
+    "start": "Inizia la revisione degli errori",
+    "words": [
+      {
+        "unit": "Unità 3",
+        "sentence": "Raramente mangiamo fuori durante la settimana.",
+        "topic": "Vita quotidiana",
+        "instead": "cercare"
+      },
+      {
+        "unit": "Unità 4",
+        "topic": "Lavoro",
+        "sentence": "Ha raggiunto il suo obiettivo prima dell'estate.",
+        "instead": "sforzarsi"
+      },
+      {
+        "unit": "Unità 4",
+        "topic": "Lavoro",
+        "sentence": "Raccolsero le carte dalla scrivania.",
+        "instead": "portare"
+      }
+    ],
+    "lead": "Ogni parola che hai sbagliato, con il suo significato, il suo suono e la risposta giusta."
   }
 };

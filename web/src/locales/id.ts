@@ -2229,5 +2229,55 @@ export const id = {
       }
     ],
     "kicker": "PERTANYAAN SISWA"
+  },
+  "mistakes": {
+    "range": "7 hari terakhir",
+    "title": "kesalahan saya",
+    "insteadOf": "alih-alih:",
+    "summary": {
+      "rows": [
+        {
+          "label": "Kata-kata yang perlu ditinjau"
+        },
+        {
+          "label": "7 hari terakhir"
+        },
+        {
+          "label": "Dikoreksi"
+        }
+      ],
+      "title": "Ringkasan kesalahan"
+    },
+    "cards": {
+      "title": "Kartu ulasan",
+      "chip": "Fitur pelanggan",
+      "cta": "Ekspor kartunya",
+      "sent": "Kartu siap diekspor",
+      "note": "Ubah kesalahan Anda menjadi kartu yang memuat gambar dan suara setiap kata."
+    },
+    "count": "{n} kata perlu ditinjau",
+    "kicker": "KESALAHAN SAYA",
+    "words": [
+      {
+        "unit": "Satuan 3",
+        "instead": "untuk mencari",
+        "topic": "Kehidupan sehari-hari",
+        "sentence": "Kami jarang makan di luar selama seminggu."
+      },
+      {
+        "topic": "Bekerja",
+        "unit": "Satuan 4",
+        "instead": "untuk berusaha keras",
+        "sentence": "Dia mencapai tujuannya sebelum musim panas."
+      },
+      {
+        "unit": "Satuan 4",
+        "topic": "Bekerja",
+        "instead": "untuk membawa",
+        "sentence": "Mereka mengumpulkan kertas-kertas dari meja."
+      }
+    ],
+    "start": "Mulai peninjauan kesalahan",
+    "lead": "Setiap kata yang Anda salah, beserta maknanya, bunyinya, dan jawaban yang benar."
   }
 };
