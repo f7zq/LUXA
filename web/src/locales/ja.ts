@@ -2076,7 +2076,8 @@ export const ja = {
     "collection": "セット",
     "knowToast": "保存されました",
     "note": "カードを裏返すと意味がわかります。",
-    "unsureToast": "少し後で戻ってきます"
+    "unsureToast": "少し後で戻ってきます",
+    "meaningLabel": "意味"
   },
   "speed": {
     "title": "スピードチャレンジ",
@@ -2278,6 +2279,27 @@ export const ja = {
         "instead": "持ってくる"
       }
     ],
-    "lead": "あなたが間違えたすべての単語、その意味、音、そして正解。"
+    "lead": "あなたが間違えたすべての単語、その意味、音、そして正解。",
+    "meaningLabel": "意味"
+  },
+  "placement": {
+    "about": {
+      "round": "ラウンド",
+      "time": "予想時間",
+      "left": "残りの質問",
+      "title": "試験について",
+      "of": "の",
+      "minutes": "分",
+      "note": "質問ごとに決まった時間はありません。レベルバンドに到達するとテストは停止します。"
+    },
+    "prompt": "適切な言葉を選んでください",
+    "title": "プレースメントテスト",
+    "doneToast": "テストは終了しました",
+    "subtitle": "まずレベルを設定してください",
+    "kicker": "プレースメントテスト",
+    "roundChip": "ラウンド3",
+    "progress": "{n} / 15",
+    "easierToast": "より簡単なレベルから始める",
+    "easier": "レベルを一段階簡単に選択できます"
   }
 };

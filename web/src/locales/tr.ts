@@ -2076,7 +2076,8 @@ export const tr = {
     "flip": "Çevir",
     "knowToast": "Kaydedildi",
     "unsureToast": "Biraz sonra tekrar gelir",
-    "note": "Anlamını görmek için kartı çevirin."
+    "note": "Anlamını görmek için kartı çevirin.",
+    "meaningLabel": "Anlam"
   },
   "speed": {
     "seconds": "saniye",
@@ -2278,6 +2279,27 @@ export const tr = {
     },
     "count": "{n} kelimenin incelenmesi gerekiyor",
     "kicker": "HATALARIM",
-    "start": "Hata incelemesini başlat"
+    "start": "Hata incelemesini başlat",
+    "meaningLabel": "Anlam"
+  },
+  "placement": {
+    "about": {
+      "round": "Yuvarlak",
+      "of": "ile ilgili",
+      "minutes": "dakika",
+      "time": "Beklenen süre",
+      "title": "Test hakkında",
+      "left": "Kalan sorular",
+      "note": "Soru başına sabit bir süre yoktur. Bir seviye bandına ulaşıldığında test durdurulur."
+    },
+    "easierToast": "Daha kolay bir seviyeden başlamak",
+    "easier": "Bir adım daha kolay bir seviye seçin",
+    "kicker": "YERLEŞTİRME TESTİ",
+    "progress": "{n} / 15",
+    "doneToast": "Test bitti",
+    "subtitle": "Önce seviyenizi belirleyin",
+    "roundChip": "3. Tur",
+    "prompt": "Doğru kelimeyi seç",
+    "title": "Yerleştirme testi"
   }
 };

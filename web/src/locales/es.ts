@@ -2076,7 +2076,8 @@ export const es = {
     "kicker": "Enlazando palabras · FLASHCARDS",
     "note": "Gira la tarjeta para ver el significado.",
     "knowToast": "Guardado",
-    "collection": "el conjunto"
+    "collection": "el conjunto",
+    "meaningLabel": "Significado"
   },
   "speed": {
     "seconds": "artículos de segunda clase",
@@ -2278,6 +2279,27 @@ export const es = {
       }
     ],
     "lead": "Cada palabra que te equivocaste, con su significado, su sonido y la respuesta correcta.",
-    "start": "Iniciar la revisión de errores"
+    "start": "Iniciar la revisión de errores",
+    "meaningLabel": "Significado"
+  },
+  "placement": {
+    "about": {
+      "round": "Redondo",
+      "of": "de",
+      "minutes": "minutos",
+      "title": "sobre la prueba",
+      "time": "tiempo esperado",
+      "left": "Quedan preguntas",
+      "note": "No hay tiempo fijo por pregunta. La prueba se detiene una vez que se alcanza una banda de nivel."
+    },
+    "title": "prueba de nivel",
+    "progress": "{n} / 15",
+    "prompt": "Elige la palabra correcta",
+    "doneToast": "La prueba ha terminado",
+    "kicker": "PRUEBA DE UBICACIÓN",
+    "subtitle": "Establece tu nivel primero",
+    "roundChip": "Ronda 3",
+    "easierToast": "Empezando desde un nivel más fácil",
+    "easier": "Elige un nivel un paso más fácil"
   }
 };

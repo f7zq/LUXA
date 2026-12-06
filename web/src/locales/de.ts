@@ -2076,7 +2076,8 @@ export const de = {
     "flip": "Umdrehen",
     "note": "Drehen Sie die Karte um, um die Bedeutung zu sehen.",
     "unsureToast": "Kommt etwas später zurück",
-    "kicker": "Verknüpfungswörter · FLASHCARDS"
+    "kicker": "Verknüpfungswörter · FLASHCARDS",
+    "meaningLabel": "Bedeutung"
   },
   "speed": {
     "title": "Geschwindigkeitsherausforderung",
@@ -2278,6 +2279,27 @@ export const de = {
       }
     ],
     "start": "Starten Sie die Fehlerüberprüfung",
-    "lead": "Jedes Wort, das Sie falsch verstanden haben, mit seiner Bedeutung, seinem Klang und der richtigen Antwort."
+    "lead": "Jedes Wort, das Sie falsch verstanden haben, mit seiner Bedeutung, seinem Klang und der richtigen Antwort.",
+    "meaningLabel": "Bedeutung"
+  },
+  "placement": {
+    "roundChip": "Runde 3",
+    "about": {
+      "round": "Runden",
+      "of": "von",
+      "minutes": "Minuten",
+      "note": "Keine feste Zeit pro Frage. Der Test stoppt, sobald ein Levelband erreicht ist.",
+      "title": "Über den Test",
+      "time": "Erwartete Zeit",
+      "left": "Fragen offen"
+    },
+    "easierToast": "Beginnend mit einem einfacheren Niveau",
+    "easier": "Wählen Sie eine Stufe, die einen Schritt einfacher ist",
+    "progress": "{n} / 15",
+    "title": "Einstufungstest",
+    "kicker": "EINSTUFUNGSTEST",
+    "subtitle": "Stellen Sie zunächst Ihr Level ein",
+    "prompt": "Wählen Sie das richtige Wort",
+    "doneToast": "Der Test ist beendet"
   }
 };

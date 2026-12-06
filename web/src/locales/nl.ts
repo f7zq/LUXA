@@ -2076,7 +2076,8 @@ export const nl = {
     "knowToast": "Opgeslagen",
     "unsureToast": "Komt iets later terug",
     "note": "Draai de kaart om om de betekenis te zien.",
-    "know": "Ik weet het"
+    "know": "Ik weet het",
+    "meaningLabel": "Betekenis"
   },
   "speed": {
     "seconds": "seconden",
@@ -2278,6 +2279,27 @@ export const nl = {
     ],
     "start": "Start de beoordeling van de fouten",
     "count": "{n} woorden hebben herziening nodig",
-    "kicker": "MIJN FOUTEN"
+    "kicker": "MIJN FOUTEN",
+    "meaningLabel": "Betekenis"
+  },
+  "placement": {
+    "about": {
+      "round": "Ronde",
+      "of": "van",
+      "minutes": "notulen",
+      "left": "Er zijn nog vragen",
+      "title": "Over de proef",
+      "time": "Verwachte tijd",
+      "note": "Geen vaste tijd per vraag. De test stopt zodra een niveauband is bereikt."
+    },
+    "easierToast": "Beginnend vanaf een eenvoudiger niveau",
+    "easier": "Kies een niveau één stap eenvoudiger",
+    "prompt": "Kies het juiste woord",
+    "title": "Plaatsingstest",
+    "subtitle": "Stel eerst uw niveau in",
+    "roundChip": "Ronde 3",
+    "progress": "{n} / 15",
+    "doneToast": "De test is voltooid",
+    "kicker": "PLAATSING TEST"
   }
 };

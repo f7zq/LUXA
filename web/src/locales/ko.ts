@@ -2076,7 +2076,8 @@ export const ko = {
     "know": "나는 그것을 알고 있다",
     "unsure": "확실하지 않음",
     "note": "카드를 뒤집어서 의미를 확인하세요.",
-    "unsureToast": "조금 있다가 다시 온다"
+    "unsureToast": "조금 있다가 다시 온다",
+    "meaningLabel": "의미"
   },
   "speed": {
     "title": "스피드 챌린지",
@@ -2278,6 +2279,27 @@ export const ko = {
     ],
     "insteadOf": "대신:",
     "kicker": "내 실수",
-    "count": "{n} 단어 검토가 필요함"
+    "count": "{n} 단어 검토가 필요함",
+    "meaningLabel": "의미"
+  },
+  "placement": {
+    "roundChip": "3라운드",
+    "about": {
+      "round": "둥근",
+      "of": "~의",
+      "minutes": "분",
+      "note": "문제당 정해진 시간은 없습니다. 레벨 밴드에 도달하면 테스트가 중지됩니다.",
+      "time": "예상시간",
+      "left": "남은 질문",
+      "title": "시험에 대하여"
+    },
+    "easierToast": "더 쉬운 레벨부터 시작하기",
+    "easier": "한 단계 더 쉽게 레벨을 선택하세요",
+    "progress": "{n} / 15",
+    "subtitle": "먼저 레벨을 설정하세요.",
+    "prompt": "올바른 단어를 선택하세요",
+    "kicker": "배치 테스트",
+    "title": "배치고사",
+    "doneToast": "테스트가 끝났습니다"
   }
 };

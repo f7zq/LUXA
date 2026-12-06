@@ -2076,7 +2076,8 @@ export const it = {
     "knowToast": "Salvato",
     "collection": "L'insieme",
     "flip": "Capovolgi",
-    "unsureToast": "Ritorna un po' più tardi"
+    "unsureToast": "Ritorna un po' più tardi",
+    "meaningLabel": "Senso"
   },
   "speed": {
     "title": "Sfida di velocità",
@@ -2278,6 +2279,27 @@ export const it = {
         "instead": "portare"
       }
     ],
-    "lead": "Ogni parola che hai sbagliato, con il suo significato, il suo suono e la risposta giusta."
+    "lead": "Ogni parola che hai sbagliato, con il suo significato, il suo suono e la risposta giusta.",
+    "meaningLabel": "Senso"
+  },
+  "placement": {
+    "roundChip": "Turno 3",
+    "about": {
+      "round": "Girare",
+      "of": "Di",
+      "minutes": "minuti",
+      "time": "Tempo previsto",
+      "title": "A proposito della prova",
+      "left": "Domande rimaste",
+      "note": "Nessun tempo fisso per domanda. Il test si interrompe una volta raggiunta una fascia di livello."
+    },
+    "easier": "Scegli un livello un passo più semplice",
+    "easierToast": "A partire da un livello più semplice",
+    "prompt": "Scegli la parola giusta",
+    "kicker": "PROVA DI COLLOCAMENTO",
+    "subtitle": "Imposta prima il tuo livello",
+    "progress": "{n}/15",
+    "doneToast": "La prova è terminata",
+    "title": "Prova di posizionamento"
   }
 };

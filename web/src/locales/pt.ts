@@ -2076,7 +2076,8 @@ export const pt = {
     "kicker": "Palavras de ligação · FLASHCARDS",
     "collection": "O conjunto",
     "note": "Vire o cartão para ver o significado.",
-    "unsureToast": "Volta um pouco mais tarde"
+    "unsureToast": "Volta um pouco mais tarde",
+    "meaningLabel": "Significado"
   },
   "speed": {
     "seconds": "segundos",
@@ -2278,6 +2279,27 @@ export const pt = {
       }
     ],
     "start": "Comece a revisão dos erros",
-    "lead": "Cada palavra que você errou, com seu significado, seu som e a resposta certa."
+    "lead": "Cada palavra que você errou, com seu significado, seu som e a resposta certa.",
+    "meaningLabel": "Significado"
+  },
+  "placement": {
+    "about": {
+      "round": "Redondo",
+      "minutes": "minutos",
+      "of": "de",
+      "title": "Sobre o teste",
+      "left": "Perguntas restantes",
+      "time": "Tempo esperado",
+      "note": "Não há tempo fixo por pergunta. O teste para quando uma faixa de nível é atingida."
+    },
+    "easier": "Escolha um nível um passo mais fácil",
+    "easierToast": "Começando de um nível mais fácil",
+    "doneToast": "O teste terminou",
+    "subtitle": "Defina seu nível primeiro",
+    "kicker": "TESTE DE COLOCAÇÃO",
+    "prompt": "Escolha a palavra certa",
+    "progress": "{n} / 15",
+    "roundChip": "Rodada 3",
+    "title": "Teste de nivelamento"
   }
 };

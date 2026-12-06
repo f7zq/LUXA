@@ -2076,7 +2076,8 @@ export const sv = {
     "kicker": "Länkord · FLASHCARDS",
     "unsureToast": "Återkommer lite senare",
     "note": "Vänd på kortet för att se meningen.",
-    "know": "Jag vet det"
+    "know": "Jag vet det",
+    "meaningLabel": "Menande"
   },
   "speed": {
     "seconds": "sekunder",
@@ -2278,6 +2279,27 @@ export const sv = {
     },
     "kicker": "MINA FEL",
     "lead": "Varje ord du har fel, med dess betydelse, dess ljud och rätt svar.",
-    "start": "Börja misstag granskning"
+    "start": "Börja misstag granskning",
+    "meaningLabel": "Menande"
+  },
+  "placement": {
+    "about": {
+      "round": "Runda",
+      "minutes": "minuter",
+      "of": "av",
+      "note": "Ingen fast tid per fråga. Testet avbryts när ett nivåband nås.",
+      "title": "Om testet",
+      "time": "Förväntad tid",
+      "left": "Frågor kvar"
+    },
+    "roundChip": "Omgång 3",
+    "progress": "{n} / 15",
+    "kicker": "PLACERINGSTEST",
+    "subtitle": "Ställ in din nivå först",
+    "doneToast": "Testet är avslutat",
+    "title": "Placeringstest",
+    "prompt": "Välj rätt ord",
+    "easier": "Välj en nivå ett steg lättare",
+    "easierToast": "Börjar från en lättare nivå"
   }
 };

@@ -2076,7 +2076,8 @@ export const zh = {
     "flip": "翻动",
     "knowToast": "已保存",
     "note": "翻转卡片即可查看其含义。",
-    "unsureToast": "稍后回来"
+    "unsureToast": "稍后回来",
+    "meaningLabel": "意义"
   },
   "speed": {
     "seconds": "秒",
@@ -2278,6 +2279,27 @@ export const zh = {
       "chip": "订阅者功能",
       "title": "复习卡",
       "cta": "导出卡片"
-    }
+    },
+    "meaningLabel": "意义"
+  },
+  "placement": {
+    "about": {
+      "round": "圆形的",
+      "left": "剩下的问题",
+      "title": "关于测试",
+      "time": "预计时间",
+      "of": "的",
+      "minutes": "分钟",
+      "note": "每题没有固定时间。一旦达到水平带，测试就会停止。"
+    },
+    "kicker": "分班测试",
+    "progress": "{n} / 15",
+    "roundChip": "第三轮",
+    "subtitle": "首先设置你的级别",
+    "title": "分班测试",
+    "doneToast": "测试结束",
+    "prompt": "选择正确的词",
+    "easier": "更轻松地选择级别",
+    "easierToast": "从更简单的水平开始"
   }
 };

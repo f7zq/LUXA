@@ -45,11 +45,11 @@ export function Flashcards() {
 
         <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="m-0 text-[12px] font-bold text-ink">{f.meaning}</h2>
+            <h2 className="m-0 text-[12px] font-bold text-ink">{f.meaningLabel}</h2>
             <button
               type="button"
               onClick={() => speak(card.example)}
-              aria-label={f.meaning}
+              aria-label={f.meaningLabel}
               className="grid h-7 w-7 place-items-center rounded-full border border-line text-ink3"
             >
               <Icon name="play" size={11} />

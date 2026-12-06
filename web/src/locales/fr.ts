@@ -2076,7 +2076,8 @@ export const fr = {
     "knowToast": "Enregistré",
     "kicker": "Mots de liaison · FLASHCARDS",
     "note": "Retournez la carte pour voir la signification.",
-    "unsureToast": "Je reviens un peu plus tard"
+    "unsureToast": "Je reviens un peu plus tard",
+    "meaningLabel": "Signification"
   },
   "speed": {
     "seconds": "secondes",
@@ -2278,6 +2279,27 @@ export const fr = {
       "cta": "Exporter les cartes"
     },
     "lead": "Chaque mot que vous vous êtes trompé, avec sa signification, sa sonorité et la bonne réponse.",
-    "range": "7 derniers jours"
+    "range": "7 derniers jours",
+    "meaningLabel": "Signification"
+  },
+  "placement": {
+    "about": {
+      "round": "Rond",
+      "title": "À propos de l'examen",
+      "left": "Questions restantes",
+      "of": "de",
+      "minutes": "minutes",
+      "time": "Heure prévue",
+      "note": "Pas de temps fixe par question. Le test s'arrête une fois qu'une bande de niveau est atteinte."
+    },
+    "title": "Test de niveau",
+    "progress": "{n} / 15",
+    "kicker": "TEST DE PLACEMENT",
+    "prompt": "Choisissez le bon mot",
+    "subtitle": "Définissez d'abord votre niveau",
+    "roundChip": "Tour 3",
+    "doneToast": "L'essai est terminé",
+    "easier": "Choisissez un niveau un peu plus facilement",
+    "easierToast": "Partir d'un niveau plus facile"
   }
 };

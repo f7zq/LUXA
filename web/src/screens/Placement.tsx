@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Toast } from '../ui/Toast';
+import { useI18n } from '../i18n';
+
+/* 68 · 69 — /placement. اختبار تحديد المستوى: سؤال اختيار من متعدد بعدّاد جولة وشريط تقدم،
+   وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+const ITEMS = [
+  { id: 'p1', sentence: 'She ____ to the market every morning.', options: ['go', 'goes', 'going', 'gone'], right: 1 },
+  { id: 'p2', sentence: 'I ____ here since 2020.', options: ['live', 'lived', 'have lived', 'living'], right: 2 },
+  { id: 'p3', sentence: 'They ____ the report before the meeting.', options: ['finish', 'finished', 'finishing', 'finishes'], right: 1 },
+];
+const TOTAL = 15;
+const START = 7;
+
+export function Placement() {
+  const { t } = useI18n();
+  const p = t.placement;
+  const [idx, setIdx] = useState(0);
+  const [step, setStep] = useState(START);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const item = ITEMS[idx];
+
+  const choose = (i: number) => {
+    if (picked !== null) return;
+    setPicked(i);
+    window.setTimeout(() => {
+      if (step >= TOTAL) {
+        say(p.doneToast);
+        setPicked(null);
+        return;
+      }
+      setStep((s) => Math.min(TOTAL, s + 1));
+      setIdx((v) => (v + 1) % ITEMS.length);
+      setPicked(null);
+    }, 650);
+  };
+
+  return (
+    <Shell path="/placement">
+      <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1fr_260px] lg:items-start lg:gap-5">
+        <div className="flex flex-col gap-3">
+          <header className="flex flex-col items-end gap-1 pt-1">
+            <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{p.kicker}</span>
+            <span className="mt-0.5 text-[10.5px] text-ink3">{p.subtitle}</span>
+          </header>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold text-ink2" dir="ltr">
+              {fill(p.progress, { n: step })}
+            </span>
+            <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2">{p.roundChip}</span>
+          </div>
+
+          <div className="flex h-1 w-full overflow-hidden rounded-full bg-surface2">
+            <div className="h-full rounded-full bg-goldgrad" style={{ width: (step / TOTAL) * 100 + '%' }} />
+          </div>
+
+          <section className="rounded-[12px] border border-line bg-surface px-3.5 py-4">
+            <span className="block text-[9.5px] text-ink3">{p.prompt}</span>
+            <p className="m-0 mt-2 text-center text-[12.5px] leading-[1.9] text-ink" dir="ltr">
+              {item.sentence}
+            </p>
+          </section>
+
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            {item.options.map((opt, i) => (
+              <li key={opt}>
+                <button
+                  type="button"
+                  onClick={() => choose(i)}
+                  aria-pressed={picked === i}
+                  className={
+                    'flex h-11 w-full items-center justify-between gap-3 rounded-[10px] border px-3 text-start ' +
+                    (picked === i ? 'border-gold bg-gold/10' : 'border-line bg-surface')
+                  }
+                >
+                  <span className="text-[12px] font-semibold text-ink" dir="ltr">
+                    {opt}
+                  </span>
+                  <span
+                    className={
+                      'grid h-5 w-5 flex-none place-items-center rounded-full text-[9.5px] font-bold ' +
+                      (picked === i ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink3')
+                    }
+                  >
+                    {i + 1}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            onClick={() => say(p.easierToast)}
+            className="h-11 w-full rounded-[10px] border border-line bg-surface text-[11.5px] font-semibold text-ink2"
+          >
+            {p.easier}
+          </button>
+        </div>
+
+        <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
+          <h2 className="m-0 text-[12px] font-bold text-ink">{p.about.title}</h2>
+          <ul className="m-0 mt-1 flex list-none flex-col p-0">
+            <li className="flex items-center justify-between gap-3 py-2">
+              <span className="text-[10.5px] text-ink2">{p.about.round}</span>
+              <b className="text-[11px] font-bold text-ink">
+                3 {p.about.of} 3
+              </b>
+            </li>
+            <li className="flex items-center justify-between gap-3 py-2">
+              <span className="text-[10.5px] text-ink2">{p.about.left}</span>
+              <b className="text-[11px] font-bold text-ink" dir="ltr">
+                {TOTAL - step}
+              </b>
+            </li>
+            <li className="flex items-center justify-between gap-3 py-2">
+              <span className="text-[10.5px] text-ink2">{p.about.time}</span>
+              <b className="text-[11px] font-bold text-ink">
+                4 {p.about.minutes}
+              </b>
+            </li>
+          </ul>
+          <p className="m-0 mt-1 text-[9.5px] leading-[1.8] text-ink3">{p.about.note}</p>
+        </section>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

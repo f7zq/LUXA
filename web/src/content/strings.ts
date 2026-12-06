@@ -1933,7 +1933,7 @@ export const review = {
 export const flashcards = {
   title: 'البطاقات',
   kicker: 'أدوات الربط · FLASHCARDS',
-  meaning: 'المعنى',
+  meaningLabel: 'المعنى',
   collection: 'المجموعة',
   rows: [
     { id: 'f1', label: 'عمرها', value: '4 بطاقات' },
@@ -2052,7 +2052,7 @@ export const mistakes = {
   lead: 'كل كلمة غلطت فيها، مع معناها وصوتها وإجابتها الصحيحة.',
   count: '{n} كلمات تحتاج مراجعة',
   range: 'آخر 7 أيام',
-  meaning: 'المعنى',
+  meaningLabel: 'المعنى',
   insteadOf: 'بدل:',
   start: 'ابدأ مراجعة الأخطاء',
   summary: {
@@ -2075,4 +2075,25 @@ export const mistakes = {
     { id: 'm2', word: 'achieve', phonetic: '/əˈtʃiːv/', unit: 'الوحدة ٤', topic: 'العمل', meaning: 'يُحقّق', instead: 'يجتهد', sentence: 'She achieved her goal before the summer.' },
     { id: 'm3', word: 'gather', phonetic: '/ˈɡæðə/', unit: 'الوحدة ٤', topic: 'العمل', meaning: 'يجمع', instead: 'يجيب', sentence: 'They gathered the papers from the desk.' },
   ],
+};
+
+export const placement = {
+  title: 'اختبار تحديد المستوى',
+  kicker: 'PLACEMENT TEST',
+  subtitle: 'حدد مستواك أولًا',
+  roundChip: 'الجولة 3',
+  progress: '{n} / 15',
+  prompt: 'اختر الكلمة الصحيحة',
+  easier: 'اختر مستوى أسهل بدرجة',
+  easierToast: 'هنبدأ من مستوى أسهل',
+  doneToast: 'خلصت الاختبار',
+  about: {
+    title: 'عن الاختبار',
+    round: 'الجولة',
+    left: 'الأسئلة المتبقية',
+    time: 'المدة المتوقعة',
+    of: 'من',
+    minutes: 'دقائق',
+    note: 'لا يوجد وقت محدد لكل سؤال. يتوقف الاختبار عند بلوغ بيت مستوى.',
+  },
 };

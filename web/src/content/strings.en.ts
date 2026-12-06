@@ -1924,7 +1924,7 @@ export const en: Dict = {
     flashcards: {
       title: 'Flashcards',
       kicker: 'Linking words · FLASHCARDS',
-      meaning: 'Meaning',
+      meaningLabel: 'Meaning',
       collection: 'The set',
       rows: [
         { id: 'f1', label: 'Age', value: '4 cards' },
@@ -2039,7 +2039,7 @@ export const en: Dict = {
       lead: 'Every word you got wrong, with its meaning, its sound and the right answer.',
       count: '{n} words need review',
       range: 'Last 7 days',
-      meaning: 'Meaning',
+      meaningLabel: 'Meaning',
       insteadOf: 'instead of:',
       start: 'Start the mistakes review',
       summary: {
@@ -2062,5 +2062,25 @@ export const en: Dict = {
         { id: 'm2', word: 'achieve', phonetic: '/\u0259\u02c8t\u0283i\u02d0v/', unit: 'Unit 4', topic: 'Work', meaning: 'to reach', instead: 'to try hard', sentence: 'She achieved her goal before the summer.' },
         { id: 'm3', word: 'gather', phonetic: '/\u02c8\u0261\u00e6\u00f0\u0259/', unit: 'Unit 4', topic: 'Work', meaning: 'to collect', instead: 'to bring', sentence: 'They gathered the papers from the desk.' },
       ],
+    },
+    placement: {
+      title: 'Placement test',
+      kicker: 'PLACEMENT TEST',
+      subtitle: 'Set your level first',
+      roundChip: 'Round 3',
+      progress: '{n} / 15',
+      prompt: 'Pick the right word',
+      easier: 'Choose a level one step easier',
+      easierToast: 'Starting from an easier level',
+      doneToast: 'The test is finished',
+      about: {
+        title: 'About the test',
+        round: 'Round',
+        left: 'Questions left',
+        time: 'Expected time',
+        of: 'of',
+        minutes: 'minutes',
+        note: 'No fixed time per question. The test stops once a level band is reached.',
+      },
     },
 };

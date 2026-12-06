@@ -2076,7 +2076,8 @@ export const pl = {
     "flip": "Trzepnięcie",
     "know": "Wiem to",
     "note": "Odwróć kartę, aby zobaczyć znaczenie.",
-    "unsureToast": "Wraca trochę później"
+    "unsureToast": "Wraca trochę później",
+    "meaningLabel": "Oznaczający"
   },
   "speed": {
     "seconds": "towary drugiej jakości",
@@ -2278,6 +2279,27 @@ export const pl = {
     },
     "lead": "Każde słowo, które pomyliłeś, z jego znaczeniem, brzmieniem i właściwą odpowiedzią.",
     "count": "{n} słów wymaga sprawdzenia",
-    "kicker": "MOJE BŁĘDY"
+    "kicker": "MOJE BŁĘDY",
+    "meaningLabel": "Oznaczający"
+  },
+  "placement": {
+    "roundChip": "Runda 3",
+    "about": {
+      "round": "Okrągły",
+      "of": "z",
+      "minutes": "protokół",
+      "left": "Pozostały pytania",
+      "title": "O teście",
+      "time": "Oczekiwany czas",
+      "note": "Brak ustalonego czasu na pytanie. Test kończy się po osiągnięciu określonego poziomu."
+    },
+    "title": "Próba lokacyjna",
+    "subtitle": "Najpierw ustal swój poziom",
+    "prompt": "Wybierz właściwe słowo",
+    "kicker": "TEST Umiejscowienia",
+    "doneToast": "Test został zakończony",
+    "easier": "Wybierz poziom o jeden krok łatwiejszy",
+    "progress": "{rzecz.} / 15",
+    "easierToast": "Zaczynając od łatwiejszego poziomu"
   }
 };

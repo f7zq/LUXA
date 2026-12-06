@@ -2076,7 +2076,8 @@ export const id = {
     "kicker": "Kata penghubung · FLASHCARDS",
     "note": "Balikkan kartu untuk melihat artinya.",
     "know": "Saya mengetahuinya",
-    "collection": "set"
+    "collection": "set",
+    "meaningLabel": "Arti"
   },
   "speed": {
     "seconds": "detik",
@@ -2278,6 +2279,27 @@ export const id = {
       }
     ],
     "start": "Mulai peninjauan kesalahan",
-    "lead": "Setiap kata yang Anda salah, beserta maknanya, bunyinya, dan jawaban yang benar."
+    "lead": "Setiap kata yang Anda salah, beserta maknanya, bunyinya, dan jawaban yang benar.",
+    "meaningLabel": "Arti"
+  },
+  "placement": {
+    "about": {
+      "round": "Bulat",
+      "title": "Tentang ujian",
+      "left": "Pertanyaan tersisa",
+      "of": "dari",
+      "minutes": "menit",
+      "note": "Tidak ada waktu tetap untuk setiap pertanyaan. Tes berhenti setelah pita level tercapai.",
+      "time": "Waktu yang diharapkan"
+    },
+    "title": "Tes penempatan",
+    "prompt": "Pilih kata yang tepat",
+    "roundChip": "Putaran 3",
+    "kicker": "UJI PENEMPATAN",
+    "subtitle": "Tetapkan level Anda terlebih dahulu",
+    "doneToast": "Tes selesai",
+    "progress": "{n} / 15",
+    "easier": "Pilih level satu langkah lebih mudah",
+    "easierToast": "Dimulai dari level yang lebih mudah"
   }
 };

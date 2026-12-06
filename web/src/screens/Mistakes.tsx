@@ -82,7 +82,7 @@ export function Mistakes() {
                   <div className="border-t border-line px-3 py-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                       <span className="text-[10.5px] text-ink3">
-                        {m.meaning} <b className="text-[11px] font-bold text-ink">{w.meaning}</b>
+                        {m.meaningLabel} <b className="text-[11px] font-bold text-ink">{w.meaning}</b>
                       </span>
                       <span className="text-[10.5px] text-ink3">
                         {m.insteadOf} <b className="text-[11px] font-bold text-goldBright">{w.instead}</b>
