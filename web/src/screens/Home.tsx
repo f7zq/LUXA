@@ -12,16 +12,19 @@ import { UserAvatar } from '../ui/UserAvatar';
    composer tools are visibly disabled until upload exists (defect 2), story labels are short enough to read whole
    (defect 33), and the copy is Modern Standard Arabic. */
 
+const STORY_IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.jpg', '/images/story-4.jpg', '/images/story-5.jpg'];
+
 function Stories() {
   const { t } = useI18n();
   return (
     <div className="flex gap-2.5 overflow-hidden pb-0.5 lg:gap-3">
-      {t.home.stories.map((s) => (
+      {t.home.stories.map((s, i) => (
         <button
           key={s.label}
           type="button"
           className="relative flex h-[118px] w-[78px] flex-none items-end justify-center overflow-hidden rounded-md border border-lineWarm bg-story p-2 lg:h-[138px] lg:w-[92px]"
         >
+          <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-storyFoot" />
           {s.flag ? <span className="absolute start-2 top-2 rounded-full bg-bg/60 px-1.5 py-px text-[8.5px] text-ink2">{s.flag}</span> : null}
           <span className="relative text-center text-[10.5px] leading-[1.35] text-ink">{s.label}</span>
@@ -45,7 +48,10 @@ function WordCard() {
   return (
     <section className="overflow-hidden rounded-lg border border-gold/40 bg-surface">
       <div className="relative flex min-h-[172px] flex-col items-center justify-center gap-2.5 bg-wordart px-4 pb-[18px] pt-3.5">
-        <span className="absolute inset-0 bg-storyTop" />
+        <span className="word-media absolute inset-0">
+          <img src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
+          <span className="absolute inset-0 bg-storyTop" />
+        </span>
         <span className="absolute start-3.5 top-3 z-[2] text-[11px] text-goldBright">{t.home.word.kicker}</span>
         <button
           type="button"
@@ -55,7 +61,7 @@ function WordCard() {
           <Icon name="play" />
         </button>
         <div className="relative z-[2] flex items-baseline gap-2.5">
-          <b className="font-en text-[36px] font-bold leading-[1.1] text-photoInk">{t.home.word.term}</b>
+          <b className="relative z-[2] font-en text-[36px] font-bold leading-[1.1] text-ink">{t.home.word.term}</b>
           <i dir="ltr" className="font-en text-[15px] not-italic text-ink2">{t.home.word.ipa}</i>
         </div>
         <p className="relative z-[2] m-0 text-center text-base2">{t.home.word.gloss}</p>

@@ -18,7 +18,7 @@ export function LegalLayout({ children, bar = false }: { children: React.ReactNo
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[720px] px-5 pb-16 pt-8 lg:pt-12">{children}</main>
+      <main className="mx-auto w-full max-w-[780px] px-5 pb-16 pt-8 lg:pt-12">{children}</main>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[900px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-meta text-ink3">

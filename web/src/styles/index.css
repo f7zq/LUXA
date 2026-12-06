@@ -158,6 +158,7 @@
 
   /* photograph scrims. The mobile band fades into the page; the aside fades into the form column, and its
      page-coloured edge follows the writing direction so it always sits beside the form. */
+  [data-theme='light'] .word-media { display: none; }
   .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.30) 0%, rgb(var(--luxa-scrim) / 0.62) 40%, rgb(var(--luxa-page)) 100%); }
   [data-theme='light'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.14) 0%, transparent 38%); }
   /* the photographs fade out through a mask instead of a colour wash, so the edge stays clean in both themes */

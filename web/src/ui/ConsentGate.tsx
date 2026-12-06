@@ -43,7 +43,7 @@ export function ConsentGate({ from }: { from: string }) {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-bg/95 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-[720px] flex-col gap-2.5 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex w-full max-w-[780px] flex-col gap-2.5 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p id="consent-state" className="m-0 text-[11px] leading-[1.8] text-ink3 sm:flex-1">
           {record ? `${copy.acceptedOn} ${agreedAt}` : atEnd ? copy.ready : copy.hint}
         </p>

@@ -39,7 +39,7 @@ export const nav = {
   ],
   tabs: [
     { label: 'الرئيسية', to: '/' },
-    { label: 'تعلّم', to: '/learn' },
+    { label: 'الدروس', to: '/learn' },
     { label: 'المجتمع', to: '/communities' },
     { label: 'الألعاب', to: '/games' },
     { label: 'الرسائل', to: '/messages' },

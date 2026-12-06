@@ -51,7 +51,7 @@ export const en: Dict = {
     ],
     tabs: [
       { label: 'Home', to: '/' },
-      { label: 'Learn', to: '/learn' },
+      { label: 'Lessons', to: '/learn' },
       { label: 'Community', to: '/communities' },
       { label: 'Games', to: '/games' },
       { label: 'Messages', to: '/messages' },
