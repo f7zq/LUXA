@@ -10,6 +10,7 @@ import { AuthConfirm } from './screens/AuthConfirm';
 import { Reset } from './screens/Reset';
 import { ResetNew } from './screens/ResetNew';
 import { Landing } from './screens/Landing';
+import { Messages, Thread } from './screens/Messages';
 import { Shell } from './ui/Shell';
 import { useI18n } from './i18n';
 
@@ -24,6 +25,10 @@ const BUILT: Record<string, ComponentType> = {
   '/reset': Reset,
   '/reset/new': ResetNew,
   '/landing': Landing,
+  '/messages': Messages,
+  '/messages/thread': () => <Thread />,
+  '/messages/reply': () => <Thread mode="reply" />,
+  '/messages/emoji': () => <Thread mode="emoji" />,
 };
 
 function Pending({ route }: { route: string }) {

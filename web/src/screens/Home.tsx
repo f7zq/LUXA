@@ -18,39 +18,77 @@ import { UserAvatar } from '../ui/UserAvatar';
 
 const STORY_IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.jpg', '/images/story-4.jpg', '/images/story-5.jpg'];
 const STORY_MS = 5000;
+const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: () => void }) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
-  const label = mine ? t.home.storyMine : t.home.stories[index].label;
+  const total = mine ? 1 : t.home.stories.length;
+  const [i, setI] = useState(mine ? 0 : index);
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [note, setNote] = useState('');
+  const [reacted, setReacted] = useState('');
+  const story = t.home.stories[i];
+  const name = mine ? t.home.storyMine : story.name;
+  const when = mine ? t.home.storyNow : story.time;
+  const caption = mine ? t.home.storyMine : story.topic;
 
   useEffect(() => {
-    const id = window.setTimeout(onClose, STORY_MS);
+    if (!note) return;
+    const id = window.setTimeout(() => setNote(''), 1800);
     return () => window.clearTimeout(id);
-  }, [onClose]);
+  }, [note]);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      if (i + 1 < total) setI(i + 1);
+      else onClose();
+    }, STORY_MS);
+    return () => window.clearTimeout(id);
+  }, [i, total, onClose]);
+
+  const submit = () => {
+    if (draft.trim()) setNote(t.home.storySent);
+    setDraft('');
+    setOpen(false);
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={label}>
-      <div className="mx-auto flex w-full max-w-[430px] items-center gap-2.5 px-3.5 pt-3.5">
-        <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink3/25">
-          <motion.span
-            className="block h-full rounded-full bg-goldBright"
-            initial={{ width: '0%' }}
-            animate={{ width: '100%' }}
-            transition={{ duration: reduce ? 0 : STORY_MS / 1000, ease: 'linear' }}
-          />
-        </span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t.home.storyClose}
-          className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface text-ink2"
-        >
-          <Icon name="close" size={18} />
-        </button>
+    <div className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={caption}>
+      <div className="mx-auto flex w-full max-w-[430px] flex-col gap-2.5 px-3.5 pt-3.5">
+        <div className="flex items-center gap-2.5">
+          <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink3/25">
+            <motion.span
+              key={i}
+              className="block h-full rounded-full bg-goldBright"
+              initial={{ width: '0%' }}
+              animate={{ width: '100%' }}
+              transition={{ duration: reduce ? 0 : STORY_MS / 1000, ease: 'linear' }}
+            />
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.home.storyClose}
+            className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface text-ink2"
+          >
+            <Icon name="close" size={18} />
+          </button>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/50 bg-surface2 text-[11px] font-bold text-goldBright">
+            {name.slice(0, 1)}
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <b className="truncate text-sm2 font-bold text-ink">{name}</b>
+            <span className="text-[10.5px] text-ink3">{when}</span>
+          </span>
+        </div>
       </div>
 
-      <button type="button" onClick={onClose} className="mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-3.5 text-start" aria-label={t.home.storyClose}>
+      <button type="button" onClick={onClose} className="mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2 text-start" aria-label={t.home.storyClose}>
         <span className="relative block h-full overflow-hidden rounded-xl border border-lineWarm bg-surface">
           {mine ? (
             <span className="absolute inset-0 grid place-items-center bg-surface2">
@@ -59,12 +97,79 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               </span>
             </span>
           ) : (
-            <img src={STORY_IMAGES[index % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           )}
           <span className="absolute inset-0 bg-storyFoot" />
-          <span className="absolute inset-x-0 bottom-0 p-4 text-base2 font-semibold text-ink">{label}</span>
+          <span className="absolute inset-x-0 bottom-0 p-4 text-base2 font-semibold text-[#f7f2e7]">{caption}</span>
         </span>
       </button>
+
+      <div className="mx-auto w-full max-w-[430px] px-3.5 pb-4">
+        <p className="m-0 h-4 pb-2 text-center text-[11px] text-goldBright" role="status">
+          {note}
+        </p>
+        <div className="flex items-center justify-center gap-2 pb-2.5">
+          {STORY_REACTIONS.map((e) => (
+            <button
+              key={e}
+              type="button"
+              aria-label={`${t.home.storyReact} ${e}`}
+              aria-pressed={reacted === e}
+              onClick={() => {
+                setReacted(e);
+                setNote(t.home.storyReactSent);
+              }}
+              className={
+                'emoji grid h-10 w-10 place-items-center rounded-full border text-[18px] ' +
+                (reacted === e ? 'border-gold bg-gold/15' : 'border-line bg-surface')
+              }
+            >
+              {e}
+            </button>
+          ))}
+        </div>
+        {open ? (
+          <div className="flex items-center gap-2">
+            <input
+              autoFocus
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') submit();
+              }}
+              aria-label={t.home.storyReply}
+              placeholder={t.home.storyReply}
+              className="h-11 flex-1 rounded-full border border-line bg-surface px-4 text-sm2 text-ink placeholder:text-ink3"
+            />
+            <button
+              type="button"
+              onClick={submit}
+              aria-label={t.home.storySend}
+              className="grid h-11 w-11 flex-none place-items-center rounded-full bg-goldgrad text-goldInk shadow-goldBtn"
+            >
+              <Icon name="plane" size={18} />
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="h-11 flex-1 rounded-full border border-line bg-surface px-4 text-start text-sm2 text-ink3"
+            >
+              {t.home.storyReply}
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label={t.home.storySend}
+              className="grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface2 text-goldBright"
+            >
+              <Icon name="plane" size={18} />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

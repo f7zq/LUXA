@@ -241,7 +241,17 @@ export function SideColumn() {
 }
 
 /** The signed-in shell. `bare` drops the side columns for auth and landing screens, which are drawn on their own. */
-export function Shell({ children, path, bare = false }: { children: React.ReactNode; path: string; bare?: boolean }) {
+export function Shell({
+  children,
+  path,
+  bare = false,
+  wide = false,
+}: {
+  children: React.ReactNode;
+  path: string;
+  bare?: boolean;
+  wide?: boolean;
+}) {
   const loc = useLocation();
   const p = path || loc.pathname;
   return (
@@ -249,8 +259,12 @@ export function Shell({ children, path, bare = false }: { children: React.ReactN
       <TopBar />
       <div
         className={
-          'mx-auto lg:grid lg:max-w-shell lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
-          (bare ? 'block' : 'lg:grid-cols-[252px_minmax(0,620px)_248px]')
+          'mx-auto lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
+          (bare
+            ? 'block'
+            : wide
+              ? 'lg:max-w-[1380px] lg:grid-cols-[252px_minmax(0,820px)_248px]'
+              : 'lg:max-w-shell lg:grid-cols-[252px_minmax(0,620px)_248px]')
         }
       >
         {bare ? null : <SideNav path={p} />}
