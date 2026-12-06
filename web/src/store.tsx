@@ -49,6 +49,8 @@ export type State = {
   comments: Record<string, number>;
   /** Every comment the reader wrote, with the handles it mentions, newest first. */
   commentLog: Comment[];
+  /** The one comment pinned under each of the reader's own posts: post key -> comment id. */
+  pinnedComment: Record<string, string>;
   sent: SentMessage[];
   convos: Convo[];
   readConvs: Record<string, boolean>;
@@ -91,6 +93,7 @@ const EMPTY: State = {
   saved: {},
   comments: {},
   commentLog: [],
+  pinnedComment: {},
   sent: [],
   convos: [],
   readConvs: {},
@@ -172,6 +175,8 @@ export type Store = {
   toggleLike: (key: string) => void;
   toggleSave: (key: string) => void;
   addComment: (key: string, body?: string, mentions?: string[]) => void;
+  /** Pinning a comment replaces whatever was pinned on that post; passing null unpins. */
+  pinComment: (key: string, commentId: string | null) => void;
   send: (conv: string, text: string, quote?: { name: string; text: string } | null) => void;
   addConvo: (name: string) => Convo;
   readConv: (conv: string) => void;
@@ -277,6 +282,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             ? [{ id: uid('comment'), key, body, mentions, at: new Date().toISOString() }, ...(p.commentLog ?? [])]
             : (p.commentLog ?? []),
         })),
+      pinComment: (key, commentId) =>
+        patch((p) => {
+          const next = { ...(p.pinnedComment ?? {}) };
+          if (commentId) next[key] = commentId;
+          else delete next[key];
+          return { ...p, pinnedComment: next };
+        }),
       send: (conv, text, quote = null) =>
         patch((p) => ({ ...p, sent: [...p.sent, { conv, id: uid('msg'), text, at: new Date().toISOString(), quote }] })),
       addConvo: (name) => {

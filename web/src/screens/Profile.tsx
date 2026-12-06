@@ -29,7 +29,7 @@ export function Profile() {
   const [tab, setTab] = useState<ProfileTab>(params.get('tab') === 'stories' ? 'stories' : 'posts');
   const [commentOn, setCommentOn] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
-  const { s, toggleLike, toggleSave, addComment } = useStore();
+  const { s, toggleLike, toggleSave, addComment, pinComment } = useStore();
 
   /* What the reader wrote on the home screen is on their profile too: one feed, two views. */
   const when = (iso: string) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
@@ -127,6 +127,11 @@ export function Profile() {
                     }}
                     replyLabel={t.mentions.reply}
                     replyToLabel={t.mentions.replyTo}
+                    pinnedId={(s.pinnedComment ?? {})[post.id] ?? ''}
+                    onPin={(commentId) => pinComment(post.id, (s.pinnedComment ?? {})[post.id] === commentId ? null : commentId)}
+                    pinLabel={t.pins.pin}
+                    unpinLabel={t.pins.unpin}
+                    pinnedLabel={t.pins.badge}
                     className="border-t border-line pt-2"
                   />
 

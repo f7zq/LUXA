@@ -2887,5 +2887,10 @@ export const pl = {
     "title": "Coś poszło nie tak",
     "mascotAlt": "Maskotka LUXA",
     "body": "Nie można wyświetlić tej strony. Spróbuj ponownie. Jeśli problem będzie się powtarzał, konieczne będzie ponowne załadowanie strony."
+  },
+  "pins": {
+    "unpin": "Odpiąć",
+    "pin": "Szpilka",
+    "badge": "Przypięty"
   }
 };

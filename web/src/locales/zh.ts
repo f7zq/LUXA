@@ -2887,5 +2887,10 @@ export const zh = {
     "retry": "再试一次",
     "body": "无法显示该页面。再试一次，如果这种情况持续发生，则需要重新加载页面。",
     "mascotAlt": "LUXA 吉祥物"
+  },
+  "pins": {
+    "pin": "别针",
+    "badge": "已固定",
+    "unpin": "取消固定"
   }
 };

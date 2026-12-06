@@ -2593,6 +2593,12 @@ export const members = {
   omar_zaki: { name: 'عمر زكي', initials: 'عز' },
 };
 
+export const pins = {
+  pin: 'تثبيت',
+  unpin: 'إلغاء التثبيت',
+  badge: 'مثبّت',
+};
+
 export const mentions = {
   listLabel: 'اقتراحات الأعضاء',
   hint: 'اكتب @ لإشارة عضو',

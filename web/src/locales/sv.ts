@@ -2887,5 +2887,10 @@ export const sv = {
     "mascotAlt": "LUXA-maskoten",
     "home": "Tillbaka till hemmet",
     "body": "Den här sidan kunde inte visas. Försök igen, och om det fortsätter att hända måste sidan laddas om."
+  },
+  "pins": {
+    "badge": "Fäst",
+    "pin": "Stift",
+    "unpin": "Lossa"
   }
 };

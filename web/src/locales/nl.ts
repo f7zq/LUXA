@@ -2887,5 +2887,10 @@ export const nl = {
     "retry": "Probeer het opnieuw",
     "mascotAlt": "De LUXA-mascotte",
     "body": "Deze pagina kon niet worden weergegeven. Probeer het opnieuw. Als het probleem zich blijft voordoen, moet de pagina opnieuw worden geladen."
+  },
+  "pins": {
+    "pin": "Pin",
+    "badge": "Vastgezet",
+    "unpin": "Losmaken"
   }
 };

@@ -2887,5 +2887,10 @@ export const es = {
     "home": "De vuelta a casa",
     "mascotAlt": "La mascota de LUXA",
     "body": "Esta página no se pudo mostrar. Inténtelo de nuevo y, si continúa sucediendo, es necesario recargar la página."
+  },
+  "pins": {
+    "pin": "Alfiler",
+    "badge": "Fijado",
+    "unpin": "Desprender"
   }
 };

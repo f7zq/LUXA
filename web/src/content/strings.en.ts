@@ -2557,6 +2557,11 @@ export const en: Dict = {
     hoda_samir: { name: 'Hoda Samir', initials: 'HS' },
     omar_zaki: { name: 'Omar Zaki', initials: 'OZ' },
   },
+  pins: {
+    pin: 'Pin',
+    unpin: 'Unpin',
+    badge: 'Pinned',
+  },
   mentions: {
     listLabel: 'Member suggestions',
     hint: 'Type @ to mention a member',

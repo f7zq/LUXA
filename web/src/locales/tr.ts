@@ -2887,5 +2887,10 @@ export const tr = {
     "title": "Bir şeyler ters gitti",
     "mascotAlt": "LUXA maskotu",
     "body": "Bu sayfa gösterilemedi. Tekrar deneyin; bu durum devam ederse sayfanın yeniden yüklenmesi gerekir."
+  },
+  "pins": {
+    "unpin": "Sabitlemeyi kaldır",
+    "badge": "Sabitlendi",
+    "pin": "Sabitle"
   }
 };

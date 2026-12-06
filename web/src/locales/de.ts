@@ -2887,5 +2887,10 @@ export const de = {
     "home": "Zurück nach Hause",
     "mascotAlt": "Das LUXA-Maskottchen",
     "body": "Diese Seite konnte nicht angezeigt werden. Versuchen Sie es erneut. Wenn das Problem weiterhin auftritt, muss die Seite neu geladen werden."
+  },
+  "pins": {
+    "pin": "Stift",
+    "badge": "Angepinnt",
+    "unpin": "Lösen"
   }
 };

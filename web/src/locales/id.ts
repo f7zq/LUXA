@@ -2887,5 +2887,10 @@ export const id = {
     "home": "Kembali ke rumah",
     "body": "Halaman ini tidak dapat ditampilkan. Coba lagi, dan jika ini terus terjadi, halaman perlu dimuat ulang.",
     "title": "Ada yang tidak beres"
+  },
+  "pins": {
+    "unpin": "Membuka peniti",
+    "badge": "Disematkan",
+    "pin": "Pin"
   }
 };

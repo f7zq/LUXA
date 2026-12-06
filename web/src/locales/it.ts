@@ -2887,5 +2887,10 @@ export const it = {
     "home": "Ritorno a casa",
     "body": "Impossibile visualizzare questa pagina. Riprova e, se il problema persiste, è necessario ricaricare la pagina.",
     "mascotAlt": "La mascotte LUXA"
+  },
+  "pins": {
+    "pin": "Spillo",
+    "unpin": "Sblocca",
+    "badge": "Appuntato"
   }
 };

@@ -2887,5 +2887,10 @@ export const fr = {
     "title": "Quelque chose s'est mal passé",
     "mascotAlt": "La mascotte LUXA",
     "body": "Cette page n'a pas pu être affichée. Réessayez, et si cela continue, la page doit être rechargée."
+  },
+  "pins": {
+    "pin": "Épingle",
+    "unpin": "Détacher",
+    "badge": "Épinglé"
   }
 };

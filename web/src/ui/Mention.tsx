@@ -295,6 +295,11 @@ export function CommentThread({
   onReply,
   replyLabel,
   replyToLabel,
+  pinnedId = '',
+  onPin,
+  pinLabel = '',
+  unpinLabel = '',
+  pinnedLabel = '',
   className = '',
 }: {
   rows: ThreadRow[];
@@ -302,15 +307,30 @@ export function CommentThread({
   onReply: (handle: string) => void;
   replyLabel: string;
   replyToLabel: string;
+  /** The comment pinned under this post, if any. It is drawn first. */
+  pinnedId?: string;
+  /** Supplied only by the author of the post: the author pins any comment on it, nobody else sees the action. */
+  onPin?: (commentId: string) => void;
+  pinLabel?: string;
+  unpinLabel?: string;
+  pinnedLabel?: string;
   className?: string;
 }) {
   if (rows.length === 0) return null;
+  /* The pinned comment leads the list; everything else keeps the order it came in. */
+  const ordered = pinnedId ? [...rows].sort((a, b) => (a.id === pinnedId ? -1 : b.id === pinnedId ? 1 : 0)) : rows;
   return (
     <ul className={'m-0 flex list-none flex-col gap-1.5 ' + className}>
-      {rows.map((row) => {
-        const canReply = row.handle !== '' && row.handle.toLowerCase() !== selfHandle.toLowerCase();
+      {ordered.map((row) => {
+        const isSelf = row.handle !== '' && row.handle.toLowerCase() === selfHandle.toLowerCase();
+        const canReply = row.handle !== '' && !isSelf;
+        const canPin = Boolean(onPin) && row.handle !== '';
+        const isPinned = row.id === pinnedId;
         return (
-          <li key={row.id} className="rounded-[8px] border border-line bg-surface2 px-2.5 py-1.5">
+          <li
+            key={row.id}
+            className={'rounded-[8px] border bg-surface2 px-2.5 py-1.5 ' + (isPinned ? 'border-gold/45' : 'border-line')}
+          >
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-center gap-1.5">
                 {row.initials ? (
@@ -319,7 +339,22 @@ export function CommentThread({
                   </span>
                 ) : null}
                 <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
+                {isPinned ? (
+                  <span className="flex-none rounded-full border border-gold/45 bg-gold/10 px-1.5 py-px text-[8.5px] font-semibold text-goldBright">
+                    {pinnedLabel}
+                  </span>
+                ) : null}
               </span>
+              {canPin ? (
+                <button
+                  type="button"
+                  aria-pressed={isPinned}
+                  onClick={() => onPin?.(row.id)}
+                  className="flex-none rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2"
+                >
+                  {isPinned ? unpinLabel : pinLabel}
+                </button>
+              ) : null}
               {canReply ? (
                 <button
                   type="button"

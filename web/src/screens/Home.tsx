@@ -438,9 +438,24 @@ function PostMenu({ label }: { label: string }) {
 
 /* The action row every post shares: like adds and removes, save keeps its own state, share copies the post link
    the same way the options menu does, and comment opens a field under the post that adds to the count. */
-function PostActions({ id, like, comments, share, save }: { id: string; like: number; comments: number; share?: string; save?: string }) {
+function PostActions({
+  id,
+  like,
+  comments,
+  share,
+  save,
+  owner = false,
+}: {
+  id: string;
+  like: number;
+  comments: number;
+  share?: string;
+  save?: string;
+  /** True on a post the reader wrote: its author can pin one comment under it. */
+  owner?: boolean;
+}) {
   const { t } = useI18n();
-  const { s, toggleLike, toggleSave, addComment } = useStore();
+  const { s, toggleLike, toggleSave, addComment, pinComment } = useStore();
   const liked = s.liked[id] === true;
   const saved = s.saved[id] === true;
   const extra = s.comments[id] ?? 0;
@@ -527,6 +542,11 @@ function PostActions({ id, like, comments, share, save }: { id: string; like: nu
         }}
         replyLabel={t.mentions.reply}
         replyToLabel={t.mentions.replyTo}
+        pinnedId={owner ? (s.pinnedComment ?? {})[id] ?? '' : ''}
+        onPin={owner ? (commentId) => pinComment(id, (s.pinnedComment ?? {})[id] === commentId ? null : commentId) : undefined}
+        pinLabel={t.pins.pin}
+        unpinLabel={t.pins.unpin}
+        pinnedLabel={t.pins.badge}
       />
     </>
   );
@@ -547,7 +567,7 @@ function NewPost({ post }: { post: OwnPost }) {
         </div>
       </div>
       <p className="m-0 whitespace-pre-wrap text-body2 text-inkStrong">{post.body}</p>
-      <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0].share} save={t.home.posts[0].save} />
+      <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0].share} save={t.home.posts[0].save} owner />
     </article>
   );
 }

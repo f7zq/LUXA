@@ -2887,5 +2887,10 @@ export const pt = {
     "title": "Algo deu errado",
     "mascotAlt": "A mascote LUXA",
     "body": "Esta página não pôde ser exibida. Tente novamente e, se isso continuar acontecendo, a página precisará ser recarregada."
+  },
+  "pins": {
+    "badge": "Fixado",
+    "unpin": "Liberar",
+    "pin": "Alfinete"
   }
 };
