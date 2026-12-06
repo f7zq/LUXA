@@ -1245,3 +1245,20 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Important engine blocker remains: daily curriculum mapping accepts up to 20 activity IDs per day; the new daily plan groups multiple vocabulary IDs into composite packs and cannot be imported/published until the backend and frontend support that model and tests pass.
 - User specified the UI stack as React 19.3 / TypeScript 5.9 / Vite 8.4 / Tailwind 3.4 / React Router 7.18 / Framer Motion 15 / Radix UI. Current `code/frontend/package.json` lists TypeScript `^6.0.3` and does not list Tailwind, Framer Motion or Radix packages; mismatch documented, no dependency change made.
 - No React pages/CSS, database schema, migrations, RLS, Supabase rows, learner progress, deployment settings or production data were changed. All generated learning content remains draft/unpublished pending human review and approved integration.
+
+
+## 2026-12-06 — Phase 1 educational content audit
+- Read-only audit completed on branch work/luxa-social-experience. No React pages, application code, database, migrations, or learner data were changed.
+- Added report: docs/learning/LUXA-PHASE-1-EDUCATION-AUDIT-2026-12-06.md (commit 77b316a459f4ec0395c9bd53cb743807052d90aa).
+- Verified 3,111 source learning rows and 3,111 path rows; the correct path join key is activity_id. All source IDs match path IDs; no duplicate content IDs or orphan path IDs.
+- Verified 3,000 vocabulary-sense entries and 3,000 unique lexicon item IDs; 2,977 unique written forms and 23 additional sense records must be preserved.
+- Verified 90 daily packs, 65 grammar activities, 24 Foundation activities, 22 existing story activities, 23 additional story drafts, and a 45-story draft catalogue.
+- Critical blocker: current curriculum admin engine permits at most 20 activity IDs per day; proposed packs reach 62 assignments and 56 days exceed the cap. No activity was dropped or reassigned.
+- Critical pedagogical risk: 3,000 senses are assigned across 56 vocabulary-learning days (average 53.6/day; range 45–59). Pilot and adaptive pacing required.
+- Vocabulary has IPA/definitions/Arabic explanation/pronunciation and one example per sense, but no populated collocations, embedded question pools, audio, or images.
+- The 23 additional stories remain draft records outside learn_content/learn_path. The 45-story catalogue is not publication-approved. Audio/illustration assets remain unproduced.
+- Mouth Coach has a draft inventory (24 consonants, 17 vowels, 4 connected-speech phenomena, 9 minimal-pair sets) but no audio or visual assets. The asset manifest is a plan, not completed assets.
+- Dedicated listening/speaking/writing activity collections were not identified in the reviewed content export. Review policy, assessment blueprint, and Adaptive Mentor rules are proposed and not proven connected to current runtime.
+- Frontend manifest declares React ^19.3.1, React Router DOM ^7.18.7, Vite ^8.4.1, TypeScript ^6.0.3; this differs from the owner-supplied TypeScript 5.9 assumption. Tailwind, Framer Motion, and Radix UI are not declared in the reviewed package manifest.
+- Verification scope: GitHub source reads and JSON.parse/structural checks on the principal learning JSON files. No local build, backend suite, E2E, migration, database import, or deployment was run in this phase.
+- Next: content-only repair and requirement-to-ID mapping, resolve the composite-pack/20-item constraint, specify runtime JSON schemas, and produce the missing skills/media inventories. Wait for page ZIP/mockups before UI binding.
