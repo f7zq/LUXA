@@ -1,0 +1,2 @@
+Emoji artwork: Twemoji (https://github.com/jdecked/twemoji), CC-BY 4.0.
+Used as images because the interface fonts carry no colour emoji glyphs.

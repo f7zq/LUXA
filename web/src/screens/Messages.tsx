@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
+import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 
 /* 03 · الرسائل (390) and 16 · الرسائل (1440), 13 · المحادثة (390), 28 · المحادثة · رد (1440),
@@ -219,8 +220,8 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                         </span>
                       ) : null}
                       {m.reactions.map((r) => (
-                        <span key={r.emoji} className="emoji rounded-full border border-line bg-surface2 px-1.5 py-px">
-                          {r.emoji} {r.count}
+                        <span key={r.emoji} className="rounded-full border border-line bg-surface2 px-1.5 py-px">
+                          <Emoji char={r.emoji} size={13} /> {r.count}
                         </span>
                       ))}
                     </div>
@@ -265,9 +266,9 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                       key={e}
                       type="button"
                       onClick={() => setDraft((d) => d + e)}
-                      className="emoji grid h-9 place-items-center rounded-[8px] text-[18px] hover:bg-surface3"
+                      className="grid h-9 place-items-center rounded-[8px] text-[18px] hover:bg-surface3"
                     >
-                      {e}
+                      <Emoji char={e} size={22} />
                     </button>
                   ))}
                 </div>

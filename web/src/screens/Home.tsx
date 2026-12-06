@@ -7,6 +7,7 @@ import { PageHead, Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { UserAvatar } from '../ui/UserAvatar';
+import { Emoji } from '../ui/Emoji';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -26,6 +27,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
   const total = mine ? 1 : t.home.stories.length;
   const [i, setI] = useState(mine ? 0 : index);
   const [open, setOpen] = useState(false);
+  const [reactOpen, setReactOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [note, setNote] = useState('');
   const [reacted, setReacted] = useState('');
@@ -52,6 +54,13 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
     if (draft.trim()) setNote(t.home.storySent);
     setDraft('');
     setOpen(false);
+    setReactOpen(false);
+  };
+
+  const pickReaction = (emoji: string) => {
+    setReacted(emoji);
+    setNote(t.home.storyReactSent);
+    setReactOpen(false);
   };
 
   return (
@@ -81,14 +90,19 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/50 bg-surface2 text-[11px] font-bold text-goldBright">
             {name.slice(0, 1)}
           </span>
-          <span className="flex min-w-0 flex-col">
+          <span className="flex min-w-0 flex-col items-start">
             <b className="truncate text-sm2 font-bold text-ink">{name}</b>
             <span className="text-[10.5px] text-ink3">{when}</span>
           </span>
         </div>
       </div>
 
-      <button type="button" onClick={onClose} className="mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2 text-start" aria-label={t.home.storyClose}>
+      <button
+        type="button"
+        onClick={() => (reactOpen ? setReactOpen(false) : onClose())}
+        className="mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2 text-start"
+        aria-label={t.home.storyClose}
+      >
         <span className="relative block h-full overflow-hidden rounded-xl border border-lineWarm bg-surface">
           {mine ? (
             <span className="absolute inset-0 grid place-items-center bg-surface2">
@@ -104,32 +118,33 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
         </span>
       </button>
 
-      <div className="mx-auto w-full max-w-[430px] px-3.5 pb-4">
+      <div className="relative mx-auto w-full max-w-[430px] px-3.5 pb-4">
         <p className="m-0 h-4 pb-2 text-center text-[11px] text-goldBright" role="status">
           {note}
         </p>
-        <div className="flex items-center justify-center gap-2 pb-2.5">
-          {STORY_REACTIONS.map((e) => (
-            <button
-              key={e}
-              type="button"
-              aria-label={`${t.home.storyReact} ${e}`}
-              aria-pressed={reacted === e}
-              onClick={() => {
-                setReacted(e);
-                setNote(t.home.storyReactSent);
-              }}
-              className={
-                'emoji grid h-10 w-10 place-items-center rounded-full border text-[18px] ' +
-                (reacted === e ? 'border-gold bg-gold/15' : 'border-line bg-surface')
-              }
-            >
-              {e}
-            </button>
-          ))}
-        </div>
-        {open ? (
-          <div className="flex items-center gap-2">
+
+        {reactOpen ? (
+          <div className="absolute inset-x-3.5 bottom-[64px] z-10 flex items-center justify-center gap-2 rounded-full border border-line bg-surface2 p-2 shadow-pop">
+            {STORY_REACTIONS.map((e) => (
+              <button
+                key={e}
+                type="button"
+                aria-label={`${t.home.storyReact} ${e}`}
+                aria-pressed={reacted === e}
+                onClick={() => pickReaction(e)}
+                className={
+                  'grid h-10 w-10 place-items-center rounded-full border text-[18px] ' +
+                  (reacted === e ? 'border-gold bg-gold/15' : 'border-line bg-surface')
+                }
+              >
+                <Emoji char={e} size={20} />
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        <div className="flex items-center gap-2">
+          {open ? (
             <input
               autoFocus
               value={draft}
@@ -141,17 +156,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               placeholder={t.home.storyReply}
               className="h-11 flex-1 rounded-full border border-line bg-surface px-4 text-sm2 text-ink placeholder:text-ink3"
             />
-            <button
-              type="button"
-              onClick={submit}
-              aria-label={t.home.storySend}
-              className="grid h-11 w-11 flex-none place-items-center rounded-full bg-goldgrad text-goldInk shadow-goldBtn"
-            >
-              <Icon name="plane" size={18} />
-            </button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
+          ) : (
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -159,16 +164,28 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
             >
               {t.home.storyReply}
             </button>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label={t.home.storySend}
-              className="grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface2 text-goldBright"
-            >
-              <Icon name="plane" size={18} />
-            </button>
-          </div>
-        )}
+          )}
+          <button
+            type="button"
+            aria-label={t.home.storyReact}
+            aria-expanded={reactOpen}
+            onClick={() => setReactOpen((v) => !v)}
+            className={
+              'grid h-9 w-9 flex-none place-items-center rounded-full border ' +
+              (reactOpen ? 'border-gold/60 bg-gold/15 text-goldBright' : 'border-line bg-surface text-ink2')
+            }
+          >
+            <Icon name="smile" size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={open ? submit : () => setOpen(true)}
+            aria-label={t.home.storySend}
+            className="grid h-11 w-11 flex-none place-items-center rounded-full bg-goldgrad text-goldInk shadow-goldBtn"
+          >
+            <Icon name="plane" size={18} />
+          </button>
+        </div>
       </div>
     </div>
   );
