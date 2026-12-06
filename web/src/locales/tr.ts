@@ -2727,7 +2727,9 @@ export const tr = {
     "guardianNote": "Doğum tarihiniz reşit olmadığınızı gösterir, dolayısıyla hesap oluşturulmadan önce ebeveyninizin veya velinizin onaylaması gerekir.",
     "guardianRequired": "Hesap vasinin izni olmadan oluşturulamaz.",
     "termsRequired": "Kullanım koşulları ve gizlilik politikasının kabul edilmesi gerekmektedir.",
-    "guardianTitle": "Veli onayı"
+    "guardianTitle": "Veli onayı",
+    "codeLengthHint": "Kod 8 ila 14 harf veya rakamdan oluşur; büyük ve küçük harfler aynı şekilde ele alınır.",
+    "codeLength": "Kod 8 ila 14 karakterden oluşur. Tamamını kopyalayıp kopyalamadığınızı kontrol edin."
   },
   "themeModes": {
     "turquoise": "Turkuaz",

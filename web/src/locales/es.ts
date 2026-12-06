@@ -2727,7 +2727,9 @@ export const es = {
     "guardianRequired": "La cuenta no se puede crear sin el consentimiento del tutor.",
     "termsRequired": "Es necesario aceptar las condiciones de uso y política de privacidad.",
     "birthRequired": "Selecciona tu fecha de nacimiento completa: día, mes y año.",
-    "guardianCheck": "Confirmo que mi padre o tutor revisó y aprobó esta cuenta."
+    "guardianCheck": "Confirmo que mi padre o tutor revisó y aprobó esta cuenta.",
+    "codeLengthHint": "El código tiene de 8 a 14 letras o dígitos; Las mayúsculas y las minúsculas se tratan de la misma manera.",
+    "codeLength": "El código tiene de 8 a 14 caracteres. Comprueba que lo has copiado todo."
   },
   "themeModes": {
     "dark": "Oscuro",

@@ -2727,7 +2727,9 @@ export const zh = {
     "guardianRequired": "未经监护人同意，无法创建帐户。",
     "guardianNote": "您的出生日期表明您是未成年人，因此在创建帐户之前必须获得父母或监护人的批准。",
     "guardianTitle": "监护人同意",
-    "monthHelp": "出生月份。"
+    "monthHelp": "出生月份。",
+    "codeLength": "该代码由 8 至 14 个字符组成。检查您是否复制了所有内容。",
+    "codeLengthHint": "代码为8至14个字母或数字；大写和小写的处理方式相同。"
   },
   "themeModes": {
     "turquoise": "绿松石",

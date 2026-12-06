@@ -2727,7 +2727,9 @@ export const nl = {
     "guardianNote": "Uit uw geboortedatum blijkt dat u minderjarig bent, dus een ouder of voogd moet toestemming geven voordat het account wordt aangemaakt.",
     "termsRequired": "Het accepteren van de gebruiksvoorwaarden en het privacybeleid is vereist.",
     "guardianCheck": "Ik bevestig dat mijn ouder of voogd dit account heeft gecontroleerd en goedgekeurd.",
-    "guardianRequired": "Het account kan niet worden aangemaakt zonder toestemming van de voogd."
+    "guardianRequired": "Het account kan niet worden aangemaakt zonder toestemming van de voogd.",
+    "codeLength": "De code is 8 tot 14 tekens. Controleer of je alles hebt gekopieerd.",
+    "codeLengthHint": "De code bestaat uit 8 tot 14 letters of cijfers; hoofdletters en kleine letters worden op dezelfde manier behandeld."
   },
   "themeModes": {
     "dark": "Donker",

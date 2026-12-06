@@ -2727,7 +2727,9 @@ export const sv = {
     "guardianCheck": "Jag bekräftar att min förälder eller vårdnadshavare har granskat och godkänt detta konto.",
     "guardianNote": "Ditt födelsedatum visar att du är minderårig, så en förälder eller vårdnadshavare måste godkänna det innan kontot skapas.",
     "countryRequired": "Gå in i ditt land och guvernör.",
-    "confirmPassword": "Bekräfta lösenord"
+    "confirmPassword": "Bekräfta lösenord",
+    "codeLength": "Koden är 8 till 14 tecken. Kontrollera att du har kopierat allt.",
+    "codeLengthHint": "Koden är 8 till 14 bokstäver eller siffror; stora och små bokstäver behandlas lika."
   },
   "themeModes": {
     "dark": "Mörk",

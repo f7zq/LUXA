@@ -140,6 +140,15 @@ function read(): State {
   }
 }
 
+/** A one-time code for the local demo step: 10 characters from an unambiguous alphabet, so the code is
+    something a person could copy from a message, not a six-digit PIN. */
+export function makeCode(): string {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const buf = new Uint8Array(10);
+  crypto.getRandomValues(buf);
+  return Array.from(buf, (b) => A[b % A.length]).join('');
+}
+
 function uid(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
@@ -331,7 +340,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const registerAccount = useCallback(async (contact: string, kind: 'email' | 'phone', password: string, extra: { username: string; gender: 'female' | 'male'; firstName: string; familyName: string; birthDate: string; country: string; governorate: string; guardianConsent: boolean }) => {
     if (s.account) throw new Error('exists');
     const credential = await makeCredential(password);
-    const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    const code = makeCode();
     const value = normalizeContact(contact, kind);
     patch((p) => ({ ...p, signedIn: false,
       account: { contact: value, kind, ...credential, code, expiresAt: Date.now() + 600000, contactConfirmed: false, profileComplete: false, guardianConsentAt: extra.guardianConsent ? new Date().toISOString() : null },
@@ -339,12 +348,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }));
   }, [s.account, patch]);
   const confirmContact = useCallback((code: string) => {
-    if (!s.account || s.account.code !== code || Date.now() > s.account.expiresAt) return false;
+    const typed = code.trim().toUpperCase();
+    if (!s.account || !typed || s.account.code !== typed || Date.now() > s.account.expiresAt) return false;
     patch((p) => p.account ? ({ ...p, account: { ...p.account, contactConfirmed: true, code: '', expiresAt: 0 } }) : p);
     return true;
   }, [s.account, patch]);
   const newCode = useCallback(() => {
-    const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    const code = makeCode();
     patch((p) => p.account && !p.account.contactConfirmed ? ({ ...p, account: { ...p.account, code, expiresAt: Date.now() + 600000 } }) : p);
   }, [patch]);
   const finishProfile = useCallback((profile: Partial<State['profile']>) => patch((p) =>

@@ -2727,7 +2727,9 @@ export const pl = {
     "guardianRequired": "Konta nie można założyć bez zgody opiekuna.",
     "guardianTitle": "Zgoda opiekuna",
     "confirmPassword": "Potwierdź hasło",
-    "countryRequired": "Wpisz swój kraj i prowincję."
+    "countryRequired": "Wpisz swój kraj i prowincję.",
+    "codeLength": "Kod ma od 8 do 14 znaków. Sprawdź, czy skopiowałeś całość.",
+    "codeLengthHint": "Kod składa się z 8 do 14 liter lub cyfr; wielkie i małe litery są traktowane tak samo."
   },
   "themeModes": {
     "auto": "Automatyczny",

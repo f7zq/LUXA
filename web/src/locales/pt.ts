@@ -2727,7 +2727,9 @@ export const pt = {
     "monthHelp": "O mês de nascimento.",
     "guardianTitle": "Consentimento do tutor",
     "countryRequired": "Insira seu país e província.",
-    "termsRequired": "É necessário aceitar os termos de uso e a política de privacidade."
+    "termsRequired": "É necessário aceitar os termos de uso e a política de privacidade.",
+    "codeLengthHint": "O código tem de 8 a 14 letras ou dígitos; maiúsculas e minúsculas são tratadas da mesma forma.",
+    "codeLength": "O código tem de 8 a 14 caracteres. Verifique se você copiou tudo."
   },
   "themeModes": {
     "turquoise": "Turquesa",

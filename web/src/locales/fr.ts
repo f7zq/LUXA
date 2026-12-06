@@ -2727,7 +2727,9 @@ export const fr = {
     "familyName": "Nom de famille",
     "monthHelp": "Le mois de naissance.",
     "signedOutTitle": "Connectez-vous pour continuer",
-    "guardianTitle": "Consentement du tuteur"
+    "guardianTitle": "Consentement du tuteur",
+    "codeLengthHint": "Le code comprend 8 à 14 lettres ou chiffres ; les majuscules et les minuscules sont traitées de la même manière.",
+    "codeLength": "Le code comporte de 8 à 14 caractères. Vérifiez que vous avez tout copié."
   },
   "themeModes": {
     "contrast": "Contraste élevé",

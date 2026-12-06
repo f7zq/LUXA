@@ -42,7 +42,7 @@ export function Verify() {
 
           <div className="mt-3 rounded-[12px] border border-gold/40 bg-surface2 p-4 text-center">
             <span className="text-[10px] text-ink3">{d.demoCode}</span>
-            <b data-demo-code dir="ltr" className="mt-2 block font-mono text-[26px] tracking-[.3em] text-goldBright">
+            <b data-demo-code dir="ltr" className="mt-2 block break-all font-mono text-[18px] tracking-[0.22em] text-goldBright">
               {s.account.code}
             </b>
             <p className="mb-0 mt-2 text-[10px] text-ink3">{d.codeExpiry}</p>
@@ -52,7 +52,8 @@ export function Verify() {
             className="mt-4 flex flex-col gap-3"
             onSubmit={(e) => {
               e.preventDefault();
-              if (confirmContact(code)) nav('/welcome');
+              if (code.length < 8) setError(d.codeLength);
+              else if (confirmContact(code)) nav('/welcome');
               else setError(d.codeError);
             }}
           >
@@ -60,16 +61,18 @@ export function Verify() {
               {d.codeLabel}
               <input
                 autoComplete="one-time-code"
-                inputMode="numeric"
-                maxLength={6}
+                inputMode="text"
+                autoCapitalize="characters"
+                spellCheck={false}
+                maxLength={14}
                 value={code}
                 onChange={(e) => {
-                  setCode(e.target.value.replace(/\D/g, ''));
+                  setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''));
                   setError('');
                 }}
                 dir="ltr"
                 className={
-                  'h-12 rounded-[10px] border bg-field px-3 text-center text-[22px] tracking-[.3em] text-ink outline-none focus:border-gold ' +
+                  'h-12 rounded-[10px] border bg-field px-3 text-center font-mono text-[17px] tracking-[0.18em] text-ink outline-none focus:border-gold ' +
                   (error ? 'border-danger' : 'border-line')
                 }
               />
@@ -79,7 +82,13 @@ export function Verify() {
                 {error}
               </p>
             ) : null}
-            <button className="h-12 rounded-[10px] bg-goldgrad text-[13px] font-bold text-goldInk shadow-goldBtn">{d.continue}</button>
+            <p className="m-0 text-[10px] text-ink3">{d.codeLengthHint}</p>
+            <button
+              disabled={code.length < 8}
+              className="h-12 rounded-[10px] bg-goldgrad text-[13px] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"
+            >
+              {d.continue}
+            </button>
             <button
               type="button"
               className="h-10 text-[11px] text-ink2 underline"

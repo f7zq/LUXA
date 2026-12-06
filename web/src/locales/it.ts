@@ -2727,7 +2727,9 @@ export const it = {
     "termsRequired": "È necessario accettare i termini di utilizzo e l'informativa sulla privacy.",
     "guardianCheck": "Confermo che il mio genitore o tutore ha esaminato e approvato questo account.",
     "guardianNote": "La tua data di nascita dimostra che sei minorenne, quindi un genitore o tutore deve approvare prima che l'account venga creato.",
-    "guardianRequired": "L'account non può essere creato senza il consenso del tutore."
+    "guardianRequired": "L'account non può essere creato senza il consenso del tutore.",
+    "codeLengthHint": "Il codice è composto da 8 a 14 lettere o cifre; le lettere maiuscole e minuscole vengono trattate allo stesso modo.",
+    "codeLength": "Il codice è composto da 8 a 14 caratteri. Controlla di averlo copiato tutto."
   },
   "themeModes": {
     "dark": "Buio",

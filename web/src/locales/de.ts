@@ -2727,7 +2727,9 @@ export const de = {
     "signedOutTitle": "Melden Sie sich an, um fortzufahren",
     "countryRequired": "Geben Sie Ihr Land und Ihr Gouvernement ein.",
     "termsRequired": "Das Akzeptieren der Nutzungsbedingungen und Datenschutzbestimmungen ist erforderlich.",
-    "guardianRequired": "Das Konto kann nicht ohne Zustimmung des Erziehungsberechtigten erstellt werden."
+    "guardianRequired": "Das Konto kann nicht ohne Zustimmung des Erziehungsberechtigten erstellt werden.",
+    "codeLength": "Der Code ist 8 bis 14 Zeichen lang. Überprüfen Sie, ob Sie alles kopiert haben.",
+    "codeLengthHint": "Der Code besteht aus 8 bis 14 Buchstaben oder Ziffern; Groß- und Kleinschreibung werden gleich behandelt."
   },
   "themeModes": {
     "turquoise": "Türkis",

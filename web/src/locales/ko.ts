@@ -2727,7 +2727,9 @@ export const ko = {
     "guardianCheck": "본인은 부모님이나 보호자가 이 계정을 검토하고 승인했음을 확인합니다.",
     "yearHelp": "태어난 연도, 네 자리 숫자입니다.",
     "countryRequired": "국가와 행정구역을 입력하세요.",
-    "confirmPassword": "비밀번호 확인"
+    "confirmPassword": "비밀번호 확인",
+    "codeLength": "코드는 8~14자입니다. 모두 복사했는지 확인하세요.",
+    "codeLengthHint": "코드는 8~14자의 문자 또는 숫자입니다. 대문자와 소문자는 동일하게 취급됩니다."
   },
   "themeModes": {
     "auto": "오토매틱",

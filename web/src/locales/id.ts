@@ -2727,7 +2727,9 @@ export const id = {
     "guardianTitle": "Persetujuan wali",
     "countryRequired": "Masukkan negara dan kegubernuran Anda.",
     "termsRequired": "Menerima persyaratan penggunaan dan kebijakan privasi diperlukan.",
-    "guardianRequired": "Akun tidak dapat dibuat tanpa persetujuan wali."
+    "guardianRequired": "Akun tidak dapat dibuat tanpa persetujuan wali.",
+    "codeLength": "Kode terdiri dari 8 hingga 14 karakter. Periksa apakah Anda menyalin semuanya.",
+    "codeLengthHint": "Kodenya terdiri dari 8 sampai 14 huruf atau angka; huruf besar dan kecil diperlakukan sama."
   },
   "themeModes": {
     "dark": "Gelap",
