@@ -4,6 +4,7 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
    Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
@@ -15,7 +16,8 @@ const IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.j
 export function Communities() {
   const { t } = useI18n();
   const c = t.communities;
-  const [joined, setJoined] = useState(false);
+  const { s, toggleJoin } = useStore();
+  const joined = s.joined.includes('featured');
   const [filter, setFilter] = useState<'all' | 'posts' | 'comments'>('all');
   const [liked, setLiked] = useState(false);
   const [commenting, setCommenting] = useState(false);
@@ -109,7 +111,7 @@ export function Communities() {
             <button
               type="button"
               aria-pressed={joined}
-              onClick={() => setJoined((v) => !v)}
+              onClick={() => toggleJoin('featured')}
               className={
                 'h-10 w-[86px] flex-none rounded-[10px] border text-sm2 font-semibold ' +
                 (joined ? 'border-gold/60 bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink')

@@ -505,6 +505,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                 <Icon name="smile" size={18} />
               </button>
               <input
+                data-send-input
                 aria-label={th.placeholder}
                 placeholder={th.placeholder}
                 disabled={blocked}

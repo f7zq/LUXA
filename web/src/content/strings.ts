@@ -1743,7 +1743,7 @@ export const profile = {
       ph: 'اكتب حذف',
       word: 'حذف',
       confirm: 'احذف الحساب',
-      placeholder: 'الحذف مش متاح في النسخة دي (placeholder)',
+      placeholder: 'ده بيمسح كل حاجة محفوظة في المتصفح: منشوراتك وكلماتك ورسايلك وإعداداتك.',
     },
     sections: {
       account: 'الحساب',

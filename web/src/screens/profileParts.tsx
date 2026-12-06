@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* الرأس المشترك لصفحات الملف الشخصي (07 · 08 · 09 / 20 · 21 · 22): الغلاف والأفاتار والاسم
    والإحصاء والتابات، عشان التلات تابات يبقى لهم نفس الهيدر بالظبط. */
@@ -13,6 +14,19 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
   const p = t.profile;
   const nav = useNavigate();
   const [menu, setMenu] = useState(false);
+  /* The name, the line under it and the two counts that can be known without a server come from the store, so a
+     profile edited anywhere shows the same here. Everything a server owns keeps the approved sample value. */
+  const { s } = useStore();
+  const name = s.profile.name || p.name;
+  const bio = s.profile.bio || p.bio;
+  const initial = name.slice(0, 1);
+  const stats = p.stats.map((st) =>
+    st.id === 'posts'
+      ? { ...st, value: String(s.posts.length + p.posts.length) }
+      : st.id === 'level'
+        ? { ...st, value: String(1 + Math.floor(s.points / 100)) }
+        : st,
+  );
 
   const copyLink = () => {
     const url = window.location.origin + '/profile';
@@ -34,7 +48,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
       <div className="relative">
         <img src="/images/story-2.jpg" alt="" className="h-[150px] w-full object-cover lg:h-[210px]" />
         <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
-          {p.avatar}
+          {initial}
         </span>
       </div>
 
@@ -42,12 +56,12 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
-            <b className="text-[15px] font-bold text-ink">{p.name}</b>
+            <b className="text-[15px] font-bold text-ink">{name}</b>
           </div>
         </div>
 
         <span className="text-[10.5px] text-ink3">{p.handle}</span>
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{p.bio}</p>
+        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{bio}</p>
 
         <div className="mt-1 flex items-center gap-1.5">
           <button
@@ -89,10 +103,10 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
         </div>
 
         <div className="mt-1 grid grid-cols-4 gap-2">
-          {p.stats.map((s) => (
-            <div key={s.id} className="flex flex-col items-center gap-0.5 rounded-[9px] border border-line bg-surface2 py-2">
-              <b className="text-[14px] font-bold leading-none text-ink">{s.value}</b>
-              <span className="text-[9.5px] text-ink3">{s.label}</span>
+          {stats.map((st) => (
+            <div key={st.id} className="flex flex-col items-center gap-0.5 rounded-[9px] border border-line bg-surface2 py-2">
+              <b className="text-[14px] font-bold leading-none text-ink">{st.value}</b>
+              <span className="text-[9.5px] text-ink3">{st.label}</span>
             </div>
           ))}
         </div>

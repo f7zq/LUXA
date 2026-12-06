@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 48 · 49 — /your-data. تنزيل نسخة من البيانات، وحذف الحساب بتأكيدين:
    كلمة السر + كلمة DELETE مكتوبة بالإيد. الزرار الأحمر مش بيتفعّل غير لما الاتنين يتحققوا. */
@@ -12,6 +13,7 @@ const CONFIRM_WORD = 'DELETE';
 export function YourData() {
   const { t } = useI18n();
   const d = t.yourData;
+  const { s, resetAll } = useStore();
   const [password, setPassword] = useState('');
   const [word, setWord] = useState('');
   const [toast, setToast] = useState('');
@@ -22,13 +24,22 @@ export function YourData() {
 
   const armed = password.length > 0 && word.trim().toUpperCase() === CONFIRM_WORD;
 
-  const download = () => say(d.downloadDone);
+  /* Both buttons do the real thing: the export is this browser's own data as a file, the delete clears it. */
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ ...s, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'luxa-data.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    say(d.downloadDone);
+  };
   const reset = () => {
     setPassword('');
     setWord('');
   };
   const remove = () => {
-    reset();
+    resetAll();
     say(d.deleteDone);
   };
 

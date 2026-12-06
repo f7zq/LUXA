@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore, REWARD } from '../store';
 import { Toast } from '../ui/Toast';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
@@ -24,6 +25,7 @@ export function Games() {
   const { t } = useI18n();
   const g = t.games;
   const [toast, setToast] = useState('');
+  const { addPoints, touch } = useStore();
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2000);
@@ -35,8 +37,11 @@ export function Games() {
   const [allBoard, setAllBoard] = useState(false);
   const [row, setRow] = useState<string | null>(null);
 
+  /* Playing a duel is a finished piece of work, so it pays the way a lesson does and keeps the streak. */
   const playDuel = (id: string) => {
     setDuels((ds) => ds.map((d) => (d.id === id ? { ...d, state: 'waiting' } : d)));
+    addPoints(REWARD.game);
+    touch();
     say(g.played);
   };
 

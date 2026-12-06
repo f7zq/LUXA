@@ -8,6 +8,7 @@ import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs } from './profileParts';
 import { askPermission, permissionState, pushNotification } from '../notify';
 import { LANGS } from '../locales';
+import { useStore } from '../store';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
    كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
@@ -97,6 +98,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
   const nav = useNavigate();
 
   const [toast, setToast] = useState('');
+  const { s: store, resetAll } = useStore();
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2000);
@@ -155,6 +157,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
       sound,
       devices: devices.map((d) => ({ name: d.name, lastActive: d.meta })),
       prefs: { theme, lang },
+      store,
       exportedAt: new Date().toISOString(),
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
@@ -571,7 +574,16 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
             />
             <p className="m-0 mt-2 text-[10.5px] text-ink3">{s.delete.placeholder}</p>
             <div className="mt-3 flex items-center gap-2">
-              <button type="button" disabled className="h-10 flex-1 cursor-not-allowed rounded-[10px] border border-danger/40 bg-surface2 text-sm2 font-bold text-danger/60">
+              <button
+                type="button"
+                disabled={typed.trim() !== s.delete.word}
+                onClick={() => {
+                  resetAll();
+                  setDialog(null);
+                  nav('/login');
+                }}
+                className="h-10 flex-1 rounded-[10px] border border-danger/45 bg-surface2 text-sm2 font-bold text-danger disabled:cursor-not-allowed disabled:border-line disabled:text-danger/40"
+              >
                 {s.delete.confirm}
               </button>
               <button type="button" onClick={() => setDialog(null)} className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2">

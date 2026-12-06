@@ -179,11 +179,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [patch],
   );
 
-  const value = useMemo<Store>(() => {
+  /* The actions never read the state they are handed a copy of, so they are built once and keep the same
+     identity. That matters: a screen that calls one inside an effect would otherwise loop, because every state
+     change would hand it a new function. */
+  const actions = useMemo<Omit<Store, 's'>>(() => {
     const addPoints = (n: number) => patch((p) => ({ ...p, points: Math.max(0, p.points + n) }));
 
     return {
-      s,
       touch,
       addPoints,
       learnWord: (w) =>
@@ -222,7 +224,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         patch((p) => ({ ...p, convos: [convo, ...p.convos] }));
         return convo;
       },
-      readConv: (conv) => patch((p) => ({ ...p, readConvs: { ...p.readConvs, [conv]: true } })),
+      readConv: (conv) =>
+        patch((p) => (p.readConvs[conv] ? p : { ...p, readConvs: { ...p.readConvs, [conv]: true } })),
       readNotifs: (ids) => patch((p) => ({ ...p, notifRead: Array.from(new Set([...p.notifRead, ...ids])) })),
       setQuiet: (on) => patch((p) => ({ ...p, quiet: on })),
       setReminder: (slot) => patch((p) => ({ ...p, reminder: slot })),
@@ -277,7 +280,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setProfile: (fields) => patch((p) => ({ ...p, profile: { ...p.profile, ...fields } })),
       resetAll: () => setS(EMPTY),
     };
-  }, [s, patch, touch]);
+  }, [patch, touch]);
+
+  const value = useMemo<Store>(() => ({ s, ...actions }), [s, actions]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

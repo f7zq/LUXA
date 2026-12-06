@@ -21,7 +21,10 @@ export function Practice() {
   /* The word the reader just finished on the lesson screen is the one this screen opens on. */
   const arrived = (loc.state as { word?: string } | null)?.word ?? '';
   const mine = [...s.wordsLearned, ...s.wordsSkipped].filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
-  const rows = [...mine.map((w) => ({ id: 'mine-' + w.word, word: w.word, pct: '' })), ...WORDS];
+  const rows = [
+    ...mine.map((w) => ({ id: 'mine-' + w.word, word: w.word, pct: '' })),
+    ...WORDS.filter((w) => !mine.some((m) => m.word === w.word)),
+  ];
 
   return (
     <Shell path="/practice">

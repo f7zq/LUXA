@@ -1739,7 +1739,7 @@ export const en: Dict = {
         ph: 'Type delete',
         word: 'delete',
         confirm: 'Delete account',
-        placeholder: 'Deleting is not available in this build (placeholder)',
+        placeholder: 'This clears everything saved in this browser: your posts, words, messages and settings.',
       },
       sections: {
         account: 'Account',

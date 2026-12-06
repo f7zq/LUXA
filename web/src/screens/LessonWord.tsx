@@ -209,6 +209,7 @@ export function LessonWord() {
             <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
               <button
                 type="button"
+                data-next
                 onClick={next}
                 className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
               >
