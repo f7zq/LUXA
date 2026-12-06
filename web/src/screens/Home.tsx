@@ -92,15 +92,45 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
     <div className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={caption}>
       <div className="relative mx-auto flex w-full max-w-[430px] flex-col gap-2.5 px-3.5 pt-3.5">
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={t.home.storyMenu}
-            aria-expanded={menuOpen}
-            className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface text-ink2"
-          >
-            <Icon name="dots" size={16} />
-          </button>
+          <span className="relative flex-none">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={t.home.storyMenu}
+              aria-expanded={menuOpen}
+              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-ink2"
+            >
+              <Icon name="dots" size={16} />
+            </button>
+            {menuOpen ? (
+              <div className="absolute start-0 top-full z-20 mt-2.5 w-52 rounded-[12px] border border-line bg-surface2 p-2 shadow-pop">
+                {[
+                  { label: t.home.storyReport, done: t.home.storyReported, icon: 'flag' as const },
+                  { label: t.home.storyHide, done: t.home.storyHidden, icon: 'eyeOff' as const },
+                  { label: t.home.storyMute, done: t.home.storyMuted, icon: 'bellOff' as const },
+                  { label: t.home.storyCopyLink, done: t.home.storyLinkCopied, icon: 'link' as const },
+                ].map(({ label, done, icon }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => {
+                      if (done === t.home.storyLinkCopied) {
+                        void copyLink().then(() => onClose(done));
+                        return;
+                      }
+                      onClose(done);
+                    }}
+                    className="flex h-11 w-full items-center gap-2.5 rounded-[8px] px-2.5 text-start text-sm2 text-ink hover:bg-surface3"
+                  >
+                    <span className="grid h-5 w-5 flex-none place-items-center text-goldBright">
+                      <Icon name={icon} size={15} />
+                    </span>
+                    <span className="truncate">{label}</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </span>
           <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink3/25">
             <motion.span
               key={i}
@@ -119,35 +149,6 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
             <Icon name="close" size={18} />
           </button>
         </div>
-
-        {menuOpen ? (
-          <div className="absolute start-3.5 top-[60px] z-20 w-52 overflow-hidden rounded-[12px] border border-line bg-surface2 p-1 shadow-pop">
-            {[
-              { label: t.home.storyReport, done: t.home.storyReported, icon: 'flag' as const },
-              { label: t.home.storyHide, done: t.home.storyHidden, icon: 'eyeOff' as const },
-              { label: t.home.storyMute, done: t.home.storyMuted, icon: 'bellOff' as const },
-              { label: t.home.storyCopyLink, done: t.home.storyLinkCopied, icon: 'link' as const },
-            ].map(({ label, done, icon }) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => {
-                  if (done === t.home.storyLinkCopied) {
-                    void copyLink().then(() => onClose(done));
-                    return;
-                  }
-                  onClose(done);
-                }}
-                className="flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-start text-sm2 text-ink hover:bg-surface3"
-              >
-                <span className="grid h-5 w-5 flex-none place-items-center text-goldBright">
-                  <Icon name={icon} size={15} />
-                </span>
-                {label}
-              </button>
-            ))}
-          </div>
-        ) : null}
 
         <div className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/50 bg-surface2 text-[11px] font-bold text-goldBright">
