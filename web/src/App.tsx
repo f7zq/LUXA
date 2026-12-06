@@ -14,6 +14,7 @@ import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
 import { Learn } from './screens/Learn';
+import { Profile } from './screens/Profile';
 import { Admin, AdminReports } from './screens/Admin';
 import { Shell } from './ui/Shell';
 import { useI18n } from './i18n';
@@ -32,6 +33,7 @@ const BUILT: Record<string, ComponentType> = {
   '/communities': Communities,
   '/games': Games,
   '/learn': Learn,
+  '/profile': Profile,
   '/admin': Admin,
   '/admin/reports': AdminReports,
   '/messages': Messages,

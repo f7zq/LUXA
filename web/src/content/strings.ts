@@ -1566,3 +1566,104 @@ export const learn = {
   speakFail: 'المتصفح مش بيشغّل النطق.',
   reviewNote: 'المراجعة نفسها في شاشة التدريب.',
 };
+
+/* 07 · 20 — الملف الشخصي: الغلاف، الإحصاء، التابات، والمنشورات. */
+export const profile = {
+  title: 'ملفي الشخصي',
+  eyebrow: 'PROFILE',
+  avatar: 'P',
+  plus: 'LUXA Plus',
+  name: 'مصطفى الجوهري',
+  handle: '@mostafa · انضم في 2025',
+  bio: 'بتعلم إنجليزي كل يوم وبشارك اللي بتعلمه. مهتم بالتصميم والمجتمعات، وبحب أبحث تحدّي المفردات قبل ما أنام.',
+  edit: 'تعديل الملف',
+  menu: {
+    copy: 'نسخ رابط الملف',
+    share: 'مشاركة الملف',
+    copied: 'تم نسخ الرابط',
+    shared: 'تم فتح المشاركة',
+  },
+  stats: [
+    {
+      id: 'posts',
+      value: '24',
+      label: 'منشورا',
+    },
+    {
+      id: 'followers',
+      value: '312',
+      label: 'متابعا',
+    },
+    {
+      id: 'following',
+      value: '148',
+      label: 'يتابع',
+    },
+    {
+      id: 'level',
+      value: '7',
+      label: 'المستوى',
+    },
+  ],
+  tabs: {
+    posts: 'المنشورات',
+    achievements: 'الإنجازات',
+    stories: 'القصص',
+  },
+  posts: [
+    {
+      id: 'p1',
+      name: 'مصطفى الجوهري',
+      time: 'قبل 3 ساعات · عام',
+      body: 'خلصت النهاردة 15 دقيقة استماع من غير ترجمة. كلمة appointment كانت أسهل بكثير في جملة كاملة.',
+      word: 'appointment',
+      wordLabel: 'موعد',
+      wordsChip: 'كلمات في المنشور',
+      image: null,
+      likes: '31',
+      comments: '5',
+      shares: '6',
+    },
+    {
+      id: 'p2',
+      name: 'مصطفى الجوهري',
+      time: 'أمس · ضمن مجموعة القراءة',
+      body: 'أول مقال كامل قرأته من غير قاموس. الحاجة اللي فرقت فعليًا إن الكلمات كانت في سياق واضح.',
+      word: 'context',
+      wordLabel: 'سياق',
+      wordsChip: 'كلمات في المنشور',
+      image: '/images/word.jpg',
+      likes: '18',
+      comments: '9',
+      shares: '3',
+    },
+  ],
+  commentPh: 'اكتب تعليق',
+  send: 'إرسال',
+  liked: 'تم الإعجاب',
+  saved: 'تم حفظ المنشور',
+  ach: {
+    title: 'أحدث الإنجازات',
+    items: [
+      {
+        id: 'a1',
+        title: 'أول 100 كلمة',
+        sub: 'مفردات',
+      },
+      {
+        id: 'a2',
+        title: '7 أيام متتالية',
+        sub: 'استمرارية',
+      },
+      {
+        id: 'a3',
+        title: 'أول مبارزة',
+        sub: 'ألعاب',
+      },
+    ],
+  },
+  stories: {
+    title: 'قصصك',
+    empty: 'مفيش قصص منشورة لسه.',
+  },
+};
