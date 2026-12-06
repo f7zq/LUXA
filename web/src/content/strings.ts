@@ -34,7 +34,7 @@ export const nav = {
       items: [
         { label: 'الملف الشخصي', to: '/profile' },
         { label: 'الإشعارات', to: '/notifications' },
-        { label: 'الإعدادات', to: '/profile/settings' },
+        { label: 'الإعدادات', to: '/settings' },
       ],
     },
   ],
@@ -1692,6 +1692,7 @@ export const profile = {
     ],
   },
   settings: {
+    title: 'الإعدادات',
     email: {
       title: 'إيميلك',
       private: 'مش ظاهر لحد',
@@ -1846,4 +1847,37 @@ export const notifications = {
     sub: 'حدّد الوقت اللي تفضّل يوصلك فيه تذكير الدرس، مرة واحدة في اليوم.',
     saved: 'تم حفظ وقت التذكير',
   },
+};
+
+export const lesson = {
+  title: 'رحلتك التعليمية',
+  hero: {
+    kicker: 'CONTINUE WHERE YOU LEFT OFF',
+    unit: 'الوحدة 3 · التسوق والشراء',
+    sub: 'درس النهاردة 15 دقيقة عن التسوق والشراء، وعندك 18 كلمة مستحقة للمراجعة.',
+    step: 'درس 6 من 12',
+    resume: 'كمّل الدرس',
+    review: 'راجع 18 كلمة',
+  },
+  levelsTitle: 'المستويات',
+  levels: [
+    { id: 'f', name: 'التأسيس', note: 'مكتمل', fill: 100 },
+    { id: 'a1', name: 'المستوى A1', note: 'مكتمل', fill: 100 },
+    { id: 'a2', name: 'المستوى A2', note: '6 من 12 وحدة', fill: 52 },
+    { id: 'b1', name: 'المستوى B1', note: 'مقفول', fill: 12 },
+    { id: 'b2', name: 'المستوى B2', note: 'مقفول', fill: 6 },
+  ],
+  unitsTitle: 'الوحدات',
+  units: [
+    { id: 'u1', name: 'الوحدة 1', sub: 'التعارف والتحيات · 12 درس · اختبار الوحدة', state: 'done', label: 'مكتمل' },
+    { id: 'u2', name: 'الوحدة 2', sub: 'الحياة اليومية · 12 درس · اختبار الوحدة', state: 'done', label: 'مكتمل' },
+    { id: 'u3', name: 'الوحدة 3', sub: 'التسوق والشراء · 6 من 12 درس', state: 'now', label: 'جاري' },
+    { id: 'u4', name: 'الوحدة 4', sub: 'السفر والمواصلات · 12 درس · اختبار الوحدة', state: 'locked', label: 'مقفول' },
+  ],
+  stepsTitle: 'خطوات الدرس',
+  stepWord: 'درس',
+  stepDone: 'تم',
+  stepNow: 'دلوقتي',
+  stepNext: 'بعد كده',
+  lockedNote: 'الوحدة دي بتفتح بعد اختبار الوحدة اللي قبلها.',
 };

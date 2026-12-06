@@ -52,7 +52,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
         <div className="mt-1 flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => nav('/profile/settings')}
+            onClick={() => nav('/settings')}
             className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
           >
             {p.edit}
@@ -80,7 +80,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
           </div>
           <button
             type="button"
-            onClick={() => nav('/profile/settings')}
+            onClick={() => nav('/settings')}
             aria-label={p.edit}
             className="grid h-10 w-10 flex-none place-items-center rounded-[10px] border border-line bg-surface2 text-ink2"
           >

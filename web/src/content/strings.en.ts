@@ -46,7 +46,7 @@ export const en: Dict = {
         items: [
           { label: 'Profile', to: '/profile' },
           { label: 'Notifications', to: '/notifications' },
-          { label: 'Settings', to: '/profile/settings' },
+          { label: 'Settings', to: '/settings' },
         ],
       },
     ],
@@ -1688,7 +1688,8 @@ export const en: Dict = {
       ],
     },
     settings: {
-      email: {
+      title: 'Settings',
+                                           email: {
         title: 'Your email',
         private: 'Not visible to anyone',
         value: 'mostafa@example.com',
@@ -1842,4 +1843,36 @@ export const en: Dict = {
       saved: 'Reminder time saved',
     },
   },
+    lesson: {
+      title: 'Your learning path',
+      hero: {
+        kicker: 'CONTINUE WHERE YOU LEFT OFF',
+        unit: 'Unit 3 · Shopping and buying',
+        sub: 'Today’s lesson is 15 minutes on shopping and buying, and you have 18 words due for review.',
+        step: 'Lesson 6 of 12',
+        resume: 'Continue the lesson',
+        review: 'Review 18 words',
+      },
+      levelsTitle: 'Levels',
+      levels: [
+        { id: 'f', name: 'Foundation', note: 'Complete', fill: 100 },
+        { id: 'a1', name: 'Level A1', note: 'Complete', fill: 100 },
+        { id: 'a2', name: 'Level A2', note: '6 of 12 units', fill: 52 },
+        { id: 'b1', name: 'Level B1', note: 'Locked', fill: 12 },
+        { id: 'b2', name: 'Level B2', note: 'Locked', fill: 6 },
+      ],
+      unitsTitle: 'Units',
+      units: [
+        { id: 'u1', name: 'Unit 1', sub: 'Introductions and greetings · 12 lessons · unit test', state: 'done', label: 'Complete' },
+        { id: 'u2', name: 'Unit 2', sub: 'Everyday life · 12 lessons · unit test', state: 'done', label: 'Complete' },
+        { id: 'u3', name: 'Unit 3', sub: 'Shopping and buying · 6 of 12 lessons', state: 'now', label: 'In progress' },
+        { id: 'u4', name: 'Unit 4', sub: 'Travel and transport · 12 lessons · unit test', state: 'locked', label: 'Locked' },
+      ],
+      stepsTitle: 'Lesson steps',
+      stepWord: 'Lesson',
+      stepDone: 'Done',
+      stepNow: 'Now',
+      stepNext: 'Next',
+      lockedNote: 'This unit opens after the previous unit test.',
+    },
 };

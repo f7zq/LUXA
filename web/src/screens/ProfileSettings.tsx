@@ -88,7 +88,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export function ProfileSettings() {
+export function ProfileSettings({ standalone = false }: { standalone?: boolean } = {}) {
   const { t, lang, setLang } = useI18n();
   const p = t.profile;
   const s = p.settings;
@@ -211,22 +211,24 @@ export function ProfileSettings() {
   };
 
   return (
-    <Shell path="/profile/settings">
+    <Shell path={standalone ? '/settings' : '/profile/settings'}>
       <div className="flex flex-col gap-3">
         <header className="flex items-start justify-between gap-2 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
+          <h1 className="m-0 text-title font-bold text-ink">{standalone ? s.title : p.title}</h1>
         </header>
 
-        <ProfileHeader say={say} />
+        {standalone ? null : <ProfileHeader say={say} />}
 
-        <ProfileTabs
-          active={null}
-          onPick={(k) => {
-            if (k === 'posts') nav('/profile');
-            else if (k === 'achievements') nav('/profile/achievements');
-            else nav('/profile?tab=stories');
-          }}
-        />
+        {standalone ? null : (
+          <ProfileTabs
+            active={null}
+            onPick={(k) => {
+              if (k === 'posts') nav('/profile');
+              else if (k === 'achievements') nav('/profile/achievements');
+              else nav('/profile?tab=stories');
+            }}
+          />
+        )}
 
         <Section title={s.sections.account}>
           {editing ? (

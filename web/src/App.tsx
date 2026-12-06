@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import type { ComponentType } from 'react';
 import { MOCKUPS } from './mockups';
 import { Home } from './screens/Home';
@@ -10,6 +10,7 @@ import { AuthConfirm } from './screens/AuthConfirm';
 import { Reset } from './screens/Reset';
 import { ResetNew } from './screens/ResetNew';
 import { Landing } from './screens/Landing';
+import { Lesson } from './screens/Lesson';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -36,9 +37,11 @@ const BUILT: Record<string, ComponentType> = {
   '/communities': Communities,
   '/games': Games,
   '/learn': Learn,
+  '/lesson': Lesson,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
-  '/profile/settings': ProfileSettings,
+  '/settings': () => <ProfileSettings standalone />,
+  '/profile/settings': () => <Navigate to="/settings" replace />,
   '/notifications': Notifications,
   '/admin': Admin,
   '/admin/reports': AdminReports,
@@ -69,7 +72,7 @@ function Pending({ route }: { route: string }) {
 }
 
 export function App() {
-  const routes = Array.from(new Set(MOCKUPS.map((m) => m.route)));
+  const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)]));
   return (
     <Routes>
       <Route path="/terms" element={<Terms />} />
