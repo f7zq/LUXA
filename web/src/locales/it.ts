@@ -2745,6 +2745,16 @@ export const it = {
     "amoledSub": "Vero nero per schermi AMOLED; risparmia la batteria.",
     "turquoiseSub": "Lo stesso layout scuro con turchese invece che oro.",
     "autoSub": "Segue l'impostazione del dispositivo tra buio e luce.",
-    "contrastSub": "Testo bianco su nero con bordi più marcati, per ipovedenti."
+    "contrastSub": "Testo bianco su nero con bordi più marcati, per ipovedenti.",
+    "rose": "Rosa",
+    "sepia": "Seppia",
+    "softgreen": "Verde tenue",
+    "midnight": "Blu notte",
+    "grayscale": "Scala di grigi",
+    "sepiaSub": "Scuro con una calda tonalità marrone e un accento marrone.",
+    "roseSub": "Scuro con un tono rosa e un accento rosa.",
+    "midnightSub": "Blu scuro intenso con accenti dorati.",
+    "grayscaleSub": "Grigi neutri senza accenti di colore.",
+    "softgreenSub": "Scuro con un delicato tono verde e un accento verde."
   }
 };

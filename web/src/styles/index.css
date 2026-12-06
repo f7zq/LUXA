@@ -328,6 +328,201 @@
     --luxa-shadow-pop: 0 18px 50px rgb(74 56 26 / 0.18);
   }
 
+  /* sepia — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
+  [data-theme='sepia'] {
+    color-scheme: dark;
+    --luxa-page: 22 17 12;
+    --luxa-bg: 20 15 10;
+    --luxa-surface: 33 26 19;
+    --luxa-surface2: 44 35 26;
+    --luxa-surface3: 27 21 15;
+    --luxa-field: 36 29 21;
+    --luxa-tabbar: 24 19 13;
+    --luxa-wordfoot: 30 24 17;
+    --luxa-segactive: 58 47 35;
+    --luxa-line: 62 50 38;
+    --luxa-line-warm: 80 64 44;
+    --luxa-ink: 246 238 226;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 208 195 176;
+    --luxa-ink3: 160 145 124;
+    --luxa-gold: 196 144 92;
+    --luxa-gold-bright: 222 172 118;
+    --luxa-gold-ink: 30 18 8;
+    --luxa-gold-mark-ink: 24 14 6;
+    --luxa-gold-fill-from: 224 176 124;
+    --luxa-gold-fill-mid: 196 144 92;
+    --luxa-gold-fill-to: 160 112 66;
+    --luxa-ok: 95 224 173;
+    --luxa-danger: 255 141 145;
+    --luxa-navy: 120 160 255;
+    --luxa-verify: 59 130 246;
+    --luxa-verify-ink: 255 255 255;
+    --luxa-avatar-from: 46 34 22;
+    --luxa-avatar-to: 28 21 14;
+    --luxa-scrim: 20 15 10;
+    --luxa-photo-ink: 246 238 226;
+    --luxa-shadow-gold: 0 6px 18px rgb(196 144 92 / 0.18);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(196 144 92 / 0.18);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+  }
+
+  /* midnight — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
+  [data-theme='midnight'] {
+    color-scheme: dark;
+    --luxa-page: 8 12 24;
+    --luxa-bg: 7 10 20;
+    --luxa-surface: 16 22 40;
+    --luxa-surface2: 23 31 54;
+    --luxa-surface3: 12 17 32;
+    --luxa-field: 18 25 45;
+    --luxa-tabbar: 10 14 28;
+    --luxa-wordfoot: 14 20 38;
+    --luxa-segactive: 36 46 76;
+    --luxa-line: 36 46 76;
+    --luxa-line-warm: 52 58 84;
+    --luxa-ink: 238 242 250;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 188 198 218;
+    --luxa-ink3: 134 148 176;
+    --luxa-gold: 216 177 94;
+    --luxa-gold-bright: 233 200 121;
+    --luxa-gold-ink: 33 23 6;
+    --luxa-gold-mark-ink: 23 19 10;
+    --luxa-gold-fill-from: 232 199 124;
+    --luxa-gold-fill-mid: 216 177 94;
+    --luxa-gold-fill-to: 184 145 63;
+    --luxa-ok: 95 224 173;
+    --luxa-danger: 255 141 145;
+    --luxa-navy: 120 160 255;
+    --luxa-verify: 59 130 246;
+    --luxa-verify-ink: 255 255 255;
+    --luxa-avatar-from: 30 36 58;
+    --luxa-avatar-to: 16 20 36;
+    --luxa-scrim: 7 10 20;
+    --luxa-photo-ink: 238 242 250;
+    --luxa-shadow-gold: 0 6px 18px rgb(216 177 94 / 0.18);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(216 177 94 / 0.18);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+  }
+
+  /* softgreen — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
+  [data-theme='softgreen'] {
+    color-scheme: dark;
+    --luxa-page: 11 16 13;
+    --luxa-bg: 10 14 12;
+    --luxa-surface: 20 28 23;
+    --luxa-surface2: 28 39 32;
+    --luxa-surface3: 15 21 17;
+    --luxa-field: 22 31 25;
+    --luxa-tabbar: 12 18 14;
+    --luxa-wordfoot: 17 25 20;
+    --luxa-segactive: 40 55 45;
+    --luxa-line: 40 54 45;
+    --luxa-line-warm: 52 70 56;
+    --luxa-ink: 238 245 240;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 190 205 195;
+    --luxa-ink3: 140 158 146;
+    --luxa-gold: 140 200 150;
+    --luxa-gold-bright: 176 226 184;
+    --luxa-gold-ink: 8 30 14;
+    --luxa-gold-mark-ink: 6 24 10;
+    --luxa-gold-fill-from: 172 224 180;
+    --luxa-gold-fill-mid: 140 200 150;
+    --luxa-gold-fill-to: 100 160 112;
+    --luxa-ok: 95 224 173;
+    --luxa-danger: 255 141 145;
+    --luxa-navy: 120 160 255;
+    --luxa-verify: 59 130 246;
+    --luxa-verify-ink: 255 255 255;
+    --luxa-avatar-from: 24 44 30;
+    --luxa-avatar-to: 14 26 18;
+    --luxa-scrim: 10 14 12;
+    --luxa-photo-ink: 238 245 240;
+    --luxa-shadow-gold: 0 6px 18px rgb(140 200 150 / 0.18);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(140 200 150 / 0.18);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+  }
+
+  /* rose — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
+  [data-theme='rose'] {
+    color-scheme: dark;
+    --luxa-page: 17 10 13;
+    --luxa-bg: 15 9 12;
+    --luxa-surface: 28 18 22;
+    --luxa-surface2: 39 25 31;
+    --luxa-surface3: 22 14 17;
+    --luxa-field: 31 20 25;
+    --luxa-tabbar: 19 12 15;
+    --luxa-wordfoot: 25 16 20;
+    --luxa-segactive: 56 36 44;
+    --luxa-line: 56 38 46;
+    --luxa-line-warm: 76 50 58;
+    --luxa-ink: 249 240 243;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 214 194 202;
+    --luxa-ink3: 163 138 148;
+    --luxa-gold: 232 128 160;
+    --luxa-gold-bright: 247 170 196;
+    --luxa-gold-ink: 40 8 20;
+    --luxa-gold-mark-ink: 34 6 16;
+    --luxa-gold-fill-from: 246 168 194;
+    --luxa-gold-fill-mid: 232 128 160;
+    --luxa-gold-fill-to: 196 88 124;
+    --luxa-ok: 95 224 173;
+    --luxa-danger: 255 141 145;
+    --luxa-navy: 120 160 255;
+    --luxa-verify: 59 130 246;
+    --luxa-verify-ink: 255 255 255;
+    --luxa-avatar-from: 52 28 38;
+    --luxa-avatar-to: 30 16 22;
+    --luxa-scrim: 15 9 12;
+    --luxa-photo-ink: 249 240 243;
+    --luxa-shadow-gold: 0 6px 18px rgb(232 128 160 / 0.18);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(232 128 160 / 0.18);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+  }
+
+  /* grayscale — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
+  [data-theme='grayscale'] {
+    color-scheme: dark;
+    --luxa-page: 14 14 14;
+    --luxa-bg: 12 12 12;
+    --luxa-surface: 24 24 24;
+    --luxa-surface2: 34 34 34;
+    --luxa-surface3: 18 18 18;
+    --luxa-field: 28 28 28;
+    --luxa-tabbar: 16 16 16;
+    --luxa-wordfoot: 21 21 21;
+    --luxa-segactive: 50 50 50;
+    --luxa-line: 52 52 52;
+    --luxa-line-warm: 66 66 66;
+    --luxa-ink: 244 244 244;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 200 200 200;
+    --luxa-ink3: 150 150 150;
+    --luxa-gold: 200 200 200;
+    --luxa-gold-bright: 232 232 232;
+    --luxa-gold-ink: 16 16 16;
+    --luxa-gold-mark-ink: 12 12 12;
+    --luxa-gold-fill-from: 232 232 232;
+    --luxa-gold-fill-mid: 200 200 200;
+    --luxa-gold-fill-to: 160 160 160;
+    --luxa-ok: 95 224 173;
+    --luxa-danger: 255 141 145;
+    --luxa-navy: 120 160 255;
+    --luxa-verify: 59 130 246;
+    --luxa-verify-ink: 255 255 255;
+    --luxa-avatar-from: 44 44 44;
+    --luxa-avatar-to: 26 26 26;
+    --luxa-scrim: 12 12 12;
+    --luxa-photo-ink: 244 244 244;
+    --luxa-shadow-gold: 0 6px 18px rgb(200 200 200 / 0.18);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(200 200 200 / 0.18);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+  }
+
   body { @apply bg-page text-body2 text-ink antialiased; margin: 0; }
   body, button { font-family: 'LUXA Arabic', 'Noto Kufi Arabic', system-ui, sans-serif; }
   html[lang='en'] body,

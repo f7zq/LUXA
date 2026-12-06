@@ -2745,6 +2745,16 @@ export const id = {
     "amoled": "Hitam penuh",
     "warm": "Bacaan hangat",
     "amoledSub": "Benar-benar hitam untuk layar AMOLED; menghemat baterai.",
-    "contrast": "Kontras tinggi"
+    "contrast": "Kontras tinggi",
+    "sepia": "Warna coklat tua",
+    "rose": "Mawar",
+    "midnight": "Biru tengah malam",
+    "softgreen": "Hijau lembut",
+    "grayscale": "Skala abu-abu",
+    "roseSub": "Gelap dengan nada mawar dan aksen mawar.",
+    "grayscaleSub": "Abu-abu netral tanpa aksen warna.",
+    "sepiaSub": "Gelap dengan corak coklat hangat dan aksen coklat.",
+    "midnightSub": "Warna navy dengan aksen emas.",
+    "softgreenSub": "Gelap dengan corak hijau lembut dan aksen hijau."
   }
 };

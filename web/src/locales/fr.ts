@@ -2745,6 +2745,16 @@ export const fr = {
     "warm": "Lecture chaleureuse",
     "amoledSub": "Du vrai noir pour les écrans AMOLED ; économise la batterie.",
     "contrastSub": "Texte blanc sur noir avec bordures plus fortes, pour basse vision.",
-    "warmSub": "Papier sépia et lumière bleue faible pour une lecture longue."
+    "warmSub": "Papier sépia et lumière bleue faible pour une lecture longue.",
+    "rose": "Rose",
+    "sepia": "Sépia",
+    "grayscale": "Niveaux de gris",
+    "midnightSub": "Bleu marine profond avec un accent doré.",
+    "sepiaSub": "Foncé avec un ton marron chaud et un accent marron.",
+    "grayscaleSub": "Gris neutres sans accent de couleur.",
+    "roseSub": "Foncé avec un ton rose et un accent rose.",
+    "midnight": "Bleu nuit",
+    "softgreen": "Vert tendre",
+    "softgreenSub": "Foncé avec un ton vert doux et un accent vert."
   }
 };

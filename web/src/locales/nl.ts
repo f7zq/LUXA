@@ -2745,6 +2745,16 @@ export const nl = {
     "amoled": "Volledig zwart",
     "autoSub": "Volgt uw apparaatinstelling tussen donker en licht.",
     "turquoiseSub": "Dezelfde donkere lay-out met turkoois in plaats van goud.",
-    "contrastSub": "Witte tekst op zwart met sterkere randen, voor slechtziendheid."
+    "contrastSub": "Witte tekst op zwart met sterkere randen, voor slechtziendheid.",
+    "rose": "Roos",
+    "sepia": "Sepia",
+    "midnightSub": "Diep marineblauw met het gouden accent.",
+    "roseSub": "Donker met een roze tint en een roze accent.",
+    "sepiaSub": "Donker met een warme bruintint en een bruin accent.",
+    "grayscaleSub": "Neutrale grijstinten zonder kleuraccent.",
+    "softgreenSub": "Donker met een zachte groene tint en een groen accent.",
+    "grayscale": "Grijstinten",
+    "softgreen": "Zacht groen",
+    "midnight": "Middernacht blauw"
   }
 };

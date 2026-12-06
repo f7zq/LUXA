@@ -2745,6 +2745,16 @@ export const tr = {
     "turquoiseSub": "Altın yerine turkuaz ile aynı koyu düzen.",
     "warm": "Sıcak okuma",
     "amoled": "Tam siyah",
-    "amoledSub": "AMOLED ekranlar için gerçek siyah; pil tasarrufu sağlar."
+    "amoledSub": "AMOLED ekranlar için gerçek siyah; pil tasarrufu sağlar.",
+    "rose": "Gül",
+    "midnight": "Gece yarısı mavisi",
+    "sepia": "Sepya",
+    "softgreen": "Yumuşak yeşil",
+    "grayscale": "Gri tonlamalı",
+    "softgreenSub": "Yumuşak yeşil tonlu ve yeşil vurgulu koyu renk.",
+    "sepiaSub": "Sıcak kahverengi tonlu ve kahverengi vurgulu koyu renk.",
+    "roseSub": "Gül tonlu ve gül vurgulu koyu renk.",
+    "grayscaleSub": "Renk vurgusu olmayan nötr griler.",
+    "midnightSub": "Altın vurgulu derin lacivert."
   }
 };

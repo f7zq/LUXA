@@ -5,10 +5,10 @@ import { useStore } from './store';
    mode is one token block and nothing else. `auto` follows the device setting and re-resolves when the
    device flips; the rest are fixed. The choice is part of the account state, so it persists with the
    account and survives a reload. */
-export type ThemeChoice = 'auto' | 'dark' | 'light' | 'turquoise' | 'amoled' | 'contrast' | 'warm';
+export type ThemeChoice = 'auto' | 'dark' | 'light' | 'turquoise' | 'amoled' | 'contrast' | 'warm' | 'sepia' | 'midnight' | 'softgreen' | 'rose' | 'grayscale';
 export type ResolvedTheme = Exclude<ThemeChoice, 'auto'>;
 
-export const THEME_CHOICES: ThemeChoice[] = ['auto', 'dark', 'light', 'turquoise', 'amoled', 'contrast', 'warm'];
+export const THEME_CHOICES: ThemeChoice[] = ['auto', 'dark', 'light', 'turquoise', 'amoled', 'contrast', 'warm', 'sepia', 'midnight', 'softgreen', 'rose', 'grayscale'];
 
 export function isThemeChoice(v: string | null | undefined): v is ThemeChoice {
   return !!v && (THEME_CHOICES as string[]).includes(v);

@@ -525,6 +525,11 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                   amoled: '#000000',
                   contrast: '#ffffff',
                   warm: '#f3e6cf',
+                  sepia: '#c4905c',
+                  midnight: '#0e1630',
+                  softgreen: '#8cc896',
+                  rose: '#e880a0',
+                  grayscale: '#c8c8c8',
                 };
                 return (
                   <button

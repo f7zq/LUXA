@@ -2745,6 +2745,16 @@ export const ko = {
     "lightSub": "낮에 어울리는 따뜻한 아이보리와 딥 골드.",
     "warmSub": "장시간 독서를 위한 세피아 종이와 낮은 청색광.",
     "contrast": "고대비",
-    "warm": "따뜻한 독서"
+    "warm": "따뜻한 독서",
+    "sepia": "세피아",
+    "rose": "장미",
+    "grayscale": "그레이스케일",
+    "midnightSub": "골드 포인트가 있는 딥 네이비.",
+    "grayscaleSub": "컬러 포인트가 없는 뉴트럴 그레이.",
+    "roseSub": "어두운 톤에 장미색 톤과 장미 액센트가 가미되어 있습니다.",
+    "sepiaSub": "따뜻한 브라운 톤과 브라운 액센트가 있는 다크한 색상입니다.",
+    "midnight": "미드나잇 블루",
+    "softgreen": "부드러운 녹색",
+    "softgreenSub": "부드러운 녹색 톤과 녹색 액센트가 있는 어둡습니다."
   }
 };

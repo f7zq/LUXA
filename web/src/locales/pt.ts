@@ -2745,6 +2745,16 @@ export const pt = {
     "amoledSub": "Preto verdadeiro para telas AMOLED; economiza bateria.",
     "contrastSub": "Texto branco sobre preto com bordas mais fortes, para baixa visão.",
     "autoSub": "Segue a configuração do seu dispositivo entre escuro e claro.",
-    "turquoiseSub": "O mesmo layout escuro com turquesa em vez de dourado."
+    "turquoiseSub": "O mesmo layout escuro com turquesa em vez de dourado.",
+    "sepia": "Sépia",
+    "rose": "Rosa",
+    "midnightSub": "Marinha profunda com detalhes dourados.",
+    "grayscaleSub": "Cinzas neutros sem detalhes de cor.",
+    "sepiaSub": "Escuro com um tom marrom quente e um sotaque marrom.",
+    "roseSub": "Escuro com tom rosa e sotaque rosa.",
+    "softgreenSub": "Escuro com um tom verde suave e um sotaque verde.",
+    "grayscale": "Tons de cinza",
+    "midnight": "Azul meia-noite",
+    "softgreen": "Verde suave"
   }
 };

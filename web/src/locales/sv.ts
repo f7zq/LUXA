@@ -2745,6 +2745,16 @@ export const sv = {
     "turquoiseSub": "Samma mörka layout med turkos istället för guld.",
     "autoSub": "Följer din enhetsinställning mellan mörkt och ljust.",
     "warmSub": "Sepiapapper och lågblått ljus för lång läsning.",
-    "darkSub": "Standard: tyst svart och guld."
+    "darkSub": "Standard: tyst svart och guld.",
+    "rose": "Ros",
+    "grayscale": "Gråskala",
+    "softgreen": "Mjuk grön",
+    "sepia": "Sepia",
+    "midnight": "Midnattsblå",
+    "softgreenSub": "Mörk med en mild grön ton och en grön accent.",
+    "sepiaSub": "Mörk med en varm brun ton och en brun accent.",
+    "grayscaleSub": "Neutrala gråtoner utan färgaccent.",
+    "midnightSub": "Djup marinblå med guldaccent.",
+    "roseSub": "Mörk med en rosa ton och en rosa accent."
   }
 };

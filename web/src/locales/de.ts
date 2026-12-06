@@ -2745,6 +2745,16 @@ export const de = {
     "darkSub": "Die Standardeinstellung: ruhiges Schwarz und Gold.",
     "turquoiseSub": "Das gleiche dunkle Layout mit Türkis statt Gold.",
     "contrastSub": "Weißer Text auf Schwarz mit stärkeren Rändern für Sehbehinderte.",
-    "autoSub": "Folgt der Einstellung Ihres Geräts zwischen dunkel und hell."
+    "autoSub": "Folgt der Einstellung Ihres Geräts zwischen dunkel und hell.",
+    "midnight": "Mitternachtsblau",
+    "sepia": "Sepia",
+    "rose": "Rose",
+    "grayscale": "Graustufen",
+    "softgreen": "Sanftes Grün",
+    "grayscaleSub": "Neutrale Grautöne ohne Farbakzent.",
+    "sepiaSub": "Dunkel mit einem warmen Braunton und einem braunen Akzent.",
+    "midnightSub": "Tiefes Marineblau mit goldenem Akzent.",
+    "roseSub": "Dunkel mit einem Rosenton und einem Rosenakzent.",
+    "softgreenSub": "Dunkel mit sanftem Grünton und grünem Akzent."
   }
 };

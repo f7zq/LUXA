@@ -2745,6 +2745,16 @@ export const pl = {
     "warm": "Ciepła lektura",
     "turquoiseSub": "Ten sam ciemny układ z turkusem zamiast złota.",
     "contrastSub": "Biały tekst na czarnym tle z mocniejszymi krawędziami dla osób słabowidzących.",
-    "autoSub": "Podąża za ustawieniami urządzenia pomiędzy ciemnością a jasnością."
+    "autoSub": "Podąża za ustawieniami urządzenia pomiędzy ciemnością a jasnością.",
+    "rose": "Róża",
+    "sepia": "Sepia",
+    "grayscale": "Skala szarości",
+    "midnight": "Północny błękit",
+    "midnightSub": "Głęboki granat ze złotymi akcentami.",
+    "sepiaSub": "Ciemny z ciepłym odcieniem brązu i brązowym akcentem.",
+    "roseSub": "Ciemny z różową tonacją i różowym akcentem.",
+    "grayscaleSub": "Neutralne szarości, bez akcentów kolorystycznych.",
+    "softgreen": "Miękka zieleń",
+    "softgreenSub": "Ciemny z delikatnym zielonym odcieniem i zielonym akcentem."
   }
 };

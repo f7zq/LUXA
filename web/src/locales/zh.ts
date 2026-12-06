@@ -2745,6 +2745,16 @@ export const zh = {
     "warm": "温暖阅读",
     "amoledSub": "AMOLED 屏幕为纯黑色；节省电池。",
     "turquoiseSub": "同样的深色布局，用绿松石代替金色。",
-    "warmSub": "棕褐色纸张和低蓝光适合长时间阅读。"
+    "warmSub": "棕褐色纸张和低蓝光适合长时间阅读。",
+    "sepia": "棕褐色",
+    "rose": "玫瑰",
+    "midnight": "午夜蓝",
+    "grayscale": "灰度",
+    "softgreen": "柔和的绿色",
+    "softgreenSub": "深色带有柔和的绿色调和绿色调。",
+    "sepiaSub": "深色带有温暖的棕色色调和棕色口音。",
+    "midnightSub": "深海军蓝搭配金色点缀。",
+    "grayscaleSub": "中性灰色，没有色彩强调。",
+    "roseSub": "带有玫瑰色调和玫瑰色调的深色。"
   }
 };

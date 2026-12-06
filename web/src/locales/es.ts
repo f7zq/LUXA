@@ -2745,6 +2745,16 @@ export const es = {
     "autoSub": "Sigue la configuración de su dispositivo entre oscuro y claro.",
     "amoledSub": "Negro verdadero para pantallas AMOLED; ahorra batería.",
     "amoled": "negro completo",
-    "warm": "Lectura cálida"
+    "warm": "Lectura cálida",
+    "rose": "Rosa",
+    "sepia": "Sepia",
+    "grayscale": "Escala de grises",
+    "softgreenSub": "Oscuro con un tono verde suave y un acento verde.",
+    "midnightSub": "Azul marino intenso con detalles dorados.",
+    "roseSub": "Oscuro con un tono rosa y un acento rosa.",
+    "grayscaleSub": "Grises neutros sin acento de color.",
+    "sepiaSub": "Oscuro con un tono marrón cálido y un acento marrón.",
+    "midnight": "azul medianoche",
+    "softgreen": "Verde suave"
   }
 };
