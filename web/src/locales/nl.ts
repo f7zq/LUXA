@@ -2388,5 +2388,21 @@ export const nl = {
     "endedAll": "Alle andere sessies zijn beëindigd",
     "ended": "Sessie beëindigd",
     "kicker": "SESSIES"
+  },
+  "security": {
+    "kicker": "BEVEILIGING",
+    "offDone": "Tweestapsverificatie staat uit",
+    "on": "Op",
+    "off": "Uit",
+    "turnOn": "Schakel tweestapsverificatie in",
+    "title": "Tweestapsverificatie",
+    "onDone": "Tweestapsverificatie staat aan",
+    "twoStepSub": "Voegt nog een stap toe aan uw aanmelding: een code van uw authenticator-app of een bericht naar uw e-mail.",
+    "codesLeft": "Nog {n} codes over",
+    "recoveryTitle": "Herstelcodes",
+    "regenDone": "Gegenereerd {n} nieuwe codes",
+    "regen": "Genereer nieuwe codes",
+    "recoverySub": "Bewaar ze op een veilige plek; elke code werkt één keer.",
+    "turnOff": "Schakel tweestapsverificatie uit"
   }
 };

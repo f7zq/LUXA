@@ -2388,5 +2388,21 @@ export const ja = {
     "endedAll": "他のセッションはすべて終了しました",
     "lastActive": "最後にアクティブだった: {いつ}",
     "ended": "セッションが終了しました"
+  },
+  "security": {
+    "recoveryTitle": "リカバリーコード",
+    "offDone": "二段階認証はオフになっています",
+    "title": "二段階認証",
+    "kicker": "安全",
+    "on": "の上",
+    "off": "オフ",
+    "onDone": "二段階認証がオンになっています",
+    "twoStepSub": "サインインにもう 1 つの手順 (認証アプリからのコード、または電子メールへのメッセージ) が追加されます。",
+    "turnOff": "二段階認証をオフにする",
+    "turnOn": "2段階認証を有効にする",
+    "recoverySub": "安全な場所に保管してください。 each code works once.",
+    "regenDone": "{n} 個の新しいコードを生成しました",
+    "regen": "新しいコードを生成する",
+    "codesLeft": "{n} 個のコードが残っています"
   }
 };

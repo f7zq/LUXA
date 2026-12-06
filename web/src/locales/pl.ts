@@ -2388,5 +2388,21 @@ export const pl = {
     "ended": "Sesja zakończona",
     "lastActive": "Ostatnia aktywność: {kiedy}",
     "kicker": "SESJE"
+  },
+  "security": {
+    "turnOn": "Włącz weryfikację dwuetapową",
+    "kicker": "BEZPIECZEŃSTWO",
+    "off": "Wyłączony",
+    "title": "Weryfikacja dwuetapowa",
+    "on": "NA",
+    "offDone": "Weryfikacja dwuetapowa jest wyłączona",
+    "onDone": "Weryfikacja dwuetapowa jest włączona",
+    "codesLeft": "Pozostało {n} kodów",
+    "regenDone": "Wygenerowano {n} nowych kodów",
+    "regen": "Wygeneruj nowe kody",
+    "recoveryTitle": "Kody odzyskiwania",
+    "twoStepSub": "Dodaje jeszcze jeden krok do logowania: kod z aplikacji uwierzytelniającej lub wiadomość na Twój e-mail.",
+    "turnOff": "Wyłącz weryfikację dwuetapową",
+    "recoverySub": "Trzymaj je w bezpiecznym miejscu; każdy kod działa raz."
   }
 };

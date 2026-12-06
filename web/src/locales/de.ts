@@ -2388,5 +2388,21 @@ export const de = {
     "kicker": "SITZUNGEN",
     "endedAll": "Alle anderen Sitzungen endeten",
     "lastActive": "Zuletzt aktiv: {wann}"
+  },
+  "security": {
+    "offDone": "Die zweistufige Verifizierung ist deaktiviert",
+    "title": "Zweistufige Verifizierung",
+    "on": "An",
+    "off": "Aus",
+    "kicker": "SICHERHEIT",
+    "recoveryTitle": "Wiederherstellungscodes",
+    "onDone": "Die zweistufige Verifizierung ist aktiviert",
+    "regen": "Generieren Sie neue Codes",
+    "codesLeft": "{n} Codes übrig",
+    "regenDone": "{n} neue Codes generiert",
+    "twoStepSub": "Fügt Ihrer Anmeldung einen weiteren Schritt hinzu: einen Code von Ihrer Authentifizierungs-App oder eine Nachricht an Ihre E-Mail.",
+    "recoverySub": "Bewahren Sie sie an einem sicheren Ort auf; Jeder Code funktioniert einmal.",
+    "turnOff": "Deaktivieren Sie die Bestätigung in zwei Schritten",
+    "turnOn": "Aktivieren Sie die Bestätigung in zwei Schritten"
   }
 };

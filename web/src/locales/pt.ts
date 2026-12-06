@@ -2388,5 +2388,21 @@ export const pt = {
     "lastActive": "Última atividade: {quando}",
     "kicker": "SESSÕES",
     "ended": "Sessão encerrada"
+  },
+  "security": {
+    "kicker": "SEGURANÇA",
+    "off": "Desligado",
+    "title": "Verificação em duas etapas",
+    "offDone": "A verificação em duas etapas está desativada",
+    "on": "Sobre",
+    "onDone": "A verificação em duas etapas está ativada",
+    "codesLeft": "{n} códigos restantes",
+    "regen": "Gerar novos códigos",
+    "recoveryTitle": "Códigos de recuperação",
+    "regenDone": "Gerou {n} novos códigos",
+    "recoverySub": "Mantenha-os em algum lugar seguro; cada código funciona uma vez.",
+    "turnOff": "Desative a verificação em duas etapas",
+    "turnOn": "Ative a verificação em duas etapas",
+    "twoStepSub": "Adiciona mais uma etapa ao seu login: um código do seu aplicativo autenticador ou uma mensagem para o seu e-mail."
   }
 };

@@ -2388,5 +2388,21 @@ export const ko = {
     "ended": "세션이 종료되었습니다.",
     "kicker": "세션",
     "endedAll": "다른 세션은 모두 종료되었습니다."
+  },
+  "security": {
+    "on": "~에",
+    "offDone": "2단계 인증이 꺼져 있습니다",
+    "off": "끄다",
+    "kicker": "보안",
+    "recoveryTitle": "복구 코드",
+    "title": "2단계 인증",
+    "onDone": "2단계 인증이 켜져 있습니다.",
+    "regenDone": "{n}개의 새 코드를 생성했습니다.",
+    "codesLeft": "{n} 코드 남음",
+    "regen": "새 코드 생성",
+    "recoverySub": "안전한 곳에 보관하세요. 각 코드는 한 번만 작동합니다.",
+    "turnOn": "2단계 인증 켜기",
+    "turnOff": "2단계 인증 끄기",
+    "twoStepSub": "로그인에 인증 앱의 코드 또는 이메일 메시지 등 한 단계를 더 추가합니다."
   }
 };

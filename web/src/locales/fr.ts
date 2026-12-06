@@ -2388,5 +2388,21 @@ export const fr = {
     "kicker": "SÉANCES",
     "ended": "Séance terminée",
     "endedAll": "Toutes les autres sessions sont terminées"
+  },
+  "security": {
+    "recoveryTitle": "Codes de récupération",
+    "turnOn": "Activer la vérification en deux étapes",
+    "title": "Vérification en deux étapes",
+    "on": "Sur",
+    "offDone": "La vérification en deux étapes est désactivée",
+    "off": "Désactivé",
+    "kicker": "SÉCURITÉ",
+    "onDone": "La vérification en deux étapes est activée",
+    "turnOff": "Désactiver la vérification en deux étapes",
+    "twoStepSub": "Ajoute une étape supplémentaire à votre connexion : un code de votre application d'authentification ou un message à votre e-mail.",
+    "codesLeft": "{n} codes restants",
+    "recoverySub": "Gardez-les dans un endroit sûr ; chaque code fonctionne une fois.",
+    "regen": "Générer de nouveaux codes",
+    "regenDone": "Généré {n} nouveaux codes"
   }
 };

@@ -2388,5 +2388,21 @@ export const id = {
     "endOthers": "Akhiri semua sesi lainnya",
     "endSession": "Akhiri sesi",
     "kicker": "SESI"
+  },
+  "security": {
+    "turnOn": "Aktifkan verifikasi dua langkah",
+    "off": "Mati",
+    "offDone": "Verifikasi dua langkah tidak aktif",
+    "kicker": "KEAMANAN",
+    "on": "Pada",
+    "title": "Verifikasi dua langkah",
+    "onDone": "Verifikasi dua langkah aktif",
+    "turnOff": "Matikan verifikasi dua langkah",
+    "twoStepSub": "Tambahkan satu langkah lagi ke proses masuk Anda: kode dari aplikasi autentikator atau pesan ke email Anda.",
+    "codesLeft": "{n} kode tersisa",
+    "regen": "Hasilkan kode baru",
+    "recoveryTitle": "Kode pemulihan",
+    "regenDone": "Menghasilkan {n} kode baru",
+    "recoverySub": "Simpan di tempat yang aman; setiap kode berfungsi satu kali."
   }
 };

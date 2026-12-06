@@ -2388,5 +2388,21 @@ export const tr = {
     "ended": "Oturum sona erdi",
     "endedAll": "Diğer tüm oturumlar sona erdi",
     "kicker": "OTURUMLAR"
+  },
+  "security": {
+    "title": "İki adımlı doğrulama",
+    "off": "Kapalı",
+    "kicker": "GÜVENLİK",
+    "on": "Açık",
+    "offDone": "İki adımlı doğrulama kapalı",
+    "onDone": "İki adımlı doğrulama açık",
+    "regenDone": "{n} yeni kod oluşturuldu",
+    "recoveryTitle": "Kurtarma kodları",
+    "regen": "Yeni kodlar oluştur",
+    "codesLeft": "{n} kod kaldı",
+    "turnOn": "İki adımlı doğrulamayı açın",
+    "recoverySub": "Onları güvenli bir yerde saklayın; her kod bir kez çalışır.",
+    "turnOff": "İki adımlı doğrulamayı kapatın",
+    "twoStepSub": "Oturum açma işleminize bir adım daha ekler: kimlik doğrulayıcı uygulamanızdan bir kod veya e-postanıza bir mesaj."
   }
 };

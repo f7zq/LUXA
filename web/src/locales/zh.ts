@@ -2388,5 +2388,21 @@ export const zh = {
     "kicker": "会议",
     "lastActive": "上次活动时间：{时间}",
     "endedAll": "所有其他会议结束"
+  },
+  "security": {
+    "recoveryTitle": "恢复代码",
+    "off": "离开",
+    "turnOn": "开启两步验证",
+    "offDone": "两步验证已关闭",
+    "kicker": "安全",
+    "on": "在",
+    "title": "两步验证",
+    "onDone": "两步验证已开启",
+    "turnOff": "关闭两步验证",
+    "recoverySub": "将它们放在安全的地方；每个代码只能运行一次。",
+    "codesLeft": "还剩 {n} 个代码",
+    "regen": "生成新代码",
+    "twoStepSub": "为您的登录添加一个步骤：验证器应用程序中的代码或电子邮件中的消息。",
+    "regenDone": "生成了 {n} 个新代码"
   }
 };

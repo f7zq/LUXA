@@ -2388,5 +2388,21 @@ export const sv = {
     "lastActive": "Senast aktiv: {när}",
     "endOthers": "Avsluta alla andra sessioner",
     "endedAll": "Alla andra sessioner avslutades"
+  },
+  "security": {
+    "kicker": "SÄKERHET",
+    "offDone": "Tvåstegsverifiering är avstängd",
+    "on": "På",
+    "off": "Av",
+    "title": "Tvåstegsverifiering",
+    "onDone": "Tvåstegsverifiering är på",
+    "codesLeft": "{n} koder kvar",
+    "regenDone": "Genererade {n} nya koder",
+    "regen": "Skapa nya koder",
+    "recoveryTitle": "Återställningskoder",
+    "turnOn": "Aktivera tvåstegsverifiering",
+    "recoverySub": "Förvara dem någonstans säkert; varje kod fungerar en gång.",
+    "turnOff": "Stäng av tvåstegsverifiering",
+    "twoStepSub": "Lägger till ytterligare ett steg för din inloggning: en kod från din autentiseringsapp eller ett meddelande till din e-post."
   }
 };

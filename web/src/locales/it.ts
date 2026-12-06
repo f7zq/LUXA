@@ -2388,5 +2388,21 @@ export const it = {
     "ended": "La sessione è terminata",
     "kicker": "SESSIONI",
     "lastActive": "Ultimo attivo: {quando}"
+  },
+  "security": {
+    "off": "Spento",
+    "kicker": "SICUREZZA",
+    "turnOn": "Attiva la verifica in due passaggi",
+    "on": "SU",
+    "offDone": "La verifica in due passaggi è disattivata",
+    "title": "Verifica in due passaggi",
+    "onDone": "La verifica in due passaggi è attiva",
+    "regen": "Genera nuovi codici",
+    "recoveryTitle": "Codici di ripristino",
+    "regenDone": "Generati {n} nuovi codici",
+    "codesLeft": "{n} codici rimasti",
+    "twoStepSub": "Aggiunge un ulteriore passaggio al tuo accesso: un codice dalla tua app di autenticazione o un messaggio alla tua email.",
+    "turnOff": "Disattiva la verifica in due passaggi",
+    "recoverySub": "Tienili in un posto sicuro; ogni codice funziona una volta."
   }
 };
