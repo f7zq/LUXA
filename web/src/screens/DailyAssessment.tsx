@@ -80,7 +80,7 @@ export function DailyAssessment() {
           </div>
 
           <section className="overflow-hidden rounded-[12px] border border-line bg-surface">
-            <div className="relative h-[170px] w-full">
+            <div className="relative h-[152px] w-full lg:h-[190px]">
               <img src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
               <button
                 type="button"
