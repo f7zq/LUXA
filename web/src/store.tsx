@@ -18,6 +18,7 @@ export type Plan = 'free' | 'plus';
 export type Word = { word: string; phonetic: string; ar: string; en: string };
 
 export type OwnPost = { id: string; body: string; at: string; likes: number; comments: number; liked: boolean; saved: boolean };
+export type Comment = { id: string; key: string; body: string; mentions: string[]; at: string };
 export type SentMessage = { conv: string; id: string; text: string; at: string; quote?: { name: string; text: string } | null };
 export type Convo = { id: string; name: string; initials: string };
 
@@ -46,6 +47,8 @@ export type State = {
   liked: Record<string, boolean>;
   saved: Record<string, boolean>;
   comments: Record<string, number>;
+  /** Every comment the reader wrote, with the handles it mentions, newest first. */
+  commentLog: Comment[];
   sent: SentMessage[];
   convos: Convo[];
   readConvs: Record<string, boolean>;
@@ -87,6 +90,7 @@ const EMPTY: State = {
   liked: {},
   saved: {},
   comments: {},
+  commentLog: [],
   sent: [],
   convos: [],
   readConvs: {},
@@ -167,7 +171,7 @@ export type Store = {
   publish: (body: string) => void;
   toggleLike: (key: string) => void;
   toggleSave: (key: string) => void;
-  addComment: (key: string) => void;
+  addComment: (key: string, body?: string, mentions?: string[]) => void;
   send: (conv: string, text: string, quote?: { name: string; text: string } | null) => void;
   addConvo: (name: string) => Convo;
   readConv: (conv: string) => void;
@@ -265,7 +269,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         })),
       toggleLike: (key) => patch((p) => ({ ...p, liked: { ...p.liked, [key]: !p.liked[key] } })),
       toggleSave: (key) => patch((p) => ({ ...p, saved: { ...p.saved, [key]: !p.saved[key] } })),
-      addComment: (key) => patch((p) => ({ ...p, comments: { ...p.comments, [key]: (p.comments[key] ?? 0) + 1 } })),
+      addComment: (key, body, mentions = []) =>
+        patch((p) => ({
+          ...p,
+          comments: { ...p.comments, [key]: (p.comments[key] ?? 0) + 1 },
+          commentLog: body
+            ? [{ id: uid('comment'), key, body, mentions, at: new Date().toISOString() }, ...(p.commentLog ?? [])]
+            : (p.commentLog ?? []),
+        })),
       send: (conv, text, quote = null) =>
         patch((p) => ({ ...p, sent: [...p.sent, { conv, id: uid('msg'), text, at: new Date().toISOString(), quote }] })),
       addConvo: (name) => {

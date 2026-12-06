@@ -2537,4 +2537,27 @@ export const en: Dict = {
     grayscale: 'Grayscale',
     grayscaleSub: 'Neutral grays with no colour accent.',
   },
+  members: {
+    salma: { name: 'Salwa Abdel Rahman', initials: 'SA' },
+    yousef: { name: 'Yousef Kamel', initials: 'YK' },
+    mariam: { name: 'Mariam El Gendy', initials: 'MG' },
+    nourhan: { name: 'Nourhan Saeed', initials: 'NS' },
+    karim: { name: 'Karim Fouad', initials: 'KF' },
+    mohamed: { name: 'Mohamed Adel', initials: 'MA' },
+    nour: { name: 'Nour Hassan', initials: 'NH' },
+    ahmed: { name: 'Ahmed Samy', initials: 'AS' },
+  },
+  mentions: {
+    listLabel: 'Member suggestions',
+    hint: 'Type @ to mention a member',
+  },
+  memberProfile: {
+    back: 'Back',
+    postsTitle: 'Posts',
+    emptyPosts: 'This member has no posts in this build.',
+    localNote: 'This profile comes from local sample data. There is no member directory on a server.',
+    notFound: 'No member has this handle in this build.',
+    notFoundNote: 'The member list here is local sample data only.',
+    mentionHint: 'To mention this member in a comment, type @ and pick the name.',
+  },
 };

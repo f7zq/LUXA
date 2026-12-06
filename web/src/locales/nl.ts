@@ -2756,5 +2756,44 @@ export const nl = {
     "grayscale": "Grijstinten",
     "softgreen": "Zacht groen",
     "midnight": "Middernacht blauw"
+  },
+  "members": {
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "yousef": {
+      "name": "Yousef Kamel"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "mohamed": {
+      "name": "Mohammed Adel"
+    },
+    "ahmed": {
+      "name": "Achmed Samy"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    }
+  },
+  "memberProfile": {
+    "postsTitle": "Berichten",
+    "back": "Rug",
+    "notFoundNote": "De ledenlijst hier bestaat uitsluitend uit lokale voorbeeldgegevens.",
+    "emptyPosts": "Dit lid heeft geen berichten in deze build.",
+    "notFound": "Geen enkel lid heeft dit handvat in deze build.",
+    "mentionHint": "Om dit lid in een opmerking te vermelden, typt u @ en kiest u de naam.",
+    "localNote": "Dit profiel is afkomstig van lokale voorbeeldgegevens. Er is geen ledenlijst op een server."
+  },
+  "mentions": {
+    "hint": "Typ @ om een ​​lid te vermelden",
+    "listLabel": "Suggesties van leden"
   }
 };

@@ -2756,5 +2756,44 @@ export const id = {
     "sepiaSub": "Gelap dengan corak coklat hangat dan aksen coklat.",
     "midnightSub": "Warna navy dengan aksen emas.",
     "softgreenSub": "Gelap dengan corak hijau lembut dan aksen hijau."
+  },
+  "members": {
+    "nourhan": {
+      "name": "Nurhan Saeed"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "yousef": {
+      "name": "Yousef Kamel"
+    },
+    "mohamed": {
+      "name": "Mohamed Adel"
+    },
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    },
+    "ahmed": {
+      "name": "Ahmed Samy"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    }
+  },
+  "memberProfile": {
+    "back": "Kembali",
+    "postsTitle": "Postingan",
+    "mentionHint": "Untuk menyebutkan anggota ini dalam komentar, ketik @ dan pilih namanya.",
+    "notFoundNote": "Daftar anggota di sini hanyalah data sampel lokal.",
+    "localNote": "Profil ini berasal dari data sampel lokal. Tidak ada direktori anggota di server.",
+    "emptyPosts": "Anggota ini tidak memiliki postingan di build ini.",
+    "notFound": "Tidak ada anggota yang memiliki pegangan ini di build ini."
+  },
+  "mentions": {
+    "hint": "Ketik @ untuk menyebutkan anggota",
+    "listLabel": "saran anggota"
   }
 };

@@ -2756,5 +2756,44 @@ export const es = {
     "sepiaSub": "Oscuro con un tono marrón cálido y un acento marrón.",
     "midnight": "azul medianoche",
     "softgreen": "Verde suave"
+  },
+  "members": {
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "yousef": {
+      "name": "Yousef Kamel"
+    },
+    "mohamed": {
+      "name": "Mohamed Adela"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "nour": {
+      "name": "Nour Hasan"
+    },
+    "ahmed": {
+      "name": "Ahmed Sami"
+    }
+  },
+  "memberProfile": {
+    "postsTitle": "Publicaciones",
+    "back": "Atrás",
+    "notFound": "Ningún miembro tiene este identificador en esta compilación.",
+    "emptyPosts": "Este miembro no tiene publicaciones en esta compilación.",
+    "localNote": "Este perfil proviene de datos de muestra locales. No hay ningún directorio de miembros en un servidor.",
+    "notFoundNote": "La lista de miembros aquí es solo datos de muestra locales.",
+    "mentionHint": "Para mencionar a este miembro en un comentario, escriba @ y elija el nombre."
+  },
+  "mentions": {
+    "hint": "Escribe @ para mencionar a un miembro",
+    "listLabel": "Sugerencias de miembros"
   }
 };

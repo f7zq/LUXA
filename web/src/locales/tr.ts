@@ -2756,5 +2756,44 @@ export const tr = {
     "roseSub": "Gül tonlu ve gül vurgulu koyu renk.",
     "grayscaleSub": "Renk vurgusu olmayan nötr griler.",
     "midnightSub": "Altın vurgulu derin lacivert."
+  },
+  "members": {
+    "mohamed": {
+      "name": "Muhammed Adel"
+    },
+    "karim": {
+      "name": "Kerim Fouad"
+    },
+    "salma": {
+      "name": "Salva Abdurrahman"
+    },
+    "mariam": {
+      "name": "Meryem El Gendy"
+    },
+    "yousef": {
+      "name": "Yusuf Kamel"
+    },
+    "nourhan": {
+      "name": "Nurhan Saeed"
+    },
+    "nour": {
+      "name": "Nur Hasan"
+    },
+    "ahmed": {
+      "name": "Ahmed Sami"
+    }
+  },
+  "memberProfile": {
+    "back": "Geri",
+    "postsTitle": "Gönderiler",
+    "mentionHint": "Bir yorumda bu üyeden bahsetmek için @ yazın ve adı seçin.",
+    "notFoundNote": "Buradaki üye listesi yalnızca yerel örnek verilerdir.",
+    "emptyPosts": "Bu üyenin bu yapıda hiçbir gönderisi yok.",
+    "localNote": "Bu profil yerel örnek verilerden gelir. Sunucu üzerinde üye dizini bulunmamaktadır.",
+    "notFound": "Bu yapıdaki hiçbir üye bu tanıtıcıya sahip değil."
+  },
+  "mentions": {
+    "listLabel": "Üye önerileri",
+    "hint": "Bir üyeden bahsetmek için @ yazın"
   }
 };

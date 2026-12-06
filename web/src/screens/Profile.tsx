@@ -6,6 +6,8 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs, type ProfileTab } from './profileParts';
 import { useStore } from '../store';
+import { MentionField, MentionText } from '../ui/Mention';
+import { mentionedHandles } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
@@ -27,7 +29,6 @@ export function Profile() {
   const [tab, setTab] = useState<ProfileTab>(params.get('tab') === 'stories' ? 'stories' : 'posts');
   const [commentOn, setCommentOn] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
-  const [extra, setExtra] = useState<Record<string, string[]>>({});
   const { s, toggleLike, toggleSave, addComment } = useStore();
 
   /* What the reader wrote on the home screen is on their profile too: one feed, two views. */
@@ -77,7 +78,7 @@ export function Profile() {
             {posts.map((post) => {
               const isLiked = s.liked[post.id] === true;
               const isSaved = s.saved[post.id] === true;
-              const list = extra[post.id] ?? [];
+              const list = (s.commentLog ?? []).filter((c) => c.key === post.id);
               const commentCount = Number(post.comments) + (s.comments[post.id] ?? 0);
               return (
                 <article key={post.id} className="card flex flex-col gap-2 p-3.5">
@@ -114,27 +115,27 @@ export function Profile() {
                   {list.length > 0 ? (
                     <ul className="m-0 flex list-none flex-col gap-1 border-t border-line pt-2 text-[10.5px] text-ink2">
                       {list.map((c) => (
-                        <li key={c}>{c}</li>
+                        <li key={c.id}><MentionText text={c.body} /></li>
                       ))}
                     </ul>
                   ) : null}
 
                   {commentOn === post.id ? (
                     <div className="flex items-center gap-1.5">
-                      <input
+                      <MentionField
                         autoFocus
                         value={draft}
-                        onChange={(e) => setDraft(e.target.value)}
+                        onChange={setDraft}
                         placeholder={p.commentPh}
-                        aria-label={p.commentPh}
-                        className="h-8 min-w-0 flex-1 rounded-[8px] border border-gold/45 bg-surface2 px-2 text-[11.5px] text-ink outline-none placeholder:text-ink3"
+                        className="min-w-0 flex-1"
+                        fieldClassName="h-8 w-full rounded-[8px] border border-gold/45 bg-surface2 px-2 text-[11.5px] text-ink outline-none placeholder:text-ink3"
                       />
                       <button
                         type="button"
                         onClick={() => {
-                          if (!draft.trim()) return;
-                          setExtra((x) => ({ ...x, [post.id]: [...(x[post.id] ?? []), draft.trim()] }));
-                          addComment(post.id);
+                          const body = draft.trim();
+                          if (!body) return;
+                          addComment(post.id, body, mentionedHandles(body));
                           setDraft('');
                           setCommentOn(null);
                         }}

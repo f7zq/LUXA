@@ -2756,5 +2756,44 @@ export const zh = {
     "midnightSub": "深海军蓝搭配金色点缀。",
     "grayscaleSub": "中性灰色，没有色彩强调。",
     "roseSub": "带有玫瑰色调和玫瑰色调的深色。"
+  },
+  "members": {
+    "karim": {
+      "name": "卡里姆·福阿德"
+    },
+    "mariam": {
+      "name": "玛丽亚姆·埃尔·根迪"
+    },
+    "salma": {
+      "name": "萨尔瓦·阿卜杜勒·拉赫曼"
+    },
+    "mohamed": {
+      "name": "穆罕默德·阿德尔"
+    },
+    "yousef": {
+      "name": "尤瑟夫·卡迈勒"
+    },
+    "nourhan": {
+      "name": "努尔汉赛义德"
+    },
+    "nour": {
+      "name": "努尔·哈桑"
+    },
+    "ahmed": {
+      "name": "艾哈迈德·萨米"
+    }
+  },
+  "memberProfile": {
+    "back": "后退",
+    "postsTitle": "帖子",
+    "mentionHint": "要在评论中提及该成员，请输入 @ 并选择名称。",
+    "notFound": "在此版本中没有成员拥有此句柄。",
+    "emptyPosts": "该成员在此版本中没有帖子。",
+    "localNote": "该配置文件来自本地样本数据。服务器上没有成员目录。",
+    "notFoundNote": "这里的成员列表只是本地样本数据。"
+  },
+  "mentions": {
+    "listLabel": "会员建议",
+    "hint": "输入@以提及成员"
   }
 };

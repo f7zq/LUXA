@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { MentionField, MentionText } from '../ui/Mention';
 
 /* 64 · 65 — /questions. أسئلة المتعلمين: زر «اطرح سؤالًا» بيفتح كتابة سؤال، وكل سؤال بيفتح إجاباته في نفس المكان.
    الأسئلة والإجابات بيانات في القاموس لأنها نص مقروء، والأعداد والبادئات بتيجي من المصفوفة نفسها. */
@@ -52,12 +53,13 @@ export function Questions() {
             <b className="text-[12px] font-bold text-ink">{q.compose.title}</b>
             <label className="mt-2 flex flex-col gap-1.5">
               <span className="text-[10.5px] font-semibold text-ink2">{q.compose.label}</span>
-              <textarea
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                placeholder={q.compose.placeholder}
+              <MentionField
+                multiline
                 rows={3}
-                className="w-full resize-none rounded-[10px] border border-line bg-surface2 p-2.5 text-[12px] text-ink placeholder:text-ink3 focus:border-gold/60 focus:outline-none"
+                value={draft}
+                onChange={setDraft}
+                placeholder={q.compose.placeholder}
+                fieldClassName="w-full rounded-[10px] border border-line bg-surface2 p-2.5 text-[12px] text-ink placeholder:text-ink3 focus:border-gold/60 focus:outline-none"
               />
             </label>
             <div className="mt-2.5 flex gap-2">
@@ -102,7 +104,7 @@ export function Questions() {
                 >
                   <span className="flex items-start justify-between gap-2.5">
                     <span className="flex flex-col gap-1.5">
-                      <b className="text-[12.5px] font-bold leading-[1.7] text-ink">{item.text}</b>
+                      <MentionText text={item.text} className="text-[12.5px] font-bold leading-[1.7] text-ink" />
                       <span className="text-[10px] text-ink3">{meta(item.answers.length, item.helpful)}</span>
                     </span>
                     {item.solved ? (

@@ -2756,5 +2756,44 @@ export const pl = {
     "grayscaleSub": "Neutralne szarości, bez akcentów kolorystycznych.",
     "softgreen": "Miękka zieleń",
     "softgreenSub": "Ciemny z delikatnym zielonym odcieniem i zielonym akcentem."
+  },
+  "members": {
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "salma": {
+      "name": "Salwy Abdela Rahmana"
+    },
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "karim": {
+      "name": "Karima Fouada"
+    },
+    "yousef": {
+      "name": "Yousef Kamel"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    },
+    "ahmed": {
+      "name": "Ahmeda Samy’ego"
+    },
+    "mohamed": {
+      "name": "Mohamed Adel"
+    }
+  },
+  "memberProfile": {
+    "back": "Z powrotem",
+    "postsTitle": "Posty",
+    "mentionHint": "Aby wspomnieć o tym członku w komentarzu, wpisz @ i wybierz nazwę.",
+    "notFound": "Żaden członek nie ma tego uchwytu w tej kompilacji.",
+    "emptyPosts": "Ten użytkownik nie ma żadnych postów w tej kompilacji.",
+    "notFoundNote": "Lista członków zawiera wyłącznie przykładowe dane lokalne.",
+    "localNote": "Ten profil pochodzi z lokalnych przykładowych danych. Na serwerze nie ma katalogu członków."
+  },
+  "mentions": {
+    "listLabel": "Sugestie członków",
+    "hint": "Wpisz @, aby wspomnieć o członku"
   }
 };

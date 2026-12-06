@@ -2756,5 +2756,44 @@ export const it = {
     "midnightSub": "Blu scuro intenso con accenti dorati.",
     "grayscaleSub": "Grigi neutri senza accenti di colore.",
     "softgreenSub": "Scuro con un delicato tono verde e un accento verde."
+  },
+  "members": {
+    "yousef": {
+      "name": "Youssef Kamel"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "mohamed": {
+      "name": "Mohammed Adel"
+    },
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    },
+    "ahmed": {
+      "name": "Ahmed Samy"
+    }
+  },
+  "memberProfile": {
+    "back": "Indietro",
+    "postsTitle": "Messaggi",
+    "mentionHint": "Per menzionare questo membro in un commento, digita @ e scegli il nome.",
+    "notFound": "Nessun membro ha questo handle in questa build.",
+    "emptyPosts": "Questo membro non ha post in questa build.",
+    "localNote": "Questo profilo proviene da dati campione locali. Non esiste una directory dei membri su un server.",
+    "notFoundNote": "L'elenco dei membri qui riportato contiene solo dati di esempio locali."
+  },
+  "mentions": {
+    "hint": "Digita @ per menzionare un membro",
+    "listLabel": "Suggerimenti dei membri"
   }
 };

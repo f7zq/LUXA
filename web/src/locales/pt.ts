@@ -2756,5 +2756,44 @@ export const pt = {
     "grayscale": "Tons de cinza",
     "midnight": "Azul meia-noite",
     "softgreen": "Verde suave"
+  },
+  "members": {
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "mohamed": {
+      "name": "Mohamed Adel"
+    },
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "yousef": {
+      "name": "Yousef Kamel"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    },
+    "ahmed": {
+      "name": "Ahmed Samy"
+    }
+  },
+  "memberProfile": {
+    "back": "Voltar",
+    "postsTitle": "Postagens",
+    "emptyPosts": "Este membro não possui postagens nesta compilação.",
+    "localNote": "Este perfil vem de dados de amostra locais. Não há diretório de membros em um servidor.",
+    "notFoundNote": "A lista de membros aqui contém apenas dados de amostra locais.",
+    "notFound": "Nenhum membro possui esse identificador nesta compilação.",
+    "mentionHint": "Para mencionar este membro em um comentário, digite @ e escolha o nome."
+  },
+  "mentions": {
+    "hint": "Digite @ para mencionar um membro",
+    "listLabel": "Sugestões de membros"
   }
 };

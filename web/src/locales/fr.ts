@@ -2756,5 +2756,44 @@ export const fr = {
     "midnight": "Bleu nuit",
     "softgreen": "Vert tendre",
     "softgreenSub": "Foncé avec un ton vert doux et un accent vert."
+  },
+  "members": {
+    "yousef": {
+      "name": "Youssef Kamel"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    },
+    "mohamed": {
+      "name": "Mohamed Adel"
+    },
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    },
+    "ahmed": {
+      "name": "Ahmed Samy"
+    }
+  },
+  "memberProfile": {
+    "postsTitle": "Messages",
+    "back": "Dos",
+    "emptyPosts": "Ce membre n'a aucun message dans cette version.",
+    "notFoundNote": "La liste des membres ici contient uniquement des exemples de données locales.",
+    "localNote": "Ce profil provient d'un échantillon de données locales. Il n'y a pas de répertoire des membres sur un serveur.",
+    "notFound": "Aucun membre ne possède ce handle dans cette version.",
+    "mentionHint": "Pour mentionner ce membre dans un commentaire, tapez @ et choisissez le nom."
+  },
+  "mentions": {
+    "hint": "Tapez @ pour mentionner un membre",
+    "listLabel": "Suggestions des membres"
   }
 };

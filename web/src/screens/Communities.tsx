@@ -4,6 +4,8 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { MentionField, MentionText } from '../ui/Mention';
+import { mentionedHandles } from '../lib/mentions';
 import { useStore } from '../store';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
@@ -16,7 +18,7 @@ const IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.j
 export function Communities() {
   const { t } = useI18n();
   const c = t.communities;
-  const { s, toggleJoin } = useStore();
+  const { s, toggleJoin, addComment } = useStore();
   const joined = s.joined.includes('featured');
   const [filter, setFilter] = useState<'all' | 'posts' | 'comments'>('all');
   const [liked, setLiked] = useState(false);
@@ -202,17 +204,32 @@ export function Communities() {
               </button>
             </div>
             {commenting ? (
-              <input
+              <MentionField
                 autoFocus
                 value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') setCommenting(false);
+                onChange={setComment}
+                onSubmit={() => {
+                  const body = comment.trim();
+                  if (body) addComment(it.name, body, mentionedHandles(body));
+                  setComment('');
+                  setCommenting(false);
                 }}
-                aria-label={c.activity.comment}
+                ariaLabel={c.activity.comment}
                 placeholder={t.home.postActions.writeComment}
-                className="mt-2 h-10 w-full rounded-full border border-line bg-surface3 px-4 text-sm2 text-ink placeholder:text-ink3"
+                className="mt-2"
+                fieldClassName="h-10 w-full rounded-full border border-line bg-surface3 px-4 text-sm2 text-ink placeholder:text-ink3"
               />
+            ) : null}
+            {(s.commentLog ?? []).some((x) => x.key === it.name) ? (
+              <ul className="m-0 mt-2 flex list-none flex-col gap-1.5">
+                {(s.commentLog ?? [])
+                  .filter((x) => x.key === it.name)
+                  .map((x) => (
+                    <li key={x.id} className="rounded-[8px] border border-line bg-surface2 px-2.5 py-1.5">
+                      <MentionText text={x.body} className="text-[11px] leading-[1.8] text-ink2" />
+                    </li>
+                  ))}
+              </ul>
             ) : null}
           </article>
         ))}

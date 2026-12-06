@@ -2756,5 +2756,44 @@ export const de = {
     "midnightSub": "Tiefes Marineblau mit goldenem Akzent.",
     "roseSub": "Dunkel mit einem Rosenton und einem Rosenakzent.",
     "softgreenSub": "Dunkel mit sanftem Grünton und grünem Akzent."
+  },
+  "members": {
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "yousef": {
+      "name": "Yousef Kamel"
+    },
+    "mohamed": {
+      "name": "Mohamed Adel"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    },
+    "ahmed": {
+      "name": "Ahmed Samy"
+    }
+  },
+  "memberProfile": {
+    "postsTitle": "Beiträge",
+    "back": "Zurück",
+    "mentionHint": "Um dieses Mitglied in einem Kommentar zu erwähnen, geben Sie @ ein und wählen Sie den Namen aus.",
+    "emptyPosts": "Dieses Mitglied hat in diesem Build keine Beiträge.",
+    "notFoundNote": "Bei der hier aufgeführten Mitgliederliste handelt es sich ausschließlich um lokale Beispieldaten.",
+    "notFound": "Kein Mitglied hat dieses Handle in diesem Build.",
+    "localNote": "Dieses Profil stammt aus lokalen Beispieldaten. Auf einem Server gibt es kein Mitgliederverzeichnis."
+  },
+  "mentions": {
+    "listLabel": "Vorschläge für Mitglieder",
+    "hint": "Geben Sie @ ein, um ein Mitglied zu erwähnen"
   }
 };

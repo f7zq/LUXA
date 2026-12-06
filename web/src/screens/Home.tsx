@@ -6,6 +6,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { PageHead, Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { MentionField, MentionText } from '../ui/Mention';
+import { mentionedHandles } from '../lib/mentions';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
@@ -210,16 +212,15 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
 
         <div className="flex items-center gap-2">
           {open ? (
-            <input
+            <MentionField
               autoFocus
               value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') submit();
-              }}
-              aria-label={t.home.storyReply}
+              onChange={setDraft}
+              onSubmit={submit}
+              ariaLabel={t.home.storyReply}
               placeholder={t.home.storyReply}
-              className="h-11 flex-1 rounded-full border border-line bg-surface px-4 text-sm2 text-ink placeholder:text-ink3"
+              className="min-w-0 flex-1"
+              fieldClassName="h-11 w-full rounded-full border border-line bg-surface px-4 text-sm2 text-ink placeholder:text-ink3"
             />
           ) : (
             <button
@@ -439,10 +440,12 @@ function PostActions({ id, like, comments, share, save }: { id: string; like: nu
   const extra = s.comments[id] ?? 0;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
+  const thread = (s.commentLog ?? []).filter((c) => c.key === id);
 
   const submitComment = () => {
-    if (draft.trim().length === 0) return;
-    addComment(id);
+    const body = draft.trim();
+    if (body.length === 0) return;
+    addComment(id, body, mentionedHandles(body));
     setDraft('');
     setOpen(false);
   };
@@ -495,17 +498,23 @@ function PostActions({ id, like, comments, share, save }: { id: string; like: nu
         ) : null}
       </div>
       {open ? (
-        <input
+        <MentionField
           autoFocus
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') submitComment();
-          }}
+          onChange={setDraft}
+          onSubmit={submitComment}
           placeholder={t.home.postActions.writeComment}
-          aria-label={t.home.postActions.writeComment}
-          className="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+          fieldClassName="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
         />
+      ) : null}
+      {thread.length > 0 ? (
+        <ul className="m-0 flex list-none flex-col gap-1.5">
+          {thread.map((c) => (
+            <li key={c.id} className="rounded-[8px] border border-line bg-surface2 px-2.5 py-1.5">
+              <MentionText text={c.body} className="text-[11px] leading-[1.8] text-ink2" />
+            </li>
+          ))}
+        </ul>
       ) : null}
     </>
   );

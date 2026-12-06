@@ -2569,3 +2569,31 @@ export const themeModes = {
   grayscale: 'رمادي',
   grayscaleSub: 'ألوان محايدة بلا أي تمييز لوني.',
 };
+
+/* The people a comment can mention, by the key the member directory uses. Names and initials are copy, so each
+   language spells them its own way; the handle lives in content/members.ts because it is the same everywhere. */
+export const members = {
+  salma: { name: 'سلوى عبد الرحمن', initials: 'سن' },
+  yousef: { name: 'يوسف كامل', initials: 'يك' },
+  mariam: { name: 'مريم الجندي', initials: 'مج' },
+  nourhan: { name: 'نورهان سعيد', initials: 'نس' },
+  karim: { name: 'كريم فؤاد', initials: 'كف' },
+  mohamed: { name: 'محمد عادل', initials: 'مع' },
+  nour: { name: 'نور حسن', initials: 'نح' },
+  ahmed: { name: 'أحمد سامي', initials: 'أس' },
+};
+
+export const mentions = {
+  listLabel: 'اقتراحات الأعضاء',
+  hint: 'اكتب @ لإشارة عضو',
+};
+
+export const memberProfile = {
+  back: 'رجوع',
+  postsTitle: 'منشورات',
+  emptyPosts: 'لا منشورات لهذا العضو في هذه النسخة.',
+  localNote: 'هذا ملف عضو من بيانات تجريبية محلية، ولا توجد قاعدة أعضاء على خادم.',
+  notFound: 'لا يوجد عضو بهذا الاسم في هذه النسخة.',
+  notFoundNote: 'قائمة الأعضاء هنا من بيانات تجريبية محلية فقط.',
+  mentionHint: 'للإشارة إليه في تعليق، اكتب @ ثم اختر اسمه من القائمة.',
+};

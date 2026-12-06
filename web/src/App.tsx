@@ -42,6 +42,7 @@ import { ProfileAchievements } from './screens/ProfileAchievements';
 import { ProfileSettings } from './screens/ProfileSettings';
 import { Notifications } from './screens/Notifications';
 import { Admin, AdminReports } from './screens/Admin';
+import { MemberProfile } from './screens/MemberProfile';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { useI18n } from './i18n';
@@ -122,6 +123,7 @@ export function App() {
     <RequireAuth>
     <Routes>
       <Route path="/terms" element={<Terms />} />
+      <Route path="/u/:handle" element={<MemberProfile />} />
       {routes.map((r) => {
         const Screen = BUILT[r];
         return <Route key={r} path={r} element={Screen ? <Screen /> : <Pending route={r} />} />;

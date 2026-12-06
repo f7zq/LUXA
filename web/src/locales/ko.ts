@@ -2756,5 +2756,44 @@ export const ko = {
     "midnight": "미드나잇 블루",
     "softgreen": "부드러운 녹색",
     "softgreenSub": "부드러운 녹색 톤과 녹색 액센트가 있는 어둡습니다."
+  },
+  "members": {
+    "mohamed": {
+      "name": "모하메드 아델"
+    },
+    "mariam": {
+      "name": "마리암 엘 젠디"
+    },
+    "nourhan": {
+      "name": "누르한 사이드"
+    },
+    "karim": {
+      "name": "카림 푸아드"
+    },
+    "salma": {
+      "name": "살와 압델 라만"
+    },
+    "yousef": {
+      "name": "유세프 카멜"
+    },
+    "ahmed": {
+      "name": "아메드 사미"
+    },
+    "nour": {
+      "name": "누르 하산"
+    }
+  },
+  "memberProfile": {
+    "back": "뒤쪽에",
+    "postsTitle": "게시물",
+    "emptyPosts": "이 회원은 이 빌드에 게시물이 없습니다.",
+    "localNote": "이 프로필은 로컬 샘플 데이터에서 가져온 것입니다. 서버에는 구성원 디렉터리가 없습니다.",
+    "notFound": "이 빌드에는 이 핸들이 있는 멤버가 없습니다.",
+    "mentionHint": "댓글에서 이 회원을 언급하려면 @를 입력하고 이름을 선택하세요.",
+    "notFoundNote": "여기에 있는 구성원 목록은 로컬 샘플 데이터일 뿐입니다."
+  },
+  "mentions": {
+    "hint": "회원을 멘션하려면 @를 입력하세요.",
+    "listLabel": "회원 제안"
   }
 };

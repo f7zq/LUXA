@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { MentionField, MentionText } from '../ui/Mention';
 import { useStore, type Feedback } from '../store';
 
 /* «صحّح لي» — the community hub tab where a member posts a line of their own and the others answer in the two
@@ -90,14 +91,13 @@ export function StoryFeed() {
       </div>
 
       <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 p-2.5">
-        <textarea
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+        <MentionField
+          multiline
           rows={2}
-          dir="auto"
+          value={draft}
+          onChange={setDraft}
           placeholder={d.placeholder}
-          aria-label={d.placeholder}
-          className="w-full resize-none rounded-[8px] border border-line bg-surface3 px-3 py-2 text-[11.5px] leading-[1.9] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+          fieldClassName="w-full rounded-[8px] border border-line bg-surface3 px-3 py-2 text-[11.5px] leading-[1.9] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
         />
         <div className="flex items-center justify-between gap-2">
           <span className="text-[9.5px] text-ink3">{posted ? d.posted : count(draft.trim().length)}</span>
@@ -190,7 +190,7 @@ export function StoryFeed() {
                             </span>
                             <span className="min-w-0 flex-1 text-end">
                               <b className="block text-[9.5px] font-semibold text-ink2">{f.author}</b>
-                              <span dir="auto" className="block text-[10.5px] leading-[1.8] text-ink">{f.text}</span>
+                              <MentionText text={f.text} className="block text-[10.5px] leading-[1.8] text-ink" />
                             </span>
                           </li>
                         ))}
@@ -199,20 +199,20 @@ export function StoryFeed() {
 
                     {open === key ? (
                       <div className="flex items-center gap-1.5">
-                        <input
+                        <MentionField
                           autoFocus
                           value={text}
-                          onChange={(e) => setText(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key !== 'Enter' || !text.trim()) return;
+                          onChange={setText}
+                          onSubmit={() => {
+                            if (!text.trim()) return;
                             addFeedback(story.id, kind, text.trim(), me, myInitial);
                             setText('');
                             setOpen(null);
                           }}
-                          data-fb-input={kind}
+                          extra={{ 'data-fb-input': kind }}
                           placeholder={kind === 'good' ? d.goodPh : d.fixPh}
-                          aria-label={kind === 'good' ? d.goodPh : d.fixPh}
-                          className="h-8 min-w-0 flex-1 rounded-[7px] border border-line bg-surface2 px-2 text-[10.5px] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+                          className="min-w-0 flex-1"
+                          fieldClassName="h-8 w-full rounded-[7px] border border-line bg-surface2 px-2 text-[10.5px] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
                         />
                         <button
                           type="button"

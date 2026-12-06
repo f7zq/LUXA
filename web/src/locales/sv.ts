@@ -2756,5 +2756,44 @@ export const sv = {
     "grayscaleSub": "Neutrala gråtoner utan färgaccent.",
     "midnightSub": "Djup marinblå med guldaccent.",
     "roseSub": "Mörk med en rosa ton och en rosa accent."
+  },
+  "members": {
+    "mohamed": {
+      "name": "Mohamed Adel"
+    },
+    "karim": {
+      "name": "Karim Fouad"
+    },
+    "nourhan": {
+      "name": "Nourhan Saeed"
+    },
+    "mariam": {
+      "name": "Mariam El Gendy"
+    },
+    "yousef": {
+      "name": "Yousef Kamel"
+    },
+    "salma": {
+      "name": "Salwa Abdel Rahman"
+    },
+    "nour": {
+      "name": "Nour Hassan"
+    },
+    "ahmed": {
+      "name": "Ahmed Samy"
+    }
+  },
+  "memberProfile": {
+    "back": "Tillbaka",
+    "postsTitle": "Inlägg",
+    "mentionHint": "För att nämna den här medlemmen i en kommentar, skriv @ och välj namnet.",
+    "localNote": "Den här profilen kommer från lokala exempeldata. Det finns ingen medlemskatalog på en server.",
+    "notFoundNote": "Medlemslistan här är endast lokala exempeldata.",
+    "emptyPosts": "Den här medlemmen har inga inlägg i den här byggnaden.",
+    "notFound": "Ingen medlem har detta handtag i den här versionen."
+  },
+  "mentions": {
+    "hint": "Skriv @ för att nämna en medlem",
+    "listLabel": "Medlemsförslag"
   }
 };
