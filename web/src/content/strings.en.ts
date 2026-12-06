@@ -188,6 +188,22 @@ export const en: Dict = {
       errEmail: 'Enter a valid email address.',
       errPassword: 'Enter your password.',
     },
+    register: {
+      title: 'Create account',
+      sub: 'One minute and we start your first lesson.',
+      username: 'Username',
+      usernamePlaceholder: 'mostafa_eg',
+      available: 'Available',
+      email: 'Email',
+      password: 'Password',
+      strengthLabel: 'Password strength:',
+      strengthValue: 'Medium',
+      strengthHint: 'At least 12 characters, and not a common word or a well-known name.',
+      submit: 'Create account',
+      haveAccount: 'Already have an account?',
+      signIn: 'Sign in',
+    },
+
   },
   legal: {
     back: 'Back to sign in',

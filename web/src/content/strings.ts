@@ -175,6 +175,22 @@ export const auth = {
     errEmail: 'أدخل بريدًا إلكترونيًا صحيحًا.',
     errPassword: 'أدخل كلمة المرور.',
   },
+  register: {
+    title: 'حساب جديد',
+    sub: 'دقيقة واحدة ونبدأ أول درس.',
+    username: 'اسم المستخدم',
+    usernamePlaceholder: 'mostafa_eg',
+    available: 'متاح',
+    email: 'البريد الإلكتروني',
+    password: 'كلمة المرور',
+    strengthLabel: 'قوة كلمة المرور:',
+    strengthValue: 'متوسطة',
+    strengthHint: '12 حرفًا على الأقل، وليست كلمة شائعة أو اسمًا معروفًا.',
+    submit: 'إنشاء الحساب',
+    haveAccount: 'لديك حساب بالفعل؟',
+    signIn: 'تسجيل الدخول',
+  },
+
 } as const;
 
 export const prefs = {

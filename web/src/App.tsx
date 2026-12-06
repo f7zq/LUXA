@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import { MOCKUPS } from './mockups';
 import { Home } from './screens/Home';
 import { Privacy, Terms } from './screens/Legal';
+import { Register } from './screens/Register';
 import { Login } from './screens/Login';
 import { Shell } from './ui/Shell';
 import { useI18n } from './i18n';
@@ -10,6 +11,7 @@ import { useI18n } from './i18n';
 /* One route per approved screen. A screen that is not drawn yet keeps its route and says so, so the set of
    addresses always matches the mockup index. */
 const BUILT: Record<string, ComponentType> = {
+  '/register': Register,
   '/': Home,
   '/login': Login,
 };
