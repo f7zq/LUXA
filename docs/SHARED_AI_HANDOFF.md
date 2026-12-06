@@ -1228,3 +1228,20 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Critical 90-day engine constraint: migration 161 maps at most 20 existing activity IDs per day (maximum 1,800 direct activity assignments across 90 days), fewer than the 3,111 current content rows. The education plan recommends reviewing grouped Learning Packs or a higher activity limit; neither has been implemented or approved.
 - Do not make content migrations, change the daily engine, alter RLS, publish the curriculum, or modify UI pages as part of this planning pass. Await the user's page files before page implementation; do not invent page designs without references.
 - No application code, SQL, migrations, RLS, learner progress, production data, or deployment settings were changed in this pass.
+
+
+## Education content package prepared — 2026-12-06
+
+- Added central index `docs/learning/INDEX.md` and detailed master plan/daily schedule.
+- Added `content/lexicon_learning_stage_map.json`: 3,000 sense entries mapped once into proposed A1/A2/B1 learning bands of 1,000 each; original CEFR metadata retained separately.
+- Added `content/learning_90_day_packs.json`: all 90 daily packs, including 12 catch-up/review days and a day-90 capstone; includes all 3,000 vocabulary senses, 24 Foundation activities, 65 grammar activities and 45 stories exactly once in the generated schedule.
+- Added `content/stories_additional_23.json`: 23 graded bilingual story drafts (5 Foundation, 3 A1, 5 A2, 5 B1, 5 B2), 184 sentence pairs, 92 comprehension questions and proposed path rows.
+- Added `content/library_story_catalogue_45_draft.json`: unified 45-story catalogue linked to learning activity IDs; not imported into app.library_items.
+- Added lesson template, spaced review policy, adaptive mentor rules, assessment blueprint, 41-sound General American Mouth Coach inventory, learning-content audit, and audio/visual asset manifest.
+- Added content data contract, learning QA checklist, skill assessment rubrics, Mouth Coach specification, and frontend integration notes.
+- Structural verification fetched and parsed 12 key JSON files: valid JSON; 3,000 vocabulary entries map exactly once; 24 Foundation, 65 grammar and 45 story entries are each assigned once; no missing proposed story prerequisite references/cycles.
+- Important data finding: 3,000 vocabulary sense rows represent 2,977 written forms (23 additional sense rows, not duplicates to delete). Current band counts are A1 900 / A2 802 / B1 697 / B2 601; new proposal separates learning bands from original CEFR.
+- Important content gap: vocabulary entries have IPA, definition, Arabic explanation/pronunciation support and one example each, but no embedded collocations/audio/images; the 45-story audio/illustration assets and the Mouth Coach recordings/diagrams are not produced. See `content/learning_asset_manifest.json`.
+- Important engine blocker remains: daily curriculum mapping accepts up to 20 activity IDs per day; the new daily plan groups multiple vocabulary IDs into composite packs and cannot be imported/published until the backend and frontend support that model and tests pass.
+- User specified the UI stack as React 19.3 / TypeScript 5.9 / Vite 8.4 / Tailwind 3.4 / React Router 7.18 / Framer Motion 15 / Radix UI. Current `code/frontend/package.json` lists TypeScript `^6.0.3` and does not list Tailwind, Framer Motion or Radix packages; mismatch documented, no dependency change made.
+- No React pages/CSS, database schema, migrations, RLS, Supabase rows, learner progress, deployment settings or production data were changed. All generated learning content remains draft/unpublished pending human review and approved integration.
