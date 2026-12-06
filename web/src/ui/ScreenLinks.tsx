@@ -1,3 +1,4 @@
+import { createContext, useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, type IconName } from './icons';
 import { useI18n } from '../i18n';
@@ -20,11 +21,33 @@ export function BackLink({ to, label }: { to: string; label?: string }) {
 
 export type NextLink = { to: string; icon: IconName; label: string };
 
+/* The card is no longer drawn where a screen happens to end. A screen hands its rows to the shell, which draws
+   them in a column: the desktop side column beside the content, and on a phone the top of the page under the bar,
+   so the list is never the last thing at the foot of a long scroll. */
+const MoreCtx = createContext<{ rows: NextLink[]; set: (rows: NextLink[]) => void }>({ rows: [], set: () => {} });
+
+export function MoreProvider({ children }: { children: React.ReactNode }) {
+  const [rows, set] = useState<NextLink[]>([]);
+  return <MoreCtx.Provider value={{ rows, set }}>{children}</MoreCtx.Provider>;
+}
+
 export function NextSteps({ rows }: { rows: NextLink[] }) {
+  const { set } = useContext(MoreCtx);
+  const key = rows.map((r) => r.to).join('|');
+  useEffect(() => {
+    set(rows);
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+  }, [key]);
+  useEffect(() => () => set([]), []);
+  return null;
+}
+
+export function MoreRows({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
+  const { rows } = useContext(MoreCtx);
   if (rows.length === 0) return null;
   return (
-    <section className="mt-3 rounded-[12px] border border-lineWarm bg-surface p-3.5">
+    <section className={'rounded-[12px] border border-lineWarm bg-surface ' + (compact ? 'p-2.5' : 'mt-3 p-3.5')}>
       <div className="mb-1 flex items-center justify-between">
         <b className="text-sm2">{t.nav.more}</b>
         <span className="text-gold" aria-hidden="true">✦</span>
@@ -32,8 +55,13 @@ export function NextSteps({ rows }: { rows: NextLink[] }) {
       <ul className="m-0 flex list-none flex-col p-0">
         {rows.map((r, i) => (
           <li key={r.to} className={i ? 'border-t border-line' : ''}>
-            <Link to={r.to} className="flex items-center gap-2.5 py-2 [&_svg]:h-4 [&_svg]:w-4">
-              <span className="grid h-[30px] w-[30px] flex-none place-items-center rounded-[10px] bg-surface2 text-ink2">
+            <Link to={r.to} className={'flex items-center gap-2.5 [&_svg]:h-4 [&_svg]:w-4 ' + (compact ? 'py-1.5' : 'py-2')}>
+              <span
+                className={
+                  'grid flex-none place-items-center rounded-[10px] bg-surface2 text-ink2 ' +
+                  (compact ? 'h-[26px] w-[26px]' : 'h-[30px] w-[30px]')
+                }
+              >
                 <Icon name={r.icon} />
               </span>
               <b className="min-w-0 flex-1 truncate text-sm2">{r.label}</b>

@@ -224,15 +224,6 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           </button>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/50 bg-surface2 text-[11px] font-bold text-goldBright">
-            {name.slice(0, 1)}
-          </span>
-          <span className="flex min-w-0 flex-col items-start">
-            <b className="truncate text-sm2 font-bold text-ink">{name}</b>
-            <span className="text-[10.5px] text-ink3">{when}</span>
-          </span>
-        </div>
       </div>
 
       {/* The picture is the story surface: the right half moves forward, the left half goes back, and a finger
@@ -249,6 +240,18 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
             <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           )}
           <span className="pointer-events-none absolute inset-0 bg-storyFoot" />
+          {/* The author sits over the picture instead of in a band of their own, which hands that band's height to
+              the picture. The scrim keeps the name readable on a dark frame without hiding the image. */}
+          <span className="pointer-events-none absolute inset-x-0 top-0 block h-24 bg-gradient-to-b from-black/65 via-black/25 to-transparent" />
+          <span className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-2.5 p-3">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/60 bg-black/45 text-[11px] font-bold text-goldBright backdrop-blur-sm">
+              {name.slice(0, 1)}
+            </span>
+            <span className="flex min-w-0 flex-col items-start">
+              <b className="truncate text-sm2 font-bold text-[#f7f2e7] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{name}</b>
+              <span className="text-[10.5px] text-[#f7f2e7]/75">{when}</span>
+            </span>
+          </span>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-base2 font-semibold text-[#f7f2e7]">{caption}</span>
           {paused ? (
             <span className="pointer-events-none absolute inset-0 grid place-items-center">

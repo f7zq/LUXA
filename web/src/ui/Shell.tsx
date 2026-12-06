@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
 import { UserAvatar } from './UserAvatar';
 import { useI18n } from '../i18n';
+import { MoreProvider, MoreRows } from './ScreenLinks';
 import { NotifyHost } from './NotifyHost';
 import { useStore } from '../store';
 
@@ -307,10 +309,39 @@ export function SideColumn() {
         ))}
       </section>
 
+      {/* The "more" list the screen handed up: a column of rows beside the content rather than a card at its foot. */}
+      <MoreRows />
+
       <p className="px-1 text-[11px] leading-[1.9] text-ink3">{t.side.note}</p>
       <PlusCard />
     </aside>
   );
+}
+
+/* A phone has no side column, so the "more" list belongs under the screen's own title, before its content. The
+   title belongs to the screen, so the shell finds the block that carries it and drops a slot right after it; a
+   screen with no title block falls back to the top of the page. One place decides this for every screen. */
+function useMoreSlot(path: string) {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const main = document.querySelector('main');
+    if (!main) return;
+    const title = main.querySelector('h1, h2, [class*="text-title"]');
+    let block: Element | null = title;
+    /* climb to the block the screen's own wrapper holds, so the slot lands beside that block and not inside the
+       title's own row */
+    while (block && block.parentElement && block.parentElement.parentElement !== main) block = block.parentElement;
+    const host = document.createElement('div');
+    host.setAttribute('data-more-slot', 'mobile');
+    if (block && block.parentElement) block.insertAdjacentElement('afterend', host);
+    else main.prepend(host);
+    setSlot(host);
+    return () => {
+      host.remove();
+      setSlot(null);
+    };
+  }, [path]);
+  return slot;
 }
 
 /** The signed-in shell. `bare` drops the side columns for auth and landing screens, which are drawn on their own. */
@@ -327,7 +358,9 @@ export function Shell({
 }) {
   const loc = useLocation();
   const p = path || loc.pathname;
+  const moreSlot = useMoreSlot(p);
   return (
+    <MoreProvider>
     <div className="min-h-screen bg-page">
       <TopBar wide={wide} />
       <div
@@ -344,11 +377,15 @@ export function Shell({
         }
       >
         {bare ? null : <SideNav path={p} />}
-        <main className="px-page pb-[84px] lg:px-0 lg:pb-0">{children}</main>
+        <main className="px-page pb-[84px] lg:px-0 lg:pb-0">
+          {children}
+          {moreSlot ? createPortal(<MoreRows compact />, moreSlot) : null}
+        </main>
         {bare ? null : <SideColumn />}
       </div>
       <TabBar path={p} />
       <NotifyHost />
     </div>
+    </MoreProvider>
   );
 }
