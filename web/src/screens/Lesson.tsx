@@ -106,10 +106,10 @@ export function Lesson() {
                           const done = u.state === 'done' || (u.state === 'now' && i < 6);
                           const now = u.state === 'now' && i === 6;
                           return (
-                            <li key={i} className="flex items-center gap-2 text-[11px]">
+                            <li key={i} className="grid h-7 grid-cols-[20px_1fr_52px] items-center gap-2">
                               <span
                                 className={
-                                  'grid h-4.5 w-4.5 flex-none place-items-center rounded-full border text-[8.5px] ' +
+                                  'grid h-[18px] w-[18px] place-items-center rounded-full border text-[8.5px] font-semibold ' +
                                   (done
                                     ? 'border-transparent bg-goldgrad text-goldInk'
                                     : now
@@ -117,12 +117,10 @@ export function Lesson() {
                                       : 'border-line text-ink3')
                                 }
                               >
-                                {done ? <Icon name="check" size={9} /> : i + 1}
+                                {i + 1}
                               </span>
-                              <span className={done ? 'text-ink2' : 'text-ink'}>
-                                {l.stepWord} {i + 1}
-                              </span>
-                              <span className="ms-auto text-[9px] text-ink3">
+                              <span className={'truncate text-[11px] ' + (done ? 'text-ink2' : 'text-ink')}>{l.stepWord}</span>
+                              <span className={'text-end text-[9px] ' + (now ? 'font-semibold text-goldBright' : 'text-ink3')}>
                                 {done ? l.stepDone : now ? l.stepNow : l.stepNext}
                               </span>
                             </li>
