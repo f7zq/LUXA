@@ -203,7 +203,6 @@ export const prefs = {
 } as const;
 
 export const legal = {
-  back: 'العودة إلى تسجيل الدخول',
   consent: {
     hint: 'مرّر إلى نهاية الشروط لتفعيل زر الموافقة.',
     ready: 'وصلت إلى نهاية الشروط، يمكنك الموافقة الآن.',

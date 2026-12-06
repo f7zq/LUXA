@@ -35,9 +35,6 @@ export function LegalLayout({ children, bar = false }: { children: React.ReactNo
             <Link to="/privacy" className="text-ink2 underline-offset-4 hover:underline">
               {t.legal.privacy.title}
             </Link>
-            <Link to="/login" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-gold">
-              {t.legal.back}
-            </Link>
           </nav>
         </div>
       </footer>

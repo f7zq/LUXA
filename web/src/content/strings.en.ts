@@ -208,7 +208,6 @@ export const en: Dict = {
 
   },
   legal: {
-    back: 'Back to sign in',
     consent: {
       hint: 'Scroll to the end of the terms to enable the agreement button.',
       ready: "You've reached the end. You can agree now.",
