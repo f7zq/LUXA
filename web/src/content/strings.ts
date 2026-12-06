@@ -2252,6 +2252,8 @@ export const subscription = {
   submit: 'أرسل الطلب',
   needProof: 'ارفع صورة التحويل أو اكتب رقم العملية الأول.',
   footnote: 'الطلب بيتشاف ويتظبّط يدويًا، والتفعيل خلال 24 ساعة.',
+  notEgyptNote: 'الدفع بالمحفظة متاح في مصر بس. اختار الباقة وهنكمّل الدفع بالكارت.',
+  continue: 'متابعة',
 };
 
 export const subscriptionDone = {

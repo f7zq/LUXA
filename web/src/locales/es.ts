@@ -2448,7 +2448,9 @@ export const es = {
     "sub": "Paga con un monedero Vodafone Cash. La activación se revisa manualmente.",
     "refLabel": "O escriba el número de transacción",
     "noImage": "Ninguna imagen elegida",
-    "refPlaceholder": "REF-0000"
+    "refPlaceholder": "REF-0000",
+    "continue": "Continuar",
+    "notEgyptNote": "El pago con billetera solo está disponible en Egipto. Elige un plan y continuaremos con el pago con tarjeta."
   },
   "subscriptionDone": {
     "moreTitle": "¿Necesitas más?",

@@ -2448,7 +2448,9 @@ export const ja = {
     "pickImage": "画像を選択してください",
     "refPlaceholder": "REF-0000",
     "noImage": "画像が選択されていません",
-    "imageChosen": "選択した画像: {名前}"
+    "imageChosen": "選択した画像: {名前}",
+    "continue": "続く",
+    "notEgyptNote": "ウォレット支払いはエジプトでのみご利用いただけます。プランを選択し、カード支払いを続行します。"
   },
   "subscriptionDone": {
     "home": "家に戻る",

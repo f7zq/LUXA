@@ -2448,7 +2448,9 @@ export const id = {
     "imageChosen": "Gambar yang dipilih: {name}",
     "noImage": "Tidak ada gambar yang dipilih",
     "refLabel": "Atau ketik nomor transaksi",
-    "uploadHint": "webp / png / jpg, hingga 5 MB. Gambar dihapus setelah permintaan ditinjau."
+    "uploadHint": "webp / png / jpg, hingga 5 MB. Gambar dihapus setelah permintaan ditinjau.",
+    "continue": "Melanjutkan",
+    "notEgyptNote": "Pembayaran dompet hanya tersedia di Mesir. Pilih paket dan kami akan melanjutkan pembayaran kartu."
   },
   "subscriptionDone": {
     "home": "Kembali ke rumah",

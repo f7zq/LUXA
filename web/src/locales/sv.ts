@@ -2448,7 +2448,9 @@ export const sv = {
     "imageChosen": "Vald bild: {name}",
     "uploadHint": "webp / png / jpg, upp till 5 MB. Bilden tas bort efter att begäran har granskats.",
     "sub": "Betala med en Vodafone Cash-plånbok. Aktivering granskas för hand.",
-    "refLabel": "Eller skriv in transaktionsnumret"
+    "refLabel": "Eller skriv in transaktionsnumret",
+    "continue": "Fortsätta",
+    "notEgyptNote": "Plånboksbetalning är endast tillgänglig i Egypten. Välj en plan så fortsätter vi med kortbetalning."
   },
   "subscriptionDone": {
     "home": "Tillbaka till hemmet",

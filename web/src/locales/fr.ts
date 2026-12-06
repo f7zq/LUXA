@@ -2448,7 +2448,9 @@ export const fr = {
     "pricesNote": "Les prix finaux proviennent du serveur, en livres égyptiennes.",
     "footnote": "La demande est vérifiée et réglée manuellement et l'activation s'effectue dans les 24 heures.",
     "uploadHint": "webp / png / jpg, jusqu'à 5 Mo. L'image est supprimée après examen de la demande.",
-    "refPlaceholder": "RÉF-0000"
+    "refPlaceholder": "RÉF-0000",
+    "continue": "Continuer",
+    "notEgyptNote": "Le paiement par portefeuille n'est disponible qu'en Égypte. Choisissez un forfait et nous continuerons avec le paiement par carte."
   },
   "subscriptionDone": {
     "planLabel": "Plan",

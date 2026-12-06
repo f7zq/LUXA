@@ -2448,7 +2448,9 @@ export const nl = {
     "refPlaceholder": "REF-0000",
     "uploadHint": "webp / png / jpg, maximaal 5 MB. De afbeelding wordt verwijderd nadat het verzoek is beoordeeld.",
     "footnote": "De aanvraag wordt handmatig gecontroleerd en afgehandeld en de activatie vindt binnen 24 uur plaats.",
-    "needProof": "Voeg de overdrachtsafbeelding toe of typ eerst het transactienummer."
+    "needProof": "Voeg de overdrachtsafbeelding toe of typ eerst het transactienummer.",
+    "continue": "Doorgaan",
+    "notEgyptNote": "Wallet-betalingen zijn alleen beschikbaar in Egypte. Kies een abonnement en we gaan verder met kaartbetaling."
   },
   "subscriptionDone": {
     "planLabel": "Plan",

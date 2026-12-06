@@ -2448,7 +2448,9 @@ export const pt = {
     "noImage": "Nenhuma imagem escolhida",
     "refPlaceholder": "REF-0000",
     "imageChosen": "Imagem escolhida: {nome}",
-    "footnote": "A solicitação é verificada e resolvida manualmente e a ativação ocorre em até 24 horas."
+    "footnote": "A solicitação é verificada e resolvida manualmente e a ativação ocorre em até 24 horas.",
+    "continue": "Continuar",
+    "notEgyptNote": "O pagamento com carteira está disponível apenas no Egito. Escolha um plano e continuaremos com o pagamento com cartão."
   },
   "subscriptionDone": {
     "statusLabel": "Status",

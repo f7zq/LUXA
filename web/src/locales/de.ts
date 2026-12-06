@@ -2448,7 +2448,9 @@ export const de = {
     "pricesNote": "Die endgültigen Preise werden vom Server in ägyptischen Pfund angegeben.",
     "refPlaceholder": "REF-0000",
     "refLabel": "Oder geben Sie die Transaktionsnummer ein",
-    "uploadHint": "webp/png/jpg, bis zu 5 MB. Das Bild wird entfernt, nachdem die Anfrage überprüft wurde."
+    "uploadHint": "webp/png/jpg, bis zu 5 MB. Das Bild wird entfernt, nachdem die Anfrage überprüft wurde.",
+    "continue": "Weitermachen",
+    "notEgyptNote": "Die Zahlung per Brieftasche ist nur in Ägypten möglich. Wählen Sie einen Plan und wir fahren mit der Kartenzahlung fort."
   },
   "subscriptionDone": {
     "statusValue": "Wird überprüft",

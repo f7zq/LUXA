@@ -2448,7 +2448,9 @@ export const uk = {
     "refPlaceholder": "REF-0000",
     "copied": "Номер скопійовано",
     "pickImage": "Виберіть зображення",
-    "imageChosen": "Вибране зображення: {name}"
+    "imageChosen": "Вибране зображення: {name}",
+    "continue": "Продовжити",
+    "notEgyptNote": "Оплата через гаманець доступна лише в Єгипті. Виберіть план і ми продовжимо оплату карткою."
   },
   "subscriptionDone": {
     "statusLabel": "Статус",

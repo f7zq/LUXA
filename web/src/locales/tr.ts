@@ -2448,7 +2448,9 @@ export const tr = {
     "refPlaceholder": "REF-0000",
     "refLabel": "Veya işlem numarasını yazın",
     "footnote": "İstek elle kontrol edilip sonuçlandırılır ve etkinleştirme 24 saat içinde gerçekleşir.",
-    "needProof": "Aktarım görüntüsünü ekleyin veya önce işlem numarasını yazın."
+    "needProof": "Aktarım görüntüsünü ekleyin veya önce işlem numarasını yazın.",
+    "continue": "Devam etmek",
+    "notEgyptNote": "Cüzdanla ödeme yalnızca Mısır'da yapılabilmektedir. Bir plan seçin ve kartla ödemeye devam edelim."
   },
   "subscriptionDone": {
     "home": "Eve dön",

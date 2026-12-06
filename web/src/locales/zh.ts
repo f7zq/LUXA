@@ -2448,7 +2448,9 @@ export const zh = {
     "refLabel": "或输入交易号码",
     "uploadHint": "webp / png / jpg，最大 5 MB。请求经过审核后，该图像将被删除。",
     "refPlaceholder": "REF-0000",
-    "noImage": "未选择图像"
+    "noImage": "未选择图像",
+    "continue": "继续",
+    "notEgyptNote": "电子钱包付款仅适用于埃及。选择一个计划，我们将继续卡付款。"
   },
   "subscriptionDone": {
     "statusLabel": "地位",

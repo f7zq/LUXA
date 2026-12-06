@@ -2448,7 +2448,9 @@ export const ko = {
     "uploadHint": "webp / png / jpg, 최대 5MB. 요청이 검토된 후 이미지가 제거됩니다.",
     "footnote": "요청은 직접 확인 및 처리되며 활성화는 24시간 이내에 이루어집니다.",
     "needProof": "송금 이미지를 첨부하거나 거래번호를 먼저 입력하세요.",
-    "refLabel": "아니면 거래번호를 입력하세요."
+    "refLabel": "아니면 거래번호를 입력하세요.",
+    "continue": "계속하다",
+    "notEgyptNote": "월렛 결제는 이집트에서만 가능합니다. 요금제를 선택하시면 카드결제로 진행됩니다."
   },
   "subscriptionDone": {
     "statusValue": "검토중",

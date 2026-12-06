@@ -2448,7 +2448,9 @@ export const it = {
     "footnote": "La richiesta viene verificata e liquidata manualmente e l'attivazione avviene entro 24 ore.",
     "uploadHint": "webp/png/jpg, fino a 5 MB. L'immagine viene rimossa dopo l'esame della richiesta.",
     "needProof": "Allega l'immagine del trasferimento o digita prima il numero della transazione.",
-    "refPlaceholder": "RIF-0000"
+    "refPlaceholder": "RIF-0000",
+    "continue": "Continuare",
+    "notEgyptNote": "Il pagamento tramite Wallet è disponibile solo in Egitto. Scegli un piano e continueremo con il pagamento con carta."
   },
   "subscriptionDone": {
     "planLabel": "Piano",

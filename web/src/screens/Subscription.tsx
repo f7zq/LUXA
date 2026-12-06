@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { isEgyptVisitor } from '../lib/egypt';
 
 /* 50 · 51 — /subscription. اختيار الباقة، رقم المحفظة، وإثبات التحويل.
    الأسعار أرقام بيانات مش نصوص مترجمة. الزرار الذهبي الوحيد في الشاشة هو "أرسل الطلب". */
@@ -27,6 +28,7 @@ export function Subscription() {
   const { t } = useI18n();
   const d = t.subscription;
   const go = useNavigate();
+  const [egypt] = useState(isEgyptVisitor);
   const [tier, setTier] = useState<(typeof TIERS)[number]>('tierAdult');
   const [plan, setPlan] = useState('y1');
   const [proof, setProof] = useState('');
@@ -49,6 +51,10 @@ export function Subscription() {
   };
 
   const submit = () => {
+    if (!egypt) {
+      go('/subscription/done');
+      return;
+    }
     if (!ready) {
       say(d.needProof);
       return;
@@ -124,6 +130,7 @@ export function Subscription() {
           <span className="text-[9.5px] text-ink3">{d.pricesNote}</span>
         </section>
 
+        {egypt ? (
         <section className="card flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">
             <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[10px] font-bold text-ink3">
@@ -148,7 +155,13 @@ export function Subscription() {
           </button>
           <span className="text-[9.5px] leading-[1.7] text-ink3">{d.walletHint}</span>
         </section>
+        ) : (
+          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-3 text-[10px] leading-[1.8] text-ink3">
+            {d.notEgyptNote}
+          </p>
+        )}
 
+        {egypt ? (
         <section className="card flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">
             <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[10px] font-bold text-ink3">
@@ -192,13 +205,14 @@ export function Subscription() {
             />
           </label>
         </section>
+        ) : null}
 
         <button
           type="button"
           onClick={submit}
           className="min-h-11 rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
         >
-          {d.submit}
+          {egypt ? d.submit : d.continue}
         </button>
         <span className="pb-1 text-center text-[9.5px] leading-[1.7] text-ink3">{d.footnote}</span>
       </div>
