@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-connected",
+  "generated_on": "2026-12-06",
+  "default_threshold": 80,
+  "minimum_core_skill_threshold": 65,
+  "assessment_points": [
+    "lesson-check",
+    "after-each-15-vocabulary-senses",
+    "unit-test",
+    "weekly-review",
+    "level-exit",
+    "day-90-capstone"
+  ],
+  "daily_check": {
+    "target_questions": 10,
+    "pass_score": 80,
+    "question_selection": "Sample from mapped content and avoid repeats when possible."
+  },
+  "vocabulary_checkpoint": {
+    "trigger_every": 15,
+    "include": [
+      "recognition",
+      "recall",
+      "listening",
+      "sentence-use"
+    ],
+    "must_include_no_options": true
+  },
+  "level_exit": {
+    "must_measure_independently": [
+      "reading",
+      "listening",
+      "writing",
+      "speaking"
+    ],
+    "additional": [
+      "vocabulary",
+      "grammar",
+      "pronunciation",
+      "interaction"
+    ],
+    "pass_score": 80,
+    "minimum_per_core_skill": 65
+  },
+  "day_90": {
+    "weights": {
+      "reading": 20,
+      "listening": 20,
+      "writing": 20,
+      "speaking": 20,
+      "interaction": 10,
+      "language_control": 10
+    },
+    "pass_score": 80,
+    "minimum_per_core_skill": 65,
+    "required_tasks": [
+      "unseen-reading",
+      "unseen-listening",
+      "independent-writing",
+      "unprepared-speaking",
+      "follow-up-interaction",
+      "language-control-in-context"
+    ],
+    "note": "Proposed internal target only. Do not advertise official B2 certification until a validated and human-reviewed CEFR-aligned assessment is available."
+  },
+  "anti_memorization": [
+    "new-context-transfer",
+    "paraphrase",
+    "short-answer-recall",
+    "distractor-audit",
+    "rotating-item-pool"
+  ],
+  "scoring_reliability": {
+    "production_rating_scale": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "require_rubric": true,
+    "automated_score_must_show_uncertainty": true,
+    "human_review_for_final_b2": true
+  }
+}
