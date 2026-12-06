@@ -2366,5 +2366,17 @@ export const id = {
     "dialogues": "Dialog",
     "minutes": "{n} mnt",
     "subtitle": "Cerita, dialog dan artikel dalam bahasa Inggris, diurutkan berdasarkan level dan waktu."
+  },
+  "story": {
+    "wordsCount": "{n} kata-kata",
+    "save": "Simpan sebagai PDF",
+    "listen": "Dengarkan ceritanya",
+    "share": "Bagikan ceritanya",
+    "kicker": "PERPUSTAKAAN · CERITA",
+    "readInEnglish": "Baca dalam bahasa Inggris",
+    "wordsTitle": "Kata-kata dalam cerita",
+    "copied": "Tautan cerita disalin",
+    "readTime": "Level {l} · {n} menit membaca",
+    "print": "Pilih \"Simpan sebagai PDF\" di jendela cetak"
   }
 };

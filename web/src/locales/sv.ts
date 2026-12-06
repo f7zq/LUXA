@@ -2366,5 +2366,17 @@ export const sv = {
     "typeLabel": "Typ av text",
     "levelValue": "Nivå {l}",
     "subtitle": "Berättelser, dialoger och artiklar på engelska, sorterade efter nivå och tid."
+  },
+  "story": {
+    "wordsCount": "{n} ord",
+    "copied": "Artikellänk kopierad",
+    "wordsTitle": "Ord i berättelsen",
+    "listen": "Hör historien",
+    "readTime": "Nivå {l} · {n} min avläsning",
+    "print": "Välj \"Spara som PDF\" i utskriftsfönstret",
+    "save": "Spara som PDF",
+    "readInEnglish": "Läs på engelska",
+    "share": "Dela historien",
+    "kicker": "BIBLIOTEK · BERÄTTELSE"
   }
 };

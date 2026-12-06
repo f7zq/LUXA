@@ -2366,5 +2366,17 @@ export const nl = {
     "minutes": "{n} min",
     "levelValue": "Niveau {l}",
     "dialogues": "Dialogen"
+  },
+  "story": {
+    "wordsCount": "{n} woorden",
+    "print": "Kies in het printvenster voor ‘Opslaan als PDF’",
+    "readTime": "Niveau {l} · {n} min gelezen",
+    "share": "Deel het verhaal",
+    "save": "Opslaan als PDF",
+    "listen": "Luister naar het verhaal",
+    "readInEnglish": "Lees in het Engels",
+    "kicker": "BIBLIOTHEEK · VERHAAL",
+    "copied": "Verhaallink gekopieerd",
+    "wordsTitle": "Woorden in het verhaal"
   }
 };

@@ -2366,5 +2366,17 @@ export const it = {
     "articles": "Articoli",
     "continueCta": "Continua a leggere",
     "dialogues": "Dialoghi"
+  },
+  "story": {
+    "wordsCount": "{n} parole",
+    "kicker": "BIBLIOTECA · STORIA",
+    "save": "Salva come PDF",
+    "readTime": "Livello {l} · {n} minuti di lettura",
+    "print": "Scegli \"Salva come PDF\" nella finestra di stampa",
+    "listen": "Ascolta la storia",
+    "readInEnglish": "Leggi in inglese",
+    "copied": "Link alla storia copiato",
+    "wordsTitle": "Parole nella storia",
+    "share": "Condividi la storia"
   }
 };

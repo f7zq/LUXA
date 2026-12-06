@@ -2147,4 +2147,16 @@ export const en: Dict = {
       continueCta: 'Keep reading',
       typeLabel: 'Kind of text',
     },
+    story: {
+      kicker: 'LIBRARY · STORY',
+      readTime: 'Level {l} · {n} min read',
+      wordsTitle: 'Words in the story',
+      wordsCount: '{n} words',
+      readInEnglish: 'Read in English',
+      share: 'Share the story',
+      save: 'Save as PDF',
+      listen: 'Hear the story',
+      copied: 'Story link copied',
+      print: 'Choose "Save as PDF" in the print window',
+    },
 };

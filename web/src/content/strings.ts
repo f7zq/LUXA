@@ -2165,3 +2165,16 @@ export const library = {
   continueCta: 'كمل القراءة',
   typeLabel: 'نوع المادة',
 };
+
+export const story = {
+  kicker: 'LIBRARY · STORY',
+  readTime: 'مستوى {l} · {n} دقائق قراءة',
+  wordsTitle: 'كلمات في القصة',
+  wordsCount: '{n} كلمات',
+  readInEnglish: 'اقرأ بالانجليزي',
+  share: 'شارك القصة',
+  save: 'احفظ PDF',
+  listen: 'اسمع القصة',
+  copied: 'تم نسخ رابط القصة',
+  print: 'اختار «حفظ كـ PDF» من نافذة الطباعة',
+};

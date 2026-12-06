@@ -2366,5 +2366,17 @@ export const de = {
     "continueCta": "Lesen Sie weiter",
     "typeLabel": "Art von Text",
     "empty": "In diesem Abschnitt gibt es noch nichts."
+  },
+  "story": {
+    "save": "Als PDF speichern",
+    "wordsCount": "{n} Wörter",
+    "readTime": "Level {l} · {n} Min. gelesen",
+    "print": "Wählen Sie im Druckfenster „Als PDF speichern“.",
+    "copied": "Story-Link kopiert",
+    "kicker": "BIBLIOTHEK · GESCHICHTE",
+    "share": "Teilen Sie die Geschichte",
+    "wordsTitle": "Worte in der Geschichte",
+    "readInEnglish": "Lesen Sie auf Englisch",
+    "listen": "Hören Sie die Geschichte"
   }
 };

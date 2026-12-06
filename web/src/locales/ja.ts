@@ -2366,5 +2366,17 @@ export const ja = {
     "continueKicker": "続きを読む",
     "subtitle": "英語のストーリー、対話、記事がレベル別、時間別に分類されています。",
     "empty": "このセクションにはまだ何もありません。"
+  },
+  "story": {
+    "wordsCount": "{n} 語",
+    "readInEnglish": "英語で読む",
+    "save": "PDFとして保存",
+    "copied": "ストーリーのリンクがコピーされました",
+    "kicker": "ライブラリ・ストーリー",
+    "share": "ストーリーを共有する",
+    "wordsTitle": "物語の中の言葉",
+    "listen": "話を聞いてください",
+    "readTime": "レベル {l} · {n} 分で読み取り",
+    "print": "印刷ウィンドウで「PDFとして保存」を選択します"
   }
 };

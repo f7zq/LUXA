@@ -2366,5 +2366,17 @@ export const ko = {
     "levelValue": "레벨 {l}",
     "typeLabel": "텍스트의 종류",
     "stoppedAt": "{n}%에서 중지됨"
+  },
+  "story": {
+    "wordsCount": "{n} 단어",
+    "readTime": "레벨 {l} · {n}분 읽음",
+    "print": "인쇄 창에서 \"PDF로 저장\"을 선택하세요.",
+    "readInEnglish": "영어로 읽기",
+    "wordsTitle": "이야기 속의 단어",
+    "copied": "스토리 링크 복사됨",
+    "listen": "이야기를 들어보세요",
+    "save": "PDF로 저장",
+    "kicker": "도서관 · 스토리",
+    "share": "이야기를 공유하세요"
   }
 };

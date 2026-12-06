@@ -2366,5 +2366,17 @@ export const fr = {
     "typeLabel": "Genre de texte",
     "subtitle": "Histoires, dialogues et articles en anglais, classés par niveau et par époque.",
     "empty": "Rien dans cette section pour l'instant."
+  },
+  "story": {
+    "save": "Enregistrer au format PDF",
+    "wordsCount": "{n} mots",
+    "print": "Choisissez \"Enregistrer au format PDF\" dans la fenêtre d'impression",
+    "readTime": "Niveau {l} · {n} min de lecture",
+    "wordsTitle": "Les mots dans l'histoire",
+    "share": "Partagez l'histoire",
+    "listen": "Écoutez l'histoire",
+    "kicker": "BIBLIOTHÈQUE · HISTOIRE",
+    "readInEnglish": "Lire en anglais",
+    "copied": "Lien de l'histoire copié"
   }
 };

@@ -1,0 +1,217 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Icon } from '../ui/icons';
+import { Toast } from '../ui/Toast';
+import { useI18n } from '../i18n';
+
+/* 80 · 81 — /library/story. صفحة القراءة: الغلاف بصوته، نص القصة، كلمات القصة بمعانيها،
+   وجملة نموذجية تتقرأ. «شارك» بينسخ الرابط، و«احفظ PDF» بيفتح نافذة الطباعة للحفظ كـ PDF.
+   نص القصة والكلمات بيانات في الملف، مش في القاموس. */
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+const STORY = {
+  titleAr: 'الرحلة إلى أسوان',
+  titleEn: 'The Trip to Aswan',
+  level: 'A2',
+  minutes: 6,
+  img: '/images/story-1.jpg',
+  bodyAr: [
+    'كان القطار يتحرك ببطء خارج المحطة، والضوء الأصفر يتسلل من النوافذ على المقاعد الخشبية. جلست سلمى بجوار أمها، تمسك بكيس صغير فيه ساندوتشات وبرتقالة، وتنظر إلى الأعمدة التي تمر بسرعة وتختفي.',
+    'في أسوان كان الهواء مختلفًا. قالت أمها: «هنا تبدأ الرحلة الحقيقية». لم تفهم سلمى ما تعنيه بالضبط، لكنها ابتسمت، ونزلت من القطار وهي تحمل الكيس بيدها الأخرى.',
+  ],
+  bodyEn: [
+    'The train moved slowly out of the station, the yellow light slipping through the windows onto the wooden seats. Salma sat next to her mother, holding a small bag with sandwiches and an orange, watching the poles rush past and disappear.',
+    'The air in Aswan was different. Her mother said, "This is where the real journey begins." Salma did not quite understand, but she smiled, and stepped off the train holding the bag in her other hand.',
+  ],
+  closing: 'The train moved slowly out of the station, and the yellow light slipped through the windows onto the wooden seats.',
+};
+
+type Word = { id: string; word: string; phonetic: string; meaningAr: string; meaningEn: string; level: string; sentence: string; img: string };
+
+const WORDS: Word[] = [
+  {
+    id: 's1',
+    word: 'station',
+    phonetic: '/ˈsteɪʃən/',
+    meaningAr: 'محطة',
+    meaningEn: 'a place where trains stop',
+    level: 'A2',
+    sentence: 'The train moved slowly out of the station.',
+    img: '/images/story-2.jpg',
+  },
+  {
+    id: 's2',
+    word: 'wooden',
+    phonetic: '/ˈwʊdən/',
+    meaningAr: 'خشبي',
+    meaningEn: 'made of wood',
+    level: 'A2',
+    sentence: 'The seats were wooden and cold.',
+    img: '/images/story-3.jpg',
+  },
+  {
+    id: 's3',
+    word: 'slowly',
+    phonetic: '/ˈsləʊli/',
+    meaningAr: 'ببطء',
+    meaningEn: 'at a low speed',
+    level: 'A1',
+    sentence: 'She read the letter slowly.',
+    img: '/images/story-4.jpg',
+  },
+];
+
+export function LibraryStory() {
+  const { t, lang } = useI18n();
+  const S = t.story;
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+
+  const speak = (text: string) => {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      window.speechSynthesis.speak(u);
+    } catch {
+      /* no speech in this browser */
+    }
+  };
+
+  const body = lang === 'ar' ? STORY.bodyAr : STORY.bodyEn;
+  const title = lang === 'ar' ? STORY.titleAr : STORY.titleEn;
+  const meaning = (w: Word) => (lang === 'ar' ? w.meaningAr : w.meaningEn);
+
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      say(S.copied);
+    } catch {
+      say(S.copied);
+    }
+  };
+
+  const play = (text: string, tone: 'plain' | 'solid') => (
+    <button
+      type="button"
+      onClick={() => speak(text)}
+      aria-label={S.listen}
+      className={
+        'grid flex-none place-items-center rounded-full ' +
+        (tone === 'solid'
+          ? 'h-11 w-11 border border-gold/60 bg-bg/60 text-goldBright backdrop-blur'
+          : 'h-8 w-8 border border-line bg-surface2 text-ink2')
+      }
+    >
+      <Icon name="play" size={tone === 'solid' ? 16 : 13} />
+    </button>
+  );
+
+  return (
+    <Shell path="/library/story">
+      <div className="flex flex-col gap-3">
+        <header className="flex flex-col items-end gap-1 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{title}</h1>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{S.kicker}</span>
+        </header>
+
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1.9fr_1fr] lg:items-start lg:gap-5">
+          {/* الغلاف + النص */}
+          <div className="flex flex-col gap-3">
+            <section className="relative h-[196px] overflow-hidden rounded-[12px] border border-line lg:h-[168px]">
+              <img src={STORY.img} alt="" className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/5 to-bg/5" />
+              <span className="absolute top-3 start-3">{play(body.join(' '), 'solid')}</span>
+              <div className="absolute inset-x-0 bottom-2.5 flex flex-col items-start gap-0.5 px-3">
+                <span className="text-[10px] font-semibold text-ink">
+                  {fill(S.readTime, { l: STORY.level, n: STORY.minutes })}
+                </span>
+                <span className="font-en text-[10px] text-ink2" dir="ltr">
+                  {STORY.titleEn}
+                </span>
+              </div>
+            </section>
+
+            <section className="card flex flex-col gap-2.5 p-3.5">
+              {body.map((p) => (
+                <p key={p.slice(0, 12)} className="m-0 text-[11.5px] leading-[2] text-ink2">
+                  {p}
+                </p>
+              ))}
+            </section>
+
+            <section className="card flex items-start gap-2.5 p-3.5">
+              {play(STORY.closing, 'plain')}
+              <div className="min-w-0 flex-1">
+                <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-goldBright">
+                  {S.readInEnglish}
+                </span>
+                <p className="m-0 mt-1 text-[11.5px] leading-[1.9] text-ink" dir="ltr">
+                  {STORY.closing}
+                </p>
+              </div>
+            </section>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={share}
+                className="min-h-11 flex-1 rounded-[10px] border border-line bg-surface px-2.5 py-2 text-[11px] font-bold leading-tight text-ink"
+              >
+                {S.share}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  say(S.print);
+                  window.setTimeout(() => window.print(), 400);
+                }}
+                className="min-h-11 flex-1 rounded-[10px] border border-lineWarm bg-surface px-2.5 py-2 text-[11px] font-bold leading-tight text-ink"
+              >
+                {S.save}
+              </button>
+            </div>
+          </div>
+
+          {/* كلمات القصة */}
+          <div className="flex flex-col gap-2.5 lg:pt-[180px]">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="m-0 text-[12px] font-bold text-ink">{S.wordsTitle}</h2>
+              <span className="text-[9.5px] text-ink3">{fill(S.wordsCount, { n: WORDS.length })}</span>
+            </div>
+
+            {WORDS.map((w) => (
+              <section key={w.id} className="card flex flex-col p-3">
+                <div className="flex items-center gap-2.5">
+                  <img src={w.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
+                  <div className="min-w-0 flex-1">
+                    <b className="block font-en text-[13px] font-bold text-ink" dir="ltr">
+                      {w.word}
+                    </b>
+                    <span className="block font-en text-[9.5px] text-ink3" dir="ltr">
+                      {w.phonetic}
+                    </span>
+                    <span className="mt-0.5 block text-[10.5px] text-ink2">{meaning(w)}</span>
+                  </div>
+                  {play(w.word, 'plain')}
+                  <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3" dir="ltr">
+                    {w.level}
+                  </span>
+                </div>
+                <p className="m-0 mt-2 border-t border-line pt-2 text-[10px] text-ink3" dir="ltr">
+                  {w.sentence}
+                </p>
+              </section>
+            ))}
+
+          </div>
+        </div>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

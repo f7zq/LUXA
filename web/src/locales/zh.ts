@@ -2366,5 +2366,17 @@ export const zh = {
     "stoppedAt": "停在 {n}%",
     "typeLabel": "文字种类",
     "levelValue": "级别 {l}"
+  },
+  "story": {
+    "wordsCount": "{n} 个单词",
+    "save": "另存为 PDF",
+    "kicker": "图书馆·故事",
+    "share": "分享故事",
+    "wordsTitle": "故事里的话",
+    "readInEnglish": "阅读英文",
+    "listen": "听故事",
+    "copied": "故事链接已复制",
+    "print": "在打印窗口中选择“另存为 PDF”",
+    "readTime": "{l} 级 · {n} 分钟阅读时间"
   }
 };

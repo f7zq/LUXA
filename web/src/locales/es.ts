@@ -2366,5 +2366,17 @@ export const es = {
     "levelValue": "Nivel {l}",
     "stoppedAt": "Se detuvo en {n}%",
     "empty": "Nada en esta sección todavía."
+  },
+  "story": {
+    "wordsCount": "{n} palabras",
+    "save": "Guardar como PDF",
+    "readInEnglish": "Leer en ingles",
+    "copied": "Enlace de la historia copiado",
+    "wordsTitle": "Palabras en la historia",
+    "listen": "Escuche la historia",
+    "share": "Comparte la historia",
+    "kicker": "BIBLIOTECA · HISTORIA",
+    "print": "Elija \"Guardar como PDF\" en la ventana de impresión",
+    "readTime": "Nivel {l} · {n} lectura mínima"
   }
 };

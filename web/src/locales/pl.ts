@@ -2366,5 +2366,17 @@ export const pl = {
     "levelValue": "Poziom {l}",
     "dialogues": "Dialogi",
     "subtitle": "Opowiadania, dialogi i artykuły w języku angielskim, posortowane według poziomu i czasu."
+  },
+  "story": {
+    "wordsCount": "{n} słów",
+    "readInEnglish": "Przeczytaj po angielsku",
+    "listen": "Posłuchaj historii",
+    "wordsTitle": "Słowa w historii",
+    "share": "Podziel się historią",
+    "save": "Zapisz jako plik PDF",
+    "copied": "Link do historii skopiowany",
+    "kicker": "BIBLIOTEKA · HISTORIA",
+    "readTime": "Poziom {l} · {n} min czytania",
+    "print": "W oknie drukowania wybierz opcję „Zapisz jako PDF”."
   }
 };

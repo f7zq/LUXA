@@ -2366,5 +2366,17 @@ export const he = {
     "levelValue": "רמה {י}",
     "empty": "עדיין אין שום דבר בסעיף הזה.",
     "continueCta": "המשיכו לקרוא"
+  },
+  "story": {
+    "wordsCount": "{נ} מילים",
+    "copied": "קישור לסיפור הועתק",
+    "share": "שתפו את הסיפור",
+    "listen": "שמע את הסיפור",
+    "kicker": "ספרייה · סיפור",
+    "wordsTitle": "מילים בסיפור",
+    "readInEnglish": "קרא באנגלית",
+    "save": "שמור כ-PDF",
+    "readTime": "רמה {l} · {n} דקות קריאה",
+    "print": "בחר \"שמור כ-PDF\" בחלון ההדפסה"
   }
 };

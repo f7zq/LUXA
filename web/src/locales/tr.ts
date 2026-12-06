@@ -2366,5 +2366,17 @@ export const tr = {
     "minutes": "{n} dakika",
     "typeLabel": "Metin türü",
     "continueKicker": "OKUMAYA DEVAM ET"
+  },
+  "story": {
+    "wordsCount": "{n} kelime",
+    "share": "Hikayeyi paylaş",
+    "copied": "Hikaye bağlantısı kopyalandı",
+    "kicker": "KÜTÜPHANE · HİKAYE",
+    "listen": "Hikayeyi dinle",
+    "save": "PDF olarak kaydet",
+    "wordsTitle": "Hikayedeki kelimeler",
+    "readInEnglish": "İngilizce oku",
+    "print": "Yazdırma penceresinde \"PDF olarak kaydet\"i seçin",
+    "readTime": "Seviye {l} · {n} dk. okuma"
   }
 };

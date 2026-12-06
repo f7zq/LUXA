@@ -2366,5 +2366,17 @@ export const pt = {
     "continueKicker": "CONTINUE LENDO",
     "typeLabel": "Tipo de texto",
     "subtitle": "Histórias, diálogos e artigos em inglês, classificados por nível e por tempo."
+  },
+  "story": {
+    "save": "Salvar como PDF",
+    "wordsCount": "{n} palavras",
+    "readTime": "Nível {l} · {n} min de leitura",
+    "share": "Compartilhe a história",
+    "listen": "Ouça a história",
+    "kicker": "BIBLIOTECA · HISTÓRIA",
+    "wordsTitle": "Palavras na história",
+    "copied": "Link da história copiado",
+    "readInEnglish": "Leia em inglês",
+    "print": "Escolha \"Salvar como PDF\" na janela de impressão"
   }
 };
