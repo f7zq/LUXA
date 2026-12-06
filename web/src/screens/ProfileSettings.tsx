@@ -339,14 +339,31 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               say(s.saved);
             }}
           />
-          <ToggleRow
-            title={s.lang.title}
-            sub={s.lang.sub}
-            on={lang === 'ar'}
-            onChange={() => {
-              setLang(lang === 'ar' ? 'en' : 'ar');
-            }}
-          />
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{s.lang.title}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{s.lang.sub}</span>
+            </span>
+            <div className="flex gap-1.5">
+              {(['ar', 'en'] as const).map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  aria-pressed={lang === opt}
+                  onClick={() => {
+                    setLang(opt);
+                    say(s.saved);
+                  }}
+                  className={
+                    'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+                    (lang === opt ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
+                  }
+                >
+                  {s.lang[opt]}
+                </button>
+              ))}
+            </div>
+          </div>
         </Section>
 
         <Section title={s.sections.notifications}>
