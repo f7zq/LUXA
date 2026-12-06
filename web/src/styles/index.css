@@ -9,13 +9,127 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colour tokens live here, not in components. Every value is an "R G B" triplet so Tailwind can apply
+   opacity modifiers (bg-gold/40) and so one attribute on <html> switches the whole app between the two
+   themes. The dark set is the approved mockup palette; the light set keeps the same design with a warm
+   ivory page and the gold accent deepened just enough to pass AA on the light background. */
 @layer base {
-  html { direction: rtl; }
-  body { @apply bg-page font-ar text-body2 text-ink antialiased; margin: 0; }
+  :root {
+    color-scheme: dark;
+
+    --luxa-page: 12 12 13;
+    --luxa-bg: 11 11 13;
+    --luxa-surface: 23 23 27;
+    --luxa-surface2: 32 32 37;
+    --luxa-surface3: 19 19 21;
+    --luxa-field: 25 26 30;
+    --luxa-tabbar: 15 15 17;
+    --luxa-wordfoot: 20 19 26;
+    --luxa-segactive: 43 43 49;
+
+    --luxa-line: 42 40 45;
+    --luxa-line-warm: 57 52 44;
+
+    --luxa-ink: 245 242 235;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 198 192 180;
+    --luxa-ink3: 146 139 128;
+
+    --luxa-gold: 216 177 94;
+    --luxa-gold-bright: 233 200 121;
+    --luxa-gold-ink: 33 23 6;
+    --luxa-gold-mark-ink: 23 19 10;
+    --luxa-gold-fill-from: 232 199 124;
+    --luxa-gold-fill-mid: 216 177 94;
+    --luxa-gold-fill-to: 184 145 63;
+
+    --luxa-ok: 95 224 173;
+    --luxa-danger: 255 141 145;
+    --luxa-navy: 91 140 255;
+
+    --luxa-avatar-from: 44 36 24;
+    --luxa-avatar-to: 26 22 16;
+
+    --luxa-story-0: 109 90 53;
+    --luxa-story-1: 58 48 33;
+    --luxa-story-2: 25 23 18;
+    --luxa-wordart-0: 74 60 34;
+    --luxa-wordart-1: 42 35 24;
+    --luxa-wordart-2: 22 20 15;
+    --luxa-media-0: 138 116 64;
+    --luxa-media-1: 92 76 44;
+    --luxa-media-2: 43 37 25;
+
+    --luxa-scrim: 11 11 13;
+    --luxa-photo-ink: 245 242 235;
+
+    --luxa-shadow-gold: 0 6px 18px rgb(216 177 94 / 0.18);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(216 177 94 / 0.18);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.38);
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+
+    --luxa-page: 249 246 240;
+    --luxa-bg: 252 250 245;
+    --luxa-surface: 255 254 251;
+    --luxa-surface2: 243 239 231;
+    --luxa-surface3: 246 242 235;
+    --luxa-field: 255 255 252;
+    --luxa-tabbar: 252 250 246;
+    --luxa-wordfoot: 246 242 234;
+    --luxa-segactive: 233 227 216;
+
+    --luxa-line: 225 218 205;
+    --luxa-line-warm: 211 197 168;
+
+    --luxa-ink: 26 24 21;
+    --luxa-ink-strong: 16 14 12;
+    --luxa-ink2: 70 64 56;
+    --luxa-ink3: 110 102 92;
+
+    --luxa-gold: 140 103 30;
+    --luxa-gold-bright: 118 84 20;
+    --luxa-gold-ink: 33 23 6;
+    --luxa-gold-mark-ink: 23 19 10;
+    --luxa-gold-fill-from: 232 199 124;
+    --luxa-gold-fill-mid: 216 177 94;
+    --luxa-gold-fill-to: 184 145 63;
+
+    --luxa-ok: 12 122 88;
+    --luxa-danger: 176 32 44;
+    --luxa-navy: 42 84 176;
+
+    --luxa-avatar-from: 240 229 205;
+    --luxa-avatar-to: 226 212 182;
+
+    --luxa-story-0: 214 197 166;
+    --luxa-story-1: 236 226 208;
+    --luxa-story-2: 246 240 229;
+    --luxa-wordart-0: 226 213 186;
+    --luxa-wordart-1: 238 230 214;
+    --luxa-wordart-2: 247 242 233;
+    --luxa-media-0: 222 208 180;
+    --luxa-media-1: 236 226 208;
+    --luxa-media-2: 246 240 230;
+
+    --luxa-scrim: 11 11 13;
+    --luxa-photo-ink: 245 242 235;
+
+    --luxa-shadow-gold: 0 6px 18px rgb(140 103 30 / 0.14);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(140 103 30 / 0.16);
+    --luxa-shadow-pop: 0 18px 50px rgb(52 40 18 / 0.14);
+  }
+
+  body { @apply bg-page text-body2 text-ink antialiased; margin: 0; }
+  body, button { font-family: 'LUXA Arabic', 'Noto Kufi Arabic', system-ui, sans-serif; }
+  html[lang='en'] body,
+  html[lang='en'] button { font-family: 'LUXA Latin', system-ui, sans-serif; }
   a { color: inherit; text-decoration: none; }
-  button { @apply font-ar; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button { color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   ul, ol { margin: 0; padding: 0; list-style: none; }
-  :focus-visible { outline: 2px solid theme('colors.goldBright'); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid rgb(var(--luxa-gold-bright)); outline-offset: 2px; }
 }
 
 @layer components {
@@ -34,21 +148,20 @@
   .icon-btn svg { @apply h-[19px] w-[19px]; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
   /* avatar */
-  .avatar { @apply grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/40 text-sm2 font-semibold text-goldBright; background: linear-gradient(160deg, #2c2418 0%, #1a1610 100%); }
+  .avatar { @apply grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/40 text-sm2 font-semibold text-goldBright; background: linear-gradient(160deg, rgb(var(--luxa-avatar-from)) 0%, rgb(var(--luxa-avatar-to)) 100%); }
   .avatar-sm { @apply h-[34px] w-[34px] text-[11px]; }
 
   /* segmented filter */
   .seg { @apply inline-flex gap-[2px] rounded-md bg-surface p-[3px]; }
   .seg > button { @apply rounded-[10px] px-4 py-[7px] text-sm2 font-semibold text-ink2; }
-  .seg > button[aria-pressed='true'] { @apply bg-[#2b2b31] text-white; }
+  .seg > button[aria-pressed='true'] { @apply bg-segActive text-inkStrong; }
 
-  /* fixed grain layer for the aurora background */
-  .aurora-grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 140px 140px;
-    opacity: 0.035;
-    mix-blend-mode: soft-light;
-  }
+  /* photograph scrims. The mobile band fades into the page; the aside fades into the form column, and its
+     page-coloured edge follows the writing direction so it always sits beside the form. */
+  .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.30) 0%, rgb(var(--luxa-scrim) / 0.62) 40%, rgb(var(--luxa-page)) 100%); }
+  [data-theme='light'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-page) / 0.66) 0%, rgb(var(--luxa-page) / 0.84) 45%, rgb(var(--luxa-page)) 100%); }
+  .photo-aside { background-image: linear-gradient(90deg, rgb(var(--luxa-scrim) / 0.15) 0%, rgb(var(--luxa-scrim) / 0.35) 55%, rgb(var(--luxa-page)) 100%); }
+  [dir='ltr'] .photo-aside { background-image: linear-gradient(270deg, rgb(var(--luxa-scrim) / 0.15) 0%, rgb(var(--luxa-scrim) / 0.35) 55%, rgb(var(--luxa-page)) 100%); }
 
   /* small labelled chip */
   .word-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 py-1.5 text-meta font-semibold text-goldBright; }

@@ -1,19 +1,25 @@
 import { Brand } from './Brand';
-import { AuroraBackground } from './AuroraBackground';
-import { auth } from '../content/strings';
+import { PrefsSwitch } from './PrefsSwitch';
+import { useI18n } from '../i18n';
 
 /* The signed-out frame shared by every auth screen (30/31 and the rest of the auth set).
    Mobile: the field photograph sits behind the logo at the top of one column.
-   Desktop: the form keeps the start column and the photograph takes the end column with the quote at its foot. */
+   Desktop: the form keeps the start column and the photograph takes the end column with the quote at its foot.
+   The theme and language switches sit in the corner of the form column on both sizes. */
 export function AuthLayout({ children }: { children: React.ReactNode }) {
+  const { t } = useI18n();
+
   return (
     <div className="relative min-h-screen bg-page lg:grid lg:grid-cols-[minmax(0,42%)_minmax(0,58%)]">
-      <AuroraBackground />
-      <main className="relative z-10 flex min-h-screen flex-col px-6 pb-10">
+      <main className="relative flex min-h-screen flex-col px-6 pb-10">
+        <div className="absolute start-4 top-4 z-20">
+          <PrefsSwitch />
+        </div>
+
         {/* mobile photo band */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[240px] overflow-hidden lg:hidden" aria-hidden="true">
           <img src="/images/auth-field.jpg" alt="" className="h-full w-full object-cover object-[50%_60%]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,13,0.3)_0%,rgba(11,11,13,0.62)_40%,rgba(12,12,13,1)_100%)]" />
+          <div className="absolute inset-0 photo-band" />
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[340px] flex-1 flex-col">
@@ -24,14 +30,14 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
         </div>
       </main>
 
-      <aside className="relative z-10 hidden overflow-hidden lg:block" aria-hidden="true">
+      <aside className="relative hidden overflow-hidden lg:block" aria-hidden="true">
         <img src="/images/auth-field.jpg" alt="" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,13,0.92)_0%,rgba(11,11,13,0.35)_45%,rgba(11,11,13,0.15)_100%)]" />
+        <div className="absolute inset-0 photo-aside" />
         <figure className="absolute inset-x-10 bottom-12 m-0 text-end">
-          <blockquote className="m-0 text-[22px] font-bold leading-[1.6] text-ink drop-shadow-[0_2px_18px_rgba(0,0,0,0.7)]">
-            {auth.quote}
+          <blockquote className="m-0 text-[22px] font-bold leading-[1.6] text-photoInk drop-shadow-[0_2px_18px_rgba(0,0,0,0.7)]">
+            {t.auth.quote}
           </blockquote>
-          <figcaption className="mt-2 text-meta text-ink2/80">{auth.quoteSource}</figcaption>
+          <figcaption className="mt-2 text-meta text-photoInk/80">{t.auth.quoteSource}</figcaption>
         </figure>
       </aside>
     </div>

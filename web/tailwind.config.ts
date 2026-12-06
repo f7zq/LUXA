@@ -1,29 +1,41 @@
 import type { Config } from 'tailwindcss';
 
-/* LUXA tokens. The mockup set (docs/design/mockups/README.md) fixes these values:
-   background #0b0b0d, surface #17171b, gold #d8b15e, Noto Kufi Arabic for Arabic and Inter for Latin.
-   Black and gold only; navy is kept for the admin option and appears nowhere else. */
+/* LUXA tokens. The mockup set (docs/design/mockups/README.md) fixes the palette: background #0b0b0d,
+   surface #17171b, gold #d8b15e, Noto Kufi Arabic for Arabic and Inter for Latin.
+   Every colour resolves to a CSS variable declared in src/styles/index.css, so the same class works in the
+   dark and the light theme and no component carries a literal colour. Black and gold only; navy is kept for
+   the admin option and appears nowhere else. */
+const token = (name: string) => `rgb(var(--luxa-${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        page: '#0c0c0d',
-        bg: '#0b0b0d',
-        surface: '#17171b',
-        surface2: '#202025',
-        surface3: '#131315',
-        line: '#2a282d',
-        lineWarm: '#39342c',
-        ink: '#f5f2eb',
-        ink2: '#c6c0b4',
-        ink3: '#928b80',
-        gold: '#d8b15e',
-        goldBright: '#e9c879',
-        goldInk: '#211706',
-        ok: '#5fe0ad',
-        danger: '#ff8d91',
-        navy: '#5b8cff',
+        page: token('page'),
+        bg: token('bg'),
+        surface: token('surface'),
+        surface2: token('surface2'),
+        surface3: token('surface3'),
+        field: token('field'),
+        tabbar: token('tabbar'),
+        wordFoot: token('wordfoot'),
+        segActive: token('segactive'),
+        line: token('line'),
+        lineWarm: token('line-warm'),
+        ink: token('ink'),
+        inkStrong: token('ink-strong'),
+        ink2: token('ink2'),
+        ink3: token('ink3'),
+        gold: token('gold'),
+        goldBright: token('gold-bright'),
+        goldInk: token('gold-ink'),
+        goldMarkInk: token('gold-mark-ink'),
+        ok: token('ok'),
+        danger: token('danger'),
+        navy: token('navy'),
+        photoInk: token('photo-ink'),
+        scrim: token('scrim'),
       },
       fontFamily: {
         ar: ['"LUXA Arabic"', '"Noto Kufi Arabic"', 'system-ui', 'sans-serif'],
@@ -48,23 +60,23 @@ export default {
         hero: ['34px', { lineHeight: '1.15' }],
       },
       backgroundImage: {
-        goldgrad: 'linear-gradient(160deg,#e8c77c 0%,#d8b15e 46%,#b8913f 100%)',
-        story: 'radial-gradient(120% 90% at 30% 15%, #6d5a35 0%, #3a3021 42%, #191712 100%)',
-        wordart: 'radial-gradient(90% 120% at 18% 0%, #4a3c22 0%, #2a2318 38%, #16140f 100%)',
-        media: 'radial-gradient(120% 130% at 20% 0%, #8a7440 0%, #5c4c2c 40%, #2b2519 100%)',
+        goldgrad:
+          'linear-gradient(160deg,rgb(var(--luxa-gold-fill-from)) 0%,rgb(var(--luxa-gold-fill-mid)) 46%,rgb(var(--luxa-gold-fill-to)) 100%)',
+        avatarGold: 'linear-gradient(165deg,rgb(var(--luxa-avatar-from)) 0%,rgb(var(--luxa-avatar-to)) 100%)',
+        story:
+          'radial-gradient(120% 90% at 30% 15%, rgb(var(--luxa-story-0)) 0%, rgb(var(--luxa-story-1)) 42%, rgb(var(--luxa-story-2)) 100%)',
+        wordart:
+          'radial-gradient(90% 120% at 18% 0%, rgb(var(--luxa-wordart-0)) 0%, rgb(var(--luxa-wordart-1)) 38%, rgb(var(--luxa-wordart-2)) 100%)',
+        media:
+          'radial-gradient(120% 130% at 20% 0%, rgb(var(--luxa-media-0)) 0%, rgb(var(--luxa-media-1)) 40%, rgb(var(--luxa-media-2)) 100%)',
+        storyFoot: 'linear-gradient(180deg, rgb(var(--luxa-scrim) / 0) 40%, rgb(var(--luxa-scrim) / 0.85) 100%)',
+        storyTop: 'linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.25) 0%, rgb(var(--luxa-scrim) / 0.55) 100%)',
+        navActive: 'linear-gradient(90deg, rgb(var(--luxa-gold) / 0.12), rgb(var(--luxa-gold) / 0.03))',
       },
-      boxShadow: { gold: '0 6px 18px rgba(216,177,94,0.18)' },
-      keyframes: {
-        'drift-a': { '0%': { transform: 'translate3d(-5%, -3%, 0) scale(1)' }, '100%': { transform: 'translate3d(7%, 5%, 0) scale(1.1)' } },
-        'drift-b': { '0%': { transform: 'translate3d(4%, 3%, 0) scale(1.06)' }, '100%': { transform: 'translate3d(-6%, -4%, 0) scale(1)' } },
-        'drift-c': { '0%': { transform: 'translate3d(0, 5%, 0) scale(1)' }, '100%': { transform: 'translate3d(-3%, -7%, 0) scale(1.08)' } },
-        breathe: { '0%': { transform: 'translate3d(0, 0, 0) scale(1)', opacity: '0.55' }, '100%': { transform: 'translate3d(2%, -2%, 0) scale(1.035)', opacity: '1' } },
-      },
-      animation: {
-        'drift-a': 'drift-a 34s ease-in-out infinite alternate',
-        'drift-b': 'drift-b 40s ease-in-out infinite alternate',
-        'drift-c': 'drift-c 30s ease-in-out infinite alternate',
-        breathe: 'breathe 32s ease-in-out infinite alternate',
+      boxShadow: {
+        gold: 'var(--luxa-shadow-gold)',
+        goldBtn: 'var(--luxa-shadow-gold-btn)',
+        pop: 'var(--luxa-shadow-pop)',
       },
       maxWidth: { shell: '1400px' },
     },

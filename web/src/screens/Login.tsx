@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthLayout } from '../ui/AuthLayout';
-import { auth } from '../content/strings';
+import { useI18n } from '../i18n';
 
-/* 30 · تسجيل الدخول (390) and 31 · تسجيل الدخول (1440).
-   The reference screen for the rebuild: tokens, field, primary button, divider and link row all come from here.
-   Fixes applied against the approved set: the copy is Modern Standard Arabic, the password field carries the
-   focus ring the mockup shows, and the two controls that cannot work without a server say so instead of failing silently. */
+/* 30 · sign in (390) and 31 · sign in (1440).
+   The reference screen for the rebuild: tokens, field, primary button, divider and link row all come from here,
+   in both languages and both themes. The copy is Modern Standard Arabic or English from src/content, the
+   password field carries the focus ring the mockup shows, and the two controls that cannot work without a
+   server say so instead of failing silently. */
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -22,7 +23,9 @@ function GoogleMark() {
 }
 
 export function Login() {
-  const t = auth.login;
+  const { t: dict, lang } = useI18n();
+  const t = dict.auth.login;
+  const fieldAlign = lang === 'ar' ? 'text-end' : 'text-start';
   const [email, setEmail] = useState('mostafa@example.com');
   const [password, setPassword] = useState('luxa-preview');
   const [show, setShow] = useState(false);
@@ -60,7 +63,7 @@ export function Login() {
           placeholder={t.emailPlaceholder}
           aria-invalid={!!err.email}
           aria-describedby={err.email ? 'login-email-err' : undefined}
-          className="h-12 rounded-[10px] border border-line bg-[#191a1e] px-4 text-end text-base2 text-ink placeholder:text-ink3 focus:border-gold/50 focus:outline-none"
+          className={`h-12 rounded-[10px] border border-line bg-field px-4 text-base2 text-ink placeholder:text-ink3 focus:border-gold/50 focus:outline-none ${fieldAlign}`}
         />
         {err.email ? (
           <span id="login-email-err" role="alert" className="mt-1.5 text-meta text-danger">
@@ -82,7 +85,7 @@ export function Login() {
             placeholder={t.passwordPlaceholder}
             aria-invalid={!!err.password}
             aria-describedby={err.password ? 'login-password-err' : undefined}
-            className="h-12 w-full rounded-[10px] border border-gold/45 bg-[#191a1e] px-4 pe-11 text-end text-base2 tracking-[0.15em] text-ink placeholder:text-ink3 focus:border-gold/70 focus:outline-none"
+            className={`h-12 w-full rounded-[10px] border border-gold/45 bg-field px-4 pe-11 text-base2 tracking-[0.15em] text-ink placeholder:text-ink3 focus:border-gold/70 focus:outline-none ${fieldAlign}`}
           />
           <button
             type="button"
@@ -123,7 +126,7 @@ export function Login() {
           </Link>
         </div>
 
-        <button type="submit" className="mt-3.5 h-12 rounded-[10px] bg-goldgrad text-base2 font-bold text-goldInk shadow-[0_10px_30px_rgba(216,177,94,0.18)]">
+        <button type="submit" className="mt-3.5 h-12 rounded-[10px] bg-goldgrad text-base2 font-bold text-goldInk shadow-goldBtn">
           {t.submit}
         </button>
 
@@ -136,7 +139,7 @@ export function Login() {
         <button
           type="button"
           onClick={() => setNotice(t.notice)}
-          className="flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-line bg-[#191a1e] text-base2 font-semibold text-ink"
+          className="flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-line bg-field text-base2 font-semibold text-ink"
         >
           <span className="text-ink2">
             <GoogleMark />

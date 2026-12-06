@@ -38,7 +38,7 @@ function Board() {
     <Shell path="/mockups">
       <div className="pt-6">
         <h1 className="m-0 text-title font-bold">{mockupBoard.title}</h1>
-        <p className="mb-4 mt-2 text-base2 text-ink2">٨٦ شاشة معتمدة، كل واحدة على مسارها.</p>
+        <p className="mb-4 mt-2 text-base2 text-ink2">{mockupBoard.sub}</p>
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
           {MOCKUPS.map((m) => (
             <Link key={m.n} to={m.route} className="card flex items-center gap-2 p-2.5">

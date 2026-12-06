@@ -7,6 +7,7 @@ export const app = {
   tagline: 'LEARN · CONNECT · GROW',
   search: 'ابحث عن أشخاص أو ألعاب أو مواضيع...',
   account: 'حسابك',
+  avatarInitial: 'م',
   notifications: 'الإشعارات',
 } as const;
 
@@ -44,6 +45,7 @@ export const nav = {
     { label: 'الألعاب', to: '/games' },
     { label: 'الرسائل', to: '/messages' },
   ],
+  aria: 'التنقّل',
   more: 'المزيد',
   plus: { title: 'LUXA Plus', sub: 'مميزات إضافية للمشتركين' },
 } as const;
@@ -96,6 +98,9 @@ export const home = {
     nearby: 'قريب منك',
   },
   postsLabel: 'كلمات في المنشور',
+  postActions: { like: 'إعجاب', comment: 'تعليق' },
+  copyLink: 'نسخ رابط المنشور',
+  sortLabel: 'ترتيب المنشورات',
   posts: [
     {
       initials: 'سن',
@@ -171,4 +176,11 @@ export const auth = {
     errEmail: 'أدخل بريدًا إلكترونيًا صحيحًا.',
     errPassword: 'أدخل كلمة المرور.',
   },
+} as const;
+
+export const prefs = {
+  toLight: 'التبديل إلى الوضع الفاتح',
+  toDark: 'التبديل إلى الوضع الغامق',
+  toEnglish: 'التبديل إلى الإنجليزية',
+  toArabic: 'التبديل إلى العربية',
 } as const;

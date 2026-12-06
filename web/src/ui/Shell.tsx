@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
-import { AuroraBackground } from './AuroraBackground';
 import { app, nav, side } from '../content/strings';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
@@ -9,19 +8,18 @@ import { app, nav, side } from '../content/strings';
    Gold rule: the avatar frame, the active nav item and one primary per screen. The header carries no second gold mark. */
 
 const ICONS: Record<string, IconName> = {
-  الرئيسية: 'home',
-  الدروس: 'book',
-  التدريب: 'sparkle',
-  النقاط: 'star',
-  المجتمع: 'users',
-  الألعاب: 'gamepad',
-  الرسائل: 'message',
-  'الملف الشخصي': 'user',
-  الإشعارات: 'bell',
-  'تعلّم': 'book',
+  '/': 'home',
+  '/learn': 'book',
+  '/learn/train': 'sparkle',
+  '/points': 'star',
+  '/communities': 'users',
+  '/games': 'gamepad',
+  '/messages': 'message',
+  '/profile': 'user',
+  '/notifications': 'bell',
 };
 
-const icon = (label: string): IconName => ICONS[label] ?? 'home';
+const icon = (to: string): IconName => ICONS[to] ?? 'home';
 const isOn = (path: string, to: string) => (to === '/' ? path === '/' : path === to || path.startsWith(to + '/'));
 
 export function TopBar() {
@@ -43,9 +41,9 @@ export function TopBar() {
       <Link
         to="/profile"
         aria-label={app.account}
-        className="grid h-[38px] w-[38px] flex-none place-items-center rounded-xl border border-gold/40 bg-[linear-gradient(165deg,#3a2f1c_0%,#241c10_100%)] font-ar text-[15px] font-semibold text-goldBright"
+        className="grid h-[38px] w-[38px] flex-none place-items-center rounded-xl border border-gold/40 bg-avatarGold font-ar text-[15px] font-semibold text-goldBright"
       >
-        م
+        {app.avatarInitial}
       </Link>
       <Link to="/notifications" className="icon-btn flex-none lg:hidden" aria-label={app.notifications}>
         <Icon name="bell" />
@@ -71,8 +69,8 @@ export function PageHead({ title, eyebrow, aside }: { title: string; eyebrow: st
 export function TabBar({ path }: { path: string }) {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 grid h-tabbar grid-cols-6 items-center border-t border-line bg-[#0f0f11] pb-[env(safe-area-inset-bottom)] lg:hidden"
-      aria-label="التنقّل"
+      className="fixed inset-x-0 bottom-0 z-40 grid h-tabbar grid-cols-6 items-center border-t border-line bg-tabbar pb-[env(safe-area-inset-bottom)] lg:hidden"
+      aria-label={nav.aria}
     >
       {nav.tabs.map((t) => {
         const on = isOn(path, t.to);
@@ -84,7 +82,7 @@ export function TabBar({ path }: { path: string }) {
             className={'relative flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
           >
             {on ? <span className="absolute top-0 h-[3px] w-[26px] rounded-full bg-gold" /> : null}
-            <Icon name={icon(t.label)} />
+            <Icon name={icon(t.to)} />
             <span>{t.label}</span>
           </Link>
         );
@@ -113,7 +111,7 @@ function PlusCard() {
 export function SideNav({ path }: { path: string }) {
   return (
     <aside className="sticky top-[96px] hidden flex-col gap-[18px] lg:flex">
-      <nav className="flex flex-col gap-[18px]" aria-label="التنقّل">
+      <nav className="flex flex-col gap-[18px]" aria-label={nav.aria}>
         {nav.groups.map((g) => (
           <div key={g.title} className="flex flex-col gap-1">
             <span className="px-3 pb-1 text-[11px] text-ink3">{g.title}</span>
@@ -127,11 +125,11 @@ export function SideNav({ path }: { path: string }) {
                   className={
                     'flex h-11 items-center gap-3 rounded-md border px-3.5 text-base2 font-semibold [&_svg]:h-5 [&_svg]:w-5 ' +
                     (on
-                      ? 'border-gold/40 bg-[linear-gradient(90deg,rgba(216,177,94,0.12),rgba(216,177,94,0.03))] text-goldBright'
+                      ? 'border-gold/40 bg-navActive text-goldBright'
                       : 'border-transparent text-ink2')
                   }
                 >
-                  <Icon name={icon(it.label)} />
+                  <Icon name={icon(it.to)} />
                   <span>{it.label}</span>
                 </Link>
               );
@@ -173,7 +171,7 @@ export function SideColumn() {
         {side.discoverRows.map((r, i) => (
           <Link key={r.title} to={r.to} className={'flex items-center gap-2.5 py-2 [&_svg]:h-4 [&_svg]:w-4 ' + (i ? 'border-t border-line' : '')}>
             <span className="grid h-[30px] w-[30px] place-items-center rounded-[10px] bg-surface2 text-ink2">
-              <Icon name={icon(r.title)} />
+              <Icon name={icon(r.to)} />
             </span>
             <span>
               <b className="block text-sm2">{r.title}</b>
@@ -195,12 +193,11 @@ export function Shell({ children, path, bare = false }: { children: React.ReactN
   const loc = useLocation();
   const p = path || loc.pathname;
   return (
-    <div className="relative min-h-screen bg-page">
-      <AuroraBackground />
+    <div className="min-h-screen bg-page">
       <TopBar />
       <div
         className={
-          'relative z-10 mx-auto lg:grid lg:max-w-shell lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
+          'mx-auto lg:grid lg:max-w-shell lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
           (bare ? 'block' : 'lg:grid-cols-[252px_minmax(0,620px)_248px]')
         }
       >

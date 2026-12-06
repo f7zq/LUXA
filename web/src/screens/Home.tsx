@@ -4,7 +4,7 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PageHead, Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
-import { home } from '../content/strings';
+import { app, home } from '../content/strings';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -20,7 +20,7 @@ function Stories() {
           type="button"
           className="relative flex h-[118px] w-[78px] flex-none items-end justify-center overflow-hidden rounded-md border border-lineWarm bg-story p-2 lg:h-[138px] lg:w-[92px]"
         >
-          <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,13,0)_40%,rgba(11,11,13,0.86)_100%)]" />
+          <span className="absolute inset-0 bg-storyFoot" />
           {s.flag ? <span className="absolute start-2 top-2 rounded-full bg-bg/60 px-1.5 py-px text-[8.5px] text-ink2">{s.flag}</span> : null}
           <span className="relative text-center text-[10.5px] leading-[1.35] text-ink">{s.label}</span>
         </button>
@@ -42,7 +42,7 @@ function WordCard() {
   return (
     <section className="overflow-hidden rounded-lg border border-gold/40 bg-surface">
       <div className="relative flex min-h-[172px] flex-col items-center justify-center gap-2.5 bg-wordart px-4 pb-[18px] pt-3.5">
-        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,13,0.25)_0%,rgba(11,11,13,0.62)_100%)]" />
+        <span className="absolute inset-0 bg-storyTop" />
         <span className="absolute start-3.5 top-3 z-[2] text-[11px] text-goldBright">{home.word.kicker}</span>
         <button
           type="button"
@@ -52,12 +52,12 @@ function WordCard() {
           <Icon name="play" />
         </button>
         <div className="relative z-[2] flex items-baseline gap-2.5">
-          <b className="font-en text-[36px] font-bold leading-[1.1] text-white">{home.word.term}</b>
+          <b className="font-en text-[36px] font-bold leading-[1.1] text-photoInk">{home.word.term}</b>
           <i dir="ltr" className="font-en text-[15px] not-italic text-ink2">{home.word.ipa}</i>
         </div>
         <p className="relative z-[2] m-0 text-center text-base2">{home.word.gloss}</p>
       </div>
-      <div className="flex items-center justify-between gap-2.5 border-t border-line bg-[#14131a] px-4 py-[11px]">
+      <div className="flex items-center justify-between gap-2.5 border-t border-line bg-wordFoot px-4 py-[11px]">
         <span className="text-meta text-ink3">{home.word.foot}</span>
         <Link to="/lesson/new-word" className="inline-flex items-center gap-1.5 text-sm2 font-semibold text-goldBright">
           {home.word.cta} <span aria-hidden="true">←</span>
@@ -76,7 +76,7 @@ function Composer() {
           placeholder={home.composer.placeholder}
           className="h-11 flex-1 rounded-md border border-line bg-surface3 px-3.5 text-sm2 text-ink placeholder:text-ink3"
         />
-        <span className="grid h-11 w-11 place-items-center rounded-[13px] border border-gold/40 bg-[linear-gradient(165deg,#3a2f1c_0%,#241c10_100%)] font-ar font-semibold text-goldBright">م</span>
+        <span className="grid h-11 w-11 place-items-center rounded-[13px] border border-gold/40 bg-avatarGold font-ar font-semibold text-goldBright">{app.avatarInitial}</span>
       </div>
       <div className="my-3 h-px bg-line" />
       <div className="flex items-center justify-between gap-2.5">
@@ -119,13 +119,13 @@ function PostMenu({ label }: { label: string }) {
         <DropdownMenu.Content
           align="start"
           sideOffset={6}
-          className="min-w-[180px] rounded-md border border-line bg-surface2 p-1 shadow-[0_18px_50px_rgba(0,0,0,0.38)]"
+          className="min-w-[180px] rounded-md border border-line bg-surface2 p-1 shadow-pop"
         >
           <DropdownMenu.Item
             className="cursor-pointer rounded-[8px] px-3 py-2 text-sm2 text-ink2 outline-none data-[highlighted]:bg-surface3"
             onSelect={() => void navigator.clipboard?.writeText(location.href)}
           >
-            نسخ رابط المنشور
+            {home.copyLink}
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
@@ -147,8 +147,8 @@ function PostOne() {
         </div>
         <PostMenu label={p.menu} />
       </div>
-      <p className="m-0 text-body2 text-[#efece5]">
-        {p.body} <strong className="font-bold text-white">{p.bodyStrong}</strong>
+      <p className="m-0 text-body2 text-inkStrong">
+        {p.body} <strong className="font-bold text-inkStrong">{p.bodyStrong}</strong>
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-meta text-ink3">{home.postsLabel}</span>
@@ -160,11 +160,11 @@ function PostOne() {
       </div>
       <div className="flex items-center justify-between gap-2.5 pt-0.5">
         <div className="flex items-center gap-[18px]">
-          <button type="button" aria-label={p.like + ' إعجاب'} className="inline-flex items-center gap-1.5 text-sm2 text-goldBright [&_svg]:h-[18px] [&_svg]:w-[18px]">
+          <button type="button" aria-label={`${p.like} ${home.postActions.like}`} className="inline-flex items-center gap-1.5 text-sm2 text-goldBright [&_svg]:h-[18px] [&_svg]:w-[18px]">
             <span className="font-en text-sm2">{p.like}</span>
             <Icon name="heart" />
           </button>
-          <button type="button" aria-label={p.comments + ' تعليق'} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
+          <button type="button" aria-label={`${p.comments} ${home.postActions.comment}`} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
             <span className="font-en text-sm2">{p.comments}</span>
             <Icon name="comment" />
           </button>
@@ -195,7 +195,7 @@ function PostTwo() {
         </div>
         <PostMenu label={p.menu} />
       </div>
-      <p className="m-0 text-body2 text-[#efece5]">{p.body}</p>
+      <p className="m-0 text-body2 text-inkStrong">{p.body}</p>
       <div className="flex flex-col gap-2">
         {p.poll.map((o) => (
           <div key={o.label} className="relative flex h-10 items-center justify-between overflow-hidden rounded-[10px] border border-line bg-surface2 px-3.5 text-sm2">
@@ -208,11 +208,11 @@ function PostTwo() {
       <div className="flex items-center justify-between gap-2.5">
         <span className="text-meta text-ink3">{p.votes}</span>
         <div className="flex items-center gap-[18px]">
-          <button type="button" aria-label={p.like + ' إعجاب'} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
+          <button type="button" aria-label={`${p.like} ${home.postActions.like}`} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
             <span className="font-en text-sm2">{p.like}</span>
             <Icon name="heart" />
           </button>
-          <button type="button" aria-label={p.comments + ' تعليق'} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
+          <button type="button" aria-label={`${p.comments} ${home.postActions.comment}`} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
             <span className="font-en text-sm2">{p.comments}</span>
             <Icon name="comment" />
           </button>
@@ -234,7 +234,7 @@ export function Home() {
         <div className="flex items-center justify-between gap-2.5">
           <span className="text-meta text-ink3">{home.filters.note}</span>
           <Tabs.Root defaultValue="all">
-            <Tabs.List className="seg" aria-label="ترتيب المنشورات">
+            <Tabs.List className="seg" aria-label={home.sortLabel}>
               <Tabs.Trigger value="all">{home.filters.all}</Tabs.Trigger>
               <Tabs.Trigger value="following">{home.filters.following}</Tabs.Trigger>
               <Tabs.Trigger value="nearby">{home.filters.nearby}</Tabs.Trigger>

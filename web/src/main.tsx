@@ -1,20 +1,20 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, HashRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import './styles/index.css';
 
 import { App } from './App';
-
-document.documentElement.lang = 'ar';
-document.documentElement.dir = 'rtl';
-
-// Static hosts that cannot rewrite unknown paths to index.html need hash routing; the app itself uses real paths.
-const Router = import.meta.env.VITE_HASH_ROUTER === '1' ? HashRouter : BrowserRouter;
+import { I18nProvider } from './i18n';
+import { ThemeProvider } from './theme';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Router>
-      <App />
-    </Router>
+    <ThemeProvider>
+      <I18nProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </I18nProvider>
+    </ThemeProvider>
   </StrictMode>,
 );

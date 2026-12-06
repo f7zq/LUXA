@@ -2,6 +2,8 @@
 // Chrome's own full-page capture shifts RTL documents sideways, so the page is measured first and then captured
 // through CDP at the exact document size.
 // usage: node scripts/shot.mjs <outdir> <width> [<height>] <route> [route...]
+// LUXA_THEME=light|dark and LUXA_LANG=ar|en set the saved preference before the page loads, so the same
+// harness captures every theme and language combination.
 import puppeteer from 'puppeteer-core';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -21,6 +23,18 @@ const logs = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text()); });
 page.on('pageerror', (e) => logs.push('pageerror: ' + e.message));
 const client = await page.createCDPSession();
+const theme = process.env.LUXA_THEME;
+const lang = process.env.LUXA_LANG;
+if (theme || lang) {
+  await page.evaluateOnNewDocument(
+    (t, l) => {
+      if (t) localStorage.setItem('luxa-theme', t);
+      if (l) localStorage.setItem('luxa-lang', l);
+    },
+    theme,
+    lang,
+  );
+}
 
 for (const r of routes) {
   await page.setViewport({ width: Number(w), height: baseHeight, deviceScaleFactor: 1 });
@@ -30,7 +44,9 @@ for (const r of routes) {
   await page.setViewport({ width: Number(w), height: Math.max(baseHeight, h), deviceScaleFactor: 1 });
   await new Promise((res) => setTimeout(res, 350));
   const { data } = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
-  const name = (r === '/' ? 'root' : r.replace(/\//g, '_').replace(/^_/, '')) + '-' + w + '.png';
+  const suffix = [theme, lang].filter(Boolean).join('-');
+  const name =
+    (r === '/' ? 'root' : r.replace(/\//g, '_').replace(/^_/, '')) + '-' + w + (suffix ? '-' + suffix : '') + '.png';
   writeFileSync(outdir + '/' + name, Buffer.from(data, 'base64'));
   console.log(name, JSON.stringify({ w: Number(w), h }));
 }
