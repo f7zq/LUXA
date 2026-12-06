@@ -34,10 +34,11 @@ export function TopBar() {
 
       <Link
         to="/search"
-        className="flex h-[38px] min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-surface3 px-3 text-sm2 text-ink3 lg:mx-auto lg:max-w-[520px]"
+        aria-label={t.app.search}
+        className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:mx-auto lg:flex lg:h-[38px] lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
       >
         <Icon name="search" size={16} />
-        <span className="truncate">{t.app.search}</span>
+        <span className="hidden truncate lg:inline">{t.app.search}</span>
         <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
       </Link>
 
