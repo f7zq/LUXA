@@ -7,7 +7,7 @@ export function Toast({ text, icon = 'check' }: { text: string; icon?: IconName 
   return (
     <p
       role="status"
-      className="fixed inset-x-0 top-[68px] z-40 mx-auto flex w-fit items-center gap-1.5 rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-sm2 font-semibold text-goldBright shadow-pop"
+      className="fixed inset-x-0 bottom-[calc(88px+env(safe-area-inset-bottom)+12px)] z-40 mx-auto flex w-fit max-w-[calc(100%-32px)] items-center gap-1.5 rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-center text-sm2 font-semibold text-goldBright shadow-pop lg:bottom-8"
     >
       <Icon name={icon} size={14} />
       {text}

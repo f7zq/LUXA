@@ -1,40 +1,97 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useTheme } from '../theme';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs } from './profileParts';
 
-/* 09 · 22 — الملف الشخصي · الإعدادات. كل صف بيعمل حاجة: الإيميل بيتعدّل في مكانه، التحقق بخطوتين
-   بيتفعّل ويتوقف، الأجهزة بتتفرد ويتشال منها جهاز، بياناتك بتُنزّل ملف JSON، والحذف والخروج
-   بيفتحوا تأكيد. الحذف معلّم placeholder لأن مفيش باك إند. */
+/* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
+   كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
 
-type Row = { icon: IconName; title: string; sub: string; onClick: () => void; arrow?: boolean };
+function useStored<T>(key: string, initial: T) {
+  const [value, setValue] = useState<T>(() => {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as T) : initial;
+    } catch {
+      return initial;
+    }
+  });
+  useEffect(() => {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+  return [value, setValue] as const;
+}
 
-function SettingRow({ row }: { row: Row }) {
+function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: () => void }) {
   return (
-    <button type="button" onClick={row.onClick} className="flex w-full items-center gap-3 px-3.5 py-3 text-start">
-      <span className="grid h-11 w-11 flex-none place-items-center rounded-[10px] border border-gold/35 bg-surface2 text-goldBright">
-        <Icon name={row.icon} size={17} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <b className="block truncate text-[12.5px] font-bold text-ink">{row.title}</b>
-        <span className="block text-[10.5px] leading-[1.75] text-ink3">{row.sub}</span>
-      </span>
-      {row.arrow === false ? null : (
-        <span className="flex-none text-ink3" aria-hidden="true">
-          <Icon name="arrowUpRight" size={13} />
-        </span>
-      )}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={onChange}
+      className={
+        'relative h-6 w-11 flex-none rounded-full border transition-colors ' +
+        (on ? 'border-gold bg-gold/25' : 'border-line bg-surface3')
+      }
+    >
+      <span
+        className={
+          'absolute top-0.5 rounded-full transition-all ' +
+          (on ? 'start-6 bg-gold' : 'start-0.5 bg-ink3')
+        }
+        style={{ height: 18, width: 18 }}
+      />
     </button>
   );
 }
 
+function ToggleRow({ title, sub, on, onChange }: { title: string; sub: string; on: boolean; onChange: () => void }) {
+  return (
+    <div className="flex items-center gap-3 px-3.5 py-3">
+      <span className="min-w-0 flex-1">
+        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
+        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+      </span>
+      <Switch on={on} label={title} onChange={onChange} />
+    </div>
+  );
+}
+
+function LinkRow({ icon, title, sub, onClick }: { icon: IconName; title: string; sub: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="flex w-full items-center gap-3 px-3.5 py-3 text-start">
+      <span className="grid h-11 w-11 flex-none place-items-center rounded-[10px] border border-gold/35 bg-surface2 text-goldBright">
+        <Icon name={icon} size={17} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <b className="block truncate text-[12.5px] font-bold text-ink">{title}</b>
+        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+      </span>
+      <span className="flex-none text-ink3" aria-hidden="true">
+        <Icon name="arrowUpRight" size={13} />
+      </span>
+    </button>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-1.5">
+      <h2 className="m-0 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2>
+      <div className="card divide-y divide-line overflow-hidden p-0">{children}</div>
+    </section>
+  );
+}
+
 export function ProfileSettings() {
-  const { t } = useI18n();
+  const { t, lang, setLang } = useI18n();
   const p = t.profile;
   const s = p.settings;
+  const { theme, setTheme } = useTheme();
   const nav = useNavigate();
 
   const [toast, setToast] = useState('');
@@ -43,17 +100,29 @@ export function ProfileSettings() {
     window.setTimeout(() => setToast(''), 2000);
   };
 
-  const [email, setEmail] = useState(s.email.value);
+  const [email, setEmail] = useStored('luxa-email', s.email.value);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(email);
   const [bad, setBad] = useState(false);
 
-  const [twoFa, setTwoFa] = useState(false);
+  const [twoFa, setTwoFa] = useStored('luxa-2fa', false);
   const [devices, setDevices] = useState(s.devices.list.map((d) => ({ ...d })));
   const [devicesOpen, setDevicesOpen] = useState(false);
 
-  const [dialog, setDialog] = useState<null | 'delete' | 'signout'>(null);
+  const [notifPrefs, setNotifPrefs] = useStored<Record<string, boolean>>('luxa-notif-prefs', {
+    comments: true,
+    followers: true,
+    likes: true,
+    messages: true,
+    announce: false,
+  });
+  const [privacy, setPrivacy] = useStored('luxa-privacy', { profile: 'everyone', posts: 'followers' });
+  const [sound, setSound] = useStored('luxa-sound', { effects: true, haptics: true });
+
+  const [dialog, setDialog] = useState<null | 'delete' | 'signout' | 'password'>(null);
   const [typed, setTyped] = useState('');
+  const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
+  const [pwError, setPwError] = useState('');
 
   const saveEmail = () => {
     const value = draft.trim();
@@ -70,8 +139,11 @@ export function ProfileSettings() {
   const download = () => {
     const payload = {
       profile: { name: p.name, handle: p.handle, email, twoFactor: twoFa },
+      notifications: notifPrefs,
+      privacy,
+      sound,
       devices: devices.map((d) => ({ name: d.name, lastActive: d.meta })),
-      prefs: { theme: window.localStorage.getItem('luxa-theme'), lang: window.localStorage.getItem('luxa-lang') },
+      prefs: { theme, lang },
       exportedAt: new Date().toISOString(),
     };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
@@ -83,10 +155,50 @@ export function ProfileSettings() {
     say(s.data.done);
   };
 
-  const tabs = (k: 'posts' | 'achievements' | 'stories') => {
-    if (k === 'posts') nav('/profile');
-    else if (k === 'achievements') nav('/profile/achievements');
-    else nav('/profile?tab=stories');
+  const savePassword = () => {
+    if (pw.next.length < 8) {
+      setPwError(s.password.short);
+      return;
+    }
+    if (pw.next !== pw.confirm) {
+      setPwError(s.password.bad);
+      return;
+    }
+    setPwError('');
+    setPw({ current: '', next: '', confirm: '' });
+    setDialog(null);
+    say(s.password.done);
+  };
+
+  const privacyRow = (key: 'profile' | 'posts') => {
+    const copy = s.privacy[key];
+    return (
+      <div className="flex flex-col gap-2 px-3.5 py-3">
+        <span>
+          <b className="block text-[12.5px] font-bold text-ink">{copy.title}</b>
+          <span className="block text-[10.5px] leading-[1.75] text-ink3">{copy.sub}</span>
+        </span>
+        <div className="flex gap-1.5">
+          {(['everyone', 'followers', 'me'] as const).map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              aria-pressed={privacy[key] === opt}
+              onClick={() => {
+                setPrivacy((v) => ({ ...v, [key]: opt }));
+                say(s.saved);
+              }}
+              className={
+                'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+                (privacy[key] === opt ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
+              }
+            >
+              {s.privacy.options[opt]}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -98,9 +210,16 @@ export function ProfileSettings() {
 
         <ProfileHeader say={say} />
 
-        <ProfileTabs active={null} onPick={tabs} />
+        <ProfileTabs
+          active={null}
+          onPick={(k) => {
+            if (k === 'posts') nav('/profile');
+            else if (k === 'achievements') nav('/profile/achievements');
+            else nav('/profile?tab=stories');
+          }}
+        />
 
-        <section className="card overflow-hidden p-0">
+        <Section title={s.sections.account}>
           {editing ? (
             <div className="flex flex-col gap-2 px-3.5 py-3">
               <b className="text-[12.5px] font-bold text-ink">{s.email.title}</b>
@@ -138,29 +257,32 @@ export function ProfileSettings() {
               </div>
             </div>
           ) : (
-            <SettingRow row={{ icon: 'mail', title: s.email.title, sub: `${email} · ${s.email.private}`, onClick: () => setEditing(true) }} />
+            <LinkRow icon="mail" title={s.email.title} sub={`${email} · ${s.email.private}`} onClick={() => setEditing(true)} />
           )}
-        </section>
-
-        <section className="card divide-y divide-line overflow-hidden p-0">
-          <SettingRow
-            row={{
-              icon: 'shield',
-              title: s.twofa.title,
-              sub: twoFa ? s.twofa.on : s.twofa.off,
-              onClick: () => {
-                setTwoFa((v) => !v);
-                say(twoFa ? s.twofa.disabled : s.twofa.enabled);
-              },
+          <LinkRow
+            icon="shield"
+            title={s.password.title}
+            sub={s.password.sub}
+            onClick={() => {
+              setPw({ current: '', next: '', confirm: '' });
+              setPwError('');
+              setDialog('password');
             }}
           />
-          <SettingRow
-            row={{
-              icon: 'device',
-              title: s.devices.title,
-              sub: `${devices.length} ${s.devices.unit} · ${s.devices.last}`,
-              onClick: () => setDevicesOpen((v) => !v),
+          <ToggleRow
+            title={s.twofa.title}
+            sub={twoFa ? s.twofa.on : s.twofa.off}
+            on={twoFa}
+            onChange={() => {
+              setTwoFa(!twoFa);
+              say(twoFa ? s.twofa.disabled : s.twofa.enabled);
             }}
+          />
+          <LinkRow
+            icon="device"
+            title={s.devices.title}
+            sub={`${devices.length} ${s.devices.unit} · ${s.devices.last}`}
+            onClick={() => setDevicesOpen((v) => !v)}
           />
           {devicesOpen ? (
             <ul className="m-0 flex list-none flex-col gap-2 px-3.5 py-3">
@@ -184,22 +306,78 @@ export function ProfileSettings() {
               ))}
             </ul>
           ) : null}
-        </section>
-
-        <section className="card divide-y divide-line overflow-hidden p-0">
-          <SettingRow row={{ icon: 'download', title: s.data.title, sub: s.data.sub, onClick: download }} />
-          <SettingRow
-            row={{
-              icon: 'trash',
-              title: s.delete.title,
-              sub: s.delete.sub,
-              onClick: () => {
-                setTyped('');
-                setDialog('delete');
-              },
+          <LinkRow icon="download" title={s.data.title} sub={s.data.sub} onClick={download} />
+          <LinkRow
+            icon="trash"
+            title={s.delete.title}
+            sub={s.delete.sub}
+            onClick={() => {
+              setTyped('');
+              setDialog('delete');
             }}
           />
-        </section>
+        </Section>
+
+        <Section title={s.sections.appearance}>
+          <ToggleRow
+            title={s.theme.title}
+            sub={s.theme.sub}
+            on={theme === 'dark'}
+            onChange={() => {
+              setTheme(theme === 'dark' ? 'light' : 'dark');
+              say(s.saved);
+            }}
+          />
+          <ToggleRow
+            title={s.lang.title}
+            sub={s.lang.sub}
+            on={lang === 'ar'}
+            onChange={() => {
+              setLang(lang === 'ar' ? 'en' : 'ar');
+            }}
+          />
+        </Section>
+
+        <Section title={s.sections.notifications}>
+          {s.notifPrefs.rows.map((row) => (
+            <ToggleRow
+              key={row.id}
+              title={row.label}
+              sub={row.sub}
+              on={notifPrefs[row.id] ?? false}
+              onChange={() => {
+                setNotifPrefs({ ...notifPrefs, [row.id]: !notifPrefs[row.id] });
+                say(s.saved);
+              }}
+            />
+          ))}
+        </Section>
+
+        <Section title={s.sections.privacy}>
+          {privacyRow('profile')}
+          {privacyRow('posts')}
+        </Section>
+
+        <Section title={s.sections.sound}>
+          <ToggleRow
+            title={s.sound.effects.title}
+            sub={s.sound.effects.sub}
+            on={sound.effects}
+            onChange={() => {
+              setSound({ ...sound, effects: !sound.effects });
+              say(s.saved);
+            }}
+          />
+          <ToggleRow
+            title={s.sound.haptics.title}
+            sub={s.sound.haptics.sub}
+            on={sound.haptics}
+            onChange={() => {
+              setSound({ ...sound, haptics: !sound.haptics });
+              say(s.saved);
+            }}
+          />
+        </Section>
 
         <button
           type="button"
@@ -209,6 +387,37 @@ export function ProfileSettings() {
           {s.signout}
         </button>
       </div>
+
+      {dialog === 'password' ? (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.password.modalTitle}>
+          <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
+            <h2 className="m-0 text-base2 font-bold text-ink">{s.password.modalTitle}</h2>
+            {(['current', 'next', 'confirm'] as const).map((field) => (
+              <input
+                key={field}
+                type="password"
+                value={pw[field]}
+                onChange={(e) => {
+                  setPw({ ...pw, [field]: e.target.value });
+                  setPwError('');
+                }}
+                aria-label={s.password[field]}
+                placeholder={s.password[field]}
+                className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+            ))}
+            {pwError ? <p className="m-0 mt-2 text-[10.5px] text-danger">{pwError}</p> : null}
+            <div className="mt-3 flex items-center gap-2">
+              <button type="button" onClick={savePassword} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
+                {s.password.save}
+              </button>
+              <button type="button" onClick={() => setDialog(null)} className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2">
+                {s.cancel}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {dialog === 'signout' ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.signoutTitle}>
@@ -242,11 +451,7 @@ export function ProfileSettings() {
             />
             <p className="m-0 mt-2 text-[10.5px] text-ink3">{s.delete.placeholder}</p>
             <div className="mt-3 flex items-center gap-2">
-              <button
-                type="button"
-                disabled
-                className="h-10 flex-1 cursor-not-allowed rounded-[10px] border border-danger/40 bg-surface2 text-sm2 font-bold text-danger/60"
-              >
+              <button type="button" disabled className="h-10 flex-1 cursor-not-allowed rounded-[10px] border border-danger/40 bg-surface2 text-sm2 font-bold text-danger/60">
                 {s.delete.confirm}
               </button>
               <button type="button" onClick={() => setDialog(null)} className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2">

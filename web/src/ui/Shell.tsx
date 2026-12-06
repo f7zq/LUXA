@@ -18,6 +18,7 @@ const ICONS: Record<string, IconName> = {
   '/games': 'gamepad',
   '/messages': 'message',
   '/profile': 'user',
+  '/profile/settings': 'settings',
   '/notifications': 'bell',
 };
 
