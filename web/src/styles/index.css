@@ -181,11 +181,13 @@
    breathes. Transform and opacity only, so nothing reflows, and every part of it stops for a reader who
    asked their system for less motion. The still frame stays the approved mockup: the rings keep their
    faint borders and only a soft gold arc travels around them. */
-@keyframes orbit-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes orbit-spin { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes orbit-breathe { 0%, 100% { scale: 0.96; } 50% { scale: 1.04; } }
+@keyframes orbit-card { 0% { opacity: 0; } 5% { opacity: 1; } 28% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes orbit-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes orbit-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
 
-.orbit-ring { animation: orbit-spin linear infinite; }
+.orbit-ring { animation: orbit-spin linear infinite, orbit-breathe ease-in-out infinite; }
 .orbit-ring::after {
   content: '';
   position: absolute;
@@ -195,15 +197,26 @@
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.4px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.4px));
 }
-.orbit-ring--1 { animation-duration: 60s; }
-.orbit-ring--2 { animation-duration: 48s; animation-direction: reverse; }
-.orbit-ring--3 { animation-duration: 40s; }
+.orbit-ring--1 { animation-duration: 60s, 9.5s; animation-delay: 0s, -1.2s; }
+.orbit-ring--2 { animation-duration: 48s, 8.4s; animation-delay: 0s, -3.1s; animation-direction: reverse, normal; }
+.orbit-ring--3 { animation-duration: 40s, 10s; animation-delay: 0s, -5.4s; animation-direction: normal, reverse; }
 .orbit-float { animation: orbit-float ease-in-out infinite; }
 .orbit-float--1 { animation-duration: 6.5s; animation-delay: -0.4s; }
 .orbit-float--2 { animation-duration: 7.4s; animation-delay: -2.6s; }
 .orbit-float--3 { animation-duration: 8s; animation-delay: -4.8s; }
+.orbit-card { animation: orbit-card 11s linear infinite both; }
+.orbit-card--1 { animation-delay: 0s; }
+.orbit-card--2 { animation-delay: 3.667s; }
+.orbit-card--3 { animation-delay: 7.333s; }
 .orbit-glow { animation: orbit-glow 7s ease-in-out infinite; background: radial-gradient(circle, rgb(var(--luxa-gold) / 0.22) 0%, transparent 70%); }
 
+/* on the phone only two cards are on the orbit, so they take the whole cycle between them instead of leaving
+   a gap where the desktop's third card would be */
+@media (max-width: 1023px) {
+  .orbit-card--1 { animation-duration: 9s; animation-delay: 0s; }
+  .orbit-card--2 { animation-duration: 9s; animation-delay: 4.5s; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .orbit-ring, .orbit-float, .orbit-glow { animation: none; }
+  .orbit-ring, .orbit-float, .orbit-card, .orbit-glow { animation: none; }
 }

@@ -38,18 +38,20 @@ function Orbit() {
                 : 'inset-x-0 bottom-0 mx-auto hidden w-fit lg:block')
           }
         >
-          <div
-            className={
-              'orbit-float orbit-float--' + (i + 1) + ' flex items-center gap-2 rounded-xl border border-line bg-surface px-2.5 py-2 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.9)]'
-            }
-          >
-            <span className="grid h-7 w-7 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright [&_svg]:h-3.5 [&_svg]:w-3.5">
-              <Icon name={ORBIT_ICONS[i]} />
-            </span>
-            <span>
-              <b className="block text-[11px] leading-tight text-ink">{card.title}</b>
-              <small className="block text-[9.5px] leading-tight text-ink3">{card.sub}</small>
-            </span>
+          <div className={'orbit-float orbit-float--' + (i + 1)}>
+            <div
+              className={
+                'orbit-card orbit-card--' + (i + 1) + ' flex items-center gap-2 rounded-xl border border-line bg-surface px-2.5 py-2 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.9)]'
+              }
+            >
+              <span className="grid h-7 w-7 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright [&_svg]:h-3.5 [&_svg]:w-3.5">
+                <Icon name={ORBIT_ICONS[i]} />
+              </span>
+              <span>
+                <b className="block text-[11px] leading-tight text-ink">{card.title}</b>
+                <small className="block text-[9.5px] leading-tight text-ink3">{card.sub}</small>
+              </span>
+            </div>
           </div>
         </div>
       ))}
