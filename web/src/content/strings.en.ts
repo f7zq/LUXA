@@ -1689,7 +1689,7 @@ export const en: Dict = {
     },
     settings: {
       title: 'Settings',
-                                           email: {
+      email: {
         title: 'Your email',
         private: 'Not visible to anyone',
         value: 'mostafa@example.com',
@@ -1742,7 +1742,12 @@ export const en: Dict = {
         sound: 'Sound and vibration',
       },
       theme: { title: 'Appearance', sub: 'Switch the whole site between dark and light', dark: 'Dark', light: 'Light' },
-      lang: { title: 'Language', sub: 'Interface language and page direction', ar: 'العربية', en: 'English' },
+      lang: {
+        title: 'Language',
+        sub: 'Interface language and page direction',
+        ar: 'العربية',
+        en: 'English',
+      },
       password: {
         title: 'Password',
         sub: 'Last changed 3 months ago',
