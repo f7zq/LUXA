@@ -2378,5 +2378,15 @@ export const pl = {
     "kicker": "BIBLIOTEKA · HISTORIA",
     "readTime": "Poziom {l} · {n} min czytania",
     "print": "W oknie drukowania wybierz opcję „Zapisz jako PDF”."
+  },
+  "sessions": {
+    "thisDevice": "To urządzenie",
+    "endSession": "Zakończ sesję",
+    "title": "Zalogowane urządzenia",
+    "endOthers": "Zakończ wszystkie pozostałe sesje",
+    "endedAll": "Wszystkie pozostałe sesje zostały zakończone",
+    "ended": "Sesja zakończona",
+    "lastActive": "Ostatnia aktywność: {kiedy}",
+    "kicker": "SESJE"
   }
 };

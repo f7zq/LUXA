@@ -2378,5 +2378,15 @@ export const nl = {
     "kicker": "BIBLIOTHEEK · VERHAAL",
     "copied": "Verhaallink gekopieerd",
     "wordsTitle": "Woorden in het verhaal"
+  },
+  "sessions": {
+    "title": "Ingelogde apparaten",
+    "thisDevice": "Dit apparaat",
+    "endSession": "Sessie beëindigen",
+    "endOthers": "Beëindig alle andere sessies",
+    "lastActive": "Laatst actief: {wanneer}",
+    "endedAll": "Alle andere sessies zijn beëindigd",
+    "ended": "Sessie beëindigd",
+    "kicker": "SESSIES"
   }
 };

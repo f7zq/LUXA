@@ -2378,5 +2378,15 @@ export const id = {
     "copied": "Tautan cerita disalin",
     "readTime": "Level {l} · {n} menit membaca",
     "print": "Pilih \"Simpan sebagai PDF\" di jendela cetak"
+  },
+  "sessions": {
+    "thisDevice": "Perangkat ini",
+    "title": "Perangkat yang masuk",
+    "lastActive": "Terakhir aktif: {kapan}",
+    "endedAll": "Semua sesi lainnya berakhir",
+    "ended": "Sesi berakhir",
+    "endOthers": "Akhiri semua sesi lainnya",
+    "endSession": "Akhiri sesi",
+    "kicker": "SESI"
   }
 };

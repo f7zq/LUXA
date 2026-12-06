@@ -2378,5 +2378,15 @@ export const it = {
     "copied": "Link alla storia copiato",
     "wordsTitle": "Parole nella storia",
     "share": "Condividi la storia"
+  },
+  "sessions": {
+    "thisDevice": "Questo dispositivo",
+    "endOthers": "Termina tutte le altre sessioni",
+    "endSession": "Fine sessione",
+    "title": "Dispositivi su cui è stato effettuato l'accesso",
+    "endedAll": "Tutte le altre sessioni sono terminate",
+    "ended": "La sessione è terminata",
+    "kicker": "SESSIONI",
+    "lastActive": "Ultimo attivo: {quando}"
   }
 };

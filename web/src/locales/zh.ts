@@ -2378,5 +2378,15 @@ export const zh = {
     "copied": "故事链接已复制",
     "print": "在打印窗口中选择“另存为 PDF”",
     "readTime": "{l} 级 · {n} 分钟阅读时间"
+  },
+  "sessions": {
+    "endSession": "结束会话",
+    "title": "已登录的设备",
+    "thisDevice": "这个装置",
+    "ended": "会议结束",
+    "endOthers": "结束所有其他会话",
+    "kicker": "会议",
+    "lastActive": "上次活动时间：{时间}",
+    "endedAll": "所有其他会议结束"
   }
 };

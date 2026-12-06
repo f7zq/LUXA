@@ -2178,3 +2178,14 @@ export const story = {
   copied: 'تم نسخ رابط القصة',
   print: 'اختار «حفظ كـ PDF» من نافذة الطباعة',
 };
+
+export const sessions = {
+  title: 'الأجهزة المسجّل دخولها',
+  kicker: 'SESSIONS',
+  thisDevice: 'الجهاز ده',
+  lastActive: 'آخر نشاط: {when}',
+  endSession: 'إنهاء الجلسة',
+  endOthers: 'إنهاء كل الجلسات التانية',
+  ended: 'تم إنهاء الجلسة',
+  endedAll: 'تم إنهاء كل الجلسات التانية',
+};

@@ -2378,5 +2378,15 @@ export const ko = {
     "save": "PDF로 저장",
     "kicker": "도서관 · 스토리",
     "share": "이야기를 공유하세요"
+  },
+  "sessions": {
+    "title": "로그인된 기기",
+    "thisDevice": "이 장치",
+    "endOthers": "다른 모든 세션 종료",
+    "lastActive": "마지막 활동: {언제}",
+    "endSession": "세션 종료",
+    "ended": "세션이 종료되었습니다.",
+    "kicker": "세션",
+    "endedAll": "다른 세션은 모두 종료되었습니다."
   }
 };

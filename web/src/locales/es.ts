@@ -2378,5 +2378,15 @@ export const es = {
     "kicker": "BIBLIOTECA · HISTORIA",
     "print": "Elija \"Guardar como PDF\" en la ventana de impresión",
     "readTime": "Nivel {l} · {n} lectura mínima"
+  },
+  "sessions": {
+    "endSession": "Finalizar sesión",
+    "title": "Dispositivos registrados",
+    "thisDevice": "este dispositivo",
+    "endOthers": "Finalizar todas las demás sesiones",
+    "endedAll": "Todas las demás sesiones terminaron",
+    "ended": "Sesión finalizada",
+    "lastActive": "Última actividad: {cuando}",
+    "kicker": "SESIONES"
   }
 };

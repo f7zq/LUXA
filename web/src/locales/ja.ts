@@ -2378,5 +2378,15 @@ export const ja = {
     "listen": "話を聞いてください",
     "readTime": "レベル {l} · {n} 分で読み取り",
     "print": "印刷ウィンドウで「PDFとして保存」を選択します"
+  },
+  "sessions": {
+    "endSession": "セッションを終了する",
+    "thisDevice": "このデバイス",
+    "title": "サインインしたデバイス",
+    "endOthers": "他のすべてのセッションを終了する",
+    "kicker": "セッション",
+    "endedAll": "他のセッションはすべて終了しました",
+    "lastActive": "最後にアクティブだった: {いつ}",
+    "ended": "セッションが終了しました"
   }
 };

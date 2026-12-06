@@ -2159,4 +2159,14 @@ export const en: Dict = {
       copied: 'Story link copied',
       print: 'Choose "Save as PDF" in the print window',
     },
+    sessions: {
+      title: 'Signed-in devices',
+      kicker: 'SESSIONS',
+      thisDevice: 'This device',
+      lastActive: 'Last active: {when}',
+      endSession: 'End session',
+      endOthers: 'End all other sessions',
+      ended: 'Session ended',
+      endedAll: 'All other sessions ended',
+    },
 };

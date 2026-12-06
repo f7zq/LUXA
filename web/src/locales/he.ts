@@ -2378,5 +2378,15 @@ export const he = {
     "save": "שמור כ-PDF",
     "readTime": "רמה {l} · {n} דקות קריאה",
     "print": "בחר \"שמור כ-PDF\" בחלון ההדפסה"
+  },
+  "sessions": {
+    "endSession": "סיום הפגישה",
+    "thisDevice": "המכשיר הזה",
+    "title": "מכשירים מחוברים",
+    "endedAll": "כל שאר המפגשים הסתיימו",
+    "endOthers": "סיים את כל שאר הפגישות",
+    "ended": "הסשן הסתיים",
+    "kicker": "SESSIONS",
+    "lastActive": "פעיל אחרון: {when}"
   }
 };

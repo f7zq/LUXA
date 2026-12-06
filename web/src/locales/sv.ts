@@ -2378,5 +2378,15 @@ export const sv = {
     "readInEnglish": "Läs på engelska",
     "share": "Dela historien",
     "kicker": "BIBLIOTEK · BERÄTTELSE"
+  },
+  "sessions": {
+    "thisDevice": "Denna enhet",
+    "title": "Inloggade enheter",
+    "ended": "Sessionen avslutad",
+    "endSession": "Avsluta sessionen",
+    "kicker": "SESSIONER",
+    "lastActive": "Senast aktiv: {när}",
+    "endOthers": "Avsluta alla andra sessioner",
+    "endedAll": "Alla andra sessioner avslutades"
   }
 };

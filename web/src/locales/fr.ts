@@ -2378,5 +2378,15 @@ export const fr = {
     "kicker": "BIBLIOTHÈQUE · HISTOIRE",
     "readInEnglish": "Lire en anglais",
     "copied": "Lien de l'histoire copié"
+  },
+  "sessions": {
+    "thisDevice": "Cet appareil",
+    "endSession": "Fin de séance",
+    "title": "Appareils connectés",
+    "endOthers": "Terminer toutes les autres sessions",
+    "lastActive": "Dernière activité : {quand}",
+    "kicker": "SÉANCES",
+    "ended": "Séance terminée",
+    "endedAll": "Toutes les autres sessions sont terminées"
   }
 };

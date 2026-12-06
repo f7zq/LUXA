@@ -42,6 +42,12 @@ const SECTION: Record<string, string> = {
   '/dictionary': '/learn',
   '/library': '/learn',
   '/library/story': '/learn',
+  '/sessions': '/profile',
+  '/security': '/profile',
+  '/your-data': '/profile',
+  '/orders': '/profile',
+  '/subscription': '/profile',
+  '/subscription/done': '/profile',
 };
 
 const isOn = (path: string, to: string) => {

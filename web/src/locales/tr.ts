@@ -2378,5 +2378,15 @@ export const tr = {
     "readInEnglish": "İngilizce oku",
     "print": "Yazdırma penceresinde \"PDF olarak kaydet\"i seçin",
     "readTime": "Seviye {l} · {n} dk. okuma"
+  },
+  "sessions": {
+    "endOthers": "Diğer tüm oturumları sonlandır",
+    "title": "Oturum açılan cihazlar",
+    "thisDevice": "Bu cihaz",
+    "endSession": "Oturumu sonlandır",
+    "lastActive": "Son aktif: {when}",
+    "ended": "Oturum sona erdi",
+    "endedAll": "Diğer tüm oturumlar sona erdi",
+    "kicker": "OTURUMLAR"
   }
 };

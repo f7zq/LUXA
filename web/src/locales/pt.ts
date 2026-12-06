@@ -2378,5 +2378,15 @@ export const pt = {
     "copied": "Link da história copiado",
     "readInEnglish": "Leia em inglês",
     "print": "Escolha \"Salvar como PDF\" na janela de impressão"
+  },
+  "sessions": {
+    "thisDevice": "Este dispositivo",
+    "endSession": "Encerrar sessão",
+    "endOthers": "Encerrar todas as outras sessões",
+    "title": "Dispositivos conectados",
+    "endedAll": "Todas as outras sessões terminaram",
+    "lastActive": "Última atividade: {quando}",
+    "kicker": "SESSÕES",
+    "ended": "Sessão encerrada"
   }
 };

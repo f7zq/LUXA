@@ -2378,5 +2378,15 @@ export const de = {
     "wordsTitle": "Worte in der Geschichte",
     "readInEnglish": "Lesen Sie auf Englisch",
     "listen": "Hören Sie die Geschichte"
+  },
+  "sessions": {
+    "title": "Angemeldete Geräte",
+    "endSession": "Sitzung beenden",
+    "endOthers": "Beenden Sie alle anderen Sitzungen",
+    "thisDevice": "Dieses Gerät",
+    "ended": "Sitzung beendet",
+    "kicker": "SITZUNGEN",
+    "endedAll": "Alle anderen Sitzungen endeten",
+    "lastActive": "Zuletzt aktiv: {wann}"
   }
 };
