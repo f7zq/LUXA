@@ -4,6 +4,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
+import { useStore } from '../store';
 
 /* 58 · 59 — /flashcards. البطاقة والكلمة، المعنى والمثال، وحالة المجموعة، وزرارين.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -19,7 +20,11 @@ export function Flashcards() {
   const f = t.flashcards;
   const [i, setI] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
-  const card = CARDS[i % CARDS.length];
+  const { s } = useStore();
+  /* Saved and learned words join the deck, so a word kept on the lesson or dictionary screen comes back here. */
+  const own = [...s.wordsSaved, ...s.wordsLearned].map((w) => ({ word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en, example: '' }));
+  const cards = [...own.filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k), ...CARDS];
+  const card = cards[i % cards.length];
 
   const say = (text: string) => {
     setToast(text);
@@ -39,7 +44,7 @@ export function Flashcards() {
   return (
     <Shell path="/flashcards">
       <div className="flex flex-col gap-3">
-        <TrainHead title={f.title} kicker={f.kicker} index={i + 5} total={20} />
+        <TrainHead title={f.title} kicker={f.kicker} index={i + 1} total={cards.length} />
 
         <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={() => speak(card.word)} playLabel={f.title} />
 
@@ -56,9 +61,11 @@ export function Flashcards() {
             </button>
           </div>
           <p className="m-0 mt-1 text-[11.5px] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>
-          <p className="m-0 mt-1.5 text-[10.5px] leading-[1.8] text-ink3" dir="ltr">
-            {card.example}
-          </p>
+          {card.example ? (
+            <p className="m-0 mt-1.5 text-[10.5px] leading-[1.8] text-ink3" dir="ltr">
+              {card.example}
+            </p>
+          ) : null}
         </section>
 
         <RowsCard title={f.collection} kicker={lang === 'ar' ? 'ادوات الربط · 20 بطاقة' : 'Linking words · 20 cards'} rows={f.rows} />

@@ -5,6 +5,7 @@ import { Brand } from './Brand';
 import { UserAvatar } from './UserAvatar';
 import { useI18n } from '../i18n';
 import { NotifyHost } from './NotifyHost';
+import { useStore } from '../store';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -14,7 +15,9 @@ const ICONS: Record<string, IconName> = {
   '/': 'home',
   '/learn': 'book',
   '/learn/train': 'pencil',
+  '/practice': 'pencil',
   '/points': 'star',
+  '/profile/achievements': 'star',
   '/communities': 'users',
   '/games': 'gamepad',
   '/messages': 'message',
@@ -25,6 +28,12 @@ const ICONS: Record<string, IconName> = {
 };
 
 const icon = (to: string): IconName => ICONS[to] ?? 'home';
+
+/* The nav list carries the mockup's own targets. Two of them name screens the approved set does not have:
+   training lives on /practice and points live on the achievements screen, so the tab opens the screen that
+   holds the thing it promises instead of landing on a page that is not there. */
+const TARGET: Record<string, string> = { '/learn/train': '/practice', '/points': '/profile/achievements' };
+const target = (to: string): string => TARGET[to] ?? to;
 /* Screens that live under a tab without sharing its route still light that tab up. */
 const SECTION: Record<string, string> = {
   '/lesson': '/learn',
@@ -57,6 +66,8 @@ const isOn = (path: string, to: string) => {
 
 export function TopBar({ wide = false }: { wide?: boolean }) {
   const { t } = useI18n();
+  const { s } = useStore();
+  const unread = t.notifications.items.filter((n) => n.unread && !s.notifRead.includes(n.id)).length;
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div
@@ -81,9 +92,14 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
         <Link
           to="/notifications"
           aria-label={t.app.notifications}
-          className="order-3 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
+          className="order-3 relative grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
         >
           <Icon name="bell" size={17} />
+          {unread ? (
+            <span className="absolute -top-0.5 end-0 grid h-[15px] min-w-[15px] place-items-center rounded-full bg-gold px-[3px] font-en text-[9px] font-bold text-goldInk">
+              {unread}
+            </span>
+          ) : null}
         </Link>
         <Link
           to="/search"
@@ -116,7 +132,7 @@ export function TabBar({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
   /* The five tabs are the first five items of the same list the sidebar draws, so both bars carry the same
      icons in the same order; everything else sits behind More with those same icons. */
-  const rest = t.nav.groups.flatMap((g) => g.items).filter((it) => !t.nav.tabs.some((tab) => tab.to === it.to));
+  const rest = t.nav.groups.flatMap((g) => g.items).filter((it) => !t.nav.tabs.some((tab) => target(tab.to) === target(it.to)));
 
   return (
     <>
@@ -125,11 +141,11 @@ export function TabBar({ path }: { path: string }) {
           <button type="button" aria-label={t.nav.more} onClick={() => setOpen(false)} className="absolute inset-0 bg-scrim/60" />
           <div className="absolute inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] rounded-t-2xl border-t border-line bg-bg p-2 pb-3">
             {rest.map((it) => {
-              const on = isOn(path, it.to);
+              const on = isOn(path, target(it.to));
               return (
                 <Link
                   key={it.to}
-                  to={it.to}
+                  to={target(it.to)}
                   onClick={() => setOpen(false)}
                   aria-current={on ? 'page' : undefined}
                   className={
@@ -151,11 +167,11 @@ export function TabBar({ path }: { path: string }) {
         aria-label={t.nav.aria}
       >
         {t.nav.tabs.map((tab) => {
-          const on = isOn(path, tab.to);
+          const on = isOn(path, target(tab.to));
           return (
             <Link
               key={tab.to}
-              to={tab.to}
+              to={target(tab.to)}
               aria-current={on ? 'page' : undefined}
               className={'relative flex flex-col items-center gap-1 pt-0.5 text-[10px] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
             >
@@ -202,11 +218,11 @@ export function SideNav({ path }: { path: string }) {
           <div key={g.title} className="flex flex-col gap-1">
             <span className="px-3 pb-1 text-[11px] text-ink3">{g.title}</span>
             {g.items.map((it) => {
-              const on = isOn(path, it.to);
+              const on = isOn(path, target(it.to));
               return (
                 <Link
                   key={it.to}
-                  to={it.to}
+                  to={target(it.to)}
                   aria-current={on ? 'page' : undefined}
                   className={
                     'flex h-11 items-center gap-3 rounded-md border px-3.5 text-base2 font-semibold [&_svg]:h-5 [&_svg]:w-5 ' +

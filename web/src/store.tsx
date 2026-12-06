@@ -1,0 +1,292 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+
+/* Shared client-side state for the whole build. There is no server: everything a screen changes lands here,
+   every other screen reads it back, and the whole thing is kept in this browser so a reload does not lose it.
+   Sample content (names, posts, conversations, notifications) stays in the dictionary and is never copied in
+   here, so switching language re-reads it in the new language; only what the reader does is stored. */
+
+const KEY = 'luxa.store.v1';
+
+export type Plan = 'free' | 'plus';
+
+/** A word the reader met, kept with its meaning so every screen can show it again without asking a server. */
+export type Word = { word: string; phonetic: string; ar: string; en: string };
+
+export type OwnPost = { id: string; body: string; at: string; likes: number; comments: number; liked: boolean; saved: boolean };
+export type SentMessage = { conv: string; id: string; text: string; at: string; quote?: { name: string; text: string } | null };
+export type Convo = { id: string; name: string; initials: string };
+
+/** A line the reader posted for the community to answer, and the two kinds of answer it collects. */
+export type Feedback = { id: string; author: string; initials: string; text: string; at: string };
+export type Story = { id: string; author: string; initials: string; body: string; note: string; at: string };
+
+export type Order = { id: string; term: string; total: string; amount: number; at: string; status: 'review' | 'paid' | 'canceled' };
+
+export type State = {
+  profile: { name: string; username: string; email: string; bio: string };
+  points: number;
+  streak: number;
+  lastDay: string;
+  wordsLearned: Word[];
+  wordsSkipped: Word[];
+  wordsSaved: Word[];
+  lessonsDone: string[];
+  posts: OwnPost[];
+  liked: Record<string, boolean>;
+  saved: Record<string, boolean>;
+  comments: Record<string, number>;
+  sent: SentMessage[];
+  convos: Convo[];
+  readConvs: Record<string, boolean>;
+  notifRead: string[];
+  quiet: boolean;
+  reminder: string;
+  plan: Plan;
+  planTerm: string | null;
+  planSince: string | null;
+  orders: Order[];
+  joined: string[];
+  clubs: string[];
+  answers: Record<string, string>;
+  recentSearches: string[];
+  stories: Story[];
+  feedback: Record<string, { good: Feedback[]; fix: Feedback[] }>;
+  claps: Record<string, boolean>;
+};
+
+const EMPTY: State = {
+  profile: { name: '', username: '', email: '', bio: '' },
+  points: 0,
+  streak: 0,
+  lastDay: '',
+  wordsLearned: [],
+  wordsSkipped: [],
+  wordsSaved: [],
+  lessonsDone: [],
+  posts: [],
+  liked: {},
+  saved: {},
+  comments: {},
+  sent: [],
+  convos: [],
+  readConvs: {},
+  notifRead: [],
+  quiet: true,
+  reminder: '20:00',
+  plan: 'free',
+  planTerm: null,
+  planSince: null,
+  orders: [],
+  joined: [],
+  clubs: [],
+  answers: {},
+  recentSearches: [],
+  stories: [],
+  feedback: {},
+  claps: {},
+};
+
+/* A local calendar day, so a streak follows the reader's own midnight and not UTC's. */
+export function dayKey(d = new Date()): string {
+  const m = `${d.getMonth() + 1}`.padStart(2, '0');
+  const day = `${d.getDate()}`.padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+function yesterdayKey(): string {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return dayKey(d);
+}
+
+function read(): State {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return EMPTY;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null) return EMPTY;
+    const stored = parsed as Partial<State>;
+    return {
+      ...EMPTY,
+      ...stored,
+      profile: { ...EMPTY.profile, ...(stored.profile ?? {}) },
+    };
+  } catch {
+    return EMPTY;
+  }
+}
+
+function uid(prefix: string): string {
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+export type Store = {
+  s: State;
+  /** Marks today as an active day: the streak grows once a day and starts again after a gap. */
+  touch: () => void;
+  addPoints: (n: number) => void;
+  learnWord: (w: Word) => void;
+  skipWord: (w: Word) => void;
+  toggleSavedWord: (w: Word) => void;
+  completeLesson: (id: string) => void;
+  publish: (body: string) => void;
+  toggleLike: (key: string) => void;
+  toggleSave: (key: string) => void;
+  addComment: (key: string) => void;
+  send: (conv: string, text: string, quote?: { name: string; text: string } | null) => void;
+  addConvo: (name: string) => Convo;
+  readConv: (conv: string) => void;
+  readNotifs: (ids: string[]) => void;
+  setQuiet: (on: boolean) => void;
+  setReminder: (slot: string) => void;
+  choosePlan: (term: string, total: string, amount: number) => Order;
+  setOrderStatus: (id: string, status: Order['status']) => void;
+  cancelPlus: () => void;
+  toggleJoin: (community: string) => void;
+  toggleClub: (club: string) => void;
+  setAnswer: (key: string, value: string) => void;
+  rememberSearch: (q: string) => void;
+  forgetSearches: () => void;
+  postStory: (body: string, author: string, initials: string) => Story;
+  addFeedback: (story: string, kind: 'good' | 'fix', text: string, author: string, initials: string) => void;
+  toggleClap: (story: string) => void;
+  setProfile: (patch: Partial<State['profile']>) => void;
+  resetAll: () => void;
+};
+
+const StoreContext = createContext<Store | null>(null);
+
+export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const [s, setS] = useState<State>(read);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch {
+      /* storage can be blocked; the session still works */
+    }
+  }, [s]);
+
+  const patch = useCallback((fn: (prev: State) => State) => setS(fn), []);
+
+  const touch = useCallback(
+    () =>
+      patch((prev) => {
+        const today = dayKey();
+        if (prev.lastDay === today) return prev;
+        return { ...prev, lastDay: today, streak: prev.lastDay === yesterdayKey() ? prev.streak + 1 : 1 };
+      }),
+    [patch],
+  );
+
+  const value = useMemo<Store>(() => {
+    const addPoints = (n: number) => patch((p) => ({ ...p, points: Math.max(0, p.points + n) }));
+
+    return {
+      s,
+      touch,
+      addPoints,
+      learnWord: (w) =>
+        patch((p) =>
+          p.wordsLearned.some((x) => x.word === w.word)
+            ? p
+            : { ...p, wordsLearned: [w, ...p.wordsLearned], wordsSkipped: p.wordsSkipped.filter((x) => x.word !== w.word) },
+        ),
+      skipWord: (w) =>
+        patch((p) =>
+          p.wordsSkipped.some((x) => x.word === w.word)
+            ? p
+            : { ...p, wordsSkipped: [w, ...p.wordsSkipped], wordsLearned: p.wordsLearned.filter((x) => x.word !== w.word) },
+        ),
+      toggleSavedWord: (w) =>
+        patch((p) => ({
+          ...p,
+          wordsSaved: p.wordsSaved.some((x) => x.word === w.word)
+            ? p.wordsSaved.filter((x) => x.word !== w.word)
+            : [w, ...p.wordsSaved],
+        })),
+      completeLesson: (id) =>
+        patch((p) => (p.lessonsDone.includes(id) ? p : { ...p, lessonsDone: [id, ...p.lessonsDone] })),
+      publish: (body) =>
+        patch((p) => ({
+          ...p,
+          posts: [{ id: uid('post'), body, at: new Date().toISOString(), likes: 0, comments: 0, liked: false, saved: false }, ...p.posts],
+        })),
+      toggleLike: (key) => patch((p) => ({ ...p, liked: { ...p.liked, [key]: !p.liked[key] } })),
+      toggleSave: (key) => patch((p) => ({ ...p, saved: { ...p.saved, [key]: !p.saved[key] } })),
+      addComment: (key) => patch((p) => ({ ...p, comments: { ...p.comments, [key]: (p.comments[key] ?? 0) + 1 } })),
+      send: (conv, text, quote = null) =>
+        patch((p) => ({ ...p, sent: [...p.sent, { conv, id: uid('msg'), text, at: new Date().toISOString(), quote }] })),
+      addConvo: (name) => {
+        const convo: Convo = { id: uid('convo'), name, initials: name.trim().slice(0, 1) || '؟' };
+        patch((p) => ({ ...p, convos: [convo, ...p.convos] }));
+        return convo;
+      },
+      readConv: (conv) => patch((p) => ({ ...p, readConvs: { ...p.readConvs, [conv]: true } })),
+      readNotifs: (ids) => patch((p) => ({ ...p, notifRead: Array.from(new Set([...p.notifRead, ...ids])) })),
+      setQuiet: (on) => patch((p) => ({ ...p, quiet: on })),
+      setReminder: (slot) => patch((p) => ({ ...p, reminder: slot })),
+      /* A transfer is a request until it is reviewed, so the order starts as review and the plan only turns on
+         when that review says paid. Nothing here pretends the money arrived. */
+      choosePlan: (term, total, amount) => {
+        const order: Order = {
+          id: `LX-${new Date().getFullYear() % 100}${`${new Date().getMonth() + 1}`.padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`,
+          term,
+          total,
+          amount,
+          at: new Date().toISOString(),
+          status: 'review',
+        };
+        patch((p) => ({ ...p, orders: [order, ...p.orders] }));
+        return order;
+      },
+      setOrderStatus: (id, status) =>
+        patch((p) => ({
+          ...p,
+          orders: p.orders.map((o) => (o.id === id ? { ...o, status } : o)),
+          ...(status === 'paid' ? { plan: 'plus' as Plan, planTerm: p.orders.find((o) => o.id === id)?.term ?? null, planSince: new Date().toISOString() } : {}),
+        })),
+      cancelPlus: () => patch((p) => ({ ...p, plan: 'free', planTerm: null, planSince: null })),
+      toggleJoin: (community) =>
+        patch((p) => ({
+          ...p,
+          joined: p.joined.includes(community) ? p.joined.filter((c) => c !== community) : [community, ...p.joined],
+        })),
+      toggleClub: (club) =>
+        patch((p) => ({ ...p, clubs: p.clubs.includes(club) ? p.clubs.filter((c) => c !== club) : [club, ...p.clubs] })),
+      setAnswer: (key, val) => patch((p) => ({ ...p, answers: { ...p.answers, [key]: val } })),
+      rememberSearch: (q) =>
+        patch((p) => {
+          const term = q.trim();
+          if (!term) return p;
+          return { ...p, recentSearches: [term, ...p.recentSearches.filter((x) => x !== term)].slice(0, 6) };
+        }),
+      forgetSearches: () => patch((p) => ({ ...p, recentSearches: [] })),
+      postStory: (body, author, initials) => {
+        const story: Story = { id: uid('story'), author, initials, body, note: '', at: new Date().toISOString() };
+        patch((p) => ({ ...p, stories: [story, ...p.stories] }));
+        return story;
+      },
+      addFeedback: (story, kind, text, author, initials) =>
+        patch((p) => {
+          const entry: Feedback = { id: uid('fb'), author, initials, text, at: new Date().toISOString() };
+          const current = p.feedback[story] ?? { good: [], fix: [] };
+          return { ...p, feedback: { ...p.feedback, [story]: { ...current, [kind]: [entry, ...current[kind]] } } };
+        }),
+      toggleClap: (story) => patch((p) => ({ ...p, claps: { ...p.claps, [story]: !p.claps[story] } })),
+      setProfile: (fields) => patch((p) => ({ ...p, profile: { ...p.profile, ...fields } })),
+      resetAll: () => setS(EMPTY),
+    };
+  }, [s, patch, touch]);
+
+  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+}
+
+export function useStore(): Store {
+  const value = useContext(StoreContext);
+  if (!value) throw new Error('useStore outside StoreProvider');
+  return value;
+}
+
+/** The points a screen shows for a finished piece of work, in one place so every screen agrees. */
+export const REWARD = { word: 10, practice: 5, game: 20, lesson: 15, assessment: 25 };

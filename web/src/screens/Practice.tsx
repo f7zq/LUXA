@@ -1,6 +1,7 @@
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 62 · 63 — /practice. مركز التدريب: تبويبات المسارات، اقتراح اليوم، الكلمات المحتاجة مراجعة،
    المهارة الناقصة، وتحديات إضافية على الشاشة الكبيرة. الكلمات والنِسب بيانات في الملف، مش في القاموس. */
@@ -15,6 +16,12 @@ export function Practice() {
   const { t } = useI18n();
   const p = t.practice;
   const nav = useNavigate();
+  const loc = useLocation();
+  const { s } = useStore();
+  /* The word the reader just finished on the lesson screen is the one this screen opens on. */
+  const arrived = (loc.state as { word?: string } | null)?.word ?? '';
+  const mine = [...s.wordsLearned, ...s.wordsSkipped].filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
+  const rows = [...mine.map((w) => ({ id: 'mine-' + w.word, word: w.word, pct: '' })), ...WORDS];
 
   return (
     <Shell path="/practice">
@@ -84,8 +91,14 @@ export function Practice() {
           <section className="order-2 rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:order-3">
             <h2 className="m-0 text-[12px] font-bold text-ink">{p.words.title}</h2>
             <ul className="m-0 mt-1 flex list-none flex-col p-0">
-              {WORDS.map((w) => (
-                <li key={w.id} className="flex items-center justify-between gap-3 py-2">
+              {rows.map((w) => (
+                <li
+                  key={w.id}
+                  className={
+                    'flex items-center justify-between gap-3 rounded-[8px] py-2 ' +
+                    (w.word === arrived ? 'bg-gold/[0.08] px-2' : '')
+                  }
+                >
                   <b className="text-[12px] font-bold text-ink" dir="ltr">
                     {w.word}
                   </b>

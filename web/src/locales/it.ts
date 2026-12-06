@@ -1459,7 +1459,15 @@ export const it = {
         "ح",
         "س"
       ],
-      "week": "Questa settimana"
+      "week": "Questa settimana",
+      "units": {
+        "few": "giorni di fila",
+        "one": "giorno di fila",
+        "many": "giorni di fila",
+        "other": "giorni di fila",
+        "two": "giorni di fila",
+        "zero": "giorni di fila"
+      }
     },
     "eyebrow": "IL TUO PERCORSO DI 90 GIORNI",
     "stats": [
@@ -2524,7 +2532,9 @@ export const it = {
     "results_many": "{n} risultati",
     "results_other": "{n} risultati",
     "results_one": "{n} risultato",
-    "results_zero": "0 risultati"
+    "results_zero": "0 risultati",
+    "clearRecent": "Chiaro",
+    "recent": "Hai cercato"
   },
   "communityHub": {
     "tab_clubs": "Club",
@@ -2566,7 +2576,29 @@ export const it = {
     "ideasSub": "Scrivi il tuo suggerimento in una o due righe",
     "club3sub": "Una sessione ogni giorno con una nuova parola",
     "ideasPlaceholder": "Il tuo suggerimento...",
-    "thanks": "Abbiamo ricevuto il tuo suggerimento."
+    "thanks": "Abbiamo ricevuto il tuo suggerimento.",
+    "tab_fix": "Correggimi",
+    "feed": {
+      "badge": "Nuovo",
+      "post": "Inviare",
+      "claps": "Incoraggiare",
+      "empty": "Niente qui ancora. Sii il primo.",
+      "fix": "Ciò che deve essere risolto",
+      "good": "Ciò che era buono",
+      "posted": "Pubblicato. Il feedback arriva qui.",
+      "counter": "{n} caratteri",
+      "send": "Inviare",
+      "you": "Voi",
+      "goodShort": "Bene",
+      "sub": "Scrivi una frase in inglese e la comunità dice cosa c'era di buono e cosa deve essere corretto.",
+      "goodPh": "Cosa ti è piaciuto?",
+      "placeholder": "Scrivi la tua frase in inglese...",
+      "title": "Pubblica una riga, ascolta cosa pensa la gente",
+      "emptyFix": "Nessuna correzione ancora.",
+      "emptyGood": "Nessuna lode ancora.",
+      "fixPh": "Cosa deve essere riparato?",
+      "fixShort": "correzioni"
+    }
   },
   "lessonWord": {
     "title": "Lezione",

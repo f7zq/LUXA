@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
 import { useI18n } from '../i18n';
+import { useStore, REWARD } from '../store';
 
 /* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
    والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
@@ -70,7 +71,9 @@ export function LessonWord() {
   const nav = useNavigate();
   const [i, setI] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
+  const { learnWord, skipWord, addPoints, touch } = useStore();
   const w = WORDS[i % WORDS.length];
+  const rec = { word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en };
   const ahead = AHEAD.filter((a) => a.word !== w.word);
   const unit = lang === 'ar' ? UNIT.ar : UNIT.en;
 
@@ -85,9 +88,20 @@ export function LessonWord() {
   };
 
   const skip = () => {
+    skipWord(rec);
+    touch();
     setI((v) => v + 1);
     setToast(l.skippedToast);
     window.setTimeout(() => setToast(null), 2000);
+  };
+
+  /* The next step carries the word with it, so the practice screen opens on the word just learned and the
+     reader's points and streak move once, here. */
+  const next = () => {
+    learnWord(rec);
+    addPoints(REWARD.word);
+    touch();
+    nav('/practice', { state: { word: w.word } });
   };
 
   const aheadCard = (
@@ -195,7 +209,7 @@ export function LessonWord() {
             <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
               <button
                 type="button"
-                onClick={() => nav('/practice')}
+                onClick={next}
                 className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
               >
                 {l.next}

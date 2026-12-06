@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 54 · 55 — /orders. كل طلب بحالته ورقمه. البحث بيرشّح بالرقم فعلًا، والإلغاء بيغيّر الحالة.
    الأرقام والتواريخ بيانات، مش نصوص مترجمة. */
@@ -11,7 +12,7 @@ const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 
 type Status = 'review' | 'active' | 'rejected' | 'canceled';
-type Order = { id: string; plan: 'perYear' | 'perTwoMonths'; amount: number; sent: string; status: Status; endsAt?: string; reason?: boolean };
+type Order = { id: string; plan: string; amount: number; sent: string; status: Status; endsAt?: string; reason?: boolean };
 
 const SEED: Order[] = [
   { id: 'LX-2401-8842', plan: 'perYear', amount: 1200, sent: '2026-12-06T12:22:00', status: 'review' },
@@ -24,6 +25,16 @@ export function Orders() {
   const d = t.orders;
   const go = useNavigate();
   const [orders, setOrders] = useState(SEED);
+  const { s, setOrderStatus } = useStore();
+  /* A request made on the subscription screen is the first row here, with the state the review leaves it in. */
+  const mine: Order[] = s.orders.map((o) => ({
+    id: o.id,
+    plan: o.term,
+    amount: o.amount,
+    sent: o.at,
+    status: o.status === 'paid' ? 'active' : o.status === 'canceled' ? 'canceled' : 'review',
+  }));
+  const all = [...mine, ...orders];
   const [q, setQ] = useState('');
   const [toast, setToast] = useState('');
   const say = (text: string) => {
@@ -43,9 +54,10 @@ export function Orders() {
   };
 
   const term = q.trim().toLowerCase();
-  const shown = orders.filter((o) => o.id.toLowerCase().includes(term));
+  const shown = all.filter((o) => o.id.toLowerCase().includes(term));
 
   const cancel = (id: string) => {
+    if (s.orders.some((o) => o.id === id)) setOrderStatus(id, 'canceled');
     setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status: 'canceled' } : o)));
     say(d.canceledToast);
   };
@@ -88,7 +100,7 @@ export function Orders() {
                 {statusText[o.status]}
               </span>
               <div className="min-w-0 flex-1 text-end">
-                <b className="block text-[12.5px] font-bold text-ink">{t.subscription[o.plan]}</b>
+                <b className="block text-[12.5px] font-bold text-ink">{(t.subscription as Record<string, string>)[o.plan] ?? o.plan}</b>
                 <span dir="ltr" className="mt-0.5 block text-[10px] text-ink3">
                   {fill(d.sentLabel, { date: when(o.sent) })} · {o.id}
                 </span>

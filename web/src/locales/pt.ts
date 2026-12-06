@@ -1459,7 +1459,15 @@ export const pt = {
         "ح",
         "sim"
       ],
-      "label": "5 dias seguidos"
+      "label": "5 dias seguidos",
+      "units": {
+        "zero": "dias seguidos",
+        "many": "dias seguidos",
+        "two": "dias seguidos",
+        "one": "dia seguido",
+        "other": "dias seguidos",
+        "few": "dias seguidos"
+      }
     },
     "eyebrow": "SEU CAMINHO DE 90 DIAS",
     "stats": [
@@ -2524,7 +2532,9 @@ export const pt = {
     "results_other": "{n} resultados",
     "results_few": "{n} resultados",
     "results_zero": "0 resultados",
-    "results_one": "{n} resultado"
+    "results_one": "{n} resultado",
+    "clearRecent": "Claro",
+    "recent": "Você procurou por"
   },
   "communityHub": {
     "tab_ideas": "Ideias",
@@ -2566,7 +2576,29 @@ export const pt = {
     "thanks": "Recebemos sua sugestão.",
     "ideasSub": "Escreva sua sugestão em uma ou duas linhas",
     "club3sub": "Uma sessão todos os dias com uma palavra nova",
-    "club2sub": "Um workshop de palestras todas as quintas-feiras"
+    "club2sub": "Um workshop de palestras todas as quintas-feiras",
+    "tab_fix": "Corrija-me",
+    "feed": {
+      "badge": "Novo",
+      "post": "Publicar",
+      "title": "Poste uma linha, ouça o que as pessoas pensam",
+      "placeholder": "Escreva sua frase em inglês...",
+      "good": "O que foi bom",
+      "empty": "Nada aqui ainda. Seja o primeiro.",
+      "claps": "Incentivar",
+      "fix": "O que precisa ser consertado",
+      "posted": "Postado. O feedback chega aqui.",
+      "counter": "{n} caracteres",
+      "you": "Você",
+      "send": "Enviar",
+      "goodShort": "bom",
+      "goodPh": "O que você gostou nisso?",
+      "fixShort": "correções",
+      "fixPh": "O que precisa ser consertado?",
+      "emptyFix": "Nenhuma correção ainda.",
+      "emptyGood": "Nenhum elogio ainda.",
+      "sub": "Escreva uma frase em inglês e a comunidade dirá o que ela tem de bom e o que precisa ser corrigido."
+    }
   },
   "lessonWord": {
     "title": "Lição",

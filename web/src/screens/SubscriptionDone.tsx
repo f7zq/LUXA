@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 52 · 53 — /subscription/done. تأكيد إن الطلب وصل، ورقم الطلب اللي بيتابع بيه الحالة. */
 
@@ -12,9 +13,11 @@ export function SubscriptionDone() {
   const { t } = useI18n();
   const d = t.subscriptionDone;
 
+  const { s } = useStore();
+  const order = s.orders[0];
   const rows = [
-    { label: d.planLabel, value: t.subscription.perYear },
-    { label: d.amountLabel, value: AMOUNT.toLocaleString('en-US') + ' ' + t.subscription.currency },
+    { label: d.planLabel, value: order?.term ?? t.subscription.perYear },
+    { label: d.amountLabel, value: order?.total ?? AMOUNT.toLocaleString('en-US') + ' ' + t.subscription.currency },
   ];
 
   return (
@@ -30,7 +33,7 @@ export function SubscriptionDone() {
           <div className="mt-1 w-full rounded-[10px] border border-line bg-surface2 px-3 py-3 text-center">
             <span className="block text-[9.5px] leading-[1.7] text-ink3">{d.orderNoLabel}</span>
             <b dir="ltr" className="mt-1 block font-mono text-[15px] font-bold tracking-[0.06em] text-ink">
-              {ORDER_ID}
+              {order?.id ?? ORDER_ID}
             </b>
           </div>
 

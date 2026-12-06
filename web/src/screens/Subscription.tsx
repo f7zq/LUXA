@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { isEgyptVisitor } from '../lib/egypt';
+import { useStore } from '../store';
 
 /* 50 · 51 — /subscription. اختيار الباقة، رقم المحفظة، وإثبات التحويل.
    الأسعار أرقام بيانات مش نصوص مترجمة. الزرار الذهبي الوحيد في الشاشة هو "أرسل الطلب". */
@@ -34,6 +35,7 @@ export function Subscription() {
   const [proof, setProof] = useState('');
   const [ref, setRef] = useState('');
   const [toast, setToast] = useState('');
+  const { choosePlan } = useStore();
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -50,6 +52,8 @@ export function Subscription() {
     }
   };
 
+  /* The request is recorded before the confirmation screen draws it: the plan, the term and the amount the
+     reader just picked are the order, and /orders picks it up from the same place. */
   const submit = () => {
     if (!egypt) {
       go('/subscription/done');
@@ -59,6 +63,8 @@ export function Subscription() {
       say(d.needProof);
       return;
     }
+    const chosen = PLANS.find((x) => x.id === plan) ?? PLANS[PLANS.length - 1];
+    choosePlan(d[chosen.months], chosen.price.toLocaleString('en-US') + ' ' + d.currency, chosen.price);
     go('/subscription/done');
   };
 

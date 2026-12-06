@@ -8,6 +8,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
+import { useStore, type OwnPost } from '../store';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -430,16 +431,20 @@ function PostMenu({ label }: { label: string }) {
 
 /* The action row every post shares: like adds and removes, save keeps its own state, share copies the post link
    the same way the options menu does, and comment opens a field under the post that adds to the count. */
-function PostActions({ like, comments, share, save, likedAtStart }: { like: number; comments: number; share?: string; save?: string; likedAtStart?: boolean }) {
+function PostActions({ id, like, comments, share, save }: { id: string; like: number; comments: number; share?: string; save?: string }) {
   const { t } = useI18n();
-  const [liked, setLiked] = useState(likedAtStart === true);
-  const [saved, setSaved] = useState(false);
+  const { s, toggleLike, toggleSave, addComment } = useStore();
+  const liked = s.liked[id] === true;
+  const saved = s.saved[id] === true;
+  const extra = s.comments[id] ?? 0;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
 
-  const addComment = () => {
+  const submitComment = () => {
     if (draft.trim().length === 0) return;
+    addComment(id);
     setDraft('');
+    setOpen(false);
   };
 
   return (
@@ -448,7 +453,7 @@ function PostActions({ like, comments, share, save, likedAtStart }: { like: numb
         <div className="flex items-center gap-[18px]">
           <button
             type="button"
-            onClick={() => setLiked((v) => !v)}
+            onClick={() => toggleLike(id)}
             aria-pressed={liked}
             aria-label={`${like} ${t.home.postActions.like}`}
             className={'inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] ' + (liked ? 'text-goldBright' : 'text-ink2')}
@@ -460,10 +465,10 @@ function PostActions({ like, comments, share, save, likedAtStart }: { like: numb
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            aria-label={`${comments} ${t.home.postActions.comment}`}
+            aria-label={`${comments + extra} ${t.home.postActions.comment}`}
             className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
           >
-            <span className="font-en text-sm2">{comments}</span>
+            <span className="font-en text-sm2">{comments + extra}</span>
             <Icon name="comment" />
           </button>
           {share ? (
@@ -480,7 +485,7 @@ function PostActions({ like, comments, share, save, likedAtStart }: { like: numb
         {save ? (
           <button
             type="button"
-            onClick={() => setSaved((v) => !v)}
+            onClick={() => toggleSave(id)}
             aria-pressed={saved}
             aria-label={save}
             className={'[&_svg]:h-[18px] [&_svg]:w-[18px] ' + (saved ? 'text-goldBright' : 'text-ink2')}
@@ -495,7 +500,7 @@ function PostActions({ like, comments, share, save, likedAtStart }: { like: numb
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') addComment();
+            if (e.key === 'Enter') submitComment();
           }}
           placeholder={t.home.postActions.writeComment}
           aria-label={t.home.postActions.writeComment}
@@ -506,19 +511,22 @@ function PostActions({ like, comments, share, save, likedAtStart }: { like: numb
   );
 }
 
-function NewPost({ text }: { text: string }) {
-  const { t } = useI18n();
+function NewPost({ post }: { post: OwnPost }) {
+  const { t, lang } = useI18n();
+  const when = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).format(new Date(post.at));
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
         <UserAvatar className="h-10 w-10 rounded-full" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{t.home.composer.you}</b>
-          <span className="text-meta text-ink3">{t.home.composer.now}</span>
+          <span className="text-meta text-ink3">
+            {t.home.composer.now} · <span dir="ltr" className="font-en">{when}</span>
+          </span>
         </div>
       </div>
-      <p className="m-0 text-body2 text-inkStrong">{text}</p>
-      <PostActions like={0} comments={0} share={t.home.posts[0].share} save={t.home.posts[0].save} />
+      <p className="m-0 whitespace-pre-wrap text-body2 text-inkStrong">{post.body}</p>
+      <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0].share} save={t.home.posts[0].save} />
     </article>
   );
 }
@@ -549,7 +557,7 @@ function PostOne() {
           </span>
         ))}
       </div>
-      <PostActions like={p.like} comments={p.comments} share={p.share} save={p.save} likedAtStart />
+      <PostActions id="post-1" like={p.like} comments={p.comments} share={p.share} save={p.save} />
     </article>
   );
 }
@@ -581,17 +589,26 @@ function PostTwo() {
       </div>
       <div className="flex items-center justify-between gap-2.5">
         <span className="text-meta text-ink3">{p.votes}</span>
-        <PostActions like={p.like} comments={p.comments} />
+        <PostActions id="post-2" like={p.like} comments={p.comments} />
       </div>
     </article>
   );
 }
 
+/* Which of the two sample posts each filter keeps. Salwa's post is the one whose story carries the متابع flag,
+   so it is what "following" means here; the poll is the community post around the reader, which is what
+   "nearby" means in a build with no location. Both filters are real: they pick different posts from the feed. */
+const FEED: Record<string, { following: boolean; nearby: boolean }> = {
+  'post-1': { following: true, nearby: false },
+  'post-2': { following: false, nearby: true },
+};
+
 export function Home() {
   const { t } = useI18n();
+  const { s, publish } = useStore();
   const reduce = useReducedMotion();
   const [story, setStory] = useState<{ index: number; mine: boolean } | null>(null);
-  const [published, setPublished] = useState<{ id: number; text: string }[]>([]);
+  const [filter, setFilter] = useState<'all' | 'following' | 'nearby'>('all');
   const [toast, setToast] = useState('');
 
   useEffect(() => {
@@ -606,12 +623,10 @@ export function Home() {
       <div className="flex flex-col gap-3.5">
         <Stories onOpen={(index, mine) => setStory({ index, mine })} />
         <WordCard />
-        <Composer
-          onPublish={(text) => setPublished((list) => [{ id: Date.now(), text }, ...list])}
-        />
+        <Composer onPublish={publish} />
         <div className="flex items-center justify-between gap-2.5">
           <span className="text-meta text-ink3">{t.home.filters.note}</span>
-          <Tabs.Root defaultValue="all">
+          <Tabs.Root value={filter} onValueChange={(v) => setFilter(v as 'all' | 'following' | 'nearby')}>
             <Tabs.List className="seg" aria-label={t.home.sortLabel}>
               <Tabs.Trigger value="all">{t.home.filters.all}</Tabs.Trigger>
               <Tabs.Trigger value="following">{t.home.filters.following}</Tabs.Trigger>
@@ -625,11 +640,11 @@ export function Home() {
           transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
           className="flex flex-col gap-3.5"
         >
-          {published.map((p) => (
-            <NewPost key={p.id} text={p.text} />
+          {s.posts.map((p) => (
+            <NewPost key={p.id} post={p} />
           ))}
-          <PostOne />
-          <PostTwo />
+          {filter === 'all' || FEED['post-1'][filter] ? <PostOne /> : null}
+          {filter === 'all' || FEED['post-2'][filter] ? <PostTwo /> : null}
         </motion.div>
       </div>
       {toast ? (

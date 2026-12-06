@@ -1460,7 +1460,15 @@ export const ko = {
         "ح",
         "س"
       ],
-      "week": "이번주"
+      "week": "이번주",
+      "units": {
+        "one": "하루 연속",
+        "few": "연속해서",
+        "other": "연속해서",
+        "two": "연속해서",
+        "zero": "연속해서",
+        "many": "연속해서"
+      }
     },
     "stats": [
       {
@@ -2524,7 +2532,9 @@ export const ko = {
     "results_few": "{n} 결과",
     "results_other": "{n} 결과",
     "results_zero": "0개의 결과",
-    "results_one": "{n} 결과"
+    "results_one": "{n} 결과",
+    "clearRecent": "분명한",
+    "recent": "검색한 내용"
   },
   "communityHub": {
     "title": "커뮤니티 허브",
@@ -2566,7 +2576,29 @@ export const ko = {
     "ideasTitle": "제안 상자",
     "ideasPlaceholder": "당신의 제안...",
     "thanks": "귀하의 제안을 받았습니다.",
-    "ideasSub": "당신의 제안을 한두 줄로 적어보세요"
+    "ideasSub": "당신의 제안을 한두 줄로 적어보세요",
+    "tab_fix": "정정해줘",
+    "feed": {
+      "post": "우편",
+      "badge": "새로운",
+      "empty": "아직 아무것도 없습니다. 첫 번째가 되십시오.",
+      "claps": "장려하다",
+      "title": "글을 게시하고 사람들의 생각을 들어보세요",
+      "placeholder": "문장을 영어로 쓰세요...",
+      "goodPh": "어떤 점이 마음에 들었나요?",
+      "send": "보내다",
+      "sub": "영어로 문장을 작성하면 커뮤니티에서 좋은 점과 고쳐야 할 점을 알려줍니다.",
+      "you": "너",
+      "goodShort": "좋은",
+      "emptyFix": "아직 수정사항이 없습니다.",
+      "fixShort": "수정",
+      "posted": "게시되었습니다. 피드백은 여기에 있습니다.",
+      "emptyGood": "아직 칭찬은 없습니다.",
+      "counter": "{n}자",
+      "good": "무엇이 좋았는가",
+      "fix": "고쳐야 할 점",
+      "fixPh": "무엇을 고쳐야 합니까?"
+    }
   },
   "lessonWord": {
     "title": "수업",

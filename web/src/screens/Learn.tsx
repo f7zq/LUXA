@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
+import { useStore } from '../store';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
    كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
@@ -47,7 +49,8 @@ function StepsSheet({ onClose }: { onClose: () => void }) {
 function WordCard({ say }: { say: (s: string) => void }) {
   const { t } = useI18n();
   const w = t.learn.word;
-  const [saved, setSaved] = useState(false);
+  const { s, toggleSavedWord } = useStore();
+  const saved = s.wordsSaved.some((x) => x.word === w.word);
   const [more, setMore] = useState(false);
 
   const speak = () => {
@@ -90,7 +93,7 @@ function WordCard({ say }: { say: (s: string) => void }) {
         <button
           type="button"
           aria-pressed={saved}
-          onClick={() => setSaved((v) => !v)}
+          onClick={() => toggleSavedWord({ word: w.word, phonetic: w.phonetic, ar: w.meaning, en: w.meaning })}
           className={
             'h-9 rounded-[9px] px-3 text-[11.5px] font-bold ' +
             (saved ? 'border border-gold/45 bg-surface2 text-goldBright' : 'bg-goldgrad text-goldInk shadow-goldBtn')
@@ -204,8 +207,18 @@ function Upcoming({ onOpen }: { onOpen: () => void }) {
 }
 
 export function Learn() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const l = t.learn;
+  const nav = useNavigate();
+  const { s } = useStore();
+  /* The streak and the numbers that come from it are the reader's own; the goal and the review count need a
+     schedule that only a server has, so they keep the approved sample value. */
+  const cat = new Intl.PluralRules(lang).select(s.streak);
+  const units = l.streak.units as Record<string, string>;
+  const streakText =
+    cat === 'one' || cat === 'two' ? (units[cat] ?? units.other) : `${new Intl.NumberFormat(lang).format(s.streak)} ${units[cat] ?? units.other}`;
+  const todayIdx = [5, 4, 3, 2, 1, 0, 6][new Date().getDay()];
+  const stats = l.stats.map((x, k) => (k === 0 ? { ...x, value: new Intl.NumberFormat(lang).format(s.streak) } : x));
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
@@ -223,7 +236,7 @@ export function Learn() {
 
         <section className="card p-3.5 lg:hidden">
           <div className="flex items-baseline justify-between">
-            <b className="text-[12.5px] font-bold text-ink">{l.streak.label}</b>
+            <b className="text-[12.5px] font-bold text-ink">{streakText}</b>
             <span className="text-[10px] text-ink3">{l.streak.week}</span>
           </div>
           <div className="mt-2.5 flex items-center justify-between gap-1">
@@ -232,7 +245,7 @@ export function Learn() {
                 key={d}
                 className={
                   'grid h-9 flex-1 place-items-center rounded-[9px] border text-[11px] font-semibold ' +
-                  (i === l.streak.gold
+                  (i === todayIdx
                     ? 'border-transparent bg-goldgrad text-goldInk'
                     : 'border-line bg-surface2 text-ink3')
                 }
@@ -244,10 +257,10 @@ export function Learn() {
         </section>
 
         <div className="hidden gap-2.5 lg:grid lg:grid-cols-3">
-          {l.stats.map((s) => (
-            <div key={s.id} className="card flex flex-col items-end gap-1 p-3">
-              <span className="text-[10.5px] text-ink3">{s.label}</span>
-              <b className="text-[19px] font-bold leading-none text-ink">{s.value}</b>
+          {stats.map((st) => (
+            <div key={st.id} className="card flex flex-col items-end gap-1 p-3">
+              <span className="text-[10.5px] text-ink3">{st.label}</span>
+              <b className="text-[19px] font-bold leading-none text-ink">{st.value}</b>
             </div>
           ))}
         </div>
@@ -268,14 +281,14 @@ export function Learn() {
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={open}
+              onClick={() => nav('/lesson/new-word')}
               className="h-10 rounded-[10px] bg-goldgrad px-4 text-[12px] font-bold text-goldInk shadow-goldBtn"
             >
               {l.lesson.start}
             </button>
             <button
               type="button"
-              onClick={open}
+              onClick={() => nav('/review')}
               className="h-10 rounded-[10px] border border-line bg-surface2 px-4 text-[12px] font-semibold text-ink"
             >
               {l.lesson.review}
@@ -288,7 +301,7 @@ export function Learn() {
         <div className="flex flex-col gap-3 lg:hidden">
           <WordCard say={say} />
           <Skills />
-          <Review onOpen={open} />
+          <Review onOpen={() => nav('/review')} />
           <Upcoming onOpen={open} />
         </div>
 
@@ -299,7 +312,7 @@ export function Learn() {
           </div>
           <div className="grid grid-cols-2 items-start gap-3">
             <Skills />
-            <Review onOpen={open} />
+            <Review onOpen={() => nav('/review')} />
           </div>
         </div>
       </div>

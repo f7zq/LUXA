@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 03 · الرسائل (390) and 16 · الرسائل (1440), 13 · المحادثة (390), 28 · المحادثة · رد (1440),
    29 · المحادثة · منتقي الإيموجي (1440).
@@ -21,10 +22,20 @@ const EMOJI = ['❤', '😂', '😮', '😢', '👍', '👌', '😍', '😀', '�
    blocking put a badge in the header, deleting takes the conversation out of the list. Nothing is saved anywhere. */
 const threadState = { muted: false, blocked: false, deleted: false, toast: '' };
 
+/* The third sample conversation is the daily reading community, so it is what the groups tab shows. */
+const GROUP_ROWS = [2];
+
+type Row = { id: string; name: string; initials: string; preview: string; time: string; unread: number; online: boolean; active: boolean; group: boolean };
+
 function Conversations() {
   const { t } = useI18n();
   const m = t.messages;
+  const { s, addConvo } = useStore();
   const [toast, setToast] = useState(threadState.toast);
+  const [q, setQ] = useState('');
+  const [tab, setTab] = useState<'all' | 'unread' | 'groups'>('all');
+  const [compose, setCompose] = useState(false);
+  const [name, setName] = useState('');
 
   useEffect(() => {
     if (!toast) return;
@@ -32,6 +43,37 @@ function Conversations() {
     const id = window.setTimeout(() => setToast(''), 2400);
     return () => window.clearTimeout(id);
   }, [toast]);
+
+  /* What the reader sent is the newest line in the list, and a conversation they opened is no longer unread. */
+  const lastOf = (id: string) => s.sent.filter((x) => x.conv === id).slice(-1)[0];
+  const rows: Row[] = [
+    ...s.convos.map((c) => ({
+      id: c.id,
+      name: c.name,
+      initials: c.initials,
+      preview: lastOf(c.id)?.text ?? '',
+      time: '',
+      unread: 0,
+      online: false,
+      active: false,
+      group: false,
+    })),
+    ...m.conversations.map((c, i) => ({
+      id: 'c' + i,
+      name: c.name,
+      initials: c.initials,
+      preview: lastOf('c' + i)?.text ?? c.preview,
+      time: c.time,
+      unread: s.readConvs['c' + i] ? 0 : c.unread,
+      online: c.online,
+      active: c.active,
+      group: GROUP_ROWS.includes(i),
+    })),
+  ];
+  const shown = rows
+    .filter((r) => !(r.id === 'c0' && threadState.deleted))
+    .filter((r) => (tab === 'unread' ? r.unread > 0 : tab === 'groups' ? r.group : true))
+    .filter((r) => (q.trim() ? r.name.includes(q.trim()) || r.preview.includes(q.trim()) : true));
 
   return (
     <section className="card flex flex-col gap-3 p-3">
@@ -42,9 +84,11 @@ function Conversations() {
         <button
           type="button"
           aria-label={m.newMessage}
+          aria-expanded={compose}
+          onClick={() => setCompose((v) => !v)}
           className="grid h-9 w-9 place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright"
         >
-          <Icon name="plus" size={16} />
+          <Icon name={compose ? 'close' : 'plus'} size={16} />
         </button>
       </div>
 
@@ -52,6 +96,8 @@ function Conversations() {
         <input
           aria-label={m.search}
           placeholder={m.search}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
           className="h-11 w-full rounded-full border border-line bg-surface3 px-4 pe-10 text-sm2 text-ink placeholder:text-ink3"
         />
         <span className="absolute inset-y-0 end-3.5 my-auto grid h-5 w-5 place-items-center text-ink3">
@@ -60,27 +106,60 @@ function Conversations() {
       </div>
 
       <div className="flex items-center gap-1 rounded-[10px] border border-line bg-surface2 p-1">
-        {[m.tabs.all, m.tabs.unread, m.tabs.groups].map((label, i) => (
+        {(['all', 'unread', 'groups'] as const).map((k) => (
           <button
-            key={label}
+            key={k}
             type="button"
+            aria-pressed={tab === k}
+            onClick={() => setTab(k)}
             className={
               'h-9 flex-1 rounded-[8px] text-sm2 font-semibold ' +
-              (i === 0 ? 'bg-goldgrad text-goldInk shadow-goldBtn' : 'text-ink2')
+              (tab === k ? 'bg-goldgrad text-goldInk shadow-goldBtn' : 'text-ink2')
             }
           >
-            {label}
+            {(m.tabs as Record<string, string>)[k]}
           </button>
         ))}
       </div>
 
+      {compose ? (
+        <div className="flex items-center gap-1.5">
+          <input
+            autoFocus
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' || !name.trim()) return;
+              addConvo(name.trim());
+              setName('');
+              setCompose(false);
+            }}
+            placeholder={m.newMessage}
+            aria-label={m.newMessage}
+            className="h-10 min-w-0 flex-1 rounded-[10px] border border-gold/45 bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+          />
+          <button
+            type="button"
+            disabled={!name.trim()}
+            onClick={() => {
+              addConvo(name.trim());
+              setName('');
+              setCompose(false);
+            }}
+            className="h-10 flex-none rounded-[10px] bg-goldgrad px-3.5 text-sm2 font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
+          >
+            {m.thread.send}
+          </button>
+        </div>
+      ) : null}
+
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
-        {m.conversations
-          .filter((c) => !(c.active && threadState.deleted))
+        {shown
           .map((c) => (
-          <li key={c.name}>
+          <li key={c.id}>
             <Link
               to="/messages/thread"
+              state={{ conv: c.id }}
               className={
                 'flex items-center gap-3 rounded-[10px] px-2 py-2.5 ' + (c.active ? 'bg-surface2' : '')
               }
@@ -97,7 +176,7 @@ function Conversations() {
                   <span className="flex-none text-[11px] text-ink3">{c.time}</span>
                 </span>
                 <span className="flex items-center justify-between gap-2">
-                  <span className="truncate text-meta text-ink3">{c.preview}</span>
+                  <span className="truncate text-meta text-ink3">{c.preview || c.name}</span>
                   {c.unread > 0 ? (
                     <span className="grid h-5 min-w-5 flex-none place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-goldInk">
                       {c.unread}
@@ -124,10 +203,50 @@ export function Messages() {
   );
 }
 
+type Bubble = {
+  mine: boolean;
+  name: string;
+  initials: string;
+  text: string;
+  time: string;
+  quote: { name: string; text: string } | null;
+  replies: number;
+  admin: boolean;
+  reactions: { emoji: string; count: number }[];
+};
+
 export function Thread({ mode = 'base' }: { mode?: Mode }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const th = t.messages.thread;
-  const [list, setList] = useState(th.messages);
+  const loc = useLocation();
+  const convId = (loc.state as { conv?: string } | null)?.conv ?? 'c0';
+  const { s, send: storeSend, readConv } = useStore();
+  /* One thread per conversation: the sample thread belongs to the first row, the rest start empty and grow
+     from what the reader sends. Opening it marks it read, which is what the badge in the list follows. */
+  const convo = s.convos.find((c) => c.id === convId);
+  const sample = convId.startsWith('c') ? t.messages.conversations[Number(convId.slice(1))] : undefined;
+  const name = convo?.name ?? sample?.name ?? th.name;
+  const initials = convo?.initials ?? sample?.initials ?? th.initials;
+  const base = (convId === 'c0' ? th.messages : []) as unknown as Bubble[];
+  const mine: Bubble[] = s.sent
+    .filter((m) => m.conv === convId)
+    .map((m) => ({
+      mine: true,
+      name: th.you,
+      initials: th.youInitial,
+      text: m.text,
+      time: new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).format(new Date(m.at)),
+      quote: m.quote ?? null,
+      replies: 0,
+      admin: false,
+      reactions: [],
+    }));
+  const list: Bubble[] = [...base, ...mine];
+
+  useEffect(() => {
+    readConv(convId);
+  }, [convId, readConv]);
+
   const [draft, setDraft] = useState('');
   const [reply, setReply] = useState<number | null>(mode === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
   const [picker, setPicker] = useState(mode === 'emoji');
@@ -192,20 +311,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const send = () => {
     const text = draft.trim();
     if (!text) return;
-    setList((prev) => [
-      ...prev,
-      {
-        mine: true,
-        name: th.you,
-        initials: th.youInitial,
-        text,
-        time: th.now,
-        quote: reply === null ? null : { name: prev[reply].name, text: prev[reply].text },
-        replies: 0,
-        admin: false,
-        reactions: [],
-      },
-    ]);
+    storeSend(convId, text, reply === null ? null : { name: list[reply].name, text: list[reply].text });
     setDraft('');
     setReply(null);
     setPicker(false);
@@ -251,12 +357,12 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
               ) : null}
             </span>
             <span className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright">
-              {th.initials}
+              {initials}
               <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
             </span>
             <div className="flex min-w-0 flex-1 flex-col items-start">
               <span className="flex items-center gap-1.5">
-                <b className="truncate text-sm2 font-bold text-ink">{th.name}</b>
+                <b className="truncate text-sm2 font-bold text-ink">{name}</b>
                 {muted ? (
                   <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[9px] font-semibold text-ink2">{th.badgeMuted}</span>
                 ) : null}

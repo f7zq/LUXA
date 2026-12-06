@@ -1460,7 +1460,15 @@ export const es = {
         "ح",
         "س"
       ],
-      "label": "5 días seguidos"
+      "label": "5 días seguidos",
+      "units": {
+        "few": "días seguidos",
+        "two": "días seguidos",
+        "many": "días seguidos",
+        "zero": "días seguidos",
+        "other": "días seguidos",
+        "one": "día seguido"
+      }
     },
     "stats": [
       {
@@ -2524,7 +2532,9 @@ export const es = {
     "results_two": "{n} resultados",
     "results_few": "{n} resultados",
     "results_zero": "0 resultados",
-    "results_one": "{n} resultado"
+    "results_one": "{n} resultado",
+    "clearRecent": "Claro",
+    "recent": "tu buscaste"
   },
   "communityHub": {
     "tab_discuss": "Discusiones",
@@ -2566,7 +2576,29 @@ export const es = {
     "club2sub": "Un taller de oratoria todos los jueves.",
     "ideasSub": "Escribe tu sugerencia en una o dos líneas.",
     "discussLine": "Ficha de debate: Jueves 8:00 pm · sala de voz",
-    "club3sub": "Una sesión cada día con una palabra nueva"
+    "club3sub": "Una sesión cada día con una palabra nueva",
+    "tab_fix": "Corrígeme",
+    "feed": {
+      "badge": "Nuevo",
+      "post": "Correo",
+      "claps": "Alentar",
+      "title": "Publica una línea, escucha lo que piensa la gente.",
+      "sub": "Escribe una oración en inglés y la comunidad dice qué tiene de bueno y qué necesita arreglarse.",
+      "placeholder": "Escribe tu frase en inglés...",
+      "send": "Enviar",
+      "emptyGood": "Aún no hay elogios.",
+      "posted": "Al corriente. Los comentarios llegan aquí.",
+      "good": "que estuvo bien",
+      "empty": "Nada aquí todavía. Sé el primero.",
+      "counter": "{n} caracteres",
+      "fixPh": "¿Qué hay que arreglar?",
+      "fix": "¿Qué necesita arreglarse?",
+      "goodShort": "bien",
+      "fixShort": "arreglos",
+      "you": "Tú",
+      "goodPh": "¿Qué te gustó de esto?",
+      "emptyFix": "Aún no hay correcciones."
+    }
   },
   "lessonWord": {
     "title": "Lección",

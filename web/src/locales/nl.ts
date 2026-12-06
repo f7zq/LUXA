@@ -1459,7 +1459,15 @@ export const nl = {
         "Ó"
       ],
       "label": "5 dagen op rij",
-      "week": "Deze week"
+      "week": "Deze week",
+      "units": {
+        "few": "dagen op rij",
+        "many": "dagen op rij",
+        "two": "dagen op rij",
+        "zero": "dagen op rij",
+        "other": "dagen op rij",
+        "one": "dag op rij"
+      }
     },
     "eyebrow": "UW 90-DAGEN PAD",
     "lesson": {
@@ -2524,7 +2532,9 @@ export const nl = {
     "results_two": "{n} resultaten",
     "results_other": "{n} resultaten",
     "results_one": "{n} resultaat",
-    "results_zero": "0 resultaten"
+    "results_zero": "0 resultaten",
+    "clearRecent": "Duidelijk",
+    "recent": "Je zocht naar"
   },
   "communityHub": {
     "tab_discuss": "Discussies",
@@ -2566,7 +2576,29 @@ export const nl = {
     "ideasTitle": "Suggestie doos",
     "ideasPlaceholder": "Jouw suggestie...",
     "thanks": "We hebben uw suggestie ontvangen.",
-    "ideasSub": "Schrijf uw suggestie in een of twee regels"
+    "ideasSub": "Schrijf uw suggestie in een of twee regels",
+    "tab_fix": "Corrigeer mij",
+    "feed": {
+      "badge": "Nieuw",
+      "post": "Na",
+      "claps": "Aanmoedigen",
+      "sub": "Schrijf een zin in het Engels en de gemeenschap zegt wat er goed aan was en wat moet worden verbeterd.",
+      "empty": "Hier nog niets. Wees de eerste.",
+      "counter": "{n} tekens",
+      "good": "Wat was goed",
+      "posted": "Geplaatst. Feedback komt hier terecht.",
+      "fix": "Wat moet worden gerepareerd",
+      "send": "Versturen",
+      "you": "Jij",
+      "goodShort": "Goed",
+      "goodPh": "Wat vond je er leuk aan?",
+      "placeholder": "Schrijf je zin in het Engels...",
+      "title": "Plaats een bericht, hoor wat mensen denken",
+      "fixPh": "Wat moet er gerepareerd worden?",
+      "fixShort": "oplossingen",
+      "emptyGood": "Nog geen lof.",
+      "emptyFix": "Nog geen correcties."
+    }
   },
   "lessonWord": {
     "title": "Les",

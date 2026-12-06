@@ -1459,7 +1459,15 @@ export const de = {
         "ح",
         "س"
       ],
-      "label": "5 Tage hintereinander"
+      "label": "5 Tage hintereinander",
+      "units": {
+        "other": "Tage hintereinander",
+        "two": "Tage hintereinander",
+        "few": "Tage hintereinander",
+        "zero": "Tage hintereinander",
+        "one": "Tag in Folge",
+        "many": "Tage hintereinander"
+      }
     },
     "eyebrow": "DEIN 90-TAGE-WEG",
     "stats": [
@@ -2524,7 +2532,9 @@ export const de = {
     "results_other": "{n} Ergebnisse",
     "results_many": "{n} Ergebnisse",
     "results_zero": "0 Ergebnisse",
-    "results_one": "{n} Ergebnis"
+    "results_one": "{n} Ergebnis",
+    "clearRecent": "Klar",
+    "recent": "Sie haben gesucht"
   },
   "communityHub": {
     "tab_stories": "Erfolgsgeschichten",
@@ -2566,7 +2576,29 @@ export const de = {
     "club3sub": "Jeden Tag eine Sitzung mit einem neuen Wort",
     "club2sub": "Jeden Donnerstag ein Vortragsworkshop",
     "ideasPlaceholder": "Dein Vorschlag...",
-    "thanks": "Wir haben Ihren Vorschlag erhalten."
+    "thanks": "Wir haben Ihren Vorschlag erhalten.",
+    "tab_fix": "Korrigiere mich",
+    "feed": {
+      "badge": "Neu",
+      "post": "Post",
+      "claps": "Ermutigen",
+      "title": "Schreiben Sie eine Zeile und hören Sie, was die Leute denken",
+      "placeholder": "Schreiben Sie Ihren Satz auf Englisch...",
+      "posted": "Gepostet. Feedback landet hier.",
+      "empty": "Hier ist noch nichts. Seien Sie der Erste.",
+      "counter": "{n} Zeichen",
+      "fixPh": "Was muss repariert werden?",
+      "fix": "Was muss repariert werden?",
+      "good": "Was war gut",
+      "send": "Schicken",
+      "goodShort": "Gut",
+      "you": "Du",
+      "fixShort": "behebt",
+      "sub": "Schreiben Sie einen Satz auf Englisch und die Community sagt, was daran gut war und was verbessert werden muss.",
+      "goodPh": "Was hat Ihnen daran gefallen?",
+      "emptyGood": "Noch kein Lob.",
+      "emptyFix": "Noch keine Korrekturen."
+    }
   },
   "lessonWord": {
     "title": "Lektion",

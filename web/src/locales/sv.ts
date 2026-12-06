@@ -1459,7 +1459,15 @@ export const sv = {
         "س"
       ],
       "week": "Denna vecka",
-      "label": "5 dagar i rad"
+      "label": "5 dagar i rad",
+      "units": {
+        "few": "dagar i rad",
+        "other": "dagar i rad",
+        "two": "dagar i rad",
+        "one": "dag i rad",
+        "zero": "dagar i rad",
+        "many": "dagar i rad"
+      }
     },
     "eyebrow": "DIN 90-DAGARS VÄG",
     "lesson": {
@@ -2524,7 +2532,9 @@ export const sv = {
     "results_few": "{n} resultat",
     "results_many": "{n} resultat",
     "results_one": "{n} resultat",
-    "results_zero": "0 resultat"
+    "results_zero": "0 resultat",
+    "clearRecent": "Rensa",
+    "recent": "Du sökte efter"
   },
   "communityHub": {
     "title": "Gemenskapsnav",
@@ -2566,7 +2576,29 @@ export const sv = {
     "club3sub": "En session varje dag med ett nytt ord",
     "ideasPlaceholder": "Ditt förslag...",
     "thanks": "Vi fick ditt förslag.",
-    "ideasTitle": "Förslagslåda"
+    "ideasTitle": "Förslagslåda",
+    "tab_fix": "Rätta mig",
+    "feed": {
+      "post": "Posta",
+      "badge": "Ny",
+      "claps": "Uppmuntra",
+      "posted": "Postat. Feedback landar här.",
+      "counter": "{n} tecken",
+      "empty": "Inget här ännu. Var den första.",
+      "good": "Vad var bra",
+      "fix": "Vad behöver fixas",
+      "send": "Skicka",
+      "you": "Du",
+      "goodShort": "bra",
+      "placeholder": "Skriv din mening på engelska...",
+      "goodPh": "Vad gillade du med den?",
+      "title": "Lägg upp en rad, hör vad folk tycker",
+      "sub": "Skriv en mening på engelska och samhället säger vad som var bra med det och vad som behöver åtgärdas.",
+      "emptyFix": "Inga korrigeringar ännu.",
+      "fixShort": "fixar",
+      "fixPh": "Vad behöver fixas?",
+      "emptyGood": "Inget beröm ännu."
+    }
   },
   "lessonWord": {
     "title": "Lektion",

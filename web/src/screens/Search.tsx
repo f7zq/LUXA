@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 26 · 89 — /search. بحث واحد على كل المحتوى: كلمات ودرس ومكتبة.
    الكتابة بترشّح فعلًا، وشرائح النوع بترشّح بالتصنيف، والعدّاد بيتحرّك معاهم. */
@@ -11,12 +13,13 @@ const fill = (s: string, v: Record<string, string | number>) =>
 
 type Kind = 'word' | 'lesson' | 'library';
 
-const RESULTS: { kind: Kind; term: string; gloss: string; sub: string; kw: string }[] = [
-  { kind: 'word', term: 'context', gloss: 'السياق', sub: 'r1', kw: 'context سياق context' },
-  { kind: 'word', term: 'content', gloss: 'المحتوى', sub: 'r2', kw: 'content محتوى context' },
-  { kind: 'lesson', term: 'كلمات في السياق', gloss: '', sub: 'r3', kw: 'context سياق كلمات lesson' },
-  { kind: 'library', term: 'إزاي نتعلم من السياق مش من الحفظ', gloss: '', sub: 'r4', kw: 'context سياق تعلم article' },
-  { kind: 'lesson', term: 'المفردات اللي بتتشابه', gloss: '', sub: 'r5', kw: 'context مفردات lesson' },
+/* Every result opens the screen that holds it, so a search is a way into the app and not a list to look at. */
+const RESULTS: { kind: Kind; term: string; gloss: string; sub: string; kw: string; to: string }[] = [
+  { kind: 'word', term: 'context', gloss: 'السياق', sub: 'r1', kw: 'context سياق context', to: '/dictionary' },
+  { kind: 'word', term: 'content', gloss: 'المحتوى', sub: 'r2', kw: 'content محتوى context', to: '/dictionary' },
+  { kind: 'lesson', term: 'كلمات في السياق', gloss: '', sub: 'r3', kw: 'context سياق كلمات lesson', to: '/lesson/new-word' },
+  { kind: 'library', term: 'إزاي نتعلم من السياق مش من الحفظ', gloss: '', sub: 'r4', kw: 'context سياق تعلم article', to: '/library/story' },
+  { kind: 'lesson', term: 'المفردات اللي بتتشابه', gloss: '', sub: 'r5', kw: 'context مفردات lesson', to: '/practice' },
 ];
 
 const KINDS: Kind[] = ['word', 'lesson', 'library'];
@@ -25,8 +28,14 @@ type K = keyof typeof import('../content/strings.en').en.searchPage;
 export function Search() {
   const { t, lang } = useI18n();
   const d = t.searchPage;
+  const { s, rememberSearch, forgetSearches } = useStore();
   const [q, setQ] = useState('context');
   const [kind, setKind] = useState<Kind | 'all'>('all');
+  const field = useRef<HTMLInputElement>(null);
+  const submit = () => {
+    rememberSearch(q);
+    field.current?.blur();
+  };
 
   const shown = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -49,16 +58,24 @@ export function Search() {
         </header>
 
         <div className="flex items-center gap-2">
-          <span className="grid min-h-10 flex-none place-items-center rounded-[9px] bg-goldgrad px-4 text-[11px] font-bold text-goldInk">
+          <button
+            type="button"
+            onClick={submit}
+            className="grid min-h-10 flex-none place-items-center rounded-[9px] bg-goldgrad px-4 text-[11px] font-bold text-goldInk"
+          >
             {d.searchBtn}
-          </span>
+          </button>
           <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[9px] border border-line bg-surface2 px-3">
             <span className="flex-none text-ink3">
               <Icon name="search" size={13} />
             </span>
             <input
+              ref={field}
               value={q}
               onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') submit();
+              }}
               placeholder={d.placeholder}
               className="min-w-0 flex-1 bg-transparent text-[11.5px] text-ink outline-none placeholder:text-ink3/70"
             />
@@ -77,8 +94,10 @@ export function Search() {
         {shown.length ? (
           <section className="card flex flex-col p-0">
             {shown.map((r, i) => (
-              <div
+              <Link
                 key={r.term}
+                to={r.to}
+                onClick={() => rememberSearch(q)}
                 className={'flex items-start gap-2.5 px-3.5 py-3 ' + (i ? 'border-t border-line' : '')}
               >
                 <span className="mt-0.5 flex-none text-ink3">
@@ -93,7 +112,7 @@ export function Search() {
                 <span className="mt-0.5 flex-none rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3">
                   {d[('kind_' + r.kind) as K]}
                 </span>
-              </div>
+              </Link>
             ))}
           </section>
         ) : (
@@ -119,6 +138,28 @@ export function Search() {
             </button>
           ))}
         </div>
+
+        {s.recentSearches.length ? (
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
+            <span className="text-[9.5px] text-ink3">{d.recent}</span>
+            {s.recentSearches.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => {
+                  setQ(r);
+                  field.current?.focus();
+                }}
+                className="min-h-8 rounded-full border border-line px-3 text-[10px] font-semibold text-ink2"
+              >
+                {r}
+              </button>
+            ))}
+            <button type="button" onClick={forgetSearches} className="text-[10px] font-semibold text-goldBright">
+              {d.clearRecent}
+            </button>
+          </div>
+        ) : null}
       </div>
     </Shell>
   );

@@ -1459,7 +1459,15 @@ export const tr = {
         "ح",
         "س"
       ],
-      "label": "5 gün üst üste"
+      "label": "5 gün üst üste",
+      "units": {
+        "two": "art arda günler",
+        "other": "art arda günler",
+        "many": "art arda günler",
+        "zero": "art arda günler",
+        "few": "art arda günler",
+        "one": "üst üste gün"
+      }
     },
     "eyebrow": "90 GÜNLÜK YOLUNUZ",
     "lesson": {
@@ -2524,7 +2532,9 @@ export const tr = {
     "results_few": "{n} sonuç",
     "results_other": "{n} sonuç",
     "results_one": "{n} sonuç",
-    "results_zero": "0 sonuç"
+    "results_zero": "0 sonuç",
+    "clearRecent": "Temizlemek",
+    "recent": "Aradığınız"
   },
   "communityHub": {
     "tab_ideas": "Fikirler",
@@ -2566,7 +2576,29 @@ export const tr = {
     "club3sub": "Her gün yeni bir kelimeyle oturum",
     "club2sub": "Her perşembe bir konuşma atölyesi",
     "ideasPlaceholder": "Öneriniz...",
-    "thanks": "Önerinizi aldık."
+    "thanks": "Önerinizi aldık.",
+    "tab_fix": "Düzelt beni",
+    "feed": {
+      "badge": "Yeni",
+      "post": "Postalamak",
+      "claps": "Cesaretlendirmek",
+      "placeholder": "Cümlenizi İngilizce yazın...",
+      "title": "Bir satır yayınlayın, insanların ne düşündüğünü dinleyin",
+      "fixPh": "Neyin düzeltilmesi gerekiyor?",
+      "empty": "Burada henüz bir şey yok. İlk olun.",
+      "posted": "Gönderildi. Geri bildirim buraya gelir.",
+      "counter": "{n} karakter",
+      "fix": "Neyin düzeltilmesi gerekiyor",
+      "good": "Ne iyiydi",
+      "you": "Sen",
+      "send": "Göndermek",
+      "goodShort": "iyi",
+      "sub": "İngilizce bir cümle yazın ve topluluk bu cümlenin neyin iyi olduğunu ve neyin düzeltilmesi gerektiğini söylesin.",
+      "goodPh": "Bu konuda neyi beğendin?",
+      "emptyGood": "Henüz övgü yok.",
+      "fixShort": "düzeltmeler",
+      "emptyFix": "Henüz düzeltme yok."
+    }
   },
   "lessonWord": {
     "title": "Ders",

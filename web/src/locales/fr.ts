@@ -1459,7 +1459,15 @@ export const fr = {
         "ح",
         "س"
       ],
-      "label": "5 jours d'affilée"
+      "label": "5 jours d'affilée",
+      "units": {
+        "zero": "jours d'affilée",
+        "one": "jour d'affilée",
+        "other": "jours d'affilée",
+        "many": "jours d'affilée",
+        "two": "jours d'affilée",
+        "few": "jours d'affilée"
+      }
     },
     "eyebrow": "VOTRE CHEMIN DE 90 JOURS",
     "lesson": {
@@ -2524,7 +2532,9 @@ export const fr = {
     "results_few": "{n} résultats",
     "results_many": "{n} résultats",
     "results_zero": "0 résultats",
-    "results_one": "{n} résultat"
+    "results_one": "{n} résultat",
+    "clearRecent": "Clair",
+    "recent": "Vous avez recherché"
   },
   "communityHub": {
     "title": "Centre communautaire",
@@ -2566,7 +2576,29 @@ export const fr = {
     "ideasSub": "Écrivez votre suggestion en une ligne ou deux",
     "memberLine": "Choisi par l'équipe communautaire au début de chaque mois",
     "thanks": "Nous avons reçu votre suggestion.",
-    "ideasPlaceholder": "Votre suggestion..."
+    "ideasPlaceholder": "Votre suggestion...",
+    "tab_fix": "Corrigez-moi",
+    "feed": {
+      "badge": "Nouveau",
+      "empty": "Rien ici encore. Soyez le premier.",
+      "post": "Poste",
+      "claps": "Encourager",
+      "sub": "Écrivez une phrase en anglais et la communauté dira ce qui était bien et ce qui doit être corrigé.",
+      "counter": "{n} caractères",
+      "posted": "Publié. Les commentaires arrivent ici.",
+      "fix": "Ce qui doit être réparé",
+      "fixPh": "Qu’est-ce qui doit être réparé ?",
+      "good": "Qu'est-ce qui était bien",
+      "goodShort": "bien",
+      "you": "Toi",
+      "send": "Envoyer",
+      "fixShort": "correctifs",
+      "goodPh": "Qu’est-ce qui vous a plu ?",
+      "title": "Postez une ligne, écoutez ce que les gens pensent",
+      "placeholder": "Écrivez votre phrase en anglais...",
+      "emptyFix": "Aucune correction pour l'instant.",
+      "emptyGood": "Pas encore d'éloges."
+    }
   },
   "lessonWord": {
     "title": "Leçon",

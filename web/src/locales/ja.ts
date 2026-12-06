@@ -1459,7 +1459,15 @@ export const ja = {
         "୨୧",
         "୨୧"
       ],
-      "label": "5日連続"
+      "label": "5日連続",
+      "units": {
+        "one": "連日",
+        "few": "連日",
+        "many": "連日",
+        "other": "連日",
+        "zero": "連日",
+        "two": "連日"
+      }
     },
     "eyebrow": "90 日間のパス",
     "stats": [
@@ -2524,7 +2532,9 @@ export const ja = {
     "results_other": "{n} 件の結果",
     "results_many": "{n} 件の結果",
     "results_zero": "0 件の結果",
-    "results_one": "{n} 件の結果"
+    "results_one": "{n} 件の結果",
+    "clearRecent": "クリア",
+    "recent": "あなたが検索したのは"
   },
   "communityHub": {
     "tab_discuss": "ディスカッション",
@@ -2566,7 +2576,29 @@ export const ja = {
     "ideasPlaceholder": "あなたの提案は...",
     "club3": "ライティングクラブ",
     "ideasTitle": "ご意見箱",
-    "thanks": "ご提案をいただきました。"
+    "thanks": "ご提案をいただきました。",
+    "feed": {
+      "badge": "新しい",
+      "sub": "英語で文章を書くと、コミュニティがその文章の何が良かったのか、何を修正する必要があるのか​​を教えてくれます。",
+      "placeholder": "英語で文章を書いてください...",
+      "title": "ラインを投稿して人々の意見を聞く",
+      "post": "役職",
+      "empty": "ここにはまだ何もありません。最初になってください。",
+      "claps": "奨励する",
+      "good": "何が良かったのか",
+      "counter": "{n} 文字",
+      "posted": "投稿しました。フィードバックはここに届きます。",
+      "send": "送信",
+      "you": "あなた",
+      "goodShort": "良い",
+      "goodPh": "何が気に入りましたか?",
+      "fixShort": "修正",
+      "emptyGood": "まだ賞賛はありません。",
+      "emptyFix": "まだ修正はありません。",
+      "fix": "修正が必要なもの",
+      "fixPh": "何を修正する必要がありますか?"
+    },
+    "tab_fix": "訂正してください"
   },
   "lessonWord": {
     "title": "レッスン",

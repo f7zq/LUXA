@@ -1459,7 +1459,15 @@ export const id = {
         "ح",
         "س"
       ],
-      "label": "5 hari berturut-turut"
+      "label": "5 hari berturut-turut",
+      "units": {
+        "many": "hari berturut-turut",
+        "two": "hari berturut-turut",
+        "one": "hari berturut-turut",
+        "other": "hari berturut-turut",
+        "zero": "hari berturut-turut",
+        "few": "hari berturut-turut"
+      }
     },
     "eyebrow": "JALAN 90 HARI ANDA",
     "stats": [
@@ -2524,7 +2532,9 @@ export const id = {
     "results_few": "{n} hasil",
     "results_two": "{n} hasil",
     "results_one": "{n} hasil",
-    "results_zero": "0 hasil"
+    "results_zero": "0 hasil",
+    "clearRecent": "Jernih",
+    "recent": "Anda mencari"
   },
   "communityHub": {
     "title": "Pusat komunitas",
@@ -2566,7 +2576,29 @@ export const id = {
     "thanks": "Kami mendapat saran Anda.",
     "clubsTitle": "Klub minat",
     "club3": "Klub menulis",
-    "club2": "Klub berbicara"
+    "club2": "Klub berbicara",
+    "tab_fix": "Perbaiki saya",
+    "feed": {
+      "badge": "Baru",
+      "post": "Pos",
+      "claps": "Mendorong",
+      "title": "Posting satu baris, dengarkan pendapat orang",
+      "placeholder": "Tuliskan kalimatmu dalam bahasa inggris...",
+      "empty": "Belum ada apa pun di sini. Jadilah yang pertama.",
+      "counter": "{n} karakter",
+      "fix": "Apa yang perlu diperbaiki",
+      "good": "Apa yang bagus",
+      "fixPh": "Apa yang perlu diperbaiki?",
+      "posted": "Diposting. Umpan balik datang ke sini.",
+      "send": "Mengirim",
+      "goodShort": "Bagus",
+      "you": "Anda",
+      "sub": "Tulis sebuah kalimat dalam bahasa Inggris dan komunitas mengatakan apa yang baik dan apa yang perlu diperbaiki.",
+      "goodPh": "Apa yang Anda sukai dari hal itu?",
+      "emptyFix": "Belum ada koreksi.",
+      "emptyGood": "Belum ada pujian.",
+      "fixShort": "perbaikan"
+    }
   },
   "lessonWord": {
     "stepsTitle": "Langkah-langkah pelajaran",

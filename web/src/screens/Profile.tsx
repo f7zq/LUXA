@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs, type ProfileTab } from './profileParts';
+import { useStore } from '../store';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
@@ -13,7 +14,7 @@ import { ProfileHeader, ProfileTabs, type ProfileTab } from './profileParts';
 type Post = { id: string; name: string; time: string; body: string; word: string; wordLabel: string; wordsChip: string; image: string | null; likes: string; comments: string; shares: string };
 
 export function Profile() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.profile;
   const nav = useNavigate();
   const [params] = useSearchParams();
@@ -23,13 +24,27 @@ export function Profile() {
     window.setTimeout(() => setToast(''), 2000);
   };
   const [tab, setTab] = useState<ProfileTab>(params.get('tab') === 'stories' ? 'stories' : 'posts');
-  const [liked, setLiked] = useState<Record<string, boolean>>({});
-  const [saved, setSaved] = useState<Record<string, boolean>>({});
   const [commentOn, setCommentOn] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [extra, setExtra] = useState<Record<string, string[]>>({});
+  const { s, toggleLike, toggleSave, addComment } = useStore();
 
-  const posts: Post[] = p.posts.map((x) => ({ ...x }));
+  /* What the reader wrote on the home screen is on their profile too: one feed, two views. */
+  const when = (iso: string) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+  const mine: Post[] = s.posts.map((x) => ({
+    id: x.id,
+    name: t.home.composer.you,
+    time: when(x.at),
+    body: x.body,
+    word: '',
+    wordLabel: '',
+    wordsChip: '',
+    image: null,
+    likes: String(x.likes),
+    comments: '0',
+    shares: '0',
+  }));
+  const posts: Post[] = [...mine, ...p.posts.map((x) => ({ ...x }))];
 
   const share = (id: string) => {
     const url = window.location.origin + '/profile#' + id;
@@ -58,9 +73,10 @@ export function Profile() {
         {tab === 'posts' ? (
           <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
             {posts.map((post) => {
-              const isLiked = liked[post.id] ?? false;
-              const isSaved = saved[post.id] ?? false;
+              const isLiked = s.liked[post.id] === true;
+              const isSaved = s.saved[post.id] === true;
               const list = extra[post.id] ?? [];
+              const commentCount = Number(post.comments) + (s.comments[post.id] ?? 0);
               return (
                 <article key={post.id} className="card flex flex-col gap-2 p-3.5">
                   <div className="flex items-center gap-2">
@@ -75,6 +91,7 @@ export function Profile() {
 
                   <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{post.body}</p>
 
+                  {post.word ? (
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-[9.5px] text-ink3">{post.wordsChip}</span>
                     <button
@@ -85,6 +102,7 @@ export function Profile() {
                       {post.word} · {post.wordLabel}
                     </button>
                   </div>
+                  ) : null}
 
                   {post.image ? <img src={post.image} alt="" className="h-36 w-full rounded-[9px] object-cover" /> : null}
 
@@ -111,6 +129,7 @@ export function Profile() {
                         onClick={() => {
                           if (!draft.trim()) return;
                           setExtra((x) => ({ ...x, [post.id]: [...(x[post.id] ?? []), draft.trim()] }));
+                          addComment(post.id);
                           setDraft('');
                           setCommentOn(null);
                         }}
@@ -125,7 +144,7 @@ export function Profile() {
                     <button
                       type="button"
                       aria-pressed={isLiked}
-                      onClick={() => setLiked((v) => ({ ...v, [post.id]: !isLiked }))}
+                      onClick={() => toggleLike(post.id)}
                       className={'flex items-center gap-1 ' + (isLiked ? 'text-goldBright' : '')}
                     >
                       <Icon name="heart" size={13} />
@@ -133,7 +152,7 @@ export function Profile() {
                     </button>
                     <button type="button" onClick={() => setCommentOn(commentOn === post.id ? null : post.id)} className="flex items-center gap-1">
                       <Icon name="comment" size={13} />
-                      {Number(post.comments) + list.length}
+                      {commentCount + list.length}
                     </button>
                     <button type="button" onClick={() => share(post.id)} className="flex items-center gap-1">
                       <Icon name="share" size={13} />
@@ -142,7 +161,10 @@ export function Profile() {
                     <button
                       type="button"
                       aria-pressed={isSaved}
-                      onClick={() => { setSaved((v) => ({ ...v, [post.id]: !isSaved })); if (!isSaved) say(p.saved); }}
+                      onClick={() => {
+                        toggleSave(post.id);
+                        if (!isSaved) say(p.saved);
+                      }}
                       className={'flex items-center gap-1 ' + (isSaved ? 'text-goldBright' : '')}
                     >
                       <Icon name="bookmark" size={13} />

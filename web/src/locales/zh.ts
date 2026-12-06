@@ -1459,7 +1459,15 @@ export const zh = {
         "Í",
         "斯"
       ],
-      "label": "连续5天"
+      "label": "连续5天",
+      "units": {
+        "many": "连续几天",
+        "few": "连续几天",
+        "zero": "连续几天",
+        "other": "连续几天",
+        "two": "连续几天",
+        "one": "连续一天"
+      }
     },
     "eyebrow": "您的 90 天路径",
     "stats": [
@@ -2524,7 +2532,9 @@ export const zh = {
     "results_other": "{n} 个结果",
     "results_two": "{n} 个结果",
     "results_few": "{n} 个结果",
-    "results_one": "{n} 个结果"
+    "results_one": "{n} 个结果",
+    "recent": "您搜索过",
+    "clearRecent": "清除"
   },
   "communityHub": {
     "tab_discuss": "讨论",
@@ -2566,7 +2576,29 @@ export const zh = {
     "club2sub": "每周四举办演讲研讨会",
     "ideasSub": "用一两行写下你的建议",
     "club3sub": "每天都有一个新单词的会话",
-    "memberLine": "由社区团队在每个月初选择"
+    "memberLine": "由社区团队在每个月初选择",
+    "feed": {
+      "badge": "新的",
+      "post": "邮政",
+      "title": "发个帖子，听听大家的想法",
+      "placeholder": "用英语写下你的句子...",
+      "claps": "鼓励",
+      "empty": "这里还什么都没有。成为第一。",
+      "posted": "已发布。反馈到达这里。",
+      "counter": "{n} 个字符",
+      "send": "发送",
+      "you": "你",
+      "goodShort": "好的",
+      "sub": "用英语写一个句子，社区就会说出它的优点和需要改进的地方。",
+      "fixShort": "修复",
+      "fix": "需要修复什么",
+      "emptyFix": "尚未更正。",
+      "emptyGood": "还没有好评。",
+      "fixPh": "需要修什么？",
+      "good": "什么是好的",
+      "goodPh": "你喜欢它什么？"
+    },
+    "tab_fix": "纠正我"
   },
   "lessonWord": {
     "title": "课",

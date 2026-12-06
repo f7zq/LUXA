@@ -1459,7 +1459,15 @@ export const pl = {
         "س"
       ],
       "label": "5 dni z rzędu",
-      "week": "W tym tygodniu"
+      "week": "W tym tygodniu",
+      "units": {
+        "zero": "dni z rzędu",
+        "one": "dzień z rzędu",
+        "two": "dni z rzędu",
+        "few": "dni z rzędu",
+        "other": "dni z rzędu",
+        "many": "dni z rzędu"
+      }
     },
     "eyebrow": "TWOJA 90-DNIOWA ŚCIEŻKA",
     "lesson": {
@@ -2524,7 +2532,9 @@ export const pl = {
     "results_two": "Wyniki: {n}",
     "results_other": "Wyniki: {n}",
     "results_one": "Wynik: {n",
-    "results_zero": "0 wyników"
+    "results_zero": "0 wyników",
+    "clearRecent": "Jasne",
+    "recent": "Szukałeś"
   },
   "communityHub": {
     "tab_ideas": "Pomysły",
@@ -2566,7 +2576,29 @@ export const pl = {
     "club3sub": "Codziennie sesja z nowym słowem",
     "ideasSub": "Napisz swoją sugestię w jednym lub dwóch wierszach",
     "ideasPlaceholder": "Twoja sugestia...",
-    "thanks": "Otrzymaliśmy Twoją sugestię."
+    "thanks": "Otrzymaliśmy Twoją sugestię.",
+    "tab_fix": "Popraw mnie",
+    "feed": {
+      "badge": "Nowy",
+      "post": "Post",
+      "claps": "Przekonywać",
+      "sub": "Napisz zdanie po angielsku, a społeczność powie, co było w nim dobrego, a co wymaga poprawy.",
+      "placeholder": "Napisz zdanie po angielsku...",
+      "title": "Opublikuj wiadomość i posłuchaj, co myślą ludzie",
+      "goodPh": "Co Ci się w tym podobało?",
+      "send": "Wysłać",
+      "fix": "Co wymaga naprawy",
+      "empty": "Jeszcze nic tu nie ma. Bądź pierwszy.",
+      "counter": "{n} znaków",
+      "good": "Co było dobre",
+      "posted": "Wysłano. Opinia trafia tutaj.",
+      "you": "Ty",
+      "goodShort": "Dobry",
+      "fixShort": "poprawki",
+      "fixPh": "Co wymaga naprawy?",
+      "emptyFix": "Nie ma jeszcze żadnych poprawek.",
+      "emptyGood": "Jeszcze nie ma pochwał."
+    }
   },
   "lessonWord": {
     "title": "Lekcja",

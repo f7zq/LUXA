@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
+import { useStore } from '../store';
 
 /* 10 · 23 — الإشعارات. كل حاجة شغالة: الضغط على إشعار بيعلّمه مقروء، «علّم الكل مقروء» بيصفّر
    العداد، تاب التفضيلات بيعرض بطاقات التفضيل، وساعات الهدوء ووقت التذكير بيتغيّروا فعلاً. */
@@ -9,10 +10,11 @@ import { Toast } from '../ui/Toast';
 export function Notifications() {
   const { t } = useI18n();
   const n = t.notifications;
-  const [items, setItems] = useState(n.items.map((x) => ({ ...x })));
+  const { s, readNotifs, setQuiet, setReminder } = useStore();
+  const items = n.items.map((x) => ({ ...x, unread: x.unread && !s.notifRead.includes(x.id) }));
   const [tab, setTab] = useState<'activity' | 'prefs'>('activity');
-  const [quiet, setQuiet] = useState(true);
-  const [reminder, setReminder] = useState('20:00');
+  const quiet = s.quiet;
+  const reminder = s.reminder;
   const [toast, setToast] = useState('');
 
   const say = (text: string) => {
@@ -34,7 +36,7 @@ export function Notifications() {
           type="button"
           aria-pressed={quiet}
           onClick={() => {
-            setQuiet((v) => !v);
+            setQuiet(!quiet);
             say(quiet ? n.quiet.offToast : n.quiet.onToast);
           }}
           className={
@@ -88,7 +90,7 @@ export function Notifications() {
             type="button"
             disabled={unread === 0}
             onClick={() => {
-              setItems((list) => list.map((i) => ({ ...i, unread: false })));
+              readNotifs(n.items.map((i) => i.id));
               say(n.markedAll);
             }}
             className={
@@ -125,7 +127,7 @@ export function Notifications() {
                   type="button"
                   onClick={() => {
                     if (!item.unread) return;
-                    setItems((list) => list.map((i) => (i.id === item.id ? { ...i, unread: false } : i)));
+                    readNotifs([item.id]);
                     say(n.markedOne);
                   }}
                   className="flex w-full items-start gap-2.5 px-3.5 py-3 text-start"
