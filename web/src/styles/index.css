@@ -159,9 +159,12 @@
   /* photograph scrims. The mobile band fades into the page; the aside fades into the form column, and its
      page-coloured edge follows the writing direction so it always sits beside the form. */
   .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.30) 0%, rgb(var(--luxa-scrim) / 0.62) 40%, rgb(var(--luxa-page)) 100%); }
-  [data-theme='light'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-page) / 0.66) 0%, rgb(var(--luxa-page) / 0.84) 45%, rgb(var(--luxa-page)) 100%); }
+  [data-theme='light'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.20) 0%, rgb(var(--luxa-scrim) / 0.04) 34%, rgb(var(--luxa-page) / 0.55) 74%, rgb(var(--luxa-page)) 100%); }
   .photo-aside { background-image: linear-gradient(90deg, rgb(var(--luxa-scrim) / 0.15) 0%, rgb(var(--luxa-scrim) / 0.35) 55%, rgb(var(--luxa-page)) 100%); }
   [dir='ltr'] .photo-aside { background-image: linear-gradient(270deg, rgb(var(--luxa-scrim) / 0.15) 0%, rgb(var(--luxa-scrim) / 0.35) 55%, rgb(var(--luxa-page)) 100%); }
+  /* the light theme keeps the photograph clean: only a scrim under the caption and a narrow edge blend */
+  [data-theme='light'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%), linear-gradient(90deg, transparent 0%, transparent 72%, rgb(var(--luxa-page) / 0.6) 88%, rgb(var(--luxa-page)) 100%); }
+  [data-theme='light'][dir='ltr'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%), linear-gradient(270deg, transparent 0%, transparent 72%, rgb(var(--luxa-page) / 0.6) 88%, rgb(var(--luxa-page)) 100%); }
 
   /* small labelled chip */
   .word-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 py-1.5 text-meta font-semibold text-goldBright; }

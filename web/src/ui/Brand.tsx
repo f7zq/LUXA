@@ -3,8 +3,19 @@ import { LogoMark } from './icons';
 import { useI18n } from '../i18n';
 
 /** The LUXA lockup: mark tile plus wordmark and the approved tagline. One link, never a button.
-    `gold` is for the signed-out screens, where the logo is the only gold mark on the page. */
-export function Brand({ size = 'md', center = false, gold = false }: { size?: 'md' | 'lg'; center?: boolean; gold?: boolean }) {
+    `gold` is for the signed-out screens, where the logo is the only gold mark on the page.
+    `overPhoto` keeps the wordmark light when the lockup sits on the photograph. */
+export function Brand({
+  size = 'md',
+  center = false,
+  gold = false,
+  overPhoto = false,
+}: {
+  size?: 'md' | 'lg';
+  center?: boolean;
+  gold?: boolean;
+  overPhoto?: boolean;
+}) {
   const { t } = useI18n();
   const tile = size === 'lg' ? 'h-12 w-12 rounded-[15px]' : 'h-10 w-10 rounded-[13px]';
   const word = size === 'lg' ? 'text-[26px]' : 'text-[22px]';
@@ -18,8 +29,12 @@ export function Brand({ size = 'md', center = false, gold = false }: { size?: 'm
         </span>
       </span>
       <span className="flex flex-col items-start gap-0.5">
-        <span className={'font-en font-bold leading-none tracking-[0.16em] text-ink ' + word}>{t.app.name}</span>
-        <span className="font-en text-[7px] leading-none tracking-[0.2em] text-ink2">{t.app.tagline}</span>
+        <span className={'font-en font-bold leading-none tracking-[0.16em] ' + (overPhoto ? 'text-photoInk ' : 'text-ink ') + word}>
+          {t.app.name}
+        </span>
+        <span className={'font-en text-[7px] leading-none tracking-[0.2em] ' + (overPhoto ? 'text-photoInk/80' : 'text-ink2')}>
+          {t.app.tagline}
+        </span>
       </span>
     </Link>
   );

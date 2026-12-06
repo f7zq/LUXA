@@ -23,7 +23,10 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[340px] flex-1 flex-col">
-          <div className="flex justify-center pb-2 pt-6 lg:pb-10 lg:pt-7">
+          <div className="flex justify-center pb-2 pt-6 lg:hidden">
+            <Brand gold overPhoto />
+          </div>
+          <div className="hidden justify-center pb-10 pt-7 lg:flex">
             <Brand gold />
           </div>
           <div className="flex flex-1 flex-col justify-start pb-2 pt-[200px] lg:justify-center lg:pt-0">{children}</div>

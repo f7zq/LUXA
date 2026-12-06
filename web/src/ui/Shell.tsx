@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
-import { app, nav, side } from '../content/strings';
+import { useI18n } from '../i18n';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -23,6 +23,7 @@ const icon = (to: string): IconName => ICONS[to] ?? 'home';
 const isOn = (path: string, to: string) => (to === '/' ? path === '/' : path === to || path.startsWith(to + '/'));
 
 export function TopBar() {
+  const { t } = useI18n();
   return (
     <header className="sticky top-0 z-40 flex h-topbar items-center gap-2.5 border-b border-line bg-bg px-3.5 lg:h-[72px] lg:px-6">
       <div className="flex-none">
@@ -34,18 +35,18 @@ export function TopBar() {
         className="flex h-[38px] min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-surface3 px-3 text-sm2 text-ink3 lg:mx-auto lg:max-w-[520px]"
       >
         <Icon name="search" size={16} />
-        <span className="truncate">{app.search}</span>
+        <span className="truncate">{t.app.search}</span>
         <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
       </Link>
 
       <Link
         to="/profile"
-        aria-label={app.account}
-        className="grid h-[38px] w-[38px] flex-none place-items-center rounded-xl border border-gold/40 bg-avatarGold font-ar text-[15px] font-semibold text-goldBright"
+        aria-label={t.app.account}
+        className="grid h-[38px] w-[38px] flex-none place-items-center rounded-xl border border-gold/40 bg-avatarGold font-ar text-[19px] font-bold leading-none text-goldBright"
       >
-        {app.avatarInitial}
+        {t.app.avatarInitial}
       </Link>
-      <Link to="/notifications" className="icon-btn flex-none lg:hidden" aria-label={app.notifications}>
+      <Link to="/notifications" className="icon-btn flex-none lg:hidden" aria-label={t.app.notifications}>
         <Icon name="bell" />
       </Link>
     </header>
@@ -67,12 +68,13 @@ export function PageHead({ title, eyebrow, aside }: { title: string; eyebrow: st
 }
 
 export function TabBar({ path }: { path: string }) {
+  const { t } = useI18n();
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 grid h-tabbar grid-cols-6 items-center border-t border-line bg-tabbar pb-[env(safe-area-inset-bottom)] lg:hidden"
-      aria-label={nav.aria}
+      aria-label={t.nav.aria}
     >
-      {nav.tabs.map((t) => {
+      {t.nav.tabs.map((t) => {
         const on = isOn(path, t.to);
         return (
           <Link
@@ -89,19 +91,20 @@ export function TabBar({ path }: { path: string }) {
       })}
       <button type="button" className="flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] text-ink3">
         <span className="grid h-[22px] place-items-center text-[20px] leading-none tracking-[2px]">•••</span>
-        <span>{nav.more}</span>
+        <span>{t.nav.more}</span>
       </button>
     </nav>
   );
 }
 
 function PlusCard() {
+  const { t } = useI18n();
   return (
     <Link to="/subscription" className="flex items-center gap-2.5 rounded-lg border border-lineWarm bg-surface px-3.5 py-3">
       <span className="grid h-[26px] w-[26px] place-items-center rounded-full border border-gold/40 text-[13px] font-bold text-goldBright">✦</span>
       <span>
-        <b className="block text-sm2">{nav.plus.title}</b>
-        <small className="block text-[10px] text-ink3">{nav.plus.sub}</small>
+        <b className="block text-sm2">{t.nav.plus.title}</b>
+        <small className="block text-[10px] text-ink3">{t.nav.plus.sub}</small>
       </span>
       <span className="ms-auto text-ink3" aria-hidden="true">↗</span>
     </Link>
@@ -109,10 +112,11 @@ function PlusCard() {
 }
 
 export function SideNav({ path }: { path: string }) {
+  const { t } = useI18n();
   return (
     <aside className="sticky top-[96px] hidden flex-col gap-[18px] lg:flex">
-      <nav className="flex flex-col gap-[18px]" aria-label={nav.aria}>
-        {nav.groups.map((g) => (
+      <nav className="flex flex-col gap-[18px]" aria-label={t.nav.aria}>
+        {t.nav.groups.map((g) => (
           <div key={g.title} className="flex flex-col gap-1">
             <span className="px-3 pb-1 text-[11px] text-ink3">{g.title}</span>
             {g.items.map((it) => {
@@ -143,14 +147,15 @@ export function SideNav({ path }: { path: string }) {
 }
 
 export function SideColumn() {
+  const { t } = useI18n();
   return (
     <aside className="sticky top-[96px] hidden flex-col gap-4 lg:flex">
       <section className="card-warm p-3.5">
         <span dir="ltr" className="font-en text-[9px] font-bold uppercase tracking-[0.16em] text-gold">
-          {side.learningKicker}
+          {t.side.learningKicker}
         </span>
-        <h2 className="mb-1.5 mt-2 text-base2 font-bold">{side.learningTitle}</h2>
-        <p className="mb-3 text-meta leading-[1.8] text-ink3">{side.learningText}</p>
+        <h2 className="mb-1.5 mt-2 text-base2 font-bold">{t.side.learningTitle}</h2>
+        <p className="mb-3 text-meta leading-[1.8] text-ink3">{t.side.learningText}</p>
         <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-surface2">
           <i className="block h-full w-[62%] rounded-full bg-goldgrad" />
         </div>
@@ -158,17 +163,17 @@ export function SideColumn() {
           to="/learn"
           className="flex h-[38px] items-center justify-between rounded-[10px] border border-gold/40 bg-gold/[0.08] px-3.5 text-sm2 font-semibold text-goldBright"
         >
-          <span>{side.learningCta}</span>
+          <span>{t.side.learningCta}</span>
           <span aria-hidden="true">↗</span>
         </Link>
       </section>
 
       <section className="card-warm p-3.5">
         <div className="mb-1 flex items-center justify-between">
-          <b className="text-sm2">{side.discover}</b>
+          <b className="text-sm2">{t.side.discover}</b>
           <span className="text-gold" aria-hidden="true">✦</span>
         </div>
-        {side.discoverRows.map((r, i) => (
+        {t.side.discoverRows.map((r, i) => (
           <Link key={r.title} to={r.to} className={'flex items-center gap-2.5 py-2 [&_svg]:h-4 [&_svg]:w-4 ' + (i ? 'border-t border-line' : '')}>
             <span className="grid h-[30px] w-[30px] place-items-center rounded-[10px] bg-surface2 text-ink2">
               <Icon name={icon(r.to)} />
@@ -182,7 +187,7 @@ export function SideColumn() {
         ))}
       </section>
 
-      <p className="px-1 text-[11px] leading-[1.9] text-ink3">{side.note}</p>
+      <p className="px-1 text-[11px] leading-[1.9] text-ink3">{t.side.note}</p>
       <PlusCard />
     </aside>
   );

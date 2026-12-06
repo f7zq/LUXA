@@ -130,6 +130,11 @@ export function Login() {
           {t.submit}
         </button>
 
+        <p className="mb-0 mt-2.5 text-center text-[11px] leading-[1.9] text-ink3">
+          {t.termsPrefix} <Link to="/terms" className="text-ink2 underline decoration-line underline-offset-4 hover:decoration-gold">{t.termsLink}</Link>{' '}
+          <Link to="/privacy" className="text-ink2 underline decoration-line underline-offset-4 hover:decoration-gold">{t.privacyLink}</Link>.
+        </p>
+
         <div className="my-4 flex items-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-line" />
           <span className="text-[11px] text-ink3">{t.or}</span>
@@ -158,11 +163,6 @@ export function Login() {
           <Link to="/register" className="font-semibold text-goldBright">
             {t.create}
           </Link>
-        </p>
-
-        <p className="mb-0 mt-3.5 text-center text-[10.5px] leading-[1.9] text-ink3/80">
-          {t.termsPrefix} <Link to="/terms" className="text-ink2">{t.termsLink}</Link>{' '}
-          <Link to="/privacy" className="text-ink2">{t.privacyLink}</Link>.
         </p>
       </form>
     </AuthLayout>

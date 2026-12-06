@@ -8,8 +8,8 @@ type DeepWiden<T> = T extends string
     ? number
     : T extends boolean
       ? boolean
-      : T extends readonly (infer U)[]
-        ? readonly DeepWiden<U>[]
+      : T extends readonly unknown[]
+        ? { readonly [K in keyof T]: DeepWiden<T[K]> }
         : { -readonly [K in keyof T]: DeepWiden<T[K]> };
 
 export type Dict = DeepWiden<typeof ar>;
@@ -188,6 +188,152 @@ export const en: Dict = {
       notice: 'This is a UI preview only. No server is connected, so signing in does nothing.',
       errEmail: 'Enter a valid email address.',
       errPassword: 'Enter your password.',
+    },
+  },
+  legal: {
+    back: 'Back to sign in',
+    terms: {
+      title: 'Terms of Use',
+      updated: 'Last updated: December 2026',
+      intro:
+        'Welcome to LUXA. These terms cover your use of the platform: the lessons, the community, the games and the messages. By using the platform you agree to them. Read them at your own pace, and write to us if anything needs explaining.',
+      sections: [
+        {
+          title: 'What LUXA is',
+          body: [
+            'LUXA is a language learning platform that keeps lessons and community in one place. We keep developing it, and we may add or change features without harming your rights.',
+            'Some features may be experimental or unavailable in your country; we will say so where that applies.',
+          ],
+        },
+        {
+          title: 'Your account',
+          body: [
+            'You need an account for most features. The name and email you register must be accurate, and one account per person.',
+            'You are responsible for keeping your password safe and for everything done from your account. Tell us at once if you notice a sign-in you do not recognise.',
+          ],
+        },
+        {
+          title: 'Acceptable use',
+          body: [
+            'Do not use the platform to abuse, threaten or impersonate anyone, or to post unlawful, misleading or malicious content.',
+            'Do not try to break the service, get around its technical limits, or collect other members’ data automatically without permission.',
+          ],
+        },
+        {
+          title: 'Community rules',
+          body: [
+            'LUXA is a place to learn together. Respect people who disagree with you, and stay away from hate speech, bullying and incitement.',
+            'You can report content that breaks these rules, and we review reports and act on them. We may remove content or restrict an account when a violation repeats.',
+          ],
+        },
+        {
+          title: 'Content and ownership',
+          body: [
+            'Your content stays yours. By posting it you give us a non-exclusive licence to show and distribute it inside the platform as members see it.',
+            'The platform design, lessons, materials and marks belong to LUXA or its licensors, and may not be copied or resold.',
+          ],
+        },
+        {
+          title: 'Lessons and materials',
+          body: [
+            'Learning materials are for personal use. They may not be republished, sold, or used to train another product without written permission.',
+            'We work to keep the material accurate, but learning is your own work and we do not promise a particular exam result or level.',
+          ],
+        },
+        {
+          title: 'Subscriptions and payments',
+          body: [
+            'The details, price and length of any subscription appear before you buy, and nothing is charged without your explicit agreement.',
+            'Payments are not enabled in this version of the platform. Any price or paid feature shown is a preview of the interface only.',
+          ],
+        },
+        {
+          title: 'Ending your account',
+          body: [
+            'You can delete your account at any time from your profile settings. Deletion stops your access and removes your own content as the privacy policy describes.',
+            'We may suspend an account that breaks these terms, telling you why where we can.',
+          ],
+        },
+        {
+          title: 'Changes to these terms',
+          body: [
+            'We may update these terms as the service or the rules change. The update is published here with its date, and we will tell you inside the platform if the change is significant.',
+            'Continuing to use the platform after an update means you accept the version in force.',
+          ],
+        },
+        {
+          title: 'Contact',
+          body: ['For any question about these terms write to support@luxa.example and we will reply as soon as we can.'],
+        },
+      ],
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      updated: 'Last updated: December 2026',
+      intro:
+        'This policy is written plainly: what we collect, why, who we share it with, and how you control it. Collecting less data is a principle here, and we do not sell yours.',
+      sections: [
+        {
+          title: 'What we collect',
+          body: [
+            'Account details: your name, email, and profile picture if you add one.',
+            'Learning data: the lessons you start and finish, the words you review, and your practice results, so your learning path works.',
+            'Content you post: posts, comments and messages inside the platform.',
+            'Limited technical data: device type, browser and language, needed to run and protect the service.',
+          ],
+        },
+        {
+          title: 'How we use it',
+          body: [
+            'To run the platform: sign-in, saving your progress, showing you relevant content, and sending the notifications you asked for.',
+            'We use aggregated data that does not identify you to measure and improve features. We do not make decisions that affect you automatically.',
+          ],
+        },
+        {
+          title: 'What we share',
+          body: [
+            'What you post in a community is visible to the people in that community, under your name. Messages stay private between the people in the conversation.',
+            'We use service providers (hosting, email, analytics) who work on our instructions under confidentiality, and we never sell or rent your data.',
+            'We may disclose data where the law requires it, and only as much as is required.',
+          ],
+        },
+        {
+          title: 'Cookies and local storage',
+          body: [
+            'We use browser storage to remember your choices, such as language and the light or dark theme, so you do not set them again on every visit.',
+            'You can clear this data from your browser settings at any time; the platform will return to its defaults.',
+          ],
+        },
+        {
+          title: 'How long we keep it',
+          body: [
+            'We keep your account data while the account exists. After deletion we erase personal data and keep anonymous records for statistics.',
+            'Some technical logs are kept briefly to protect the service from abuse, then deleted.',
+          ],
+        },
+        {
+          title: 'Your rights',
+          body: [
+            'You can ask for a copy of your data, correct it, or delete your account entirely from your profile settings.',
+            'If your request concerns a right the in-app settings do not cover, write to us and we will respond within the period the applicable law sets.',
+          ],
+        },
+        {
+          title: 'Security',
+          body: [
+            'We encrypt connections and limit data access to the people who need it to do their work.',
+            'No system is completely secure. Use a strong, unique password, and tell us at once if you suspect your account was compromised.',
+          ],
+        },
+        {
+          title: 'Children',
+          body: ['The platform is for people aged sixteen and over. If we receive data from a younger child we delete the account.'],
+        },
+        {
+          title: 'Contact',
+          body: ['For any privacy question or a request about your data write to privacy@luxa.example.'],
+        },
+      ],
     },
   },
 };
