@@ -5,6 +5,10 @@ import { Home } from './screens/Home';
 import { Privacy, Terms } from './screens/Legal';
 import { Register } from './screens/Register';
 import { Login } from './screens/Login';
+import { Verify } from './screens/Verify';
+import { AuthConfirm } from './screens/AuthConfirm';
+import { Reset } from './screens/Reset';
+import { ResetNew } from './screens/ResetNew';
 import { Shell } from './ui/Shell';
 import { useI18n } from './i18n';
 
@@ -14,6 +18,10 @@ const BUILT: Record<string, ComponentType> = {
   '/register': Register,
   '/': Home,
   '/login': Login,
+  '/verify': Verify,
+  '/auth-confirm': AuthConfirm,
+  '/reset': Reset,
+  '/reset/new': ResetNew,
 };
 
 function Pending({ route }: { route: string }) {

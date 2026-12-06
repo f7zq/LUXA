@@ -3,29 +3,21 @@ import { Link } from 'react-router-dom';
 import { AuthLayout } from '../ui/AuthLayout';
 import { useI18n } from '../i18n';
 import { readConsent } from '../consent';
+import { readRegisterDraft, saveRegisterDraft } from '../draft';
+import { StrengthBar } from '../ui/StrengthBar';
 
 /* 32 · create account (390) and 33 · create account (1440).
    Same frame, field and button as the sign-in screen, so the two read as one flow. The strength meter is drawn
    from the approved mockup; it is static because there is no server to measure anything. */
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DRAFT = 'luxa.register.draft';
 
-/* What the visitor had typed, so opening the terms in the same tab and coming back does not empty the form. */
-function readDraft(): { username?: string; email?: string; password?: string } {
-  try {
-    const parsed: unknown = JSON.parse(sessionStorage.getItem(DRAFT) ?? '{}');
-    return typeof parsed === 'object' && parsed !== null ? (parsed as Record<string, string>) : {};
-  } catch {
-    return {};
-  }
-}
 
 export function Register() {
   const { t: dict, lang } = useI18n();
   const t = dict.auth.register;
   const fieldAlign = lang === 'ar' ? 'text-end' : 'text-start';
-  const [draft] = useState(readDraft);
+  const [draft] = useState(readRegisterDraft);
   const [username, setUsername] = useState(draft.username ?? 'mostafa_eg');
   const [email, setEmail] = useState(draft.email ?? 'mostafa@example.com');
   const [password, setPassword] = useState(draft.password ?? 'luxa-preview');
@@ -35,11 +27,7 @@ export function Register() {
   const [err, setErr] = useState<{ username?: string; email?: string; password?: string }>({});
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem(DRAFT, JSON.stringify({ username, email, password }));
-    } catch {
-      /* storage can be blocked; the form still works without the draft */
-    }
+    saveRegisterDraft({ username, email, password });
   }, [username, email, password]);
 
   const submit = (e: React.FormEvent) => {
@@ -128,13 +116,8 @@ export function Register() {
           </button>
         </div>
 
-        <div id="reg-strength" className="mt-1.5 flex flex-col gap-1.5">
-          <div className="h-1.5 overflow-hidden rounded-full bg-surface2" aria-hidden="true">
-            <span className="block h-full w-2/3 rounded-full bg-gold" />
-          </div>
-          <p className="m-0 text-[11px] leading-[1.8] text-ink3">
-            {t.strengthLabel} <b className="font-semibold text-ink2">{t.strengthValue}</b> · {t.strengthHint}
-          </p>
+        <div id="reg-strength" className="mt-1.5">
+          <StrengthBar ratio={2 / 3} label={t.strengthLabel} value={t.strengthValue} />
         </div>
 
         <button
