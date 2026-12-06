@@ -149,7 +149,7 @@ function PostOne() {
   const p = t.home.posts[0];
   return (
     <article className="card flex flex-col gap-3 p-4">
-      <div className="flex items-start gap-2.5">
+      <div className="flex items-center gap-2.5">
         <span className="avatar">{p.initials}</span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{p.name}</b>
@@ -198,7 +198,7 @@ function PostTwo() {
   const p = t.home.posts[1];
   return (
     <article className="card flex flex-col gap-3 p-4">
-      <div className="flex items-start gap-2.5">
+      <div className="flex items-center gap-2.5">
         <span className="avatar">{p.initials}</span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{p.name}</b>

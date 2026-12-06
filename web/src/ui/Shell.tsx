@@ -32,21 +32,27 @@ export function TopBar() {
         <Brand />
       </div>
 
+      {/* account, then notifications, then search. The row follows the writing direction, so the account sits
+          beside the logo in Arabic and in English without a second set of rules. All three share one diameter
+          and one gap, and they centre on the logo's line. */}
+      <Link to="/profile" aria-label={t.app.account} className="flex-none lg:order-3">
+        <UserAvatar className="h-[38px] w-[38px] rounded-full" />
+      </Link>
+      <Link
+        to="/notifications"
+        aria-label={t.app.notifications}
+        className="grid h-[38px] w-[38px] flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
+      >
+        <Icon name="bell" size={18} />
+      </Link>
       <Link
         to="/search"
         aria-label={t.app.search}
-        className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:mx-auto lg:flex lg:h-[38px] lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
+        className="grid h-[38px] w-[38px] flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:order-2 lg:mx-auto lg:flex lg:h-[38px] lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
       >
-        <Icon name="search" size={16} />
+        <Icon name="search" size={18} />
         <span className="hidden truncate lg:inline">{t.app.search}</span>
         <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
-      </Link>
-
-      <Link to="/profile" aria-label={t.app.account} className="flex-none">
-        <UserAvatar />
-      </Link>
-      <Link to="/notifications" className="icon-btn flex-none lg:hidden" aria-label={t.app.notifications}>
-        <Icon name="bell" />
       </Link>
     </header>
   );

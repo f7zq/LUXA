@@ -35,19 +35,18 @@ export function AuthBadge({ children, tone = 'plain' }: { children: ReactNode; t
 
 export function EmailChip({ email, label }: { email: string; label: string }) {
   return (
-    <div className="mt-5 flex items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 py-2.5">
-      <span className="grid h-6 w-6 flex-none place-items-center text-ok [&_svg]:h-4 [&_svg]:w-4">
+    <div className="mt-5 flex min-h-12 items-center gap-2.5 rounded-[10px] border border-line bg-surface px-3 py-2">
+      <span className="grid h-5 w-5 flex-none place-items-center text-ok [&_svg]:h-4 [&_svg]:w-4">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M20 6 9 17l-5-5" />
         </svg>
       </span>
-      <span className="min-w-0 flex-1">
-        <span dir="ltr" className="block truncate text-start text-sm2 text-ink">
-          {email}
-        </span>
-        <span className="mt-0.5 block text-[11px] text-ink3">{label}</span>
+      <span dir="ltr" className="min-w-0 truncate text-sm2 font-medium text-ink">
+        {email}
       </span>
-      <span className="grid h-6 w-6 flex-none place-items-center text-ink3 [&_svg]:h-4 [&_svg]:w-4">
+      <span aria-hidden="true" className="h-1 w-1 flex-none rounded-full bg-ink3/50" />
+      <span className="flex-none text-sm2 font-medium text-ink3">{label}</span>
+      <span className="ms-auto grid h-5 w-5 flex-none place-items-center text-ink3 [&_svg]:h-4 [&_svg]:w-4">
         <EnvelopeIcon />
       </span>
     </div>
