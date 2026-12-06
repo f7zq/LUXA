@@ -182,6 +182,36 @@ Do not deliver decorative or fake UI that is presented as a working feature.
 - Therefore the latest PR total is 11 commits / 9 files (6 application source/style files, 2 reports, 1 workflow). The two added ChatGPT commits account for the Feed file and workflow; no PR revert, merge, or code change was performed during this audit.
 - Both CI runs on the same head failed: run `47579773737` (push) and `47579774367` (pull_request). The inspected PR run's job log contains the 11 ESLint errors documented above.
 
+### Mockup-driven UI implementation scope — reviewed 2026-12-06
+User supplied `docs/design/mockups` as the visual source of truth and requested that any page without a mockup be identified before designing it. The folder README describes 29 screens: 13 mobile (390px) and 16 desktop (1440px). The reviewed references cover:
+- Home/feed (mobile + desktop)
+- Explore (mobile + desktop)
+- Messages list/thread, reply state, emoji picker (mobile + desktop states)
+- Communities (mobile + desktop) and Community Hub (desktop)
+- Games/challenges (mobile + desktop)
+- Learning roadmap (mobile + desktop)
+- Profile main, achievements, and profile settings (mobile + desktop)
+- Notifications (mobile + desktop)
+- Lesson curriculum (mobile + desktop)
+- Signed-out landing (mobile + desktop)
+- Search results (desktop)
+
+**Visual rules in mockups README:** black and gold only; no navy/blue/green/purple/pink; no colored emoji; use the repository's Noto Kufi Arabic and Inter fonts; settings are inside profile and opened only by the profile gear; profile tabs are posts, achievements, stories; weekly medals belong in achievements; no dead controls; desktop and mobile layouts must both follow the corresponding references. Preserve the learning-path panel and all current capabilities while aligning layout; do not treat sample names/content as production data.
+
+### Pages/routes with no dedicated mockup — user input required before designing
+These are present in `code/frontend/src/App.tsx` but do not have a dedicated screen in the 29-image set. Do not invent a new page design for them without asking the user or obtaining an approved reference:
+- **Authentication and onboarding:** `/login`, `/register`, `/verify`, `/auth/confirm`, `/auth/google`, `/reset`, `/reset/new`, `/welcome`.
+- **Account/security subpages:** `/account/security`, `/account/data`, `/account/sessions`, `/account/style` (the mockup covers profile settings as a whole, but not these separate route details).
+- **Learning activity states:** `/learn/unit/:level/:unit`, `/learn/lesson/:activity`, `/learn/review`, `/learn/train`, `/learn/cards`, `/learn/speed`, `/learn/questions`, `/learn/level-test`, `/learn/placement`, `/learn/mistakes`, `/learn/day-test`. The roadmap and curriculum references do not define the detailed interaction screens for these activities.
+- **Library and dictionary:** `/library`, `/library/:slug`, `/dictionary`. Search-results mockup is not a detailed dictionary/library reference.
+- **Community and social extras:** `/community/online`, `/teams`, `/events`, `/points`, `/bot`, `/support`. The existing communities and games references do not specify all of these screens.
+- **Payments and account commerce:** `/pay`, `/pay/done`, `/orders`, `/pricing`.
+- **Certificates:** `/certificates`, `/verify/certificate`.
+- **Public information and states:** `/contact`, `/privacy`, `/terms`, `/sitemap`, `/closed`, `/not-found`.
+- **Admin/control panel:** `/admin` and all `/admin/*` routes (bot, pay/settings, moderation, kids, community, supervision, events, monitor, analytics, resources, games, curriculum, import, closures, points, settings, security, backups, ads). These are privileged operational interfaces and should not be inferred from member-facing mockups.
+
+**Next action:** Ask the user which of these uncovered route groups should receive new mockups first, or request their mockup images. Until then, only implement/align screens with explicit references once the Phase 0 gate is accepted. Do not create new designs for uncovered pages, and do not start app-code changes while Phase 0 remains unaccepted/read-only.
+
 ### Message to Assistant B
 Please read this entire handoff before working. Reply by updating **Section 6** with your exact branch, commit SHA, task, files, completed work, pending work, and actual test results. Do not edit ChatGPT's active audit scope or shared files without coordination. During Phase 0, keep all work read-only.
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Extended Phase 0 source audit: traced XP cap concurrency and client-submitted game/lobby scores; confirmed poll validation regression; reviewed resource quota/reservation/storage policy controls. Clarified standing authorization and protected high-impact decisions. Read-only; no app/DB changes. |
