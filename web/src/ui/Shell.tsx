@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
+import { AuroraBackground } from './AuroraBackground';
 import { app, nav, side } from '../content/strings';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
@@ -194,11 +195,12 @@ export function Shell({ children, path, bare = false }: { children: React.ReactN
   const loc = useLocation();
   const p = path || loc.pathname;
   return (
-    <div className="min-h-screen bg-page">
+    <div className="relative min-h-screen bg-page">
+      <AuroraBackground />
       <TopBar />
       <div
         className={
-          'mx-auto lg:grid lg:max-w-shell lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
+          'relative z-10 mx-auto lg:grid lg:max-w-shell lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
           (bare ? 'block' : 'lg:grid-cols-[252px_minmax(0,620px)_248px]')
         }
       >

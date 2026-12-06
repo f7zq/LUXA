@@ -42,6 +42,14 @@
   .seg > button { @apply rounded-[10px] px-4 py-[7px] text-sm2 font-semibold text-ink2; }
   .seg > button[aria-pressed='true'] { @apply bg-[#2b2b31] text-white; }
 
+  /* fixed grain layer for the aurora background */
+  .aurora-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+    opacity: 0.035;
+    mix-blend-mode: soft-light;
+  }
+
   /* small labelled chip */
   .word-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 py-1.5 text-meta font-semibold text-goldBright; }
   .word-chip b { @apply font-en font-semibold; }

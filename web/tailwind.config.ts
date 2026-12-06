@@ -54,6 +54,18 @@ export default {
         media: 'radial-gradient(120% 130% at 20% 0%, #8a7440 0%, #5c4c2c 40%, #2b2519 100%)',
       },
       boxShadow: { gold: '0 6px 18px rgba(216,177,94,0.18)' },
+      keyframes: {
+        'drift-a': { '0%': { transform: 'translate3d(-5%, -3%, 0) scale(1)' }, '100%': { transform: 'translate3d(7%, 5%, 0) scale(1.1)' } },
+        'drift-b': { '0%': { transform: 'translate3d(4%, 3%, 0) scale(1.06)' }, '100%': { transform: 'translate3d(-6%, -4%, 0) scale(1)' } },
+        'drift-c': { '0%': { transform: 'translate3d(0, 5%, 0) scale(1)' }, '100%': { transform: 'translate3d(-3%, -7%, 0) scale(1.08)' } },
+        breathe: { '0%': { transform: 'translate3d(0, 0, 0) scale(1)', opacity: '0.55' }, '100%': { transform: 'translate3d(2%, -2%, 0) scale(1.035)', opacity: '1' } },
+      },
+      animation: {
+        'drift-a': 'drift-a 34s ease-in-out infinite alternate',
+        'drift-b': 'drift-b 40s ease-in-out infinite alternate',
+        'drift-c': 'drift-c 30s ease-in-out infinite alternate',
+        breathe: 'breathe 32s ease-in-out infinite alternate',
+      },
       maxWidth: { shell: '1400px' },
     },
   },

@@ -1,4 +1,5 @@
 import { Brand } from './Brand';
+import { AuroraBackground } from './AuroraBackground';
 import { auth } from '../content/strings';
 
 /* The signed-out frame shared by every auth screen (30/31 and the rest of the auth set).
@@ -6,8 +7,9 @@ import { auth } from '../content/strings';
    Desktop: the form keeps the start column and the photograph takes the end column with the quote at its foot. */
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-page lg:grid lg:grid-cols-[minmax(0,42%)_minmax(0,58%)]">
-      <main className="relative flex min-h-screen flex-col px-6 pb-10">
+    <div className="relative min-h-screen bg-page lg:grid lg:grid-cols-[minmax(0,42%)_minmax(0,58%)]">
+      <AuroraBackground />
+      <main className="relative z-10 flex min-h-screen flex-col px-6 pb-10">
         {/* mobile photo band */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[240px] overflow-hidden lg:hidden" aria-hidden="true">
           <img src="/images/auth-field.jpg" alt="" className="h-full w-full object-cover object-[50%_60%]" />
@@ -22,7 +24,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
         </div>
       </main>
 
-      <aside className="relative hidden overflow-hidden lg:block" aria-hidden="true">
+      <aside className="relative z-10 hidden overflow-hidden lg:block" aria-hidden="true">
         <img src="/images/auth-field.jpg" alt="" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,13,0.92)_0%,rgba(11,11,13,0.35)_45%,rgba(11,11,13,0.15)_100%)]" />
         <figure className="absolute inset-x-10 bottom-12 m-0 text-end">
