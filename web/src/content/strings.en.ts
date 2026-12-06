@@ -1748,6 +1748,8 @@ export const en: Dict = {
         ar: 'العربية',
         en: 'English',
         pick: 'Choose a language',
+        popular: 'Most used',
+        other: 'More languages',
         search: 'Search languages',
         noMatch: 'No language matches that search.',
         close: 'Close',

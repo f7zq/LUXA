@@ -1752,6 +1752,8 @@ export const profile = {
       ar: 'العربية',
       en: 'English',
       pick: 'اختر اللغة',
+      popular: 'الأكثر استخدامًا',
+      other: 'لغات تانية',
       search: 'ابحث عن لغة',
       noMatch: 'مفيش لغة بالاسم ده.',
       close: 'إغلاق',

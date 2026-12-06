@@ -1,0 +1,1997 @@
+/* Svenska: dictionary generated from the English source. Keys not listed here fall back to English. */
+export const sv = {
+  "nav": {
+    "groups": [
+      {
+        "items": [
+          {
+            "label": "Hem"
+          },
+          {
+            "label": "Lektioner"
+          },
+          {
+            "label": "Öva"
+          },
+          {
+            "label": "Poäng"
+          }
+        ],
+        "title": "Börja lära dig"
+      },
+      {
+        "items": [
+          {
+            "label": "Gemenskap"
+          },
+          {
+            "label": "Spel"
+          },
+          {
+            "label": "Meddelanden"
+          }
+        ],
+        "title": "Anslut och utforska"
+      },
+      {
+        "items": [
+          {
+            "label": "Profil"
+          },
+          {
+            "label": "Aviseringar"
+          },
+          {
+            "label": "Inställningar"
+          }
+        ],
+        "title": "Ditt utrymme"
+      }
+    ],
+    "tabs": [
+      {
+        "label": "Hem"
+      },
+      {
+        "label": "Lektioner"
+      },
+      {
+        "label": "Gemenskap"
+      },
+      {
+        "label": "Spel"
+      },
+      {
+        "label": "Meddelanden"
+      }
+    ],
+    "aria": "Navigering",
+    "more": "Mer",
+    "plus": {
+      "sub": "Extra funktioner för medlemmar"
+    }
+  },
+  "app": {
+    "notifications": "Aviseringar",
+    "account": "Ditt konto",
+    "search": "Sök efter personer, spel eller ämnen..."
+  },
+  "side": {
+    "learningTitle": "Din inlärningsväg",
+    "learningCta": "Öppna din väg",
+    "learningKicker": "DITT NÄSTA LÄRSTEG",
+    "discoverRows": [
+      {
+        "title": "Spel",
+        "sub": "Lär dig genom att tävla"
+      },
+      {
+        "title": "gemenskaper",
+        "sub": "Intressen som samlar dig"
+      },
+      {
+        "title": "Lektioner",
+        "sub": "Din inlärningsväg"
+      }
+    ],
+    "learningText": "Du är på dag 12 av 90. Idag tar det 15 minuter på skärmen och av, och 18 ord ska granskas.",
+    "discover": "Upptäck LUXA",
+    "note": "Lär dig i din egen takt, njut av processen och håll dig nära ditt samhälle."
+  },
+  "home": {
+    "title": "Hem",
+    "stories": [
+      {
+        "topic": "Läsning",
+        "name": "Salma",
+        "label": "Salma · läsning",
+        "time": "2 timmar sedan"
+      },
+      {
+        "label": "Yousef · ord",
+        "name": "Yousef",
+        "topic": "Ord",
+        "time": "3 timmar sedan"
+      },
+      {
+        "topic": "Recension",
+        "name": "Karim",
+        "time": "5 timmar sedan",
+        "label": "Karim · recension"
+      },
+      {
+        "topic": "Verkstad",
+        "time": "I går",
+        "flag": "Följande",
+        "label": "Mariam · verkstad",
+        "name": "Mariam"
+      }
+    ],
+    "eyebrow": "SOCIALT FÖRST · LÄRANDE ÖVERALLT",
+    "storyClose": "Nära",
+    "storyNow": "Nu",
+    "storySend": "Skicka",
+    "storyReact": "Reagera",
+    "storySent": "Ditt svar skickades",
+    "storyReactSent": "Din reaktion har skickats",
+    "storyMine": "Din berättelse",
+    "storyReply": "Skicka ett svar...",
+    "storyMenu": "Berättelsealternativ",
+    "storyReport": "Rapportera",
+    "storyHide": "Dölja",
+    "storyReported": "Rapporterad",
+    "storyHidden": "Dold",
+    "storyCopyLink": "Kopiera länk",
+    "storyLinkCopied": "Länken har kopierats",
+    "word": {
+      "stop": "Stopp",
+      "term": "samla",
+      "kicker": "Dagens ord · från lektionen med länkord",
+      "cta": "Öppna lektionen",
+      "play": "Hör ordet",
+      "foot": "Ordtyp · se ett exempel"
+    },
+    "composer": {
+      "publish": "Posta",
+      "video": "Video",
+      "poll": "Röstning",
+      "now": "Just nu",
+      "you": "Du",
+      "disabledHint": "Inte tillgängligt ännu",
+      "placeholder": "Dela något nytt... skriv på arabiska eller engelska"
+    },
+    "filters": {
+      "all": "Alla",
+      "following": "Följande",
+      "nearby": "Nära dig",
+      "note": "Sorterat efter senaste"
+    },
+    "storyMute": "Stäng av kontot",
+    "storyMuted": "Kontot avstängt",
+    "posts": [
+      {
+        "handle": "@salma.r",
+        "name": "Salma Abdelrahman",
+        "save": "Spara",
+        "chips": [
+          {
+            "en": "sammanhang",
+            "ar": "inställningen kring ett ord"
+          },
+          {
+            "en": "vana",
+            "ar": "en upprepad åtgärd"
+          }
+        ],
+        "share": "Dela",
+        "menu": "Alternativ",
+        "meta": "2 timmar sedan · Läsgemenskap",
+        "body": "Min första vecka av läsutmaningen är avklarad ✦ Jag läser en hel artikel utan att öppna översättaren en gång.",
+        "bodyStrong": "Skillnaden är att lära sig ett ord från dess sammanhang, inte på egen hand."
+      },
+      {
+        "poll": [
+          {
+            "label": "fast"
+          },
+          {
+            "label": "genom"
+          },
+          {
+            "label": "grundlig"
+          }
+        ],
+        "menu": "Alternativ",
+        "body": "Vilket engelska ord gör dig mest upprörd när du säger det högt?",
+        "meta": "4 timmar sedan",
+        "handle": "@yousef.k",
+        "name": "Yousef Kamel",
+        "votes": "124 röster · 2 dagar kvar"
+      }
+    ],
+    "postActions": {
+      "like": "gillar",
+      "writeComment": "Skriv en kommentar...",
+      "comment": "kommentarer"
+    },
+    "copyLink": "Kopiera länken till inlägget",
+    "postsLabel": "Ord i detta inlägg",
+    "sortLabel": "Sortera inlägg"
+  },
+  "mockupBoard": {
+    "title": "Skärmbräda",
+    "all": "Alla skärmar",
+    "sub": "86 godkända skärmar, var och en på sin väg."
+  },
+  "auth": {
+    "login": {
+      "title": "Logga in",
+      "email": "E-post",
+      "password": "Lösenord",
+      "submit": "Logga in",
+      "forgot": "Glömt ditt lösenord?",
+      "or": "eller",
+      "google": "Fortsätt med Google",
+      "create": "Skapa en",
+      "errEmail": "Ange en giltig e-postadress.",
+      "errPassword": "Ange ditt lösenord.",
+      "sub": "Fortsätt där du slutade – dina lektioner och gemenskaper väntar.",
+      "noAccount": "Inget konto ännu?",
+      "hidePassword": "Dölj lösenord",
+      "remember": "Kom ihåg mig",
+      "showPassword": "Visa lösenord",
+      "emailPlaceholder": "namn@exempel.com",
+      "notice": "Detta är endast en förhandsvisning av gränssnittet. Ingen server är ansluten, så att logga in gör ingenting."
+    },
+    "quote": "Ett litet steg om dagen och ett år från nu befinner du dig någon annanstans.",
+    "register": {
+      "username": "Användarnamn",
+      "available": "Tillgänglig",
+      "email": "E-post",
+      "password": "Lösenord",
+      "title": "Skapa konto",
+      "strengthLabel": "Lösenordsstyrka:",
+      "usernamePlaceholder": "mostafa_eg",
+      "submit": "Skapa konto",
+      "consentLead": "Jag håller med om",
+      "strengthValue": "Medium",
+      "signIn": "Logga in",
+      "sub": "En minut och vi börjar din första lektion.",
+      "strengthHint": "Minst 12 tecken, och inte ett vanligt ord eller ett välkänt namn.",
+      "haveAccount": "Har du redan ett konto?",
+      "termsLabel": "Användarvillkor",
+      "privacyLabel": "och integritetspolicyn",
+      "consentAria": "Godkänn användarvillkoren och integritetspolicyn"
+    },
+    "verify": {
+      "resendUnit": "sekunder",
+      "resend": "Skicka länken igen",
+      "title": "Bekräfta din e-post",
+      "resendIn": "Du kan skicka in den igen",
+      "back": "Tillbaka för att logga in",
+      "resendReady": "Du kan be om en ny länk nu.",
+      "sub": "Vi skickade en bekräftelselänk till din inkorg. Öppna den så kan vi slutföra installationen och kolla din skräppostmapp om den inte har kommit.",
+      "sent": "Vi skickade en ny länk."
+    },
+    "confirm": {
+      "back": "Tillbaka för att logga in",
+      "submit": "Avsluta dina uppgifter",
+      "title": "Din e-post är bekräftad",
+      "sub": "Slutför dina uppgifter så kan vi börja.",
+      "emailLabel": "E-post bekräftad"
+    },
+    "reset": {
+      "emailPlaceholder": "namn@exempel.com",
+      "email": "E-post",
+      "errEmail": "Ange en giltig e-postadress.",
+      "haveAccount": "Har du ett konto?",
+      "title": "Återställ ditt lösenord",
+      "submit": "Skicka länken",
+      "signIn": "Logga in",
+      "sent": "Om den adressen är registrerad hos oss kommer länken att finnas i din inkorg inom kort.",
+      "sub": "Ange din e-postadress så skickar vi en länk för att ändra ditt lösenord. Länken är bra i en timme."
+    },
+    "resetNew": {
+      "strengthMedium": "Medium",
+      "strengthWeak": "Svag",
+      "strengthLabel": "Lösenordsstyrka:",
+      "strengthStrong": "Stark",
+      "submit": "Byt lösenord",
+      "back": "Tillbaka för att logga in",
+      "password": "Nytt lösenord",
+      "confirm": "Skriv lösenordet igen",
+      "errShort": "Använd minst 12 tecken.",
+      "sub": "Välj ett nytt lösenord. Den kommer att användas överallt.",
+      "errMatch": "De två lösenorden stämmer inte överens.",
+      "title": "Nytt lösenord"
+    }
+  },
+  "prefs": {
+    "toLight": "Byt till ljustemat",
+    "toDark": "Byt till det mörka temat",
+    "toEnglish": "Byt till engelska",
+    "toArabic": "Byt till arabiska"
+  },
+  "pending": {
+    "title": "Pågår",
+    "body": "Den här skärmen är inte byggd än. Dess godkända bilder:"
+  },
+  "legal": {
+    "consent": {
+      "ready": "Du har nått slutet. Du kan hålla med nu.",
+      "accept": "Jag godkänner villkoren",
+      "acceptedOn": "Ditt avtal spelades in på den här enheten den",
+      "hint": "Bläddra till slutet av villkoren för att aktivera avtalsknappen."
+    },
+    "terms": {
+      "title": "Användarvillkor",
+      "sections": [
+        {
+          "body": [
+            null,
+            "Vissa funktioner kan vara experimentella eller otillgängliga i ditt land. vi kommer att säga så där det gäller."
+          ],
+          "title": "Vad LUXA är"
+        },
+        {
+          "title": "Ditt konto",
+          "body": [
+            "Du behöver ett konto för de flesta funktioner. Namnet och e-postadressen du registrerar måste vara korrekt och ett konto per person.",
+            "Du ansvarar för att hålla ditt lösenord säkert och för allt som görs från ditt konto. Berätta genast om du märker en inloggning som du inte känner igen."
+          ]
+        },
+        {
+          "body": [
+            "Använd inte plattformen för att missbruka, hota eller utge sig för att vara någon, eller för att publicera olagligt, vilseledande eller skadligt innehåll.",
+            "Försök inte att bryta tjänsten, komma runt dess tekniska gränser eller samla in andra medlemmars data automatiskt utan tillstånd."
+          ],
+          "title": "Acceptabel användning"
+        },
+        {
+          "title": "gemenskapsregler",
+          "body": [
+            null,
+            "Du kan rapportera innehåll som bryter mot dessa regler, och vi granskar rapporterna och agerar efter dem. Vi kan ta bort innehåll eller begränsa ett konto när en överträdelse upprepas."
+          ]
+        },
+        {
+          "title": "Innehåll och ägande",
+          "body": [
+            "Ditt innehåll förblir ditt. Genom att publicera det ger du oss en icke-exklusiv licens att visa och distribuera den inuti plattformen som medlemmarna ser den.",
+            "Plattformsdesignen, lektionerna, materialen och märkena tillhör LUXA eller dess licensgivare och får inte kopieras eller säljas vidare."
+          ]
+        },
+        {
+          "body": [
+            "Läromedel är för personligt bruk. De får inte publiceras på nytt, säljas eller användas för att träna en annan produkt utan skriftligt tillstånd.",
+            "Vi arbetar för att hålla materialet korrekt, men lärande är ditt eget arbete och vi lovar inte ett visst provresultat eller nivå."
+          ],
+          "title": "Lektioner och material"
+        },
+        {
+          "body": [
+            "Detaljerna, priset och längden för eventuella abonnemang visas innan du köper, och ingenting debiteras utan ditt uttryckliga samtycke.",
+            "Betalningar är inte aktiverade i den här versionen av plattformen. Alla pris- eller betalfunktioner som visas är endast en förhandsvisning av gränssnittet."
+          ],
+          "title": "Prenumerationer och betalningar"
+        },
+        {
+          "title": "Avslutar ditt konto",
+          "body": [
+            "Du kan ta bort ditt konto när som helst från dina profilinställningar. Radering stoppar din åtkomst och tar bort ditt eget innehåll.",
+            "Vi kan stänga av ett konto som bryter mot dessa villkor och berättar varför där vi kan."
+          ]
+        },
+        {
+          "title": "Ändringar av dessa villkor",
+          "body": [
+            "Vi kan komma att uppdatera dessa villkor när tjänsten eller reglerna ändras. Uppdateringen publiceras här med dess datum, och vi kommer att berätta för dig på plattformen om förändringen är betydande.",
+            "Att fortsätta använda plattformen efter en uppdatering innebär att du accepterar den gällande versionen."
+          ]
+        },
+        {
+          "title": "Kontakta",
+          "body": [
+            "För alla frågor om dessa villkor skriv till support@luxa.example så svarar vi så snart vi kan."
+          ]
+        }
+      ],
+      "updated": "Senast uppdaterad: december 2026",
+      "intro": "Välkommen till LUXA. Dessa villkor täcker din användning av plattformen: lektionerna, gemenskapen, spelen och meddelandena. Genom att använda plattformen godkänner du dem. Läs dem i din egen takt och skriv till oss om något behöver förklaras."
+    }
+  },
+  "landing": {
+    "nav": {
+      "login": "Logga in",
+      "signIn": "Logga in",
+      "start": "Börja gratis"
+    },
+    "hero": {
+      "haveAccount": "Har du redan ett konto?",
+      "signIn": "Logga in",
+      "cards": [
+        {
+          "title": "Gemenskap",
+          "sub": "Vänner och idéer"
+        },
+        {
+          "title": "Utmaningar",
+          "sub": "Spela och förbättra"
+        },
+        {
+          "title": "Dagligt lärande",
+          "sub": "Ett steg om dagen"
+        }
+      ],
+      "eyebrow": "Community · Spel · Lärande",
+      "proof": "Lär dig, dela och tävla med din cirkel",
+      "orbit": "LÄR · SPELA · ANSLUTA",
+      "cta": "Börja gratis",
+      "titleA": "Lär dig med människor,",
+      "titleB": "och spela för att komma vidare."
+    },
+    "section": {
+      "cards": [
+        {
+          "body": "Lägg upp dina idéer, följ dina vänner och dela vad du uppnår.",
+          "title": "En riktig gemenskap"
+        },
+        {
+          "body": "Solo- och grupputmaningar som gör lärandet roligt.",
+          "title": "Lärande spel"
+        },
+        {
+          "body": "Lektioner, färdigheter och nivåer som följer hur du gör.",
+          "title": "Framsteg i din takt"
+        }
+      ],
+      "sub": "Ett litet socialt utrymme, och alltid något nytt att hitta.",
+      "eyebrow": "Allt på ett ställe",
+      "title": "Inte bara en läroplats"
+    },
+    "band": {
+      "title": "Din plats väntar på LUXA.",
+      "cta": "Gå med gratis",
+      "eyebrow": "Redo att börja?"
+    },
+    "footer": {
+      "terms": "Villkor",
+      "privacy": "Privatliv",
+      "pricing": "Prissättning",
+      "rights": "© LUXA 2026",
+      "contact": "Kontakta"
+    }
+  },
+  "admin": {
+    "stats": [
+      {
+        "note": "3+ sedan igår",
+        "label": "online nu"
+      },
+      {
+        "note": "2 nya",
+        "label": "öppna rapporter"
+      },
+      {
+        "label": "medlemmar",
+        "note": "18+ denna vecka"
+      },
+      {
+        "label": "betalningar väntar",
+        "note": "3 överföringar"
+      }
+    ],
+    "title": "Kontrollpanel",
+    "eyebrow": "KONTROLLPANEL",
+    "chart": {
+      "today": "I dag",
+      "days": [
+        "lö",
+        "fre",
+        "tors",
+        "ons",
+        "tis",
+        "mån",
+        "Sol"
+      ],
+      "title": "Besökare, senaste 7 dagarna"
+    },
+    "queues": {
+      "rows": [
+        {
+          "label": "arbetsköer"
+        },
+        {
+          "label": "öppna rapporter"
+        },
+        {
+          "label": "betalningar väntar"
+        },
+        {
+          "label": "botfrågor saknas"
+        }
+      ],
+      "open": "Öppna rapporterna",
+      "title": "Arbetsköer"
+    },
+    "events": {
+      "now": "Nu",
+      "rows": [
+        {
+          "tag": "Ny",
+          "time": "1:58 · igår",
+          "title": "Inlägg rapporterat i Cairo club"
+        },
+        {
+          "tag": "Väntan",
+          "title": "Överföring · m.adel",
+          "time": "1:47 · 450 EGP"
+        },
+        {
+          "tag": "Stängd",
+          "title": "Bot fråga saknas",
+          "time": "1:12 · samla upp"
+        },
+        {
+          "tag": "Gjort",
+          "title": "Nytt konto",
+          "time": "1:31 · obekräftad"
+        }
+      ],
+      "title": "Senaste händelserna"
+    },
+    "sub": "Allt som händer här: recension, rapporter, support, boten, poäng och webbplatsinställningar.",
+    "tiles": [
+      {
+        "title": "Recension",
+        "sub": "Konkurrens och organisation"
+      },
+      {
+        "sub": "Rapporter och innehåll",
+        "title": "Rapporter"
+      },
+      {
+        "sub": "Föreslagna svar och frågor",
+        "title": "Bot"
+      },
+      {
+        "title": "Stöd",
+        "sub": "Kontrollera överföringar och betalningar"
+      }
+    ],
+    "soon": "Den här skärmen är inte i den godkända uppsättningen ännu."
+  },
+  "adminReports": {
+    "filters": {
+      "open": "Ny",
+      "closed": "Stängd",
+      "review": "I recension"
+    },
+    "title": "Rapporter",
+    "actions": {
+      "log": "Historia",
+      "hide": "Göm inlägget",
+      "ignore": "Ignorera rapporten"
+    },
+    "eyebrow": "ADMIN · MODERATION",
+    "hidden": "Innehåll dolt",
+    "items": [
+      {
+        "tag": "Missbruk",
+        "title": "Inlägg rapporterat",
+        "place": "Läsklubb",
+        "time": "3 minuter sedan",
+        "body": "Inlägget namnger och attackerar en elev."
+      },
+      {
+        "tag": "Inriktning",
+        "title": "Kommentar rapporterad",
+        "place": "Lärargemenskap",
+        "time": "22 minuter sedan",
+        "body": "Kommentaren riktar sig till en annan medlem i samma tråd."
+      },
+      {
+        "place": "Meddelanden",
+        "tag": "Spam",
+        "body": "Kontot skickar betalda länkar privat.",
+        "time": "51 minuter sedan",
+        "title": "Konto rapporterat"
+      }
+    ],
+    "ignored": "Rapport ignorerad",
+    "empty": "Inga rapporter i detta filter.",
+    "logged": "Historiken finns bara i den godkända mockupen."
+  },
+  "communities": {
+    "cards": [
+      {
+        "name": "Läsklubb",
+        "sub": "Vi läser tillsammans"
+      },
+      {
+        "name": "Lyssningsklubb",
+        "sub": "Lär dig genom att lyssna"
+      },
+      {
+        "name": "Lärare",
+        "sub": "Vi lär oss tillsammans"
+      }
+    ],
+    "create": "Skapa en gemenskap",
+    "countUnit": "samhällen",
+    "title": "Gemenskapsnav",
+    "yourTitle": "Dina samhällen",
+    "featured": {
+      "stats": [
+        {
+          "label": "moderatorer"
+        },
+        {
+          "label": "medlemmar"
+        },
+        {
+          "label": "online"
+        }
+      ],
+      "join": "Ansluta sig till",
+      "moreMembers": "och ytterligare 44 medlemmar",
+      "open": "Öppen gemenskap",
+      "title": "Daglig läsgemenskap",
+      "badge": "Utvald grupp",
+      "joined": "Anslöt sig",
+      "body": "Vi läser en kort artikel om dagen och pratar om de nya orden innan vi använder dem. Idag pratar vi om läsvanor."
+    },
+    "activity": {
+      "title": "Senaste aktiviteten i dina samhällen",
+      "items": [
+        {
+          "term": "konsistens",
+          "time": "35 minuter sedan",
+          "place": "i läsklubben",
+          "name": "Mariam Elgendy",
+          "text": "Jag behöll fem anteckningar från dagens artikel, och varje ord jag stannade vid gick in i min anteckningsbok. Ska vi testa en grupprecension imorgon?"
+        }
+      ],
+      "filters": {
+        "all": "Alla",
+        "posts": "Inlägg"
+      },
+      "copied": "Länken har kopierats",
+      "comment": "Kommentar",
+      "like": "Som",
+      "share": "Dela",
+      "empty": "Ingen aktivitet av det här slaget ännu."
+    },
+    "exploreMore": "Visa mindre",
+    "sheet": {
+      "title": "Ny gemenskap",
+      "name": "Gemenskapens namn",
+      "submit": "Skapa",
+      "cancel": "Avboka",
+      "created": "Gemenskap skapad",
+      "placeholder": "Till exempel: Konversationsklubb"
+    },
+    "explore": "Utforska alla gemenskaper"
+  },
+  "messages": {
+    "eyebrow": "MEDDELANDEN",
+    "title": "Meddelanden",
+    "tabs": {
+      "unread": "Oläst",
+      "groups": "Grupper",
+      "all": "Alla"
+    },
+    "search": "Sök konversationer...",
+    "conversations": [
+      {
+        "preview": "Länken till lyssnarklubben jag skickade till dig",
+        "time": "14:40",
+        "name": "Salwa Abdelrahman"
+      },
+      {
+        "preview": "Skriver...",
+        "name": "Youssef Kamel",
+        "time": "14:36"
+      },
+      {
+        "name": "Daglig läsgemenskap",
+        "time": "13:58",
+        "preview": "Mariam: ska vi börja kl 9 ikväll?"
+      },
+      {
+        "time": "I går",
+        "name": "Nourhan Saeed",
+        "preview": "Tack för noteringen, jag fixade uttalet"
+      },
+      {
+        "name": "Karim Fouad",
+        "time": "I går",
+        "preview": "Jag är redo för morgondagens utmaning"
+      },
+      {
+        "name": "Mariam Elgendy",
+        "preview": "Den artikeln var verkligen användbar",
+        "time": "torsdag"
+      }
+    ],
+    "note": "Privata meddelanden endast mellan två personer.",
+    "newMessage": "Ny konversation",
+    "thread": {
+      "name": "Salwa Abdelrahman",
+      "back": "Tillbaka",
+      "menu": "Konversationsalternativ",
+      "today": "I dag",
+      "typing": "Skriver...",
+      "pinned": "Fäst",
+      "send": "Skicka",
+      "reply": "Svar",
+      "react": "Reagera",
+      "menuProfile": "Visa profil",
+      "menuReport": "Rapportera",
+      "menuReported": "Rapporterad",
+      "admin": "Moderator",
+      "menuMuted": "Aviseringar har tystats",
+      "placeholder": "Skriv ett meddelande...",
+      "replyTo": "Svarar på",
+      "menuMute": "Stäng av aviseringar",
+      "menuBlock": "Blockera användare",
+      "menuUnmuted": "Aviseringar avaktiverade",
+      "closeReply": "Avbryt svar",
+      "menuDelete": "Ta bort konversation",
+      "now": "Nu",
+      "badgeMuted": "Dämpad",
+      "youInitial": "Y",
+      "messages": [
+        {
+          "name": "Salwa Abdelrahman",
+          "text": "Hur kommer du ihåg de nya orden efter att du avslutat en lektion?",
+          "time": "14:28"
+        },
+        {
+          "name": "Du",
+          "text": "Jag skriver en mening med varje ord, sedan lyssnar jag på den med min egen röst. Det gör stor skillnad.",
+          "time": "14:31"
+        },
+        {
+          "name": "Salwa Abdelrahman",
+          "text": "Bra idé, jag ska prova det från och med idag.",
+          "time": "14:33"
+        },
+        {
+          "name": "Salwa Abdelrahman",
+          "time": "14:40",
+          "text": "Du har även länken lyssnarklubben, det är uttalsworkshop varje torsdag."
+        },
+        {
+          "name": "Du",
+          "quote": {
+            "name": "Salwa Abdelrahman",
+            "text": "Du har även länken lyssnarklubben, det är uttalsworkshop varje torsdag."
+          },
+          "text": "Jag ska titta på det och återkomma till dig.",
+          "time": "14:41"
+        }
+      ],
+      "you": "Du",
+      "badgeBlocked": "Blockerad",
+      "menuUnblocked": "Användare avblockerad",
+      "emoji": "Emoji",
+      "menuBlocked": "Användare blockerad",
+      "menuDeleted": "Konversationen raderades"
+    }
+  },
+  "adminHub": {
+    "all": "Alla",
+    "navTitle": "Moduler",
+    "placeholder": "Platshållare",
+    "search": "Söka",
+    "save": "Spara",
+    "export": "Exportera CSV",
+    "now": "Nu",
+    "me": "Du",
+    "system": "System",
+    "modules": [
+      {
+        "label": "Översikt"
+      },
+      {
+        "label": "Användare"
+      },
+      {
+        "label": "Innehåll"
+      },
+      {
+        "label": "Prenumerationer"
+      },
+      {
+        "label": "Massaviseringar"
+      },
+      {
+        "label": "Revisionslogg"
+      },
+      {
+        "label": "Roller"
+      },
+      {
+        "label": "Webbplatsinställningar"
+      },
+      {
+        "label": "Supportbiljetter"
+      },
+      {
+        "label": "Systemhälsa"
+      }
+    ],
+    "count": "rader",
+    "exported": "Fil nedladdad",
+    "empty": "Inga matchande rader.",
+    "users": {
+      "cols": {
+        "role": "Roll",
+        "name": "Namn",
+        "status": "Ange",
+        "joined": "Anslöt sig",
+        "last": "Sista aktiviteten"
+      },
+      "title": "Användarhantering",
+      "searchPh": "Sök på namn eller e-post",
+      "roleLabel": "Roll",
+      "roles": {
+        "admin": "Administration",
+        "member": "Medlem",
+        "moderator": "Moderator",
+        "all": "Alla roller"
+      },
+      "statusLabel": "Ange",
+      "statuses": {
+        "blocked": "Blockerad",
+        "active": "Aktiv",
+        "all": "Alla stater"
+      },
+      "actions": {
+        "block": "Blockera",
+        "unblock": "Avblockera",
+        "export": "Exportera CSV",
+        "password": "Återställ lösenordet"
+      },
+      "passwordNote": "Lösenordsåterställning är en platshållare: den behöver en fungerande brevlåda.",
+      "sub": "Sök och filtrera, blockera och avblockera, ändra roll och den senaste aktiviteten på varje konto.",
+      "empty": "Inga användare matchar sökningen.",
+      "rows": [
+        {
+          "name": "Salwa Abdelrahman",
+          "status": "aktiv",
+          "role": "medlem",
+          "joined": "12 mars",
+          "last": "4 minuter sedan",
+          "email": "salwa@luxa.app"
+        },
+        {
+          "status": "aktiv",
+          "role": "medlem",
+          "last": "18 minuter sedan",
+          "name": "Mohamed Adel",
+          "email": "m.adel@luxa.app",
+          "joined": "3 februari"
+        },
+        {
+          "name": "Mariam Elgendy",
+          "email": "mariam@luxa.app",
+          "status": "aktiv",
+          "last": "För en timme sedan",
+          "joined": "28 januari",
+          "role": "moderator"
+        },
+        {
+          "role": "medlem",
+          "status": "blockerad",
+          "last": "I går",
+          "name": "Youssef Elsharif",
+          "joined": "9 april",
+          "email": "youssef@luxa.app"
+        },
+        {
+          "email": "nour@luxa.app",
+          "name": "Nour Hassan",
+          "status": "aktiv",
+          "role": "administration",
+          "last": "Nu",
+          "joined": "15 december"
+        },
+        {
+          "role": "medlem",
+          "status": "aktiv",
+          "name": "Ahmed Samy",
+          "last": "3 dagar sedan",
+          "joined": "20 maj",
+          "email": "ahmed@luxa.app"
+        }
+      ],
+      "unblocked": "Kontot avblockerat",
+      "roleChanged": "Roll ändrad",
+      "blocked": "Kontot spärrat"
+    },
+    "content": {
+      "tabs": {
+        "lessons": "Lektioner",
+        "words": "Ord",
+        "games": "Spel",
+        "stories": "Berättelser"
+      },
+      "statuses": {
+        "all": "Alla",
+        "published": "Publicerad",
+        "draft": "Förslag",
+        "archived": "Arkiverad"
+      },
+      "actions": {
+        "publish": "Publicera",
+        "unpublish": "Avpublicera",
+        "restore": "Återställa",
+        "archive": "Arkiv",
+        "edit": "Redigera",
+        "cancel": "Avboka",
+        "saveEdit": "Spara",
+        "add": "Lägg till ett objekt"
+      },
+      "title": "Innehållshantering",
+      "unpublished": "Opublicerad",
+      "published": "Publicerad",
+      "archived": "Arkiverad",
+      "restored": "Återställd",
+      "editPh": "Objektets namn",
+      "updatedNow": "Just nu",
+      "items": [
+        {
+          "status": "publiceras",
+          "tab": "lektioner",
+          "updated": "2 dagar sedan",
+          "title": "Grunderna i uttalet"
+        },
+        {
+          "status": "publiceras",
+          "tab": "lektioner",
+          "title": "Nutid",
+          "updated": "4 dagar sedan"
+        },
+        {
+          "updated": "För en timme sedan",
+          "tab": "lektioner",
+          "status": "förslag",
+          "title": "50 vanliga ord"
+        },
+        {
+          "tab": "lektioner",
+          "updated": "För en vecka sedan",
+          "status": "arkiveras",
+          "title": "Vardagssamtal"
+        },
+        {
+          "tab": "ord",
+          "title": "konsistens",
+          "status": "publiceras",
+          "updated": "I går"
+        },
+        {
+          "tab": "ord",
+          "updated": "I går",
+          "status": "publiceras",
+          "title": "samla ihop sig"
+        },
+        {
+          "tab": "ord",
+          "updated": "3 timmar sedan",
+          "status": "förslag",
+          "title": "se fram emot"
+        },
+        {
+          "status": "arkiveras",
+          "tab": "ord",
+          "title": "bryta ner",
+          "updated": "9 dagar sedan"
+        },
+        {
+          "status": "publiceras",
+          "updated": "3 dagar sedan",
+          "tab": "berättelser",
+          "title": "Den gamla stadshistorien"
+        },
+        {
+          "tab": "berättelser",
+          "updated": "I dag",
+          "status": "förslag",
+          "title": "Ett brev från Kairo"
+        },
+        {
+          "tab": "berättelser",
+          "status": "arkiveras",
+          "title": "Sista resan",
+          "updated": "12 dagar sedan"
+        },
+        {
+          "status": "publiceras",
+          "updated": "2 dagar sedan",
+          "title": "Ordutmaning",
+          "tab": "spel"
+        },
+        {
+          "title": "Beställ meningen",
+          "tab": "spel",
+          "status": "publiceras",
+          "updated": "5 dagar sedan"
+        },
+        {
+          "tab": "spel",
+          "updated": "I dag",
+          "status": "förslag",
+          "title": "Lyssna och skriv"
+        }
+      ],
+      "sub": "Lektioner, ord, berättelser och spel: lägg till, redigera, publicera och arkivera.",
+      "edited": "Redigeringen har sparats",
+      "added": "Läggs till som utkast",
+      "empty": "Inga objekt i detta filter.",
+      "newTitle": "Nytt föremål"
+    },
+    "billing": {
+      "title": "Prenumerationer och betalningar",
+      "plansTitle": "Planer",
+      "statuses": {
+        "all": "Alla",
+        "paid": "Betalt",
+        "pending": "I avvaktan på",
+        "refunded": "Återbetalas"
+      },
+      "paymentsTitle": "Betalningar",
+      "actions": {
+        "refund": "Återbetalning",
+        "invoice": "Faktura",
+        "export": "Exportera CSV",
+        "confirm": "Bekräfta betalningen"
+      },
+      "refunded": "Återbetalas",
+      "empty": "Inga betalningar i detta filter.",
+      "sub": "Planer, betalningar, återbetalningar och fakturor.",
+      "plans": [
+        {
+          "name": "Månatlig",
+          "note": "per månad",
+          "members": "840 medlemmar",
+          "price": "450 EGP"
+        },
+        {
+          "name": "Årlig",
+          "members": "2 100 medlemmar",
+          "note": "per år · 17% rabatt",
+          "price": "4 500 EGP"
+        },
+        {
+          "price": "Beställnings",
+          "name": "Skolor",
+          "members": "12 skolor",
+          "note": "per termin"
+        }
+      ],
+      "confirmed": "Betalning bekräftad",
+      "invoiced": "Faktura nedladdad",
+      "rows": [
+        {
+          "user": "Mohamed Adel",
+          "plan": "Månatlig",
+          "amount": "450 EGP",
+          "status": "betalas",
+          "date": "4 december",
+          "method": "Vodafone Cash"
+        },
+        {
+          "plan": "Årlig",
+          "user": "Mariam Elgendy",
+          "method": "Banköverföring",
+          "status": "betalas",
+          "amount": "4 500 EGP",
+          "date": "3 december"
+        },
+        {
+          "user": "Salwa Abdelrahman",
+          "amount": "450 EGP",
+          "plan": "Månatlig",
+          "status": "i avvaktan på",
+          "date": "3 december",
+          "method": "InstaPay"
+        },
+        {
+          "user": "Ahmed Samy",
+          "method": "Kort",
+          "status": "betalas",
+          "plan": "Månatlig",
+          "amount": "450 EGP",
+          "date": "2 december"
+        },
+        {
+          "user": "Youssef Elsharif",
+          "plan": "Månatlig",
+          "amount": "450 EGP",
+          "method": "Vodafone Cash",
+          "status": "återbetalas",
+          "date": "1 december"
+        }
+      ],
+      "gateway": "Betalningsgatewayen är inte ansluten här, så överföringar bekräftas för hand."
+    },
+    "notify": {
+      "title": "Massaviseringar",
+      "audiences": [
+        {
+          "label": "Alla"
+        },
+        {
+          "label": "Aktiva medlemmar"
+        },
+        {
+          "label": "Moderatorer"
+        },
+        {
+          "label": "Blockerade konton"
+        }
+      ],
+      "audience": "Publik",
+      "sub": "Skapa en avisering för alla eller ett segment och följ vad som skickades.",
+      "send": "Skicka",
+      "sent": "Skickat",
+      "titlePh": "Aviseringsrubrik",
+      "bodyPh": "Anmälningsorgan",
+      "schedule": "Schema",
+      "scheduleNote": "Schemaläggning är inte tillgänglig här.",
+      "emptyBody": "Skriv en titel och en text innan du skickar.",
+      "nothing": "Inget har skickats ännu.",
+      "recipients": "mottagare",
+      "history": "Nyligen skickat"
+    },
+    "audit": {
+      "cols": {
+        "actor": "Skådespelare",
+        "when": "När",
+        "action": "Ändra"
+      },
+      "title": "Revisionslogg",
+      "seed": [
+        {
+          "actor": "Nour Hassan",
+          "when": "13:58",
+          "action": "Öppnade en inläggsrapport i Cairo club"
+        },
+        {
+          "actor": "Mariam Elgendy",
+          "action": "Gömde en kommentar i elevernas community",
+          "when": "13:47"
+        },
+        {
+          "actor": "Nour Hassan",
+          "when": "13:31",
+          "action": "Bekräftade en överföring från m.adel · 450 EGP"
+        },
+        {
+          "actor": "System",
+          "when": "03:00",
+          "action": "Automatisk säkerhetskopiering"
+        },
+        {
+          "actor": "Mariam Elgendy",
+          "when": "I går",
+          "action": "Publicerade nutidslektionen"
+        }
+      ],
+      "searchPh": "Sök i loggen",
+      "empty": "Inga matchande linjer.",
+      "sub": "Vem ändrade vad och när, från varje modul i panelen."
+    },
+    "roles": {
+      "locked": "Fast",
+      "names": {
+        "admin": "Administration",
+        "member": "Medlem",
+        "moderator": "Moderator"
+      },
+      "perms": [
+        {
+          "label": "Användarhantering"
+        },
+        {
+          "label": "Innehållshantering"
+        },
+        {
+          "label": "Betalningar"
+        },
+        {
+          "label": "Rapporter"
+        },
+        {
+          "label": "Webbplatsinställningar"
+        },
+        {
+          "label": "Revisionslogg"
+        }
+      ],
+      "sub": "Vad varje roll kan göra i panelen.",
+      "note": "Administratörsrollen är fixerad och kan inte ändras.",
+      "save": "Spara behörigheter",
+      "saved": "Behörigheterna har sparats",
+      "title": "Behörigheter och roller"
+    },
+    "settings": {
+      "title": "Webbplatsinställningar",
+      "sub": "Namn, e-post, standardspråk och poäng.",
+      "langs": [
+        "arabiska",
+        "engelska"
+      ],
+      "toggles": {
+        "maintenance": "Underhållsläge",
+        "registration": "Tillåt registrering"
+      },
+      "fields": {
+        "points": "Poäng per lektion",
+        "email": "Support e-post",
+        "lang": "Standardspråk",
+        "site": "Webbplatsens namn"
+      },
+      "defaults": {
+        "lang": "arabiska",
+        "email": "support@luxa.app"
+      },
+      "saved": "Inställningar sparade",
+      "maintenanceNote": "I underhållsläge ser besökare ett meddelande istället för webbplatsen.",
+      "save": "Spara inställningar"
+    },
+    "support": {
+      "filters": {
+        "open": "Öppna",
+        "closed": "Stängd",
+        "replied": "svarade"
+      },
+      "title": "Supportbiljetter",
+      "closed": "Biljetten stängd",
+      "replied": "Svar skickat",
+      "rows": [
+        {
+          "user": "Mohamed Adel",
+          "priority": "Hög",
+          "status": "öppna",
+          "subject": "Min överföring visas inte på mitt konto",
+          "age": "12 minuter sedan"
+        },
+        {
+          "user": "Salwa Abdelrahman",
+          "priority": "Medium",
+          "status": "öppna",
+          "age": "40 minuter sedan",
+          "subject": "Lektionerna öppnas inte på min iPhone"
+        },
+        {
+          "priority": "Låg",
+          "user": "Mariam Elgendy",
+          "age": "2 timmar sedan",
+          "subject": "Fakturabegäran för årsplanen",
+          "status": "svarade"
+        },
+        {
+          "user": "Youssef Elsharif",
+          "priority": "Hög",
+          "status": "stängd",
+          "age": "I går",
+          "subject": "Problem med att logga in"
+        }
+      ],
+      "empty": "Inga biljetter i detta filter.",
+      "sub": "Öppna biljetter, svar och stängning.",
+      "close": "Stäng biljetten",
+      "send": "Skicka svaret",
+      "replyPh": "Skriv svaret"
+    },
+    "health": {
+      "statuses": {
+        "ok": "Hälsosam",
+        "warn": "Långsam"
+      },
+      "services": [
+        {
+          "name": "Frontend",
+          "status": "ok",
+          "latency": "120 ms"
+        },
+        {
+          "name": "Meddelanden",
+          "status": "ok",
+          "latency": "84 ms"
+        },
+        {
+          "name": "Betalningar",
+          "status": "varna",
+          "latency": "640 ms"
+        },
+        {
+          "name": "Söka",
+          "status": "ok",
+          "latency": "210 ms"
+        }
+      ],
+      "sub": "Servicestatus, lagring och den senaste säkerhetskopieringen.",
+      "title": "Systemtillstånd och säkerhetskopior",
+      "backups": {
+        "title": "Säkerhetskopieringar",
+        "last": "Sista backup",
+        "now": "Nu",
+        "auto": "Schemalagda automatiska säkerhetskopieringar är inte tillgängliga här.",
+        "lastValue": "Idag 03:00",
+        "done": "Backup tagen",
+        "run": "Säkerhetskopiera nu"
+      },
+      "storage": {
+        "used": "42 GB",
+        "total": "100 GB",
+        "label": "Förvaring används"
+      }
+    }
+  },
+  "games": {
+    "level": {
+      "sub": "450 av 600 poäng till nästa nivå",
+      "title": "Nivå 7 · aktiv spelare",
+      "chip": "5 dagar"
+    },
+    "eyebrow": "SPELA & TÄVLA",
+    "daily": {
+      "kicker": "DAGLIG UTMANING",
+      "title": "Idag: ordlopp",
+      "start": "Start",
+      "close": "Nära",
+      "meta": "10 frågor · 3 minuter · +50 poäng",
+      "note": "Själva utmaningsfrågorna är inte en del av den här skärmen."
+    },
+    "title": "Spel och utmaningar",
+    "section": {
+      "games": "Lärande spel",
+      "duelsAll": "Se alla",
+      "all": "Se alla",
+      "less": "Mindre",
+      "board": "Leaderboard · denna vecka",
+      "last": "Senast spelad",
+      "best": "Bästa poäng",
+      "plays": "spelar",
+      "podium": "Toppen denna vecka",
+      "count": "6 spel",
+      "duels": "Dueller pågår"
+    },
+    "played": "Din tur är inne och väntar på motståndaren",
+    "cards": [
+      {
+        "tag": "STAVNING",
+        "plays": "12 pjäser",
+        "title": "Stavningsutmaning",
+        "last": "I går",
+        "sub": "Hör ordet och stava det rätt"
+      },
+      {
+        "last": "2 dagar sedan",
+        "sub": "Välj synonymen innan tiden rinner ut",
+        "title": "Ordlopp",
+        "tag": "ORDSLÖP",
+        "plays": "9 pjäser"
+      },
+      {
+        "tag": "DÖMA",
+        "title": "Beställ meningen",
+        "last": "3 dagar sedan",
+        "sub": "Lägg orden i rätt ordning",
+        "plays": "7 pjäser"
+      },
+      {
+        "sub": "Gissa från definitionen på 6 försök",
+        "last": "I dag",
+        "plays": "15 pjäser",
+        "tag": "ORD GISSNING",
+        "title": "Ord gissning"
+      },
+      {
+        "title": "Vocab duell",
+        "tag": "VOCAB-DUELL",
+        "last": "4 dagar sedan",
+        "sub": "Duellera en spelare på dina lektionsord",
+        "plays": "4 pjäser"
+      },
+      {
+        "last": "I går",
+        "tag": "LYSSNANDE",
+        "sub": "Lyssna på klippet och välj ordet",
+        "title": "Lyssnande utmaning",
+        "plays": "11 pjäser"
+      }
+    ],
+    "duels": [
+      {
+        "name": "Tarek Mansour"
+      },
+      {
+        "name": "Sami Abdelrahman"
+      },
+      {
+        "name": "Youssef Kamel"
+      }
+    ],
+    "states": {
+      "turn": "Din tur",
+      "waiting": "Väntar på motståndaren"
+    },
+    "board": [
+      {
+        "name": "Sami Abdelrahman",
+        "detail": "92% träffsäkerhet · 24 dueller"
+      },
+      {
+        "name": "Youssef Kamel",
+        "detail": "88% träffsäkerhet · 19 dueller"
+      },
+      {
+        "detail": "85% träffsäkerhet · 21 dueller",
+        "name": "Karim Elgendy"
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "detail": "81% träffsäkerhet · 16 dueller"
+      },
+      {
+        "name": "Karim Fouad",
+        "detail": "79% träffsäkerhet · 14 dueller"
+      }
+    ],
+    "me": "Du"
+  },
+  "learn": {
+    "title": "Lära sig",
+    "streak": {
+      "days": [
+        "ج",
+        "خ",
+        "ر",
+        "ث",
+        "ن",
+        "ح",
+        "س"
+      ],
+      "week": "Denna vecka",
+      "label": "5 dagar i rad"
+    },
+    "eyebrow": "DIN 90-DAGARS VÄG",
+    "lesson": {
+      "title": "Idag: shopping och köp",
+      "day": "DAG 12/90",
+      "start": "Börja lektionen",
+      "meta": "15 minuter · ordförråd + lyssnande",
+      "steps": "4 av 11 steg",
+      "sheetNote": "Hela lektionsskärmen (/lektion) kommer i nästa omgång.",
+      "path": "Spår: stream 2",
+      "close": "Nära",
+      "review": "Recension idag",
+      "sheetTitle": "Lektionssteg"
+    },
+    "stats": [
+      {
+        "label": "Dagar i rad"
+      },
+      {
+        "label": "Mål idag"
+      },
+      {
+        "label": "Ord att recensera"
+      }
+    ],
+    "steps": [
+      {
+        "label": "Lektionsintro"
+      },
+      {
+        "label": "6 nya ord"
+      },
+      {
+        "label": "Lyssna först"
+      },
+      {
+        "label": "Fyll luckan"
+      },
+      {
+        "label": "Andra lyssningen"
+      },
+      {
+        "label": "Säg orden"
+      },
+      {
+        "label": "Kort översättning"
+      },
+      {
+        "label": "Använd det i en mening"
+      },
+      {
+        "label": "Snabb recension"
+      },
+      {
+        "label": "Lektionsquiz"
+      },
+      {
+        "label": "Sammanfattning och poäng"
+      }
+    ],
+    "word": {
+      "kicker": "DAGENS ORD",
+      "saved": "Sparad",
+      "save": "Spara ordet",
+      "less": "Mindre",
+      "quote": "\"Jag fick den här jackan på ett fynd.\" – Jag fick den här jackan till ett mycket bra pris.",
+      "examples": [
+        "Fastigheter här är ett fynd jämfört med huvudstaden.",
+        "Hon prutade i tio minuter och fick ner priset."
+      ],
+      "more": "Fler exempel",
+      "listen": "Hör det"
+    },
+    "skills": {
+      "items": [
+        {
+          "label": "Ordförråd"
+        },
+        {
+          "label": "Grammatik"
+        },
+        {
+          "label": "Lyssnande"
+        },
+        {
+          "label": "Tal"
+        },
+        {
+          "label": "Läsning"
+        },
+        {
+          "label": "Handstil"
+        },
+        {
+          "label": "Konversation"
+        }
+      ],
+      "sub": "Denna vecka",
+      "title": "Dina färdigheter"
+    },
+    "upcoming": {
+      "rows": [
+        {
+          "title": "Ordförråd i samtal",
+          "meta": "Lektion 15 · 7 minuter"
+        },
+        {
+          "meta": "Lektion 8 · 12 minuter",
+          "title": "Lyssna: på marknaden"
+        },
+        {
+          "meta": "Snabb recension · 4 minuter",
+          "title": "Dagens ord"
+        }
+      ],
+      "title": "Dina nästa lektioner"
+    },
+    "review": {
+      "sub": "18 ord från de senaste 3 dagarna",
+      "title": "Granskning förfaller",
+      "cta": "Granska nu"
+    },
+    "speakFail": "Den här webbläsaren kan inte spela upp uttalet.",
+    "reviewNote": "Själva recensionen lever i träningsskärmen."
+  },
+  "profile": {
+    "title": "Min profil",
+    "eyebrow": "PROFIL",
+    "name": "Mostafa Elgohary",
+    "avatar": "P",
+    "edit": "Redigera profil",
+    "bio": "Jag lär mig engelska varje dag och delar med mig av det jag lär mig. Jag bryr mig om design och gemenskaper, och jag gillar en ordförrådsutmaning innan jag sover.",
+    "menu": {
+      "copied": "Länken har kopierats",
+      "copy": "Kopiera profillänken",
+      "shared": "Delningsarket har öppnats",
+      "share": "Dela profilen"
+    },
+    "handle": "@mostafa · gick med 2025",
+    "stats": [
+      {
+        "label": "inlägg"
+      },
+      {
+        "label": "anhängare"
+      },
+      {
+        "label": "följande"
+      },
+      {
+        "label": "nivå"
+      }
+    ],
+    "tabs": {
+      "achievements": "Prestationer",
+      "posts": "Inlägg",
+      "stories": "Berättelser"
+    },
+    "posts": [
+      {
+        "name": "Mostafa Elgohary",
+        "wordLabel": "utnämning",
+        "body": "Jag lyssnade på 15 minuter idag utan någon översättning. Ordet utnämning var mycket lättare i en hel mening.",
+        "time": "3 timmar sedan · offentlig",
+        "wordsChip": "Ord i inlägget"
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "wordLabel": "sammanhang",
+        "body": "Den första hela artikeln jag läste utan ordbok. Det som gjorde skillnaden var att orden satt i ett tydligt sammanhang.",
+        "wordsChip": "Ord i inlägget",
+        "time": "Igår · i läsgruppen"
+      }
+    ],
+    "commentPh": "Skriv en kommentar",
+    "send": "Skicka",
+    "liked": "Gillade",
+    "ach": {
+      "items": [
+        {
+          "sub": "Ordförråd",
+          "title": "De första 100 orden"
+        },
+        {
+          "sub": "Strimma",
+          "title": "7 dagar i rad"
+        },
+        {
+          "sub": "Spel",
+          "title": "Första duellen"
+        }
+      ],
+      "title": "Senaste prestationerna"
+    },
+    "achPage": {
+      "showAll": "Visa alla",
+      "showLess": "Visa mindre",
+      "medalsTitle": "Veckomedaljer",
+      "badgesTitle": "Märken",
+      "medals": [
+        {
+          "label": "100 ord",
+          "note": "Skriv 100 ord i veckans övningar."
+        },
+        {
+          "label": "7 dagars lyssnande",
+          "note": "Lyssna på en lektion varje dag i sju dagar."
+        },
+        {
+          "label": "Ord i sammanhang",
+          "note": "Använd ett nytt ord i en hel mening."
+        }
+      ],
+      "badges": [
+        {
+          "label": "Första lektionen"
+        },
+        {
+          "label": "10 lektioner"
+        },
+        {
+          "label": "Första enheten"
+        },
+        {
+          "label": "50 lektioner"
+        },
+        {
+          "label": "20 behärskade ord"
+        },
+        {
+          "label": "10 enheter"
+        },
+        {
+          "label": "3-dagars rad"
+        },
+        {
+          "label": "Veckans rad"
+        },
+        {
+          "label": "500 poäng"
+        },
+        {
+          "label": "Nattuggla"
+        }
+      ],
+      "badgesUnit": "märken"
+    },
+    "saved": "Inlägget har sparats",
+    "stories": {
+      "title": "Dina berättelser",
+      "empty": "Inga berättelser publicerade ännu."
+    },
+    "settings": {
+      "title": "Inställningar",
+      "email": {
+        "title": "Din e-post",
+        "private": "Inte synlig för någon",
+        "ph": "Nytt mejl",
+        "save": "Spara",
+        "cancel": "Avboka",
+        "saved": "E-post uppdaterad",
+        "bad": "Ange en giltig e-postadress"
+      },
+      "twofa": {
+        "disabled": "Tvåstegsverifiering är avstängd",
+        "enabled": "Tvåstegsverifiering är på",
+        "off": "Av · skyddar ditt konto med en kod från din autentiseringsapp",
+        "on": "På · skyddar ditt konto med en kod från din autentiseringsapp",
+        "title": "Tvåstegsverifiering"
+      },
+      "devices": {
+        "out": "Logga ut",
+        "outDone": "Loggade ut från den enheten",
+        "last": "senast aktiv på datorn, idag",
+        "current": "Denna enhet",
+        "title": "Inloggade enheter",
+        "unit": "enheter",
+        "list": [
+          {
+            "meta": "Kairo · idag 21:41",
+            "name": "Chrome · Windows"
+          },
+          {
+            "name": "Safari · iPhone",
+            "meta": "Kairo · igår 23:02"
+          },
+          {
+            "name": "Chrome · MacBook",
+            "meta": "Alexandria · Torsdag 18:20"
+          }
+        ]
+      },
+      "delete": {
+        "title": "Ta bort konto",
+        "modalTitle": "Ta bort konto",
+        "confirm": "Ta bort konto",
+        "sub": "Permanent, och det kan inte ångras",
+        "placeholder": "Det går inte att ta bort i den här versionen (platshållare)",
+        "modalBody": "Borttagningen är permanent och kan inte ångras. Skriv \"radera\" för att bekräfta.",
+        "ph": "Skriv radera"
+      },
+      "data": {
+        "title": "Dina data",
+        "done": "Din datakopia laddades ner",
+        "sub": "Ladda ner en kopia av dina uppgifter när som helst"
+      },
+      "sections": {
+        "account": "Konto",
+        "appearance": "Utseende",
+        "privacy": "Privatliv",
+        "notifications": "Aviseringar",
+        "sound": "Ljud och vibrationer"
+      },
+      "theme": {
+        "title": "Utseende",
+        "light": "Ljus",
+        "dark": "Mörk",
+        "sub": "Växla hela webbplatsen mellan mörkt och ljust"
+      },
+      "lang": {
+        "title": "Språk",
+        "en": "engelska",
+        "search": "Sök efter språk",
+        "close": "Nära",
+        "sub": "Gränssnittsspråk och sidriktning",
+        "noMatch": "Inget språk matchar den sökningen.",
+        "ar": "العربية",
+        "pick": "Välj ett språk"
+      },
+      "password": {
+        "title": "Lösenord",
+        "modalTitle": "Byt lösenord",
+        "current": "Aktuellt lösenord",
+        "next": "Nytt lösenord",
+        "confirm": "Bekräfta nytt lösenord",
+        "save": "Spara",
+        "short": "Minst 8 tecken",
+        "bad": "De två lösenorden stämmer inte överens",
+        "done": "Lösenordet uppdaterat",
+        "sub": "Senast ändrat för 3 månader sedan"
+      },
+      "browser": {
+        "title": "Webbläsaraviseringar på den här enheten",
+        "off": "Av",
+        "on": "På för den här enheten",
+        "test": "Skicka ett test",
+        "enable": "Aktivera",
+        "denied": "Blockerad av webbläsaren. Öppna webbplatsinställningarna i din webbläsare, tillåt aviseringar och kom sedan tillbaka hit.",
+        "sub": "ett systemmeddelande visas även när webbplatsen är i bakgrunden",
+        "unsupported": "Den här webbläsaren stöder inte systemaviseringar.",
+        "testBody": "Ett testmeddelande från dina inställningar.",
+        "granted": "Webbläsaraviseringar är på",
+        "deniedToast": "Webbläsaren vägrade tillstånd för meddelanden"
+      },
+      "notifPrefs": {
+        "title": "Aviseringstyper",
+        "rows": [
+          {
+            "label": "Kommentarer",
+            "sub": "när någon kommenterar ditt inlägg"
+          },
+          {
+            "label": "Följare",
+            "sub": "när någon börjar följa dig"
+          },
+          {
+            "label": "Gillar",
+            "sub": "när någon gillar ditt inlägg"
+          },
+          {
+            "label": "Meddelanden",
+            "sub": "nya meddelanden från samhället"
+          },
+          {
+            "label": "Meddelanden",
+            "sub": "plattforms- och verkstadsmeddelanden"
+          }
+        ]
+      },
+      "privacy": {
+        "profile": {
+          "title": "Vem ser din profil",
+          "sub": "styr din profil och din statistik"
+        },
+        "options": {
+          "followers": "Följare",
+          "everyone": "Alla",
+          "me": "Bara jag"
+        },
+        "posts": {
+          "sub": "gäller nya och äldre inlägg",
+          "title": "Vem ser dina inlägg"
+        }
+      },
+      "signout": "Logga ut",
+      "sound": {
+        "haptics": {
+          "title": "Vibration",
+          "sub": "ett lätt tryck på primära knappar"
+        },
+        "effects": {
+          "title": "App låter",
+          "sub": "rätt och fel svarstoner"
+        }
+      },
+      "saved": "Sparad",
+      "signoutConfirm": "Logga ut",
+      "cancel": "Avboka",
+      "signoutBody": "Du går tillbaka till inloggningssidan och kan logga in igen med samma uppgifter.",
+      "signoutTitle": "Logga ut?"
+    }
+  },
+  "notifications": {
+    "unreadUnit": "oläst",
+    "title": "Aviseringar",
+    "markAll": "Markera allt som läst",
+    "tabs": {
+      "prefs": "Inställningar",
+      "activity": "Aktivitet"
+    },
+    "markedOne": "Avisering markerad som läst",
+    "items": [
+      {
+        "time": "12 minuter sedan",
+        "sub": "ditt inlägg om att lära sig ord från sammanhanget",
+        "text": "kommenterade ditt inlägg",
+        "name": "Salwa Abdel Rahman"
+      },
+      {
+        "name": "Youssef Kamel",
+        "text": "började följa dig",
+        "time": "en timme sedan"
+      },
+      {
+        "text": "nämnde dig i ett inlägg",
+        "time": "för två timmar sedan",
+        "name": "Läsgemenskap"
+      },
+      {
+        "time": "i går",
+        "sub": "samma inlägg",
+        "text": "svarade på din kommentar",
+        "name": "Karim Fathy"
+      },
+      {
+        "time": "i går",
+        "name": "Dagsserie",
+        "text": "du tappar din rad om du inte avslutar dagens lektion"
+      },
+      {
+        "name": "Meddelande",
+        "time": "för två dagar sedan",
+        "text": "uttalsworkshop på torsdag kl 20.00"
+      }
+    ],
+    "markedAll": "Alla aviseringar markerade som lästa",
+    "quiet": {
+      "title": "Tysta timmar",
+      "from": "Från",
+      "on": "På",
+      "off": "Av",
+      "sub": "Aviseringar förblir tysta och vibrerar inte under dessa timmar och återupptas efter att de upphör.",
+      "offToast": "Tysta timmar är avstängda",
+      "onToast": "Tysta timmar pågår"
+    },
+    "reminder": {
+      "title": "Studiepåminnelse",
+      "saved": "Påminnelsetid sparad",
+      "sub": "Välj den tid du vill ha lektionspåminnelsen, en gång om dagen."
+    }
+  },
+  "lesson": {
+    "title": "Din inlärningsväg",
+    "hero": {
+      "unit": "Enhet 3 · Handla och köpa",
+      "kicker": "FORTSÄTT DÄR DU BLICK",
+      "resume": "Fortsätt lektionen",
+      "review": "Granska 18 ord",
+      "step": "Lektion 6 av 12",
+      "sub": "Dagens lektion är 15 minuter om shopping och köp, och du har 18 ord som ska granskas."
+    },
+    "levelsTitle": "Nivåer",
+    "levels": [
+      {
+        "name": "Grund",
+        "note": "Komplett"
+      },
+      {
+        "note": "Komplett",
+        "name": "Nivå A1"
+      },
+      {
+        "name": "Nivå A2",
+        "note": "6 av 12 enheter"
+      },
+      {
+        "name": "Nivå B1",
+        "note": "Låst"
+      },
+      {
+        "note": "Låst",
+        "name": "Nivå B2"
+      }
+    ],
+    "unitsTitle": "Enheter",
+    "units": [
+      {
+        "label": "Komplett",
+        "name": "Enhet 1",
+        "sub": "Inledningar och hälsningar · 12 lektioner · enhetstest"
+      },
+      {
+        "name": "Enhet 2",
+        "label": "Komplett",
+        "sub": "Vardag · 12 lektioner · enhetstest"
+      },
+      {
+        "label": "Pågår",
+        "sub": "Shopping och köp · 6 av 12 lektioner",
+        "name": "Enhet 3"
+      },
+      {
+        "label": "Låst",
+        "sub": "Resor och transport · 12 lektioner · enhetstest",
+        "name": "Enhet 4"
+      }
+    ],
+    "stepsTitle": "Lektionssteg",
+    "stepWord": "Lektion",
+    "stepDone": "Gjort",
+    "stepNow": "Nu",
+    "stepNext": "Nästa",
+    "lockedNote": "Denna enhet öppnas efter föregående enhetstest."
+  }
+};

@@ -1,0 +1,1997 @@
+/* Nederlands: dictionary generated from the English source. Keys not listed here fall back to English. */
+export const nl = {
+  "nav": {
+    "groups": [
+      {
+        "title": "Begin met leren",
+        "items": [
+          {
+            "label": "Thuis"
+          },
+          {
+            "label": "Lessen"
+          },
+          {
+            "label": "Oefening"
+          },
+          {
+            "label": "Punten"
+          }
+        ]
+      },
+      {
+        "items": [
+          {
+            "label": "Gemeenschap"
+          },
+          {
+            "label": "Spellen"
+          },
+          {
+            "label": "Berichten"
+          }
+        ],
+        "title": "Verbind en ontdek"
+      },
+      {
+        "items": [
+          {
+            "label": "Profiel"
+          },
+          {
+            "label": "Meldingen"
+          },
+          {
+            "label": "Instellingen"
+          }
+        ],
+        "title": "Jouw ruimte"
+      }
+    ],
+    "tabs": [
+      {
+        "label": "Thuis"
+      },
+      {
+        "label": "Lessen"
+      },
+      {
+        "label": "Gemeenschap"
+      },
+      {
+        "label": "Spellen"
+      },
+      {
+        "label": "Berichten"
+      }
+    ],
+    "aria": "Navigatie",
+    "more": "Meer",
+    "plus": {
+      "sub": "Extra functies voor leden"
+    }
+  },
+  "app": {
+    "notifications": "Meldingen",
+    "account": "Uw rekening",
+    "search": "Zoek mensen, games of onderwerpen..."
+  },
+  "side": {
+    "learningTitle": "Jouw leertraject",
+    "learningKicker": "UW VOLGENDE LEERSTAP",
+    "discoverRows": [
+      {
+        "title": "Spellen",
+        "sub": "Leer door te concurreren"
+      },
+      {
+        "title": "Gemeenschappen",
+        "sub": "Interesses die je verzamelen"
+      },
+      {
+        "sub": "Jouw leertraject",
+        "title": "Lessen"
+      }
+    ],
+    "learningText": "Je bent op dag 12 van 90. Vandaag duurt 15 minuten op het scherm en daarbuiten, en 18 woorden moeten worden beoordeeld.",
+    "learningCta": "Open je pad",
+    "discover": "Ontdek LUXA",
+    "note": "Leer in je eigen tempo, geniet van het proces en blijf dicht bij je gemeenschap."
+  },
+  "home": {
+    "title": "Thuis",
+    "stories": [
+      {
+        "label": "Salma · lezen",
+        "name": "Salma",
+        "topic": "Lezing",
+        "time": "2 uur geleden"
+      },
+      {
+        "topic": "Woord",
+        "time": "3 uur geleden",
+        "label": "Yousef · woord",
+        "name": "Yousef"
+      },
+      {
+        "topic": "Beoordeling",
+        "name": "Karim",
+        "time": "5 uur geleden",
+        "label": "Karim · recensie"
+      },
+      {
+        "label": "Mariam · workshop",
+        "name": "Mariam",
+        "topic": "Werkplaats",
+        "time": "Gisteren",
+        "flag": "Volgende"
+      }
+    ],
+    "eyebrow": "SOCIAAL EERST · OVERAL LEREN",
+    "storySend": "Versturen",
+    "storyNow": "Nu",
+    "storyClose": "Dichtbij",
+    "storyReact": "Reageren",
+    "storyReport": "Rapport",
+    "storyHide": "Verbergen",
+    "storyMenu": "Verhaalopties",
+    "storyMute": "Account dempen",
+    "storyReply": "Stuur een antwoord...",
+    "storySent": "Je antwoord is verzonden",
+    "storyCopyLink": "Kopieer link",
+    "storyReported": "Gerapporteerd",
+    "storyReactSent": "Je reactie is verzonden",
+    "storyMine": "Jouw verhaal",
+    "storyHidden": "Verborgen",
+    "storyLinkCopied": "Link gekopieerd",
+    "word": {
+      "term": "bijeenkomen",
+      "stop": "Stop",
+      "foot": "Woordsoort · zie een voorbeeld",
+      "kicker": "Woord van de dag · uit de les Verbindende Woorden",
+      "cta": "Open de les",
+      "play": "Hoor het woord"
+    },
+    "composer": {
+      "publish": "Na",
+      "video": "Video",
+      "poll": "Opiniepeiling",
+      "you": "Jij",
+      "now": "Zojuist",
+      "disabledHint": "Nog niet beschikbaar",
+      "placeholder": "Deel iets nieuws... schrijf in het Arabisch of Engels"
+    },
+    "filters": {
+      "note": "Gesorteerd op nieuwste",
+      "following": "Volgende",
+      "all": "Alle",
+      "nearby": "Bij jou in de buurt"
+    },
+    "storyMuted": "Account gedempt",
+    "postActions": {
+      "comment": "opmerkingen",
+      "writeComment": "Schrijf een reactie…",
+      "like": "houdt"
+    },
+    "posts": [
+      {
+        "name": "Salma Abdelrahman",
+        "handle": "@salma.r",
+        "chips": [
+          {
+            "en": "context",
+            "ar": "de setting rond een woord"
+          },
+          {
+            "en": "gewoonte",
+            "ar": "een herhaalde actie"
+          }
+        ],
+        "share": "Deel",
+        "menu": "Opties",
+        "save": "Redden",
+        "meta": "2 uur geleden · Leesgemeenschap",
+        "bodyStrong": "Het verschil is dat je een woord uit zijn context leert, en niet uit zichzelf.",
+        "body": "Mijn eerste week van de leesuitdaging zit erop. ✦ Ik heb een volledig artikel gelezen zonder één keer de vertaler te openen."
+      },
+      {
+        "poll": [
+          {
+            "label": "hoewel"
+          },
+          {
+            "label": "door"
+          },
+          {
+            "label": "grondig"
+          }
+        ],
+        "handle": "@yousef.k",
+        "meta": "4 uur geleden",
+        "name": "Yousef Kamel",
+        "menu": "Opties",
+        "body": "Welk Engelse woord struikelt je het meest als je het hardop uitspreekt?",
+        "votes": "124 stemmen · Nog 2 dagen"
+      }
+    ],
+    "sortLabel": "Sorteer berichten",
+    "copyLink": "Kopieer link naar bericht",
+    "postsLabel": "Woorden in dit bericht"
+  },
+  "mockupBoard": {
+    "sub": "86 goedgekeurde schermen, ieder op zijn eigen route.",
+    "title": "Schermbord",
+    "all": "Alle schermen"
+  },
+  "prefs": {
+    "toLight": "Schakel over naar het lichtthema",
+    "toEnglish": "Schakel over naar Engels",
+    "toArabic": "Schakel over naar Arabisch",
+    "toDark": "Schakel over naar het donkere thema"
+  },
+  "pending": {
+    "title": "In uitvoering",
+    "body": "Dit scherm is nog niet gebouwd. De goedgekeurde afbeeldingen:"
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "password": "Wachtwoord",
+      "email": "E-mail",
+      "submit": "Log in",
+      "forgot": "Wachtwoord vergeten?",
+      "or": "of",
+      "google": "Ga verder met Google",
+      "create": "Maak er een",
+      "emailPlaceholder": "naam@voorbeeld.com",
+      "showPassword": "Wachtwoord tonen",
+      "noAccount": "Nog geen account?",
+      "hidePassword": "Wachtwoord verbergen",
+      "remember": "Onthoud mij",
+      "errPassword": "Voer uw wachtwoord in.",
+      "errEmail": "Voer een geldig e-mailadres in.",
+      "sub": "Ga verder waar je was gebleven: je lessen en community's wachten op je.",
+      "notice": "Dit is alleen een UI-voorbeeld. Er is geen server verbonden, dus inloggen doet niets."
+    },
+    "register": {
+      "username": "Gebruikersnaam",
+      "email": "E-mail",
+      "available": "Beschikbaar",
+      "password": "Wachtwoord",
+      "strengthValue": "Medium",
+      "haveAccount": "Heeft u al een account?",
+      "signIn": "Log in",
+      "consentLead": "Ik ga akkoord met de",
+      "termsLabel": "Gebruiksvoorwaarden",
+      "strengthLabel": "Wachtwoordsterkte:",
+      "submit": "Account aanmaken",
+      "usernamePlaceholder": "mostafa_bijv",
+      "title": "Account aanmaken",
+      "privacyLabel": "en het privacybeleid",
+      "sub": "Nog één minuut en we beginnen met je eerste les.",
+      "strengthHint": "Minimaal 12 tekens, en geen gewoon woord of bekende naam.",
+      "consentAria": "Ga akkoord met de gebruiksvoorwaarden en het privacybeleid"
+    },
+    "quote": "Eén kleine stap per dag, en over een jaar bevindt u zich ergens anders.",
+    "verify": {
+      "resendUnit": "seconden",
+      "back": "Terug naar inloggen",
+      "resendReady": "U kunt nu een nieuwe link aanvragen.",
+      "resend": "Stuur de link opnieuw",
+      "title": "Bevestig uw e-mail",
+      "sent": "We hebben een nieuwe link gestuurd.",
+      "resendIn": "Je kunt het opnieuw insturen",
+      "sub": "We hebben een bevestigingslink naar uw inbox gestuurd. Open het zodat we de installatie kunnen voltooien en uw spammap kunnen controleren als deze niet is aangekomen."
+    },
+    "confirm": {
+      "title": "Uw e-mail is bevestigd",
+      "back": "Terug naar inloggen",
+      "emailLabel": "E-mail bevestigd",
+      "submit": "Maak uw gegevens af",
+      "sub": "Vul uw gegevens in en we kunnen beginnen."
+    },
+    "reset": {
+      "email": "E-mail",
+      "emailPlaceholder": "naam@voorbeeld.com",
+      "errEmail": "Voer een geldig e-mailadres in.",
+      "submit": "Stuur de link",
+      "haveAccount": "Heeft u een account?",
+      "title": "Reset uw wachtwoord",
+      "signIn": "Log in",
+      "sent": "Als dat adres bij ons geregistreerd is, zal de link binnenkort in uw inbox verschijnen.",
+      "sub": "Vul uw e-mailadres in en wij sturen u een link waarmee u uw wachtwoord kunt wijzigen. De link is goed voor een uur."
+    },
+    "resetNew": {
+      "strengthLabel": "Wachtwoordsterkte:",
+      "strengthWeak": "Zwak",
+      "strengthMedium": "Medium",
+      "strengthStrong": "Sterk",
+      "submit": "Wachtwoord wijzigen",
+      "back": "Terug naar inloggen",
+      "password": "Nieuw wachtwoord",
+      "title": "Nieuw wachtwoord",
+      "confirm": "Typ het wachtwoord opnieuw",
+      "sub": "Kies een nieuw wachtwoord. Het zal overal gebruikt worden.",
+      "errMatch": "De twee wachtwoorden komen niet overeen.",
+      "errShort": "Gebruik minimaal 12 tekens."
+    }
+  },
+  "legal": {
+    "consent": {
+      "ready": "Je hebt het einde bereikt. U kunt nu akkoord gaan.",
+      "hint": "Scroll naar het einde van de voorwaarden om de overeenkomstknop in te schakelen.",
+      "acceptedOn": "Uw overeenkomst is op dit apparaat vastgelegd op",
+      "accept": "Ik ga akkoord met de voorwaarden"
+    },
+    "terms": {
+      "title": "Gebruiksvoorwaarden",
+      "sections": [
+        {
+          "body": [
+            null,
+            "Sommige functies zijn mogelijk experimenteel of niet beschikbaar in uw land; waar dat van toepassing is, zullen we dat zeggen."
+          ],
+          "title": "Wat LUXA is"
+        },
+        {
+          "title": "Uw rekening",
+          "body": [
+            "Voor de meeste functies heb je een account nodig. De naam en het e-mailadres dat u registreert, moeten correct zijn, en één account per persoon.",
+            "U bent verantwoordelijk voor het veilig houden van uw wachtwoord en voor alles wat vanuit uw account wordt gedaan. Vertel het ons onmiddellijk als u een aanmelding opmerkt die u niet herkent."
+          ]
+        },
+        {
+          "title": "Acceptabel gebruik",
+          "body": [
+            "Gebruik het platform niet om iemand te misbruiken, te bedreigen of zich voor te doen als iemand, of om onwettige, misleidende of kwaadaardige inhoud te plaatsen.",
+            "Probeer niet de service te verbreken, de technische limieten te omzeilen of automatisch en zonder toestemming de gegevens van andere leden te verzamelen."
+          ]
+        },
+        {
+          "title": "Communautaire regels",
+          "body": [
+            null,
+            "U kunt inhoud melden die deze regels overtreedt. Wij beoordelen de meldingen en ondernemen actie. We kunnen inhoud verwijderen of een account beperken wanneer een overtreding zich herhaalt."
+          ]
+        },
+        {
+          "title": "Inhoud en eigendom",
+          "body": [
+            "Uw inhoud blijft van u. Door het te plaatsen, geeft u ons een niet-exclusieve licentie om het op het platform te tonen en te verspreiden zoals leden het zien.",
+            "Het platformontwerp, de lessen, het materiaal en de merken zijn eigendom van LUXA of haar licentiegevers en mogen niet worden gekopieerd of doorverkocht."
+          ]
+        },
+        {
+          "body": [
+            "Leermateriaal is voor persoonlijk gebruik. Ze mogen zonder schriftelijke toestemming niet opnieuw worden gepubliceerd, verkocht of gebruikt om een ​​ander product te trainen.",
+            "We doen ons best om de stof accuraat te houden, maar leren is je eigen werk en we beloven geen bepaald examenresultaat of niveau."
+          ],
+          "title": "Lessen en materialen"
+        },
+        {
+          "body": [
+            "De details, prijs en duur van elk abonnement verschijnen voordat u koopt, en er wordt niets in rekening gebracht zonder uw uitdrukkelijke toestemming.",
+            "Betalingen zijn niet mogelijk in deze versie van het platform. Elke getoonde prijs of betaalde functie is slechts een voorbeeld van de interface."
+          ],
+          "title": "Abonnementen en betalingen"
+        },
+        {
+          "body": [
+            "U kunt uw account op elk gewenst moment verwijderen via uw profielinstellingen. Door te verwijderen wordt uw toegang stopgezet en wordt uw eigen inhoud verwijderd.",
+            "We kunnen een account opschorten als deze voorwaarden niet worden nageleefd, waarbij we u waar mogelijk vertellen waarom."
+          ],
+          "title": "Uw account beëindigen"
+        },
+        {
+          "title": "Wijzigingen in deze voorwaarden",
+          "body": [
+            "We kunnen deze voorwaarden bijwerken als de service of de regels veranderen. De update wordt hier gepubliceerd met de datum ervan, en we zullen u binnen het platform vertellen of de wijziging aanzienlijk is.",
+            "Als u het platform na een update blijft gebruiken, accepteert u de geldende versie."
+          ]
+        },
+        {
+          "title": "Contact",
+          "body": [
+            "Als u vragen heeft over deze voorwaarden, schrijf dan naar support@luxa.example en wij zullen zo snel mogelijk antwoorden."
+          ]
+        }
+      ],
+      "updated": "Laatst bijgewerkt: december 2026",
+      "intro": "Welkom bij LUXA. Deze voorwaarden hebben betrekking op uw gebruik van het platform: de lessen, de community, de games en de berichten. Door het platform te gebruiken, gaat u ermee akkoord. Lees ze in uw eigen tempo en schrijf ons als er iets uitgelegd moet worden."
+    }
+  },
+  "landing": {
+    "nav": {
+      "login": "Log in",
+      "signIn": "Log in",
+      "start": "Begin gratis"
+    },
+    "hero": {
+      "titleA": "Leer met mensen,",
+      "cta": "Begin gratis",
+      "haveAccount": "Heeft u al een account?",
+      "signIn": "Log in",
+      "cards": [
+        {
+          "title": "Gemeenschap",
+          "sub": "Vrienden en ideeën"
+        },
+        {
+          "title": "Uitdagingen",
+          "sub": "Speel en verbeter"
+        },
+        {
+          "sub": "Eén stap per dag",
+          "title": "Dagelijks leren"
+        }
+      ],
+      "eyebrow": "Gemeenschap · Games · Leren",
+      "titleB": "en spelen om vooruit te komen.",
+      "orbit": "LEREN · SPELEN · VERBINDEN",
+      "proof": "Leer, deel en concurreer met uw kring"
+    },
+    "section": {
+      "cards": [
+        {
+          "body": "Post uw ideeën, volg uw vrienden en deel wat u bereikt.",
+          "title": "Een echte gemeenschap"
+        },
+        {
+          "body": "Solo- en groepsuitdagingen die leren leuk maken.",
+          "title": "Spelletjes leren"
+        },
+        {
+          "title": "Vooruitgang in jouw tempo",
+          "body": "Lessen, vaardigheden en niveaus die volgen hoe je het doet."
+        }
+      ],
+      "sub": "Een kleine sociale ruimte, en altijd iets nieuws te vinden.",
+      "eyebrow": "Alles op één plek",
+      "title": "Niet alleen een leersite"
+    },
+    "footer": {
+      "privacy": "Privacy",
+      "terms": "Voorwaarden",
+      "pricing": "Prijzen",
+      "contact": "Contact",
+      "rights": "© LUXA 2026"
+    },
+    "band": {
+      "title": "Jouw plaats wacht bij LUXA.",
+      "cta": "Word gratis lid",
+      "eyebrow": "Klaar om te beginnen?"
+    }
+  },
+  "admin": {
+    "title": "Bedieningspaneel",
+    "sub": "Alles wat hier gebeurt: beoordeling, rapporten, ondersteuning, de bot, punten en site-instellingen.",
+    "stats": [
+      {
+        "label": "nu online",
+        "note": "3+ sinds gisteren"
+      },
+      {
+        "label": "rapporten openen",
+        "note": "2 nieuw"
+      },
+      {
+        "label": "leden",
+        "note": "18+ deze week"
+      },
+      {
+        "note": "3 overdrachten",
+        "label": "betalingen wachten"
+      }
+    ],
+    "eyebrow": "CONTROLEPANEEL",
+    "chart": {
+      "today": "Vandaag",
+      "days": [
+        "Zat",
+        "Vr",
+        "Do",
+        "wo",
+        "di",
+        "ma",
+        "Zon"
+      ],
+      "title": "Bezoekers, laatste 7 dagen"
+    },
+    "queues": {
+      "rows": [
+        {
+          "label": "wachtrijen werken"
+        },
+        {
+          "label": "rapporten openen"
+        },
+        {
+          "label": "betalingen wachten"
+        },
+        {
+          "label": "botvragen ontbreken"
+        }
+      ],
+      "title": "Wachtrijen",
+      "open": "Open de rapporten"
+    },
+    "events": {
+      "now": "Nu",
+      "rows": [
+        {
+          "tag": "Nieuw",
+          "title": "Bericht gerapporteerd in de club in Caïro",
+          "time": "1:58 · gisteren"
+        },
+        {
+          "tag": "Wachten",
+          "title": "Overdracht · m.adel",
+          "time": "1:47 · 450 euro"
+        },
+        {
+          "tag": "Gesloten",
+          "title": "Botvraag ontbreekt",
+          "time": "1:12 · Verzamelen"
+        },
+        {
+          "tag": "Klaar",
+          "title": "Nieuw account",
+          "time": "1:31 · niet geverifieerd"
+        }
+      ],
+      "title": "Laatste evenementen"
+    },
+    "tiles": [
+      {
+        "title": "Beoordeling",
+        "sub": "Competitie en organisatie"
+      },
+      {
+        "title": "Rapporten",
+        "sub": "Verslagen en inhoud"
+      },
+      {
+        "title": "Bot",
+        "sub": "Voorgestelde antwoorden en vragen"
+      },
+      {
+        "title": "Steun",
+        "sub": "Controleer overboekingen en betalingen"
+      }
+    ],
+    "soon": "Dit scherm zit nog niet in de goedgekeurde set."
+  },
+  "adminReports": {
+    "title": "Rapporten",
+    "filters": {
+      "open": "Nieuw",
+      "closed": "Gesloten",
+      "review": "Wordt beoordeeld"
+    },
+    "eyebrow": "BEHEERDER · MODERATIE",
+    "actions": {
+      "hide": "Verberg het bericht",
+      "log": "Geschiedenis",
+      "ignore": "Negeer het rapport"
+    },
+    "items": [
+      {
+        "tag": "Misbruik",
+        "place": "Leesclubje",
+        "time": "3 minuten geleden",
+        "title": "Bericht gerapporteerd",
+        "body": "Het bericht benoemt en valt een student aan."
+      },
+      {
+        "body": "De opmerking is gericht op een ander lid in dezelfde thread.",
+        "tag": "Targeting",
+        "title": "Commentaar gerapporteerd",
+        "time": "22 minuten geleden",
+        "place": "Gemeenschap van leerlingen"
+      },
+      {
+        "tag": "Spam",
+        "place": "Berichten",
+        "time": "51 minuten geleden",
+        "title": "Rekening gerapporteerd",
+        "body": "Het account verzendt betaalde links privé."
+      }
+    ],
+    "logged": "De historie zit alleen in de goedgekeurde mockup.",
+    "empty": "Geen rapporten in dit filter.",
+    "hidden": "Inhoud verborgen",
+    "ignored": "Rapport genegeerd"
+  },
+  "communities": {
+    "cards": [
+      {
+        "name": "Leesclubje",
+        "sub": "Wij lezen samen"
+      },
+      {
+        "name": "Luisterclub",
+        "sub": "Leer door te luisteren"
+      },
+      {
+        "sub": "Wij leren samen",
+        "name": "Studenten"
+      }
+    ],
+    "title": "Gemeenschapscentrum",
+    "countUnit": "gemeenschappen",
+    "create": "Creëer een gemeenschap",
+    "yourTitle": "Jouw gemeenschappen",
+    "featured": {
+      "stats": [
+        {
+          "label": "moderatoren"
+        },
+        {
+          "label": "leden"
+        },
+        {
+          "label": "online"
+        }
+      ],
+      "join": "Meedoen",
+      "joined": "Aangesloten",
+      "open": "Open gemeenschap",
+      "title": "Dagelijkse leesgemeenschap",
+      "moreMembers": "en nog 44 leden",
+      "badge": "Uitgelichte gemeenschap",
+      "body": "We lezen één kort artikel per dag en praten over de nieuwe woorden voordat we ze gebruiken. Vandaag hebben we het over leesgewoonten."
+    },
+    "activity": {
+      "filters": {
+        "all": "Alle",
+        "posts": "Berichten"
+      },
+      "items": [
+        {
+          "term": "samenhang",
+          "place": "in de Leesclub",
+          "time": "35 minuten geleden",
+          "name": "Mariam Elgendy",
+          "text": "Ik hield vijf aantekeningen bij van het artikel van vandaag, en elk woord waar ik bij stopte, ging in mijn notitieboekje. Zullen we morgen een groepsreview proberen?"
+        }
+      ],
+      "copied": "Link gekopieerd",
+      "like": "Leuk vinden",
+      "comment": "Opmerking",
+      "share": "Deel",
+      "title": "Laatste activiteit in uw community's",
+      "empty": "Er zijn nog geen dergelijke activiteiten."
+    },
+    "explore": "Ontdek alle gemeenschappen",
+    "exploreMore": "Laat minder zien",
+    "sheet": {
+      "submit": "Creëren",
+      "name": "Gemeenschapsnaam",
+      "title": "Nieuwe gemeenschap",
+      "cancel": "Annuleren",
+      "created": "Gemeenschap gecreëerd",
+      "placeholder": "Bijvoorbeeld: Conversatieclub"
+    }
+  },
+  "messages": {
+    "title": "Berichten",
+    "tabs": {
+      "unread": "Ongelezen",
+      "all": "Alle",
+      "groups": "Groepen"
+    },
+    "search": "Gesprekken zoeken...",
+    "newMessage": "Nieuw gesprek",
+    "conversations": [
+      {
+        "name": "Salwa Abdelrahman",
+        "preview": "De luisterclublink die ik je heb gestuurd",
+        "time": "14:40 uur"
+      },
+      {
+        "preview": "Typen...",
+        "time": "14:36 ​​uur",
+        "name": "Youssef Kamel"
+      },
+      {
+        "name": "Dagelijkse leesgemeenschap",
+        "preview": "Mariam: zullen we vanavond om 9 uur beginnen?",
+        "time": "13:58 uur"
+      },
+      {
+        "time": "Gisteren",
+        "preview": "Bedankt voor de opmerking, ik heb de uitspraak aangepast",
+        "name": "Nourhan Saeed"
+      },
+      {
+        "name": "Karim Fouad",
+        "time": "Gisteren",
+        "preview": "Ik ben klaar voor de uitdaging van morgen"
+      },
+      {
+        "time": "Donderdag",
+        "name": "Mariam Elgendy",
+        "preview": "Dat artikel was echt nuttig"
+      }
+    ],
+    "eyebrow": "BERICHTEN",
+    "note": "Privéberichten alleen tussen twee personen.",
+    "thread": {
+      "name": "Salwa Abdelrahman",
+      "pinned": "Vastgezet",
+      "today": "Vandaag",
+      "typing": "Typen...",
+      "back": "Rug",
+      "send": "Versturen",
+      "admin": "Moderator",
+      "reply": "Antwoord",
+      "react": "Reageren",
+      "closeReply": "Antwoord annuleren",
+      "menuReport": "Rapport",
+      "menuReported": "Gerapporteerd",
+      "replyTo": "Reageren op",
+      "menuProfile": "Bekijk profiel",
+      "placeholder": "Schrijf een bericht...",
+      "menuBlock": "Gebruiker blokkeren",
+      "menu": "Gesprek opties",
+      "menuMute": "Meldingen dempen",
+      "badgeMuted": "Gedempt",
+      "badgeBlocked": "Geblokkeerd",
+      "emoji": "Emoji",
+      "you": "Jij",
+      "youInitial": "Y",
+      "now": "Nu",
+      "messages": [
+        {
+          "name": "Salwa Abdelrahman",
+          "time": "14:28 uur",
+          "text": "Hoe onthoud je de nieuwe woorden nadat je een les hebt afgerond?"
+        },
+        {
+          "name": "Jij",
+          "text": "Bij elk woord schrijf ik één zin en luister er vervolgens met mijn eigen stem naar. Het maakt een groot verschil.",
+          "time": "14:31 uur"
+        },
+        {
+          "name": "Salwa Abdelrahman",
+          "text": "Leuk idee, ik ga het vanaf vandaag proberen.",
+          "time": "14:33 uur"
+        },
+        {
+          "name": "Salwa Abdelrahman",
+          "time": "14:40 uur",
+          "text": "Je hebt ook de luisterclublink, elke donderdag is er een uitspraakworkshop."
+        },
+        {
+          "name": "Jij",
+          "quote": {
+            "name": "Salwa Abdelrahman",
+            "text": "Je hebt ook de luisterclublink, elke donderdag is er een uitspraakworkshop."
+          },
+          "time": "14:41 uur",
+          "text": "Ik zal ernaar kijken en contact met je opnemen."
+        }
+      ],
+      "menuUnmuted": "Meldingen zijn niet gedempt",
+      "menuDeleted": "Gesprek verwijderd",
+      "menuDelete": "Gesprek verwijderen",
+      "menuUnblocked": "Gebruiker gedeblokkeerd",
+      "menuMuted": "Meldingen gedempt",
+      "menuBlocked": "Gebruiker geblokkeerd"
+    }
+  },
+  "adminHub": {
+    "navTitle": "Modules",
+    "save": "Redden",
+    "all": "Alle",
+    "search": "Zoekopdracht",
+    "export": "CSV exporteren",
+    "me": "Jij",
+    "now": "Nu",
+    "empty": "Geen overeenkomende rijen.",
+    "system": "Systeem",
+    "count": "rijen",
+    "modules": [
+      {
+        "label": "Overzicht"
+      },
+      {
+        "label": "Gebruikers"
+      },
+      {
+        "label": "Inhoud"
+      },
+      {
+        "label": "Abonnementen"
+      },
+      {
+        "label": "Bulkmeldingen"
+      },
+      {
+        "label": "Auditlogboek"
+      },
+      {
+        "label": "Rollen"
+      },
+      {
+        "label": "Site-instellingen"
+      },
+      {
+        "label": "Ondersteuningstickets"
+      },
+      {
+        "label": "Systeemgezondheid"
+      }
+    ],
+    "placeholder": "Tijdelijke aanduiding",
+    "exported": "Bestand gedownload",
+    "users": {
+      "title": "Gebruikersbeheer",
+      "roleLabel": "Rol",
+      "cols": {
+        "role": "Rol",
+        "status": "Staat",
+        "name": "Naam",
+        "joined": "Aangesloten",
+        "last": "Laatste activiteit"
+      },
+      "statusLabel": "Staat",
+      "roles": {
+        "member": "Lid",
+        "moderator": "Moderator",
+        "admin": "Beheerder",
+        "all": "Alle rollen"
+      },
+      "statuses": {
+        "active": "Actief",
+        "blocked": "Geblokkeerd",
+        "all": "Alle staten"
+      },
+      "actions": {
+        "block": "Blok",
+        "unblock": "Deblokkeren",
+        "export": "CSV exporteren",
+        "password": "Reset het wachtwoord"
+      },
+      "searchPh": "Zoek op naam of e-mailadres",
+      "rows": [
+        {
+          "name": "Salwa Abdelrahman",
+          "role": "lid",
+          "status": "actief",
+          "email": "salwa@luxa.app",
+          "last": "4 minuten geleden",
+          "joined": "12 maart"
+        },
+        {
+          "email": "m.adel@luxa.app",
+          "name": "Mohammed Adel",
+          "role": "lid",
+          "status": "actief",
+          "joined": "3 februari",
+          "last": "18 minuten geleden"
+        },
+        {
+          "role": "moderator",
+          "name": "Mariam Elgendy",
+          "status": "actief",
+          "email": "mariam@luxa.app",
+          "joined": "28 januari",
+          "last": "Een uur geleden"
+        },
+        {
+          "role": "lid",
+          "status": "geblokkeerd",
+          "name": "Youssef Elsharif",
+          "email": "youssef@luxa.app",
+          "last": "Gisteren",
+          "joined": "9 april"
+        },
+        {
+          "status": "actief",
+          "role": "beheerder",
+          "last": "Nu",
+          "joined": "15 december",
+          "email": "nour@luxa.app",
+          "name": "Nour Hassan"
+        },
+        {
+          "role": "lid",
+          "status": "actief",
+          "last": "3 dagen geleden",
+          "joined": "20 mei",
+          "email": "ahmed@luxa.app",
+          "name": "Achmed Samy"
+        }
+      ],
+      "sub": "Zoek en filter, blokkeer en deblokkeer, verander de rol en de laatste activiteit op elk account.",
+      "passwordNote": "Wachtwoord opnieuw instellen is een tijdelijke aanduiding: er is een werkende mailbox voor nodig.",
+      "empty": "Er zijn geen gebruikers die overeenkomen met de zoekopdracht.",
+      "roleChanged": "Rol veranderd",
+      "unblocked": "Account gedeblokkeerd",
+      "blocked": "Account geblokkeerd"
+    },
+    "content": {
+      "title": "Inhoud beheer",
+      "tabs": {
+        "lessons": "Lessen",
+        "stories": "Verhalen",
+        "games": "Spellen",
+        "words": "Woorden"
+      },
+      "statuses": {
+        "draft": "Voorlopige versie",
+        "all": "Alle",
+        "published": "Gepubliceerd",
+        "archived": "Gearchiveerd"
+      },
+      "actions": {
+        "publish": "Publiceren",
+        "archive": "Archief",
+        "saveEdit": "Redden",
+        "restore": "Herstellen",
+        "edit": "Bewerking",
+        "cancel": "Annuleren",
+        "add": "Voeg een artikel toe",
+        "unpublish": "Publicatie ongedaan maken"
+      },
+      "published": "Gepubliceerd",
+      "restored": "Hersteld",
+      "edited": "Bewerken opgeslagen",
+      "unpublished": "Niet gepubliceerd",
+      "archived": "Gearchiveerd",
+      "newTitle": "Nieuw artikel",
+      "added": "Toegevoegd als concept",
+      "sub": "Lessen, woorden, verhalen en spelletjes: toevoegen, bewerken, publiceren en archiveren.",
+      "updatedNow": "Zojuist",
+      "items": [
+        {
+          "updated": "2 dagen geleden",
+          "tab": "lessen",
+          "status": "gepubliceerd",
+          "title": "Basisprincipes van de uitspraak"
+        },
+        {
+          "status": "gepubliceerd",
+          "title": "De tegenwoordige tijd",
+          "tab": "lessen",
+          "updated": "4 dagen geleden"
+        },
+        {
+          "status": "voorlopige versie",
+          "tab": "lessen",
+          "updated": "Een uur geleden",
+          "title": "50 veelvoorkomende woorden"
+        },
+        {
+          "tab": "lessen",
+          "status": "gearchiveerd",
+          "updated": "Een week geleden",
+          "title": "Alledaags gesprek"
+        },
+        {
+          "title": "samenhang",
+          "status": "gepubliceerd",
+          "updated": "Gisteren",
+          "tab": "woorden"
+        },
+        {
+          "tab": "woorden",
+          "updated": "Gisteren",
+          "status": "gepubliceerd",
+          "title": "verzamelen"
+        },
+        {
+          "tab": "woorden",
+          "status": "voorlopige versie",
+          "updated": "3 uur geleden",
+          "title": "kijk er naar uit"
+        },
+        {
+          "tab": "woorden",
+          "title": "afbreken",
+          "status": "gearchiveerd",
+          "updated": "9 dagen geleden"
+        },
+        {
+          "tab": "verhalen",
+          "status": "gepubliceerd",
+          "updated": "3 dagen geleden",
+          "title": "Het oude stadsverhaal"
+        },
+        {
+          "tab": "verhalen",
+          "status": "voorlopige versie",
+          "updated": "Vandaag",
+          "title": "Een brief uit Caïro"
+        },
+        {
+          "tab": "verhalen",
+          "status": "gearchiveerd",
+          "updated": "12 dagen geleden",
+          "title": "De laatste reis"
+        },
+        {
+          "status": "gepubliceerd",
+          "tab": "spellen",
+          "updated": "2 dagen geleden",
+          "title": "Woord uitdaging"
+        },
+        {
+          "tab": "spellen",
+          "status": "gepubliceerd",
+          "updated": "5 dagen geleden",
+          "title": "Bestel de zin"
+        },
+        {
+          "tab": "spellen",
+          "status": "voorlopige versie",
+          "updated": "Vandaag",
+          "title": "Luister en schrijf"
+        }
+      ],
+      "empty": "Geen items in dit filter.",
+      "editPh": "Artikelnaam"
+    },
+    "billing": {
+      "title": "Abonnementen en betalingen",
+      "statuses": {
+        "all": "Alle",
+        "paid": "Betaald",
+        "pending": "In behandeling",
+        "refunded": "Terugbetaald"
+      },
+      "plansTitle": "Plannen",
+      "actions": {
+        "refund": "Terugbetaling",
+        "invoice": "Factuur",
+        "export": "CSV exporteren",
+        "confirm": "Bevestig de betaling"
+      },
+      "paymentsTitle": "Betalingen",
+      "plans": [
+        {
+          "name": "Maandelijks",
+          "note": "per maand",
+          "price": "450 pond",
+          "members": "840 leden"
+        },
+        {
+          "name": "Jaarlijks",
+          "members": "2.100 leden",
+          "price": "4.500 pond",
+          "note": "per jaar · 17% korting"
+        },
+        {
+          "price": "Aangepast",
+          "members": "12 scholen",
+          "name": "Scholen",
+          "note": "per termijn"
+        }
+      ],
+      "invoiced": "Factuur gedownload",
+      "confirmed": "Betaling bevestigd",
+      "refunded": "Terugbetaald",
+      "rows": [
+        {
+          "user": "Mohammed Adel",
+          "plan": "Maandelijks",
+          "amount": "450 pond",
+          "status": "betaald",
+          "date": "4 december",
+          "method": "Vodafone Contant"
+        },
+        {
+          "user": "Mariam Elgendy",
+          "plan": "Jaarlijks",
+          "method": "Bankoverschrijving",
+          "status": "betaald",
+          "date": "3 december",
+          "amount": "4.500 pond"
+        },
+        {
+          "user": "Salwa Abdelrahman",
+          "plan": "Maandelijks",
+          "status": "in behandeling",
+          "date": "3 december",
+          "amount": "450 pond",
+          "method": "InstaPay"
+        },
+        {
+          "plan": "Maandelijks",
+          "user": "Achmed Samy",
+          "amount": "450 pond",
+          "method": "Kaart",
+          "status": "betaald",
+          "date": "2 december"
+        },
+        {
+          "method": "Vodafone Contant",
+          "user": "Youssef Elsharif",
+          "plan": "Maandelijks",
+          "amount": "450 pond",
+          "date": "1 december",
+          "status": "terugbetaald"
+        }
+      ],
+      "sub": "Plannen, betalingen, terugbetalingen en facturen.",
+      "empty": "Geen betalingen in dit filter.",
+      "gateway": "De betalingsgateway is hier niet aangesloten, dus overboekingen worden handmatig bevestigd."
+    },
+    "notify": {
+      "title": "Bulkmeldingen",
+      "audience": "Publiek",
+      "audiences": [
+        {
+          "label": "Iedereen"
+        },
+        {
+          "label": "Actieve leden"
+        },
+        {
+          "label": "Moderators"
+        },
+        {
+          "label": "Geblokkeerde accounts"
+        }
+      ],
+      "send": "Versturen",
+      "sent": "Verstuurd",
+      "bodyPh": "Kennisgevingsinstantie",
+      "titlePh": "Titel van melding",
+      "emptyBody": "Schrijf een titel en een hoofdtekst voordat u deze verzendt.",
+      "schedule": "Schema",
+      "sub": "Maak een melding voor iedereen of een segment en volg wat er is verzonden.",
+      "scheduleNote": "Planning is hier niet beschikbaar.",
+      "nothing": "Er is nog niets verzonden.",
+      "recipients": "ontvangers",
+      "history": "Recent verzonden"
+    },
+    "audit": {
+      "title": "Auditlogboek",
+      "cols": {
+        "actor": "Acteur",
+        "action": "Wijziging",
+        "when": "Wanneer"
+      },
+      "seed": [
+        {
+          "actor": "Nour Hassan",
+          "when": "13:58 uur",
+          "action": "Ik heb een postrapport geopend in de club in Caïro"
+        },
+        {
+          "actor": "Mariam Elgendy",
+          "action": "Een opmerking verborgen in de leerlingencommunity",
+          "when": "13:47 uur"
+        },
+        {
+          "actor": "Nour Hassan",
+          "when": "13:31 uur",
+          "action": "Bevestigde een overdracht van m.adel · 450 EGP"
+        },
+        {
+          "actor": "Systeem",
+          "action": "Automatische back-up",
+          "when": "3:00 uur"
+        },
+        {
+          "actor": "Mariam Elgendy",
+          "when": "Gisteren",
+          "action": "Publiceerde de les in de tegenwoordige tijd"
+        }
+      ],
+      "sub": "Wie wat en wanneer heeft gewijzigd, vanuit elke module in het paneel.",
+      "empty": "Geen bijpassende lijnen.",
+      "searchPh": "Zoek in het logboek"
+    },
+    "roles": {
+      "locked": "Vast",
+      "save": "Machtigingen opslaan",
+      "saved": "Machtigingen opgeslagen",
+      "title": "Machtigingen en rollen",
+      "names": {
+        "moderator": "Moderator",
+        "member": "Lid",
+        "admin": "Beheerder"
+      },
+      "perms": [
+        {
+          "label": "Gebruikersbeheer"
+        },
+        {
+          "label": "Inhoud beheer"
+        },
+        {
+          "label": "Betalingen"
+        },
+        {
+          "label": "Rapporten"
+        },
+        {
+          "label": "Site-instellingen"
+        },
+        {
+          "label": "Auditlogboek"
+        }
+      ],
+      "sub": "Wat elke rol in het panel kan doen.",
+      "note": "De beheerdersrol staat vast en kan niet worden gewijzigd."
+    },
+    "settings": {
+      "title": "Site-instellingen",
+      "langs": [
+        "Arabisch",
+        "Engels"
+      ],
+      "toggles": {
+        "maintenance": "Onderhoudsmodus",
+        "registration": "Registratie toestaan"
+      },
+      "defaults": {
+        "lang": "Arabisch",
+        "email": "support@luxa.app"
+      },
+      "sub": "Naam, e-mailadres, standaardtaal en punten.",
+      "maintenanceNote": "In de onderhoudsmodus zien bezoekers een bericht in plaats van de site.",
+      "fields": {
+        "email": "Ondersteuning e-mail",
+        "site": "Sitenaam",
+        "lang": "Standaardtaal",
+        "points": "Punten per les"
+      },
+      "save": "Instellingen opslaan",
+      "saved": "Instellingen opgeslagen"
+    },
+    "support": {
+      "title": "Ondersteuningstickets",
+      "filters": {
+        "open": "Open",
+        "closed": "Gesloten",
+        "replied": "Beantwoord"
+      },
+      "close": "Sluit het kaartje",
+      "closed": "Kaartje gesloten",
+      "send": "Verzend het antwoord",
+      "replyPh": "Schrijf het antwoord",
+      "replied": "Antwoord verzonden",
+      "rows": [
+        {
+          "status": "open",
+          "user": "Mohammed Adel",
+          "priority": "Hoog",
+          "subject": "Mijn overboeking wordt niet weergegeven op mijn rekening",
+          "age": "12 minuten geleden"
+        },
+        {
+          "user": "Salwa Abdelrahman",
+          "priority": "Medium",
+          "status": "open",
+          "subject": "Lessen worden niet geopend op mijn iPhone",
+          "age": "40 minuten geleden"
+        },
+        {
+          "user": "Mariam Elgendy",
+          "priority": "Laag",
+          "age": "2 uur geleden",
+          "subject": "Factuuraanvraag voor het jaarplan",
+          "status": "antwoordde"
+        },
+        {
+          "user": "Youssef Elsharif",
+          "priority": "Hoog",
+          "status": "gesloten",
+          "age": "Gisteren",
+          "subject": "Probleem met inloggen"
+        }
+      ],
+      "empty": "Geen tickets in dit filter.",
+      "sub": "Tickets openen, antwoorden en sluiten."
+    },
+    "health": {
+      "statuses": {
+        "ok": "Gezond",
+        "warn": "Langzaam"
+      },
+      "services": [
+        {
+          "name": "Frontend",
+          "status": "OK",
+          "latency": "120 ms"
+        },
+        {
+          "name": "Berichten",
+          "status": "OK",
+          "latency": "84 ms"
+        },
+        {
+          "status": "waarschuwen",
+          "name": "Betalingen",
+          "latency": "640 ms"
+        },
+        {
+          "name": "Zoekopdracht",
+          "status": "OK",
+          "latency": "210 ms"
+        }
+      ],
+      "sub": "Servicestatus, opslag en de laatste back-up.",
+      "title": "Systeemstatus en back-ups",
+      "backups": {
+        "now": "Nu",
+        "title": "Back-ups",
+        "auto": "Geplande automatische back-ups zijn hier niet beschikbaar.",
+        "last": "Laatste back-up",
+        "run": "Maak nu een back-up",
+        "done": "Back-up gemaakt",
+        "lastValue": "Vandaag 03.00 uur"
+      },
+      "storage": {
+        "used": "42 GB",
+        "label": "Opslag gebruikt",
+        "total": "100 GB"
+      }
+    }
+  },
+  "games": {
+    "title": "Spellen en uitdagingen",
+    "daily": {
+      "close": "Dichtbij",
+      "start": "Begin",
+      "meta": "10 vragen · 3 minuten · +50 punten",
+      "note": "De uitdagingsvragen zelf maken geen deel uit van dit scherm.",
+      "kicker": "DAGELIJKSE UITDAGING",
+      "title": "Vandaag: woordrace"
+    },
+    "section": {
+      "games": "Spelletjes leren",
+      "duels": "Duels aan de gang",
+      "plays": "speelt",
+      "last": "Laatst gespeeld",
+      "best": "Beste score",
+      "count": "6 spellen",
+      "duelsAll": "Bekijk alles",
+      "all": "Bekijk alles",
+      "less": "Minder",
+      "board": "Leiderbord · deze week",
+      "podium": "Topper deze week"
+    },
+    "level": {
+      "sub": "450 van 600 punten naar het volgende niveau",
+      "title": "Niveau 7 · actieve speler",
+      "chip": "5 dagen"
+    },
+    "eyebrow": "SPEEL & COMPETEER",
+    "cards": [
+      {
+        "tag": "SPELLING",
+        "last": "Gisteren",
+        "sub": "Hoor het woord en spel het goed",
+        "plays": "12 toneelstukken",
+        "title": "Spellingsuitdaging"
+      },
+      {
+        "sub": "Kies het synoniem voordat de tijd om is",
+        "last": "2 dagen geleden",
+        "tag": "WOORD RAS",
+        "title": "Woord ras",
+        "plays": "9 toneelstukken"
+      },
+      {
+        "tag": "ZIN",
+        "title": "Bestel de zin",
+        "last": "3 dagen geleden",
+        "plays": "7 toneelstukken",
+        "sub": "Zet de woorden in de juiste volgorde"
+      },
+      {
+        "tag": "WOORD GIS",
+        "last": "Vandaag",
+        "title": "Woord raden",
+        "plays": "15 toneelstukken",
+        "sub": "Raad op basis van de definitie in 6 pogingen"
+      },
+      {
+        "last": "4 dagen geleden",
+        "tag": "VOCAB-DUEL",
+        "plays": "4 toneelstukken",
+        "title": "Woordenschat duel",
+        "sub": "Duel een speler op je leswoorden"
+      },
+      {
+        "tag": "LUISTEREN",
+        "last": "Gisteren",
+        "sub": "Luister naar het fragment en kies het woord",
+        "plays": "11 toneelstukken",
+        "title": "Luisteruitdaging"
+      }
+    ],
+    "played": "Jouw beurt is aangebroken, wachtend op de tegenstander",
+    "duels": [
+      {
+        "name": "Tarek Mansoer"
+      },
+      {
+        "name": "Sami Abdelrahman"
+      },
+      {
+        "name": "Youssef Kamel"
+      }
+    ],
+    "states": {
+      "waiting": "Wachten op de tegenstander",
+      "turn": "Jouw beurt"
+    },
+    "board": [
+      {
+        "name": "Sami Abdelrahman",
+        "detail": "92% nauwkeurigheid · 24 duels"
+      },
+      {
+        "name": "Youssef Kamel",
+        "detail": "88% nauwkeurigheid · 19 duels"
+      },
+      {
+        "detail": "85% nauwkeurigheid · 21 duels",
+        "name": "Karim Elgendy"
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "detail": "81% nauwkeurigheid · 16 duels"
+      },
+      {
+        "name": "Karim Fouad",
+        "detail": "79% nauwkeurigheid · 14 duels"
+      }
+    ],
+    "me": "Jij"
+  },
+  "learn": {
+    "title": "Leren",
+    "streak": {
+      "days": [
+        "ج",
+        "خ",
+        "ر",
+        "ث",
+        "ن",
+        "ح",
+        "Ó"
+      ],
+      "label": "5 dagen op rij",
+      "week": "Deze week"
+    },
+    "eyebrow": "UW 90-DAGEN PAD",
+    "lesson": {
+      "start": "Begin de les",
+      "review": "Recensie vandaag",
+      "day": "DAG 12 / 90",
+      "close": "Dichtbij",
+      "sheetNote": "Het volledige lesscherm (/les) komt in de volgende ronde.",
+      "meta": "15 minuten · woordenschat + luisteren",
+      "title": "Vandaag: winkelen en kopen",
+      "sheetTitle": "Les stappen",
+      "path": "Spoor: stream 2",
+      "steps": "4 van 11 stappen"
+    },
+    "stats": [
+      {
+        "label": "Dagen achter elkaar"
+      },
+      {
+        "label": "Doel vandaag"
+      },
+      {
+        "label": "Woorden om te beoordelen"
+      }
+    ],
+    "steps": [
+      {
+        "label": "Lesinleiding"
+      },
+      {
+        "label": "6 nieuwe woorden"
+      },
+      {
+        "label": "Luister eerst"
+      },
+      {
+        "label": "Vul het gat"
+      },
+      {
+        "label": "Tweede luister"
+      },
+      {
+        "label": "Zeg de woorden"
+      },
+      {
+        "label": "Korte vertaling"
+      },
+      {
+        "label": "Gebruik het in een zin"
+      },
+      {
+        "label": "Snelle beoordeling"
+      },
+      {
+        "label": "Lesquiz"
+      },
+      {
+        "label": "Samenvatting en punten"
+      }
+    ],
+    "word": {
+      "quote": "\"Ik heb deze jas voor een koopje gekregen.\" — Ik heb deze jas voor een zeer goede prijs gekregen.",
+      "saved": "Opgeslagen",
+      "kicker": "WOORD VAN DE DAG",
+      "less": "Minder",
+      "examples": [
+        "Onroerend goed is hier een koopje vergeleken met de hoofdstad.",
+        "Ze onderhandelde tien minuten en kreeg de prijs omlaag."
+      ],
+      "save": "Bewaar het woord",
+      "more": "Meer voorbeelden",
+      "listen": "Hoor het"
+    },
+    "skills": {
+      "sub": "Deze week",
+      "items": [
+        {
+          "label": "Vocabulaire"
+        },
+        {
+          "label": "Grammatica"
+        },
+        {
+          "label": "Luisteren"
+        },
+        {
+          "label": "Spreken"
+        },
+        {
+          "label": "Lezing"
+        },
+        {
+          "label": "Schrijven"
+        },
+        {
+          "label": "Gesprek"
+        }
+      ],
+      "title": "Jouw vaardigheden"
+    },
+    "review": {
+      "sub": "18 woorden van de afgelopen 3 dagen",
+      "cta": "Nu beoordelen",
+      "title": "Beoordeling gepland"
+    },
+    "upcoming": {
+      "rows": [
+        {
+          "meta": "Les 15 · 7 minuten",
+          "title": "Woordenschat in gesprek"
+        },
+        {
+          "meta": "Les 8 · 12 minuten",
+          "title": "Luisteren: op de markt"
+        },
+        {
+          "title": "Woord van de dag",
+          "meta": "Snelle beoordeling · 4 minuten"
+        }
+      ],
+      "title": "Je volgende lessen"
+    },
+    "speakFail": "Deze browser kan de uitspraak niet afspelen.",
+    "reviewNote": "De recensie zelf bevindt zich in het trainingsscherm."
+  },
+  "profile": {
+    "title": "Mijn profiel",
+    "eyebrow": "PROFIEL",
+    "avatar": "P",
+    "name": "Mostafa Elgohary",
+    "handle": "@mostafa · lid geworden van 2025",
+    "menu": {
+      "copied": "Link gekopieerd",
+      "share": "Deel het profiel",
+      "shared": "Aandeelblad geopend",
+      "copy": "Kopieer de profiellink"
+    },
+    "bio": "Ik leer elke dag Engels en deel wat ik leer. Ik geef om design en communities, en ik hou van een woordenschatuitdaging voordat ik ga slapen.",
+    "stats": [
+      {
+        "label": "berichten"
+      },
+      {
+        "label": "volgers"
+      },
+      {
+        "label": "volgende"
+      },
+      {
+        "label": "niveau"
+      }
+    ],
+    "edit": "Profiel bewerken",
+    "tabs": {
+      "posts": "Berichten",
+      "stories": "Verhalen",
+      "achievements": "Prestaties"
+    },
+    "posts": [
+      {
+        "name": "Mostafa Elgohary",
+        "wordLabel": "afspraak",
+        "time": "3 uur geleden · openbaar",
+        "wordsChip": "Woorden in het bericht",
+        "body": "Ik heb vandaag 15 minuten geluisterd zonder vertaling. Het woord afspraak was veel gemakkelijker binnen een volledige zin."
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "wordLabel": "context",
+        "time": "Gisteren · in de leesgroep",
+        "wordsChip": "Woorden in het bericht",
+        "body": "Het eerste volledige artikel las ik zonder woordenboek. Wat het verschil maakte, was dat de woorden in een duidelijke context stonden."
+      }
+    ],
+    "send": "Versturen",
+    "commentPh": "Schrijf een reactie",
+    "liked": "Vond ik leuk",
+    "saved": "Bericht opgeslagen",
+    "ach": {
+      "items": [
+        {
+          "sub": "Vocabulaire",
+          "title": "Eerste 100 woorden"
+        },
+        {
+          "sub": "Streep",
+          "title": "7 dagen op rij"
+        },
+        {
+          "sub": "Spellen",
+          "title": "Eerste duel"
+        }
+      ],
+      "title": "Laatste prestaties"
+    },
+    "achPage": {
+      "medalsTitle": "Wekelijkse medailles",
+      "showLess": "Laat minder zien",
+      "showAll": "Toon alles",
+      "badgesTitle": "Insignes",
+      "badges": [
+        {
+          "label": "Eerste les"
+        },
+        {
+          "label": "10 lessen"
+        },
+        {
+          "label": "Eerste eenheid"
+        },
+        {
+          "label": "50 lessen"
+        },
+        {
+          "label": "20 woorden onder de knie"
+        },
+        {
+          "label": "10 eenheden"
+        },
+        {
+          "label": "3-daagse reeks"
+        },
+        {
+          "label": "Weekreeks"
+        },
+        {
+          "label": "500 punten"
+        },
+        {
+          "label": "Nachtuil"
+        }
+      ],
+      "medals": [
+        {
+          "label": "100 woorden",
+          "note": "Schrijf 100 woorden in de oefeningen van deze week."
+        },
+        {
+          "label": "7 dagen luisteren",
+          "note": "Luister zeven dagen lang elke dag naar één les."
+        },
+        {
+          "label": "Woord in context",
+          "note": "Gebruik een nieuw woord in een volledige zin."
+        }
+      ],
+      "badgesUnit": "insignes"
+    },
+    "stories": {
+      "title": "Jouw verhalen",
+      "empty": "Nog geen verhalen gepubliceerd."
+    },
+    "settings": {
+      "title": "Instellingen",
+      "email": {
+        "cancel": "Annuleren",
+        "save": "Redden",
+        "bad": "Voer een geldig e-mailadres in",
+        "private": "Voor niemand zichtbaar",
+        "title": "Uw e-mail",
+        "ph": "Nieuwe e-mail",
+        "saved": "E-mail bijgewerkt"
+      },
+      "devices": {
+        "unit": "apparaten",
+        "current": "Dit apparaat",
+        "title": "Ingelogde apparaten",
+        "out": "Meld u af",
+        "last": "vandaag voor het laatst actief op de computer",
+        "outDone": "Afgemeld bij dat apparaat",
+        "list": [
+          {
+            "name": "Chroom · Ramen",
+            "meta": "Caïro · vandaag 21:41"
+          },
+          {
+            "meta": "Caïro · gisteren 23:02",
+            "name": "Safari · iPhone"
+          },
+          {
+            "name": "Chroom · MacBook",
+            "meta": "Alexandrië · Donderdag 18:20"
+          }
+        ]
+      },
+      "twofa": {
+        "on": "Aan · beveiligt uw account met een code van uw authenticator-app",
+        "off": "Uit · beveiligt uw account met een code van uw authenticator-app",
+        "enabled": "Tweestapsverificatie staat aan",
+        "disabled": "Tweestapsverificatie staat uit",
+        "title": "Tweestapsverificatie"
+      },
+      "delete": {
+        "title": "Account verwijderen",
+        "modalTitle": "Account verwijderen",
+        "confirm": "Account verwijderen",
+        "sub": "Permanent en kan niet ongedaan worden gemaakt",
+        "modalBody": "Het verwijderen is definitief en kan niet ongedaan worden gemaakt. Typ “verwijderen” om te bevestigen.",
+        "placeholder": "Verwijderen is niet beschikbaar in deze build (tijdelijke aanduiding)",
+        "ph": "Typ verwijderen"
+      },
+      "sections": {
+        "account": "Rekening",
+        "appearance": "Verschijning",
+        "notifications": "Meldingen",
+        "privacy": "Privacy",
+        "sound": "Geluid en trillingen"
+      },
+      "theme": {
+        "title": "Verschijning",
+        "sub": "Schakel de hele site tussen donker en licht",
+        "dark": "Donker",
+        "light": "Licht"
+      },
+      "data": {
+        "done": "Uw gegevenskopie is gedownload",
+        "sub": "Download op elk gewenst moment een kopie van uw gegevens",
+        "title": "Jouw gegevens"
+      },
+      "lang": {
+        "title": "Taal",
+        "en": "Engels",
+        "ar": "العربية",
+        "close": "Dichtbij",
+        "search": "Zoek talen",
+        "sub": "Interfacetaal en paginarichting",
+        "noMatch": "Er is geen taal die overeenkomt met die zoekopdracht.",
+        "pick": "Kies een taal"
+      },
+      "password": {
+        "title": "Wachtwoord",
+        "modalTitle": "Wachtwoord wijzigen",
+        "next": "Nieuw wachtwoord",
+        "confirm": "Bevestig nieuw wachtwoord",
+        "save": "Redden",
+        "bad": "De twee wachtwoorden komen niet overeen",
+        "done": "Wachtwoord bijgewerkt",
+        "sub": "Laatst gewijzigd 3 maanden geleden",
+        "short": "Minimaal 8 tekens",
+        "current": "Huidig ​​wachtwoord"
+      },
+      "browser": {
+        "off": "Uit",
+        "title": "Browsermeldingen op dit apparaat",
+        "enable": "Inschakelen",
+        "sub": "er verschijnt een systeemmelding, zelfs als de site op de achtergrond staat",
+        "denied": "Geblokkeerd door de browser. Open de site-instellingen in uw browser, sta meldingen toe en kom dan hier terug.",
+        "on": "Aan voor dit apparaat",
+        "deniedToast": "De browser weigerde toestemming voor meldingen",
+        "testBody": "Een testmelding van uw instellingen.",
+        "granted": "Browsermeldingen zijn ingeschakeld",
+        "test": "Stuur een test",
+        "unsupported": "Deze browser ondersteunt geen systeemmeldingen."
+      },
+      "notifPrefs": {
+        "rows": [
+          {
+            "label": "Opmerkingen",
+            "sub": "wanneer iemand op uw bericht reageert"
+          },
+          {
+            "sub": "wanneer iemand je begint te volgen",
+            "label": "Volgers"
+          },
+          {
+            "label": "Vind ik leuk",
+            "sub": "wanneer iemand je bericht leuk vindt"
+          },
+          {
+            "label": "Berichten",
+            "sub": "nieuwe berichten uit de gemeenschap"
+          },
+          {
+            "label": "Aankondigingen",
+            "sub": "platform- en workshopaankondigingen"
+          }
+        ],
+        "title": "Meldingstypen"
+      },
+      "privacy": {
+        "options": {
+          "everyone": "Iedereen",
+          "followers": "Volgers",
+          "me": "Alleen ik"
+        },
+        "profile": {
+          "sub": "beheert uw profiel en uw statistieken",
+          "title": "Wie jouw profiel ziet"
+        },
+        "posts": {
+          "sub": "geldt voor nieuwe en oudere berichten",
+          "title": "Wie ziet jouw berichten"
+        }
+      },
+      "saved": "Opgeslagen",
+      "sound": {
+        "haptics": {
+          "title": "Trillingen",
+          "sub": "een lichte tik op de primaire knoppen"
+        },
+        "effects": {
+          "title": "App-geluiden",
+          "sub": "juiste en foute antwoordtonen"
+        }
+      },
+      "signout": "Meld u af",
+      "cancel": "Annuleren",
+      "signoutConfirm": "Meld u af",
+      "signoutBody": "U gaat terug naar de inlogpagina en kunt opnieuw inloggen met dezelfde gegevens.",
+      "signoutTitle": "Uitloggen?"
+    }
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "unreadUnit": "ongelezen",
+    "tabs": {
+      "activity": "Activiteit",
+      "prefs": "Voorkeuren"
+    },
+    "items": [
+      {
+        "name": "Salwa Abdel Rahman",
+        "time": "12 minuten geleden",
+        "text": "heeft gereageerd op je bericht",
+        "sub": "je bericht over het leren van woorden uit de context"
+      },
+      {
+        "name": "Youssef Kamel",
+        "time": "een uur geleden",
+        "text": "begon je te volgen"
+      },
+      {
+        "text": "heeft je vermeld in een bericht",
+        "name": "Leesgemeenschap",
+        "time": "twee uur geleden"
+      },
+      {
+        "time": "gisteren",
+        "text": "heeft gereageerd op uw opmerking",
+        "name": "Karim Fathy",
+        "sub": "hetzelfde bericht"
+      },
+      {
+        "name": "Dagreeks",
+        "time": "gisteren",
+        "text": "je verliest je streak als je de les van vandaag niet afmaakt"
+      },
+      {
+        "name": "Aankondiging",
+        "time": "twee dagen geleden",
+        "text": "uitspraakworkshop op donderdag om 20.00 uur"
+      }
+    ],
+    "markedOne": "Melding gemarkeerd als gelezen",
+    "markAll": "Markeer alles als gelezen",
+    "markedAll": "Alle meldingen gemarkeerd als gelezen",
+    "quiet": {
+      "title": "Rustige uren",
+      "from": "Van",
+      "off": "Uit",
+      "on": "Op",
+      "sub": "Meldingen blijven tijdens deze uren stil en trillen niet, en worden hervat nadat ze zijn beëindigd.",
+      "onToast": "Er zijn rustige uren aangebroken",
+      "offToast": "Stille uren zijn uitgeschakeld"
+    },
+    "reminder": {
+      "sub": "Kies het tijdstip waarop u de lesherinnering wilt ontvangen, één keer per dag.",
+      "title": "Studieherinnering",
+      "saved": "Herinneringstijd bespaard"
+    }
+  },
+  "lesson": {
+    "title": "Jouw leertraject",
+    "hero": {
+      "unit": "Unit 3 · Winkelen en kopen",
+      "kicker": "Ga verder waar je gebleven was",
+      "sub": "De les van vandaag duurt 15 minuten over winkelen en kopen, en u moet 18 woorden doornemen.",
+      "step": "Les 6 van 12",
+      "review": "Beoordeel 18 woorden",
+      "resume": "Ga door met de les"
+    },
+    "levelsTitle": "Niveaus",
+    "levels": [
+      {
+        "name": "Fundering",
+        "note": "Compleet"
+      },
+      {
+        "note": "Compleet",
+        "name": "Niveau A1"
+      },
+      {
+        "name": "Niveau A2",
+        "note": "6 van 12 eenheden"
+      },
+      {
+        "note": "Vergrendeld",
+        "name": "Niveau B1"
+      },
+      {
+        "note": "Vergrendeld",
+        "name": "Niveau B2"
+      }
+    ],
+    "unitsTitle": "Eenheden",
+    "units": [
+      {
+        "label": "Compleet",
+        "sub": "Introducties en groeten · 12 lessen · unit-test",
+        "name": "Eenheid 1"
+      },
+      {
+        "label": "Compleet",
+        "sub": "Dagelijks leven · 12 lessen · unit-test",
+        "name": "Eenheid 2"
+      },
+      {
+        "label": "In uitvoering",
+        "sub": "Winkelen en kopen · 6 van 12 lessen",
+        "name": "Eenheid 3"
+      },
+      {
+        "label": "Vergrendeld",
+        "name": "Eenheid 4",
+        "sub": "Reizen en transport · 12 lessen · unit-test"
+      }
+    ],
+    "stepsTitle": "Les stappen",
+    "stepWord": "Les",
+    "stepDone": "Klaar",
+    "stepNow": "Nu",
+    "stepNext": "Volgende",
+    "lockedNote": "Deze unit wordt geopend na de vorige unittest."
+  }
+};

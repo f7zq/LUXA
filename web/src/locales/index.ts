@@ -1,32 +1,64 @@
 import * as arDict from '../content/strings';
 import { en, type Dict } from '../content/strings.en';
-
-/* One dictionary file per language. The site ships Arabic and English today; adding a language means adding
-   its dictionary here and one entry to LANGS, with no change to any screen. A language whose dictionary is
-   incomplete is merged over English, so an untranslated key shows English instead of an empty label. */
 import { fr } from './fr';
 import { es } from './es';
 import { de } from './de';
 import { tr } from './tr';
 import { ru } from './ru';
 import { zh } from './zh';
+import { it } from './it';
+import { pt } from './pt';
+import { nl } from './nl';
+import { pl } from './pl';
+import { uk } from './uk';
+import { fa } from './fa';
+import { ur } from './ur';
+import { hi } from './hi';
+import { id } from './id';
+import { ja } from './ja';
+import { ko } from './ko';
+import { sv } from './sv';
+import { el } from './el';
+import { he } from './he';
 
-export type LangCode = 'ar' | 'en' | 'fr' | 'es' | 'de' | 'tr' | 'ru' | 'zh';
+/* One dictionary file per language. The site ships Arabic and English today; adding a language means adding
+   its dictionary here and one entry to LANGS, with no change to any screen. A language whose dictionary is
+   incomplete is merged over English, so an untranslated key shows English instead of an empty label. */
 
-export type LangMeta = { code: LangCode; native: string; english: string; dir: 'rtl' | 'ltr' };
+export type LangCode =
+  | 'ar' | 'en' | 'fr' | 'es' | 'de' | 'tr' | 'ru' | 'zh'
+  | 'it' | 'pt' | 'nl' | 'pl' | 'uk' | 'fa' | 'ur' | 'hi' | 'id' | 'ja' | 'ko' | 'sv' | 'el' | 'he';
+
+export type LangMeta = { code: LangCode; native: string; english: string; dir: 'rtl' | 'ltr'; popular: boolean };
 
 export const LANGS: LangMeta[] = [
-  { code: 'ar', native: 'العربية', english: 'Arabic', dir: 'rtl' },
-  { code: 'en', native: 'English', english: 'English', dir: 'ltr' },
-  { code: 'fr', native: 'Français', english: 'French', dir: 'ltr' },
-  { code: 'es', native: 'Español', english: 'Spanish', dir: 'ltr' },
-  { code: 'de', native: 'Deutsch', english: 'German', dir: 'ltr' },
-  { code: 'tr', native: 'Türkçe', english: 'Turkish', dir: 'ltr' },
-  { code: 'ru', native: 'Русский', english: 'Russian', dir: 'ltr' },
-  { code: 'zh', native: '中文', english: 'Chinese', dir: 'ltr' },
+  { code: 'ar', native: 'العربية', english: 'Arabic', dir: 'rtl', popular: true },
+  { code: 'en', native: 'English', english: 'English', dir: 'ltr', popular: true },
+  { code: 'fr', native: 'Français', english: 'French', dir: 'ltr', popular: true },
+  { code: 'es', native: 'Español', english: 'Spanish', dir: 'ltr', popular: true },
+  { code: 'de', native: 'Deutsch', english: 'German', dir: 'ltr', popular: true },
+  { code: 'tr', native: 'Türkçe', english: 'Turkish', dir: 'ltr', popular: true },
+  { code: 'ru', native: 'Русский', english: 'Russian', dir: 'ltr', popular: true },
+  { code: 'zh', native: '中文', english: 'Chinese', dir: 'ltr', popular: true },
+  { code: 'it', native: 'Italiano', english: 'Italian', dir: 'ltr', popular: false },
+  { code: 'pt', native: 'Português', english: 'Portuguese', dir: 'ltr', popular: false },
+  { code: 'nl', native: 'Nederlands', english: 'Dutch', dir: 'ltr', popular: false },
+  { code: 'pl', native: 'Polski', english: 'Polish', dir: 'ltr', popular: false },
+  { code: 'uk', native: 'Українська', english: 'Ukrainian', dir: 'ltr', popular: false },
+  { code: 'fa', native: 'فارسی', english: 'Persian', dir: 'rtl', popular: false },
+  { code: 'ur', native: 'اردو', english: 'Urdu', dir: 'rtl', popular: false },
+  { code: 'hi', native: 'हिन्दी', english: 'Hindi', dir: 'ltr', popular: false },
+  { code: 'id', native: 'Bahasa Indonesia', english: 'Indonesian', dir: 'ltr', popular: false },
+  { code: 'ja', native: '日本語', english: 'Japanese', dir: 'ltr', popular: false },
+  { code: 'ko', native: '한국어', english: 'Korean', dir: 'ltr', popular: false },
+  { code: 'sv', native: 'Svenska', english: 'Swedish', dir: 'ltr', popular: false },
+  { code: 'el', native: 'Ελληνικά', english: 'Greek', dir: 'ltr', popular: false },
+  { code: 'he', native: 'עברית', english: 'Hebrew', dir: 'rtl', popular: false },
 ];
 
-const PARTIALS: Partial<Record<LangCode, unknown>> = { fr, es, de, tr, ru, zh };
+const PARTIALS: Partial<Record<LangCode, unknown>> = {
+  fr, es, de, tr, ru, zh, it, pt, nl, pl, uk, fa, ur, hi, id, ja, ko, sv, el, he,
+};
 
 export function langMeta(code: LangCode): LangMeta {
   return LANGS.find((l) => l.code === code) ?? LANGS[0];

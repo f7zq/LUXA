@@ -1,0 +1,1997 @@
+/* Italiano: dictionary generated from the English source. Keys not listed here fall back to English. */
+export const it = {
+  "app": {
+    "notifications": "Notifiche",
+    "account": "Il tuo conto",
+    "search": "Cerca persone, giochi o argomenti..."
+  },
+  "nav": {
+    "groups": [
+      {
+        "items": [
+          {
+            "label": "Casa"
+          },
+          {
+            "label": "Lezioni"
+          },
+          {
+            "label": "Pratica"
+          },
+          {
+            "label": "Punti"
+          }
+        ],
+        "title": "Inizia ad imparare"
+      },
+      {
+        "items": [
+          {
+            "label": "Comunità"
+          },
+          {
+            "label": "Giochi"
+          },
+          {
+            "label": "Messaggi"
+          }
+        ],
+        "title": "Connettiti ed esplora"
+      },
+      {
+        "items": [
+          {
+            "label": "Profilo"
+          },
+          {
+            "label": "Notifiche"
+          },
+          {
+            "label": "Impostazioni"
+          }
+        ],
+        "title": "Il tuo spazio"
+      }
+    ],
+    "tabs": [
+      {
+        "label": "Casa"
+      },
+      {
+        "label": "Lezioni"
+      },
+      {
+        "label": "Comunità"
+      },
+      {
+        "label": "Giochi"
+      },
+      {
+        "label": "Messaggi"
+      }
+    ],
+    "aria": "Navigazione",
+    "more": "Di più",
+    "plus": {
+      "sub": "Funzionalità extra per i membri"
+    }
+  },
+  "side": {
+    "discoverRows": [
+      {
+        "title": "Giochi",
+        "sub": "Impara gareggiando"
+      },
+      {
+        "title": "Comunità",
+        "sub": "Interessi che ti raccolgono"
+      },
+      {
+        "title": "Lezioni",
+        "sub": "Il tuo percorso di apprendimento"
+      }
+    ],
+    "learningKicker": "IL TUO PROSSIMO PASSO DI APPRENDIMENTO",
+    "learningTitle": "Il tuo percorso di apprendimento",
+    "learningCta": "Apri il tuo cammino",
+    "discover": "Scopri LUXA",
+    "note": "Impara al tuo ritmo, goditi il ​​processo e rimani vicino alla tua comunità.",
+    "learningText": "Sei al giorno 12 di 90. Oggi sono necessari 15 minuti sullo schermo e sullo schermo spento e sono necessarie 18 parole per la revisione."
+  },
+  "home": {
+    "title": "Casa",
+    "stories": [
+      {
+        "topic": "Lettura",
+        "name": "Salma",
+        "label": "Salma · lettura",
+        "time": "2 ore fa"
+      },
+      {
+        "topic": "Parola",
+        "time": "3 ore fa",
+        "label": "Yousef · parola",
+        "name": "Yousef"
+      },
+      {
+        "name": "Karim",
+        "topic": "Revisione",
+        "time": "5 ore fa",
+        "label": "Karim · recensione"
+      },
+      {
+        "label": "Mariam · laboratorio",
+        "topic": "Officina",
+        "time": "Ieri",
+        "flag": "Seguente",
+        "name": "Mariam"
+      }
+    ],
+    "eyebrow": "IL SOCIAL FIRST · IMPARARE OVUNQUE",
+    "storyClose": "Vicino",
+    "storySend": "Inviare",
+    "storyNow": "Ora",
+    "storyHide": "Nascondere",
+    "storyReport": "Rapporto",
+    "storyReact": "Reagire",
+    "storyReported": "Segnalato",
+    "storyCopyLink": "Copia collegamento",
+    "storyHidden": "Nascosto",
+    "storyLinkCopied": "Collegamento copiato",
+    "storyReactSent": "La tua reazione è stata inviata",
+    "storyMute": "Conto muto",
+    "storyMine": "La tua storia",
+    "storyMenu": "Opzioni della storia",
+    "storySent": "La tua risposta è stata inviata",
+    "storyReply": "Invia una risposta...",
+    "storyMuted": "Account disattivato",
+    "word": {
+      "play": "Ascolta la parola",
+      "term": "raccogliere",
+      "stop": "Fermare",
+      "kicker": "Parola del giorno · dalla lezione sulle parole che collegano",
+      "cta": "Apri la lezione",
+      "foot": "Tipo di parola · vedere un esempio"
+    },
+    "composer": {
+      "publish": "Inviare",
+      "video": "Video",
+      "poll": "Sondaggio",
+      "now": "Proprio adesso",
+      "you": "Voi",
+      "placeholder": "Condividi qualcosa di nuovo... scrivi in ​​arabo o inglese",
+      "disabledHint": "Non ancora disponibile"
+    },
+    "filters": {
+      "all": "Tutto",
+      "following": "Seguente",
+      "nearby": "Vicino a te",
+      "note": "Ordinati per più recenti"
+    },
+    "postActions": {
+      "like": "piace",
+      "comment": "commenti",
+      "writeComment": "Scrivi un commento..."
+    },
+    "postsLabel": "Parole in questo post",
+    "posts": [
+      {
+        "chips": [
+          {
+            "en": "contesto",
+            "ar": "l'impostazione attorno ad una parola"
+          },
+          {
+            "en": "abitudine",
+            "ar": "un'azione ripetuta"
+          }
+        ],
+        "handle": "@salma.r",
+        "name": "Salma Abdelrahman",
+        "meta": "2 ore fa · Comunità di lettura",
+        "share": "Condividere",
+        "save": "Salva",
+        "menu": "Opzioni",
+        "body": "La mia prima settimana di sfida di lettura è terminata ✦ Ho letto un articolo completo senza aprire nemmeno una volta il traduttore.",
+        "bodyStrong": "La differenza sta nell'imparare una parola dal suo contesto, non da sola."
+      },
+      {
+        "meta": "4 ore fa",
+        "poll": [
+          {
+            "label": "Anche se"
+          },
+          {
+            "label": "Attraverso"
+          },
+          {
+            "label": "completo"
+          }
+        ],
+        "menu": "Opzioni",
+        "body": "Quale parola inglese ti fa inciampare di più quando la dici ad alta voce?",
+        "name": "Youssef Kamel",
+        "votes": "124 voti · 2 giorni rimasti",
+        "handle": "@yousef.k"
+      }
+    ],
+    "copyLink": "Copia il collegamento per pubblicare",
+    "sortLabel": "Ordina i post"
+  },
+  "mockupBoard": {
+    "all": "Tutti gli schermi",
+    "title": "Scheda dello schermo",
+    "sub": "86 schermi omologati, ognuno con il proprio percorso."
+  },
+  "pending": {
+    "title": "In corso",
+    "body": "Questa schermata non è ancora stata creata. Le sue immagini approvate:"
+  },
+  "auth": {
+    "login": {
+      "email": "E-mail",
+      "title": "Registrazione",
+      "password": "Password",
+      "hidePassword": "Nascondi la password",
+      "remember": "Ricordati di me",
+      "forgot": "Hai dimenticato la password?",
+      "submit": "Registrazione",
+      "or": "O",
+      "google": "Continua con Google",
+      "create": "Creane uno",
+      "emailPlaceholder": "nome@esempio.com",
+      "noAccount": "Non hai ancora un account?",
+      "showPassword": "Mostra password",
+      "sub": "Riprendi da dove avevi interrotto: le tue lezioni e le tue comunità ti stanno aspettando.",
+      "notice": "Questa è solo un'anteprima dell'interfaccia utente. Nessun server è connesso, quindi l'accesso non fa nulla.",
+      "errEmail": "Inserisci un indirizzo email valido.",
+      "errPassword": "Inserisci la tua password."
+    },
+    "register": {
+      "available": "Disponibile",
+      "title": "Creare un account",
+      "username": "Nome utente",
+      "email": "E-mail",
+      "password": "Password",
+      "strengthValue": "Medio",
+      "submit": "Creare un account",
+      "haveAccount": "Hai già un account?",
+      "signIn": "Registrazione",
+      "termsLabel": "Termini di utilizzo",
+      "consentLead": "Sono d'accordo con",
+      "strengthHint": "Almeno 12 caratteri e non una parola comune o un nome noto.",
+      "sub": "Un minuto e iniziamo la tua prima lezione.",
+      "privacyLabel": "e l'Informativa sulla privacy",
+      "strengthLabel": "Forza della password:",
+      "usernamePlaceholder": "mostafa_eg",
+      "consentAria": "Accettare i Termini di utilizzo e l'Informativa sulla privacy"
+    },
+    "quote": "Un piccolo passo al giorno e tra un anno ti ritroverai altrove.",
+    "verify": {
+      "resendUnit": "secondi",
+      "title": "Conferma la tua email",
+      "back": "Torna per accedere",
+      "sub": "Abbiamo inviato un link di conferma alla tua casella di posta. Aprilo e potremo completare la configurazione e controlla la tua cartella spam se non è arrivata.",
+      "resendReady": "Puoi richiedere un nuovo collegamento ora.",
+      "resendIn": "Puoi inviarlo di nuovo",
+      "resend": "Invia nuovamente il collegamento",
+      "sent": "Abbiamo inviato un nuovo collegamento."
+    },
+    "confirm": {
+      "sub": "Completa i tuoi dettagli e possiamo iniziare.",
+      "back": "Torna per accedere",
+      "title": "La tua email è confermata",
+      "emailLabel": "E-mail confermata",
+      "submit": "Completa i tuoi dettagli"
+    },
+    "reset": {
+      "email": "E-mail",
+      "emailPlaceholder": "nome@esempio.com",
+      "submit": "Invia il collegamento",
+      "title": "Reimposta la tua password",
+      "errEmail": "Inserisci un indirizzo email valido.",
+      "signIn": "Registrazione",
+      "sent": "Se quell'indirizzo è registrato con noi, il collegamento sarà presto nella tua casella di posta.",
+      "sub": "Inserisci la tua email e ti invieremo un link per modificare la password. Il collegamento è valido per un'ora.",
+      "haveAccount": "Hai un account?"
+    },
+    "resetNew": {
+      "password": "Nuova password",
+      "title": "Nuova password",
+      "strengthLabel": "Forza della password:",
+      "strengthWeak": "Debole",
+      "strengthMedium": "Medio",
+      "strengthStrong": "Forte",
+      "submit": "Cambiare la password",
+      "back": "Torna per accedere",
+      "errShort": "Utilizza almeno 12 caratteri.",
+      "errMatch": "Le due password non corrispondono.",
+      "sub": "Scegli una nuova password. Verrà utilizzato ovunque.",
+      "confirm": "Digitare nuovamente la password"
+    }
+  },
+  "prefs": {
+    "toLight": "Passa al tema luce",
+    "toArabic": "Passa all'arabo",
+    "toDark": "Passa al tema scuro",
+    "toEnglish": "Passa all'inglese"
+  },
+  "legal": {
+    "consent": {
+      "hint": "Scorri fino alla fine dei termini per abilitare il pulsante dell'accordo.",
+      "accept": "Accetto i termini",
+      "ready": "Hai raggiunto la fine. Puoi essere d'accordo ora.",
+      "acceptedOn": "Il tuo accordo è stato registrato su questo dispositivo il"
+    },
+    "terms": {
+      "title": "Termini di utilizzo",
+      "sections": [
+        {
+          "title": "Cos'è LUXA",
+          "body": [
+            null,
+            "Alcune funzionalità potrebbero essere sperimentali o non disponibili nel tuo Paese; lo diremo laddove ciò si applica."
+          ]
+        },
+        {
+          "title": "Il tuo conto",
+          "body": [
+            "Per la maggior parte delle funzionalità è necessario un account. Il nome e l'e-mail registrati devono essere accurati e un account per persona.",
+            "Sei responsabile di mantenere la tua password sicura e di tutto ciò che viene fatto dal tuo account. Avvisateci subito se notate un accesso che non riconoscete."
+          ]
+        },
+        {
+          "title": "Uso accettabile",
+          "body": [
+            "Non utilizzare la piattaforma per abusare, minacciare o impersonare qualcuno o per pubblicare contenuti illegali, fuorvianti o dannosi.",
+            "Non tentare di interrompere il servizio, aggirare i suoi limiti tecnici o raccogliere automaticamente i dati di altri membri senza autorizzazione."
+          ]
+        },
+        {
+          "body": [
+            null,
+            "Puoi segnalare contenuti che infrangono queste regole e noi esamineremo le segnalazioni e agiremo di conseguenza. Potremmo rimuovere contenuti o limitare un account quando una violazione si ripete."
+          ],
+          "title": "Regole comunitarie"
+        },
+        {
+          "title": "Contenuto e proprietà",
+          "body": [
+            "I tuoi contenuti rimangono tuoi. Pubblicandolo ci concedi una licenza non esclusiva per mostrarlo e distribuirlo all'interno della piattaforma così come lo vedono i membri.",
+            "Il design della piattaforma, le lezioni, i materiali e i marchi appartengono a LUXA o ai suoi concessori di licenza e non possono essere copiati o rivenduti."
+          ]
+        },
+        {
+          "title": "Lezioni e materiali",
+          "body": [
+            "I materiali didattici sono per uso personale. Non possono essere ripubblicati, venduti o utilizzati per addestrare un altro prodotto senza autorizzazione scritta.",
+            "Lavoriamo per mantenere il materiale accurato, ma l'apprendimento è il tuo lavoro e non promettiamo un risultato o un livello particolare dell'esame."
+          ]
+        },
+        {
+          "title": "Abbonamenti e pagamenti",
+          "body": [
+            "I dettagli, il prezzo e la durata di qualsiasi abbonamento vengono visualizzati prima dell'acquisto e non viene addebitato nulla senza il tuo esplicito consenso.",
+            "I pagamenti non sono abilitati in questa versione della piattaforma. Qualsiasi prezzo o funzionalità a pagamento mostrata è solo un'anteprima dell'interfaccia."
+          ]
+        },
+        {
+          "body": [
+            "Puoi eliminare il tuo account in qualsiasi momento dalle impostazioni del tuo profilo. L'eliminazione interrompe l'accesso e rimuove i tuoi contenuti.",
+            "Potremmo sospendere un account che infrange questi termini, spiegandoti il ​​motivo dove possiamo."
+          ],
+          "title": "Chiusura del tuo account"
+        },
+        {
+          "title": "Modifiche a questi termini",
+          "body": [
+            "Potremmo aggiornare questi termini man mano che il servizio o le regole cambiano. L'aggiornamento è pubblicato qui con la sua data, e vi diremo all'interno della piattaforma se il cambiamento è significativo.",
+            "Continuare ad utilizzare la piattaforma dopo un aggiornamento significa accettare la versione in vigore."
+          ]
+        },
+        {
+          "title": "Contatto",
+          "body": [
+            "Per qualsiasi domanda su questi termini scrivi a support@luxa.example e ti risponderemo il prima possibile."
+          ]
+        }
+      ],
+      "updated": "Ultimo aggiornamento: dicembre 2026",
+      "intro": "Benvenuti in LUXA. Questi termini coprono il tuo utilizzo della piattaforma: le lezioni, la community, i giochi e i messaggi. Utilizzando la piattaforma li accetti. Leggili al tuo ritmo e scrivici se c'è bisogno di spiegazioni."
+    }
+  },
+  "landing": {
+    "nav": {
+      "login": "Registrazione",
+      "signIn": "Registrazione",
+      "start": "Inizia gratuitamente"
+    },
+    "hero": {
+      "cta": "Inizia gratuitamente",
+      "titleA": "Impara con le persone,",
+      "titleB": "e gioca per andare avanti.",
+      "signIn": "Registrazione",
+      "haveAccount": "Hai già un account?",
+      "cards": [
+        {
+          "title": "Comunità",
+          "sub": "Amici e idee"
+        },
+        {
+          "title": "Sfide",
+          "sub": "Gioca e migliora"
+        },
+        {
+          "sub": "Un passo al giorno",
+          "title": "Apprendimento quotidiano"
+        }
+      ],
+      "proof": "Impara, condividi e competi con la tua cerchia",
+      "eyebrow": "Comunità · Giochi · Apprendimento",
+      "orbit": "IMPARA · GIOCA · CONNETTITI"
+    },
+    "section": {
+      "eyebrow": "Tutto in un unico posto",
+      "cards": [
+        {
+          "title": "Una vera comunità",
+          "body": "Pubblica le tue idee, segui i tuoi amici e condividi ciò che ottieni."
+        },
+        {
+          "title": "Giochi di apprendimento",
+          "body": "Sfide individuali e di gruppo che rendono divertente l'apprendimento."
+        },
+        {
+          "body": "Lezioni, abilità e livelli che seguono il tuo rendimento.",
+          "title": "Progredisci al tuo ritmo"
+        }
+      ],
+      "title": "Non solo un sito di apprendimento",
+      "sub": "Un piccolo spazio sociale e sempre qualcosa di nuovo da trovare."
+    },
+    "footer": {
+      "terms": "Termini",
+      "privacy": "Privacy",
+      "pricing": "Prezzi",
+      "contact": "Contatto",
+      "rights": "©LUXA2026"
+    },
+    "band": {
+      "title": "Il tuo posto ti sta aspettando al LUXA.",
+      "eyebrow": "Pronto per iniziare?",
+      "cta": "Iscriviti gratuitamente"
+    }
+  },
+  "admin": {
+    "title": "Pannello di controllo",
+    "eyebrow": "PANNELLO DI CONTROLLO",
+    "sub": "Tutto ciò che accade qui: revisione, report, supporto, bot, punti e impostazioni del sito.",
+    "stats": [
+      {
+        "label": "in linea adesso",
+        "note": "3+ da ieri"
+      },
+      {
+        "note": "2 nuovi",
+        "label": "rapporti aperti"
+      },
+      {
+        "label": "membri",
+        "note": "18+ questa settimana"
+      },
+      {
+        "note": "3 trasferimenti",
+        "label": "pagamenti in attesa"
+      }
+    ],
+    "chart": {
+      "today": "Oggi",
+      "days": [
+        "Sab",
+        "Ven",
+        "Gio",
+        "Mercoledì",
+        "Mar",
+        "Lun",
+        "Sole"
+      ],
+      "title": "Visitatori, ultimi 7 giorni"
+    },
+    "queues": {
+      "rows": [
+        {
+          "label": "code di lavoro"
+        },
+        {
+          "label": "rapporti aperti"
+        },
+        {
+          "label": "pagamenti in attesa"
+        },
+        {
+          "label": "domande sul bot mancanti"
+        }
+      ],
+      "title": "Code di lavoro",
+      "open": "Apri i resoconti"
+    },
+    "events": {
+      "now": "Ora",
+      "rows": [
+        {
+          "tag": "Nuovo",
+          "time": "1:58 · ieri",
+          "title": "Post segnalato nel club del Cairo"
+        },
+        {
+          "tag": "In attesa",
+          "title": "Trasferimento · m.adel",
+          "time": "1:47 · 450 EGP"
+        },
+        {
+          "tag": "Chiuso",
+          "title": "Manca la domanda sul bot",
+          "time": "1:12 · raccogliere"
+        },
+        {
+          "tag": "Fatto",
+          "title": "Nuovo conto",
+          "time": "1:31 · non verificato"
+        }
+      ],
+      "title": "Ultimi eventi"
+    },
+    "tiles": [
+      {
+        "title": "Revisione",
+        "sub": "Concorrenza e organizzazione"
+      },
+      {
+        "sub": "Rapporti e contenuti",
+        "title": "Rapporti"
+      },
+      {
+        "title": "Bot",
+        "sub": "Risposte e domande suggerite"
+      },
+      {
+        "title": "Supporto",
+        "sub": "Controlla trasferimenti e pagamenti"
+      }
+    ],
+    "soon": "Questa schermata non è ancora nel set approvato."
+  },
+  "adminReports": {
+    "filters": {
+      "open": "Nuovo",
+      "closed": "Chiuso",
+      "review": "In revisione"
+    },
+    "actions": {
+      "log": "Storia",
+      "hide": "Nascondi il messaggio",
+      "ignore": "Ignora il rapporto"
+    },
+    "title": "Rapporti",
+    "hidden": "Contenuto nascosto",
+    "eyebrow": "AMMINISTRAZIONE · MODERAZIONE",
+    "ignored": "Rapporto ignorato",
+    "items": [
+      {
+        "title": "Posto segnalato",
+        "tag": "Abuso",
+        "body": "Il post nomina e attacca uno studente.",
+        "place": "Circolo di lettura",
+        "time": "3 minuti fa"
+      },
+      {
+        "body": "Il commento prende di mira un altro membro nello stesso thread.",
+        "title": "Commento segnalato",
+        "place": "Comunità di studenti",
+        "time": "22 minuti fa",
+        "tag": "Targeting"
+      },
+      {
+        "tag": "Spam",
+        "place": "Messaggi",
+        "title": "Conto segnalato",
+        "time": "51 minuti fa",
+        "body": "L'account invia collegamenti a pagamento in privato."
+      }
+    ],
+    "logged": "La cronologia è solo nel mockup approvato.",
+    "empty": "Nessun rapporto in questo filtro."
+  },
+  "communities": {
+    "title": "Centro comunitario",
+    "cards": [
+      {
+        "name": "Circolo di lettura",
+        "sub": "Leggiamo insieme"
+      },
+      {
+        "sub": "Impara ascoltando",
+        "name": "Circolo d'ascolto"
+      },
+      {
+        "sub": "Impariamo insieme",
+        "name": "Studenti"
+      }
+    ],
+    "create": "Crea una comunità",
+    "yourTitle": "Le tue comunità",
+    "featured": {
+      "title": "Comunità di lettura quotidiana",
+      "badge": "Comunità in primo piano",
+      "stats": [
+        {
+          "label": "moderatori"
+        },
+        {
+          "label": "membri"
+        },
+        {
+          "label": "in linea"
+        }
+      ],
+      "joined": "Partecipato",
+      "join": "Giuntura",
+      "moreMembers": "e altri 44 membri",
+      "open": "Comunità aperta",
+      "body": "Leggiamo un breve articolo al giorno e parliamo delle nuove parole prima di usarle. Oggi parliamo di abitudini di lettura."
+    },
+    "countUnit": "comunità",
+    "activity": {
+      "filters": {
+        "all": "Tutto",
+        "posts": "Messaggi"
+      },
+      "items": [
+        {
+          "place": "nel Circolo di lettura",
+          "time": "35 minuti fa",
+          "name": "Mariam Elgendy",
+          "term": "coerenza",
+          "text": "Ho tenuto cinque appunti dall'articolo di oggi e ogni parola su cui mi sono fermato è finita nel mio taccuino. Dovremmo provare una revisione di gruppo domani?"
+        }
+      ],
+      "like": "Come",
+      "share": "Condividere",
+      "comment": "Commento",
+      "copied": "Collegamento copiato",
+      "title": "Ultime attività nelle vostre comunità",
+      "empty": "Nessuna attività di questo tipo ancora."
+    },
+    "exploreMore": "Mostra meno",
+    "sheet": {
+      "name": "Nome della comunità",
+      "submit": "Creare",
+      "title": "Nuova comunità",
+      "cancel": "Cancellare",
+      "created": "Comunità creata",
+      "placeholder": "Ad esempio: club di conversazione"
+    },
+    "explore": "Esplora tutte le comunità"
+  },
+  "messages": {
+    "title": "Messaggi",
+    "newMessage": "Nuova conversazione",
+    "tabs": {
+      "all": "Tutto",
+      "unread": "Non letto",
+      "groups": "Gruppi"
+    },
+    "search": "Cerca conversazioni...",
+    "conversations": [
+      {
+        "name": "Salwa Abdelrahman",
+        "preview": "Il link del club di ascolto che ti ho inviato",
+        "time": "14:40"
+      },
+      {
+        "time": "14:36",
+        "preview": "Digitando...",
+        "name": "Youssef Kamel"
+      },
+      {
+        "name": "Comunità di lettura quotidiana",
+        "time": "13:58",
+        "preview": "Mariam: stasera cominciamo alle 9?"
+      },
+      {
+        "time": "Ieri",
+        "name": "Nourhan Saeed",
+        "preview": "Grazie per la nota, ho corretto la pronuncia"
+      },
+      {
+        "name": "Karim Fouad",
+        "time": "Ieri",
+        "preview": "Sono pronto per la sfida di domani"
+      },
+      {
+        "name": "Mariam Elgendy",
+        "time": "Giovedì",
+        "preview": "Quell'articolo è stato davvero utile"
+      }
+    ],
+    "eyebrow": "MESSAGGI",
+    "note": "Messaggi privati ​​solo tra due persone.",
+    "thread": {
+      "name": "Salwa Abdelrahman",
+      "pinned": "Appuntato",
+      "today": "Oggi",
+      "back": "Indietro",
+      "typing": "Digitando...",
+      "placeholder": "Scrivi un messaggio...",
+      "send": "Inviare",
+      "reply": "Rispondere",
+      "admin": "Moderatore",
+      "react": "Reagire",
+      "closeReply": "Annulla risposta",
+      "menuProfile": "Visualizza profilo",
+      "menuReport": "Rapporto",
+      "menuReported": "Segnalato",
+      "menuBlock": "Blocca utente",
+      "menu": "Opzioni di conversazione",
+      "replyTo": "Rispondere a",
+      "menuUnblocked": "Utente sbloccato",
+      "menuUnmuted": "Notifiche attivate",
+      "menuMute": "Notifiche disattivate",
+      "menuBlocked": "Utente bloccato",
+      "menuDelete": "Elimina conversazione",
+      "menuMuted": "Notifiche disattivate",
+      "you": "Voi",
+      "now": "Ora",
+      "badgeMuted": "Disattivato",
+      "emoji": "Emoji",
+      "badgeBlocked": "Bloccato",
+      "messages": [
+        {
+          "name": "Salwa Abdelrahman",
+          "time": "14:28",
+          "text": "Come ricordi le nuove parole dopo aver finito una lezione?"
+        },
+        {
+          "name": "Voi",
+          "time": "14:31",
+          "text": "Scrivo una frase con ogni parola, poi la ascolto con la mia voce. Fa una grande differenza."
+        },
+        {
+          "name": "Salwa Abdelrahman",
+          "time": "14:33",
+          "text": "Bella idea, la proverò da oggi."
+        },
+        {
+          "name": "Salwa Abdelrahman",
+          "time": "14:40",
+          "text": "Hai anche il link del club di ascolto, ogni giovedì c'è un seminario sulla pronuncia."
+        },
+        {
+          "name": "Voi",
+          "time": "14:41",
+          "quote": {
+            "name": "Salwa Abdelrahman",
+            "text": "Hai anche il link del club di ascolto, ogni giovedì c'è un seminario sulla pronuncia."
+          },
+          "text": "Lo guarderò e ti ricontatterò."
+        }
+      ],
+      "youInitial": "Y",
+      "menuDeleted": "Conversazione eliminata"
+    }
+  },
+  "adminHub": {
+    "navTitle": "Moduli",
+    "placeholder": "Segnaposto",
+    "search": "Ricerca",
+    "export": "Esporta CSV",
+    "save": "Salva",
+    "all": "Tutto",
+    "system": "Sistema",
+    "me": "Voi",
+    "count": "righe",
+    "now": "Ora",
+    "modules": [
+      {
+        "label": "Panoramica"
+      },
+      {
+        "label": "Utenti"
+      },
+      {
+        "label": "Contenuto"
+      },
+      {
+        "label": "Abbonamenti"
+      },
+      {
+        "label": "Notifiche collettive"
+      },
+      {
+        "label": "Registro di controllo"
+      },
+      {
+        "label": "Ruoli"
+      },
+      {
+        "label": "Impostazioni del sito"
+      },
+      {
+        "label": "Ticket di supporto"
+      },
+      {
+        "label": "Salute del sistema"
+      }
+    ],
+    "exported": "File scaricato",
+    "empty": "Nessuna riga corrispondente.",
+    "users": {
+      "roleLabel": "Ruolo",
+      "title": "Gestione utenti",
+      "cols": {
+        "name": "Nome",
+        "role": "Ruolo",
+        "status": "Stato",
+        "joined": "Partecipato",
+        "last": "Ultima attività"
+      },
+      "searchPh": "Cerca per nome o email",
+      "statusLabel": "Stato",
+      "roles": {
+        "member": "Membro",
+        "moderator": "Moderatore",
+        "admin": "Ammin",
+        "all": "Tutti i ruoli"
+      },
+      "statuses": {
+        "active": "Attivo",
+        "blocked": "Bloccato",
+        "all": "Tutti gli stati"
+      },
+      "actions": {
+        "block": "Bloccare",
+        "unblock": "Sbloccare",
+        "export": "Esporta CSV",
+        "password": "Reimposta la password"
+      },
+      "blocked": "Conto bloccato",
+      "roleChanged": "Il ruolo è cambiato",
+      "unblocked": "Conto sbloccato",
+      "rows": [
+        {
+          "name": "Salwa Abdelrahman",
+          "role": "membro",
+          "status": "attivo",
+          "last": "4 minuti fa",
+          "email": "salwa@luxa.app",
+          "joined": "12 marzo"
+        },
+        {
+          "status": "attivo",
+          "role": "membro",
+          "name": "Mohammed Adel",
+          "joined": "3 febbraio",
+          "last": "18 minuti fa",
+          "email": "m.adel@luxa.app"
+        },
+        {
+          "name": "Mariam Elgendy",
+          "role": "moderatore",
+          "status": "attivo",
+          "last": "Un'ora fa",
+          "email": "mariam@luxa.app",
+          "joined": "28 gennaio"
+        },
+        {
+          "role": "membro",
+          "last": "Ieri",
+          "status": "bloccato",
+          "joined": "9 aprile",
+          "name": "Youssef Elsharif",
+          "email": "youssef@luxa.app"
+        },
+        {
+          "role": "amministratore",
+          "email": "nour@luxa.app",
+          "name": "Nour Hassan",
+          "status": "attivo",
+          "last": "Ora",
+          "joined": "15 dicembre"
+        },
+        {
+          "role": "membro",
+          "status": "attivo",
+          "last": "3 giorni fa",
+          "joined": "20 maggio",
+          "email": "ahmed@luxa.app",
+          "name": "Ahmed Samy"
+        }
+      ],
+      "sub": "Cerca e filtra, blocca e sblocca, modifica il ruolo e l'ultima attività su ogni account.",
+      "passwordNote": "La reimpostazione della password è un segnaposto: necessita di una casella di posta funzionante.",
+      "empty": "Nessun utente corrisponde alla ricerca."
+    },
+    "content": {
+      "tabs": {
+        "lessons": "Lezioni",
+        "words": "Parole",
+        "stories": "Storie",
+        "games": "Giochi"
+      },
+      "statuses": {
+        "all": "Tutto",
+        "published": "Pubblicato",
+        "draft": "Bozza",
+        "archived": "Archiviato"
+      },
+      "actions": {
+        "publish": "Pubblicare",
+        "archive": "Archivio",
+        "restore": "Ripristinare",
+        "edit": "Modificare",
+        "add": "Aggiungi un elemento",
+        "unpublish": "Annulla pubblicazione",
+        "saveEdit": "Salva",
+        "cancel": "Cancellare"
+      },
+      "title": "Gestione dei contenuti",
+      "restored": "Restaurato",
+      "archived": "Archiviato",
+      "published": "Pubblicato",
+      "unpublished": "Inedito",
+      "editPh": "Nome dell'articolo",
+      "updatedNow": "Proprio adesso",
+      "items": [
+        {
+          "status": "pubblicato",
+          "title": "Nozioni di base sulla pronuncia",
+          "updated": "2 giorni fa",
+          "tab": "lezioni"
+        },
+        {
+          "tab": "lezioni",
+          "status": "pubblicato",
+          "updated": "4 giorni fa",
+          "title": "Il tempo presente"
+        },
+        {
+          "tab": "lezioni",
+          "updated": "Un'ora fa",
+          "status": "bozza",
+          "title": "50 parole comuni"
+        },
+        {
+          "tab": "lezioni",
+          "status": "archiviato",
+          "updated": "Una settimana fa",
+          "title": "Conversazione quotidiana"
+        },
+        {
+          "tab": "parole",
+          "title": "coerenza",
+          "status": "pubblicato",
+          "updated": "Ieri"
+        },
+        {
+          "tab": "parole",
+          "status": "pubblicato",
+          "updated": "Ieri",
+          "title": "raccogliere"
+        },
+        {
+          "tab": "parole",
+          "status": "bozza",
+          "updated": "3 ore fa",
+          "title": "attendo con ansia"
+        },
+        {
+          "tab": "parole",
+          "title": "guasto",
+          "status": "archiviato",
+          "updated": "9 giorni fa"
+        },
+        {
+          "updated": "3 giorni fa",
+          "status": "pubblicato",
+          "title": "La storia della città vecchia",
+          "tab": "storie"
+        },
+        {
+          "status": "bozza",
+          "updated": "Oggi",
+          "tab": "storie",
+          "title": "Una lettera dal Cairo"
+        },
+        {
+          "tab": "storie",
+          "status": "archiviato",
+          "title": "L'ultimo viaggio",
+          "updated": "12 giorni fa"
+        },
+        {
+          "updated": "2 giorni fa",
+          "status": "pubblicato",
+          "tab": "giochi",
+          "title": "Sfida di parole"
+        },
+        {
+          "tab": "giochi",
+          "status": "pubblicato",
+          "title": "Ordina la frase",
+          "updated": "5 giorni fa"
+        },
+        {
+          "tab": "giochi",
+          "status": "bozza",
+          "updated": "Oggi",
+          "title": "Ascolta e scrivi"
+        }
+      ],
+      "sub": "Lezioni, parole, storie e giochi: aggiungi, modifica, pubblica e archivia.",
+      "newTitle": "Nuovo oggetto",
+      "edited": "Modifica salvata",
+      "empty": "Nessun elemento in questo filtro.",
+      "added": "Aggiunto come bozza"
+    },
+    "billing": {
+      "title": "Abbonamenti e pagamenti",
+      "sub": "Piani, pagamenti, rimborsi e fatture.",
+      "plansTitle": "Piani",
+      "paymentsTitle": "Pagamenti",
+      "statuses": {
+        "paid": "Pagato",
+        "all": "Tutto",
+        "pending": "In attesa di",
+        "refunded": "Rimborsato"
+      },
+      "actions": {
+        "refund": "Rimborso",
+        "invoice": "Fattura",
+        "export": "Esporta CSV",
+        "confirm": "Conferma il pagamento"
+      },
+      "refunded": "Rimborsato",
+      "plans": [
+        {
+          "name": "Mensile",
+          "note": "al mese",
+          "members": "840 membri",
+          "price": "450 EGP"
+        },
+        {
+          "name": "Annuale",
+          "price": "4.500 EGP",
+          "note": "all'anno · 17% di sconto",
+          "members": "2.100 membri"
+        },
+        {
+          "price": "Costume",
+          "name": "Scuole",
+          "members": "12 scuole",
+          "note": "per termine"
+        }
+      ],
+      "empty": "Nessun pagamento in questo filtro.",
+      "confirmed": "Pagamento confermato",
+      "invoiced": "Fattura scaricata",
+      "gateway": "Il gateway di pagamento non è collegato qui, quindi i trasferimenti vengono confermati manualmente.",
+      "rows": [
+        {
+          "user": "Mohammed Adel",
+          "amount": "450 EGP",
+          "plan": "Mensile",
+          "status": "pagato",
+          "date": "4 dicembre",
+          "method": "Vodafone Contanti"
+        },
+        {
+          "plan": "Annuale",
+          "user": "Mariam Elgendy",
+          "amount": "4.500 EGP",
+          "status": "pagato",
+          "method": "Bonifico bancario",
+          "date": "3 dicembre"
+        },
+        {
+          "user": "Salwa Abdelrahman",
+          "plan": "Mensile",
+          "amount": "450 EGP",
+          "status": "in attesa di",
+          "method": "InstaPay",
+          "date": "3 dicembre"
+        },
+        {
+          "user": "Ahmed Samy",
+          "status": "pagato",
+          "amount": "450 EGP",
+          "plan": "Mensile",
+          "method": "Carta",
+          "date": "2 dicembre"
+        },
+        {
+          "amount": "450 EGP",
+          "user": "Youssef Elsharif",
+          "plan": "Mensile",
+          "method": "Vodafone Contanti",
+          "date": "1 dicembre",
+          "status": "rimborsato"
+        }
+      ]
+    },
+    "notify": {
+      "title": "Notifiche collettive",
+      "audience": "Pubblico",
+      "audiences": [
+        {
+          "label": "Tutti"
+        },
+        {
+          "label": "Membri attivi"
+        },
+        {
+          "label": "Moderatori"
+        },
+        {
+          "label": "Conti bloccati"
+        }
+      ],
+      "send": "Inviare",
+      "sent": "Inviato",
+      "bodyPh": "Organismo di notifica",
+      "recipients": "destinatari",
+      "titlePh": "Titolo della notifica",
+      "sub": "Crea una notifica per tutti o per un segmento e segui ciò che è stato inviato.",
+      "schedule": "Programma",
+      "emptyBody": "Scrivi un titolo e un corpo prima dell'invio.",
+      "history": "Inviato di recente",
+      "scheduleNote": "La pianificazione non è disponibile qui.",
+      "nothing": "Non è stato ancora inviato nulla."
+    },
+    "audit": {
+      "title": "Registro di controllo",
+      "searchPh": "Cerca nel registro",
+      "cols": {
+        "action": "Modifica",
+        "actor": "Attore",
+        "when": "Quando"
+      },
+      "seed": [
+        {
+          "actor": "Nour Hassan",
+          "when": "13:58",
+          "action": "Aperto un post report nel club del Cairo"
+        },
+        {
+          "actor": "Mariam Elgendy",
+          "when": "13:47",
+          "action": "Nascosto un commento nella comunità degli studenti"
+        },
+        {
+          "actor": "Nour Hassan",
+          "when": "13:31",
+          "action": "Confermato un trasferimento da m.adel · 450 EGP"
+        },
+        {
+          "actor": "Sistema",
+          "action": "Backup automatico",
+          "when": "3:00"
+        },
+        {
+          "actor": "Mariam Elgendy",
+          "when": "Ieri",
+          "action": "Pubblicata la lezione al presente"
+        }
+      ],
+      "sub": "Chi ha cambiato cosa e quando, da ogni modulo del pannello.",
+      "empty": "Nessuna linea corrispondente."
+    },
+    "roles": {
+      "save": "Salva permessi",
+      "saved": "Autorizzazioni salvate",
+      "locked": "Fisso",
+      "names": {
+        "admin": "Ammin",
+        "moderator": "Moderatore",
+        "member": "Membro"
+      },
+      "perms": [
+        {
+          "label": "Gestione utenti"
+        },
+        {
+          "label": "Gestione dei contenuti"
+        },
+        {
+          "label": "Pagamenti"
+        },
+        {
+          "label": "Rapporti"
+        },
+        {
+          "label": "Impostazioni del sito"
+        },
+        {
+          "label": "Registro di controllo"
+        }
+      ],
+      "title": "Autorizzazioni e ruoli",
+      "note": "Il ruolo di amministratore è fisso e non può essere modificato.",
+      "sub": "Cosa può fare ciascun ruolo nel pannello."
+    },
+    "settings": {
+      "title": "Impostazioni del sito",
+      "fields": {
+        "site": "Nome del sito",
+        "lang": "Lingua predefinita",
+        "points": "Punti per lezione",
+        "email": "E-mail di supporto"
+      },
+      "toggles": {
+        "maintenance": "Modalità di manutenzione",
+        "registration": "Consenti la registrazione"
+      },
+      "langs": [
+        "arabo",
+        "Inglese"
+      ],
+      "defaults": {
+        "lang": "arabo",
+        "email": "support@luxa.app"
+      },
+      "save": "Salva impostazioni",
+      "sub": "Nome, email, lingua predefinita e punti.",
+      "saved": "Impostazioni salvate",
+      "maintenanceNote": "In modalità manutenzione i visitatori vedono un messaggio invece del sito."
+    },
+    "support": {
+      "filters": {
+        "open": "Aprire",
+        "closed": "Chiuso",
+        "replied": "Risposto"
+      },
+      "title": "Ticket di supporto",
+      "send": "Invia la risposta",
+      "sub": "Ticket aperti, risposte e chiusura.",
+      "empty": "Nessun biglietto in questo filtro.",
+      "rows": [
+        {
+          "user": "Mohammed Adel",
+          "status": "aprire",
+          "priority": "Alto",
+          "age": "12 minuti fa",
+          "subject": "Il mio trasferimento non viene visualizzato nel mio account"
+        },
+        {
+          "status": "aprire",
+          "priority": "Medio",
+          "user": "Salwa Abdelrahman",
+          "age": "40 minuti fa",
+          "subject": "Le lezioni non si aprono sul mio iPhone"
+        },
+        {
+          "status": "rispose",
+          "user": "Mariam Elgendy",
+          "priority": "Basso",
+          "age": "2 ore fa",
+          "subject": "Richiesta fattura per il piano annuale"
+        },
+        {
+          "priority": "Alto",
+          "user": "Youssef Elsharif",
+          "age": "Ieri",
+          "status": "Chiuso",
+          "subject": "Problema di accesso"
+        }
+      ],
+      "replied": "Risposta inviata",
+      "close": "Chiudi il biglietto",
+      "closed": "Biglietto chiuso",
+      "replyPh": "Scrivi la risposta"
+    },
+    "health": {
+      "statuses": {
+        "ok": "Salutare",
+        "warn": "Lento"
+      },
+      "services": [
+        {
+          "name": "Fine frontale",
+          "status": "OK",
+          "latency": "120 ms"
+        },
+        {
+          "name": "Messaggi",
+          "status": "OK",
+          "latency": "84 ms"
+        },
+        {
+          "name": "Pagamenti",
+          "status": "avvisare",
+          "latency": "640 ms"
+        },
+        {
+          "name": "Ricerca",
+          "status": "OK",
+          "latency": "210 ms"
+        }
+      ],
+      "backups": {
+        "title": "Backup",
+        "now": "Ora",
+        "run": "Esegui il backup adesso",
+        "done": "Backup effettuato",
+        "last": "Ultimo backup",
+        "lastValue": "Oggi 3:00",
+        "auto": "I backup automatici pianificati non sono disponibili qui."
+      },
+      "title": "Integrità e backup del sistema",
+      "sub": "Stato del servizio, archiviazione e ultimo backup.",
+      "storage": {
+        "label": "Spazio di archiviazione utilizzato",
+        "used": "42 GB",
+        "total": "100GB"
+      }
+    }
+  },
+  "games": {
+    "title": "Giochi e sfide",
+    "daily": {
+      "start": "Inizio",
+      "close": "Vicino",
+      "title": "Oggi: corsa alle parole",
+      "kicker": "SFIDA QUOTIDIANA",
+      "note": "Le domande di sfida in sé non fanno parte di questa schermata.",
+      "meta": "10 domande · 3 minuti · +50 punti"
+    },
+    "section": {
+      "games": "Giochi di apprendimento",
+      "best": "Miglior punteggio",
+      "count": "6 giochi",
+      "plays": "gioca",
+      "last": "Ultimo giocato",
+      "duelsAll": "Vedi tutto",
+      "all": "Vedi tutto",
+      "less": "Meno",
+      "board": "Classifica · questa settimana",
+      "podium": "Il massimo questa settimana",
+      "duels": "Duelli in corso"
+    },
+    "level": {
+      "title": "Livello 7 · giocatore attivo",
+      "chip": "5 giorni",
+      "sub": "450 punti su 600 al livello successivo"
+    },
+    "eyebrow": "GIOCA E COMPETI",
+    "cards": [
+      {
+        "tag": "ORTOGRAFIA",
+        "last": "Ieri",
+        "plays": "12 spettacoli",
+        "title": "Sfida di ortografia",
+        "sub": "Ascolta la parola e scrivila correttamente"
+      },
+      {
+        "tag": "CORSA DI PAROLE",
+        "title": "Gara di parole",
+        "last": "2 giorni fa",
+        "sub": "Scegli il sinonimo prima che scada il tempo",
+        "plays": "9 spettacoli"
+      },
+      {
+        "tag": "FRASE",
+        "title": "Ordina la frase",
+        "last": "3 giorni fa",
+        "sub": "Metti le parole nell'ordine giusto",
+        "plays": "7 giochi"
+      },
+      {
+        "sub": "Indovina dalla definizione in 6 tentativi",
+        "last": "Oggi",
+        "title": "Parola indovinata",
+        "plays": "15 spettacoli",
+        "tag": "PAROLA INDOVINA"
+      },
+      {
+        "last": "4 giorni fa",
+        "tag": "DUELLO VOCAB",
+        "title": "Duello vocabolario",
+        "plays": "4 giochi",
+        "sub": "Duella con un giocatore sulle parole della tua lezione"
+      },
+      {
+        "tag": "ASCOLTO",
+        "title": "Sfida di ascolto",
+        "last": "Ieri",
+        "sub": "Ascolta la clip e scegli la parola",
+        "plays": "11 spettacoli"
+      }
+    ],
+    "played": "Il tuo turno è arrivato, aspettando l'avversario",
+    "duels": [
+      {
+        "name": "Tarek Mansur"
+      },
+      {
+        "name": "Sami Abdelrahman"
+      },
+      {
+        "name": "Youssef Kamel"
+      }
+    ],
+    "board": [
+      {
+        "detail": "Precisione del 92% · 24 duelli",
+        "name": "Sami Abdelrahman"
+      },
+      {
+        "name": "Youssef Kamel",
+        "detail": "Precisione dell'88% · 19 duelli"
+      },
+      {
+        "detail": "Precisione dell'85% · 21 duelli",
+        "name": "Karim Elgendy"
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "detail": "Precisione dell'81% · 16 duelli"
+      },
+      {
+        "name": "Karim Fouad",
+        "detail": "Precisione del 79% · 14 duelli"
+      }
+    ],
+    "states": {
+      "turn": "Il tuo turno",
+      "waiting": "Aspettando l'avversario"
+    },
+    "me": "Voi"
+  },
+  "learn": {
+    "title": "Imparare",
+    "streak": {
+      "label": "5 giorni di fila",
+      "days": [
+        "ج",
+        "خ",
+        "ر",
+        "Ë",
+        "ن",
+        "ح",
+        "س"
+      ],
+      "week": "Questa settimana"
+    },
+    "eyebrow": "IL TUO PERCORSO DI 90 GIORNI",
+    "stats": [
+      {
+        "label": "Giorni di fila"
+      },
+      {
+        "label": "Obiettivo di oggi"
+      },
+      {
+        "label": "Parole da rivedere"
+      }
+    ],
+    "lesson": {
+      "path": "Traccia: streaming 2",
+      "steps": "4 di 11 passaggi",
+      "day": "GIORNO 12 / 90",
+      "start": "Inizia la lezione",
+      "sheetTitle": "Passi della lezione",
+      "review": "Recensione oggi",
+      "close": "Vicino",
+      "sheetNote": "La schermata completa della lezione (/lesson) arriverà nel turno successivo.",
+      "meta": "15 minuti · vocabolario + ascolto",
+      "title": "Oggi: fare shopping e comprare"
+    },
+    "steps": [
+      {
+        "label": "Introduzione alla lezione"
+      },
+      {
+        "label": "6 nuove parole"
+      },
+      {
+        "label": "Prima ascolta"
+      },
+      {
+        "label": "Colma il divario"
+      },
+      {
+        "label": "Secondo ascolto"
+      },
+      {
+        "label": "Di' le parole"
+      },
+      {
+        "label": "Breve traduzione"
+      },
+      {
+        "label": "Usalo in una frase"
+      },
+      {
+        "label": "Recensione rapida"
+      },
+      {
+        "label": "Quiz sulla lezione"
+      },
+      {
+        "label": "Riepilogo e punti"
+      }
+    ],
+    "word": {
+      "saved": "Salvato",
+      "less": "Meno",
+      "examples": [
+        "Il settore immobiliare qui è un affare rispetto alla capitale.",
+        "Ha contrattato per dieci minuti e ha abbassato il prezzo."
+      ],
+      "save": "Risparmia la parola",
+      "more": "Altri esempi",
+      "listen": "Ascoltalo",
+      "kicker": "PAROLA DEL GIORNO",
+      "quote": "\"Ho preso questa giacca a un prezzo conveniente.\" — Ho preso questa giacca a un prezzo molto buono."
+    },
+    "skills": {
+      "sub": "Questa settimana",
+      "items": [
+        {
+          "label": "Vocabolario"
+        },
+        {
+          "label": "Grammatica"
+        },
+        {
+          "label": "Ascolto"
+        },
+        {
+          "label": "A proposito di"
+        },
+        {
+          "label": "Lettura"
+        },
+        {
+          "label": "Scrivere"
+        },
+        {
+          "label": "Conversazione"
+        }
+      ],
+      "title": "Le tue abilità"
+    },
+    "upcoming": {
+      "rows": [
+        {
+          "meta": "Lezione 15 · 7 minuti",
+          "title": "Vocabolario nella conversazione"
+        },
+        {
+          "title": "Ascolto: al mercato",
+          "meta": "Lezione 8 · 12 minuti"
+        },
+        {
+          "meta": "Revisione rapida · 4 minuti",
+          "title": "Parola del giorno"
+        }
+      ],
+      "title": "Le tue prossime lezioni"
+    },
+    "review": {
+      "title": "Revisione dovuta",
+      "cta": "Rivedi ora",
+      "sub": "18 parole degli ultimi 3 giorni"
+    },
+    "reviewNote": "La revisione stessa si trova nella schermata di formazione.",
+    "speakFail": "Questo browser non può riprodurre la pronuncia."
+  },
+  "profile": {
+    "title": "Il mio profilo",
+    "eyebrow": "PROFILO",
+    "avatar": "P",
+    "name": "Mostafa Elgohary",
+    "edit": "Modifica profilo",
+    "menu": {
+      "copied": "Collegamento copiato",
+      "share": "Condividi il profilo",
+      "copy": "Copia il collegamento al profilo",
+      "shared": "Foglio di condivisione aperto"
+    },
+    "bio": "Imparo l'inglese ogni giorno e condivido ciò che imparo. Mi interessano il design e le comunità e mi piacciono le sfide di vocabolario prima di dormire.",
+    "handle": "@mostafa · si è unito al 2025",
+    "stats": [
+      {
+        "label": "post"
+      },
+      {
+        "label": "seguaci"
+      },
+      {
+        "label": "seguente"
+      },
+      {
+        "label": "livello"
+      }
+    ],
+    "tabs": {
+      "posts": "Messaggi",
+      "stories": "Storie",
+      "achievements": "Risultati"
+    },
+    "posts": [
+      {
+        "name": "Mostafa Elgohary",
+        "wordLabel": "appuntamento",
+        "body": "Ho finito di ascoltare 15 minuti oggi senza traduzione. La parola appuntamento era molto più semplice all'interno di una frase intera.",
+        "wordsChip": "Le parole nel post",
+        "time": "3 ore fa · pubblico"
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "wordLabel": "contesto",
+        "body": "Il primo articolo completo che leggo senza dizionario. Ciò che ha fatto la differenza è che le parole si trovavano in un contesto chiaro.",
+        "wordsChip": "Le parole nel post",
+        "time": "Ieri · nel gruppo di lettura"
+      }
+    ],
+    "commentPh": "Scrivi un commento",
+    "liked": "Mi è piaciuto",
+    "ach": {
+      "items": [
+        {
+          "sub": "Vocabolario",
+          "title": "Prime 100 parole"
+        },
+        {
+          "sub": "Strisciante",
+          "title": "7 giorni di fila"
+        },
+        {
+          "sub": "Giochi",
+          "title": "Primo duello"
+        }
+      ],
+      "title": "Ultimi successi"
+    },
+    "send": "Inviare",
+    "achPage": {
+      "showAll": "Mostra tutto",
+      "showLess": "Mostra meno",
+      "medals": [
+        {
+          "note": "Scrivi 100 parole negli esercizi di questa settimana.",
+          "label": "100 parole"
+        },
+        {
+          "note": "Ascolta una lezione ogni giorno per sette giorni.",
+          "label": "7 giorni di ascolto"
+        },
+        {
+          "note": "Usa una nuova parola in una frase completa.",
+          "label": "Parola nel contesto"
+        }
+      ],
+      "medalsTitle": "Medaglie settimanali",
+      "badgesTitle": "Distintivi",
+      "badges": [
+        {
+          "label": "Prima lezione"
+        },
+        {
+          "label": "10 lezioni"
+        },
+        {
+          "label": "Prima unità"
+        },
+        {
+          "label": "50 lezioni"
+        },
+        {
+          "label": "20 parole padroneggiate"
+        },
+        {
+          "label": "10 unità"
+        },
+        {
+          "label": "Serie di 3 giorni"
+        },
+        {
+          "label": "Serie di settimane"
+        },
+        {
+          "label": "500 punti"
+        },
+        {
+          "label": "Nottambulo"
+        }
+      ],
+      "badgesUnit": "distintivi"
+    },
+    "stories": {
+      "empty": "Nessuna storia ancora pubblicata.",
+      "title": "Le tue storie"
+    },
+    "saved": "Messaggio salvato",
+    "settings": {
+      "title": "Impostazioni",
+      "email": {
+        "title": "La tua email",
+        "ph": "Nuova e-mail",
+        "cancel": "Cancellare",
+        "save": "Salva",
+        "private": "Non visibile a nessuno",
+        "bad": "Inserisci un'e-mail valida",
+        "saved": "E-mail aggiornata"
+      },
+      "twofa": {
+        "title": "Verifica in due passaggi",
+        "off": "Disattivato · protegge il tuo account con un codice dalla tua app di autenticazione",
+        "on": "On · protegge il tuo account con un codice dalla tua app di autenticazione",
+        "disabled": "La verifica in due passaggi è disattivata",
+        "enabled": "La verifica in due passaggi è attiva"
+      },
+      "devices": {
+        "current": "Questo dispositivo",
+        "title": "Dispositivi su cui è stato effettuato l'accesso",
+        "unit": "dispositivi",
+        "out": "disconnessione",
+        "list": [
+          {
+            "meta": "Il Cairo · oggi 21:41",
+            "name": "Cromo · Windows"
+          },
+          {
+            "meta": "Il Cairo · ieri 23:02",
+            "name": "Safari · iPhone"
+          },
+          {
+            "meta": "Alessandria · giovedì 18:20",
+            "name": "Cromo · MacBook"
+          }
+        ],
+        "last": "ultimo attivo sul computer, oggi",
+        "outDone": "Disconnesso da quel dispositivo"
+      },
+      "delete": {
+        "modalTitle": "Elimina account",
+        "title": "Elimina account",
+        "confirm": "Elimina account",
+        "ph": "Digita Elimina",
+        "modalBody": "L'eliminazione è permanente e non può essere annullata. Digita \"elimina\" per confermare.",
+        "sub": "Permanente e non può essere annullato",
+        "placeholder": "L'eliminazione non è disponibile in questa build (segnaposto)"
+      },
+      "data": {
+        "title": "I tuoi dati",
+        "done": "La tua copia dei dati è stata scaricata",
+        "sub": "Scarica una copia dei tuoi dati in qualsiasi momento"
+      },
+      "sections": {
+        "appearance": "Aspetto",
+        "account": "Account",
+        "privacy": "Privacy",
+        "notifications": "Notifiche",
+        "sound": "Suono e vibrazione"
+      },
+      "theme": {
+        "dark": "Buio",
+        "light": "Leggero",
+        "title": "Aspetto",
+        "sub": "Cambia l'intero sito tra scuro e chiaro"
+      },
+      "lang": {
+        "title": "Lingua",
+        "en": "Inglese",
+        "sub": "Lingua dell'interfaccia e direzione della pagina",
+        "search": "Cerca lingue",
+        "close": "Vicino",
+        "pick": "Scegli una lingua",
+        "ar": "العربية",
+        "noMatch": "Nessuna lingua corrisponde a quella ricerca."
+      },
+      "password": {
+        "title": "Password",
+        "modalTitle": "Cambiare la password",
+        "next": "Nuova password",
+        "current": "Password attuale",
+        "confirm": "Conferma la nuova password",
+        "save": "Salva",
+        "done": "Password aggiornata",
+        "bad": "Le due password non corrispondono",
+        "short": "Almeno 8 caratteri",
+        "sub": "Ultima modifica 3 mesi fa"
+      },
+      "browser": {
+        "off": "Spento",
+        "enable": "Abilitare",
+        "granted": "Le notifiche del browser sono attive",
+        "title": "Notifiche del browser su questo dispositivo",
+        "testBody": "Una notifica di prova dalle tue impostazioni.",
+        "unsupported": "Questo browser non supporta le notifiche di sistema.",
+        "sub": "viene visualizzata una notifica di sistema anche quando il sito è in background",
+        "denied": "Bloccato dal browser. Apri le impostazioni del sito nel tuo browser, consenti le notifiche, quindi torna qui.",
+        "on": "Attivo per questo dispositivo",
+        "test": "Invia una prova",
+        "deniedToast": "Il browser ha rifiutato l'autorizzazione alla notifica"
+      },
+      "notifPrefs": {
+        "rows": [
+          {
+            "label": "Commenti",
+            "sub": "quando qualcuno commenta il tuo post"
+          },
+          {
+            "label": "Seguaci",
+            "sub": "quando qualcuno inizia a seguirti"
+          },
+          {
+            "label": "Mi piace",
+            "sub": "quando a qualcuno piace il tuo post"
+          },
+          {
+            "label": "Messaggi",
+            "sub": "nuovi messaggi dalla comunità"
+          },
+          {
+            "label": "Annunci",
+            "sub": "annunci sulla piattaforma e sui workshop"
+          }
+        ],
+        "title": "Tipi di notifica"
+      },
+      "privacy": {
+        "profile": {
+          "sub": "controlla il tuo profilo e le tue statistiche",
+          "title": "Chi vede il tuo profilo"
+        },
+        "posts": {
+          "title": "Chi vede i tuoi post",
+          "sub": "si applica ai post nuovi e meno recenti"
+        },
+        "options": {
+          "everyone": "Tutti",
+          "followers": "Seguaci",
+          "me": "Solo io"
+        }
+      },
+      "saved": "Salvato",
+      "sound": {
+        "haptics": {
+          "title": "Vibrazione",
+          "sub": "un leggero tocco sui pulsanti primari"
+        },
+        "effects": {
+          "title": "Suoni dell'app",
+          "sub": "toni di risposta corretti e sbagliati"
+        }
+      },
+      "signout": "disconnessione",
+      "signoutTitle": "Disconnessione?",
+      "signoutConfirm": "disconnessione",
+      "cancel": "Cancellare",
+      "signoutBody": "Torni alla pagina di accesso e puoi accedere nuovamente con gli stessi dettagli."
+    }
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "unreadUnit": "non letto",
+    "tabs": {
+      "activity": "Attività",
+      "prefs": "Preferenze"
+    },
+    "markAll": "Segna tutto letto",
+    "markedOne": "Notifica contrassegnata come letta",
+    "items": [
+      {
+        "time": "12 minuti fa",
+        "text": "ha commentato il tuo post",
+        "name": "Salwa Abdel Rahman",
+        "sub": "il tuo post sull'apprendimento delle parole dal contesto"
+      },
+      {
+        "name": "Youssef Kamel",
+        "text": "ha iniziato a seguirti",
+        "time": "un'ora fa"
+      },
+      {
+        "time": "due ore fa",
+        "text": "ti ho menzionato in un post",
+        "name": "Comunità di lettura"
+      },
+      {
+        "time": "Ieri",
+        "name": "Karim Fathy",
+        "text": "risposto al tuo commento",
+        "sub": "stesso articolo"
+      },
+      {
+        "name": "Serie di giorni",
+        "time": "Ieri",
+        "text": "perdi la serie di vittorie consecutive se non finisci la lezione di oggi"
+      },
+      {
+        "name": "Annuncio",
+        "text": "laboratorio di pronuncia giovedì alle 20:00",
+        "time": "due giorni fa"
+      }
+    ],
+    "markedAll": "Tutte le notifiche contrassegnate come lette",
+    "quiet": {
+      "title": "Ore tranquille",
+      "from": "Da",
+      "off": "Spento",
+      "on": "SU",
+      "sub": "Le notifiche rimangono silenziose e non vibrano durante queste ore e riprendono al termine.",
+      "offToast": "Le ore tranquille sono sospese",
+      "onToast": "Sono attive le ore tranquille"
+    },
+    "reminder": {
+      "sub": "Scegli l'orario in cui desideri ricevere il promemoria della lezione, una volta al giorno.",
+      "title": "Promemoria di studio",
+      "saved": "Tempo di promemoria risparmiato"
+    }
+  },
+  "lesson": {
+    "title": "Il tuo percorso di apprendimento",
+    "hero": {
+      "sub": "La lezione di oggi dura 15 minuti sullo shopping e sugli acquisti e hai 18 parole da rivedere.",
+      "kicker": "CONTINUA DA DOVE AVEVI INTERROMTO",
+      "unit": "Unità 3 · Fare la spesa e comprare",
+      "step": "Lezione 6 di 12",
+      "resume": "Continua la lezione",
+      "review": "Ripassa 18 parole"
+    },
+    "levelsTitle": "Livelli",
+    "levels": [
+      {
+        "name": "Fondazione",
+        "note": "Completare"
+      },
+      {
+        "note": "Completare",
+        "name": "Livello A1"
+      },
+      {
+        "note": "6 di 12 unità",
+        "name": "Livello A2"
+      },
+      {
+        "note": "Bloccato",
+        "name": "Livello B1"
+      },
+      {
+        "note": "Bloccato",
+        "name": "Livello B2"
+      }
+    ],
+    "unitsTitle": "Unità",
+    "units": [
+      {
+        "label": "Completare",
+        "name": "Unità 1",
+        "sub": "Introduzioni e saluti · 12 lezioni · test unitario"
+      },
+      {
+        "name": "Unità 2",
+        "label": "Completare",
+        "sub": "Vita quotidiana · 12 lezioni · test unitario"
+      },
+      {
+        "label": "In corso",
+        "name": "Unità 3",
+        "sub": "Shopping e acquisto · 6 di 12 lezioni"
+      },
+      {
+        "label": "Bloccato",
+        "name": "Unità 4",
+        "sub": "Viaggi e trasporti · 12 lezioni · test unitario"
+      }
+    ],
+    "stepWord": "Lezione",
+    "stepsTitle": "Passi della lezione",
+    "stepNext": "Prossimo",
+    "stepDone": "Fatto",
+    "stepNow": "Ora",
+    "lockedNote": "Questa unità si apre dopo il precedente test dell'unità."
+  }
+};

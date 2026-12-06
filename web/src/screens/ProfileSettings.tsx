@@ -464,31 +464,45 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               />
             </div>
             <ul className="m-0 flex list-none flex-col overflow-y-auto p-0">
-              {LANGS.filter((v) => {
+              {[
+                { key: 'popular', label: s.lang.popular, rows: LANGS.filter((v) => v.popular) },
+                { key: 'other', label: s.lang.other, rows: LANGS.filter((v) => !v.popular) },
+              ].map((group) => {
                 const q = langQuery.trim().toLowerCase();
-                return !q || v.native.toLowerCase().includes(q) || v.english.toLowerCase().includes(q) || v.code.includes(q);
-              }).map((v) => (
-                <li key={v.code} className="border-b border-line last:border-b-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLang(v.code);
-                      setDialog(null);
-                    }}
-                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-start"
-                  >
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <b className={'text-[12.5px] font-bold ' + (lang === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
-                      <span className="text-[10px] text-ink3">{v.english}</span>
-                    </span>
-                    {lang === v.code ? (
-                      <span className="flex-none text-goldBright">
-                        <Icon name="check" size={14} />
-                      </span>
-                    ) : null}
-                  </button>
-                </li>
-              ))}
+                const rows = group.rows.filter(
+                  (v) => !q || v.native.toLowerCase().includes(q) || v.english.toLowerCase().includes(q) || v.code.includes(q),
+                );
+                if (!rows.length) return null;
+                return (
+                  <li key={group.key} className="border-b border-line last:border-b-0">
+                    <p className="m-0 px-3.5 pb-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
+                    <ul className="m-0 flex list-none flex-col p-0">
+                      {rows.map((v) => (
+                        <li key={v.code}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLang(v.code);
+                              setDialog(null);
+                            }}
+                            className="flex w-full items-center gap-2.5 px-3.5 py-2 text-start"
+                          >
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <b className={'text-[12.5px] font-bold ' + (lang === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
+                              <span className="text-[10px] text-ink3">{v.english}</span>
+                            </span>
+                            {lang === v.code ? (
+                              <span className="flex-none text-goldBright">
+                                <Icon name="check" size={14} />
+                              </span>
+                            ) : null}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
