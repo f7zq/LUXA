@@ -1731,6 +1731,7 @@ export const en: Dict = {
     commentPh: 'Write a comment',
   commentLabel: 'Comments on the post',
   shareLabel: 'Share the post',
+  saveLabel: 'Save the post',
     send: 'Send',
     liked: 'Liked',
     saved: 'Post saved',

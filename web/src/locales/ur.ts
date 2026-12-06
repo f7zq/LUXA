@@ -1890,7 +1890,8 @@ export const ur = {
       }
     },
     "shareLabel": "پوسٹ کو شیئر کریں۔",
-    "commentLabel": "پوسٹ پر تبصرے"
+    "commentLabel": "پوسٹ پر تبصرے",
+    "saveLabel": "پوسٹ کو محفوظ کریں۔"
   },
   "notifications": {
     "title": "اطلاعات",

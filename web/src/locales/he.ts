@@ -1890,7 +1890,8 @@ export const he = {
       }
     },
     "commentLabel": "הערות על הפוסט",
-    "shareLabel": "שתפו את הפוסט"
+    "shareLabel": "שתפו את הפוסט",
+    "saveLabel": "שמור את הפוסט"
   },
   "notifications": {
     "title": "התראות",

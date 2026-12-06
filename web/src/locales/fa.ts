@@ -1890,7 +1890,8 @@ export const fa = {
       }
     },
     "shareLabel": "پست را به اشتراک بگذارید",
-    "commentLabel": "نظرات در مورد پست"
+    "commentLabel": "نظرات در مورد پست",
+    "saveLabel": "پست را ذخیره کنید"
   },
   "notifications": {
     "title": "اطلاعیه ها",

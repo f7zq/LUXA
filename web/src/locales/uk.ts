@@ -1890,7 +1890,8 @@ export const uk = {
       }
     },
     "commentLabel": "Коментарі до публікації",
-    "shareLabel": "Поділіться дописом"
+    "shareLabel": "Поділіться дописом",
+    "saveLabel": "Зберегти публікацію"
   },
   "notifications": {
     "title": "Сповіщення",

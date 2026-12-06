@@ -1649,6 +1649,7 @@ export const profile = {
   commentPh: '⟦اكتب|اكتبي⟧ تعليق',
   commentLabel: 'التعليقات على المنشور',
   shareLabel: 'مشاركة المنشور',
+  saveLabel: 'حفظ المنشور',
   send: 'إرسال',
   liked: 'تم الإعجاب',
   saved: 'تم حفظ المنشور',

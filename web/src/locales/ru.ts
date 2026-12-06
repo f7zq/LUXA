@@ -1890,7 +1890,8 @@ export const ru = {
       }
     },
     "shareLabel": "Поделиться публикацией",
-    "commentLabel": "Комментарии к посту"
+    "commentLabel": "Комментарии к посту",
+    "saveLabel": "Сохранить публикацию"
   },
   "notifications": {
     "title": "Уведомления",

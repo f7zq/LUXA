@@ -150,6 +150,7 @@ export function Profile() {
                     <button
                       type="button"
                       aria-pressed={isLiked}
+                      aria-label={t.home.postActions.like}
                       onClick={() => toggleLike(post.id)}
                       className={'flex items-center gap-1 ' + (isLiked ? 'text-goldBright' : '')}
                     >
@@ -172,6 +173,7 @@ export function Profile() {
                     <button
                       type="button"
                       aria-pressed={isSaved}
+                      aria-label={p.saveLabel}
                       onClick={() => {
                         toggleSave(post.id);
                         if (!isSaved) say(p.saved);

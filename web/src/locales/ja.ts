@@ -1890,7 +1890,8 @@ export const ja = {
       }
     },
     "commentLabel": "投稿へのコメント",
-    "shareLabel": "投稿をシェアする"
+    "shareLabel": "投稿をシェアする",
+    "saveLabel": "投稿を保存する"
   },
   "notifications": {
     "title": "通知",

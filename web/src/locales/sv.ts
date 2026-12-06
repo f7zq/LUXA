@@ -1890,7 +1890,8 @@ export const sv = {
       }
     },
     "shareLabel": "Dela inlägget",
-    "commentLabel": "Kommentarer till inlägget"
+    "commentLabel": "Kommentarer till inlägget",
+    "saveLabel": "Spara inlägget"
   },
   "notifications": {
     "unreadUnit": "oläst",

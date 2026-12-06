@@ -1890,7 +1890,8 @@ export const zh = {
       }
     },
     "shareLabel": "分享帖子",
-    "commentLabel": "对帖子的评论"
+    "commentLabel": "对帖子的评论",
+    "saveLabel": "保存帖子"
   },
   "notifications": {
     "unreadUnit": "未读",

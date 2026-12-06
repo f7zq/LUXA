@@ -1890,7 +1890,8 @@ export const ko = {
       }
     },
     "shareLabel": "게시물을 공유하세요",
-    "commentLabel": "게시물에 달린 댓글"
+    "commentLabel": "게시물에 달린 댓글",
+    "saveLabel": "게시물을 저장하세요"
   },
   "notifications": {
     "title": "알림",

@@ -1890,7 +1890,8 @@ export const nl = {
       }
     },
     "commentLabel": "Opmerkingen over het bericht",
-    "shareLabel": "Deel het bericht"
+    "shareLabel": "Deel het bericht",
+    "saveLabel": "Bewaar het bericht"
   },
   "notifications": {
     "title": "Meldingen",

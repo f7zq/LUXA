@@ -1890,7 +1890,8 @@ export const hi = {
       }
     },
     "commentLabel": "पोस्ट पर टिप्पणियाँ",
-    "shareLabel": "पोस्ट शेयर करें"
+    "shareLabel": "पोस्ट शेयर करें",
+    "saveLabel": "पोस्ट सहेजें"
   },
   "notifications": {
     "unreadUnit": "अपठित ग",

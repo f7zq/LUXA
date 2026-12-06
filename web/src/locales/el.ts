@@ -1890,7 +1890,8 @@ export const el = {
       }
     },
     "commentLabel": "Σχόλια στην ανάρτηση",
-    "shareLabel": "Κοινοποιήστε την ανάρτηση"
+    "shareLabel": "Κοινοποιήστε την ανάρτηση",
+    "saveLabel": "Αποθηκεύστε την ανάρτηση"
   },
   "notifications": {
     "unreadUnit": "αδιάβαστος",

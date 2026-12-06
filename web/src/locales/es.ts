@@ -1890,7 +1890,8 @@ export const es = {
       }
     },
     "shareLabel": "Comparte la publicación",
-    "commentLabel": "Comentarios en la publicación"
+    "commentLabel": "Comentarios en la publicación",
+    "saveLabel": "guardar la publicación"
   },
   "notifications": {
     "title": "Notificaciones",

@@ -1890,7 +1890,8 @@ export const id = {
       }
     },
     "commentLabel": "Komentar di postingan",
-    "shareLabel": "Bagikan kiriman tersebut"
+    "shareLabel": "Bagikan kiriman tersebut",
+    "saveLabel": "Simpan postingannya"
   },
   "notifications": {
     "title": "Pemberitahuan",
