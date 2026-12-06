@@ -2450,7 +2450,8 @@ export const de = {
     "refLabel": "Oder geben Sie die Transaktionsnummer ein",
     "uploadHint": "webp/png/jpg, bis zu 5 MB. Das Bild wird entfernt, nachdem die Anfrage überprüft wurde.",
     "continue": "Weitermachen",
-    "notEgyptNote": "Die Zahlung per Brieftasche ist nur in Ägypten möglich. Wählen Sie einen Plan und wir fahren mit der Kartenzahlung fort."
+    "notEgyptNote": "Die Zahlung per Brieftasche ist nur in Ägypten möglich. Wählen Sie einen Plan und wir fahren mit der Kartenzahlung fort.",
+    "subPlain": "Wählen Sie einen Plan, dann fahren wir mit der Zahlung fort."
   },
   "subscriptionDone": {
     "statusValue": "Wird überprüft",

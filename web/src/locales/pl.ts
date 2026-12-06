@@ -2448,7 +2448,10 @@ export const pl = {
     "needProof": "Załącz obraz przelewu lub wpisz najpierw numer transakcji.",
     "uploadHint": "webp / png / jpg, do 5 MB. Obraz zostanie usunięty po rozpatrzeniu prośby.",
     "refPlaceholder": "REF-0000",
-    "imageChosen": "Wybrany obraz: {name}"
+    "imageChosen": "Wybrany obraz: {name}",
+    "continue": "Kontynuować",
+    "notEgyptNote": "Płatności portfelem są dostępne wyłącznie w Egipcie. Wybierz plan, a my będziemy kontynuować płatność kartą.",
+    "subPlain": "Wybierz plan, następnie kontynuujemy płatność."
   },
   "subscriptionDone": {
     "planLabel": "Plan",

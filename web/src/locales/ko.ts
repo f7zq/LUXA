@@ -2450,7 +2450,8 @@ export const ko = {
     "needProof": "송금 이미지를 첨부하거나 거래번호를 먼저 입력하세요.",
     "refLabel": "아니면 거래번호를 입력하세요.",
     "continue": "계속하다",
-    "notEgyptNote": "월렛 결제는 이집트에서만 가능합니다. 요금제를 선택하시면 카드결제로 진행됩니다."
+    "notEgyptNote": "월렛 결제는 이집트에서만 가능합니다. 요금제를 선택하시면 카드결제로 진행됩니다.",
+    "subPlain": "요금제를 선택하면 결제가 진행됩니다."
   },
   "subscriptionDone": {
     "statusValue": "검토중",

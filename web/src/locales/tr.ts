@@ -2450,7 +2450,8 @@ export const tr = {
     "footnote": "İstek elle kontrol edilip sonuçlandırılır ve etkinleştirme 24 saat içinde gerçekleşir.",
     "needProof": "Aktarım görüntüsünü ekleyin veya önce işlem numarasını yazın.",
     "continue": "Devam etmek",
-    "notEgyptNote": "Cüzdanla ödeme yalnızca Mısır'da yapılabilmektedir. Bir plan seçin ve kartla ödemeye devam edelim."
+    "notEgyptNote": "Cüzdanla ödeme yalnızca Mısır'da yapılabilmektedir. Bir plan seçin ve kartla ödemeye devam edelim.",
+    "subPlain": "Bir plan seçin, ardından ödemeye devam edelim."
   },
   "subscriptionDone": {
     "home": "Eve dön",

@@ -2450,7 +2450,8 @@ export const nl = {
     "footnote": "De aanvraag wordt handmatig gecontroleerd en afgehandeld en de activatie vindt binnen 24 uur plaats.",
     "needProof": "Voeg de overdrachtsafbeelding toe of typ eerst het transactienummer.",
     "continue": "Doorgaan",
-    "notEgyptNote": "Wallet-betalingen zijn alleen beschikbaar in Egypte. Kies een abonnement en we gaan verder met kaartbetaling."
+    "notEgyptNote": "Wallet-betalingen zijn alleen beschikbaar in Egypte. Kies een abonnement en we gaan verder met kaartbetaling.",
+    "subPlain": "Kies je voor een plan, dan gaan wij verder met betalen."
   },
   "subscriptionDone": {
     "planLabel": "Plan",

@@ -2450,7 +2450,8 @@ export const sv = {
     "sub": "Betala med en Vodafone Cash-plånbok. Aktivering granskas för hand.",
     "refLabel": "Eller skriv in transaktionsnumret",
     "continue": "Fortsätta",
-    "notEgyptNote": "Plånboksbetalning är endast tillgänglig i Egypten. Välj en plan så fortsätter vi med kortbetalning."
+    "notEgyptNote": "Plånboksbetalning är endast tillgänglig i Egypten. Välj en plan så fortsätter vi med kortbetalning.",
+    "subPlain": "Välj en plan, sedan fortsätter vi att betala."
   },
   "subscriptionDone": {
     "home": "Tillbaka till hemmet",

@@ -2450,7 +2450,8 @@ export const es = {
     "noImage": "Ninguna imagen elegida",
     "refPlaceholder": "REF-0000",
     "continue": "Continuar",
-    "notEgyptNote": "El pago con billetera solo está disponible en Egipto. Elige un plan y continuaremos con el pago con tarjeta."
+    "notEgyptNote": "El pago con billetera solo está disponible en Egipto. Elige un plan y continuaremos con el pago con tarjeta.",
+    "subPlain": "Elija un plan, luego continuamos con el pago."
   },
   "subscriptionDone": {
     "moreTitle": "¿Necesitas más?",

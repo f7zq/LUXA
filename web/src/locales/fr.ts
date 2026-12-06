@@ -2450,7 +2450,8 @@ export const fr = {
     "uploadHint": "webp / png / jpg, jusqu'à 5 Mo. L'image est supprimée après examen de la demande.",
     "refPlaceholder": "RÉF-0000",
     "continue": "Continuer",
-    "notEgyptNote": "Le paiement par portefeuille n'est disponible qu'en Égypte. Choisissez un forfait et nous continuerons avec le paiement par carte."
+    "notEgyptNote": "Le paiement par portefeuille n'est disponible qu'en Égypte. Choisissez un forfait et nous continuerons avec le paiement par carte.",
+    "subPlain": "Choisissez un forfait, puis nous continuons le paiement."
   },
   "subscriptionDone": {
     "planLabel": "Plan",

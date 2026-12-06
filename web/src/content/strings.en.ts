@@ -2229,6 +2229,7 @@ export const en: Dict = {
       submit: 'Send the request',
       needProof: 'Attach the transfer image or type the transaction number first.',
       footnote: 'The request is checked and settled by hand, and activation happens within 24 hours.',
+      subPlain: 'Choose a plan, then we continue to payment.',
       notEgyptNote: 'Wallet payment is available in Egypt only. Choose a plan and we will continue with card payment.',
       continue: 'Continue',
     },

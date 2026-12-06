@@ -2450,7 +2450,8 @@ export const zh = {
     "refPlaceholder": "REF-0000",
     "noImage": "未选择图像",
     "continue": "继续",
-    "notEgyptNote": "电子钱包付款仅适用于埃及。选择一个计划，我们将继续卡付款。"
+    "notEgyptNote": "电子钱包付款仅适用于埃及。选择一个计划，我们将继续卡付款。",
+    "subPlain": "选择一个计划，然后我们继续付款。"
   },
   "subscriptionDone": {
     "statusLabel": "地位",

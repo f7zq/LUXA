@@ -68,7 +68,7 @@ export function Subscription() {
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
-          <span className="text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
+          <span className="text-[10.5px] leading-[1.7] text-ink3">{egypt ? d.sub : d.subPlain}</span>
         </header>
 
         <section className="card flex flex-col gap-2.5 p-3.5">

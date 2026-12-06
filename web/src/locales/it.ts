@@ -2450,7 +2450,8 @@ export const it = {
     "needProof": "Allega l'immagine del trasferimento o digita prima il numero della transazione.",
     "refPlaceholder": "RIF-0000",
     "continue": "Continuare",
-    "notEgyptNote": "Il pagamento tramite Wallet è disponibile solo in Egitto. Scegli un piano e continueremo con il pagamento con carta."
+    "notEgyptNote": "Il pagamento tramite Wallet è disponibile solo in Egitto. Scegli un piano e continueremo con il pagamento con carta.",
+    "subPlain": "Scegli un piano, quindi continuiamo con il pagamento."
   },
   "subscriptionDone": {
     "planLabel": "Piano",

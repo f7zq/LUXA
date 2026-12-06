@@ -2450,7 +2450,8 @@ export const ja = {
     "noImage": "画像が選択されていません",
     "imageChosen": "選択した画像: {名前}",
     "continue": "続く",
-    "notEgyptNote": "ウォレット支払いはエジプトでのみご利用いただけます。プランを選択し、カード支払いを続行します。"
+    "notEgyptNote": "ウォレット支払いはエジプトでのみご利用いただけます。プランを選択し、カード支払いを続行します。",
+    "subPlain": "プランを選択したら、支払いを続けます。"
   },
   "subscriptionDone": {
     "home": "家に戻る",

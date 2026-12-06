@@ -2450,7 +2450,8 @@ export const id = {
     "refLabel": "Atau ketik nomor transaksi",
     "uploadHint": "webp / png / jpg, hingga 5 MB. Gambar dihapus setelah permintaan ditinjau.",
     "continue": "Melanjutkan",
-    "notEgyptNote": "Pembayaran dompet hanya tersedia di Mesir. Pilih paket dan kami akan melanjutkan pembayaran kartu."
+    "notEgyptNote": "Pembayaran dompet hanya tersedia di Mesir. Pilih paket dan kami akan melanjutkan pembayaran kartu.",
+    "subPlain": "Pilih paket, lalu kita lanjutkan pembayaran."
   },
   "subscriptionDone": {
     "home": "Kembali ke rumah",
