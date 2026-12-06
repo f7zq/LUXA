@@ -55,7 +55,7 @@ export function Profile() {
         <section className="card overflow-hidden p-0">
           <div className="relative">
             <img src="/images/story-2.jpg" alt="" className="h-[150px] w-full object-cover lg:h-[210px]" />
-            <span className="absolute -bottom-7 end-4 grid h-16 w-16 place-items-center rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
+            <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
               {p.avatar}
             </span>
           </div>
@@ -65,33 +65,6 @@ export function Profile() {
               <div className="flex items-center gap-2">
                 <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
                 <b className="text-[15px] font-bold text-ink">{p.name}</b>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="relative">
-                  <button
-                    type="button"
-                    aria-expanded={menu}
-                    onClick={() => setMenu((v) => !v)}
-                    aria-label={p.menu.share}
-                    className="grid h-8 w-8 place-items-center rounded-[9px] border border-line bg-surface2 text-ink2"
-                  >
-                    <Icon name="dots" size={14} />
-                  </button>
-                  {menu ? (
-                    <div className="absolute end-0 top-9 z-30 w-44 rounded-[10px] border border-line bg-surface2 p-1 shadow-pop">
-                      <button type="button" onClick={copyLink} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink">
-                        {p.menu.copy}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => { setMenu(false); share('me'); }}
-                        className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink"
-                      >
-                        {p.menu.share}
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
               </div>
             </div>
 
@@ -106,6 +79,31 @@ export function Profile() {
               >
                 {p.edit}
               </button>
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-expanded={menu}
+                  onClick={() => setMenu((v) => !v)}
+                  aria-label={p.menu.share}
+                  className="grid h-10 w-10 place-items-center rounded-[10px] border border-line bg-surface2 text-ink2"
+                >
+                  <Icon name="dots" size={15} />
+                </button>
+                {menu ? (
+                  <div className="absolute end-0 top-11 z-30 w-44 rounded-[10px] border border-line bg-surface2 p-1 shadow-pop">
+                    <button type="button" onClick={copyLink} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink">
+                      {p.menu.copy}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setMenu(false); share('me'); }}
+                      className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink"
+                    >
+                      {p.menu.share}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
               <button
                 type="button"
                 onClick={() => nav('/profile/settings')}
