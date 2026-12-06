@@ -1103,3 +1103,13 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Latest verified branch head before this handoff update: 734425428ec71b9e0c7f2761f45f4362f8a2426f. Review remains source-only; no app code, SQL, RLS, storage policies, tests, or production data were changed.
 
 | 2026-12-06 | ChatGPT | work/luxa-social-experience | pending | Focused read-only review of migrations 105/137/144/135/162/163 and tests t064/t068/t084/t085/t025. Clarified bounded client-score XP integrity risk, Storage policy mismatch, scheduled-post cancellation test gaps, and unresolved t025 timezone fixture. |
+
+
+### Proxy and robot enforcement follow-up — 2026-12-06 (read-only; Phase 0)
+- Compared the standalone `code/proxy/worker.js` with the Pages catch-all `code/frontend/functions/api/[[path]].ts`. The standalone Worker has explicit auth/RPC allowlists and method checks; the Pages catch-all forwards `/api/rpc/*` paths to PostgREST and relies on database grants/RPC authorization. Confirm which proxy is deployed for each production hostname and ensure the intended route is not bypassable; no deployment configuration was inspected or changed.
+- Confirmed `bannedVisitor()` in the Pages catch-all treats an RPC non-200 response or network exception as `banned=false`, caches that result for 60 seconds, and allows the write. This is an intentional availability trade-off in comments, but it means IP-ban enforcement is not fail-closed during dependency failure. Do not confuse it with SQL/RLS authorization; assess whether high-risk write endpoints need a fail-closed or narrower policy.
+- Confirmed `api/bot.ts` returns a 503 when `bot_begin` fails, but after a model usage reservation it calls `bot_help_blocked`; if that gate errors, the catch explicitly continues to the model. This is a distinct fail-open test/challenge assistance restriction. The `bot_finish` call is also best-effort and swallowed on error, so reservation/accounting may remain pending until cleanup. These are source-confirmed failure paths, not live incidents.
+- Positive controls: bot provider keys remain server-side; `bot_begin` is the initial authority/quota gate; bot requests require a Bearer session; proxy strips cookies before forwarding; standalone Worker restricts its RPC surface. No live proxy, bot provider, or Supabase request was made.
+- Branch head before this update: f40c0684aa413949e530e62d9422b89e50d5924c. No application code, secrets, configuration, database, or deployment changed.
+
+| 2026-12-06 | ChatGPT | work/luxa-social-experience | pending | Read-only comparison of Pages/standalone proxy and bot gateway failure handling; confirmed fail-open IP-ban and bot test/challenge gate behavior and best-effort usage completion. |
