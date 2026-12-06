@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath:'/usr/bin/google-chrome', headless:true, args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars'] });
+const p = await b.newPage();
+await p.setViewport({width:390,height:844,deviceScaleFactor:1});
+await p.goto('http://127.0.0.1:5180/login',{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,800));
+const m1 = await p.evaluate(()=>({scrollW:document.documentElement.scrollWidth, iw:innerWidth, brandX:Math.round(document.querySelector('a[aria-label=LUXA]').getBoundingClientRect().x), brandW:Math.round(document.querySelector('a[aria-label=LUXA]').getBoundingClientRect().width), fonts:document.fonts.status}));
+console.log('before', JSON.stringify(m1));
+await p.screenshot({path:'/downloads/shots/login-390-viewport.png'});
+const m2 = await p.evaluate(()=>({scrollW:document.documentElement.scrollWidth, iw:innerWidth}));
+console.log('after viewport shot', JSON.stringify(m2));
+await p.screenshot({path:'/downloads/shots/login-390-full.png', fullPage:true});
+const m3 = await p.evaluate(()=>({scrollW:document.documentElement.scrollWidth, iw:innerWidth}));
+console.log('after full shot', JSON.stringify(m3));
+await b.close();

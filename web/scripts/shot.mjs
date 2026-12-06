@@ -1,0 +1,38 @@
+// Screenshot harness for the mockup comparison. Not part of the app build.
+// Chrome's own full-page capture shifts RTL documents sideways, so the page is measured first and then captured
+// through CDP at the exact document size.
+// usage: node scripts/shot.mjs <outdir> <width> [<height>] <route> [route...]
+import puppeteer from 'puppeteer-core';
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const args = process.argv.slice(2);
+const [outdir, w, ...rest] = args;
+const routes = rest.filter((a) => a.startsWith('/'));
+const baseHeight = Number(rest.find((a) => /^\d+$/.test(a)) ?? 844);
+mkdirSync(outdir, { recursive: true });
+
+const browser = await puppeteer.launch({
+  executablePath: '/usr/bin/google-chrome',
+  headless: true,
+  args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none', '--lang=ar', '--hide-scrollbars'],
+});
+const page = await browser.newPage();
+const logs = [];
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text()); });
+page.on('pageerror', (e) => logs.push('pageerror: ' + e.message));
+const client = await page.createCDPSession();
+
+for (const r of routes) {
+  await page.setViewport({ width: Number(w), height: baseHeight, deviceScaleFactor: 1 });
+  await page.goto('http://127.0.0.1:5180' + r, { waitUntil: 'networkidle2', timeout: 30000 });
+  await new Promise((res) => setTimeout(res, 700));
+  const h = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
+  await page.setViewport({ width: Number(w), height: Math.max(baseHeight, h), deviceScaleFactor: 1 });
+  await new Promise((res) => setTimeout(res, 350));
+  const { data } = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  const name = (r === '/' ? 'root' : r.replace(/\//g, '_').replace(/^_/, '')) + '-' + w + '.png';
+  writeFileSync(outdir + '/' + name, Buffer.from(data, 'base64'));
+  console.log(name, JSON.stringify({ w: Number(w), h }));
+}
+for (const l of logs.slice(0, 20)) console.log(l);
+await browser.close();

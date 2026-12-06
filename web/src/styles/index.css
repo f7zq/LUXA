@@ -1,0 +1,49 @@
+@font-face { font-family: 'LUXA Arabic'; font-weight: 400; font-display: swap; src: url(/fonts/noto-kufi-arabic-arabic-400-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'LUXA Arabic'; font-weight: 600; font-display: swap; src: url(/fonts/noto-kufi-arabic-arabic-600-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'LUXA Arabic'; font-weight: 700; font-display: swap; src: url(/fonts/noto-kufi-arabic-arabic-700-normal.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'LUXA Latin'; font-weight: 400; font-display: swap; src: url(/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'LUXA Latin'; font-weight: 600; font-display: swap; src: url(/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'LUXA Latin'; font-weight: 700; font-display: swap; src: url(/fonts/inter-latin-700-normal.woff2) format('woff2'); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { direction: rtl; }
+  body { @apply bg-page font-ar text-body2 text-ink antialiased; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { @apply font-ar; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid theme('colors.goldBright'); outline-offset: 2px; }
+}
+
+@layer components {
+  /* surfaces */
+  .card { @apply rounded-lg border border-line bg-surface; }
+  .card-warm { @apply rounded-lg border border-lineWarm bg-surface; }
+
+  /* buttons */
+  .btn { @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-md border border-line bg-surface2 px-5 text-sm2 font-semibold text-ink transition-colors; }
+  .btn-gold { @apply border-transparent bg-goldgrad font-bold text-goldInk; }
+  .btn-sm { @apply min-h-[32px] rounded-[10px] px-3 text-meta; }
+  .btn svg { @apply h-4 w-4; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  /* icon button */
+  .icon-btn { @apply grid h-[38px] w-[38px] place-items-center rounded-xl border border-line bg-surface3 text-ink2; }
+  .icon-btn svg { @apply h-[19px] w-[19px]; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* avatar */
+  .avatar { @apply grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/40 text-sm2 font-semibold text-goldBright; background: linear-gradient(160deg, #2c2418 0%, #1a1610 100%); }
+  .avatar-sm { @apply h-[34px] w-[34px] text-[11px]; }
+
+  /* segmented filter */
+  .seg { @apply inline-flex gap-[2px] rounded-md bg-surface p-[3px]; }
+  .seg > button { @apply rounded-[10px] px-4 py-[7px] text-sm2 font-semibold text-ink2; }
+  .seg > button[aria-pressed='true'] { @apply bg-[#2b2b31] text-white; }
+
+  /* small labelled chip */
+  .word-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 py-1.5 text-meta font-semibold text-goldBright; }
+  .word-chip b { @apply font-en font-semibold; }
+  .word-chip svg { @apply h-[11px] w-[11px]; stroke: currentColor; fill: none; stroke-width: 2.4; }
+}
