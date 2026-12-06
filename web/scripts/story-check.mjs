@@ -31,7 +31,10 @@ const state = () =>
     if (!dialog) return null;
     const fills = [...dialog.querySelectorAll('span[style*="width"]')].map((s) => s.style.width);
     const name = dialog.querySelector('b')?.textContent?.trim() ?? '';
-    const paused = [...dialog.querySelectorAll('*')].some((e) => (e.className || '').toString().includes('bg-black/45'));
+    /* the pause mark is the round overlay that carries the pause glyph; the author's disc shares the class */
+    const paused = [...dialog.querySelectorAll('*')].some(
+      (e) => (e.className || '').toString().includes('bg-black/45') && e.querySelector('svg'),
+    );
     return { fills, name, paused };
   });
 
