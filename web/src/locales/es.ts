@@ -2350,5 +2350,21 @@ export const es = {
     "topKicker": "{n} palabras",
     "count": "{n} resultados",
     "top": "Lo más buscado esta semana"
+  },
+  "library": {
+    "stories": "Historias",
+    "all": "Todo",
+    "kicker": "BIBLIOTECA",
+    "continueKicker": "CONTINUAR LEYENDO",
+    "title": "Biblioteca",
+    "articles": "Artículos",
+    "subtitle": "Cuentos, diálogos y artículos en inglés, ordenados por nivel y por época.",
+    "minutes": "{n} minutos",
+    "continueCta": "Sigue leyendo",
+    "dialogues": "Diálogos",
+    "typeLabel": "tipo de texto",
+    "levelValue": "Nivel {l}",
+    "stoppedAt": "Se detuvo en {n}%",
+    "empty": "Nada en esta sección todavía."
   }
 };

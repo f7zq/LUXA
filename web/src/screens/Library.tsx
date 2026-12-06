@@ -1,0 +1,169 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Shell } from '../ui/Shell';
+import { Icon } from '../ui/icons';
+import type { IconName } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* 78 · 79 — /library. فلتر بالتصنيف فوق القائمة، صفوف على الموبايل وكروت بصور متدرجة على الديسكتوب،
+   وكارت «كمل القراءة» اللي بيوصل لمكان الوقوف. العناوين والمستويات والدقايق بيانات في الملف. */
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+type Kind = 'story' | 'dialog' | 'article';
+
+type Item = {
+  id: string;
+  kind: Kind;
+  titleAr: string;
+  titleEn: string;
+  level: string;
+  minutes: number;
+};
+
+const ITEMS: Item[] = [
+  { id: 'a1', kind: 'story', titleAr: 'الرحلة إلى أسوان', titleEn: 'The journey to Aswan', level: 'A2', minutes: 6 },
+  { id: 'a2', kind: 'dialog', titleAr: 'في المقهى', titleEn: 'At the café', level: 'A1', minutes: 4 },
+  { id: 'a3', kind: 'article', titleAr: 'لماذا نتعلم لغة جديدة؟', titleEn: 'Why learn a new language?', level: 'B1', minutes: 8 },
+  { id: 'a4', kind: 'story', titleAr: 'رسالة من القاهرة', titleEn: 'A letter from Cairo', level: 'A2', minutes: 5 },
+  { id: 'a5', kind: 'dialog', titleAr: 'يوم في السوق', titleEn: 'A day at the market', level: 'A2', minutes: 7 },
+  { id: 'a6', kind: 'story', titleAr: 'العودة إلى الإسكندرية', titleEn: 'Back to Alexandria', level: 'B1', minutes: 9 },
+];
+
+const KIND_ICON: Record<Kind, IconName> = { story: 'book', dialog: 'message', article: 'quote' };
+
+/* الكارت اللي فوق: نفس القصة الأولى، متوقفة عند 42% */
+const CONTINUE = { id: 'a1', pct: 42 };
+
+export function Library() {
+  const { t, lang } = useI18n();
+  const L = t.library;
+  const nav = useNavigate();
+  const [filter, setFilter] = useState<'all' | Kind>('all');
+
+  const shown = filter === 'all' ? ITEMS : ITEMS.filter((i) => i.kind === filter);
+  const kindName = (k: Kind) => (k === 'story' ? L.stories : k === 'dialog' ? L.dialogues : L.articles);
+  const title = (i: Item) => (lang === 'ar' ? i.titleAr : i.titleEn);
+  const current = ITEMS.find((i) => i.id === CONTINUE.id) ?? ITEMS[0];
+
+  const chips: { key: 'all' | Kind; label: string }[] = [
+    { key: 'all', label: L.all },
+    { key: 'story', label: L.stories },
+    { key: 'dialog', label: L.dialogues },
+    { key: 'article', label: L.articles },
+  ];
+
+  const meta = (i: Item) => (
+    <span className="text-[9.5px] text-ink3">
+      {kindName(i.kind)} · {fill(L.levelValue, { l: i.level })} · {fill(L.minutes, { n: i.minutes })}
+    </span>
+  );
+
+  return (
+    <Shell path="/library">
+      <div className="flex flex-col gap-3">
+        <header className="flex flex-col items-end gap-1 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{L.title}</h1>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{L.kicker}</span>
+          <span className="mt-0.5 text-end text-[10.5px] leading-[1.9] text-ink3">{L.subtitle}</span>
+        </header>
+
+        <section className="card-warm hidden items-center gap-4 px-4 py-3.5 lg:flex">
+          <div className="min-w-0 flex-1">
+            <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">
+              {L.continueKicker}
+            </span>
+            <b className="mt-0.5 block text-[14px] font-bold text-ink">{title(current)}</b>
+            <div className="mt-1">{meta(current)}</div>
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
+              <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${CONTINUE.pct}%` }} />
+            </div>
+            <span className="mt-0.5 block text-end text-[9px] text-ink3">{fill(L.stoppedAt, { n: CONTINUE.pct })}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => nav('/library/story')}
+            className="h-10 flex-none rounded-[10px] border border-lineWarm bg-surface px-4 text-[11.5px] font-bold text-ink"
+          >
+            {L.continueCta}
+          </button>
+        </section>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {chips.map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              onClick={() => setFilter(c.key)}
+              aria-pressed={filter === c.key}
+              className={
+                'rounded-full px-3.5 py-1.5 text-[11px] font-semibold ' +
+                (filter === c.key
+                  ? 'bg-goldgrad text-goldInk'
+                  : 'border border-line bg-surface text-ink2 hover:text-ink')
+              }
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        {shown.length === 0 ? (
+          <p className="card m-0 p-4 text-center text-[11px] text-ink3">{L.empty}</p>
+        ) : (
+          <>
+            {/* الموبايل: صفوف */}
+            <div className="flex flex-col gap-2.5 lg:hidden">
+              {shown.map((i) => (
+                <button
+                  key={i.id}
+                  type="button"
+                  onClick={() => nav('/library/story')}
+                  className="card flex items-center gap-2.5 p-3 text-start"
+                >
+                  <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+                    <Icon name={KIND_ICON[i.kind]} size={15} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <b className="block text-[12.5px] font-bold text-ink">{title(i)}</b>
+                    <span className="mt-0.5 block">{meta(i)}</span>
+                  </span>
+                  <span className="flex-none text-ink3">
+                    <Icon name="chevron" size={14} />
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* الديسكتوب: شبكة كروت */}
+            <div className="hidden gap-3 lg:grid lg:grid-cols-3">
+              {shown.map((i) => (
+                <button
+                  key={i.id}
+                  type="button"
+                  onClick={() => nav('/library/story')}
+                  className="card overflow-hidden p-0 text-start"
+                >
+                  <span className="relative grid h-[74px] place-items-center bg-gradient-to-br from-surface2 via-surface to-surface3">
+                    <span className="grid h-9 w-9 place-items-center rounded-[9px] border border-line bg-bg/50 text-ink2">
+                      <Icon name={KIND_ICON[i.kind]} size={16} />
+                    </span>
+                  </span>
+                  <span className="flex flex-col gap-1 p-3">
+                    <b className="text-[12px] font-bold text-ink">{title(i)}</b>
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-[9.5px] text-ink3">{kindName(i.kind)}</span>
+                      <span className="text-[9.5px] text-ink3">{fill(L.levelValue, { l: i.level })}</span>
+                      <span className="text-[9.5px] text-ink3">{fill(L.minutes, { n: i.minutes })}</span>
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </Shell>
+  );
+}

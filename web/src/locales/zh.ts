@@ -2350,5 +2350,21 @@ export const zh = {
     "top": "本周搜索次数最多的",
     "needTwo": "至少输入两个字母",
     "subtitle": "课程中的每个单词都附有图片、声音和示例。输入任意两个字母进行搜索。"
+  },
+  "library": {
+    "all": "全部",
+    "articles": "文章",
+    "dialogues": "对话",
+    "kicker": "图书馆",
+    "continueKicker": "继续阅读",
+    "stories": "故事",
+    "title": "图书馆",
+    "continueCta": "继续阅读",
+    "subtitle": "英语故事、对话和文章，按级别和时间排序。",
+    "empty": "本节还没有任何内容。",
+    "minutes": "{n} 分钟",
+    "stoppedAt": "停在 {n}%",
+    "typeLabel": "文字种类",
+    "levelValue": "级别 {l}"
   }
 };

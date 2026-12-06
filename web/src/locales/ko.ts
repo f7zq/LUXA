@@ -2350,5 +2350,21 @@ export const ko = {
     "topKicker": "{n} 단어",
     "needTwo": "두 글자 이상 입력하세요.",
     "subtitle": "수업의 모든 단어와 그림, 소리, 예가 포함되어 있습니다. 검색하려면 두 글자를 입력하세요."
+  },
+  "library": {
+    "stories": "스토리",
+    "title": "도서관",
+    "all": "모두",
+    "articles": "조항",
+    "kicker": "도서관",
+    "dialogues": "대화",
+    "subtitle": "영어로 된 이야기, 대화, 기사가 수준별, 시간별로 정렬되어 있습니다.",
+    "empty": "이 섹션에는 아직 아무것도 없습니다.",
+    "continueCta": "계속 읽으세요",
+    "continueKicker": "계속 읽으세요",
+    "minutes": "{n}분",
+    "levelValue": "레벨 {l}",
+    "typeLabel": "텍스트의 종류",
+    "stoppedAt": "{n}%에서 중지됨"
   }
 };

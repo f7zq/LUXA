@@ -22,6 +22,7 @@ import { Placement } from './screens/Placement';
 import { LevelTest } from './screens/LevelTest';
 import { DailyAssessment } from './screens/DailyAssessment';
 import { Dictionary } from './screens/Dictionary';
+import { Library } from './screens/Library';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -60,6 +61,7 @@ const BUILT: Record<string, ComponentType> = {
   '/level-test': LevelTest,
   '/daily-assessment': DailyAssessment,
   '/dictionary': Dictionary,
+  '/library': Library,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,

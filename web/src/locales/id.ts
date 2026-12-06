@@ -2350,5 +2350,21 @@ export const id = {
     "results": "Hasil pencarian",
     "needTwo": "Ketikkan setidaknya dua huruf",
     "subtitle": "Setiap kata dalam pelajaran, beserta gambarnya, bunyinya dan contohnya. Ketikkan dua huruf apa saja untuk dicari."
+  },
+  "library": {
+    "articles": "Artikel",
+    "kicker": "PERPUSTAKAAN",
+    "title": "Perpustakaan",
+    "all": "Semua",
+    "stories": "Cerita",
+    "empty": "Belum ada apa pun di bagian ini.",
+    "levelValue": "Tingkat {l}",
+    "continueCta": "Teruslah membaca",
+    "typeLabel": "Jenis teks",
+    "continueKicker": "LANJUTKAN MEMBACA",
+    "stoppedAt": "Berhenti di {n}%",
+    "dialogues": "Dialog",
+    "minutes": "{n} mnt",
+    "subtitle": "Cerita, dialog dan artikel dalam bahasa Inggris, diurutkan berdasarkan level dan waktu."
   }
 };

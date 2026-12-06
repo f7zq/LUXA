@@ -2350,5 +2350,21 @@ export const pl = {
     "empty": "Brak wyników. Spróbuj jeszcze dwie litery.",
     "top": "Najczęściej wyszukiwane w tym tygodniu",
     "weekWord": "Słowo tygodnia"
+  },
+  "library": {
+    "articles": "Artykuły",
+    "title": "Biblioteka",
+    "stories": "Historie",
+    "all": "Wszystko",
+    "kicker": "BIBLIOTEKA",
+    "empty": "Jeszcze nic w tej sekcji.",
+    "typeLabel": "Rodzaj tekstu",
+    "continueCta": "Czytaj dalej",
+    "stoppedAt": "Zatrzymano na {n}%",
+    "minutes": "{n} min",
+    "continueKicker": "KONTYNUUJ CZYTANIE",
+    "levelValue": "Poziom {l}",
+    "dialogues": "Dialogi",
+    "subtitle": "Opowiadania, dialogi i artykuły w języku angielskim, posortowane według poziomu i czasu."
   }
 };

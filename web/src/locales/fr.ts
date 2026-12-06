@@ -2350,5 +2350,21 @@ export const fr = {
     "weekWord": "Le mot de la semaine",
     "empty": "Aucun résultat. Essayez deux autres lettres.",
     "subtitle": "Chaque mot des leçons, avec son image, son son et un exemple. Tapez deux lettres à rechercher."
+  },
+  "library": {
+    "kicker": "BIBLIOTHÈQUE",
+    "stories": "Histoires",
+    "all": "Tous",
+    "title": "Bibliothèque",
+    "articles": "Articles",
+    "minutes": "{n} minutes",
+    "dialogues": "Dialogues",
+    "continueCta": "Continuez à lire",
+    "stoppedAt": "Arrêté à {n} %",
+    "continueKicker": "CONTINUER LA LECTURE",
+    "levelValue": "Niveau {l}",
+    "typeLabel": "Genre de texte",
+    "subtitle": "Histoires, dialogues et articles en anglais, classés par niveau et par époque.",
+    "empty": "Rien dans cette section pour l'instant."
   }
 };

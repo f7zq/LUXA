@@ -2148,3 +2148,20 @@ export const dictionary = {
   topKicker: '{n} كلمات',
   listen: 'اسمع النطق',
 };
+
+export const library = {
+  title: 'المكتبة',
+  kicker: 'LIBRARY',
+  subtitle: 'قصص وحوارات ومقالات بالانجليزي، مقسمة على المستوى والوقت.',
+  all: 'الكل',
+  stories: 'قصص',
+  dialogues: 'حوارات',
+  articles: 'مقالات',
+  empty: 'مفيش محتوى في التصنيف ده لسه.',
+  levelValue: 'مستوى {l}',
+  minutes: '{n} دقيقة',
+  continueKicker: 'CONTINUE READING',
+  stoppedAt: 'وقفت عند {n}%',
+  continueCta: 'كمل القراءة',
+  typeLabel: 'نوع المادة',
+};

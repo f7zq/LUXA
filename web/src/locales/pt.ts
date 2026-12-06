@@ -2350,5 +2350,21 @@ export const pt = {
     "count": "{n} resultados",
     "subtitle": "Cada palavra das aulas, com sua imagem, seu som e um exemplo. Digite quaisquer duas letras para pesquisar.",
     "needTwo": "Digite pelo menos duas letras"
+  },
+  "library": {
+    "title": "Biblioteca",
+    "kicker": "BIBLIOTECA",
+    "all": "Todos",
+    "articles": "Artigos",
+    "stories": "Histórias",
+    "empty": "Nada nesta seção ainda.",
+    "continueCta": "Continue lendo",
+    "stoppedAt": "Parou em {n}%",
+    "dialogues": "Diálogos",
+    "levelValue": "Nível {l}",
+    "minutes": "{n} min",
+    "continueKicker": "CONTINUE LENDO",
+    "typeLabel": "Tipo de texto",
+    "subtitle": "Histórias, diálogos e artigos em inglês, classificados por nível e por tempo."
   }
 };

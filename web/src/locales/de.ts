@@ -2350,5 +2350,21 @@ export const de = {
     "top": "Am häufigsten wurde diese Woche gesucht",
     "subtitle": "Jedes Wort aus den Lektionen, mit seinem Bild, seinem Ton und einem Beispiel. Geben Sie zwei beliebige Buchstaben ein, um zu suchen.",
     "needTwo": "Geben Sie mindestens zwei Buchstaben ein"
+  },
+  "library": {
+    "stories": "Geschichten",
+    "kicker": "BIBLIOTHEK",
+    "articles": "Artikel",
+    "title": "Bibliothek",
+    "all": "Alle",
+    "continueKicker": "WEITER LESEN",
+    "minutes": "{n} Min",
+    "stoppedAt": "Angehalten bei {n} %",
+    "levelValue": "Stufe {l}",
+    "dialogues": "Dialoge",
+    "subtitle": "Geschichten, Dialoge und Artikel auf Englisch, sortiert nach Niveau und Zeit.",
+    "continueCta": "Lesen Sie weiter",
+    "typeLabel": "Art von Text",
+    "empty": "In diesem Abschnitt gibt es noch nichts."
   }
 };

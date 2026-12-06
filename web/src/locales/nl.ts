@@ -2350,5 +2350,21 @@ export const nl = {
     "top": "Meest gezocht deze week",
     "needTwo": "Typ minimaal twee letters",
     "subtitle": "Elk woord uit de lessen, met zijn afbeelding, zijn geluid en een voorbeeld. Typ twee willekeurige letters om te zoeken."
+  },
+  "library": {
+    "kicker": "BIBLIOTHEEK",
+    "all": "Alle",
+    "articles": "Artikelen",
+    "title": "Bibliotheek",
+    "stories": "Verhalen",
+    "empty": "Er staat nog niets in deze sectie.",
+    "subtitle": "Verhalen, dialogen en artikelen in het Engels, gesorteerd op niveau en op tijd.",
+    "continueKicker": "VERDER LEZEN",
+    "typeLabel": "Soort tekst",
+    "continueCta": "Blijf lezen",
+    "stoppedAt": "Gestopt bij {n}%",
+    "minutes": "{n} min",
+    "levelValue": "Niveau {l}",
+    "dialogues": "Dialogen"
   }
 };

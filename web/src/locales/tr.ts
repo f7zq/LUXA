@@ -2350,5 +2350,21 @@ export const tr = {
     "weekWord": "Haftanın sözü",
     "top": "Bu hafta en çok arananlar",
     "count": "{n} sonuç"
+  },
+  "library": {
+    "all": "Tüm",
+    "kicker": "KÜTÜPHANE",
+    "title": "Kütüphane",
+    "articles": "Makaleler",
+    "stories": "Hikayeler",
+    "empty": "Bu bölümde henüz bir şey yok.",
+    "subtitle": "Seviyeye ve zamana göre sıralanmış İngilizce hikayeler, diyaloglar ve makaleler.",
+    "stoppedAt": "%{n}'de durduruldu",
+    "dialogues": "Diyaloglar",
+    "continueCta": "Okumaya devam et",
+    "levelValue": "Seviye {l}",
+    "minutes": "{n} dakika",
+    "typeLabel": "Metin türü",
+    "continueKicker": "OKUMAYA DEVAM ET"
   }
 };

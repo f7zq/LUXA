@@ -2350,5 +2350,21 @@ export const ja = {
     "top": "今週最も検索された",
     "needTwo": "少なくとも 2 文字を入力してください",
     "subtitle": "レッスンのすべての単語とその画像、音声、例。任意の 2 文字を入力して検索します。"
+  },
+  "library": {
+    "articles": "記事",
+    "title": "図書館",
+    "kicker": "図書館",
+    "all": "全て",
+    "stories": "ストーリー",
+    "stoppedAt": "{n}%で停止しました",
+    "levelValue": "レベル{1}",
+    "minutes": "{n}分",
+    "typeLabel": "テキストの種類",
+    "continueCta": "読み続けてください",
+    "dialogues": "対話",
+    "continueKicker": "続きを読む",
+    "subtitle": "英語のストーリー、対話、記事がレベル別、時間別に分類されています。",
+    "empty": "このセクションにはまだ何もありません。"
   }
 };

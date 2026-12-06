@@ -2350,5 +2350,21 @@ export const sv = {
     "empty": "Inga resultat. Prova ytterligare två bokstäver.",
     "needTwo": "Skriv minst två bokstäver",
     "subtitle": "Varje ord från lektionerna, med dess bild, dess ljud och ett exempel. Skriv valfria två bokstäver för att söka."
+  },
+  "library": {
+    "title": "Bibliotek",
+    "kicker": "BIBLIOTEK",
+    "stories": "Berättelser",
+    "articles": "Artiklar",
+    "all": "Alla",
+    "continueKicker": "FORTSÄTT LÄSA",
+    "empty": "Inget i detta avsnitt ännu.",
+    "minutes": "{n} min",
+    "stoppedAt": "Stannade vid {n} %",
+    "continueCta": "Fortsätt läsa",
+    "dialogues": "Dialoger",
+    "typeLabel": "Typ av text",
+    "levelValue": "Nivå {l}",
+    "subtitle": "Berättelser, dialoger och artiklar på engelska, sorterade efter nivå och tid."
   }
 };
