@@ -1,0 +1,860 @@
+{
+  "schema_version": "1.0",
+  "status": "asset-production-manifest-not-produced",
+  "generated_on": "2026-12-06",
+  "policy": "These are planned filenames and metadata only. No audio, image, animation or camera assets are attached or represented as complete.",
+  "conventions": {
+    "audio_master": "WAV lossless master; browser delivery formats chosen after device testing",
+    "audio_locale": "en-US",
+    "accent": "General American",
+    "speaker_consistency": "Use a consistent reviewed voice by level; avoid mixing speakers within a story without narrative reason.",
+    "story_id_pattern": "story/{story_id}/full-en-US and story/{story_id}/sentence-{nn}-en-US",
+    "word_id_pattern": "words/{item_id}-en-US",
+    "phoneme_id_pattern": "mouth-coach/{ipa-slug}-en-US",
+    "visuals": "SVG or optimized raster/animation only after specialist review and accessibility text."
+  },
+  "planned_totals": {
+    "word_pronunciation_recordings": 3000,
+    "story_full_narrations": 45,
+    "story_sentence_recordings": 360,
+    "story_illustrations": 45,
+    "mouth_coach_phoneme_samples": 41,
+    "mouth_coach_slow_samples": 41,
+    "mouth_coach_articulation_diagrams": 41,
+    "minimal_pair_words": 18
+  },
+  "word_audio": {
+    "status": "not-recorded",
+    "count": 3000,
+    "naming_pattern": "words/{item_id}-en-US",
+    "requires_review": true
+  },
+  "story_assets": [
+    {
+      "story_id": "st-a1-01",
+      "level": "A1",
+      "title": "A New Morning",
+      "full_audio": "story/st-a1-01/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-01/sentence-01-en-US",
+        "story/st-a1-01/sentence-02-en-US",
+        "story/st-a1-01/sentence-03-en-US",
+        "story/st-a1-01/sentence-04-en-US",
+        "story/st-a1-01/sentence-05-en-US",
+        "story/st-a1-01/sentence-06-en-US",
+        "story/st-a1-01/sentence-07-en-US",
+        "story/st-a1-01/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-01/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-02",
+      "level": "A1",
+      "title": "The Lost Key",
+      "full_audio": "story/st-a1-02/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-02/sentence-01-en-US",
+        "story/st-a1-02/sentence-02-en-US",
+        "story/st-a1-02/sentence-03-en-US",
+        "story/st-a1-02/sentence-04-en-US",
+        "story/st-a1-02/sentence-05-en-US",
+        "story/st-a1-02/sentence-06-en-US",
+        "story/st-a1-02/sentence-07-en-US",
+        "story/st-a1-02/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-02/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-03",
+      "level": "A1",
+      "title": "The Bus to Work",
+      "full_audio": "story/st-a1-03/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-03/sentence-01-en-US",
+        "story/st-a1-03/sentence-02-en-US",
+        "story/st-a1-03/sentence-03-en-US",
+        "story/st-a1-03/sentence-04-en-US",
+        "story/st-a1-03/sentence-05-en-US",
+        "story/st-a1-03/sentence-06-en-US",
+        "story/st-a1-03/sentence-07-en-US",
+        "story/st-a1-03/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-03/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-04",
+      "level": "A1",
+      "title": "A Small Shop",
+      "full_audio": "story/st-a1-04/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-04/sentence-01-en-US",
+        "story/st-a1-04/sentence-02-en-US",
+        "story/st-a1-04/sentence-03-en-US",
+        "story/st-a1-04/sentence-04-en-US",
+        "story/st-a1-04/sentence-05-en-US",
+        "story/st-a1-04/sentence-06-en-US",
+        "story/st-a1-04/sentence-07-en-US",
+        "story/st-a1-04/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-04/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-05",
+      "level": "A1",
+      "title": "My Day",
+      "full_audio": "story/st-a1-05/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-05/sentence-01-en-US",
+        "story/st-a1-05/sentence-02-en-US",
+        "story/st-a1-05/sentence-03-en-US",
+        "story/st-a1-05/sentence-04-en-US",
+        "story/st-a1-05/sentence-05-en-US",
+        "story/st-a1-05/sentence-06-en-US",
+        "story/st-a1-05/sentence-07-en-US",
+        "story/st-a1-05/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-05/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-06",
+      "level": "A1",
+      "title": "At the Market",
+      "full_audio": "story/st-a1-06/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-06/sentence-01-en-US",
+        "story/st-a1-06/sentence-02-en-US",
+        "story/st-a1-06/sentence-03-en-US",
+        "story/st-a1-06/sentence-04-en-US",
+        "story/st-a1-06/sentence-05-en-US",
+        "story/st-a1-06/sentence-06-en-US",
+        "story/st-a1-06/sentence-07-en-US",
+        "story/st-a1-06/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-06/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-07",
+      "level": "A1",
+      "title": "My Family",
+      "full_audio": "story/st-a1-07/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-07/sentence-01-en-US",
+        "story/st-a1-07/sentence-02-en-US",
+        "story/st-a1-07/sentence-03-en-US",
+        "story/st-a1-07/sentence-04-en-US",
+        "story/st-a1-07/sentence-05-en-US",
+        "story/st-a1-07/sentence-06-en-US",
+        "story/st-a1-07/sentence-07-en-US",
+        "story/st-a1-07/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-07/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-01",
+      "level": "A2",
+      "title": "The Lost Phone",
+      "full_audio": "story/st-a2-01/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-01/sentence-01-en-US",
+        "story/st-a2-01/sentence-02-en-US",
+        "story/st-a2-01/sentence-03-en-US",
+        "story/st-a2-01/sentence-04-en-US",
+        "story/st-a2-01/sentence-05-en-US",
+        "story/st-a2-01/sentence-06-en-US",
+        "story/st-a2-01/sentence-07-en-US",
+        "story/st-a2-01/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-01/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-02",
+      "level": "A2",
+      "title": "The Job Interview",
+      "full_audio": "story/st-a2-02/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-02/sentence-01-en-US",
+        "story/st-a2-02/sentence-02-en-US",
+        "story/st-a2-02/sentence-03-en-US",
+        "story/st-a2-02/sentence-04-en-US",
+        "story/st-a2-02/sentence-05-en-US",
+        "story/st-a2-02/sentence-06-en-US",
+        "story/st-a2-02/sentence-07-en-US",
+        "story/st-a2-02/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-02/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-03",
+      "level": "A2",
+      "title": "A Day at the Beach",
+      "full_audio": "story/st-a2-03/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-03/sentence-01-en-US",
+        "story/st-a2-03/sentence-02-en-US",
+        "story/st-a2-03/sentence-03-en-US",
+        "story/st-a2-03/sentence-04-en-US",
+        "story/st-a2-03/sentence-05-en-US",
+        "story/st-a2-03/sentence-06-en-US",
+        "story/st-a2-03/sentence-07-en-US",
+        "story/st-a2-03/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-03/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-04",
+      "level": "A2",
+      "title": "The New Neighbor",
+      "full_audio": "story/st-a2-04/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-04/sentence-01-en-US",
+        "story/st-a2-04/sentence-02-en-US",
+        "story/st-a2-04/sentence-03-en-US",
+        "story/st-a2-04/sentence-04-en-US",
+        "story/st-a2-04/sentence-05-en-US",
+        "story/st-a2-04/sentence-06-en-US",
+        "story/st-a2-04/sentence-07-en-US",
+        "story/st-a2-04/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-04/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-05",
+      "level": "A2",
+      "title": "A Lost Phone",
+      "full_audio": "story/st-a2-05/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-05/sentence-01-en-US",
+        "story/st-a2-05/sentence-02-en-US",
+        "story/st-a2-05/sentence-03-en-US",
+        "story/st-a2-05/sentence-04-en-US",
+        "story/st-a2-05/sentence-05-en-US",
+        "story/st-a2-05/sentence-06-en-US",
+        "story/st-a2-05/sentence-07-en-US",
+        "story/st-a2-05/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-05/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-01",
+      "level": "B1",
+      "title": "The Missing Passport",
+      "full_audio": "story/st-b1-01/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-01/sentence-01-en-US",
+        "story/st-b1-01/sentence-02-en-US",
+        "story/st-b1-01/sentence-03-en-US",
+        "story/st-b1-01/sentence-04-en-US",
+        "story/st-b1-01/sentence-05-en-US",
+        "story/st-b1-01/sentence-06-en-US",
+        "story/st-b1-01/sentence-07-en-US",
+        "story/st-b1-01/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-01/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-02",
+      "level": "B1",
+      "title": "A Rainy Weekend",
+      "full_audio": "story/st-b1-02/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-02/sentence-01-en-US",
+        "story/st-b1-02/sentence-02-en-US",
+        "story/st-b1-02/sentence-03-en-US",
+        "story/st-b1-02/sentence-04-en-US",
+        "story/st-b1-02/sentence-05-en-US",
+        "story/st-b1-02/sentence-06-en-US",
+        "story/st-b1-02/sentence-07-en-US",
+        "story/st-b1-02/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-02/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-03",
+      "level": "B1",
+      "title": "The Football Match",
+      "full_audio": "story/st-b1-03/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-03/sentence-01-en-US",
+        "story/st-b1-03/sentence-02-en-US",
+        "story/st-b1-03/sentence-03-en-US",
+        "story/st-b1-03/sentence-04-en-US",
+        "story/st-b1-03/sentence-05-en-US",
+        "story/st-b1-03/sentence-06-en-US",
+        "story/st-b1-03/sentence-07-en-US",
+        "story/st-b1-03/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-03/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-04",
+      "level": "B1",
+      "title": "The Class Trip",
+      "full_audio": "story/st-b1-04/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-04/sentence-01-en-US",
+        "story/st-b1-04/sentence-02-en-US",
+        "story/st-b1-04/sentence-03-en-US",
+        "story/st-b1-04/sentence-04-en-US",
+        "story/st-b1-04/sentence-05-en-US",
+        "story/st-b1-04/sentence-06-en-US",
+        "story/st-b1-04/sentence-07-en-US",
+        "story/st-b1-04/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-04/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-05",
+      "level": "B1",
+      "title": "The Surprise Party",
+      "full_audio": "story/st-b1-05/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-05/sentence-01-en-US",
+        "story/st-b1-05/sentence-02-en-US",
+        "story/st-b1-05/sentence-03-en-US",
+        "story/st-b1-05/sentence-04-en-US",
+        "story/st-b1-05/sentence-05-en-US",
+        "story/st-b1-05/sentence-06-en-US",
+        "story/st-b1-05/sentence-07-en-US",
+        "story/st-b1-05/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-05/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-01",
+      "level": "B2",
+      "title": "The Job Offer",
+      "full_audio": "story/st-b2-01/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-01/sentence-01-en-US",
+        "story/st-b2-01/sentence-02-en-US",
+        "story/st-b2-01/sentence-03-en-US",
+        "story/st-b2-01/sentence-04-en-US",
+        "story/st-b2-01/sentence-05-en-US",
+        "story/st-b2-01/sentence-06-en-US",
+        "story/st-b2-01/sentence-07-en-US",
+        "story/st-b2-01/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-01/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-02",
+      "level": "B2",
+      "title": "The Garden Next Door",
+      "full_audio": "story/st-b2-02/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-02/sentence-01-en-US",
+        "story/st-b2-02/sentence-02-en-US",
+        "story/st-b2-02/sentence-03-en-US",
+        "story/st-b2-02/sentence-04-en-US",
+        "story/st-b2-02/sentence-05-en-US",
+        "story/st-b2-02/sentence-06-en-US",
+        "story/st-b2-02/sentence-07-en-US",
+        "story/st-b2-02/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-02/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-03",
+      "level": "B2",
+      "title": "The Interview",
+      "full_audio": "story/st-b2-03/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-03/sentence-01-en-US",
+        "story/st-b2-03/sentence-02-en-US",
+        "story/st-b2-03/sentence-03-en-US",
+        "story/st-b2-03/sentence-04-en-US",
+        "story/st-b2-03/sentence-05-en-US",
+        "story/st-b2-03/sentence-06-en-US",
+        "story/st-b2-03/sentence-07-en-US",
+        "story/st-b2-03/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-03/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-04",
+      "level": "B2",
+      "title": "The Power Cut",
+      "full_audio": "story/st-b2-04/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-04/sentence-01-en-US",
+        "story/st-b2-04/sentence-02-en-US",
+        "story/st-b2-04/sentence-03-en-US",
+        "story/st-b2-04/sentence-04-en-US",
+        "story/st-b2-04/sentence-05-en-US",
+        "story/st-b2-04/sentence-06-en-US",
+        "story/st-b2-04/sentence-07-en-US",
+        "story/st-b2-04/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-04/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-05",
+      "level": "B2",
+      "title": "Learning to Cook",
+      "full_audio": "story/st-b2-05/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-05/sentence-01-en-US",
+        "story/st-b2-05/sentence-02-en-US",
+        "story/st-b2-05/sentence-03-en-US",
+        "story/st-b2-05/sentence-04-en-US",
+        "story/st-b2-05/sentence-05-en-US",
+        "story/st-b2-05/sentence-06-en-US",
+        "story/st-b2-05/sentence-07-en-US",
+        "story/st-b2-05/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-05/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-foundation-01",
+      "level": "Foundation",
+      "title": "A New Classmate",
+      "full_audio": "story/st-foundation-01/full-en-US",
+      "sentence_audio": [
+        "story/st-foundation-01/sentence-01-en-US",
+        "story/st-foundation-01/sentence-02-en-US",
+        "story/st-foundation-01/sentence-03-en-US",
+        "story/st-foundation-01/sentence-04-en-US",
+        "story/st-foundation-01/sentence-05-en-US",
+        "story/st-foundation-01/sentence-06-en-US",
+        "story/st-foundation-01/sentence-07-en-US",
+        "story/st-foundation-01/sentence-08-en-US"
+      ],
+      "illustration": "story/st-foundation-01/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-foundation-02",
+      "level": "Foundation",
+      "title": "My Blue Bag",
+      "full_audio": "story/st-foundation-02/full-en-US",
+      "sentence_audio": [
+        "story/st-foundation-02/sentence-01-en-US",
+        "story/st-foundation-02/sentence-02-en-US",
+        "story/st-foundation-02/sentence-03-en-US",
+        "story/st-foundation-02/sentence-04-en-US",
+        "story/st-foundation-02/sentence-05-en-US",
+        "story/st-foundation-02/sentence-06-en-US",
+        "story/st-foundation-02/sentence-07-en-US",
+        "story/st-foundation-02/sentence-08-en-US"
+      ],
+      "illustration": "story/st-foundation-02/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-foundation-03",
+      "level": "Foundation",
+      "title": "The Little Cat",
+      "full_audio": "story/st-foundation-03/full-en-US",
+      "sentence_audio": [
+        "story/st-foundation-03/sentence-01-en-US",
+        "story/st-foundation-03/sentence-02-en-US",
+        "story/st-foundation-03/sentence-03-en-US",
+        "story/st-foundation-03/sentence-04-en-US",
+        "story/st-foundation-03/sentence-05-en-US",
+        "story/st-foundation-03/sentence-06-en-US",
+        "story/st-foundation-03/sentence-07-en-US",
+        "story/st-foundation-03/sentence-08-en-US"
+      ],
+      "illustration": "story/st-foundation-03/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-foundation-04",
+      "level": "Foundation",
+      "title": "At the School Gate",
+      "full_audio": "story/st-foundation-04/full-en-US",
+      "sentence_audio": [
+        "story/st-foundation-04/sentence-01-en-US",
+        "story/st-foundation-04/sentence-02-en-US",
+        "story/st-foundation-04/sentence-03-en-US",
+        "story/st-foundation-04/sentence-04-en-US",
+        "story/st-foundation-04/sentence-05-en-US",
+        "story/st-foundation-04/sentence-06-en-US",
+        "story/st-foundation-04/sentence-07-en-US",
+        "story/st-foundation-04/sentence-08-en-US"
+      ],
+      "illustration": "story/st-foundation-04/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-foundation-05",
+      "level": "Foundation",
+      "title": "A Rainy Day",
+      "full_audio": "story/st-foundation-05/full-en-US",
+      "sentence_audio": [
+        "story/st-foundation-05/sentence-01-en-US",
+        "story/st-foundation-05/sentence-02-en-US",
+        "story/st-foundation-05/sentence-03-en-US",
+        "story/st-foundation-05/sentence-04-en-US",
+        "story/st-foundation-05/sentence-05-en-US",
+        "story/st-foundation-05/sentence-06-en-US",
+        "story/st-foundation-05/sentence-07-en-US",
+        "story/st-foundation-05/sentence-08-en-US"
+      ],
+      "illustration": "story/st-foundation-05/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-08",
+      "level": "A1",
+      "title": "The Wrong Bus",
+      "full_audio": "story/st-a1-08/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-08/sentence-01-en-US",
+        "story/st-a1-08/sentence-02-en-US",
+        "story/st-a1-08/sentence-03-en-US",
+        "story/st-a1-08/sentence-04-en-US",
+        "story/st-a1-08/sentence-05-en-US",
+        "story/st-a1-08/sentence-06-en-US",
+        "story/st-a1-08/sentence-07-en-US",
+        "story/st-a1-08/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-08/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-09",
+      "level": "A1",
+      "title": "A Helpful Neighbor",
+      "full_audio": "story/st-a1-09/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-09/sentence-01-en-US",
+        "story/st-a1-09/sentence-02-en-US",
+        "story/st-a1-09/sentence-03-en-US",
+        "story/st-a1-09/sentence-04-en-US",
+        "story/st-a1-09/sentence-05-en-US",
+        "story/st-a1-09/sentence-06-en-US",
+        "story/st-a1-09/sentence-07-en-US",
+        "story/st-a1-09/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-09/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a1-10",
+      "level": "A1",
+      "title": "A Birthday Plan",
+      "full_audio": "story/st-a1-10/full-en-US",
+      "sentence_audio": [
+        "story/st-a1-10/sentence-01-en-US",
+        "story/st-a1-10/sentence-02-en-US",
+        "story/st-a1-10/sentence-03-en-US",
+        "story/st-a1-10/sentence-04-en-US",
+        "story/st-a1-10/sentence-05-en-US",
+        "story/st-a1-10/sentence-06-en-US",
+        "story/st-a1-10/sentence-07-en-US",
+        "story/st-a1-10/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a1-10/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-06",
+      "level": "A2",
+      "title": "A Weekend Without Internet",
+      "full_audio": "story/st-a2-06/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-06/sentence-01-en-US",
+        "story/st-a2-06/sentence-02-en-US",
+        "story/st-a2-06/sentence-03-en-US",
+        "story/st-a2-06/sentence-04-en-US",
+        "story/st-a2-06/sentence-05-en-US",
+        "story/st-a2-06/sentence-06-en-US",
+        "story/st-a2-06/sentence-07-en-US",
+        "story/st-a2-06/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-06/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-07",
+      "level": "A2",
+      "title": "The Delayed Train",
+      "full_audio": "story/st-a2-07/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-07/sentence-01-en-US",
+        "story/st-a2-07/sentence-02-en-US",
+        "story/st-a2-07/sentence-03-en-US",
+        "story/st-a2-07/sentence-04-en-US",
+        "story/st-a2-07/sentence-05-en-US",
+        "story/st-a2-07/sentence-06-en-US",
+        "story/st-a2-07/sentence-07-en-US",
+        "story/st-a2-07/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-07/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-08",
+      "level": "A2",
+      "title": "A Cooking Mistake",
+      "full_audio": "story/st-a2-08/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-08/sentence-01-en-US",
+        "story/st-a2-08/sentence-02-en-US",
+        "story/st-a2-08/sentence-03-en-US",
+        "story/st-a2-08/sentence-04-en-US",
+        "story/st-a2-08/sentence-05-en-US",
+        "story/st-a2-08/sentence-06-en-US",
+        "story/st-a2-08/sentence-07-en-US",
+        "story/st-a2-08/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-08/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-09",
+      "level": "A2",
+      "title": "A New Volunteer",
+      "full_audio": "story/st-a2-09/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-09/sentence-01-en-US",
+        "story/st-a2-09/sentence-02-en-US",
+        "story/st-a2-09/sentence-03-en-US",
+        "story/st-a2-09/sentence-04-en-US",
+        "story/st-a2-09/sentence-05-en-US",
+        "story/st-a2-09/sentence-06-en-US",
+        "story/st-a2-09/sentence-07-en-US",
+        "story/st-a2-09/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-09/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-a2-10",
+      "level": "A2",
+      "title": "The First Day at a New Job",
+      "full_audio": "story/st-a2-10/full-en-US",
+      "sentence_audio": [
+        "story/st-a2-10/sentence-01-en-US",
+        "story/st-a2-10/sentence-02-en-US",
+        "story/st-a2-10/sentence-03-en-US",
+        "story/st-a2-10/sentence-04-en-US",
+        "story/st-a2-10/sentence-05-en-US",
+        "story/st-a2-10/sentence-06-en-US",
+        "story/st-a2-10/sentence-07-en-US",
+        "story/st-a2-10/sentence-08-en-US"
+      ],
+      "illustration": "story/st-a2-10/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-06",
+      "level": "B1",
+      "title": "The Community Garden",
+      "full_audio": "story/st-b1-06/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-06/sentence-01-en-US",
+        "story/st-b1-06/sentence-02-en-US",
+        "story/st-b1-06/sentence-03-en-US",
+        "story/st-b1-06/sentence-04-en-US",
+        "story/st-b1-06/sentence-05-en-US",
+        "story/st-b1-06/sentence-06-en-US",
+        "story/st-b1-06/sentence-07-en-US",
+        "story/st-b1-06/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-06/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-07",
+      "level": "B1",
+      "title": "A Difficult Choice",
+      "full_audio": "story/st-b1-07/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-07/sentence-01-en-US",
+        "story/st-b1-07/sentence-02-en-US",
+        "story/st-b1-07/sentence-03-en-US",
+        "story/st-b1-07/sentence-04-en-US",
+        "story/st-b1-07/sentence-05-en-US",
+        "story/st-b1-07/sentence-06-en-US",
+        "story/st-b1-07/sentence-07-en-US",
+        "story/st-b1-07/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-07/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-08",
+      "level": "B1",
+      "title": "A Small Business Idea",
+      "full_audio": "story/st-b1-08/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-08/sentence-01-en-US",
+        "story/st-b1-08/sentence-02-en-US",
+        "story/st-b1-08/sentence-03-en-US",
+        "story/st-b1-08/sentence-04-en-US",
+        "story/st-b1-08/sentence-05-en-US",
+        "story/st-b1-08/sentence-06-en-US",
+        "story/st-b1-08/sentence-07-en-US",
+        "story/st-b1-08/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-08/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-09",
+      "level": "B1",
+      "title": "The Lost Photograph",
+      "full_audio": "story/st-b1-09/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-09/sentence-01-en-US",
+        "story/st-b1-09/sentence-02-en-US",
+        "story/st-b1-09/sentence-03-en-US",
+        "story/st-b1-09/sentence-04-en-US",
+        "story/st-b1-09/sentence-05-en-US",
+        "story/st-b1-09/sentence-06-en-US",
+        "story/st-b1-09/sentence-07-en-US",
+        "story/st-b1-09/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-09/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b1-10",
+      "level": "B1",
+      "title": "A Meeting That Changed Things",
+      "full_audio": "story/st-b1-10/full-en-US",
+      "sentence_audio": [
+        "story/st-b1-10/sentence-01-en-US",
+        "story/st-b1-10/sentence-02-en-US",
+        "story/st-b1-10/sentence-03-en-US",
+        "story/st-b1-10/sentence-04-en-US",
+        "story/st-b1-10/sentence-05-en-US",
+        "story/st-b1-10/sentence-06-en-US",
+        "story/st-b1-10/sentence-07-en-US",
+        "story/st-b1-10/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b1-10/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-06",
+      "level": "B2",
+      "title": "The Cost of Convenience",
+      "full_audio": "story/st-b2-06/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-06/sentence-01-en-US",
+        "story/st-b2-06/sentence-02-en-US",
+        "story/st-b2-06/sentence-03-en-US",
+        "story/st-b2-06/sentence-04-en-US",
+        "story/st-b2-06/sentence-05-en-US",
+        "story/st-b2-06/sentence-06-en-US",
+        "story/st-b2-06/sentence-07-en-US",
+        "story/st-b2-06/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-06/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-07",
+      "level": "B2",
+      "title": "An Unexpected Opportunity",
+      "full_audio": "story/st-b2-07/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-07/sentence-01-en-US",
+        "story/st-b2-07/sentence-02-en-US",
+        "story/st-b2-07/sentence-03-en-US",
+        "story/st-b2-07/sentence-04-en-US",
+        "story/st-b2-07/sentence-05-en-US",
+        "story/st-b2-07/sentence-06-en-US",
+        "story/st-b2-07/sentence-07-en-US",
+        "story/st-b2-07/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-07/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-08",
+      "level": "B2",
+      "title": "The City That Changed Its Streets",
+      "full_audio": "story/st-b2-08/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-08/sentence-01-en-US",
+        "story/st-b2-08/sentence-02-en-US",
+        "story/st-b2-08/sentence-03-en-US",
+        "story/st-b2-08/sentence-04-en-US",
+        "story/st-b2-08/sentence-05-en-US",
+        "story/st-b2-08/sentence-06-en-US",
+        "story/st-b2-08/sentence-07-en-US",
+        "story/st-b2-08/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-08/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-09",
+      "level": "B2",
+      "title": "A Question of Trust",
+      "full_audio": "story/st-b2-09/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-09/sentence-01-en-US",
+        "story/st-b2-09/sentence-02-en-US",
+        "story/st-b2-09/sentence-03-en-US",
+        "story/st-b2-09/sentence-04-en-US",
+        "story/st-b2-09/sentence-05-en-US",
+        "story/st-b2-09/sentence-06-en-US",
+        "story/st-b2-09/sentence-07-en-US",
+        "story/st-b2-09/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-09/illustration",
+      "status": "not-produced"
+    },
+    {
+      "story_id": "st-b2-10",
+      "level": "B2",
+      "title": "The Power of a Small Decision",
+      "full_audio": "story/st-b2-10/full-en-US",
+      "sentence_audio": [
+        "story/st-b2-10/sentence-01-en-US",
+        "story/st-b2-10/sentence-02-en-US",
+        "story/st-b2-10/sentence-03-en-US",
+        "story/st-b2-10/sentence-04-en-US",
+        "story/st-b2-10/sentence-05-en-US",
+        "story/st-b2-10/sentence-06-en-US",
+        "story/st-b2-10/sentence-07-en-US",
+        "story/st-b2-10/sentence-08-en-US"
+      ],
+      "illustration": "story/st-b2-10/illustration",
+      "status": "not-produced"
+    }
+  ],
+  "mouth_coach": {
+    "status": "not-recorded-or-illustrated",
+    "sample_count": 41,
+    "slow_sample_count": 41,
+    "diagram_count": 41,
+    "minimal_pair_word_count": 18
+  },
+  "release_gate": [
+    "audio rights documented",
+    "speaker/accent checked",
+    "audio aligned to text",
+    "slow playback checked",
+    "illustration anatomically reviewed",
+    "captions/transcripts supplied",
+    "no empty or broken media controls"
+  ]
+}
