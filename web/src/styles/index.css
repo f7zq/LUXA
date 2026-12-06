@@ -176,3 +176,34 @@
   .word-chip b { @apply font-en font-semibold; }
   .word-chip svg { @apply h-[11px] w-[11px]; stroke: currentColor; fill: none; stroke-width: 2.4; }
 }
+
+/* landing orbit: the three rings turn slowly, the floating cards drift a few pixels and the emblem glow
+   breathes. Transform and opacity only, so nothing reflows, and every part of it stops for a reader who
+   asked their system for less motion. The still frame stays the approved mockup: the rings keep their
+   faint borders and only a soft gold arc travels around them. */
+@keyframes orbit-spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes orbit-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes orbit-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
+
+.orbit-ring { animation: orbit-spin linear infinite; }
+.orbit-ring::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0deg 244deg, rgb(var(--luxa-gold) / 0.42) 320deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.4px));
+}
+.orbit-ring--1 { animation-duration: 60s; }
+.orbit-ring--2 { animation-duration: 48s; animation-direction: reverse; }
+.orbit-ring--3 { animation-duration: 40s; }
+.orbit-float { animation: orbit-float ease-in-out infinite; }
+.orbit-float--1 { animation-duration: 6.5s; animation-delay: -0.4s; }
+.orbit-float--2 { animation-duration: 7.4s; animation-delay: -2.6s; }
+.orbit-float--3 { animation-duration: 8s; animation-delay: -4.8s; }
+.orbit-glow { animation: orbit-glow 7s ease-in-out infinite; background: radial-gradient(circle, rgb(var(--luxa-gold) / 0.22) 0%, transparent 70%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring, .orbit-float, .orbit-glow { animation: none; }
+}

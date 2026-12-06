@@ -21,6 +21,7 @@ function Orbit() {
       <span className="absolute left-1/2 top-1/2 h-[244px] w-[244px] lg:h-[360px] lg:w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line/70" aria-hidden="true" />
 
       <div className="absolute left-1/2 top-1/2 flex h-[96px] w-[96px] lg:h-[112px] lg:w-[112px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.06] text-gold [&_svg]:h-7 [&_svg]:w-7 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.8]">
+        <span className="orbit-glow pointer-events-none absolute inset-0 rounded-full" aria-hidden="true" />
         <LogoMark />
         <span dir="ltr" className="font-en whitespace-nowrap text-[6.5px] font-bold tracking-[0.12em] text-goldBright lg:text-[7.5px]">{o.orbit}</span>
       </div>
@@ -29,21 +30,27 @@ function Orbit() {
         <div
           key={card.title}
           className={
-            'absolute flex items-center gap-2 rounded-xl border border-line bg-surface px-2.5 py-2 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.9)] ' +
+            'absolute ' +
             (i === 0
               ? 'start-0 top-0 lg:start-2'
               : i === 1
                 ? 'end-0 bottom-9 lg:end-0 lg:top-1/2 lg:-translate-y-1/2 lg:bottom-auto'
-                : 'inset-x-0 bottom-0 mx-auto hidden w-fit lg:flex')
+                : 'inset-x-0 bottom-0 mx-auto hidden w-fit lg:block')
           }
         >
-          <span className="grid h-7 w-7 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright [&_svg]:h-3.5 [&_svg]:w-3.5">
-            <Icon name={ORBIT_ICONS[i]} />
-          </span>
-          <span>
-            <b className="block text-[11px] leading-tight text-ink">{card.title}</b>
-            <small className="block text-[9.5px] leading-tight text-ink3">{card.sub}</small>
-          </span>
+          <div
+            className={
+              'orbit-float orbit-float--' + (i + 1) + ' flex items-center gap-2 rounded-xl border border-line bg-surface px-2.5 py-2 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.9)]'
+            }
+          >
+            <span className="grid h-7 w-7 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright [&_svg]:h-3.5 [&_svg]:w-3.5">
+              <Icon name={ORBIT_ICONS[i]} />
+            </span>
+            <span>
+              <b className="block text-[11px] leading-tight text-ink">{card.title}</b>
+              <small className="block text-[9.5px] leading-tight text-ink3">{card.sub}</small>
+            </span>
+          </div>
         </div>
       ))}
     </div>

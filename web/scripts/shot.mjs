@@ -23,6 +23,9 @@ const logs = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text()); });
 page.on('pageerror', (e) => logs.push('pageerror: ' + e.message));
 const client = await page.createCDPSession();
+if (process.env.LUXA_REDUCED === '1') {
+  await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+}
 const theme = process.env.LUXA_THEME;
 const lang = process.env.LUXA_LANG;
 if (theme || lang) {
