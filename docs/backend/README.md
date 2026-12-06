@@ -26,6 +26,10 @@ No migration in this package is approved to apply. No API contract is considered
 
 The expanded social and learning algorithm specifications are maintained in [Educational Engine v0.6](educational-engine/README.md). This package adds algorithms 24–32, social/learning event contracts, a release-readiness checklist, and a progress tracker. It remains documentation-only and does not authorize runtime, database, migration, RLS, Storage, or deployment changes.
 
+## Educational engine package v0.7
+
+The isolated [Educational Engine package](educational-engine/README.md) now includes algorithms 24–47, shared social/learning event contracts, release-readiness gates, a dependency matrix, proposed architecture decisions, a specification quality standard, and a progress tracker. This is documentation only; it does not represent runtime implementation or authorize migrations, RLS/Storage changes, production data changes, or deployment.
+
 ## Source-of-truth rules
 
 1. The repository source and migration history remain authoritative for what exists today.
