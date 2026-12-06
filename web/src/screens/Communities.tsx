@@ -1,0 +1,282 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import { Shell } from '../ui/Shell';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
+   Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
+   the filter really filters the activity list, like, comment and share keep their own state, "استكشف كل المجتمعات"
+   opens the rest of the list, and "أنشئ مجتمعًا" adds the community you name. No server and no real people. */
+
+const IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.jpg', '/images/story-4.jpg', '/images/story-5.jpg'];
+
+export function Communities() {
+  const { t } = useI18n();
+  const c = t.communities;
+  const [joined, setJoined] = useState(false);
+  const [filter, setFilter] = useState<'all' | 'posts' | 'comments'>('all');
+  const [liked, setLiked] = useState(false);
+  const [commenting, setCommenting] = useState(false);
+  const [comment, setComment] = useState('');
+  const [explore, setExplore] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [name, setName] = useState('');
+  const [made, setMade] = useState<string[]>([]);
+  const [toast, setToast] = useState('');
+
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2000);
+  };
+
+  const cards = [...c.cards.map((card, i) => ({ ...card, image: IMAGES[i % IMAGES.length] })), ...made.map((n, i) => ({ name: n, sub: c.sheet.title, pinned: false, image: IMAGES[(i + 3) % IMAGES.length] }))];
+  const shown = cards.slice(0, explore ? cards.length : 3);
+  const posts = c.activity.items.filter(() => filter !== 'comments');
+
+  return (
+    <Shell path="/communities">
+      <div className="flex items-center justify-between gap-2 pb-1">
+        <h1 className="m-0 text-title font-bold text-ink">{c.title}</h1>
+        <button
+          type="button"
+          onClick={() => setSheet(true)}
+          className="h-9 rounded-full border border-gold/45 bg-surface2 px-3.5 text-meta font-semibold text-goldBright"
+        >
+          {c.create}
+        </button>
+      </div>
+
+      <div className="mt-3 flex items-baseline justify-between gap-2">
+        <h2 className="m-0 text-base2 font-bold text-ink">{c.yourTitle}</h2>
+        <span className="text-[11px] text-ink3">
+          {cards.length} {c.countUnit}
+        </span>
+      </div>
+
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {shown.map((card, i) => (
+          <Link
+            key={card.name}
+            to="/community/hub"
+            className="relative flex h-[86px] items-end overflow-hidden rounded-[10px] border border-lineWarm bg-surface p-2"
+          >
+            <img src={card.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+            <span className="absolute inset-0 bg-storyFoot" />
+            {card.pinned ? (
+              <span className="absolute start-1.5 top-1.5 rounded-full bg-bg/70 px-1.5 py-px text-[8.5px] text-goldBright">{t.home.stories[3].flag}</span>
+            ) : null}
+            <span className="relative flex flex-col">
+              <b className="text-[11.5px] font-bold text-ink">{card.name}</b>
+              <span className="text-[9.5px] text-ink2">{card.sub}</span>
+            </span>
+            <span className="sr-only">{i}</span>
+          </Link>
+        ))}
+      </div>
+
+      <section className="card mt-3 overflow-hidden">
+        <div className="relative h-[132px]">
+          <img src={IMAGES[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <span className="absolute inset-0 bg-storyFoot" />
+          <span className="absolute end-2.5 top-2.5 rounded-full border border-gold/50 bg-bg/70 px-2 py-0.5 text-[10px] font-semibold text-goldBright">
+            {c.featured.badge}
+          </span>
+        </div>
+        <div className="flex flex-col gap-2 p-3.5">
+          <h3 className="m-0 text-base2 font-bold text-ink">{c.featured.title}</h3>
+          <div className="flex items-center gap-3 text-[10.5px] text-ink3">
+            {c.featured.stats.map((s) => (
+              <span key={s.label} className="flex items-baseline gap-1">
+                <b className="text-sm2 font-bold text-ink2">{s.value}</b>
+                {s.label}
+              </span>
+            ))}
+          </div>
+          <p className="m-0 text-sm2 leading-[1.8] text-ink2">{c.featured.body}</p>
+          <div className="flex items-center gap-2">
+            <span className="flex -space-x-1.5 rtl:space-x-reverse">
+              {['م', 'ك', 'ن', 'س'].map((ch) => (
+                <span key={ch} className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
+                  {ch}
+                </span>
+              ))}
+            </span>
+            <span className="text-[10.5px] text-ink3">{c.featured.moreMembers}</span>
+          </div>
+          <div className="mt-1 flex items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={joined}
+              onClick={() => setJoined((v) => !v)}
+              className={
+                'h-10 w-[86px] flex-none rounded-[10px] border text-sm2 font-semibold ' +
+                (joined ? 'border-gold/60 bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink')
+              }
+            >
+              {joined ? c.featured.joined : c.featured.join}
+            </button>
+            <Link
+              to="/community/hub"
+              className="grid h-10 flex-1 place-items-center rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+            >
+              {c.featured.open}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <h2 className="m-0 text-base2 font-bold text-ink">{c.activity.title}</h2>
+        <DropdownMenu.Root>
+          <DropdownMenu.Trigger className="flex h-8 items-center gap-1 rounded-full border border-line bg-surface2 px-3 text-[11px] text-ink2">
+            {c.activity.filters[filter]}
+            <Icon name="chevron" size={12} />
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content align="end" className="z-50 min-w-[140px] rounded-[10px] border border-line bg-surface2 p-1 shadow-pop">
+              {(['all', 'posts', 'comments'] as const).map((k) => (
+                <DropdownMenu.Item
+                  key={k}
+                  onSelect={() => setFilter(k)}
+                  className="cursor-pointer rounded-[8px] px-3 py-2 text-[12px] text-ink outline-none data-[highlighted]:bg-surface3"
+                >
+                  {c.activity.filters[k]}
+                </DropdownMenu.Item>
+              ))}
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+      </div>
+
+      <div className="mt-2 flex flex-col gap-2">
+        {posts.length === 0 ? <p className="m-0 py-6 text-center text-meta text-ink3">{c.activity.empty}</p> : null}
+        {posts.map((it) => (
+          <article key={it.name} className="card p-3.5">
+            <header className="flex items-start gap-2.5">
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[11px] font-bold text-goldBright">
+                {it.name.slice(0, 1)}
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <b className="truncate text-sm2 font-bold text-ink">
+                  {it.name} <span className="font-normal text-ink3">{it.place}</span>
+                </b>
+                <span className="text-[10.5px] text-ink3">{it.time}</span>
+              </span>
+              <button type="button" aria-label={c.activity.share} className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface2 text-ink3">
+                <Icon name="dots" size={14} />
+              </button>
+            </header>
+            <p className="m-0 mt-2 text-sm2 leading-[1.9] text-ink2">
+              {it.text} <b className="text-goldBright">{it.term}</b>
+            </p>
+            <div className="mt-2.5 flex items-center gap-4 border-t border-line pt-2.5 text-[11px] text-ink3">
+              <button
+                type="button"
+                aria-pressed={liked}
+                onClick={() => setLiked((v) => !v)}
+                className={'flex items-center gap-1.5 ' + (liked ? 'text-goldBright' : '')}
+              >
+                <Icon name="heart" size={14} /> {it.likes + (liked ? 1 : 0)}
+              </button>
+              <button
+                type="button"
+                aria-expanded={commenting}
+                onClick={() => setCommenting((v) => !v)}
+                className="flex items-center gap-1.5"
+              >
+                <Icon name="comment" size={14} /> {it.comments}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  void navigator.clipboard?.writeText(window.location.href).catch(() => {});
+                  say(c.activity.copied);
+                }}
+                className="flex items-center gap-1.5"
+              >
+                <Icon name="share" size={14} /> {c.activity.share}
+              </button>
+            </div>
+            {commenting ? (
+              <input
+                autoFocus
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') setCommenting(false);
+                }}
+                aria-label={c.activity.comment}
+                placeholder={t.home.postActions.writeComment}
+                className="mt-2 h-10 w-full rounded-full border border-line bg-surface3 px-4 text-sm2 text-ink placeholder:text-ink3"
+              />
+            ) : null}
+          </article>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setExplore((v) => !v)}
+        className="mx-auto mt-3 flex items-center gap-1.5 text-meta font-semibold text-goldBright"
+      >
+        {explore ? c.exploreMore : c.explore}
+        <span className={explore ? 'rotate-[-90deg]' : 'rotate-90'}>
+          <Icon name="chevron" size={13} />
+        </span>
+      </button>
+
+      {toast ? (
+        <p role="status" className="fixed inset-x-0 top-[68px] z-40 mx-auto w-fit rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-sm2 font-semibold text-goldBright shadow-pop">
+          {toast}
+        </p>
+      ) : null}
+
+      {sheet ? (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={c.sheet.title}>
+          <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
+            <h2 className="m-0 text-base2 font-bold text-ink">{c.sheet.title}</h2>
+            <label className="mt-3 block text-[11px] text-ink3" htmlFor="community-name">
+              {c.sheet.name}
+            </label>
+            <input
+              id="community-name"
+              autoFocus
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={c.sheet.placeholder}
+              className="mt-1 h-11 w-full rounded-[10px] border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+            />
+            <div className="mt-4 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setSheet(false);
+                  setName('');
+                }}
+                className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink"
+              >
+                {c.sheet.cancel}
+              </button>
+              <button
+                type="button"
+                disabled={name.trim().length === 0}
+                onClick={() => {
+                  setMade((list) => [name.trim(), ...list]);
+                  setSheet(false);
+                  setName('');
+                  setExplore(true);
+                  say(c.sheet.created);
+                }}
+                className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
+              >
+                {c.sheet.submit}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </Shell>
+  );
+}
