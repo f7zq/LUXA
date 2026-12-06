@@ -1,0 +1,253 @@
+import { useState } from 'react';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+import { useStore, type Feedback } from '../store';
+
+/* «صحّح لي» — the community hub tab where a member posts a line of their own and the others answer in the two
+   ways that help: what was good about it, and what needs fixing. The encouragement counter sits on the post
+   itself. Text only; the sample authors are the only other people here and everything the reader writes stays
+   in this browser. */
+
+type Sample = { id: string; author: string; initials: string; when: { ar: string; en: string }; body: string; note: string };
+
+const SAMPLES: Sample[] = [
+  {
+    id: 'story-1',
+    author: 'يوسف كامل',
+    initials: 'ي',
+    when: { ar: 'قبل ساعتين', en: '2 hours ago' },
+    body: 'I have went to the market yesterday and buyed three apples.',
+    note: 'بتحكي عن يوم أمس في السوق.',
+  },
+  {
+    id: 'story-2',
+    author: 'نورهان سعيد',
+    initials: 'ن',
+    when: { ar: 'قبل ٥ ساعات', en: '5 hours ago' },
+    body: 'She don’t like coffee, but she drink tea every morning.',
+    note: 'جملة عن عادات حد بتحبه.',
+  },
+];
+
+const SAMPLE_FEEDBACK: Record<string, { good: Feedback[]; fix: Feedback[] }> = {
+  'story-1': {
+    good: [
+      { id: 'f1', author: 'سلوى عبد الرحمن', initials: 'س', text: 'الترتيب واضح والفكرة وصلت من أول قراية.', at: '' },
+      { id: 'f2', author: 'كريم فؤاد', initials: 'ك', text: 'حلو إنك كتبت تفاصيل: السوق وعدد التفاح.', at: '' },
+    ],
+    fix: [
+      { id: 'f3', author: 'مريم الجندي', initials: 'م', text: 'بعد have بنستخدم التصريف التالت: gone مش went.', at: '' },
+      { id: 'f4', author: 'مريم الجندي', initials: 'م', text: 'buyed مش كلمة: الماضي من buy هو bought.', at: '' },
+    ],
+  },
+  'story-2': {
+    good: [{ id: 'f5', author: 'يوسف كامل', initials: 'ي', text: 'الربط بـ but طبيعي جدًا هنا.', at: '' }],
+    fix: [{ id: 'f6', author: 'سلوى عبد الرحمن', initials: 'س', text: 'مع she بنقول doesn’t، والفعل بعدها يبقى drinks.', at: '' }],
+  },
+};
+
+export function StoryFeed() {
+  const { t, lang } = useI18n();
+  const d = t.communityHub.feed;
+  const { s, postStory, addFeedback, toggleClap } = useStore();
+  const me = s.profile.name || d.you;
+  const myInitial = me.slice(0, 1);
+  const [draft, setDraft] = useState('');
+  const [open, setOpen] = useState<string | null>(null);
+  const [text, setText] = useState('');
+  const [posted, setPosted] = useState(false);
+
+  const count = (n: number) => d.counter.replace('{n}', new Intl.NumberFormat(lang).format(n));
+
+  const stories = [
+    ...s.stories.map((x) => ({
+      ...x,
+      when: new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).format(new Date(x.at)),
+    })),
+    ...SAMPLES.map((x) => ({ ...x, at: '', when: lang === 'ar' ? x.when.ar : x.when.en })),
+  ];
+
+  const thread = (id: string, kind: 'good' | 'fix') => [...(s.feedback[id]?.[kind] ?? []), ...(SAMPLE_FEEDBACK[id]?.[kind] ?? [])];
+
+  const submit = () => {
+    if (!draft.trim()) return;
+    postStory(draft.trim(), me, myInitial);
+    setDraft('');
+    setPosted(true);
+    window.setTimeout(() => setPosted(false), 2600);
+  };
+
+  return (
+    <section className="card flex flex-col gap-3 p-3.5">
+      <div className="flex flex-col gap-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9px] font-semibold text-goldBright">
+            {d.badge}
+          </span>
+          <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.title}</h2>
+        </div>
+        <span className="text-end text-[10px] leading-[1.8] text-ink3">{d.sub}</span>
+      </div>
+
+      <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 p-2.5">
+        <textarea
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          rows={2}
+          dir="auto"
+          placeholder={d.placeholder}
+          aria-label={d.placeholder}
+          className="w-full resize-none rounded-[8px] border border-line bg-surface3 px-3 py-2 text-[11.5px] leading-[1.9] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+        />
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[9.5px] text-ink3">{posted ? d.posted : count(draft.trim().length)}</span>
+          <button
+            type="button"
+            data-post
+            onClick={submit}
+            disabled={!draft.trim()}
+            className="min-h-9 flex-none rounded-[8px] bg-goldgrad px-4 text-[10.5px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
+          >
+            {d.post}
+          </button>
+        </div>
+      </div>
+
+      {stories.length === 0 ? (
+        <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-4 text-center text-[10.5px] text-ink3">{d.empty}</p>
+      ) : null}
+
+      {stories.map((story) => {
+        const good = thread(story.id, 'good');
+        const fix = thread(story.id, 'fix');
+        const clapped = s.claps[story.id] === true;
+        return (
+          <article key={story.id} className="flex flex-col gap-2.5 rounded-[10px] border border-line bg-surface2 p-3">
+            <div className="flex items-center gap-2">
+              <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[10.5px] font-bold text-goldBright">
+                {story.initials}
+              </span>
+              <span className="min-w-0 flex-1 text-end">
+                <b className="block truncate text-[11.5px] font-bold text-ink">{story.author}</b>
+                <span className="block text-[9.5px] text-ink3">{story.when}</span>
+              </span>
+            </div>
+
+            <div className="rounded-[8px] border-s-2 border-gold/60 bg-surface3 px-3 py-2">
+              <p className="m-0 text-[12px] leading-[1.9] text-ink" dir="ltr">
+                {story.body}
+              </p>
+              {story.note ? <p className="m-0 mt-1 text-[10px] leading-[1.8] text-ink3">{story.note}</p> : null}
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[9.5px] text-ink3">
+                {good.length} {d.goodShort} · {fix.length} {d.fixShort}
+              </span>
+              <button
+                type="button"
+                data-clap={story.id}
+                aria-pressed={clapped}
+                onClick={() => toggleClap(story.id)}
+                className={
+                  'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-[10px] font-semibold ' +
+                  (clapped ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                }
+              >
+                <Icon name="heart" size={12} />
+                <span className="font-en">{good.length + (clapped ? 1 : 0)}</span>
+                <span>{d.claps}</span>
+              </button>
+            </div>
+
+            <div className="grid gap-2.5 md:grid-cols-2">
+              {(['good', 'fix'] as const).map((kind) => {
+                const list = kind === 'good' ? good : fix;
+                const key = story.id + ':' + kind;
+                return (
+                  <div
+                    key={kind}
+                    className={
+                      'flex flex-col gap-1.5 rounded-[9px] border p-2.5 ' +
+                      (kind === 'good' ? 'border-line bg-surface' : 'border-gold/25 bg-surface')
+                    }
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-en text-[9.5px] text-ink3">{list.length}</span>
+                      <b className={'text-[10.5px] font-bold ' + (kind === 'good' ? 'text-ink' : 'text-goldBright')}>
+                        {kind === 'good' ? d.good : d.fix}
+                      </b>
+                    </div>
+
+                    {list.length === 0 ? (
+                      <span className="text-end text-[9.5px] leading-[1.8] text-ink3">{kind === 'good' ? d.emptyGood : d.emptyFix}</span>
+                    ) : (
+                      <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                        {list.map((f) => (
+                          <li key={f.id} className="flex items-start gap-1.5">
+                            <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface2 text-[9px] font-bold text-ink2">
+                              {f.initials}
+                            </span>
+                            <span className="min-w-0 flex-1 text-end">
+                              <b className="block text-[9.5px] font-semibold text-ink2">{f.author}</b>
+                              <span dir="auto" className="block text-[10.5px] leading-[1.8] text-ink">{f.text}</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {open === key ? (
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          autoFocus
+                          value={text}
+                          onChange={(e) => setText(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key !== 'Enter' || !text.trim()) return;
+                            addFeedback(story.id, kind, text.trim(), me, myInitial);
+                            setText('');
+                            setOpen(null);
+                          }}
+                          data-fb-input={kind}
+                          placeholder={kind === 'good' ? d.goodPh : d.fixPh}
+                          aria-label={kind === 'good' ? d.goodPh : d.fixPh}
+                          className="h-8 min-w-0 flex-1 rounded-[7px] border border-line bg-surface2 px-2 text-[10.5px] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+                        />
+                        <button
+                          type="button"
+                          data-fb-send={kind}
+                          disabled={!text.trim()}
+                          onClick={() => {
+                            addFeedback(story.id, kind, text.trim(), me, myInitial);
+                            setText('');
+                            setOpen(null);
+                          }}
+                          className="h-8 flex-none rounded-[7px] bg-goldgrad px-2.5 text-[10px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
+                        >
+                          {d.send}
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        data-add={kind}
+                        onClick={() => {
+                          setText('');
+                          setOpen(key);
+                        }}
+                        className="min-h-8 rounded-[7px] border border-line text-[10px] font-semibold text-ink2"
+                      >
+                        {kind === 'good' ? d.goodPh : d.fixPh}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  );
+}

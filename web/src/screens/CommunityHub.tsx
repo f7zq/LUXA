@@ -2,14 +2,18 @@ import { useRef, useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { StoryFeed } from './StoryFeed';
 
 /* 24 — /community/hub. سؤال اليوم، النقاش الأسبوعي، النوادي، وصندوق الاقتراحات،
    والشرائح فوق بتوديك للقسم بتاعها وبتفضل معلّمة عليه. */
 
-type Tab = 'daily' | 'discuss' | 'clubs' | 'ideas' | 'stories';
+type Tab = 'daily' | 'discuss' | 'clubs' | 'ideas' | 'fix' | 'stories';
 
-const TABS: Tab[] = ['daily', 'discuss', 'clubs', 'ideas', 'stories'];
-type CK = keyof typeof import('../content/strings.en').en.communityHub;
+/* «صحّح لي» sits on its own between the suggestions box and success stories: it is the tab where a member posts
+   a line and the community answers what was good and what needs fixing. */
+const TABS: Tab[] = ['daily', 'discuss', 'clubs', 'ideas', 'fix', 'stories'];
+/* The tab labels and club names are plain text; the feed block is an object, so read those as strings. */
+const text = (d: Record<string, unknown>, k: string): string => String(d[k] ?? '');
 
 const CLUBS: { name: string; sub: string; icon: IconName }[] = [
   { name: 'club1', sub: 'club1sub', icon: 'book' },
@@ -30,6 +34,7 @@ export function CommunityHub() {
     discuss: useRef<HTMLDivElement>(null),
     clubs: useRef<HTMLDivElement>(null),
     ideas: useRef<HTMLDivElement>(null),
+    fix: useRef<HTMLDivElement>(null),
     stories: useRef<HTMLDivElement>(null),
   };
 
@@ -63,7 +68,7 @@ export function CommunityHub() {
                 (tab === k ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
               }
             >
-              {d[('tab_' + k) as CK]}
+              {text(d, 'tab_' + k)}
             </button>
           ))}
         </div>
@@ -149,8 +154,8 @@ export function CommunityHub() {
                     {on ? d.joined : d.join}
                   </button>
                   <div className="min-w-0 flex-1 text-end">
-                    <b className="block text-[11.5px] font-bold text-ink">{d[c.name as CK]}</b>
-                    <span className="mt-0.5 block text-[9.5px] text-ink3">{d[c.sub as CK]}</span>
+                    <b className="block text-[11.5px] font-bold text-ink">{text(d, c.name)}</b>
+                    <span className="mt-0.5 block text-[9.5px] text-ink3">{text(d, c.sub)}</span>
                   </div>
                   <span className="flex-none text-ink3">
                     <Icon name={c.icon} size={13} />
@@ -192,6 +197,10 @@ export function CommunityHub() {
             </form>
             {sent ? <span className="text-end text-[9.5px] text-goldBright">{d.thanks}</span> : null}
           </section>
+        </div>
+
+        <div ref={refs.fix}>
+          <StoryFeed />
         </div>
 
         <div ref={refs.stories}>
