@@ -484,10 +484,10 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
         <Section title={af.verificationTitle}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span className="flex items-center gap-2">
-              <VerifiedBadge memberId="self" />
               <b className="text-[12.5px] font-bold text-ink">
                 {store.verification.status === 'verified' ? af.verified : store.verification.status === 'pending' ? af.pending : af.unverified}
               </b>
+              <VerifiedBadge memberId="self" />
             </span>
             {store.verification.status === 'unverified' ? (
               <button
