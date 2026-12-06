@@ -9,6 +9,7 @@ import { Verify } from './screens/Verify';
 import { AuthConfirm } from './screens/AuthConfirm';
 import { Reset } from './screens/Reset';
 import { ResetNew } from './screens/ResetNew';
+import { Welcome } from './screens/Welcome';
 import { Shell } from './ui/Shell';
 import { useI18n } from './i18n';
 
@@ -22,6 +23,7 @@ const BUILT: Record<string, ComponentType> = {
   '/auth-confirm': AuthConfirm,
   '/reset': Reset,
   '/reset/new': ResetNew,
+  '/welcome': Welcome,
 };
 
 function Pending({ route }: { route: string }) {

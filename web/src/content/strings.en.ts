@@ -331,4 +331,22 @@ export const en: Dict = {
       ],
     },
   },
+  welcome: {
+    title: 'Complete your profile',
+    photo: 'Your photo',
+    changePhoto: 'Change photo',
+    name: 'The name others will see',
+    nameValue: 'Mostafa El Gohary',
+    year: 'Birth year',
+    yearValue: '2003',
+    country: 'Country',
+    countryValue: 'Egypt',
+    governorate: 'Governorate',
+    governorateValue: 'Qena',
+    hidePlace: 'Hide my location from the leaderboard',
+    note: 'Anyone under 13 gets the child mode: privacy and public posting stay off.',
+    submit: 'Save and continue',
+    saved: 'Saved on this device. No server is connected yet.',
+  },
+
 };
