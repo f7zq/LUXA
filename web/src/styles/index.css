@@ -46,6 +46,8 @@
     --luxa-ok: 95 224 173;
     --luxa-danger: 255 141 145;
     --luxa-navy: 91 140 255;
+    --luxa-verify: 59 130 246;
+    --luxa-verify-ink: 255 255 255;
 
     --luxa-avatar-from: 44 36 24;
     --luxa-avatar-to: 26 22 16;
@@ -100,6 +102,8 @@
     --luxa-ok: 12 122 88;
     --luxa-danger: 176 32 44;
     --luxa-navy: 42 84 176;
+    --luxa-verify: 37 99 235;
+    --luxa-verify-ink: 255 255 255;
 
     --luxa-avatar-from: 240 229 205;
     --luxa-avatar-to: 226 212 182;
@@ -156,6 +160,8 @@
     --luxa-ok: 110 235 180;
     --luxa-danger: 255 146 150;
     --luxa-navy: 120 160 255;
+    --luxa-verify: 56 132 250;
+    --luxa-verify-ink: 255 255 255;
 
     --luxa-avatar-from: 22 44 42;
     --luxa-avatar-to: 14 26 25;
@@ -202,6 +208,8 @@
     --luxa-ok: 95 224 173;
     --luxa-danger: 255 141 145;
     --luxa-navy: 91 140 255;
+    --luxa-verify: 59 130 246;
+    --luxa-verify-ink: 255 255 255;
 
     --luxa-avatar-from: 34 28 18;
     --luxa-avatar-to: 18 15 11;
@@ -248,6 +256,8 @@
     --luxa-ok: 130 255 200;
     --luxa-danger: 255 150 155;
     --luxa-navy: 170 195 255;
+    --luxa-verify: 30 100 240;
+    --luxa-verify-ink: 255 255 255;
 
     --luxa-avatar-from: 40 34 20;
     --luxa-avatar-to: 20 17 12;
@@ -294,6 +304,8 @@
     --luxa-ok: 10 118 84;
     --luxa-danger: 172 30 42;
     --luxa-navy: 40 80 170;
+    --luxa-verify: 33 94 220;
+    --luxa-verify-ink: 255 255 255;
 
     --luxa-avatar-from: 240 229 205;
     --luxa-avatar-to: 226 212 182;
