@@ -273,7 +273,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
             </Link>
           </header>
 
-          <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-3 py-3">
+          <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 py-3">
             <span className="mx-auto rounded-full border border-line bg-surface2 px-3 py-1 text-[11px] text-ink3">{th.today}</span>
             {list.map((m, i) => {
               const prev = list[i - 1];
@@ -287,10 +287,10 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                       )}
                     </span>
                   )}
-                  <div className={'flex max-w-[78%] flex-col gap-1 ' + (m.mine ? 'items-end' : 'items-start')}>
+                  <div className={'flex min-w-0 max-w-[78%] flex-col gap-1 ' + (m.mine ? 'items-end' : 'items-start')}>
                     <div
                       className={
-                        'rounded-[14px] px-3 py-2 text-sm2 leading-[1.7] ' +
+                        'min-w-0 break-words rounded-[14px] px-3 py-2 text-sm2 leading-[1.7] ' +
                         (m.mine ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink')
                       }
                     >
@@ -298,9 +298,9 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                         <span className="mb-1 inline-block rounded-[4px] bg-ok/20 px-1.5 py-px text-[9px] font-semibold text-ok">{th.admin}</span>
                       ) : null}
                       {m.quote ? (
-                        <span className={'mb-1.5 block border-s-2 ps-2 ' + (m.mine ? 'border-goldInk/50' : 'border-gold/60')}>
+                        <span className={'mb-1.5 block min-w-0 overflow-hidden border-s-2 ps-2 ' + (m.mine ? 'border-goldInk/50' : 'border-gold/60')}>
                           <span className={'block text-[10.5px] font-bold ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}>{m.quote.name}</span>
-                          <span className={'block truncate text-[11px] ' + (m.mine ? 'text-goldInk/75' : 'text-ink2')}>{m.quote.text}</span>
+                          <span className={'block line-clamp-1 text-[11px] ' + (m.mine ? 'text-goldInk/75' : 'text-ink2')}>{m.quote.text}</span>
                         </span>
                       ) : null}
                       <span className="block">{m.text}</span>

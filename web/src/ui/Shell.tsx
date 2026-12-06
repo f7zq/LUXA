@@ -24,10 +24,16 @@ const ICONS: Record<string, IconName> = {
 const icon = (to: string): IconName => ICONS[to] ?? 'home';
 const isOn = (path: string, to: string) => (to === '/' ? path === '/' : path === to || path.startsWith(to + '/'));
 
-export function TopBar() {
+export function TopBar({ wide = false }: { wide?: boolean }) {
   const { t } = useI18n();
   return (
-    <header className="sticky top-0 z-40 flex h-topbar items-center gap-2.5 border-b border-line bg-bg px-3.5 lg:h-[72px] lg:px-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      <div
+        className={
+          'mx-auto flex h-topbar items-center gap-2.5 px-4 lg:h-[72px] lg:px-6 ' +
+          (wide ? 'lg:max-w-[1380px]' : 'lg:max-w-shell')
+        }
+      >
       <div className="flex-none">
         <Brand />
       </div>
@@ -57,6 +63,7 @@ export function TopBar() {
           <span className="hidden truncate lg:inline">{t.app.search}</span>
           <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
         </Link>
+        </div>
       </div>
     </header>
   );
@@ -253,7 +260,7 @@ export function Shell({
   const p = path || loc.pathname;
   return (
     <div className="min-h-screen bg-page">
-      <TopBar />
+      <TopBar wide={wide} />
       <div
         className={
           'mx-auto lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +

@@ -38,7 +38,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
         </span>
       </div>
 
-      <div className="flex flex-col gap-2 px-3.5 pb-3.5 pt-9 lg:pt-3">
+      <div className="flex flex-col gap-2 px-3.5 pb-3.5 pt-9">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
