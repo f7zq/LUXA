@@ -1747,6 +1747,10 @@ export const en: Dict = {
         sub: 'Interface language and page direction',
         ar: 'العربية',
         en: 'English',
+        pick: 'Choose a language',
+        search: 'Search languages',
+        noMatch: 'No language matches that search.',
+        close: 'Close',
       },
       password: {
         title: 'Password',

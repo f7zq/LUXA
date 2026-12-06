@@ -7,6 +7,7 @@ import { useTheme } from '../theme';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs } from './profileParts';
 import { askPermission, permissionState, pushNotification } from '../notify';
+import { LANGS } from '../locales';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
    كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
@@ -128,7 +129,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
     else if (next === 'denied') say(s.browser.deniedToast);
   };
 
-  const [dialog, setDialog] = useState<null | 'delete' | 'signout' | 'password'>(null);
+  const [dialog, setDialog] = useState<null | 'delete' | 'signout' | 'password' | 'lang'>(null);
+  const [langQuery, setLangQuery] = useState('');
   const [typed, setTyped] = useState('');
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
   const [pwError, setPwError] = useState('');
@@ -339,31 +341,23 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               say(s.saved);
             }}
           />
-          <div className="flex flex-col gap-2 px-3.5 py-3">
-            <span>
+          <button
+            type="button"
+            onClick={() => {
+              setLangQuery('');
+              setDialog('lang');
+            }}
+            className="flex w-full items-center gap-3 px-3.5 py-3 text-start"
+          >
+            <span className="min-w-0 flex-1">
               <b className="block text-[12.5px] font-bold text-ink">{s.lang.title}</b>
               <span className="block text-[10.5px] leading-[1.75] text-ink3">{s.lang.sub}</span>
             </span>
-            <div className="flex gap-1.5">
-              {(['ar', 'en'] as const).map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  aria-pressed={lang === opt}
-                  onClick={() => {
-                    setLang(opt);
-                    say(s.saved);
-                  }}
-                  className={
-                    'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
-                    (lang === opt ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
-                  }
-                >
-                  {s.lang[opt]}
-                </button>
-              ))}
-            </div>
-          </div>
+            <span className="flex-none text-[11px] font-semibold text-goldBright">{LANGS.find((v) => v.code === lang)?.native}</span>
+            <span className="flex-none text-ink3">
+              <Icon name="chevron" size={13} />
+            </span>
+          </button>
         </Section>
 
         <Section title={s.sections.notifications}>
@@ -449,6 +443,56 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
           {s.signout}
         </button>
       </div>
+
+      {dialog === 'lang' ? (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={s.lang.pick}>
+          <div className="flex max-h-[78vh] w-full max-w-[360px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
+            <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+              <h2 className="m-0 text-base2 font-bold text-ink">{s.lang.pick}</h2>
+              <button type="button" onClick={() => setDialog(null)} className="text-[10.5px] font-semibold text-goldBright">
+                {s.lang.close}
+              </button>
+            </div>
+            <div className="border-b border-line px-3.5 py-2">
+              <input
+                autoFocus
+                value={langQuery}
+                onChange={(e) => setLangQuery(e.target.value)}
+                aria-label={s.lang.search}
+                placeholder={s.lang.search}
+                className="h-9 w-full rounded-[9px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+            </div>
+            <ul className="m-0 flex list-none flex-col overflow-y-auto p-0">
+              {LANGS.filter((v) => {
+                const q = langQuery.trim().toLowerCase();
+                return !q || v.native.toLowerCase().includes(q) || v.english.toLowerCase().includes(q) || v.code.includes(q);
+              }).map((v) => (
+                <li key={v.code} className="border-b border-line last:border-b-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLang(v.code);
+                      setDialog(null);
+                    }}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-start"
+                  >
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <b className={'text-[12.5px] font-bold ' + (lang === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
+                      <span className="text-[10px] text-ink3">{v.english}</span>
+                    </span>
+                    {lang === v.code ? (
+                      <span className="flex-none text-goldBright">
+                        <Icon name="check" size={14} />
+                      </span>
+                    ) : null}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
 
       {dialog === 'password' ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.password.modalTitle}>

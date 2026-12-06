@@ -1751,6 +1751,10 @@ export const profile = {
       sub: 'لغة الواجهة واتجاه الصفحة',
       ar: 'العربية',
       en: 'English',
+      pick: 'اختر اللغة',
+      search: 'ابحث عن لغة',
+      noMatch: 'مفيش لغة بالاسم ده.',
+      close: 'إغلاق',
     },
     password: {
       title: 'كلمة السر',
