@@ -167,7 +167,6 @@ export const tr = {
     },
     "posts": [
       {
-        "initials": "SA",
         "name": "Salma Abdurrahman",
         "handle": "@salma.r",
         "chips": [
@@ -188,7 +187,6 @@ export const tr = {
         "bodyStrong": "Aradaki fark, bir kelimeyi kendi başına değil, bağlamından öğrenmektir."
       },
       {
-        "initials": "YK",
         "handle": "@yousef.k",
         "meta": "4 saat önce",
         "name": "Yusuf Kamel",
@@ -210,7 +208,15 @@ export const tr = {
     ],
     "postsLabel": "Bu yazıdaki kelimeler",
     "sortLabel": "Gönderileri sırala",
-    "copyLink": "Bağlantıyı yayına kopyala"
+    "copyLink": "Bağlantıyı yayına kopyala",
+    "word": {
+      "play": "Kelimeyi duy",
+      "term": "toplamak",
+      "kicker": "Günün kelimesi · bağlayıcı kelimeler dersinden",
+      "stop": "Durmak",
+      "cta": "Dersi aç",
+      "foot": "Kelime türü · bir örneğe bakın"
+    }
   },
   "pending": {
     "title": "Devam etmekte",
@@ -241,7 +247,11 @@ export const tr = {
       "create": "Bir tane oluştur",
       "sub": "Kaldığınız yerden devam edin; dersleriniz ve topluluklarınız sizi bekliyor.",
       "notice": "Bu yalnızca bir kullanıcı arayüzü önizlemesidir. Hiçbir sunucu bağlı olmadığından oturum açmak hiçbir şey yapmaz.",
-      "errEmail": "Geçerli bir e-posta adresi girin."
+      "errEmail": "Geçerli bir e-posta adresi girin.",
+      "hidePassword": "Şifreyi gizle",
+      "password": "Şifre",
+      "showPassword": "Şifreyi göster",
+      "errPassword": "Şifrenizi girin."
     },
     "register": {
       "title": "Hesap oluşturmak",
@@ -258,7 +268,9 @@ export const tr = {
       "strengthLabel": "Şifre gücü:",
       "usernamePlaceholder": "mostafa_eg",
       "strengthHint": "En az 12 karakter olmalı ve yaygın bir kelime ya da tanınmış bir isim olmamalıdır.",
-      "consentAria": "Kullanım Koşullarını ve Gizlilik Politikasını kabul edin"
+      "consentAria": "Kullanım Koşullarını ve Gizlilik Politikasını kabul edin",
+      "password": "Şifre",
+      "termsLabel": "Kullanım Koşulları"
     },
     "quote": "Günde küçük bir adım attığınızda, bundan bir yıl sonra kendinizi başka bir yerde buluyorsunuz.",
     "verify": {
@@ -300,7 +312,8 @@ export const tr = {
       "back": "Oturum açmak için geri dön",
       "confirm": "Şifreyi tekrar yazın",
       "errShort": "En az 12 karakter kullanın.",
-      "errMatch": "İki şifre eşleşmiyor."
+      "errMatch": "İki şifre eşleşmiyor.",
+      "password": "Yeni Şifre"
     }
   },
   "legal": {
@@ -309,6 +322,82 @@ export const tr = {
       "ready": "Sonuna ulaştın. Artık kabul edebilirsiniz.",
       "accept": "Şartları kabul ediyorum",
       "acceptedOn": "Sözleşmeniz bu cihaza şu tarihte kaydedildi:"
+    },
+    "terms": {
+      "updated": "Son güncelleme: Aralık 2026",
+      "intro": "LUXA'ya hoş geldiniz. Bu şartlar platformu kullanımınızı kapsar: dersler, topluluk, oyunlar ve mesajlar. Platformu kullanarak bunları kabul etmiş olursunuz. Bunları kendi hızınızda okuyun ve açıklanması gereken bir şey olursa bize yazın.",
+      "sections": [
+        {
+          "title": "LUXA nedir?",
+          "body": [
+            null,
+            "Bazı özellikler ülkenizde deneysel veya kullanılamıyor olabilir; bunun geçerli olduğu yerde öyle söyleyeceğiz."
+          ]
+        },
+        {
+          "title": "Hesabınız",
+          "body": [
+            "Çoğu özellik için bir hesaba ihtiyacınız vardır. Kaydettiğiniz ad ve e-posta adresi doğru olmalı ve kişi başına bir hesap olmalıdır.",
+            "Şifrenizi güvende tutmaktan ve hesabınızdan yapılan her şeyden siz sorumlusunuz. Tanımadığınız bir oturum açma işlemi fark ederseniz hemen bize bildirin."
+          ]
+        },
+        {
+          "title": "Kabul edilebilir kullanım",
+          "body": [
+            "Platformu herhangi bir kişiyi kötüye kullanmak, tehdit etmek veya başkasının kimliğine bürünmek veya yasa dışı, yanıltıcı veya kötü niyetli içerik yayınlamak için kullanmayın.",
+            "Hizmeti ihlal etmeye, teknik sınırlarını aşmaya veya izinsiz olarak diğer üyelerin verilerini otomatik olarak toplamaya çalışmayın."
+          ]
+        },
+        {
+          "title": "Topluluk kuralları",
+          "body": [
+            null,
+            "Bu kuralları ihlal eden içerikleri bildirebilirsiniz; biz de raporları inceleyip bunlara göre hareket ederiz. İhlal tekrarlandığında içeriği kaldırabilir veya bir hesabı kısıtlayabiliriz."
+          ]
+        },
+        {
+          "title": "İçerik ve sahiplik",
+          "body": [
+            "İçeriğiniz size ait kalır. Bunu yayınlayarak bize, bunu üyelerin göreceği şekilde platformda göstermemiz ve dağıtmamız için münhasır olmayan bir lisans vermiş olursunuz.",
+            "Platform tasarımı, dersler, materyaller ve markalar LUXA'ya veya lisans verenlerine aittir ve kopyalanamaz veya yeniden satılamaz."
+          ]
+        },
+        {
+          "title": "Dersler ve materyaller",
+          "body": [
+            "Öğrenme materyalleri kişisel kullanım içindir. Yazılı izin olmadan yeniden yayınlanamaz, satılamaz veya başka bir ürünü eğitmek amacıyla kullanılamaz.",
+            "Materyali doğru tutmak için çalışıyoruz, ancak öğrenme sizin kendi işinizdir ve belirli bir sınav sonucu veya seviye sözü vermiyoruz."
+          ]
+        },
+        {
+          "body": [
+            "Herhangi bir aboneliğin ayrıntıları, fiyatı ve süresi, satın almadan önce görünür ve açık onayınız olmadan hiçbir ücret alınmaz.",
+            "Platformun bu sürümünde ödemeler etkin değil. Gösterilen herhangi bir fiyat veya ücretli özellik yalnızca arayüzün önizlemesidir."
+          ],
+          "title": "Abonelikler ve ödemeler"
+        },
+        {
+          "title": "Hesabınızın sonlandırılması",
+          "body": [
+            "Hesabınızı istediğiniz zaman profil ayarlarınızdan silebilirsiniz. Silme işlemi erişiminizi durdurur ve kendi içeriğinizi kaldırır.",
+            "Bu koşulları ihlal eden bir hesabı askıya alabiliriz ve bunun nedenini size bildirebiliriz."
+          ]
+        },
+        {
+          "title": "Bu şartlarda yapılan değişiklikler",
+          "body": [
+            "Hizmet veya kurallar değiştikçe bu şartları güncelleyebiliriz. Güncelleme tarihiyle birlikte burada yayınlanıyor ve değişikliğin önemli olup olmadığını platform içerisinde size bildireceğiz.",
+            "Bir güncellemeden sonra platformu kullanmaya devam etmeniz, yürürlükteki sürümü kabul ettiğiniz anlamına gelir."
+          ]
+        },
+        {
+          "title": "Temas etmek",
+          "body": [
+            "Bu şartlarla ilgili sorularınız için support@luxa.example adresine yazın; mümkün olan en kısa sürede yanıt vereceğiz."
+          ]
+        }
+      ],
+      "title": "Kullanım Koşulları"
     }
   },
   "landing": {
@@ -364,7 +453,8 @@ export const tr = {
       "privacy": "Mahremiyet",
       "pricing": "Fiyatlandırma",
       "contact": "Temas etmek",
-      "rights": "© LUXA 2026"
+      "rights": "© LUXA 2026",
+      "terms": "Şartlar"
     },
     "band": {
       "eyebrow": "Başlamaya hazır mısınız?",
@@ -488,7 +578,6 @@ export const tr = {
     "empty": "Bu filtrede rapor yok.",
     "items": [
       {
-        "state": "açık",
         "tag": "Suistimal etmek",
         "title": "Gönderi bildirildi",
         "time": "3 dakika önce",
@@ -496,7 +585,6 @@ export const tr = {
         "body": "Gönderi bir öğrenciye isim veriyor ve saldırıyor."
       },
       {
-        "state": "gözden geçirmek",
         "title": "Yorum bildirildi",
         "time": "22 dakika önce",
         "place": "Öğrenci topluluğu",
@@ -504,7 +592,6 @@ export const tr = {
         "body": "Yorum aynı başlıktaki başka bir üyeyi hedef alıyor."
       },
       {
-        "state": "gözden geçirmek",
         "tag": "İstenmeyen e-posta",
         "place": "Mesajlar",
         "title": "Hesap bildirildi",
@@ -570,7 +657,8 @@ export const tr = {
           "time": "35 dakika önce",
           "name": "Meryem Elgendy",
           "place": "Okuma kulübünde",
-          "text": "Bugünkü yazıdan beş not tuttum ve durduğum her kelime defterime geçti. Yarın grup incelemesini deneyelim mi?"
+          "text": "Bugünkü yazıdan beş not tuttum ve durduğum her kelime defterime geçti. Yarın grup incelemesini deneyelim mi?",
+          "term": "tutarlılık"
         }
       ]
     },
@@ -594,48 +682,41 @@ export const tr = {
       "unread": "Okunmamış",
       "groups": "Gruplar"
     },
+    "eyebrow": "MESAJLAR",
     "conversations": [
       {
-        "initials": "S",
         "name": "Salva Abdelrahman",
         "time": "14:40",
         "preview": "Sana gönderdiğim dinleme kulübü bağlantısı"
       },
       {
-        "initials": "e",
         "preview": "Yazılıyor...",
         "name": "Yusuf Kamel",
         "time": "14:36"
       },
       {
-        "initials": "M",
         "name": "Günlük okuma topluluğu",
         "preview": "Meryem: Bu akşam 9'da başlayalım mı?",
         "time": "13:58"
       },
       {
-        "initials": "N",
         "time": "Dün",
         "preview": "Not için teşekkürler, telaffuzu düzelttim",
         "name": "Nurhan Saeed"
       },
       {
-        "initials": "k",
         "time": "Dün",
         "name": "Kerim Fouad",
         "preview": "Yarının mücadelesine hazırım"
       },
       {
-        "initials": "M",
         "name": "Meryem Elgendy",
         "time": "Perşembe",
         "preview": "Bu makale gerçekten faydalı oldu"
       }
     ],
-    "eyebrow": "MESAJLAR",
     "note": "Yalnızca iki kişi arasındaki özel mesajlar.",
     "thread": {
-      "initials": "S",
       "name": "Salva Abdelrahman",
       "pinned": "Sabitlendi",
       "back": "Geri",
@@ -668,31 +749,26 @@ export const tr = {
       "messages": [
         {
           "name": "Salva Abdelrahman",
-          "initials": "S",
           "text": "Bir dersi bitirdikten sonra yeni kelimeleri nasıl hatırlıyorsunuz?",
           "time": "14:28"
         },
         {
-          "initials": "e",
           "name": "Sen",
           "text": "Her kelimeyle bir cümle yazıyorum, sonra kendi sesimle dinliyorum. Bu büyük bir fark yaratıyor.",
           "time": "14:31"
         },
         {
-          "initials": "S",
           "name": "Salva Abdelrahman",
           "text": "Güzel fikir, bugünden itibaren deneyeceğim.",
           "time": "14:33"
         },
         {
-          "initials": "S",
           "name": "Salva Abdelrahman",
           "time": "14:40",
           "text": "Ayrıca dinleme kulübü bağlantınız da var, her perşembe telaffuz atölyesi var."
         },
         {
           "name": "Sen",
-          "initials": "e",
           "quote": {
             "name": "Salva Abdelrahman",
             "text": "Ayrıca dinleme kulübü bağlantınız da var, her perşembe telaffuz atölyesi var."
@@ -775,7 +851,8 @@ export const tr = {
       "actions": {
         "block": "Engellemek",
         "unblock": "Engellemeyi kaldır",
-        "export": "CSV'yi dışa aktar"
+        "export": "CSV'yi dışa aktar",
+        "password": "Şifreyi sıfırla"
       },
       "sub": "Her hesapta arama yapın ve filtreleyin, engelleyin ve engellemeyi kaldırın, rolü ve son etkinliği değiştirin.",
       "blocked": "Hesap engellendi",
@@ -831,7 +908,8 @@ export const tr = {
       ],
       "roleChanged": "Rol değişti",
       "unblocked": "Hesabın blokesi kaldırıldı",
-      "empty": "Aramayla eşleşen kullanıcı yok."
+      "empty": "Aramayla eşleşen kullanıcı yok.",
+      "passwordNote": "Parola sıfırlama bir yer tutucudur: çalışan bir posta kutusuna ihtiyacı vardır."
     },
     "content": {
       "title": "İçerik yönetimi",
@@ -844,7 +922,8 @@ export const tr = {
       "tabs": {
         "lessons": "Dersler",
         "games": "Oyunlar",
-        "stories": "Hikayeler"
+        "stories": "Hikayeler",
+        "words": "Kelimeler"
       },
       "actions": {
         "publish": "Yayınla",
@@ -1026,7 +1105,8 @@ export const tr = {
           "user": "Ahmed Sami",
           "plan": "Aylık",
           "amount": "450 EGP",
-          "status": "paralı"
+          "status": "paralı",
+          "date": "2 Aralık"
         },
         {
           "user": "Yusuf El Şerif",
@@ -1062,28 +1142,856 @@ export const tr = {
       "schedule": "Takvim",
       "recipients": "alıcılar",
       "history": "Son gönderilen",
-      "nothing": "Henüz hiçbir şey gönderilmedi."
+      "nothing": "Henüz hiçbir şey gönderilmedi.",
+      "sent": "Gönderilmiş",
+      "emptyBody": "Göndermeden önce bir başlık ve gövde metni yazın.",
+      "scheduleNote": "Planlama burada mevcut değil."
     },
     "audit": {
       "title": "Denetim günlüğü",
       "searchPh": "Günlüğü arayın",
       "cols": {
         "actor": "Aktör",
-        "action": "Değiştirmek"
+        "action": "Değiştirmek",
+        "when": "Ne zaman"
       },
       "sub": "Paneldeki her modülde kim, neyi, ne zaman değiştirdi?",
       "empty": "Eşleşen çizgi yok.",
       "seed": [
         {
           "actor": "Nur Hasan",
-          "when": "13:58"
+          "when": "13:58",
+          "action": "Kahire kulübünde bir gönderi raporu açıldı"
         },
         {
           "actor": "Meryem Elgendy",
           "action": "Öğrenci topluluğunda bir yorumu gizledim",
           "when": "13:47"
+        },
+        {
+          "actor": "Nur Hasan",
+          "when": "13:31",
+          "action": "m.adel'den transfer onaylandı · 450 EGP"
+        },
+        {
+          "actor": "Sistem",
+          "action": "Otomatik yedekleme",
+          "when": "03:00"
+        },
+        {
+          "actor": "Meryem Elgendy",
+          "when": "Dün",
+          "action": "Şimdiki zaman dersini yayınladım"
         }
       ]
+    },
+    "roles": {
+      "title": "İzinler ve roller",
+      "save": "İzinleri kaydet",
+      "saved": "İzinler kaydedildi",
+      "names": {
+        "admin": "Yönetici",
+        "member": "Üye",
+        "moderator": "Moderatör"
+      },
+      "locked": "Sabit",
+      "perms": [
+        {
+          "label": "Kullanıcı yönetimi"
+        },
+        {
+          "label": "İçerik yönetimi"
+        },
+        {
+          "label": "Ödemeler"
+        },
+        {
+          "label": "Raporlar"
+        },
+        {
+          "label": "Site ayarları"
+        },
+        {
+          "label": "Denetim günlüğü"
+        }
+      ],
+      "note": "Yönetici rolü sabittir ve değiştirilemez.",
+      "sub": "Panelde her rolün neler yapabileceği."
+    },
+    "settings": {
+      "title": "Site ayarları",
+      "fields": {
+        "site": "Site adı",
+        "email": "Destek e-postası",
+        "lang": "Varsayılan dil",
+        "points": "Ders başına puan"
+      },
+      "langs": [
+        "Arapça",
+        "İngilizce"
+      ],
+      "toggles": {
+        "maintenance": "Bakım modu",
+        "registration": "Kayda izin ver"
+      },
+      "defaults": {
+        "lang": "Arapça",
+        "email": "destek@luxa.app"
+      },
+      "save": "Ayarları kaydet",
+      "sub": "Ad, e-posta, varsayılan dil ve puanlar.",
+      "maintenanceNote": "Bakım modunda ziyaretçiler site yerine bir mesaj görür.",
+      "saved": "Ayarlar kaydedildi"
+    },
+    "support": {
+      "title": "Destek biletleri",
+      "filters": {
+        "closed": "Kapalı",
+        "open": "Açık",
+        "replied": "Yanıtlandı"
+      },
+      "send": "Yanıtı gönder",
+      "sub": "Biletleri açın, yanıtlayın ve kapatın.",
+      "rows": [
+        {
+          "user": "Muhammed Adel",
+          "priority": "Yüksek",
+          "status": "açık",
+          "age": "12 dakika önce",
+          "subject": "Hesabımda transferim görünmüyor"
+        },
+        {
+          "user": "Salva Abdelrahman",
+          "status": "açık",
+          "priority": "Orta",
+          "subject": "Dersler iPhone'umda açılmıyor",
+          "age": "40 dakika önce"
+        },
+        {
+          "user": "Meryem Elgendy",
+          "priority": "Düşük",
+          "age": "2 saat önce",
+          "subject": "Yıllık plan için fatura talebi",
+          "status": "yanıtladı"
+        },
+        {
+          "user": "Yusuf El Şerif",
+          "priority": "Yüksek",
+          "status": "kapalı",
+          "age": "Dün",
+          "subject": "Oturum açma sorunu"
+        }
+      ],
+      "replyPh": "Cevabı yaz",
+      "closed": "Bilet kapatıldı",
+      "close": "Bileti kapat",
+      "replied": "Yanıt gönderildi",
+      "empty": "Bu filtrede bilet yok."
+    },
+    "health": {
+      "services": [
+        {
+          "name": "Başlangıç ​​aşaması",
+          "status": "Tamam",
+          "latency": "120 ms"
+        },
+        {
+          "name": "Mesajlar",
+          "status": "Tamam",
+          "latency": "84 ms"
+        },
+        {
+          "name": "Ödemeler",
+          "status": "uyarmak",
+          "latency": "640 ms"
+        },
+        {
+          "name": "Aramak",
+          "status": "Tamam",
+          "latency": "210 ms"
+        }
+      ],
+      "statuses": {
+        "ok": "Sağlıklı",
+        "warn": "Yavaş"
+      },
+      "backups": {
+        "title": "Yedeklemeler",
+        "now": "Şimdi",
+        "last": "Son yedekleme",
+        "auto": "Zamanlanmış otomatik yedeklemeler burada mevcut değildir.",
+        "done": "Yedekleme alındı",
+        "run": "Şimdi yedekle",
+        "lastValue": "Bugün sabah 3:00"
+      },
+      "sub": "Servis durumu, depolama ve son yedekleme.",
+      "title": "Sistem sağlığı ve yedeklemeler",
+      "storage": {
+        "label": "Kullanılan depolama",
+        "used": "42GB",
+        "total": "100GB"
+      }
     }
+  },
+  "games": {
+    "eyebrow": "OYNA & YARIŞ",
+    "title": "Oyunlar ve zorluklar",
+    "daily": {
+      "start": "Başlangıç",
+      "close": "Kapalı",
+      "title": "Bugün: kelime yarışı",
+      "kicker": "GÜNLÜK MEYDAN OKUMA",
+      "meta": "10 soru · 3 dakika · +50 puan",
+      "note": "Yarışma sorularının kendisi bu ekranın bir parçası değildir."
+    },
+    "section": {
+      "games": "Öğrenme oyunları",
+      "count": "6 oyun",
+      "last": "Son oynanma",
+      "plays": "oynar",
+      "duelsAll": "Tümünü gör",
+      "less": "Az",
+      "all": "Tümünü gör",
+      "duels": "Düellolar devam ediyor",
+      "podium": "Bu haftanın en iyileri",
+      "best": "En iyi skor",
+      "board": "Skor Tablosu · bu hafta"
+    },
+    "level": {
+      "sub": "600 üzerinden 450 puan bir sonraki seviyeye",
+      "title": "Seviye 7 · aktif oyuncu",
+      "chip": "5 gün"
+    },
+    "cards": [
+      {
+        "tag": "YAZIM",
+        "plays": "12 oyun",
+        "title": "Yazım mücadelesi",
+        "last": "Dün",
+        "sub": "Kelimeyi duyun ve doğru heceleyin"
+      },
+      {
+        "last": "2 gün önce",
+        "tag": "KELİME YARIŞI",
+        "title": "Kelime yarışı",
+        "plays": "9 oyun",
+        "sub": "Süre dolmadan eşanlamlısını seçin"
+      },
+      {
+        "tag": "CÜMLE",
+        "title": "Cümleyi sırala",
+        "last": "3 gün önce",
+        "plays": "7 oyun",
+        "sub": "Kelimeleri doğru sıraya koyun"
+      },
+      {
+        "tag": "KELİME TAHMİNİ",
+        "title": "Kelime tahmin",
+        "last": "Bugün",
+        "plays": "15 oyun",
+        "sub": "6 denemede tanımdan tahmin edin"
+      },
+      {
+        "last": "4 gün önce",
+        "plays": "4 oyun",
+        "tag": "VOCAB DUEL",
+        "title": "Kelime düellosu",
+        "sub": "Ders sözlerinizle ilgili bir oyuncuyla düello yapın"
+      },
+      {
+        "tag": "DİNLEME",
+        "title": "Dinleme mücadelesi",
+        "last": "Dün",
+        "sub": "Klibi dinleyin ve kelimeyi seçin",
+        "plays": "11 oyun"
+      }
+    ],
+    "played": "Sıra sende, rakibini bekliyor",
+    "duels": [
+      {
+        "name": "Tarek Mansur"
+      },
+      {
+        "name": "Sami Abdurrahman"
+      },
+      {
+        "name": "Yusuf Kamel"
+      }
+    ],
+    "states": {
+      "waiting": "Rakibi bekliyoruz",
+      "turn": "Sıra sende"
+    },
+    "board": [
+      {
+        "detail": "%92 doğruluk · 24 düello",
+        "name": "Sami Abdurrahman"
+      },
+      {
+        "name": "Yusuf Kamel",
+        "detail": "%88 doğruluk · 19 düello"
+      },
+      {
+        "detail": "%85 doğruluk · 21 düello",
+        "name": "Kerim Yaşlı"
+      },
+      {
+        "detail": "%81 doğruluk · 16 düello",
+        "name": "Mustafa Elgohary"
+      },
+      {
+        "name": "Kerim Fouad",
+        "detail": "%79 doğruluk · 14 düello"
+      }
+    ],
+    "me": "Sen"
+  },
+  "learn": {
+    "title": "Öğrenmek",
+    "streak": {
+      "week": "Bu hafta",
+      "days": [
+        "ج",
+        "خ",
+        "ر",
+        "ث",
+        "hayır",
+        "ح",
+        "س"
+      ],
+      "label": "5 gün üst üste"
+    },
+    "eyebrow": "90 GÜNLÜK YOLUNUZ",
+    "lesson": {
+      "title": "Bugün: alışveriş ve satın alma",
+      "meta": "15 dakika · kelime bilgisi + dinleme",
+      "start": "Dersi başlat",
+      "review": "Bugün inceleyin",
+      "day": "GÜN 12 / 90",
+      "steps": "11 adımdan 4'ü",
+      "path": "Parça: akış 2",
+      "close": "Kapalı",
+      "sheetNote": "Bir sonraki turda tam ders ekranı (/ders) gelir.",
+      "sheetTitle": "Ders adımları"
+    },
+    "stats": [
+      {
+        "label": "Art arda günler"
+      },
+      {
+        "label": "Bugünün hedefi"
+      },
+      {
+        "label": "İncelenecek kelimeler"
+      }
+    ],
+    "steps": [
+      {
+        "label": "Ders girişi"
+      },
+      {
+        "label": "6 yeni kelime"
+      },
+      {
+        "label": "İlk dinle"
+      },
+      {
+        "label": "Boşluğu doldurun"
+      },
+      {
+        "label": "İkinci dinleme"
+      },
+      {
+        "label": "Kelimeleri söyle"
+      },
+      {
+        "label": "Kısa çeviri"
+      },
+      {
+        "label": "Bir cümle içinde kullanın"
+      },
+      {
+        "label": "Hızlı inceleme"
+      },
+      {
+        "label": "Ders sınavı"
+      },
+      {
+        "label": "Özet ve noktalar"
+      }
+    ],
+    "word": {
+      "kicker": "GÜNÜN KELİMİ",
+      "saved": "Kaydedildi",
+      "less": "Az",
+      "quote": "\"Bu ceketi pazarlıkla aldım.\" — Bu ceketi çok iyi bir fiyata aldım.",
+      "examples": [
+        "Buradaki gayrimenkul, sermayeye kıyasla pazarlıktır.",
+        "On dakika pazarlık yaptı ve fiyatı düşürdü."
+      ],
+      "more": "Daha fazla örnek",
+      "save": "Kelimeyi kaydet",
+      "listen": "Duy onu"
+    },
+    "skills": {
+      "sub": "Bu hafta",
+      "items": [
+        {
+          "label": "Kelime bilgisi"
+        },
+        {
+          "label": "Dilbilgisi"
+        },
+        {
+          "label": "Dinleme"
+        },
+        {
+          "label": "Konuşuyorum"
+        },
+        {
+          "label": "Okuma"
+        },
+        {
+          "label": "Yazma"
+        },
+        {
+          "label": "Konuşma"
+        }
+      ],
+      "title": "Becerileriniz"
+    },
+    "review": {
+      "title": "İnceleme zamanı geldi",
+      "sub": "Son 3 güne ait 18 kelime",
+      "cta": "Şimdi incele"
+    },
+    "upcoming": {
+      "rows": [
+        {
+          "title": "Konuşmada kelime bilgisi",
+          "meta": "Ders 15 · 7 dakika"
+        },
+        {
+          "meta": "Ders 8 · 12 dakika",
+          "title": "Dinleme: pazarda"
+        },
+        {
+          "title": "Günün sözü",
+          "meta": "Hızlı inceleme · 4 dakika"
+        }
+      ],
+      "title": "Sonraki dersleriniz"
+    },
+    "speakFail": "Bu tarayıcı telaffuzu oynatamıyor.",
+    "reviewNote": "İncelemenin kendisi eğitim ekranında yaşıyor."
+  },
+  "profile": {
+    "avatar": "P",
+    "name": "Mustafa Elgohary",
+    "eyebrow": "PROFİL",
+    "edit": "Profili düzenle",
+    "menu": {
+      "copy": "Profil bağlantısını kopyalayın",
+      "copied": "Bağlantı kopyalandı",
+      "share": "Profili paylaş",
+      "shared": "Paylaşım sayfası açıldı"
+    },
+    "bio": "Her gün İngilizce öğreniyorum ve öğrendiklerimi paylaşıyorum. Tasarıma ve topluluklara önem veriyorum ve uyumadan önce kelime bilgisi yarışması yapmayı seviyorum.",
+    "handle": "@mostafa · 2025'te katıldı",
+    "stats": [
+      {
+        "label": "gönderiler"
+      },
+      {
+        "label": "takipçiler"
+      },
+      {
+        "label": "takip etme"
+      },
+      {
+        "label": "seviye"
+      }
+    ],
+    "title": "Profilim",
+    "tabs": {
+      "posts": "Gönderiler",
+      "stories": "Hikayeler",
+      "achievements": "Başarılar"
+    },
+    "posts": [
+      {
+        "name": "Mustafa Elgohary",
+        "wordLabel": "randevu",
+        "body": "Bugün 15 dakikalık dinlemeyi çeviri yapmadan bitirdim. Tam bir cümle içinde randevu kelimesi çok daha kolaydı.",
+        "time": "3 saat önce · herkese açık",
+        "wordsChip": "Gönderideki kelimeler"
+      },
+      {
+        "name": "Mustafa Elgohary",
+        "wordLabel": "bağlam",
+        "time": "Dün · okuma grubunda",
+        "body": "Sözlük olmadan okuduğum ilk makale. Farkı yaratan, kelimelerin net bir bağlamda yer almasıydı.",
+        "wordsChip": "Gönderideki kelimeler"
+      }
+    ],
+    "commentPh": "Yorum yaz",
+    "send": "Göndermek",
+    "saved": "Gönderi kaydedildi",
+    "ach": {
+      "title": "Son başarılar",
+      "items": [
+        {
+          "title": "İlk 100 kelime",
+          "sub": "Kelime bilgisi"
+        },
+        {
+          "sub": "Rüzgâr gibi geçmek",
+          "title": "7 gün üst üste"
+        },
+        {
+          "sub": "Oyunlar",
+          "title": "İlk düello"
+        }
+      ]
+    },
+    "liked": "Beğendim",
+    "achPage": {
+      "showAll": "Tümünü göster",
+      "showLess": "Daha az göster",
+      "medals": [
+        {
+          "note": "Bu haftaki alıştırmalara 100 kelime yazın.",
+          "label": "100 kelime"
+        },
+        {
+          "label": "7 gün dinleme",
+          "note": "Yedi gün boyunca her gün bir ders dinleyin."
+        },
+        {
+          "note": "Yeni bir kelimeyi tam bir cümlede kullanın.",
+          "label": "Bağlamdaki kelime"
+        }
+      ],
+      "medalsTitle": "Haftalık madalyalar",
+      "badgesTitle": "Rozetler",
+      "badges": [
+        {
+          "label": "İlk ders"
+        },
+        {
+          "label": "10 ders"
+        },
+        {
+          "label": "İlk ünite"
+        },
+        {
+          "label": "50 ders"
+        },
+        {
+          "label": "20 kelimeye hakim"
+        },
+        {
+          "label": "10 adet"
+        },
+        {
+          "label": "3 günlük seri"
+        },
+        {
+          "label": "Hafta serisi"
+        },
+        {
+          "label": "500 puan"
+        },
+        {
+          "label": "Gece kuşu"
+        }
+      ],
+      "badgesUnit": "rozetler"
+    },
+    "stories": {
+      "empty": "Henüz yayınlanmış hikaye yok.",
+      "title": "Hikayeleriniz"
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "email": {
+        "title": "E-postanız",
+        "private": "Kimseye görünmüyor",
+        "save": "Kaydetmek",
+        "ph": "Yeni e-posta",
+        "cancel": "İptal etmek",
+        "bad": "Geçerli bir e-posta girin",
+        "saved": "E-posta güncellendi"
+      },
+      "devices": {
+        "title": "Oturum açılan cihazlar",
+        "unit": "cihazlar",
+        "out": "oturumu Kapat",
+        "last": "bilgisayarda en son bugün aktif",
+        "outDone": "Söz konusu cihazdaki oturum kapatıldı",
+        "list": [
+          {
+            "name": "Chrome · Windows",
+            "meta": "Kahire · bugün 21:41"
+          },
+          {
+            "name": "Safari · iPhone",
+            "meta": "Kahire · dün 23:02"
+          },
+          {
+            "meta": "İskenderiye · Perşembe 18:20",
+            "name": "Chrome · MacBook"
+          }
+        ],
+        "current": "Bu cihaz"
+      },
+      "twofa": {
+        "on": "Açık · kimlik doğrulayıcı uygulamanızdan gelen bir kodla hesabınızı korur",
+        "off": "Kapalı · kimlik doğrulayıcı uygulamanızdan gelen bir kodla hesabınızı korur",
+        "disabled": "İki adımlı doğrulama kapalı",
+        "enabled": "İki adımlı doğrulama açık",
+        "title": "İki adımlı doğrulama"
+      },
+      "delete": {
+        "title": "Hesabı sil",
+        "modalTitle": "Hesabı sil",
+        "modalBody": "Silme işlemi kalıcıdır ve geri alınamaz. Onaylamak için \"sil\" yazın.",
+        "sub": "Kalıcıdır ve geri alınamaz",
+        "confirm": "Hesabı sil",
+        "ph": "Sil yazın",
+        "placeholder": "Bu yapıda silme işlemi yapılamıyor (yer tutucu)"
+      },
+      "data": {
+        "sub": "Verilerinizin bir kopyasını istediğiniz zaman indirin",
+        "done": "Veri kopyanız indirildi",
+        "title": "Verileriniz"
+      },
+      "sections": {
+        "appearance": "Dış görünüş",
+        "account": "Hesap",
+        "privacy": "Mahremiyet",
+        "notifications": "Bildirimler",
+        "sound": "Ses ve titreşim"
+      },
+      "theme": {
+        "title": "Dış görünüş",
+        "light": "Işık",
+        "dark": "Karanlık",
+        "sub": "Tüm siteyi karanlık ve aydınlık arasında değiştirin"
+      },
+      "lang": {
+        "title": "Dil",
+        "ar": "العربية",
+        "en": "İngilizce",
+        "search": "Dilleri ara",
+        "close": "Kapalı",
+        "sub": "Arayüz dili ve sayfa yönü",
+        "noMatch": "Bu aramayla eşleşen dil yok.",
+        "pick": "Bir dil seçin"
+      },
+      "password": {
+        "title": "Şifre",
+        "current": "Mevcut Şifre",
+        "modalTitle": "Şifre değiştir",
+        "next": "Yeni Şifre",
+        "confirm": "Yeni şifreyi onayla",
+        "save": "Kaydetmek",
+        "short": "En az 8 karakter",
+        "bad": "İki şifre eşleşmiyor",
+        "sub": "En son 3 ay önce değiştirildi",
+        "done": "Şifre güncellendi"
+      },
+      "browser": {
+        "title": "Bu cihazdaki tarayıcı bildirimleri",
+        "off": "Kapalı",
+        "enable": "Olanak vermek",
+        "sub": "site arka planda olsa bile bir sistem bildirimi görünüyor",
+        "testBody": "Ayarlarınızdan bir test bildirimi.",
+        "test": "Test gönder",
+        "on": "Bu cihaz için açık",
+        "denied": "Tarayıcı tarafından engellendi. Tarayıcınızda site ayarlarını açın, bildirimlere izin verin ve ardından buraya geri dönün.",
+        "unsupported": "Bu tarayıcı sistem bildirimlerini desteklemiyor.",
+        "deniedToast": "Tarayıcı bildirim iznini reddetti",
+        "granted": "Tarayıcı bildirimleri açık"
+      },
+      "notifPrefs": {
+        "rows": [
+          {
+            "label": "Yorumlar",
+            "sub": "birisi gönderinize yorum yaptığında"
+          },
+          {
+            "label": "Takipçiler",
+            "sub": "birisi seni takip etmeye başladığında"
+          },
+          {
+            "sub": "birisi gönderinizi beğendiğinde",
+            "label": "Beğeniler"
+          },
+          {
+            "label": "Mesajlar",
+            "sub": "topluluktan yeni mesajlar"
+          },
+          {
+            "label": "Duyurular",
+            "sub": "platform ve atölye duyuruları"
+          }
+        ],
+        "title": "Bildirim türleri"
+      },
+      "privacy": {
+        "options": {
+          "followers": "Takipçiler",
+          "everyone": "Herkes",
+          "me": "Sadece ben"
+        },
+        "posts": {
+          "sub": "yeni ve eski gönderiler için geçerlidir",
+          "title": "Gönderilerinizi kimler görüyor?"
+        },
+        "profile": {
+          "sub": "profilinizi ve istatistiklerinizi kontrol eder",
+          "title": "Profilinizi kimler görüyor?"
+        }
+      },
+      "sound": {
+        "effects": {
+          "sub": "doğru ve yanlış cevap tonları",
+          "title": "Uygulama sesleri"
+        },
+        "haptics": {
+          "title": "Titreşim",
+          "sub": "birincil düğmelere hafif bir dokunuş"
+        }
+      },
+      "saved": "Kaydedildi",
+      "signout": "oturumu Kapat",
+      "signoutTitle": "Oturumu Kapat?",
+      "signoutConfirm": "oturumu Kapat",
+      "cancel": "İptal etmek",
+      "signoutBody": "Oturum açma sayfasına geri dönersiniz ve aynı ayrıntılarla tekrar oturum açabilirsiniz."
+    }
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "unreadUnit": "okunmamış",
+    "tabs": {
+      "activity": "Etkinlik",
+      "prefs": "Tercihler"
+    },
+    "markAll": "Tümünü okundu olarak işaretle",
+    "items": [
+      {
+        "time": "12 dakika önce",
+        "sub": "bağlamdan kelimeler öğrenmeye ilişkin yazınız",
+        "name": "Salva Abdurrahman",
+        "text": "gönderinize yorum yaptı"
+      },
+      {
+        "name": "Yusuf Kamel",
+        "text": "seni takip etmeye başladım",
+        "time": "bir saat önce"
+      },
+      {
+        "name": "Okuma Topluluğu",
+        "text": "bir gönderide senden bahsettim",
+        "time": "iki saat önce"
+      },
+      {
+        "time": "Dün",
+        "name": "Kerim Fathy",
+        "sub": "aynı yazı",
+        "text": "yorumunuza yanıt verdim"
+      },
+      {
+        "name": "Gün serisi",
+        "time": "Dün",
+        "text": "bugünkü dersi bitirmezseniz serinizi kaybedersiniz"
+      },
+      {
+        "name": "Duyuru",
+        "text": "Perşembe günü saat 20.00'de telaffuz atölyesi",
+        "time": "iki gün önce"
+      }
+    ],
+    "markedAll": "Okundu olarak işaretlenen tüm bildirimler",
+    "markedOne": "Bildirim okundu olarak işaretlendi",
+    "quiet": {
+      "from": "İtibaren",
+      "on": "Açık",
+      "off": "Kapalı",
+      "sub": "Bildirimler bu saatlerde sessiz kalır ve titremez, bittikten sonra devam eder.",
+      "offToast": "Sessiz saatler kapalı",
+      "onToast": "Sessiz saatler sürüyor",
+      "title": "Sessiz saatler"
+    },
+    "reminder": {
+      "title": "Çalışma hatırlatıcısı",
+      "sub": "Ders hatırlatıcısının günde bir kez olmasını istediğiniz saati seçin.",
+      "saved": "Hatırlatma süresi kaydedildi"
+    }
+  },
+  "lesson": {
+    "title": "Öğrenme yolunuz",
+    "levelsTitle": "Seviyeler",
+    "levels": [
+      {
+        "name": "Temel",
+        "note": "Tamamlamak"
+      },
+      {
+        "name": "A1 Düzeyi",
+        "note": "Tamamlamak"
+      },
+      {
+        "note": "12 üniteden 6'sı",
+        "name": "A2 Düzeyi"
+      },
+      {
+        "note": "Kilitli",
+        "name": "B1 Düzeyi"
+      },
+      {
+        "note": "Kilitli",
+        "name": "Seviye B2"
+      }
+    ],
+    "hero": {
+      "unit": "Ünite 3 · Alışveriş ve satın alma",
+      "kicker": "KALDIĞINIZ YERDEN DEVAM EDİN",
+      "step": "Ders 6/12",
+      "resume": "Derse devam et",
+      "review": "18 kelimeyi gözden geçirin",
+      "sub": "Bugünkü dersimiz alışveriş ve satın alma üzerine 15 dakikadır ve incelemeniz gereken 18 kelimeniz vardır."
+    },
+    "unitsTitle": "Birimler",
+    "units": [
+      {
+        "label": "Tamamlamak",
+        "name": "Ünite 1",
+        "sub": "Tanıtımlar ve selamlar · 12 ders · ünite testi"
+      },
+      {
+        "name": "Ünite 2",
+        "label": "Tamamlamak",
+        "sub": "Günlük yaşam · 12 ders · ünite testi"
+      },
+      {
+        "label": "Devam etmekte",
+        "sub": "Alışveriş ve satın alma · 12 dersten 6'sı",
+        "name": "Ünite 3"
+      },
+      {
+        "label": "Kilitli",
+        "sub": "Seyahat ve ulaşım · 12 ders · ünite testi",
+        "name": "Ünite 4"
+      }
+    ],
+    "stepsTitle": "Ders adımları",
+    "stepWord": "Ders",
+    "stepDone": "Tamamlamak",
+    "stepNow": "Şimdi",
+    "stepNext": "Sonraki",
+    "lockedNote": "Bu ünite önceki ünite testinden sonra açılır."
   }
 };

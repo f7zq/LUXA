@@ -13,7 +13,7 @@ const walk = (node, path) => {
 };
 walk(en, '');
 
-export const DATA_PATH = /\.(id|to|href|src|icon|image|img|value|likes|comments|shares|n|w|code)$/i;
+export const DATA_PATH = /\.(id|to|href|src|icon|image|img|value|likes|comments|shares|n|w|code|initials|state)$/i;
 export const TEXT_PATH = /\.(word|gloss|phonetic|translation|meaning)$/i;
 
 export function translatable(path, value) {

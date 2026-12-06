@@ -165,9 +165,9 @@ export const es = {
       "comment": "comentarios",
       "writeComment": "Escribe un comentario…"
     },
+    "sortLabel": "Ordenar publicaciones",
     "posts": [
       {
-        "initials": "SA",
         "handle": "@salma.r",
         "name": "Salma Abdelrahmán",
         "chips": [
@@ -188,7 +188,6 @@ export const es = {
         "body": "Mi primera semana del desafío de lectura terminó ✦ Leí un artículo completo sin abrir el traductor ni una sola vez."
       },
       {
-        "initials": "YK",
         "meta": "hace 4 horas",
         "poll": [
           {
@@ -208,9 +207,16 @@ export const es = {
         "votes": "124 votos · Quedan 2 días"
       }
     ],
-    "sortLabel": "Ordenar publicaciones",
     "copyLink": "Copiar enlace para publicar",
-    "postsLabel": "Palabras en esta publicación"
+    "postsLabel": "Palabras en esta publicación",
+    "word": {
+      "kicker": "Palabra del día · de la lección de palabras enlazadas",
+      "stop": "Detener",
+      "play": "escucha la palabra",
+      "term": "recolectar",
+      "cta": "abre la lección",
+      "foot": "Tipo de palabra · ver un ejemplo"
+    }
   },
   "pending": {
     "title": "En curso",
@@ -241,7 +247,11 @@ export const es = {
       "create": "Crea uno",
       "sub": "Continúe donde lo dejó: sus lecciones y comunidades lo están esperando.",
       "errEmail": "Ingrese una dirección de correo electrónico válida.",
-      "notice": "Esta es solo una vista previa de la interfaz de usuario. No hay ningún servidor conectado, por lo que iniciar sesión no hace nada."
+      "notice": "Esta es solo una vista previa de la interfaz de usuario. No hay ningún servidor conectado, por lo que iniciar sesión no hace nada.",
+      "password": "Contraseña",
+      "hidePassword": "Ocultar contraseña",
+      "showPassword": "Mostrar contraseña",
+      "errPassword": "Ingrese su contraseña."
     },
     "register": {
       "title": "Crear una cuenta",
@@ -258,7 +268,9 @@ export const es = {
       "usernamePlaceholder": "mostafa_eg",
       "consentLead": "Estoy de acuerdo con el",
       "consentAria": "Acepte los Términos de uso y la Política de privacidad",
-      "strengthHint": "Al menos 12 caracteres y no una palabra común ni un nombre conocido."
+      "strengthHint": "Al menos 12 caracteres y no una palabra común ni un nombre conocido.",
+      "password": "Contraseña",
+      "termsLabel": "Condiciones de uso"
     },
     "quote": "Un pequeño paso al día y dentro de un año te encontrarás en otro lugar.",
     "verify": {
@@ -300,7 +312,8 @@ export const es = {
       "errMatch": "Las dos contraseñas no coinciden.",
       "errShort": "Utilice al menos 12 caracteres.",
       "sub": "Elija una nueva contraseña. Se utilizará en todas partes.",
-      "confirm": "Escribe la contraseña nuevamente"
+      "confirm": "Escribe la contraseña nuevamente",
+      "password": "Nueva contraseña"
     }
   },
   "legal": {
@@ -309,6 +322,82 @@ export const es = {
       "ready": "Has llegado al final. Puedes aceptar ahora.",
       "accept": "Acepto los términos",
       "acceptedOn": "Su acuerdo se registró en este dispositivo el"
+    },
+    "terms": {
+      "title": "Condiciones de uso",
+      "updated": "Última actualización: diciembre de 2026",
+      "intro": "Bienvenidos a LUXA. Estos términos cubren su uso de la plataforma: las lecciones, la comunidad, los juegos y los mensajes. Al utilizar la plataforma, usted los acepta. Léelos a tu propio ritmo y escríbenos si necesitas explicar algo.",
+      "sections": [
+        {
+          "title": "¿Qué es LUXA?",
+          "body": [
+            null,
+            "Algunas funciones pueden ser experimentales o no estar disponibles en su país; lo diremos cuando corresponda."
+          ]
+        },
+        {
+          "title": "tu cuenta",
+          "body": [
+            "Necesita una cuenta para la mayoría de las funciones. El nombre y correo electrónico que registres deben ser exactos y una cuenta por persona.",
+            "Usted es responsable de mantener segura su contraseña y de todo lo que se haga desde su cuenta. Díganos de inmediato si nota un inicio de sesión que no reconoce."
+          ]
+        },
+        {
+          "title": "Uso aceptable",
+          "body": [
+            "No utilice la plataforma para abusar, amenazar o hacerse pasar por nadie, ni para publicar contenido ilegal, engañoso o malicioso.",
+            "No intente interrumpir el servicio, eludir sus límites técnicos ni recopilar datos de otros miembros automáticamente sin permiso."
+          ]
+        },
+        {
+          "title": "Normas comunitarias",
+          "body": [
+            null,
+            "Puede denunciar contenido que infrinja estas reglas, y nosotros revisamos los informes y actuamos en consecuencia. Podemos eliminar contenido o restringir una cuenta cuando se repite una infracción."
+          ]
+        },
+        {
+          "title": "Contenido y propiedad",
+          "body": [
+            "Tu contenido sigue siendo tuyo. Al publicarlo, nos otorga una licencia no exclusiva para mostrarlo y distribuirlo dentro de la plataforma tal como lo ven los miembros.",
+            "El diseño de la plataforma, las lecciones, los materiales y las marcas pertenecen a LUXA o sus licenciantes y no pueden copiarse ni revenderse."
+          ]
+        },
+        {
+          "title": "Lecciones y materiales",
+          "body": [
+            "Los materiales de aprendizaje son para uso personal. No se pueden volver a publicar, vender ni utilizar para entrenar otro producto sin permiso por escrito.",
+            "Trabajamos para mantener el material preciso, pero el aprendizaje es su propio trabajo y no prometemos un resultado o nivel de examen en particular."
+          ]
+        },
+        {
+          "title": "Suscripciones y pagos",
+          "body": [
+            "Los detalles, el precio y la duración de cualquier suscripción aparecen antes de comprar y no se cobra nada sin su consentimiento explícito.",
+            "Los pagos no están habilitados en esta versión de la plataforma. Cualquier precio o función paga que se muestre es solo una vista previa de la interfaz."
+          ]
+        },
+        {
+          "title": "Finalizando tu cuenta",
+          "body": [
+            "Puede eliminar su cuenta en cualquier momento desde la configuración de su perfil. La eliminación detiene su acceso y elimina su propio contenido.",
+            "Podemos suspender una cuenta que infrinja estos términos y le informaremos el motivo en la medida de lo posible."
+          ]
+        },
+        {
+          "body": [
+            "Podemos actualizar estos términos a medida que cambien el servicio o las reglas. La actualización se publica aquí con su fecha, y te informaremos dentro de la plataforma si el cambio es significativo.",
+            "Continuar utilizando la plataforma después de una actualización significa que aceptas la versión vigente."
+          ],
+          "title": "Cambios a estos términos"
+        },
+        {
+          "body": [
+            "Para cualquier pregunta sobre estos términos escribe a support@luxa.example y te responderemos lo antes posible."
+          ],
+          "title": "Contacto"
+        }
+      ]
     }
   },
   "landing": {
@@ -369,7 +458,8 @@ export const es = {
       "privacy": "Privacidad",
       "pricing": "Precios",
       "contact": "Contacto",
-      "rights": "© LUXA 2026"
+      "rights": "© LUXA 2026",
+      "terms": "Términos"
     }
   },
   "admin": {
@@ -487,7 +577,6 @@ export const es = {
     "empty": "No hay informes en este filtro.",
     "items": [
       {
-        "state": "abierto",
         "tag": "Abuso",
         "time": "hace 3 minutos",
         "title": "Publicación reportada",
@@ -495,7 +584,6 @@ export const es = {
         "body": "La publicación nombra y ataca a un estudiante."
       },
       {
-        "state": "revisar",
         "body": "El comentario está dirigido a otro miembro del mismo hilo.",
         "title": "Comentario reportado",
         "tag": "Orientación",
@@ -503,7 +591,6 @@ export const es = {
         "time": "Hace 22 minutos"
       },
       {
-        "state": "revisar",
         "tag": "Correo basura",
         "place": "Mensajes",
         "body": "La cuenta envía enlaces pagos en privado.",
@@ -564,7 +651,8 @@ export const es = {
           "place": "en el club de lectura",
           "name": "Mariam Elgendy",
           "time": "hace 35 minutos",
-          "text": "Guardé cinco notas del artículo de hoy y cada palabra en la que me detuve fue a mi cuaderno. ¿Deberíamos intentar una revisión grupal mañana?"
+          "text": "Guardé cinco notas del artículo de hoy y cada palabra en la que me detuve fue a mi cuaderno. ¿Deberíamos intentar una revisión grupal mañana?",
+          "term": "consistencia"
         }
       ],
       "like": "Como",
@@ -596,37 +684,31 @@ export const es = {
     },
     "conversations": [
       {
-        "initials": "S",
         "name": "Salwa Abdelrahman",
         "time": "14:40",
         "preview": "El enlace del club de escucha que te envié."
       },
       {
-        "initials": "Y",
         "preview": "Mecanografía...",
         "time": "14:36",
         "name": "Youssef Kamel"
       },
       {
-        "initials": "METRO",
         "name": "Comunidad de lectura diaria",
         "time": "13:58",
         "preview": "Mariam: ¿empezamos a las 9 de la noche?"
       },
       {
-        "initials": "norte",
         "name": "Nourhan Saeed",
         "time": "Ayer",
         "preview": "Gracias por la nota, arreglé la pronunciación."
       },
       {
-        "initials": "k",
         "time": "Ayer",
         "preview": "Estoy listo para el desafío de mañana.",
         "name": "Karim Fouad"
       },
       {
-        "initials": "METRO",
         "time": "Jueves",
         "name": "Mariam Elgendy",
         "preview": "Ese artículo fue realmente útil."
@@ -635,7 +717,6 @@ export const es = {
     "search": "Buscar conversaciones...",
     "note": "Mensajes privados solo entre dos personas.",
     "thread": {
-      "initials": "S",
       "name": "Salwa Abdelrahman",
       "menu": "Opciones de conversación",
       "pinned": "Fijado",
@@ -668,31 +749,26 @@ export const es = {
       "messages": [
         {
           "name": "Salwa Abdelrahman",
-          "initials": "S",
           "time": "14:28",
           "text": "¿Cómo recuerdas las palabras nuevas después de terminar una lección?"
         },
         {
           "name": "Tú",
-          "initials": "Y",
           "text": "Escribo una oración con cada palabra y luego la escucho con mi propia voz. Hace una gran diferencia.",
           "time": "14:31"
         },
         {
-          "initials": "S",
           "name": "Salwa Abdelrahman",
           "time": "14:33",
           "text": "Buena idea, lo probaré a partir de hoy."
         },
         {
-          "initials": "S",
           "name": "Salwa Abdelrahman",
           "time": "14:40",
           "text": "También tenéis el enlace del club de escucha, hay un taller de pronunciación todos los jueves."
         },
         {
           "name": "Tú",
-          "initials": "Y",
           "time": "14:41",
           "quote": {
             "name": "Salwa Abdelrahman",
@@ -773,7 +849,8 @@ export const es = {
       "actions": {
         "unblock": "Desatascar",
         "block": "Bloquear",
-        "export": "Exportar CSV"
+        "export": "Exportar CSV",
+        "password": "Restablecer la contraseña"
       },
       "sub": "Busque y filtre, bloquee y desbloquee, cambie el rol y la última actividad en cada cuenta.",
       "rows": [
@@ -829,7 +906,8 @@ export const es = {
       "roleChanged": "Rol cambiado",
       "unblocked": "Cuenta desbloqueada",
       "blocked": "Cuenta bloqueada",
-      "empty": "Ningún usuario coincide con la búsqueda."
+      "empty": "Ningún usuario coincide con la búsqueda.",
+      "passwordNote": "El restablecimiento de contraseña es un marcador de posición: necesita un buzón que funcione."
     },
     "exported": "Archivo descargado",
     "empty": "No hay filas coincidentes.",
@@ -838,7 +916,8 @@ export const es = {
       "tabs": {
         "lessons": "Lecciones",
         "stories": "Historias",
-        "games": "Juegos"
+        "games": "Juegos",
+        "words": "Palabras"
       },
       "statuses": {
         "published": "Publicado",
@@ -1330,16 +1409,13 @@ export const es = {
     "played": "Ha llegado tu turno, esperando al oponente.",
     "duels": [
       {
-        "state": "doblar",
         "name": "Tarek Mansour"
       },
       {
-        "state": "espera",
         "name": "Sami Abdelrahman"
       },
       {
-        "name": "Youssef Kamel",
-        "state": "espera"
+        "name": "Youssef Kamel"
       }
     ],
     "states": {
@@ -1494,7 +1570,20 @@ export const es = {
       "title": "Tus próximas lecciones"
     },
     "reviewNote": "La revisión en sí se encuentra en la pantalla de entrenamiento.",
-    "speakFail": "Este navegador no puede reproducir la pronunciación."
+    "speakFail": "Este navegador no puede reproducir la pronunciación.",
+    "word": {
+      "kicker": "PALABRA DEL DÍA",
+      "save": "guarda la palabra",
+      "saved": "Guardado",
+      "listen": "Escúchalo",
+      "more": "Más ejemplos",
+      "less": "Menos",
+      "examples": [
+        "Los bienes raíces aquí son una ganga en comparación con la capital.",
+        "Negoció durante diez minutos y bajó el precio."
+      ],
+      "quote": "\"Conseguí esta chaqueta a precio de ganga\". — Conseguí esta chaqueta a muy buen precio."
+    }
   },
   "profile": {
     "title": "mi perfil",
@@ -1531,12 +1620,16 @@ export const es = {
       {
         "name": "Mostafa Elgohary",
         "body": "Terminé 15 minutos de escucha hoy sin traducción. La palabra cita era mucho más fácil dentro de una oración completa.",
-        "time": "Hace 3 horas · público"
+        "time": "Hace 3 horas · público",
+        "wordLabel": "cita",
+        "wordsChip": "Palabras en la publicación"
       },
       {
         "name": "Mostafa Elgohary",
         "time": "Ayer · en el grupo de lectura",
-        "body": "El primer artículo completo que leí sin diccionario. Lo que marcó la diferencia fue que las palabras estaban en un contexto claro."
+        "body": "El primer artículo completo que leí sin diccionario. Lo que marcó la diferencia fue que las palabras estaban en un contexto claro.",
+        "wordLabel": "contexto",
+        "wordsChip": "Palabras en la publicación"
       }
     ],
     "bio": "Aprendo inglés todos los días y comparto lo que aprendo. Me preocupo por el diseño y las comunidades, y me gusta un desafío de vocabulario antes de dormir.",
@@ -1741,7 +1834,8 @@ export const es = {
           "me": "solo yo"
         },
         "profile": {
-          "title": "¿Quién ve tu perfil?"
+          "title": "¿Quién ve tu perfil?",
+          "sub": "controla tu perfil y tus estadísticas"
         },
         "posts": {
           "title": "¿Quién ve tus publicaciones?",
@@ -1750,17 +1844,32 @@ export const es = {
       },
       "sound": {
         "effects": {
-          "title": "sonidos de la aplicación"
+          "title": "sonidos de la aplicación",
+          "sub": "tonos de respuesta correctos e incorrectos"
         },
         "haptics": {
-          "title": "Vibración"
+          "title": "Vibración",
+          "sub": "un ligero toque en los botones principales"
         }
       },
       "saved": "Guardado",
       "signout": "desconectar",
       "signoutTitle": "¿Desconectar?",
       "signoutConfirm": "desconectar",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "password": {
+        "title": "Contraseña",
+        "modalTitle": "Cambiar la contraseña",
+        "sub": "Último cambio hace 3 meses",
+        "next": "Nueva contraseña",
+        "current": "Contraseña actual",
+        "confirm": "Confirmar nueva contraseña",
+        "save": "Ahorrar",
+        "short": "Al menos 8 caracteres",
+        "done": "Contraseña actualizada",
+        "bad": "Las dos contraseñas no coinciden"
+      },
+      "signoutBody": "Regresará a la página de inicio de sesión y podrá iniciar sesión nuevamente con los mismos detalles."
     }
   },
   "notifications": {
@@ -1770,6 +1879,119 @@ export const es = {
     "tabs": {
       "activity": "Actividad",
       "prefs": "Preferencias"
+    },
+    "markedAll": "Todas las notificaciones marcadas como leídas",
+    "markedOne": "Notificación marcada como leída",
+    "items": [
+      {
+        "name": "Salwa Abdel Rahman",
+        "text": "comentó en tu publicación",
+        "time": "hace 12 minutos",
+        "sub": "tu publicación sobre cómo aprender palabras a partir del contexto"
+      },
+      {
+        "name": "Youssef Kamel",
+        "text": "comencé a seguirte",
+        "time": "hace una hora"
+      },
+      {
+        "name": "Comunidad de lectura",
+        "text": "te menciono en una publicacion",
+        "time": "hace dos horas"
+      },
+      {
+        "sub": "misma publicación",
+        "name": "Karim Fathy",
+        "time": "ayer",
+        "text": "respondió a tu comentario"
+      },
+      {
+        "name": "racha de dias",
+        "text": "pierdes tu racha si no terminas la lección de hoy",
+        "time": "ayer"
+      },
+      {
+        "text": "Taller de pronunciación el jueves a las 20 h.",
+        "name": "Anuncio",
+        "time": "hace dos dias"
+      }
+    ],
+    "quiet": {
+      "title": "Horas tranquilas",
+      "sub": "Las notificaciones permanecen silenciosas y no vibran durante estas horas, y se reanudan una vez finalizadas.",
+      "from": "De",
+      "on": "En",
+      "off": "Apagado",
+      "onToast": "Las horas de silencio están activadas",
+      "offToast": "Las horas de silencio están apagadas"
+    },
+    "reminder": {
+      "title": "Recordatorio de estudio",
+      "sub": "Elija la hora a la que desea recibir el recordatorio de la lección, una vez al día.",
+      "saved": "Tiempo de recordatorio guardado"
     }
+  },
+  "lesson": {
+    "title": "Tu camino de aprendizaje",
+    "hero": {
+      "unit": "Unidad 3 · Ir de compras y comprar",
+      "sub": "La lección de hoy dura 15 minutos sobre compras y compras, y tiene 18 palabras para revisar.",
+      "step": "Lección 6 de 12",
+      "review": "Repaso 18 palabras",
+      "resume": "continuar la lección",
+      "kicker": "CONTINÚA DONDE LO DEJASTE"
+    },
+    "levelsTitle": "Niveles",
+    "levels": [
+      {
+        "note": "Completo",
+        "name": "Base"
+      },
+      {
+        "name": "Nivel A1",
+        "note": "Completo"
+      },
+      {
+        "note": "6 de 12 unidades",
+        "name": "Nivel A2"
+      },
+      {
+        "note": "bloqueado",
+        "name": "Nivel B1"
+      },
+      {
+        "note": "bloqueado",
+        "name": "Nivel B2"
+      }
+    ],
+    "units": [
+      {
+        "name": "Unidad 1",
+        "sub": "Presentaciones y saludos · 12 lecciones · prueba unitaria",
+        "label": "Completo"
+      },
+      {
+        "label": "Completo",
+        "name": "Unidad 2",
+        "sub": "La vida cotidiana · 12 lecciones · prueba unitaria"
+      },
+      {
+        "label": "En curso",
+        "name": "Unidad 3",
+        "sub": "Compras y compras · 6 de 12 lecciones"
+      },
+      {
+        "label": "bloqueado",
+        "name": "Unidad 4",
+        "sub": "Viajes y transporte · 12 lecciones · test unitario"
+      }
+    ],
+    "unitsTitle": "Unidades",
+    "stepsTitle": "Pasos de la lección",
+    "stepWord": "Lección",
+    "stepDone": "Hecho",
+    "stepNow": "Ahora",
+    "stepNext": "Próximo",
+    "lockedNote": "Esta unidad se abre después de la prueba unitaria anterior."
   }
 };

@@ -2,6 +2,28 @@
 // and the runtime merges the file over English so nothing renders empty.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
+const { en } = await import('/tmp/en.mjs');
+const leaves = new Map();
+const walk = (node, path) => {
+  if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`));
+  if (node && typeof node === 'object') {
+    for (const [k, v] of Object.entries(node)) walk(v, path ? `${path}.${k}` : k);
+    return;
+  }
+  leaves.set(path, node);
+};
+walk(en, '');
+
+const DATA_PATH = /\.(id|to|href|src|icon|image|img|value|likes|comments|shares|n|w|code|initials|state)$/i;
+const TEXT_PATH = /\.(word|gloss|phonetic|translation|meaning)$/i;
+const translatable = (path, value) => {
+  if (typeof value !== 'string' || value.trim() === '') return false;
+  if (/^[\s\d\p{P}\p{S}]+$/u.test(value)) return false;
+  if (/^[/#]/.test(value) || /^https?:/i.test(value)) return false;
+  if (/^LUXA/.test(value) || value === 'LEARN · CONNECT · GROW') return false;
+  return !DATA_PATH.test(path) && !TEXT_PATH.test(path);
+};
+
 const langs = process.argv.slice(2);
 const HEAD = {
   fr: 'Français', es: 'Español', de: 'Deutsch', tr: 'Türkçe', ru: 'Русский', zh: '中文',
@@ -31,7 +53,8 @@ for (const lang of langs) {
     console.log(`${lang}: no cache`);
     continue;
   }
-  const cache = JSON.parse(readFileSync(file, 'utf8'));
+  const raw = JSON.parse(readFileSync(file, 'utf8'));
+  const cache = Object.fromEntries(Object.entries(raw).filter(([path]) => translatable(path, leaves.get(path))));
   const tree = {};
   for (const [path, value] of Object.entries(cache)) setPath(tree, path, value);
   const body = JSON.stringify(tree, null, 2);

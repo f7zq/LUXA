@@ -167,7 +167,6 @@ export const fr = {
     },
     "posts": [
       {
-        "initials": "SA",
         "meta": "il y a 2 heures · Communauté de lecture",
         "chips": [
           {
@@ -188,7 +187,6 @@ export const fr = {
         "body": "Ma première semaine de défi de lecture est terminée ✦ Je lis un article complet sans ouvrir une seule fois le traducteur."
       },
       {
-        "initials": "Yukon",
         "poll": [
           {
             "label": "cependant"
@@ -210,7 +208,15 @@ export const fr = {
     ],
     "sortLabel": "Trier les messages",
     "copyLink": "Copier le lien pour publier",
-    "postsLabel": "Mots dans ce post"
+    "postsLabel": "Mots dans ce post",
+    "word": {
+      "kicker": "Mot du jour · de la leçon de mots de liaison",
+      "stop": "Arrêt",
+      "play": "Écoutez le mot",
+      "term": "rassembler",
+      "foot": "Type de mot · voir un exemple",
+      "cta": "Ouvrir la leçon"
+    }
   },
   "pending": {
     "title": "En cours",
@@ -235,7 +241,11 @@ export const fr = {
       "emailPlaceholder": "nom@exemple.com",
       "noAccount": "Pas encore de compte ?",
       "notice": "Il s'agit uniquement d'un aperçu de l'interface utilisateur. Aucun serveur n'est connecté, donc la connexion ne fait rien.",
-      "errEmail": "Entrez une adresse e-mail valide."
+      "errEmail": "Entrez une adresse e-mail valide.",
+      "password": "Mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "errPassword": "Entrez votre mot de passe."
     },
     "register": {
       "title": "Créer un compte",
@@ -252,7 +262,9 @@ export const fr = {
       "strengthHint": "Au moins 12 caractères, et pas un mot courant ou un nom connu.",
       "privacyLabel": "et la politique de confidentialité",
       "usernamePlaceholder": "mostafa_eg",
-      "strengthLabel": "Force du mot de passe :"
+      "strengthLabel": "Force du mot de passe :",
+      "password": "Mot de passe",
+      "termsLabel": "Conditions d'utilisation"
     },
     "quote": "Un petit pas par jour, et dans un an vous vous retrouverez ailleurs.",
     "verify": {
@@ -294,7 +306,8 @@ export const fr = {
       "errMatch": "Les deux mots de passe ne correspondent pas.",
       "errShort": "Utilisez au moins 12 caractères.",
       "confirm": "Tapez à nouveau le mot de passe",
-      "sub": "Choisissez un nouveau mot de passe. Il sera utilisé partout."
+      "sub": "Choisissez un nouveau mot de passe. Il sera utilisé partout.",
+      "password": "Nouveau mot de passe"
     }
   },
   "prefs": {
@@ -309,6 +322,82 @@ export const fr = {
       "accept": "J'accepte les conditions",
       "ready": "Vous avez atteint la fin. Vous pouvez être d'accord maintenant.",
       "hint": "Faites défiler jusqu'à la fin des conditions pour activer le bouton d'accord."
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "updated": "Dernière mise à jour : décembre 2026",
+      "sections": [
+        {
+          "title": "Qu'est-ce que LUXA",
+          "body": [
+            null,
+            "Certaines fonctionnalités peuvent être expérimentales ou indisponibles dans votre pays ; nous le dirons lorsque cela s’applique."
+          ]
+        },
+        {
+          "title": "Votre compte",
+          "body": [
+            "Vous avez besoin d'un compte pour la plupart des fonctionnalités. Le nom et l'e-mail que vous enregistrez doivent être exacts et un compte par personne.",
+            "Vous êtes responsable de la sécurité de votre mot de passe et de tout ce qui est fait à partir de votre compte. Dites-nous immédiatement si vous remarquez une connexion que vous ne reconnaissez pas."
+          ]
+        },
+        {
+          "title": "Utilisation acceptable",
+          "body": [
+            "N'utilisez pas la plateforme pour abuser, menacer ou usurper l'identité de qui que ce soit, ni pour publier du contenu illégal, trompeur ou malveillant.",
+            "N'essayez pas de casser le service, de contourner ses limites techniques ou de collecter automatiquement les données des autres membres sans autorisation."
+          ]
+        },
+        {
+          "title": "Règles communautaires",
+          "body": [
+            null,
+            "Vous pouvez signaler tout contenu qui enfreint ces règles, et nous examinons les rapports et agissons en conséquence. Nous pouvons supprimer du contenu ou restreindre un compte lorsqu'une violation se répète."
+          ]
+        },
+        {
+          "body": [
+            "Votre contenu reste le vôtre. En le publiant, vous nous accordez une licence non exclusive pour l'afficher et le distribuer sur la plateforme tel que les membres le voient.",
+            "La conception de la plateforme, les leçons, le matériel et les marques appartiennent à LUXA ou à ses concédants de licence et ne peuvent être copiés ou revendus."
+          ],
+          "title": "Contenu et propriété"
+        },
+        {
+          "title": "Leçons et matériel",
+          "body": [
+            "Le matériel d’apprentissage est destiné à un usage personnel. Ils ne peuvent pas être republiés, vendus ou utilisés pour former un autre produit sans autorisation écrite.",
+            "Nous nous efforçons de maintenir l'exactitude du matériel, mais l'apprentissage est votre propre travail et nous ne promettons pas de résultat ou de niveau d'examen particulier."
+          ]
+        },
+        {
+          "body": [
+            "Les détails, le prix et la durée de tout abonnement apparaissent avant votre achat, et rien n'est facturé sans votre accord explicite.",
+            "Les paiements ne sont pas activés dans cette version de la plateforme. Tout prix ou fonctionnalité payante affiché est uniquement un aperçu de l’interface."
+          ],
+          "title": "Abonnements et paiements"
+        },
+        {
+          "title": "Mettre fin à votre compte",
+          "body": [
+            "Vous pouvez supprimer votre compte à tout moment depuis les paramètres de votre profil. La suppression arrête votre accès et supprime votre propre contenu.",
+            "Nous pouvons suspendre un compte qui ne respecte pas ces conditions, en vous expliquant pourquoi lorsque nous le pouvons."
+          ]
+        },
+        {
+          "title": "Modifications de ces termes",
+          "body": [
+            "Nous pouvons mettre à jour ces conditions à mesure que le service ou les règles changent. La mise à jour est publiée ici avec sa date, et nous vous dirons au sein de la plateforme si le changement est important.",
+            "Continuer à utiliser la plateforme après une mise à jour vaut acceptation de la version en vigueur."
+          ]
+        },
+        {
+          "title": "Contact",
+          "body": [
+            "Pour toute question concernant ces conditions, écrivez à support@luxa.example et nous vous répondrons dans les plus brefs délais."
+          ]
+        }
+      ],
+      "intro": "Bienvenue chez LUXA. Ces conditions couvrent votre utilisation de la plateforme : les cours, la communauté, les jeux et les messages. En utilisant la plateforme, vous les acceptez. Lisez-les à votre rythme et écrivez-nous si quelque chose nécessite des explications."
     }
   },
   "landing": {
@@ -364,7 +453,8 @@ export const fr = {
       "privacy": "Confidentialité",
       "pricing": "Tarifs",
       "contact": "Contact",
-      "rights": "© LUXA 2026"
+      "rights": "© LUXA 2026",
+      "terms": "Termes"
     },
     "band": {
       "title": "Votre place vous attend chez LUXA.",
@@ -484,9 +574,9 @@ export const fr = {
       "ignore": "Ignorer le rapport"
     },
     "eyebrow": "ADMINISTRATEUR · MODÉRATION",
+    "empty": "Aucun rapport dans ce filtre.",
     "items": [
       {
-        "state": "ouvrir",
         "tag": "Abus",
         "body": "Le message nomme et attaque un étudiant.",
         "place": "Club de lecture",
@@ -494,7 +584,6 @@ export const fr = {
         "time": "il y a 3 minutes"
       },
       {
-        "state": "revoir",
         "body": "Le commentaire cible un autre membre du même fil de discussion.",
         "time": "il y a 22 minutes",
         "title": "Commentaire signalé",
@@ -502,7 +591,6 @@ export const fr = {
         "tag": "Ciblage"
       },
       {
-        "state": "revoir",
         "tag": "Courrier indésirable",
         "place": "Messages",
         "body": "Le compte envoie des liens payants en privé.",
@@ -510,7 +598,6 @@ export const fr = {
         "time": "il y a 51 minutes"
       }
     ],
-    "empty": "Aucun rapport dans ce filtre.",
     "logged": "L'historique n'est que dans la maquette approuvée.",
     "hidden": "Contenu masqué",
     "ignored": "Rapport ignoré"
@@ -569,7 +656,8 @@ export const fr = {
           "text": "J'ai gardé cinq notes de l'article d'aujourd'hui, et chaque mot auquel je me suis arrêté est entré dans mon cahier. Devons-nous tenter une révision de groupe demain ?",
           "place": "au club de lecture",
           "time": "il y a 35 minutes",
-          "name": "Mariam Elgendy"
+          "name": "Mariam Elgendy",
+          "term": "cohérence"
         }
       ]
     },
@@ -596,37 +684,31 @@ export const fr = {
     },
     "conversations": [
       {
-        "initials": "S",
         "preview": "Le lien du club d'écoute que je t'ai envoyé",
         "time": "14h40",
         "name": "Salwa Abdelrahman"
       },
       {
-        "initials": "Oui",
         "preview": "Dactylographie...",
         "time": "14h36",
         "name": "Youssef Kamel"
       },
       {
-        "initials": "M",
         "name": "Communauté de lecture quotidienne",
         "preview": "Mariam : on commence à 9 heures ce soir ?",
         "time": "13h58"
       },
       {
-        "initials": "N",
         "time": "Hier",
         "preview": "Merci pour la note, j'ai corrigé la prononciation",
         "name": "Nourhan Saeed"
       },
       {
-        "initials": "K",
         "time": "Hier",
         "preview": "Je suis prêt pour le défi de demain",
         "name": "Karim Fouad"
       },
       {
-        "initials": "M",
         "name": "Mariam Elgendy",
         "time": "Jeudi",
         "preview": "Cet article était vraiment utile"
@@ -635,7 +717,6 @@ export const fr = {
     "note": "Messages privés entre deux personnes uniquement.",
     "search": "Rechercher des conversations...",
     "thread": {
-      "initials": "S",
       "name": "Salwa Abdelrahman",
       "pinned": "Épinglé",
       "back": "Dos",
@@ -660,31 +741,26 @@ export const fr = {
       "messages": [
         {
           "name": "Salwa Abdelrahman",
-          "initials": "S",
           "time": "14h28",
           "text": "Comment mémorisez-vous les nouveaux mots après avoir terminé une leçon ?"
         },
         {
-          "initials": "Oui",
           "name": "Toi",
           "time": "14h31",
           "text": "J'écris une phrase avec chaque mot, puis je l'écoute avec ma propre voix. Cela fait une grande différence."
         },
         {
           "name": "Salwa Abdelrahman",
-          "initials": "S",
           "text": "Bonne idée, je vais l'essayer à partir d'aujourd'hui.",
           "time": "14h33"
         },
         {
           "name": "Salwa Abdelrahman",
-          "initials": "S",
           "time": "14h40",
           "text": "Vous avez aussi le lien du club d'écoute, il y a un atelier de prononciation tous les jeudis."
         },
         {
           "name": "Toi",
-          "initials": "Oui",
           "quote": {
             "name": "Salwa Abdelrahman",
             "text": "Vous avez aussi le lien du club d'écoute, il y a un atelier de prononciation tous les jeudis."
@@ -772,7 +848,8 @@ export const fr = {
       "actions": {
         "block": "Bloc",
         "unblock": "Débloquer",
-        "export": "Exporter au format CSV"
+        "export": "Exporter au format CSV",
+        "password": "Réinitialiser le mot de passe"
       },
       "sub": "Recherchez et filtrez, bloquez et débloquez, modifiez le rôle et la dernière activité sur chaque compte.",
       "rows": [
@@ -828,7 +905,8 @@ export const fr = {
       "unblocked": "Compte débloqué",
       "roleChanged": "Rôle modifié",
       "blocked": "Compte bloqué",
-      "empty": "Aucun utilisateur ne correspond à la recherche."
+      "empty": "Aucun utilisateur ne correspond à la recherche.",
+      "passwordNote": "La réinitialisation du mot de passe est un espace réservé : elle nécessite une boîte aux lettres fonctionnelle."
     },
     "empty": "Aucune ligne correspondante.",
     "exported": "Fichier téléchargé",
@@ -837,7 +915,8 @@ export const fr = {
       "tabs": {
         "games": "Jeux",
         "stories": "Histoires",
-        "lessons": "Leçons"
+        "lessons": "Leçons",
+        "words": "Mots"
       },
       "statuses": {
         "draft": "Brouillon",
@@ -1330,16 +1409,13 @@ export const fr = {
     "played": "Votre tour est venu, vous attendez l'adversaire",
     "duels": [
       {
-        "state": "tourner",
         "name": "Tarek Mansour"
       },
       {
-        "state": "en attendant",
         "name": "Sami Abdelrahman"
       },
       {
-        "name": "Youssef Kamel",
-        "state": "en attendant"
+        "name": "Youssef Kamel"
       }
     ],
     "board": [
@@ -1494,7 +1570,20 @@ export const fr = {
       "title": "Vos prochains cours"
     },
     "speakFail": "Ce navigateur ne peut pas lire la prononciation.",
-    "reviewNote": "L'examen lui-même réside dans l'écran de formation."
+    "reviewNote": "L'examen lui-même réside dans l'écran de formation.",
+    "word": {
+      "kicker": "MOT DU JOUR",
+      "quote": "\"J'ai eu cette veste à un prix avantageux.\" — J'ai acheté cette veste à un très bon prix.",
+      "save": "Sauvez le mot",
+      "saved": "Enregistré",
+      "examples": [
+        "L'immobilier ici est une bonne affaire par rapport à la capitale.",
+        "Elle a négocié pendant dix minutes et a fait baisser le prix."
+      ],
+      "listen": "Écoutez-le",
+      "more": "Plus d'exemples",
+      "less": "Moins"
+    }
   },
   "profile": {
     "title": "Mon profil",
@@ -1531,12 +1620,16 @@ export const fr = {
       {
         "name": "Mostafa Elgohary",
         "body": "J'ai terminé 15 minutes d'écoute aujourd'hui sans traduction. Le mot rendez-vous était beaucoup plus simple dans une phrase complète.",
-        "time": "il y a 3 heures · public"
+        "time": "il y a 3 heures · public",
+        "wordsChip": "Mots dans le message",
+        "wordLabel": "rendez-vous"
       },
       {
         "name": "Mostafa Elgohary",
         "body": "Le premier article complet que j'ai lu sans dictionnaire. Ce qui faisait la différence, c’était que les mots s’inscrivaient dans un contexte clair.",
-        "time": "Hier · dans le groupe de lecture"
+        "time": "Hier · dans le groupe de lecture",
+        "wordLabel": "contexte",
+        "wordsChip": "Mots dans le message"
       }
     ],
     "bio": "J'apprends l'anglais tous les jours et partage ce que j'apprends. Je me soucie du design et des communautés, et j'aime les défis de vocabulaire avant de dormir.",
@@ -1764,7 +1857,19 @@ export const fr = {
       "signoutConfirm": "se déconnecter",
       "signoutTitle": "Se déconnecter?",
       "cancel": "Annuler",
-      "signoutBody": "Vous revenez à la page de connexion et pouvez vous reconnecter avec les mêmes informations."
+      "signoutBody": "Vous revenez à la page de connexion et pouvez vous reconnecter avec les mêmes informations.",
+      "password": {
+        "title": "Mot de passe",
+        "sub": "Dernière modification il y a 3 mois",
+        "modalTitle": "Changer le mot de passe",
+        "current": "Mot de passe actuel",
+        "confirm": "Confirmer le nouveau mot de passe",
+        "save": "Sauvegarder",
+        "short": "Au moins 8 caractères",
+        "bad": "Les deux mots de passe ne correspondent pas",
+        "done": "Mot de passe mis à jour",
+        "next": "Nouveau mot de passe"
+      }
     }
   },
   "notifications": {
@@ -1779,25 +1884,21 @@ export const fr = {
     "items": [
       {
         "time": "il y a 12 minutes",
-        "initials": "S",
         "sub": "votre article sur l'apprentissage des mots à partir du contexte",
         "text": "j'ai commenté ton message",
         "name": "Salwa Abdel Rahman"
       },
       {
-        "initials": "Oui",
         "name": "Youssef Kamel",
         "text": "j'ai commencé à te suivre",
         "time": "il y a une heure"
       },
       {
-        "initials": "R.",
         "time": "il y a deux heures",
         "name": "Communauté de lecture",
         "text": "je t'ai mentionné dans un post"
       },
       {
-        "initials": "K",
         "time": "hier",
         "name": "Karim Fathy",
         "text": "répondu à votre commentaire",
@@ -1866,25 +1967,21 @@ export const fr = {
     "unitsTitle": "Unités",
     "units": [
       {
-        "state": "fait",
         "label": "Complet",
         "name": "Unité 1",
         "sub": "Présentations et salutations · 12 leçons · test unitaire"
       },
       {
-        "state": "fait",
         "label": "Complet",
         "sub": "Vie quotidienne · 12 leçons · test unitaire",
         "name": "Unité 2"
       },
       {
-        "state": "maintenant",
         "label": "En cours",
         "sub": "Faire du shopping et acheter · 6 leçons sur 12",
         "name": "Unité 3"
       },
       {
-        "state": "fermé",
         "label": "Fermé",
         "sub": "Voyages et transports · 12 leçons · test unitaire",
         "name": "Unité 4"
@@ -1894,6 +1991,7 @@ export const fr = {
     "stepDone": "Fait",
     "stepNow": "Maintenant",
     "stepNext": "Suivant",
-    "lockedNote": "Cette unité s'ouvre après le test unitaire précédent."
+    "lockedNote": "Cette unité s'ouvre après le test unitaire précédent.",
+    "stepWord": "Leçon"
   }
 };

@@ -28,14 +28,14 @@ const keep = (s) =>
   typeof s !== 'string' ||
   s.trim() === '' ||
   /^[\s\d\p{P}\p{S}]+$/u.test(s) ||
-  s === 'LUXA' ||
+  /^LUXA/.test(s) ||
   s === 'LEARN · CONNECT · GROW';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function translate(text) {
   const url =
-    'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' +
+    'https://clients5.google.com/translate_a/single?client=dict-chrome-ex&sl=en&tl=' +
     apiLang +
     '&dt=t&q=' +
     encodeURIComponent(text);

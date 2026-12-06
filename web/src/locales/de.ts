@@ -165,9 +165,10 @@ export const de = {
       "like": "mag",
       "writeComment": "Schreibe einen Kommentar…"
     },
+    "postsLabel": "Wörter in diesem Beitrag",
+    "copyLink": "Link zum Beitrag kopieren",
     "posts": [
       {
-        "initials": "SA",
         "handle": "@salma.r",
         "name": "Salma Abdelrahman",
         "chips": [
@@ -188,7 +189,6 @@ export const de = {
         "bodyStrong": "Der Unterschied besteht darin, ein Wort aus seinem Kontext zu lernen, nicht allein."
       },
       {
-        "initials": "YK",
         "poll": [
           {
             "label": "obwohl"
@@ -208,9 +208,15 @@ export const de = {
         "body": "Welches englische Wort bringt Sie am meisten aus der Fassung, wenn Sie es laut aussprechen?"
       }
     ],
-    "postsLabel": "Wörter in diesem Beitrag",
-    "copyLink": "Link zum Beitrag kopieren",
-    "sortLabel": "Beiträge sortieren"
+    "sortLabel": "Beiträge sortieren",
+    "word": {
+      "kicker": "Wort des Tages · aus der Lektion „Verknüpfungswörter“.",
+      "play": "Höre das Wort",
+      "stop": "Stoppen",
+      "term": "versammeln",
+      "foot": "Worttyp · siehe Beispiel",
+      "cta": "Öffnen Sie die Lektion"
+    }
   },
   "mockupBoard": {
     "title": "Bildschirmbrett",
@@ -241,7 +247,11 @@ export const de = {
       "create": "Erstellen Sie eins",
       "emailPlaceholder": "name@example.com",
       "notice": "Dies ist nur eine UI-Vorschau. Es ist kein Server verbunden, daher führt die Anmeldung zu nichts.",
-      "sub": "Machen Sie dort weiter, wo Sie aufgehört haben – Ihre Lektionen und Communities warten auf Sie."
+      "sub": "Machen Sie dort weiter, wo Sie aufgehört haben – Ihre Lektionen und Communities warten auf Sie.",
+      "showPassword": "Passwort anzeigen",
+      "errPassword": "Geben Sie Ihr Passwort ein.",
+      "hidePassword": "Passwort verbergen",
+      "password": "Passwort"
     },
     "quote": "Ein kleiner Schritt am Tag und in einem Jahr finden Sie sich woanders wieder.",
     "register": {
@@ -259,7 +269,9 @@ export const de = {
       "privacyLabel": "und die Datenschutzerklärung",
       "strengthLabel": "Passwortstärke:",
       "strengthHint": "Mindestens 12 Zeichen und kein gebräuchliches Wort oder bekannter Name.",
-      "consentAria": "Stimmen Sie den Nutzungsbedingungen und der Datenschutzerklärung zu"
+      "consentAria": "Stimmen Sie den Nutzungsbedingungen und der Datenschutzerklärung zu",
+      "password": "Passwort",
+      "termsLabel": "Nutzungsbedingungen"
     },
     "verify": {
       "resendIn": "Sie können es erneut einsenden",
@@ -300,7 +312,8 @@ export const de = {
       "title": "Neues Passwort",
       "sub": "Wählen Sie ein neues Passwort. Es wird überall verwendet.",
       "errMatch": "Die beiden Passwörter stimmen nicht überein.",
-      "errShort": "Verwenden Sie mindestens 12 Zeichen."
+      "errShort": "Verwenden Sie mindestens 12 Zeichen.",
+      "password": "Neues Passwort"
     }
   },
   "legal": {
@@ -309,6 +322,82 @@ export const de = {
       "acceptedOn": "Ihre Vereinbarung wurde am auf diesem Gerät aufgezeichnet",
       "accept": "Ich stimme den Bedingungen zu",
       "ready": "Du bist am Ende angekommen. Sie können jetzt zustimmen."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "updated": "Letzte Aktualisierung: Dezember 2026",
+      "sections": [
+        {
+          "body": [
+            null,
+            "Einige Funktionen sind in Ihrem Land möglicherweise experimentell oder nicht verfügbar. wir werden es sagen, wenn das zutrifft."
+          ],
+          "title": "Was LUXA ist"
+        },
+        {
+          "title": "Ihr Konto",
+          "body": [
+            "Für die meisten Funktionen benötigen Sie ein Konto. Der Name und die E-Mail-Adresse, die Sie registrieren, müssen korrekt sein und es gilt ein Konto pro Person.",
+            "Sie sind dafür verantwortlich, Ihr Passwort sicher aufzubewahren und für alles, was Sie über Ihr Konto tun. Informieren Sie uns umgehend, wenn Ihnen ein Login auffällt, das Sie nicht kennen."
+          ]
+        },
+        {
+          "body": [
+            "Nutzen Sie die Plattform nicht, um jemanden zu missbrauchen, zu bedrohen oder sich als jemand auszugeben oder um rechtswidrige, irreführende oder böswillige Inhalte zu veröffentlichen.",
+            "Versuchen Sie nicht, den Dienst zu unterbrechen, seine technischen Grenzen zu umgehen oder ohne Erlaubnis automatisch die Daten anderer Mitglieder zu sammeln."
+          ],
+          "title": "Akzeptable Verwendung"
+        },
+        {
+          "title": "Gemeinschaftsregeln",
+          "body": [
+            null,
+            "Sie können Inhalte melden, die gegen diese Regeln verstoßen. Wir prüfen die Meldungen und reagieren entsprechend. Wir können Inhalte entfernen oder ein Konto einschränken, wenn sich ein Verstoß wiederholt."
+          ]
+        },
+        {
+          "body": [
+            "Ihre Inhalte bleiben Ihnen. Indem Sie es veröffentlichen, erteilen Sie uns eine nicht exklusive Lizenz, es innerhalb der Plattform zu zeigen und zu verbreiten, wenn Mitglieder es sehen.",
+            "Das Plattformdesign, die Lektionen, Materialien und Marken sind Eigentum von LUXA oder seinen Lizenzgebern und dürfen nicht kopiert oder weiterverkauft werden."
+          ],
+          "title": "Inhalt und Eigentum"
+        },
+        {
+          "body": [
+            "Lernmaterialien sind für den persönlichen Gebrauch bestimmt. Sie dürfen ohne schriftliche Genehmigung nicht erneut veröffentlicht, verkauft oder zur Schulung eines anderen Produkts verwendet werden.",
+            "Wir bemühen uns, den Stoff korrekt zu halten, aber Lernen ist Ihre eigene Arbeit und wir versprechen kein bestimmtes Prüfungsergebnis oder Niveau."
+          ],
+          "title": "Unterricht und Materialien"
+        },
+        {
+          "title": "Abonnements und Zahlungen",
+          "body": [
+            "Die Einzelheiten, der Preis und die Dauer eines Abonnements werden vor dem Kauf angezeigt. Ohne Ihre ausdrückliche Zustimmung wird nichts berechnet.",
+            "Zahlungen sind in dieser Version der Plattform nicht aktiviert. Bei allen angezeigten Preisen oder kostenpflichtigen Funktionen handelt es sich lediglich um eine Vorschau der Benutzeroberfläche."
+          ]
+        },
+        {
+          "title": "Kündigung Ihres Kontos",
+          "body": [
+            "Sie können Ihr Konto jederzeit in Ihren Profileinstellungen löschen. Durch das Löschen wird Ihr Zugriff gesperrt und Ihre eigenen Inhalte werden entfernt.",
+            "Wir können ein Konto sperren, das gegen diese Bedingungen verstößt, und teilen Ihnen nach Möglichkeit die Gründe dafür mit."
+          ]
+        },
+        {
+          "body": [
+            "Wir können diese Bedingungen aktualisieren, wenn sich der Service oder die Regeln ändern. Das Update wird hier mit Datum veröffentlicht und wir informieren Sie innerhalb der Plattform, wenn die Änderung erheblich ist.",
+            "Wenn Sie die Plattform nach einem Update weiterhin nutzen, akzeptieren Sie die jeweils gültige Version."
+          ],
+          "title": "Änderungen dieser Bedingungen"
+        },
+        {
+          "title": "Kontakt",
+          "body": [
+            "Bei Fragen zu diesen Bedingungen schreiben Sie an support@luxa.example und wir werden so schnell wie möglich antworten."
+          ]
+        }
+      ],
+      "intro": "Willkommen bei LUXA. Diese Bedingungen decken Ihre Nutzung der Plattform ab: die Lektionen, die Community, die Spiele und die Nachrichten. Durch die Nutzung der Plattform stimmen Sie diesen zu. Lesen Sie sie in Ihrem eigenen Tempo und schreiben Sie uns, wenn etwas erklärt werden muss."
     }
   },
   "landing": {
@@ -369,7 +458,8 @@ export const de = {
       "privacy": "Privatsphäre",
       "pricing": "Preise",
       "contact": "Kontakt",
-      "rights": "© LUXA 2026"
+      "rights": "© LUXA 2026",
+      "terms": "Bedingungen"
     }
   },
   "admin": {
@@ -487,7 +577,6 @@ export const de = {
     "empty": "Keine Berichte in diesem Filter.",
     "items": [
       {
-        "state": "offen",
         "tag": "Missbrauch",
         "time": "Vor 3 Minuten",
         "body": "Der Beitrag nennt einen Studenten und greift ihn an.",
@@ -495,7 +584,6 @@ export const de = {
         "title": "Beitrag gemeldet"
       },
       {
-        "state": "Rezension",
         "tag": "Targeting",
         "place": "Lerngemeinschaft",
         "title": "Kommentar gemeldet",
@@ -503,7 +591,6 @@ export const de = {
         "time": "Vor 22 Minuten"
       },
       {
-        "state": "Rezension",
         "tag": "Spam",
         "time": "Vor 51 Minuten",
         "place": "Nachrichten",
@@ -564,7 +651,8 @@ export const de = {
           "time": "Vor 35 Minuten",
           "name": "Mariam Elgendy",
           "place": "im Leseclub",
-          "text": "Ich habe mir fünf Notizen zum heutigen Artikel gemacht und jedes Wort, bei dem ich stehen blieb, landete in meinem Notizbuch. Sollten wir morgen eine Gruppenbesprechung versuchen?"
+          "text": "Ich habe mir fünf Notizen zum heutigen Artikel gemacht und jedes Wort, bei dem ich stehen blieb, landete in meinem Notizbuch. Sollten wir morgen eine Gruppenbesprechung versuchen?",
+          "term": "Konsistenz"
         }
       ],
       "copied": "Link kopiert",
@@ -595,37 +683,31 @@ export const de = {
     },
     "conversations": [
       {
-        "initials": "S",
         "time": "14:40 Uhr",
         "name": "Salwa Abdelrahman",
         "preview": "Den Link zum Hörclub, den ich dir geschickt habe"
       },
       {
-        "initials": "Y",
         "preview": "Tippen...",
         "name": "Youssef Kamel",
         "time": "14:36 ​​Uhr"
       },
       {
-        "initials": "M",
         "name": "Tägliche Lesegemeinschaft",
         "time": "13:58 Uhr",
         "preview": "Mariam: Sollen wir heute Abend um 9 Uhr anfangen?"
       },
       {
-        "initials": "N",
         "time": "Gestern",
         "name": "Nourhan Saeed",
         "preview": "Danke für den Hinweis, ich habe die Aussprache korrigiert"
       },
       {
-        "initials": "K",
         "name": "Karim Fouad",
         "time": "Gestern",
         "preview": "Ich bin bereit für die Herausforderung von morgen"
       },
       {
-        "initials": "M",
         "name": "Mariam Elgendy",
         "time": "Donnerstag",
         "preview": "Dieser Artikel war wirklich nützlich"
@@ -636,7 +718,6 @@ export const de = {
     "note": "Private Nachrichten nur zwischen zwei Personen.",
     "thread": {
       "name": "Salwa Abdelrahman",
-      "initials": "S",
       "pinned": "Angepinnt",
       "back": "Zurück",
       "today": "Heute",
@@ -665,30 +746,25 @@ export const de = {
       "messages": [
         {
           "name": "Salwa Abdelrahman",
-          "initials": "S",
           "time": "14:28 Uhr",
           "text": "Wie merken Sie sich die neuen Wörter, nachdem Sie eine Lektion beendet haben?"
         },
         {
-          "initials": "Y",
           "name": "Du",
           "time": "14:31 Uhr",
           "text": "Ich schreibe zu jedem Wort einen Satz und höre ihn dann mit meiner eigenen Stimme. Es macht einen großen Unterschied."
         },
         {
           "name": "Salwa Abdelrahman",
-          "initials": "S",
           "time": "14:33 Uhr",
           "text": "Gute Idee, ich werde es ab heute ausprobieren."
         },
         {
-          "initials": "S",
           "name": "Salwa Abdelrahman",
           "time": "14:40 Uhr",
           "text": "Sie haben auch den Link zum Hörclub, dort gibt es jeden Donnerstag einen Aussprache-Workshop."
         },
         {
-          "initials": "Y",
           "name": "Du",
           "quote": {
             "name": "Salwa Abdelrahman",
@@ -775,7 +851,8 @@ export const de = {
       "actions": {
         "export": "CSV exportieren",
         "unblock": "Entsperren",
-        "block": "Block"
+        "block": "Block",
+        "password": "Setzen Sie das Passwort zurück"
       },
       "sub": "Suchen und filtern, blockieren und entsperren, die Rolle und die letzte Aktivität für jedes Konto ändern.",
       "unblocked": "Konto entsperrt",
@@ -831,13 +908,15 @@ export const de = {
           "email": "ahmed@luxa.app"
         }
       ],
-      "empty": "Keine Benutzer stimmen mit der Suche überein."
+      "empty": "Keine Benutzer stimmen mit der Suche überein.",
+      "passwordNote": "Das Zurücksetzen des Passworts ist ein Platzhalter: Es benötigt ein funktionierendes Postfach."
     },
     "content": {
       "tabs": {
         "lessons": "Unterricht",
         "stories": "Geschichten",
-        "games": "Spiele"
+        "games": "Spiele",
+        "words": "Worte"
       },
       "statuses": {
         "all": "Alle",
@@ -1052,6 +1131,9 @@ export const de = {
         },
         {
           "label": "Moderatoren"
+        },
+        {
+          "label": "Gesperrte Konten"
         }
       ],
       "send": "Schicken",
@@ -1061,19 +1143,23 @@ export const de = {
       "recipients": "Empfänger",
       "bodyPh": "Benachrichtigungsstelle",
       "history": "Kürzlich gesendet",
-      "scheduleNote": "Eine Terminplanung ist hier nicht möglich."
+      "scheduleNote": "Eine Terminplanung ist hier nicht möglich.",
+      "schedule": "Zeitplan",
+      "titlePh": "Titel der Benachrichtigung"
     },
     "audit": {
       "title": "Audit-Protokoll",
       "cols": {
         "action": "Ändern",
-        "when": "Wann"
+        "when": "Wann",
+        "actor": "Schauspieler"
       },
       "empty": "Keine passenden Zeilen.",
       "seed": [
         {
           "action": "Eröffnete einen Beitragsbericht im Kairoer Club",
-          "when": "13:58 Uhr"
+          "when": "13:58 Uhr",
+          "actor": "Nour Hassan"
         },
         {
           "actor": "Mariam Elgendy",
@@ -1082,9 +1168,830 @@ export const de = {
         },
         {
           "actor": "Nour Hassan",
-          "action": "Bestätigt eine Überweisung von m.adel · 450 EGP"
+          "action": "Bestätigt eine Überweisung von m.adel · 450 EGP",
+          "when": "13:31 Uhr"
+        },
+        {
+          "actor": "System",
+          "action": "Automatische Sicherung",
+          "when": "3:00 Uhr"
+        },
+        {
+          "actor": "Mariam Elgendy",
+          "action": "Veröffentlichte die Präsens-Lektion",
+          "when": "Gestern"
+        }
+      ],
+      "searchPh": "Durchsuchen Sie das Protokoll",
+      "sub": "Wer hat was und wann in jedem Modul im Panel geändert?"
+    },
+    "roles": {
+      "sub": "Was jede Rolle im Panel tun kann.",
+      "save": "Berechtigungen speichern",
+      "saved": "Berechtigungen gespeichert",
+      "locked": "Behoben",
+      "names": {
+        "admin": "Admin",
+        "moderator": "Moderator",
+        "member": "Mitglied"
+      },
+      "perms": [
+        {
+          "label": "Benutzerverwaltung"
+        },
+        {
+          "label": "Content-Management"
+        },
+        {
+          "label": "Zahlungen"
+        },
+        {
+          "label": "Berichte"
+        },
+        {
+          "label": "Site-Einstellungen"
+        },
+        {
+          "label": "Audit-Protokoll"
+        }
+      ],
+      "title": "Berechtigungen und Rollen",
+      "note": "Die Administratorrolle ist festgelegt und kann nicht geändert werden."
+    },
+    "settings": {
+      "title": "Site-Einstellungen",
+      "fields": {
+        "site": "Site-Name",
+        "email": "Support-E-Mail",
+        "points": "Punkte pro Lektion",
+        "lang": "Standardsprache"
+      },
+      "langs": [
+        "Arabisch",
+        "Englisch"
+      ],
+      "toggles": {
+        "maintenance": "Wartungsmodus",
+        "registration": "Registrierung zulassen"
+      },
+      "sub": "Name, E-Mail, Standardsprache und Punkte.",
+      "defaults": {
+        "lang": "Arabisch",
+        "email": "support@luxa.app"
+      },
+      "saved": "Einstellungen gespeichert",
+      "maintenanceNote": "Im Wartungsmodus sehen Besucher eine Nachricht anstelle der Website.",
+      "save": "Einstellungen speichern"
+    },
+    "support": {
+      "title": "Support-Tickets",
+      "send": "Senden Sie die Antwort",
+      "filters": {
+        "closed": "Geschlossen",
+        "open": "Offen",
+        "replied": "Antwortete"
+      },
+      "rows": [
+        {
+          "user": "Mohamed Adel",
+          "priority": "Hoch",
+          "status": "offen",
+          "age": "Vor 12 Minuten",
+          "subject": "Meine Überweisung wird nicht in meinem Konto angezeigt"
+        },
+        {
+          "user": "Salwa Abdelrahman",
+          "priority": "Medium",
+          "status": "offen",
+          "age": "Vor 40 Minuten",
+          "subject": "Auf meinem iPhone lassen sich die Lektionen nicht öffnen"
+        },
+        {
+          "age": "Vor 2 Stunden",
+          "user": "Mariam Elgendy",
+          "priority": "Niedrig",
+          "subject": "Rechnungsanforderung für den Jahresplan",
+          "status": "antwortete"
+        },
+        {
+          "user": "Youssef Elsharif",
+          "priority": "Hoch",
+          "status": "geschlossen",
+          "age": "Gestern",
+          "subject": "Problem beim Anmelden"
+        }
+      ],
+      "replyPh": "Schreiben Sie die Antwort",
+      "sub": "Offene Tickets, Antworten und Abschluss.",
+      "empty": "Keine Tickets in diesem Filter.",
+      "close": "Schließen Sie das Ticket",
+      "closed": "Ticket geschlossen",
+      "replied": "Antwort gesendet"
+    },
+    "health": {
+      "statuses": {
+        "ok": "Gesund",
+        "warn": "Langsam"
+      },
+      "services": [
+        {
+          "name": "Frontend",
+          "status": "OK",
+          "latency": "120 ms"
+        },
+        {
+          "name": "Nachrichten",
+          "status": "OK",
+          "latency": "84 ms"
+        },
+        {
+          "name": "Zahlungen",
+          "status": "warnen",
+          "latency": "640 ms"
+        },
+        {
+          "status": "OK",
+          "name": "Suchen",
+          "latency": "210 ms"
+        }
+      ],
+      "sub": "Dienststatus, Speicher und das letzte Backup.",
+      "title": "Systemzustand und Backups",
+      "backups": {
+        "now": "Jetzt",
+        "title": "Backups",
+        "last": "Letzte Sicherung",
+        "auto": "Geplante automatische Backups sind hier nicht verfügbar.",
+        "done": "Backup erstellt",
+        "run": "Machen Sie jetzt ein Backup",
+        "lastValue": "Heute 3:00 Uhr"
+      },
+      "storage": {
+        "label": "Speicher genutzt",
+        "used": "42 GB",
+        "total": "100 GB"
+      }
+    }
+  },
+  "games": {
+    "eyebrow": "SPIELEN UND WETTBEWERBEN",
+    "level": {
+      "chip": "5 Tage",
+      "title": "Level 7 · aktiver Spieler",
+      "sub": "450 von 600 Punkten zum nächsten Level"
+    },
+    "daily": {
+      "title": "Heute: Wortrennen",
+      "kicker": "TÄGLICHE HERAUSFORDERUNG",
+      "start": "Start",
+      "close": "Schließen",
+      "meta": "10 Fragen · 3 Minuten · +50 Punkte",
+      "note": "Die Herausforderungsfragen selbst sind nicht Teil dieses Bildschirms."
+    },
+    "title": "Spiele und Herausforderungen",
+    "section": {
+      "games": "Lernspiele",
+      "duelsAll": "Alle anzeigen",
+      "all": "Alle anzeigen",
+      "less": "Weniger",
+      "last": "Zuletzt gespielt",
+      "best": "Bestes Ergebnis",
+      "count": "6 Spiele",
+      "duels": "Duelle im Gange",
+      "board": "Bestenliste · diese Woche",
+      "plays": "spielt",
+      "podium": "Top diese Woche"
+    },
+    "cards": [
+      {
+        "tag": "RECHTSCHREIBUNG",
+        "last": "Gestern",
+        "title": "Rechtschreib-Herausforderung",
+        "plays": "12 Stücke",
+        "sub": "Hören Sie das Wort und buchstabieren Sie es richtig"
+      },
+      {
+        "last": "Vor 2 Tagen",
+        "title": "Wortrennen",
+        "tag": "WORTRENNEN",
+        "sub": "Wählen Sie das Synonym aus, bevor die Zeit abläuft",
+        "plays": "9 Stücke"
+      },
+      {
+        "tag": "SATZ",
+        "last": "Vor 3 Tagen",
+        "title": "Ordnen Sie den Satz",
+        "plays": "7 Stücke",
+        "sub": "Bringen Sie die Wörter in die richtige Reihenfolge"
+      },
+      {
+        "plays": "15 Stücke",
+        "title": "Wort erraten",
+        "tag": "Wortraten",
+        "last": "Heute",
+        "sub": "Erraten Sie anhand der Definition in 6 Versuchen"
+      },
+      {
+        "last": "Vor 4 Tagen",
+        "sub": "Duelliere dich mit einem Spieler um die Wörter deiner Lektion",
+        "tag": "VOCAB-DUELL",
+        "title": "Vokabelduell",
+        "plays": "4 Stücke"
+      },
+      {
+        "tag": "HÖREN",
+        "sub": "Hören Sie sich den Clip an und wählen Sie das Wort aus",
+        "last": "Gestern",
+        "title": "Herausforderung beim Zuhören",
+        "plays": "11 Stücke"
+      }
+    ],
+    "played": "Du bist an der Reihe und wartest auf den Gegner",
+    "duels": [
+      {
+        "name": "Tarek Mansour"
+      },
+      {
+        "name": "Sami Abdelrahman"
+      },
+      {
+        "name": "Youssef Kamel"
+      }
+    ],
+    "states": {
+      "waiting": "Warten auf den Gegner",
+      "turn": "Du bist dran"
+    },
+    "board": [
+      {
+        "detail": "92 % Genauigkeit · 24 Duelle",
+        "name": "Sami Abdelrahman"
+      },
+      {
+        "name": "Youssef Kamel",
+        "detail": "88 % Genauigkeit · 19 Duelle"
+      },
+      {
+        "name": "Karim Elgendy",
+        "detail": "85 % Genauigkeit · 21 Duelle"
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "detail": "81 % Genauigkeit · 16 Duelle"
+      },
+      {
+        "name": "Karim Fouad",
+        "detail": "79 % Genauigkeit · 14 Duelle"
+      }
+    ],
+    "me": "Du"
+  },
+  "learn": {
+    "title": "Lernen",
+    "streak": {
+      "week": "Diese Woche",
+      "days": [
+        "ج",
+        "خ",
+        "ر",
+        "ث",
+        "Nein",
+        "ح",
+        "س"
+      ],
+      "label": "5 Tage hintereinander"
+    },
+    "eyebrow": "DEIN 90-TAGE-WEG",
+    "stats": [
+      {
+        "label": "Tage hintereinander"
+      },
+      {
+        "label": "Heute Ziel"
+      },
+      {
+        "label": "Wörter zur Überprüfung"
+      }
+    ],
+    "lesson": {
+      "start": "Beginnen Sie mit der Lektion",
+      "review": "Rezension heute",
+      "sheetTitle": "Unterrichtsschritte",
+      "path": "Titel: Stream 2",
+      "day": "TAG 12 / 90",
+      "steps": "4 von 11 Schritten",
+      "close": "Schließen",
+      "meta": "15 Minuten · Wortschatz + Zuhören",
+      "title": "Heute: Einkaufen und Kaufen",
+      "sheetNote": "Der vollständige Unterrichtsbildschirm (/lesson) kommt in der nächsten Runde."
+    },
+    "steps": [
+      {
+        "label": "Einführung in die Lektion"
+      },
+      {
+        "label": "6 neue Wörter"
+      },
+      {
+        "label": "Hören Sie zuerst zu"
+      },
+      {
+        "label": "Fülle die Lücke"
+      },
+      {
+        "label": "Zweites Hören"
+      },
+      {
+        "label": "Sagen Sie die Worte"
+      },
+      {
+        "label": "Kurze Übersetzung"
+      },
+      {
+        "label": "Benutze es in einem Satz"
+      },
+      {
+        "label": "Kurze Rezension"
+      },
+      {
+        "label": "Unterrichtsquiz"
+      },
+      {
+        "label": "Zusammenfassung und Punkte"
+      }
+    ],
+    "word": {
+      "kicker": "WORT DES TAGES",
+      "saved": "Gespeichert",
+      "less": "Weniger",
+      "examples": [
+        "Im Vergleich zur Hauptstadt sind Immobilien hier ein Schnäppchen.",
+        "Sie feilschte zehn Minuten lang und setzte den Preis herab."
+      ],
+      "listen": "Hören Sie es",
+      "save": "Speichern Sie das Wort",
+      "more": "Weitere Beispiele",
+      "quote": "„Ich habe diese Jacke zu einem Schnäppchenpreis bekommen.“ — Ich habe diese Jacke zu einem sehr guten Preis bekommen."
+    },
+    "skills": {
+      "sub": "Diese Woche",
+      "items": [
+        {
+          "label": "Vokabular"
+        },
+        {
+          "label": "Grammatik"
+        },
+        {
+          "label": "Hören"
+        },
+        {
+          "label": "Apropos"
+        },
+        {
+          "label": "Lektüre"
+        },
+        {
+          "label": "Schreiben"
+        },
+        {
+          "label": "Gespräch"
+        }
+      ],
+      "title": "Ihre Fähigkeiten"
+    },
+    "review": {
+      "title": "Rezension fällig",
+      "sub": "18 Wörter aus den letzten 3 Tagen",
+      "cta": "Jetzt bewerten"
+    },
+    "upcoming": {
+      "rows": [
+        {
+          "title": "Vokabeln im Gespräch",
+          "meta": "Lektion 15 · 7 Minuten"
+        },
+        {
+          "meta": "Lektion 8 · 12 Minuten",
+          "title": "Zuhören: auf dem Markt"
+        },
+        {
+          "title": "Wort des Tages",
+          "meta": "Kurzrezension · 4 Minuten"
+        }
+      ],
+      "title": "Ihre nächsten Lektionen"
+    },
+    "speakFail": "Dieser Browser kann die Aussprache nicht abspielen.",
+    "reviewNote": "Die Überprüfung selbst befindet sich im Trainingsbildschirm."
+  },
+  "profile": {
+    "eyebrow": "PROFIL",
+    "title": "Mein Profil",
+    "name": "Mostafa Elgohary",
+    "avatar": "P",
+    "menu": {
+      "copy": "Kopieren Sie den Profillink",
+      "copied": "Link kopiert",
+      "share": "Teilen Sie das Profil",
+      "shared": "Freigabeblatt geöffnet"
+    },
+    "edit": "Profil bearbeiten",
+    "stats": [
+      {
+        "label": "Beiträge"
+      },
+      {
+        "label": "Anhänger"
+      },
+      {
+        "label": "folgende"
+      },
+      {
+        "label": "Ebene"
+      }
+    ],
+    "bio": "Ich lerne jeden Tag Englisch und teile, was ich lerne. Mir liegen Design und Gemeinschaften am Herzen, und vor dem Schlafengehen mache ich gern eine Vokabelübung.",
+    "handle": "@mostafa · beigetreten 2025",
+    "tabs": {
+      "posts": "Beiträge",
+      "stories": "Geschichten",
+      "achievements": "Erfolge"
+    },
+    "posts": [
+      {
+        "name": "Mostafa Elgohary",
+        "wordLabel": "Termin",
+        "time": "Vor 3 Stunden · öffentlich",
+        "wordsChip": "Worte im Beitrag",
+        "body": "Ich habe heute 15 Minuten ohne Übersetzung zugehört. Das Wort „Ernennung“ war innerhalb eines ganzen Satzes viel einfacher."
+      },
+      {
+        "name": "Mostafa Elgohary",
+        "time": "Gestern · in der Lesegruppe",
+        "wordsChip": "Worte im Beitrag",
+        "wordLabel": "Kontext",
+        "body": "Der erste vollständige Artikel, den ich ohne Wörterbuch gelesen habe. Der Unterschied bestand darin, dass die Wörter in einem klaren Kontext standen."
+      }
+    ],
+    "liked": "Gefallen",
+    "send": "Schicken",
+    "ach": {
+      "items": [
+        {
+          "sub": "Vokabular",
+          "title": "Die ersten 100 Wörter"
+        },
+        {
+          "sub": "Strähne",
+          "title": "7 Tage hintereinander"
+        },
+        {
+          "sub": "Spiele",
+          "title": "Erstes Duell"
+        }
+      ],
+      "title": "Neueste Erfolge"
+    },
+    "commentPh": "Schreiben Sie einen Kommentar",
+    "stories": {
+      "title": "Deine Geschichten",
+      "empty": "Noch keine Geschichten veröffentlicht."
+    },
+    "saved": "Beitrag gespeichert",
+    "achPage": {
+      "showAll": "Alle anzeigen",
+      "showLess": "Weniger anzeigen",
+      "medals": [
+        {
+          "note": "Schreiben Sie 100 Wörter in die Übungen dieser Woche.",
+          "label": "100 Wörter"
+        },
+        {
+          "note": "Hören Sie sieben Tage lang jeden Tag eine Lektion.",
+          "label": "7 Tage Zuhören"
+        },
+        {
+          "note": "Verwenden Sie ein neues Wort in einem ganzen Satz.",
+          "label": "Wort im Kontext"
+        }
+      ],
+      "badgesTitle": "Abzeichen",
+      "medalsTitle": "Wöchentliche Medaillen",
+      "badgesUnit": "Abzeichen",
+      "badges": [
+        {
+          "label": "Erste Lektion"
+        },
+        {
+          "label": "10 Lektionen"
+        },
+        {
+          "label": "Erste Einheit"
+        },
+        {
+          "label": "50 Lektionen"
+        },
+        {
+          "label": "20 Wörter gemeistert"
+        },
+        {
+          "label": "10 Einheiten"
+        },
+        {
+          "label": "3-Tage-Serie"
+        },
+        {
+          "label": "Woche Streak"
+        },
+        {
+          "label": "500 Punkte"
+        },
+        {
+          "label": "Nachteule"
         }
       ]
+    },
+    "settings": {
+      "email": {
+        "title": "Ihre E-Mail",
+        "save": "Speichern",
+        "ph": "Neue E-Mail",
+        "cancel": "Stornieren",
+        "private": "Für niemanden sichtbar",
+        "bad": "Geben Sie eine gültige E-Mail-Adresse ein",
+        "saved": "E-Mail aktualisiert"
+      },
+      "title": "Einstellungen",
+      "twofa": {
+        "enabled": "Die zweistufige Verifizierung ist aktiviert",
+        "on": "Ein · schützt Ihr Konto mit einem Code aus Ihrer Authentifizierungs-App",
+        "off": "Aus · schützt Ihr Konto mit einem Code aus Ihrer Authentifizierungs-App",
+        "disabled": "Die zweistufige Verifizierung ist deaktiviert",
+        "title": "Zweistufige Verifizierung"
+      },
+      "devices": {
+        "unit": "Geräte",
+        "title": "Angemeldete Geräte",
+        "current": "Dieses Gerät",
+        "out": "Abmelden",
+        "last": "zuletzt auf dem Computer aktiv, heute",
+        "outDone": "Von diesem Gerät abgemeldet",
+        "list": [
+          {
+            "name": "Chrome · Windows",
+            "meta": "Kairo · heute 21:41 Uhr"
+          },
+          {
+            "name": "Safari · iPhone",
+            "meta": "Kairo · gestern 23:02 Uhr"
+          },
+          {
+            "meta": "Alexandria · Donnerstag 18:20 Uhr",
+            "name": "Chrome · MacBook"
+          }
+        ]
+      },
+      "data": {
+        "title": "Ihre Daten",
+        "sub": "Laden Sie jederzeit eine Kopie Ihrer Daten herunter",
+        "done": "Ihre Datenkopie wurde heruntergeladen"
+      },
+      "delete": {
+        "modalTitle": "Konto löschen",
+        "title": "Konto löschen",
+        "sub": "Dauerhaft und nicht rückgängig zu machen",
+        "modalBody": "Das Löschen ist dauerhaft und kann nicht rückgängig gemacht werden. Geben Sie zur Bestätigung „Löschen“ ein.",
+        "confirm": "Konto löschen",
+        "ph": "Geben Sie „Löschen“ ein",
+        "placeholder": "Das Löschen ist in diesem Build nicht verfügbar (Platzhalter)"
+      },
+      "sections": {
+        "appearance": "Aussehen",
+        "notifications": "Benachrichtigungen",
+        "account": "Konto",
+        "privacy": "Privatsphäre",
+        "sound": "Klang und Vibration"
+      },
+      "theme": {
+        "dark": "Dunkel",
+        "title": "Aussehen",
+        "light": "Licht",
+        "sub": "Schalten Sie die gesamte Website zwischen dunkel und hell um"
+      },
+      "lang": {
+        "title": "Sprache",
+        "ar": "العربية",
+        "en": "Englisch",
+        "search": "Sprachen suchen",
+        "close": "Schließen",
+        "noMatch": "Zu dieser Suche passt keine Sprache.",
+        "sub": "Schnittstellensprache und Seitenrichtung",
+        "pick": "Wählen Sie eine Sprache"
+      },
+      "password": {
+        "title": "Passwort",
+        "modalTitle": "Kennwort ändern",
+        "current": "Aktuelles Passwort",
+        "next": "Neues Passwort",
+        "confirm": "Bestätigen Sie das neue Passwort",
+        "save": "Speichern",
+        "short": "Mindestens 8 Zeichen",
+        "bad": "Die beiden Passwörter stimmen nicht überein",
+        "sub": "Letzte Änderung vor 3 Monaten",
+        "done": "Passwort aktualisiert"
+      },
+      "browser": {
+        "title": "Browserbenachrichtigungen auf diesem Gerät",
+        "off": "Aus",
+        "enable": "Aktivieren",
+        "test": "Senden Sie einen Test",
+        "sub": "Eine Systembenachrichtigung erscheint auch dann, wenn die Site im Hintergrund läuft",
+        "unsupported": "Dieser Browser unterstützt keine Systembenachrichtigungen.",
+        "testBody": "Eine Testbenachrichtigung aus Ihren Einstellungen.",
+        "granted": "Browserbenachrichtigungen sind aktiviert",
+        "deniedToast": "Der Browser hat die Benachrichtigungsberechtigung verweigert",
+        "denied": "Vom Browser blockiert. Öffnen Sie die Website-Einstellungen in Ihrem Browser, lassen Sie Benachrichtigungen zu und kehren Sie dann hierher zurück.",
+        "on": "Ein für dieses Gerät"
+      },
+      "notifPrefs": {
+        "rows": [
+          {
+            "label": "Kommentare",
+            "sub": "wenn jemand Ihren Beitrag kommentiert"
+          },
+          {
+            "label": "Anhänger",
+            "sub": "wenn jemand anfängt, dir zu folgen"
+          },
+          {
+            "sub": "wenn jemand deinen Beitrag mag",
+            "label": "Gefällt mir"
+          },
+          {
+            "label": "Nachrichten",
+            "sub": "neue Nachrichten aus der Community"
+          },
+          {
+            "label": "Ankündigungen",
+            "sub": "Plattform- und Workshop-Ankündigungen"
+          }
+        ],
+        "title": "Benachrichtigungstypen"
+      },
+      "privacy": {
+        "posts": {
+          "sub": "Gilt für neue und ältere Beiträge",
+          "title": "Wer sieht Ihre Beiträge?"
+        },
+        "profile": {
+          "sub": "kontrolliert Ihr Profil und Ihre Statistiken",
+          "title": "Wer sieht Ihr Profil?"
+        },
+        "options": {
+          "followers": "Anhänger",
+          "me": "Nur ich",
+          "everyone": "Alle"
+        }
+      },
+      "saved": "Gespeichert",
+      "sound": {
+        "haptics": {
+          "title": "Vibration",
+          "sub": "ein leichtes Tippen auf die Haupttasten"
+        },
+        "effects": {
+          "title": "App-Sounds",
+          "sub": "richtige und falsche Antworttöne"
+        }
+      },
+      "signout": "Abmelden",
+      "signoutTitle": "Abmelden?",
+      "signoutConfirm": "Abmelden",
+      "cancel": "Stornieren",
+      "signoutBody": "Sie kehren zur Anmeldeseite zurück und können sich mit denselben Daten erneut anmelden."
     }
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "unreadUnit": "ungelesen",
+    "markAll": "Alles als gelesen markieren",
+    "tabs": {
+      "prefs": "Präferenzen",
+      "activity": "Aktivität"
+    },
+    "items": [
+      {
+        "text": "habe deinen Beitrag kommentiert",
+        "name": "Salwa Abdel Rahman",
+        "time": "Vor 12 Minuten",
+        "sub": "Ihr Beitrag zum Lernen von Wörtern aus dem Kontext"
+      },
+      {
+        "name": "Youssef Kamel",
+        "time": "vor einer Stunde",
+        "text": "begann, dir zu folgen"
+      },
+      {
+        "time": "vor zwei Stunden",
+        "text": "habe dich in einem Beitrag erwähnt",
+        "name": "Lesegemeinschaft"
+      },
+      {
+        "time": "gestern",
+        "name": "Karim Fathy",
+        "text": "habe auf deinen Kommentar geantwortet",
+        "sub": "gleicher Beitrag"
+      },
+      {
+        "name": "Tagessträhne",
+        "time": "gestern",
+        "text": "Sie verlieren Ihren Streak, wenn Sie die heutige Lektion nicht beenden"
+      },
+      {
+        "name": "Bekanntmachung",
+        "time": "vor zwei Tagen",
+        "text": "Aussprache-Workshop am Donnerstag um 20 Uhr"
+      }
+    ],
+    "markedOne": "Benachrichtigung als gelesen markiert",
+    "markedAll": "Alle Benachrichtigungen sind als gelesen markiert",
+    "quiet": {
+      "on": "An",
+      "off": "Aus",
+      "title": "Ruhige Stunden",
+      "from": "Aus",
+      "sub": "Benachrichtigungen bleiben während dieser Stunden stumm und vibrieren nicht und werden nach ihrem Ende fortgesetzt.",
+      "offToast": "Ruhige Stunden sind aus",
+      "onToast": "Es gelten ruhige Stunden"
+    },
+    "reminder": {
+      "sub": "Wählen Sie einmal am Tag die Zeit aus, zu der Sie die Unterrichtserinnerung erhalten möchten.",
+      "title": "Lernerinnerung",
+      "saved": "Erinnerungszeit gespart"
+    }
+  },
+  "lesson": {
+    "title": "Ihr Lernpfad",
+    "hero": {
+      "kicker": "Machen Sie dort weiter, wo Sie aufgehört haben",
+      "unit": "Einheit 3 ​​· Einkaufen und Kaufen",
+      "step": "Lektion 6 von 12",
+      "sub": "Die heutige Lektion umfasst 15 Minuten zum Thema Einkaufen und Kaufen, und Sie müssen 18 Wörter noch einmal durchgehen.",
+      "review": "Wiederholen Sie 18 Wörter",
+      "resume": "Setzen Sie die Lektion fort"
+    },
+    "levelsTitle": "Ebenen",
+    "levels": [
+      {
+        "name": "Stiftung",
+        "note": "Vollständig"
+      },
+      {
+        "note": "Vollständig",
+        "name": "Niveau A1"
+      },
+      {
+        "name": "Niveau A2",
+        "note": "6 von 12 Einheiten"
+      },
+      {
+        "note": "Gesperrt",
+        "name": "Niveau B1"
+      },
+      {
+        "note": "Gesperrt",
+        "name": "Niveau B2"
+      }
+    ],
+    "unitsTitle": "Einheiten",
+    "units": [
+      {
+        "name": "Einheit 1",
+        "label": "Vollständig",
+        "sub": "Einführung und Begrüßung · 12 Lektionen · Unit-Test"
+      },
+      {
+        "label": "Vollständig",
+        "sub": "Alltag · 12 Lektionen · Unit-Test",
+        "name": "Einheit 2"
+      },
+      {
+        "label": "Im Gange",
+        "sub": "Einkaufen und Kaufen · 6 von 12 Lektionen",
+        "name": "Einheit 3"
+      },
+      {
+        "label": "Gesperrt",
+        "sub": "Reisen und Transport · 12 Lektionen · Unit-Test",
+        "name": "Einheit 4"
+      }
+    ],
+    "stepsTitle": "Unterrichtsschritte",
+    "stepWord": "Lektion",
+    "stepDone": "Erledigt",
+    "stepNow": "Jetzt",
+    "stepNext": "Nächste",
+    "lockedNote": "Diese Einheit wird nach dem vorherigen Einheitentest geöffnet."
   }
 };
