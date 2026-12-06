@@ -2033,5 +2033,113 @@ export const it = {
       "title": "Vocabolario unitario"
     },
     "open": "Lezione aperta"
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "Ultima revisione"
+      },
+      {
+        "label": "Tempi mancati"
+      },
+      {
+        "label": "Dovuto"
+      }
+    ],
+    "kicker": "REVISIONE",
+    "keep": "Tienilo indietro",
+    "title": "La recensione di oggi",
+    "forgot": "L'ho dimenticato",
+    "keepToast": "Distanziati di 4 giorni",
+    "forgotToast": "Torno domani",
+    "done": "La recensione di oggi è terminata",
+    "note": "Se lo dimentichi, ritorna domani; se lo conosci, spazia di 4 giorni.",
+    "question": "Perché è apparso oggi?"
+  },
+  "flashcards": {
+    "title": "Flashcard",
+    "rows": [
+      {
+        "label": "Età"
+      },
+      {
+        "label": "Non è sicuro"
+      },
+      {
+        "label": "Sinistra"
+      }
+    ],
+    "unsure": "Non è sicuro",
+    "know": "Lo so",
+    "note": "Gira la carta per vederne il significato.",
+    "kicker": "Collegare le parole · FLASHCARDS",
+    "knowToast": "Salvato",
+    "collection": "L'insieme",
+    "flip": "Capovolgi",
+    "unsureToast": "Ritorna un po' più tardi"
+  },
+  "speed": {
+    "title": "Sfida di velocità",
+    "kicker": "SFIDA DI VELOCITÀ",
+    "series": "Strisciante",
+    "wrong": "Sbagliato",
+    "correct": "Giusto",
+    "accuracy": "Precisione",
+    "over": "Il tempo è scaduto",
+    "seconds": "secondi",
+    "fastest": "Risposta più veloce",
+    "sub": "20 parole in 60 secondi. Scegli il significato prima che scada il tempo.",
+    "pause": "Metti in pausa la sfida",
+    "resume": "Riprendere la sfida"
+  },
+  "practice": {
+    "kicker": "CENTRO PRATICO",
+    "tabs": [
+      {
+        "label": "Recensione intelligente"
+      },
+      {
+        "label": "Esercizio rapido"
+      },
+      {
+        "label": "Sfide e pratica"
+      },
+      {
+        "label": "Progressi ed errori"
+      }
+    ],
+    "title": "Centro pratica",
+    "skill": {
+      "chip": "Ascolto",
+      "title": "Una competenza da costruire",
+      "cta": "Esercizi di ascolto",
+      "note": "La pratica è aperta nella prossima lezione."
+    },
+    "extra": {
+      "rows": [
+        {
+          "label": "Flashcard"
+        },
+        {
+          "label": "Sfida di velocità"
+        },
+        {
+          "label": "Esercitazioni pratiche"
+        },
+        {
+          "label": "I miei errori"
+        }
+      ],
+      "title": "Altre sfide"
+    },
+    "words": {
+      "title": "Parole che necessitano di revisione",
+      "cta": "Esercitateli"
+    },
+    "suggest": {
+      "cta": "Inizia la revisione",
+      "title": "Il suggerimento di oggi",
+      "note": "Sono necessarie 18 parole per la revisione"
+    }
   }
 };

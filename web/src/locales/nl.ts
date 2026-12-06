@@ -2033,5 +2033,113 @@ export const nl = {
     },
     "lockedToast": "Deze les begint na de vorige.",
     "open": "Les geopend"
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "Laatst beoordeeld"
+      },
+      {
+        "label": "Gemiste tijden"
+      },
+      {
+        "label": "Vanwege"
+      }
+    ],
+    "kicker": "BEOORDELING",
+    "note": "Als je het vergeet, komt het morgen terug; als je het weet, wordt het met 4 dagen uitgesteld.",
+    "question": "Waarom verscheen het vandaag?",
+    "forgot": "Ik vergat het",
+    "done": "De beoordeling van vandaag is klaar",
+    "keep": "Houd het achter",
+    "forgotToast": "Morgen terug",
+    "title": "De recensie van vandaag",
+    "keepToast": "Tussentijds 4 dagen"
+  },
+  "flashcards": {
+    "title": "Flitskaarten",
+    "kicker": "Verbindingswoorden · FLASHCARDS",
+    "rows": [
+      {
+        "label": "Leeftijd"
+      },
+      {
+        "label": "Niet zeker"
+      },
+      {
+        "label": "Links"
+      }
+    ],
+    "collection": "Het stel",
+    "flip": "Omdraaien",
+    "unsure": "Niet zeker",
+    "knowToast": "Opgeslagen",
+    "unsureToast": "Komt iets later terug",
+    "note": "Draai de kaart om om de betekenis te zien.",
+    "know": "Ik weet het"
+  },
+  "speed": {
+    "seconds": "seconden",
+    "series": "Streep",
+    "accuracy": "Nauwkeurigheid",
+    "wrong": "Fout",
+    "correct": "Rechts",
+    "over": "De tijd is om",
+    "resume": "Ga verder met de uitdaging",
+    "sub": "20 woorden in 60 seconden. Kies de betekenis voordat de tijd om is.",
+    "fastest": "Snelste antwoord",
+    "kicker": "SNELHEID UITDAGING",
+    "pause": "Pauzeer de uitdaging",
+    "title": "Snelheid uitdaging"
+  },
+  "practice": {
+    "kicker": "PRAKTIJKCENTRUM",
+    "title": "Oefencentrum",
+    "suggest": {
+      "note": "Er zijn 18 woorden nodig voor beoordeling",
+      "cta": "Start de beoordeling",
+      "title": "De suggestie van vandaag"
+    },
+    "skill": {
+      "chip": "Luisteren",
+      "title": "Een vaardigheid om op te bouwen",
+      "note": "De praktijk is open op de volgende les.",
+      "cta": "Luisteroefeningen"
+    },
+    "words": {
+      "cta": "Oefen ze",
+      "title": "Woorden die herziening behoeven"
+    },
+    "tabs": [
+      {
+        "label": "Slimme recensie"
+      },
+      {
+        "label": "Snelle boor"
+      },
+      {
+        "label": "Uitdagingen en praktijk"
+      },
+      {
+        "label": "Vooruitgang en fouten"
+      }
+    ],
+    "extra": {
+      "rows": [
+        {
+          "label": "Flitskaarten"
+        },
+        {
+          "label": "Snelheid uitdaging"
+        },
+        {
+          "label": "Oefen oefeningen"
+        },
+        {
+          "label": "Mijn fouten"
+        }
+      ],
+      "title": "Meer uitdagingen"
+    }
   }
 };

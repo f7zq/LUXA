@@ -2033,5 +2033,113 @@ export const de = {
     },
     "open": "Lektion eröffnet",
     "lockedToast": "Diese Lektion beginnt nach der davor."
+  },
+  "review": {
+    "kicker": "REZENSION",
+    "rows": [
+      {
+        "label": "Zuletzt überprüft"
+      },
+      {
+        "label": "Mal verpasst"
+      },
+      {
+        "label": "Fällig"
+      }
+    ],
+    "title": "Die heutige Rezension",
+    "keep": "Behalte es zurück",
+    "forgotToast": "Morgen wieder zurück",
+    "done": "Die heutige Rezension ist fertig",
+    "keepToast": "Im Abstand von 4 Tagen",
+    "forgot": "Ich habe es vergessen",
+    "question": "Warum ist es heute aufgetaucht?",
+    "note": "Wenn Sie es vergessen, kommt es morgen wieder; Wenn Sie es wissen, beträgt der Abstand 4 Tage."
+  },
+  "flashcards": {
+    "title": "Karteikarten",
+    "collection": "Das Set",
+    "rows": [
+      {
+        "label": "Alter"
+      },
+      {
+        "label": "Nicht sicher"
+      },
+      {
+        "label": "Links"
+      }
+    ],
+    "unsure": "Nicht sicher",
+    "knowToast": "Gespeichert",
+    "know": "Ich weiß es",
+    "flip": "Umdrehen",
+    "note": "Drehen Sie die Karte um, um die Bedeutung zu sehen.",
+    "unsureToast": "Kommt etwas später zurück",
+    "kicker": "Verknüpfungswörter · FLASHCARDS"
+  },
+  "speed": {
+    "title": "Geschwindigkeitsherausforderung",
+    "kicker": "GESCHWINDIGKEITSHERAUSFORDERUNG",
+    "series": "Strähne",
+    "accuracy": "Genauigkeit",
+    "seconds": "Sekunden",
+    "over": "Die Zeit ist um",
+    "wrong": "Falsch",
+    "correct": "Rechts",
+    "pause": "Unterbrechen Sie die Herausforderung",
+    "sub": "20 Wörter in 60 Sekunden. Wählen Sie die Bedeutung, bevor die Zeit abläuft.",
+    "resume": "Nehmen Sie die Herausforderung wieder auf",
+    "fastest": "Schnellste Antwort"
+  },
+  "practice": {
+    "tabs": [
+      {
+        "label": "Intelligente Rezension"
+      },
+      {
+        "label": "Schnelle Übung"
+      },
+      {
+        "label": "Herausforderungen und Übung"
+      },
+      {
+        "label": "Fortschritte und Fehler"
+      }
+    ],
+    "title": "Übungszentrum",
+    "kicker": "PRAXISZENTRUM",
+    "skill": {
+      "chip": "Hören",
+      "title": "Eine Fähigkeit zum Aufbau",
+      "cta": "Hörübungen",
+      "note": "Die Übungen sind in der nächsten Unterrichtsstunde geöffnet."
+    },
+    "extra": {
+      "rows": [
+        {
+          "label": "Karteikarten"
+        },
+        {
+          "label": "Geschwindigkeitsherausforderung"
+        },
+        {
+          "label": "Übungsübungen"
+        },
+        {
+          "label": "Meine Fehler"
+        }
+      ],
+      "title": "Weitere Herausforderungen"
+    },
+    "suggest": {
+      "title": "Der heutige Vorschlag",
+      "cta": "Starten Sie die Überprüfung",
+      "note": "18 Wörter müssen überprüft werden"
+    },
+    "words": {
+      "cta": "Übe sie",
+      "title": "Wörter, die überprüft werden müssen"
+    }
   }
 };

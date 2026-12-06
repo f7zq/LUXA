@@ -1,0 +1,127 @@
+import { useNavigate } from 'react-router-dom';
+import { Shell } from '../ui/Shell';
+import { useI18n } from '../i18n';
+
+/* 62 · 63 — /practice. مركز التدريب: تبويبات المسارات، اقتراح اليوم، الكلمات المحتاجة مراجعة،
+   المهارة الناقصة، وتحديات إضافية على الشاشة الكبيرة. الكلمات والنِسب بيانات في الملف، مش في القاموس. */
+
+const WORDS = [
+  { id: 'w1', word: 'seldom', pct: '62%' },
+  { id: 'w2', word: 'achieve', pct: '71%' },
+  { id: 'w3', word: 'gather', pct: '74%' },
+];
+
+export function Practice() {
+  const { t } = useI18n();
+  const p = t.practice;
+  const nav = useNavigate();
+
+  return (
+    <Shell path="/practice">
+      <div className="flex flex-col gap-3">
+        <header className="flex flex-col gap-1 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{p.kicker}</span>
+        </header>
+
+        <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 lg:grid-cols-4">
+          {p.tabs.map((tab, i) => (
+            <li key={tab.id}>
+              <button
+                type="button"
+                onClick={() => nav(tab.to)}
+                className={
+                  'h-10 w-full rounded-[10px] px-2 text-[11px] font-semibold ' +
+                  (i === 0 ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
+                }
+              >
+                {tab.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">
+          <section className="order-1 rounded-[12px] border border-line bg-surface p-3.5">
+            <div className="flex items-start justify-between gap-2">
+              <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-gold/15 text-[10px] font-bold text-goldBright">
+                18
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <b className="text-[12.5px] font-bold text-ink">{p.suggest.title}</b>
+                <span className="text-[10.5px] leading-[1.75] text-ink3">{p.suggest.note}</span>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => nav('/review')}
+              className="mt-2.5 h-10 w-full rounded-[10px] bg-goldgrad text-[12px] font-bold text-goldInk"
+            >
+              {p.suggest.cta}
+            </button>
+          </section>
+
+          <section className="order-3 rounded-[12px] border border-line bg-surface p-3.5 lg:order-2">
+            <div className="flex items-start justify-between gap-2">
+              <span className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[9.5px] font-semibold text-goldBright">
+                {p.skill.chip}
+              </span>
+              <b className="text-[12.5px] font-bold text-ink">{p.skill.title}</b>
+            </div>
+            <div className="mt-2 flex h-1 w-full overflow-hidden rounded-full bg-surface2">
+              <div className="h-full rounded-full bg-goldgrad" style={{ width: '38%' }} />
+            </div>
+            <p className="m-0 mt-2 text-[10px] leading-[1.8] text-ink3">{p.skill.note}</p>
+            <button
+              type="button"
+              onClick={() => nav('/learn')}
+              className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+            >
+              {p.skill.cta}
+            </button>
+          </section>
+
+          <section className="order-2 rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:order-3">
+            <h2 className="m-0 text-[12px] font-bold text-ink">{p.words.title}</h2>
+            <ul className="m-0 mt-1 flex list-none flex-col p-0">
+              {WORDS.map((w) => (
+                <li key={w.id} className="flex items-center justify-between gap-3 py-2">
+                  <b className="text-[12px] font-bold text-ink" dir="ltr">
+                    {w.word}
+                  </b>
+                  <span className="text-[11px] text-ink3" dir="ltr">
+                    {w.pct}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() => nav('/flashcards')}
+              className="mt-1 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+            >
+              {p.words.cta}
+            </button>
+          </section>
+
+          <section className="order-4 hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
+            <h2 className="m-0 text-[12px] font-bold text-ink">{p.extra.title}</h2>
+            <ul className="m-0 mt-1.5 flex list-none flex-col gap-2 p-0">
+              {p.extra.rows.map((row) => (
+                <li key={row.id}>
+                  <button
+                    type="button"
+                    onClick={() => nav(row.to)}
+                    className="h-10 w-full rounded-[10px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+                  >
+                    {row.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </Shell>
+  );
+}

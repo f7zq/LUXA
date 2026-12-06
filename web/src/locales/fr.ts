@@ -2033,5 +2033,113 @@ export const fr = {
       "kicker": "8 mots · de l'explication"
     },
     "lockedToast": "Cette leçon s’ouvre après celle qui la précède."
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "Dernière révision"
+      },
+      {
+        "label": "Temps manqués"
+      },
+      {
+        "label": "Exigible"
+      }
+    ],
+    "kicker": "REVOIR",
+    "question": "Pourquoi est-il apparu aujourd'hui ?",
+    "done": "L'examen d'aujourd'hui est terminé",
+    "forgotToast": "De retour demain",
+    "keepToast": "Espacé de 4 jours",
+    "forgot": "je l'ai oublié",
+    "title": "La revue du jour",
+    "keep": "Gardez-le",
+    "note": "Si vous l'oubliez, il revient demain ; si vous le savez, cela s'espace de 4 jours."
+  },
+  "flashcards": {
+    "title": "Cartes mémoire",
+    "rows": [
+      {
+        "label": "Âge"
+      },
+      {
+        "label": "Pas sûr"
+      },
+      {
+        "label": "Gauche"
+      }
+    ],
+    "unsure": "Pas sûr",
+    "know": "Je sais cela",
+    "collection": "L'ensemble",
+    "flip": "Retourner",
+    "knowToast": "Enregistré",
+    "kicker": "Mots de liaison · FLASHCARDS",
+    "note": "Retournez la carte pour voir la signification.",
+    "unsureToast": "Je reviens un peu plus tard"
+  },
+  "speed": {
+    "seconds": "secondes",
+    "series": "Traînée",
+    "accuracy": "Précision",
+    "correct": "Droite",
+    "wrong": "Faux",
+    "over": "Le temps s'est écoulé",
+    "fastest": "Réponse la plus rapide",
+    "sub": "20 mots en 60 secondes. Choisissez le sens avant la fin du temps imparti.",
+    "pause": "Suspendre le défi",
+    "kicker": "DÉFI DE VITESSE",
+    "title": "Défi de vitesse",
+    "resume": "Reprendre le défi"
+  },
+  "practice": {
+    "title": "Centre de pratique",
+    "tabs": [
+      {
+        "label": "Examen intelligent"
+      },
+      {
+        "label": "Perceuse rapide"
+      },
+      {
+        "label": "Défis et pratique"
+      },
+      {
+        "label": "Progrès et erreurs"
+      }
+    ],
+    "kicker": "CENTRE DE PRATIQUE",
+    "skill": {
+      "chip": "Écoute",
+      "note": "La pratique est ouverte au prochain cours.",
+      "cta": "Exercices d'écoute",
+      "title": "Une compétence à construire"
+    },
+    "extra": {
+      "rows": [
+        {
+          "label": "Cartes mémoire"
+        },
+        {
+          "label": "Défi de vitesse"
+        },
+        {
+          "label": "Exercices de pratique"
+        },
+        {
+          "label": "Mes erreurs"
+        }
+      ],
+      "title": "Plus de défis"
+    },
+    "suggest": {
+      "note": "18 mots doivent être révisés",
+      "cta": "Commencer la révision",
+      "title": "La suggestion du jour"
+    },
+    "words": {
+      "cta": "Pratiquez-les",
+      "title": "Des mots à revoir"
+    }
   }
 };

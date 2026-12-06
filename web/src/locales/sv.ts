@@ -2033,5 +2033,113 @@ export const sv = {
     },
     "open": "Lektionen öppnad",
     "lockedToast": "Den här lektionen börjar efter den före den."
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "Senast granskad"
+      },
+      {
+        "label": "Missade tider"
+      },
+      {
+        "label": "Förfaller"
+      }
+    ],
+    "kicker": "RECENSION",
+    "keepToast": "Mellanrum med 4 dagar",
+    "keep": "Håll tillbaka det",
+    "done": "Dagens granskning är gjord",
+    "title": "Dagens recension",
+    "forgot": "Jag glömde det",
+    "forgotToast": "Tillbaka imorgon",
+    "note": "Om du glömmer det kommer det tillbaka imorgon; om du känner till det, tar det fyra dagar.",
+    "question": "Varför dök den upp idag?"
+  },
+  "flashcards": {
+    "title": "Flashcards",
+    "collection": "Uppsättningen",
+    "rows": [
+      {
+        "label": "Åldras"
+      },
+      {
+        "label": "Inte säker"
+      },
+      {
+        "label": "Vänster"
+      }
+    ],
+    "unsure": "Inte säker",
+    "flip": "Flip",
+    "knowToast": "Sparad",
+    "kicker": "Länkord · FLASHCARDS",
+    "unsureToast": "Återkommer lite senare",
+    "note": "Vänd på kortet för att se meningen.",
+    "know": "Jag vet det"
+  },
+  "speed": {
+    "seconds": "sekunder",
+    "series": "Strimma",
+    "accuracy": "Noggrannhet",
+    "sub": "20 ord på 60 sekunder. Välj innebörden innan tiden går ut.",
+    "kicker": "HASTIGHET UTMANING",
+    "title": "Hastighetsutmaning",
+    "pause": "Pausa utmaningen",
+    "fastest": "Snabbaste svaret",
+    "wrong": "Fel",
+    "correct": "Rätt",
+    "over": "Tiden är ute",
+    "resume": "Återuppta utmaningen"
+  },
+  "practice": {
+    "suggest": {
+      "cta": "Starta recensionen",
+      "title": "Dagens förslag",
+      "note": "18 ord ska granskas"
+    },
+    "tabs": [
+      {
+        "label": "Smart recension"
+      },
+      {
+        "label": "Snabb borrning"
+      },
+      {
+        "label": "Utmaningar och praktik"
+      },
+      {
+        "label": "Framsteg och misstag"
+      }
+    ],
+    "kicker": "ÖVNINGSCENTRUM",
+    "title": "Övningscenter",
+    "skill": {
+      "chip": "Lyssnande",
+      "title": "En färdighet att bygga",
+      "cta": "Lyssningsövningar",
+      "note": "Övningen är öppen på nästa lektion."
+    },
+    "extra": {
+      "rows": [
+        {
+          "label": "Flashcards"
+        },
+        {
+          "label": "Hastighetsutmaning"
+        },
+        {
+          "label": "Öva övningar"
+        },
+        {
+          "label": "Mina misstag"
+        }
+      ],
+      "title": "Fler utmaningar"
+    },
+    "words": {
+      "cta": "Öva dem",
+      "title": "Ord som behöver ses över"
+    }
   }
 };

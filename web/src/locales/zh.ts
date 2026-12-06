@@ -2033,5 +2033,113 @@ export const zh = {
       "title": "单元词汇"
     },
     "open": "开课了"
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "最后评论"
+      },
+      {
+        "label": "错过的次数"
+      },
+      {
+        "label": "到期的"
+      }
+    ],
+    "kicker": "审查",
+    "title": "今天的回顾",
+    "question": "怎么今天才出现呢？",
+    "note": "如果你忘记了，明天就会回来；如果你知道的话，它会间隔 4 天。",
+    "keep": "保留它回来",
+    "forgotToast": "明天回来",
+    "done": "今天的审核完毕",
+    "forgot": "我忘记了",
+    "keepToast": "间隔4天"
+  },
+  "flashcards": {
+    "title": "抽认卡",
+    "collection": "套装",
+    "rows": [
+      {
+        "label": "年龄"
+      },
+      {
+        "label": "没有把握"
+      },
+      {
+        "label": "左边"
+      }
+    ],
+    "unsure": "没有把握",
+    "know": "我知道这",
+    "kicker": "连接词·抽认卡",
+    "flip": "翻动",
+    "knowToast": "已保存",
+    "note": "翻转卡片即可查看其含义。",
+    "unsureToast": "稍后回来"
+  },
+  "speed": {
+    "seconds": "秒",
+    "series": "条纹",
+    "accuracy": "准确性",
+    "correct": "正确的",
+    "wrong": "错误的",
+    "over": "时间到了",
+    "fastest": "最快的答案",
+    "title": "速度挑战",
+    "pause": "暂停挑战",
+    "resume": "继续挑战",
+    "kicker": "速度挑战",
+    "sub": "60 秒 20 个单词。在时间用完之前选择含义。"
+  },
+  "practice": {
+    "title": "实践中心",
+    "kicker": "实践中心",
+    "tabs": [
+      {
+        "label": "智能审核"
+      },
+      {
+        "label": "快钻"
+      },
+      {
+        "label": "挑战与实践"
+      },
+      {
+        "label": "进步与错误"
+      }
+    ],
+    "suggest": {
+      "note": "18 个字需要审核",
+      "title": "今天的建议",
+      "cta": "开始审核"
+    },
+    "extra": {
+      "title": "更多挑战",
+      "rows": [
+        {
+          "label": "抽认卡"
+        },
+        {
+          "label": "速度挑战"
+        },
+        {
+          "label": "练习演练"
+        },
+        {
+          "label": "我的错误"
+        }
+      ]
+    },
+    "skill": {
+      "chip": "听力",
+      "title": "一项需要培养的技能",
+      "cta": "听力练习",
+      "note": "练习在下一课时开放。"
+    },
+    "words": {
+      "cta": "练习它们",
+      "title": "需要复习的单词"
+    }
   }
 };

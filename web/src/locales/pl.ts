@@ -2033,5 +2033,113 @@ export const pl = {
     },
     "lockedToast": "Ta lekcja rozpoczyna się po poprzedniej.",
     "open": "Lekcja otwarta"
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "Ostatnia recenzja"
+      },
+      {
+        "label": "Czasy minęły"
+      },
+      {
+        "label": "Należny"
+      }
+    ],
+    "kicker": "RECENZJA",
+    "title": "Dzisiejsza recenzja",
+    "note": "Jeśli o tym zapomnisz, powróci jutro; jeśli to wiesz, jest przesunięty o 4 dni.",
+    "question": "Dlaczego pojawił się dzisiaj?",
+    "keepToast": "Przesunięte o 4 dni",
+    "keep": "Zachowaj to",
+    "forgot": "Zapomniałem o tym",
+    "forgotToast": "Powrót jutro",
+    "done": "Dzisiejszy przegląd dobiegł końca"
+  },
+  "flashcards": {
+    "title": "Fiszki",
+    "rows": [
+      {
+        "label": "Wiek"
+      },
+      {
+        "label": "Nie jestem pewien"
+      },
+      {
+        "label": "Lewy"
+      }
+    ],
+    "kicker": "Łączenie słów · FISZKI",
+    "collection": "Zestaw",
+    "unsure": "Nie jestem pewien",
+    "knowToast": "Zapisano",
+    "flip": "Trzepnięcie",
+    "know": "Wiem to",
+    "note": "Odwróć kartę, aby zobaczyć znaczenie.",
+    "unsureToast": "Wraca trochę później"
+  },
+  "speed": {
+    "seconds": "towary drugiej jakości",
+    "series": "Pasemko",
+    "accuracy": "Dokładność",
+    "correct": "Prawidłowy",
+    "wrong": "Zło",
+    "over": "Czas minął",
+    "fastest": "Najszybsza odpowiedź",
+    "title": "Wyzwanie związane z szybkością",
+    "pause": "Wstrzymaj wyzwanie",
+    "resume": "Wznów wyzwanie",
+    "kicker": "WYZWANIE PRĘDKOŚCI",
+    "sub": "20 słów w 60 sekund. Wybierz znaczenie, zanim skończy się czas."
+  },
+  "practice": {
+    "title": "Centrum ćwiczeń",
+    "tabs": [
+      {
+        "label": "Inteligentna recenzja"
+      },
+      {
+        "label": "Szybkie wiertło"
+      },
+      {
+        "label": "Wyzwania i praktyka"
+      },
+      {
+        "label": "Postęp i błędy"
+      }
+    ],
+    "words": {
+      "cta": "Ćwicz je",
+      "title": "Słowa wymagające sprawdzenia"
+    },
+    "suggest": {
+      "title": "Dzisiejsza propozycja",
+      "cta": "Rozpocznij recenzję",
+      "note": "Do sprawdzenia ma zostać przesłanych 18 słów"
+    },
+    "kicker": "CENTRUM PRAKTYKI",
+    "skill": {
+      "chip": "Słuchający",
+      "title": "Umiejętność do zbudowania",
+      "cta": "Ćwiczenia ze słuchania",
+      "note": "Ćwiczenia są otwarte na następnej lekcji."
+    },
+    "extra": {
+      "rows": [
+        {
+          "label": "Fiszki"
+        },
+        {
+          "label": "Wyzwanie związane z szybkością"
+        },
+        {
+          "label": "Ćwicz ćwiczenia"
+        },
+        {
+          "label": "Moje błędy"
+        }
+      ],
+      "title": "Więcej wyzwań"
+    }
   }
 };

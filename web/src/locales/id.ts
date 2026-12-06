@@ -2033,5 +2033,113 @@ export const id = {
       "kicker": "8 kata · dari penjelasan"
     },
     "lockedToast": "Pelajaran ini dibuka setelah pelajaran sebelumnya."
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "Terakhir ditinjau"
+      },
+      {
+        "label": "Waktu terlewatkan"
+      },
+      {
+        "label": "Jatuh tempo"
+      }
+    ],
+    "kicker": "TINJAUAN",
+    "question": "Mengapa itu muncul hari ini?",
+    "note": "Jika Anda melupakannya, ia akan muncul kembali besok; jika Anda mengetahuinya, itu akan berkurang 4 hari.",
+    "forgotToast": "Kembali besok",
+    "keepToast": "Jaraknya 4 hari",
+    "title": "Ulasan hari ini",
+    "done": "Peninjauan hari ini selesai",
+    "keep": "Simpan kembali",
+    "forgot": "Saya lupa itu"
+  },
+  "flashcards": {
+    "title": "Kartu flash",
+    "rows": [
+      {
+        "label": "Usia"
+      },
+      {
+        "label": "Tidak yakin"
+      },
+      {
+        "label": "Kiri"
+      }
+    ],
+    "unsure": "Tidak yakin",
+    "flip": "Membalik",
+    "knowToast": "Disimpan",
+    "unsureToast": "Kembali lagi nanti",
+    "kicker": "Kata penghubung · FLASHCARDS",
+    "note": "Balikkan kartu untuk melihat artinya.",
+    "know": "Saya mengetahuinya",
+    "collection": "set"
+  },
+  "speed": {
+    "seconds": "detik",
+    "series": "Garis",
+    "accuracy": "Ketepatan",
+    "fastest": "Jawaban tercepat",
+    "resume": "Lanjutkan tantangannya",
+    "pause": "Jeda tantangannya",
+    "sub": "20 kata dalam 60 detik. Pilih artinya sebelum waktu habis.",
+    "kicker": "TANTANGAN KECEPATAN",
+    "title": "Tantangan kecepatan",
+    "correct": "Benar",
+    "wrong": "Salah",
+    "over": "Waktu sudah habis"
+  },
+  "practice": {
+    "suggest": {
+      "note": "18 kata harus ditinjau",
+      "title": "Saran hari ini",
+      "cta": "Mulai ulasannya"
+    },
+    "kicker": "PUSAT PRAKTEK",
+    "tabs": [
+      {
+        "label": "Ulasan cerdas"
+      },
+      {
+        "label": "Bor cepat"
+      },
+      {
+        "label": "Tantangan dan latihan"
+      },
+      {
+        "label": "Kemajuan dan kesalahan"
+      }
+    ],
+    "title": "Pusat latihan",
+    "words": {
+      "title": "Kata-kata yang perlu ditinjau",
+      "cta": "Latihlah mereka"
+    },
+    "extra": {
+      "rows": [
+        {
+          "label": "Kartu flash"
+        },
+        {
+          "label": "Tantangan kecepatan"
+        },
+        {
+          "label": "Latihan latihan"
+        },
+        {
+          "label": "kesalahan saya"
+        }
+      ],
+      "title": "Lebih banyak tantangan"
+    },
+    "skill": {
+      "chip": "Mendengarkan",
+      "note": "Latihan terbuka pada pelajaran berikutnya.",
+      "title": "Sebuah keterampilan untuk dibangun",
+      "cta": "Latihan mendengarkan"
+    }
   }
 };

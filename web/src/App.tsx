@@ -14,6 +14,8 @@ import { Lesson } from './screens/Lesson';
 import { Unit3 } from './screens/Unit3';
 import { Review } from './screens/Review';
 import { Flashcards } from './screens/Flashcards';
+import { Speed } from './screens/Speed';
+import { Practice } from './screens/Practice';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -44,6 +46,8 @@ const BUILT: Record<string, ComponentType> = {
   '/unit/3': Unit3,
   '/review': Review,
   '/flashcards': Flashcards,
+  '/speed': Speed,
+  '/practice': Practice,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,

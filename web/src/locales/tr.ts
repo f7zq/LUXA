@@ -2033,5 +2033,113 @@ export const tr = {
       "kicker": "8 kelime · açıklamadan"
     },
     "lockedToast": "Bu ders bir öncekinden sonra açılıyor."
+  },
+  "review": {
+    "kicker": "GÖZDEN GEÇİRMEK",
+    "rows": [
+      {
+        "label": "Son incelenen"
+      },
+      {
+        "label": "Kaçırılan zamanlar"
+      },
+      {
+        "label": "Vadesi dolmuş"
+      }
+    ],
+    "question": "Neden bugün ortaya çıktı?",
+    "note": "Unutursan yarın geri gelir; eğer biliyorsanız, 4 gün ara verir.",
+    "title": "Bugünün incelemesi",
+    "keepToast": "4 gün arayla",
+    "forgot": "unuttum",
+    "keep": "Geride tut",
+    "done": "Bugünün incelemesi tamamlandı",
+    "forgotToast": "yarın döneceğiz"
+  },
+  "flashcards": {
+    "title": "Bilgi Kartları",
+    "kicker": "Kelimeleri bağlama · FLAŞ KARTLARI",
+    "collection": "set",
+    "rows": [
+      {
+        "label": "Yaş"
+      },
+      {
+        "label": "Emin değilim"
+      },
+      {
+        "label": "Sol"
+      }
+    ],
+    "unsure": "Emin değilim",
+    "know": "bunu biliyorum",
+    "flip": "Çevir",
+    "knowToast": "Kaydedildi",
+    "unsureToast": "Biraz sonra tekrar gelir",
+    "note": "Anlamını görmek için kartı çevirin."
+  },
+  "speed": {
+    "seconds": "saniye",
+    "series": "Rüzgâr gibi geçmek",
+    "accuracy": "Kesinlik",
+    "kicker": "HIZ ZORLUĞU",
+    "wrong": "Yanlış",
+    "over": "Zaman doldu",
+    "correct": "Sağ",
+    "sub": "60 saniyede 20 kelime. Süre dolmadan anlamını seçin.",
+    "fastest": "En hızlı cevap",
+    "pause": "Mücadeleyi duraklat",
+    "title": "Hız mücadelesi",
+    "resume": "Mücadeleye devam et"
+  },
+  "practice": {
+    "kicker": "UYGULAMA MERKEZİ",
+    "tabs": [
+      {
+        "label": "Akıllı inceleme"
+      },
+      {
+        "label": "Hızlı matkap"
+      },
+      {
+        "label": "Zorluklar ve pratik"
+      },
+      {
+        "label": "İlerleme ve hatalar"
+      }
+    ],
+    "title": "Uygulama merkezi",
+    "skill": {
+      "chip": "Dinleme",
+      "cta": "Dinleme alıştırmaları",
+      "title": "Oluşturulacak bir beceri",
+      "note": "Bir sonraki derste pratik açılacaktır."
+    },
+    "extra": {
+      "title": "Daha fazla zorluk",
+      "rows": [
+        {
+          "label": "Bilgi Kartları"
+        },
+        {
+          "label": "Hız mücadelesi"
+        },
+        {
+          "label": "Alıştırma çalışmaları"
+        },
+        {
+          "label": "hatalarım"
+        }
+      ]
+    },
+    "words": {
+      "cta": "Onları uygulayın",
+      "title": "İncelenmesi gereken kelimeler"
+    },
+    "suggest": {
+      "title": "Bugünkü öneri",
+      "cta": "İncelemeyi başlat",
+      "note": "18 kelimenin gözden geçirilmesi gerekiyor"
+    }
   }
 };

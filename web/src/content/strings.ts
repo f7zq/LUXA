@@ -1947,3 +1947,41 @@ export const flashcards = {
   unsureToast: 'هتتراجع تاني بعد شوية',
   knowToast: 'اتحفظت',
 };
+
+export const speed = {
+  title: 'تحدي السرعة',
+  kicker: 'SPEED CHALLENGE',
+  sub: '20 كلمة في 60 ثانية. اختار المعنى قبل ما ينتهي الوقت.',
+  seconds: 'ثانية',
+  series: 'السلسلة',
+  fastest: 'أسرع إجابة',
+  accuracy: 'الدقة',
+  pause: 'إيقاف التحدي مؤقتًا',
+  resume: 'كمّل التحدي',
+  correct: 'صح',
+  wrong: 'غلط',
+  over: 'خلص الوقت',
+};
+
+export const practice = {
+  title: 'مركز التدريب',
+  kicker: 'PRACTICE CENTER',
+  tabs: [
+    { id: 'smart', label: 'المراجعة الذكية', to: '/review' },
+    { id: 'fast', label: 'تدريب سريع', to: '/speed' },
+    { id: 'drills', label: 'تحديات وممارسة', to: '/games' },
+    { id: 'progress', label: 'التقدم والأخطاء', to: '/mistakes' },
+  ],
+  suggest: { title: 'اقتراح اليوم', note: '18 كلمة خلال موعد مراجعتها', cta: 'ابدأ المراجعة' },
+  words: { title: 'الكلمات اللي تحتاج إلى مراجعة', cta: 'تدرب عليها' },
+  skill: { title: 'مهارة تحتاج إلى تطوير', chip: 'الاستماع', note: 'تدريب مفتوح على الدرس التالي.', cta: 'تمارين الاستماع' },
+  extra: {
+    title: 'تحديات إضافية',
+    rows: [
+      { id: 'cards', label: 'البطاقات التعليمية', to: '/flashcards' },
+      { id: 'speed', label: 'تحدي السرعة', to: '/speed' },
+      { id: 'drills', label: 'تمارين التدريب', to: '/games' },
+      { id: 'mine', label: 'أخطائي', to: '/mistakes' },
+    ],
+  },
+};

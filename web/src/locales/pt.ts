@@ -2033,5 +2033,113 @@ export const pt = {
     },
     "open": "Lição aberta",
     "lockedToast": "Esta lição abre depois da anterior."
+  },
+  "review": {
+    "rows": [
+      {
+        "label": "Última revisão"
+      },
+      {
+        "label": "Tempos perdidos"
+      },
+      {
+        "label": "Devido"
+      }
+    ],
+    "kicker": "ANÁLISE",
+    "forgotToast": "De volta amanhã",
+    "done": "A revisão de hoje está concluída",
+    "keep": "Guarde isso de volta",
+    "forgot": "eu esqueci",
+    "keepToast": "Espaçados por 4 dias",
+    "title": "Revisão de hoje",
+    "question": "Por que apareceu hoje?",
+    "note": "Se você esquecer, ele volta amanhã; se você souber, o intervalo é de 4 dias."
+  },
+  "flashcards": {
+    "title": "Cartões Flash",
+    "rows": [
+      {
+        "label": "Idade"
+      },
+      {
+        "label": "Não tenho certeza"
+      },
+      {
+        "label": "Esquerda"
+      }
+    ],
+    "unsure": "Não tenho certeza",
+    "know": "eu sei isso",
+    "flip": "Virar",
+    "knowToast": "Salvo",
+    "kicker": "Palavras de ligação · FLASHCARDS",
+    "collection": "O conjunto",
+    "note": "Vire o cartão para ver o significado.",
+    "unsureToast": "Volta um pouco mais tarde"
+  },
+  "speed": {
+    "seconds": "segundos",
+    "series": "Onda",
+    "accuracy": "Precisão",
+    "title": "Desafio de velocidade",
+    "fastest": "Resposta mais rápida",
+    "kicker": "DESAFIO DE VELOCIDADE",
+    "correct": "Certo",
+    "over": "O tempo acabou",
+    "wrong": "Errado",
+    "sub": "20 palavras em 60 segundos. Escolha o significado antes que o tempo acabe.",
+    "pause": "Pause o desafio",
+    "resume": "Retomar o desafio"
+  },
+  "practice": {
+    "suggest": {
+      "cta": "Comece a revisão",
+      "title": "Sugestão de hoje",
+      "note": "18 palavras devem ser revisadas"
+    },
+    "tabs": [
+      {
+        "label": "Revisão inteligente"
+      },
+      {
+        "label": "Broca rápida"
+      },
+      {
+        "label": "Desafios e prática"
+      },
+      {
+        "label": "Progresso e erros"
+      }
+    ],
+    "title": "Centro de prática",
+    "kicker": "CENTRO DE PRÁTICA",
+    "skill": {
+      "chip": "Audição",
+      "note": "A prática está aberta na próxima lição.",
+      "cta": "Exercícios de escuta",
+      "title": "Uma habilidade para construir"
+    },
+    "extra": {
+      "rows": [
+        {
+          "label": "Cartões Flash"
+        },
+        {
+          "label": "Desafio de velocidade"
+        },
+        {
+          "label": "Pratique exercícios"
+        },
+        {
+          "label": "Meus erros"
+        }
+      ],
+      "title": "Mais desafios"
+    },
+    "words": {
+      "title": "Palavras que precisam de revisão",
+      "cta": "Pratique-os"
+    }
   }
 };
