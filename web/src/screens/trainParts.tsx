@@ -27,12 +27,14 @@ export function MediaCard({
   phonetic,
   onPlay,
   playLabel,
+  level,
 }: {
   src: string;
   word: string;
   phonetic: string;
   onPlay: () => void;
   playLabel: string;
+  level?: string;
 }) {
   return (
     <section className="relative overflow-hidden rounded-[14px] border border-line">
@@ -46,7 +48,12 @@ export function MediaCard({
       >
         <Icon name="play" size={14} />
       </button>
-      <div className="absolute inset-x-3 bottom-3 flex flex-col items-start gap-0.5 text-white">
+      {level ? (
+        <span className="absolute bottom-3 end-3 rounded-full border border-white/35 bg-black/35 px-2 py-0.5 text-[9px] font-semibold text-white backdrop-blur">
+          {level}
+        </span>
+      ) : null}
+      <div className={"absolute inset-x-3 bottom-3 flex flex-col items-start gap-0.5 text-white" + (level ? " pe-12" : "")}>
         <b className="text-[26px] font-bold leading-tight" dir="ltr">
           {word}
         </b>

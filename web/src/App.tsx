@@ -33,6 +33,7 @@ import { Orders } from './screens/Orders';
 import { Welcome } from './screens/Welcome';
 import { Search } from './screens/Search';
 import { CommunityHub } from './screens/CommunityHub';
+import { LessonWord } from './screens/LessonWord';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -60,6 +61,7 @@ const BUILT: Record<string, ComponentType> = {
   '/games': Games,
   '/learn': Learn,
   '/lesson': Lesson,
+  '/lesson/new-word': LessonWord,
   '/unit/3': Unit3,
   '/review': Review,
   '/flashcards': Flashcards,
