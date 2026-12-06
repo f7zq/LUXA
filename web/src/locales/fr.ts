@@ -2141,5 +2141,93 @@ export const fr = {
       "cta": "Pratiquez-les",
       "title": "Des mots à revoir"
     }
+  },
+  "questions": {
+    "compose": {
+      "label": "Votre question",
+      "submit": "Postez la question",
+      "cancel": "Annuler",
+      "placeholder": "Écrivez votre question en anglais ici…",
+      "sent": "Votre question est publiée",
+      "title": "Demandez aux apprenants",
+      "needText": "Écrivez d'abord votre question."
+    },
+    "answersTitle": "Réponses",
+    "cta": "Poser une question",
+    "solved": "Résolu",
+    "meta": "{a} réponses · {h} utiles",
+    "emptyAnswer": "Pas encore de réponses. La première réponse démarre le fil.",
+    "title": "Questions des étudiants",
+    "noAnswers": "Pas encore de réponses",
+    "kicker": "QUESTIONS DES ÉTUDIANTS",
+    "helpful": "utile {h}",
+    "list": [
+      {
+        "answers": [
+          {
+            "text": "car cela va avec une durée, puisqu'avec un point de départ.",
+            "name": "Mariam El Gendy"
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "depuis trois ans, depuis 2020."
+          },
+          {
+            "text": "Si vous pouvez demander « combien de temps ? », utilisez-le pendant.",
+            "name": "Salma Adel"
+          },
+          {
+            "text": "puisque se trouve avec le présent parfait.",
+            "name": "Yasser Mounir"
+          }
+        ],
+        "text": "Comment puis-je distinguer depuis et depuis ?"
+      },
+      {
+        "text": "Que veut dire rassembler dans cette phrase ?",
+        "answers": [
+          {
+            "text": "rassembler signifie rassembler des choses provenant de différents endroits.",
+            "name": "Hoda Samir"
+          },
+          {
+            "text": "Cela peut aussi signifier tirer quelque chose de ce qui a été dit.",
+            "name": "Omar Zaki"
+          }
+        ]
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Mettez le mot dans une phrase de votre propre vie."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Révisez-le après une journée, après trois jours et après une semaine."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Écoutez-le dans une courte vidéo."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Utilisez des cartes au lieu de listes."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Associez-le à un mot que vous connaissez déjà."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Apprenez-le à un ami et expliquez-le pour que cela colle."
+          }
+        ],
+        "text": "Quelle est la meilleure façon de mémoriser de nouveaux mots ?"
+      },
+      {
+        "text": "Quand dois-je utiliser le présent parfait au lieu du passé simple ?"
+      }
+    ]
   }
 };

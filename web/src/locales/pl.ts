@@ -2141,5 +2141,93 @@ export const pl = {
       ],
       "title": "Więcej wyzwań"
     }
+  },
+  "questions": {
+    "answersTitle": "Odpowiedzi",
+    "solved": "Rozwiązany",
+    "title": "Pytania studentów",
+    "compose": {
+      "cancel": "Anulować",
+      "label": "Twoje pytanie",
+      "submit": "Opublikuj pytanie",
+      "sent": "Twoje pytanie zostało opublikowane",
+      "title": "Zapytaj uczniów",
+      "needText": "Najpierw napisz swoje pytanie.",
+      "placeholder": "Wpisz tutaj swoje pytanie z języka angielskiego…"
+    },
+    "cta": "Zadaj pytanie",
+    "helpful": "pomocny",
+    "kicker": "PYTANIA STUDENTÓW",
+    "noAnswers": "Nie ma jeszcze odpowiedzi",
+    "list": [
+      {
+        "answers": [
+          {
+            "name": "Mariam El Gendy",
+            "text": "bo idzie z długim czasem, ponieważ z punktem wyjścia."
+          },
+          {
+            "name": "Karima Fouada",
+            "text": "przez trzy lata, od 2020 r."
+          },
+          {
+            "name": "Salmy Adel",
+            "text": "Jeśli możesz zapytać „jak długo?”, użyj for."
+          },
+          {
+            "name": "Jaser Mounir",
+            "text": "ponieważ łączy się z czasem teraźniejszym idealnym."
+          }
+        ],
+        "text": "Jak odróżnić od i na zawsze?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Hoda Samir",
+            "text": "zbierać oznacza łączyć rzeczy z różnych miejsc."
+          },
+          {
+            "text": "Może to również oznaczać wypracowanie czegoś na podstawie tego, co zostało powiedziane.",
+            "name": "Omar Zaki"
+          }
+        ],
+        "text": "Co oznacza „zbierać” w tym zdaniu?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Ułóż to słowo w zdaniu ze swojego życia."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Przejrzyj go po jednym dniu, po trzech dniach i po tygodniu."
+          },
+          {
+            "name": "Karima Fouada",
+            "text": "Posłuchaj tego w krótkim filmie."
+          },
+          {
+            "name": "Salmy Adel",
+            "text": "Używaj kart zamiast list."
+          },
+          {
+            "name": "Jaser Mounir",
+            "text": "Połącz go ze słowem, które już znasz."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Naucz tego przyjaciela, a wyjaśnienie sprawi, że się utrwali."
+          }
+        ],
+        "text": "Jaki jest najlepszy sposób na zapamiętywanie nowych słów?"
+      },
+      {
+        "text": "Kiedy używamy czasu Present Perfect zamiast Past Simple?"
+      }
+    ],
+    "meta": "{a} odpowiedzi · {h} pomocne",
+    "emptyAnswer": "Nie ma jeszcze odpowiedzi. Pierwsza odpowiedź rozpoczyna wątek."
   }
 };

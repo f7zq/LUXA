@@ -2141,5 +2141,93 @@ export const nl = {
       ],
       "title": "Meer uitdagingen"
     }
+  },
+  "questions": {
+    "solved": "Opgelost",
+    "answersTitle": "Antwoorden",
+    "compose": {
+      "cancel": "Annuleren",
+      "label": "Jouw vraag",
+      "title": "Vraag het aan de leerlingen",
+      "submit": "Plaats de vraag",
+      "sent": "Uw vraag is geplaatst",
+      "placeholder": "Schrijf hier uw Engelse vraag...",
+      "needText": "Schrijf eerst uw vraag."
+    },
+    "cta": "Stel een vraag",
+    "helpful": "behulpzaam {h}",
+    "kicker": "STUDENTENVRAGEN",
+    "noAnswers": "Nog geen antwoorden",
+    "title": "Vragen van studenten",
+    "list": [
+      {
+        "answers": [
+          {
+            "name": "Mariam El Gendy",
+            "text": "want gaat met een tijdsduur, aangezien met een uitgangspunt."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "gedurende drie jaar, sinds 2020."
+          },
+          {
+            "text": "Als u kunt vragen \"hoe lang?\", gebruik dan voor.",
+            "name": "Salma Adel"
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "zit sindsdien bij de present perfect."
+          }
+        ],
+        "text": "Hoe weet ik sinds en voor elkaar?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Hoda Samir",
+            "text": "verzamelen betekent om dingen uit verschillende plaatsen samen te brengen."
+          },
+          {
+            "text": "Het kan ook betekenen dat je iets kunt opmaken uit wat er is gezegd.",
+            "name": "Omar Zaki"
+          }
+        ],
+        "text": "Wat betekent verzamelen in deze zin?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Zet het woord in een zin uit je eigen leven."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Bekijk het na een dag, na drie dagen en na een week."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Beluister het in een korte video."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Gebruik kaarten in plaats van lijsten."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Koppel het aan een woord dat je al kent."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Leer het aan een vriend, en door het uit te leggen blijft het hangen."
+          }
+        ],
+        "text": "Wat is de beste manier om nieuwe woorden te onthouden?"
+      },
+      {
+        "text": "Wanneer gebruik ik present perfect in plaats van past simple?"
+      }
+    ],
+    "meta": "{a} antwoorden · {h} nuttig",
+    "emptyAnswer": "Nog geen antwoorden. Het eerste antwoord start de draad."
   }
 };

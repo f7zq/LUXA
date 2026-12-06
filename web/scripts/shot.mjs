@@ -51,6 +51,13 @@ for (const r of routes) {
   await page.setViewport({ width: Number(w), height: baseHeight, deviceScaleFactor: 1 });
   await page.goto('http://127.0.0.1:5180' + r, { waitUntil: 'networkidle2', timeout: 30000 });
   await new Promise((res) => setTimeout(res, 700));
+  const clicks = process.env.LUXA_CLICK;
+  if (clicks) {
+    for (const sel of clicks.split(',')) {
+      await page.click(sel.trim());
+      await new Promise((res) => setTimeout(res, 500));
+    }
+  }
   const h = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
   if (!viewportOnly) {
     await page.setViewport({ width: Number(w), height: Math.max(baseHeight, h), deviceScaleFactor: 1 });

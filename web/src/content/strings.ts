@@ -1985,3 +1985,63 @@ export const practice = {
     ],
   },
 };
+
+export const questions = {
+  title: 'أسئلة المتعلمين',
+  kicker: 'STUDENT QUESTIONS',
+  cta: 'اطرح سؤالًا',
+  solved: 'تم الحل',
+  meta: '{a} إجابات · مفيد {h}',
+  noAnswers: 'لا توجد إجابات بعد',
+  helpful: 'مفيد {h}',
+  answersTitle: 'الإجابات',
+  emptyAnswer: 'لسه مفيش إجابات. أول رد بيفتح النقاش.',
+  compose: {
+    title: 'اسأل المتعلمين',
+    label: 'سؤالك',
+    placeholder: 'اكتب سؤالك عن الإنجليزي هنا…',
+    submit: 'انشر السؤال',
+    cancel: 'إلغاء',
+    sent: 'تم نشر سؤالك',
+    needText: 'اكتب سؤالك الأول.',
+  },
+  list: [
+    {
+      id: 'q1',
+      text: 'إزاي أفرق بين since وfor؟',
+      solved: true,
+      helpful: 3,
+      answers: [
+        { id: 'a1', name: 'مريم الجندي', initials: 'م', text: 'for بتيجي مع المدة، وsince مع نقطة البداية.' },
+        { id: 'a2', name: 'كريم فؤاد', initials: 'ك', text: 'for three years، since 2020.' },
+        { id: 'a3', name: 'سلمى عادل', initials: 'س', text: 'لو تقدر تسأل «كام مدة؟» استخدم for.' },
+        { id: 'a4', name: 'ياسر منير', initials: 'ي', text: 'since بتفضل مع المضارع التام.' },
+      ],
+    },
+    {
+      id: 'q2',
+      text: 'معنى كلمة gather في سياق الجملة؟',
+      solved: false,
+      helpful: 3,
+      answers: [
+        { id: 'a5', name: 'هدى سمير', initials: 'هـ', text: 'gather يعني يجمع حاجات من أماكن مختلفة.' },
+        { id: 'a6', name: 'عمر زكي', initials: 'ع', text: 'وممكن تجي بمعنى يستنتج من الكلام.' },
+      ],
+    },
+    {
+      id: 'q3',
+      text: 'أحسن طريقة احفظ بيها الكلمات الجديدة؟',
+      solved: true,
+      helpful: 3,
+      answers: [
+        { id: 'a7', name: 'نور حسن', initials: 'ن', text: 'اكتب الكلمة في جملة من حياتك.' },
+        { id: 'a8', name: 'مريم الجندي', initials: 'م', text: 'راجعها بعد يوم، وبعد ٣ أيام، وبعد أسبوع.' },
+        { id: 'a9', name: 'كريم فؤاد', initials: 'ك', text: 'اسمعها في فيديو قصير.' },
+        { id: 'a10', name: 'سلمى عادل', initials: 'س', text: 'استخدم البطاقات بدل القوايم.' },
+        { id: 'a11', name: 'ياسر منير', initials: 'ي', text: 'اربطها بكلمة إنت عارفها.' },
+        { id: 'a12', name: 'هدى سمير', initials: 'هـ', text: 'علّمها لصاحبك، الشرح بيثبّت.' },
+      ],
+    },
+    { id: 'q4', text: 'إمتى أستخدم present perfect بدل past simple؟', solved: false, helpful: 3, answers: [] },
+  ],
+};

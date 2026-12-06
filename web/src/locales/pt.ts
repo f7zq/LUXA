@@ -2141,5 +2141,93 @@ export const pt = {
       "title": "Palavras que precisam de revisão",
       "cta": "Pratique-os"
     }
+  },
+  "questions": {
+    "solved": "Resolvido",
+    "answersTitle": "Respostas",
+    "compose": {
+      "label": "Sua pergunta",
+      "submit": "Poste a pergunta",
+      "cancel": "Cancelar",
+      "needText": "Escreva sua pergunta primeiro.",
+      "placeholder": "Escreva sua pergunta em inglês aqui…",
+      "sent": "Sua pergunta foi postada",
+      "title": "Pergunte aos alunos"
+    },
+    "meta": "{a} respostas · {h} útil",
+    "emptyAnswer": "Ainda não há respostas. A primeira resposta inicia o tópico.",
+    "list": [
+      {
+        "answers": [
+          {
+            "name": "Mariam El Gendy",
+            "text": "pois vai com um período de tempo, já que tem um ponto de partida."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "por três anos, desde 2020."
+          },
+          {
+            "text": "Se você puder perguntar “quanto tempo?”, use for.",
+            "name": "Salma Adele"
+          },
+          {
+            "text": "já que fica com o presente perfeito.",
+            "name": "Yasser Mounir"
+          }
+        ],
+        "text": "Como posso saber desde então e por quê?"
+      },
+      {
+        "answers": [
+          {
+            "text": "reunir significa reunir coisas de lugares diferentes.",
+            "name": "Hoda Samir"
+          },
+          {
+            "name": "Omar Zaki",
+            "text": "Também pode significar resolver algo a partir do que foi dito."
+          }
+        ],
+        "text": "O que reunir significa nesta frase?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Coloque a palavra em uma frase de sua própria vida."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Revise-o depois de um dia, depois de três dias e depois de uma semana."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Ouça em um pequeno vídeo."
+          },
+          {
+            "name": "Salma Adele",
+            "text": "Use cartões em vez de listas."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Vincule-o a uma palavra que você já conhece."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Ensine a um amigo, explicar faz com que fique firme."
+          }
+        ],
+        "text": "Qual é a melhor maneira de lembrar palavras novas?"
+      },
+      {
+        "text": "Quando devo usar o presente perfeito em vez do passado simples?"
+      }
+    ],
+    "title": "Perguntas dos alunos",
+    "kicker": "PERGUNTAS DOS ALUNOS",
+    "noAnswers": "Ainda não há respostas",
+    "helpful": "útil {h}",
+    "cta": "Faça uma pergunta"
   }
 };

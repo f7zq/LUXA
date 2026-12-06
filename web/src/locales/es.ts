@@ -2141,5 +2141,93 @@ export const es = {
       "title": "La sugerencia de hoy",
       "note": "18 palabras deben ser revisadas"
     }
+  },
+  "questions": {
+    "cta": "hacer una pregunta",
+    "compose": {
+      "label": "Tu pregunta",
+      "cancel": "Cancelar",
+      "submit": "Publica la pregunta",
+      "title": "Pregunta a los alumnos",
+      "sent": "Tu pregunta está publicada",
+      "needText": "Escribe tu pregunta primero.",
+      "placeholder": "Escribe tu pregunta en inglés aquí..."
+    },
+    "answersTitle": "Respuestas",
+    "helpful": "útil {h}",
+    "kicker": "PREGUNTAS DE LOS ESTUDIANTES",
+    "title": "Preguntas de estudiantes",
+    "solved": "Resuelto",
+    "noAnswers": "Aún no hay respuestas",
+    "list": [
+      {
+        "answers": [
+          {
+            "name": "Mariam El Gendy",
+            "text": "porque va con un período de tiempo, ya que con un punto de partida."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "durante tres años, desde 2020."
+          },
+          {
+            "text": "Si puedes preguntar \"¿cuánto tiempo?\", úsalo para.",
+            "name": "salma adela"
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "puesto que se sienta con el presente perfecto."
+          }
+        ],
+        "text": "¿Cómo puedo saber desde y por aparte?"
+      },
+      {
+        "answers": [
+          {
+            "name": "hoda samir",
+            "text": "Reunir significa reunir cosas de diferentes lugares."
+          },
+          {
+            "name": "Omar Zaki",
+            "text": "También puede significar sacar algo de conclusiones a partir de lo dicho."
+          }
+        ],
+        "text": "¿Qué significa reunir en esta oración?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hasan",
+            "text": "Pon la palabra en una oración de tu propia vida."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Revíselo después de un día, después de tres días y después de una semana."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Escúchalo en un breve vídeo."
+          },
+          {
+            "name": "salma adela",
+            "text": "Utilice tarjetas en lugar de listas."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Vincúlalo a una palabra que ya conoces."
+          },
+          {
+            "name": "hoda samir",
+            "text": "Enséñeselo a un amigo, explicárselo hace que se mantenga."
+          }
+        ],
+        "text": "¿Cuál es la mejor manera de recordar palabras nuevas?"
+      },
+      {
+        "text": "¿Cuándo uso el presente perfecto en lugar del pasado simple?"
+      }
+    ],
+    "meta": "{a} respuestas · {h} útil",
+    "emptyAnswer": "Aún no hay respuestas. La primera respuesta inicia el hilo."
   }
 };

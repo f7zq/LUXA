@@ -2141,5 +2141,93 @@ export const id = {
       "title": "Sebuah keterampilan untuk dibangun",
       "cta": "Latihan mendengarkan"
     }
+  },
+  "questions": {
+    "cta": "Ajukan pertanyaan",
+    "solved": "Terselesaikan",
+    "answersTitle": "Jawaban",
+    "compose": {
+      "submit": "Posting pertanyaannya",
+      "cancel": "Membatalkan",
+      "placeholder": "Tulis pertanyaan bahasa Inggris Anda di sini…",
+      "needText": "Tulis pertanyaan Anda terlebih dahulu.",
+      "label": "Pertanyaan Anda",
+      "title": "Tanyakan kepada peserta didik",
+      "sent": "Pertanyaan Anda telah diposting"
+    },
+    "meta": "{a} jawaban · {h} bermanfaat",
+    "emptyAnswer": "Belum ada jawaban. Balasan pertama memulai thread.",
+    "helpful": "membantu {h}",
+    "title": "pertanyaan siswa",
+    "noAnswers": "Belum ada jawaban",
+    "list": [
+      {
+        "answers": [
+          {
+            "text": "untuk berjalan dengan jangka waktu, karena dengan titik awal.",
+            "name": "Mariam El Gendy"
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "selama tiga tahun, sejak tahun 2020."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Jika Anda boleh bertanya \"berapa lama?\", gunakan untuk."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "sejak duduk dengan present perfect."
+          }
+        ],
+        "text": "Bagaimana cara mengetahui sejak dan kapan?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Hoda Samir",
+            "text": "mengumpulkan artinya menyatukan sesuatu dari tempat yang berbeda."
+          },
+          {
+            "name": "Umar Zaki",
+            "text": "Ini juga bisa berarti mengerjakan sesuatu dari apa yang dikatakan."
+          }
+        ],
+        "text": "Apa arti berkumpul dalam kalimat ini?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Masukkan kata tersebut ke dalam kalimat dari kehidupan Anda sendiri."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Tinjaulah setelah satu hari, setelah tiga hari, dan setelah seminggu."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Dengarkan dalam video singkat."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Gunakan kartu, bukan daftar."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Tautkan ke kata yang sudah Anda ketahui."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Ajarkan pada teman, jelaskan agar melekat."
+          }
+        ],
+        "text": "Apa cara terbaik untuk mengingat kata-kata baru?"
+      },
+      {
+        "text": "Kapan saya menggunakan present perfect dan bukan past simple?"
+      }
+    ],
+    "kicker": "PERTANYAAN SISWA"
   }
 };

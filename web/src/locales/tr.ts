@@ -2141,5 +2141,93 @@ export const tr = {
       "cta": "İncelemeyi başlat",
       "note": "18 kelimenin gözden geçirilmesi gerekiyor"
     }
+  },
+  "questions": {
+    "solved": "Çözüldü",
+    "answersTitle": "Cevaplar",
+    "compose": {
+      "cancel": "İptal etmek",
+      "placeholder": "İngilizce sorunuzu buraya yazın…",
+      "title": "Öğrencilere sorun",
+      "submit": "Soruyu yayınla",
+      "sent": "Sorunuz yayınlandı",
+      "label": "Sorunuz",
+      "needText": "Önce sorunuzu yazın."
+    },
+    "meta": "{a} yanıt · {h} faydalı",
+    "kicker": "ÖĞRENCİ SORULARI",
+    "title": "Öğrenci soruları",
+    "helpful": "faydalı {h}",
+    "noAnswers": "Henüz yanıt yok",
+    "cta": "Bir soru sor",
+    "emptyAnswer": "Henüz cevap yok. İlk cevap konuyu başlatır.",
+    "list": [
+      {
+        "answers": [
+          {
+            "text": "for bir başlangıç ​​noktası olduğundan belli bir süre ile gider.",
+            "name": "Meryem El Gendy"
+          },
+          {
+            "name": "Kerim Fouad",
+            "text": "2020'den bu yana üç yıldır."
+          },
+          {
+            "text": "\"Ne kadar süre?\" diye sorabiliyorsanız for kullanın.",
+            "name": "Salma Adel"
+          },
+          {
+            "text": "şimdiki mükemmel ile oturduğundan beri.",
+            "name": "Yaser Münir"
+          }
+        ],
+        "text": "O zamandan bu yana ve ayrı ayrı nasıl anlarım?"
+      },
+      {
+        "text": "Bu cümlede toplanmak ne anlama geliyor?",
+        "answers": [
+          {
+            "name": "Hoda Samir",
+            "text": "toplamak, farklı yerlerden gelen şeyleri bir araya getirmek anlamına gelir."
+          },
+          {
+            "name": "Ömer Zaki",
+            "text": "Aynı zamanda söylenenlerden bir şeyler çıkarmak anlamına da gelebilir."
+          }
+        ]
+      },
+      {
+        "answers": [
+          {
+            "name": "Nur Hasan",
+            "text": "Kelimeyi kendi hayatınızdan bir cümleye koyun."
+          },
+          {
+            "name": "Meryem El Gendy",
+            "text": "Bir gün sonra, üç gün sonra ve bir hafta sonra gözden geçirin."
+          },
+          {
+            "name": "Kerim Fouad",
+            "text": "Kısa bir videoda dinleyin."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Listeler yerine kartları kullanın."
+          },
+          {
+            "name": "Yaser Münir",
+            "text": "Bunu zaten bildiğiniz bir kelimeye bağlayın."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Bir arkadaşınıza öğretin, açıklamak kalıcı olmasını sağlar."
+          }
+        ],
+        "text": "Yeni kelimeleri hatırlamanın en iyi yolu nedir?"
+      },
+      {
+        "text": "Geçmiş basit yerine şimdiki zamanı ne zaman kullanırım?"
+      }
+    ]
   }
 };

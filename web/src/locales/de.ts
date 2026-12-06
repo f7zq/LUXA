@@ -2141,5 +2141,93 @@ export const de = {
       "cta": "Übe sie",
       "title": "Wörter, die überprüft werden müssen"
     }
+  },
+  "questions": {
+    "cta": "Eine Frage stellen",
+    "compose": {
+      "label": "Deine Frage",
+      "submit": "Posten Sie die Frage",
+      "cancel": "Stornieren",
+      "sent": "Ihre Frage wurde veröffentlicht",
+      "title": "Fragen Sie die Lernenden",
+      "placeholder": "Schreiben Sie hier Ihre englische Frage…",
+      "needText": "Schreiben Sie zuerst Ihre Frage."
+    },
+    "answersTitle": "Antworten",
+    "solved": "Gelöst",
+    "helpful": "hilfreich {h}",
+    "noAnswers": "Noch keine Antworten",
+    "title": "Studentenfragen",
+    "kicker": "FRAGEN DER SCHÜLER",
+    "list": [
+      {
+        "answers": [
+          {
+            "text": "denn geht mit einer Zeitspanne, da mit einem Ausgangspunkt.",
+            "name": "Mariam El Gendy"
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "seit drei Jahren, seit 2020."
+          },
+          {
+            "text": "Wenn Sie fragen können: „Wie lange?“, verwenden Sie for.",
+            "name": "Salma Adel"
+          },
+          {
+            "text": "da sitzt mit dem present perfect.",
+            "name": "Yasser Mounir"
+          }
+        ],
+        "text": "Wie erkenne ich seit und für auseinander?"
+      },
+      {
+        "answers": [
+          {
+            "text": "sammeln bedeutet, Dinge von verschiedenen Orten zusammenzubringen.",
+            "name": "Hoda Samir"
+          },
+          {
+            "text": "Es kann auch bedeuten, aus dem Gesagten etwas herauszuarbeiten.",
+            "name": "Omar Zaki"
+          }
+        ],
+        "text": "Was bedeutet „versammeln“ in diesem Satz?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Fügen Sie das Wort in einen Satz aus Ihrem eigenen Leben ein."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Überprüfen Sie es nach einem Tag, nach drei Tagen und nach einer Woche."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Hören Sie es in einem kurzen Video."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Verwenden Sie Karten statt Listen."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Verknüpfen Sie es mit einem Wort, das Sie bereits kennen."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Bringen Sie es einem Freund bei. Wenn Sie es erklären, bleibt es hängen."
+          }
+        ],
+        "text": "Wie kann man sich neue Wörter am besten merken?"
+      },
+      {
+        "text": "Wann verwende ich Present Perfect statt Past Simple?"
+      }
+    ],
+    "emptyAnswer": "Noch keine Antworten. Die erste Antwort startet den Thread.",
+    "meta": "{a} antwortet · {h} hilfreich"
   }
 };

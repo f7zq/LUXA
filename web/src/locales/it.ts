@@ -2141,5 +2141,93 @@ export const it = {
       "title": "Il suggerimento di oggi",
       "note": "Sono necessarie 18 parole per la revisione"
     }
+  },
+  "questions": {
+    "compose": {
+      "label": "La tua domanda",
+      "cancel": "Cancellare",
+      "placeholder": "Scrivi qui la tua domanda in inglese...",
+      "needText": "Scrivi prima la tua domanda.",
+      "title": "Chiedi agli studenti",
+      "submit": "Pubblica la domanda",
+      "sent": "La tua domanda è stata pubblicata"
+    },
+    "answersTitle": "Risposte",
+    "solved": "Risolto",
+    "meta": "{a} risposte · {h} utile",
+    "title": "Domande degli studenti",
+    "helpful": "utile {h}",
+    "emptyAnswer": "Nessuna risposta ancora. La prima risposta avvia il thread.",
+    "cta": "Fai una domanda",
+    "kicker": "DOMANDE DEGLI STUDENTI",
+    "noAnswers": "Nessuna risposta ancora",
+    "list": [
+      {
+        "answers": [
+          {
+            "text": "poiché va con un periodo di tempo, poiché con un punto di partenza.",
+            "name": "Mariam El Gendy"
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "per tre anni, dal 2020."
+          },
+          {
+            "text": "Se puoi chiedere \"per quanto tempo?\", usa per.",
+            "name": "Salma Adel"
+          },
+          {
+            "text": "poiché si trova con il presente perfetto.",
+            "name": "Yasser Mounir"
+          }
+        ],
+        "text": "Come faccio a sapere da e per a parte?"
+      },
+      {
+        "text": "Cosa significa riunirsi in questa frase?",
+        "answers": [
+          {
+            "name": "Hoda Samir",
+            "text": "raccogliere significa riunire cose provenienti da luoghi diversi."
+          },
+          {
+            "text": "Può anche significare ricavare qualcosa da ciò che è stato detto.",
+            "name": "Omar Zaki"
+          }
+        ]
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Metti la parola in una frase della tua vita."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Rivedilo dopo un giorno, dopo tre giorni e dopo una settimana."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Ascoltalo in un breve video."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Usa le carte invece degli elenchi."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Collegalo a una parola che già conosci."
+          },
+          {
+            "name": "Hoda Samir",
+            "text": "Insegnalo a un amico, spiegare lo fa restare."
+          }
+        ],
+        "text": "Qual è il modo migliore per ricordare nuove parole?"
+      },
+      {
+        "text": "Quando utilizzo il presente perfetto invece del passato semplice?"
+      }
+    ]
   }
 };

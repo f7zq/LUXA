@@ -2141,5 +2141,93 @@ export const sv = {
       "cta": "Öva dem",
       "title": "Ord som behöver ses över"
     }
+  },
+  "questions": {
+    "cta": "Ställa en fråga",
+    "solved": "Löst",
+    "answersTitle": "Svar",
+    "compose": {
+      "cancel": "Avboka",
+      "placeholder": "Skriv din engelska fråga här...",
+      "title": "Fråga eleverna",
+      "needText": "Skriv din fråga först.",
+      "label": "Din fråga",
+      "submit": "Posta frågan",
+      "sent": "Din fråga är postad"
+    },
+    "meta": "{a} svar · {h} användbart",
+    "helpful": "hjälpsam {h}",
+    "kicker": "STUDENTFRÅGOR",
+    "noAnswers": "Inga svar än",
+    "list": [
+      {
+        "answers": [
+          {
+            "text": "för går med en lång tid, eftersom med en utgångspunkt.",
+            "name": "Mariam El Gendy"
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "i tre år, sedan 2020."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Om du kan fråga \"hur länge?\", använd för."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "sedan sitter med nuet perfekt."
+          }
+        ],
+        "text": "Hur kan jag se sedan och för isär?"
+      },
+      {
+        "answers": [
+          {
+            "text": "samla innebär att sammanföra saker från olika platser.",
+            "name": "Hoda Samir"
+          },
+          {
+            "text": "Det kan också innebära att man räknar ut något utifrån det som sagts.",
+            "name": "Omar Zaki"
+          }
+        ],
+        "text": "Vad betyder samla i den här meningen?"
+      },
+      {
+        "answers": [
+          {
+            "name": "Nour Hassan",
+            "text": "Sätt ordet i en mening från ditt eget liv."
+          },
+          {
+            "name": "Mariam El Gendy",
+            "text": "Granska det efter en dag, efter tre dagar och efter en vecka."
+          },
+          {
+            "name": "Karim Fouad",
+            "text": "Hör det i en kort video."
+          },
+          {
+            "name": "Salma Adel",
+            "text": "Använd kort istället för listor."
+          },
+          {
+            "name": "Yasser Mounir",
+            "text": "Länka det till ett ord du redan känner till."
+          },
+          {
+            "text": "Lär det till en vän, att förklara får det att fastna.",
+            "name": "Hoda Samir"
+          }
+        ],
+        "text": "Vad är det bästa sättet att komma ihåg nya ord?"
+      },
+      {
+        "text": "När använder jag present perfect istället för past simple?"
+      }
+    ],
+    "title": "Studentfrågor",
+    "emptyAnswer": "Inga svar än. Det första svaret startar tråden."
   }
 };
