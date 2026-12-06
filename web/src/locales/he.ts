@@ -2811,7 +2811,8 @@ export const he = {
     "hint": "הקלד @ כדי להזכיר חבר",
     "listLabel": "הצעות חברים",
     "reply": "תְגוּבָה",
-    "replyTo": "השב ל-{name}"
+    "replyTo": "השב ל-{name}",
+    "remove": "הסר את האזכור"
   },
   "sampleComments": {
     "post-1": [

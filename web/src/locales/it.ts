@@ -2811,7 +2811,8 @@ export const it = {
     "hint": "Digita @ per menzionare un membro",
     "listLabel": "Suggerimenti dei membri",
     "reply": "Rispondere",
-    "replyTo": "Rispondi a {nome}"
+    "replyTo": "Rispondi a {nome}",
+    "remove": "Rimuovi la menzione"
   },
   "sampleComments": {
     "post-2": [

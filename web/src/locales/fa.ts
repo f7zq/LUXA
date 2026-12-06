@@ -2811,7 +2811,8 @@ export const fa = {
     "listLabel": "پیشنهادات اعضا",
     "hint": "برای ذکر عضو، @ را تایپ کنید",
     "reply": "پاسخ دهید",
-    "replyTo": "پاسخ به {name}"
+    "replyTo": "پاسخ به {name}",
+    "remove": "ذکر را حذف کنید"
   },
   "sampleComments": {
     "post-1": [

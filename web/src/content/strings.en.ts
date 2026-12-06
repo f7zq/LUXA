@@ -2559,6 +2559,7 @@ export const en: Dict = {
     hint: 'Type @ to mention a member',
     reply: 'Reply',
     replyTo: 'Reply to {name}',
+    remove: 'Remove the mention',
   },
   memberProfile: {
     back: 'Back',

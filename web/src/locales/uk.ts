@@ -2811,7 +2811,8 @@ export const uk = {
     "listLabel": "Пропозиції учасників",
     "hint": "Введіть @, щоб згадати учасника",
     "reply": "Відповісти",
-    "replyTo": "Відповісти {name}"
+    "replyTo": "Відповісти {name}",
+    "remove": "Видалити згадку"
   },
   "sampleComments": {
     "post-1": [

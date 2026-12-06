@@ -2811,7 +2811,8 @@ export const pl = {
     "listLabel": "Sugestie członków",
     "hint": "Wpisz @, aby wspomnieć o członku",
     "reply": "Odpowiedź",
-    "replyTo": "Odpowiedz dla {name}"
+    "replyTo": "Odpowiedz dla {name}",
+    "remove": "Usuń wzmiankę"
   },
   "sampleComments": {
     "post-1": [

@@ -5,11 +5,27 @@ import { useStore } from '../store';
 import { handleOf, members } from '../content/members';
 import { applyMention, mentionQuery, splitMentions } from '../lib/mentions';
 
-/* The field every comment box uses. Typing @ opens the member list, the list narrows as the reader types, and
-   picking a row writes that member's handle into the text. The handle is the mention: it is what gets stored and
-   what the renderer turns back into a link, so nothing about the comment changes shape after it is posted. */
+/* The field every comment box uses. A mention is a token, not text: a handle written at the start of the value is
+   lifted out of the input and drawn as a gold chip carrying the member's name, so a reply reads as being to that
+   person instead of showing a raw UR_ code. Backspace at the start of the text removes the chip as one unit, and
+   what the caller stores does not change: the handles still lead the plain text exactly as before. Typing @ still
+   opens the member list, and a mention picked in the middle of a sentence stays inline as text. */
 
 type Row = { handle: string; name: string; initials: string };
+
+const LEADING = /^((?:UR_[A-Za-z0-9_]+[ \t]+)*)([\s\S]*)$/;
+
+/** The value cut into the handles it starts with and the text that follows them. */
+function splitValue(value: string): { chips: string[]; body: string } {
+  const m = value.match(LEADING);
+  if (!m) return { chips: [], body: value };
+  const head = m[1].trim();
+  return { chips: head ? head.split(/\s+/) : [], body: m[2] };
+}
+
+function joinValue(chips: string[], body: string): string {
+  return chips.length ? `${chips.join(' ')} ${body}` : body;
+}
 
 export function MentionField({
   value,
@@ -43,11 +59,19 @@ export function MentionField({
   const self = useStore().s.profile.username;
   const ref = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
   const pending = useRef<number | null>(null);
-  const [caret, setCaret] = useState(value.length);
+  const { chips, body } = splitValue(value);
+  const [caret, setCaret] = useState(body.length);
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(0);
 
-  const q = mentionQuery(value, caret);
+  /* A chip shows the person, so the handle is looked up in the member directory and the name comes from the
+     dictionary. A handle that is not a member keeps its own text, so nothing is ever guessed. */
+  const nameOf = (handle: string) => {
+    const m = members.find((x) => x.handle.toLowerCase() === handle.toLowerCase());
+    return m ? t.members[m.key].name : handle;
+  };
+
+  const q = mentionQuery(body, caret);
   const rowsShown = useMemo<Row[]>(() => {
     if (!q) return [];
     const needle = q.query.trim().toLowerCase();
@@ -78,10 +102,18 @@ export function MentionField({
   };
 
   const pick = (handle: string) => {
-    const next = applyMention(value, caret, handle);
-    onChange(next.text);
-    pending.current = next.caret;
+    const next = applyMention(body, caret, handle);
+    const combined = joinValue(chips, next.text);
+    const parsed = splitValue(combined);
+    onChange(combined);
+    /* A handle that became a chip is no longer part of the text, so the caret moves back by its length. */
+    pending.current = Math.max(0, next.caret - (combined.length - parsed.body.length));
     setDismissed(true);
+  };
+
+  const removeChip = (index: number) => {
+    onChange(joinValue(chips.filter((_, i) => i !== index), body));
+    pending.current = 0;
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -107,6 +139,15 @@ export function MentionField({
         return;
       }
     }
+    /* Backspace at the very start of the text takes the chip before it away in one step. */
+    if (e.key === 'Backspace' && chips.length > 0) {
+      const el = e.currentTarget;
+      if (el.selectionStart === 0 && el.selectionEnd === 0) {
+        e.preventDefault();
+        removeChip(chips.length - 1);
+        return;
+      }
+    }
     if (e.key === 'Enter' && !multiline) {
       e.preventDefault();
       onSubmit?.();
@@ -115,7 +156,7 @@ export function MentionField({
 
   const shared = {
     ref: ref as never,
-    value,
+    value: body,
     placeholder,
     'aria-label': ariaLabel ?? placeholder,
     autoFocus,
@@ -123,7 +164,7 @@ export function MentionField({
     onKeyDown,
     onBlur,
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      onChange(e.target.value);
+      onChange(joinValue(chips, e.target.value));
       track(e.target);
     },
     onSelect: (e: React.SyntheticEvent<HTMLInputElement | HTMLTextAreaElement>) => track(e.currentTarget),
@@ -131,13 +172,40 @@ export function MentionField({
     ...extra,
   };
 
+  const textClass = 'min-w-0 flex-1 resize-none bg-transparent p-0 text-ink outline-none placeholder:text-ink3/70';
+
   return (
     <div className={'relative ' + className}>
-      {multiline ? (
-        <textarea {...shared} rows={rows} className={'resize-none ' + fieldClassName} />
-      ) : (
-        <input type="text" {...shared} className={fieldClassName} />
-      )}
+      {/* The chips live in the field's own box, so they sit at the start of it: right in Arabic, left in English. */}
+      <div
+        className={'flex flex-wrap items-center gap-1.5 ' + fieldClassName}
+        onClick={() => ref.current?.focus()}
+      >
+        {chips.map((handle, i) => (
+          <span
+            key={`${handle}-${i}`}
+            className="inline-flex max-w-full flex-none items-center gap-1 rounded-[6px] bg-gold/15 px-1.5 py-0.5 text-[11px] font-semibold text-goldBright"
+          >
+            <span className="truncate">{nameOf(handle)}</span>
+            <button
+              type="button"
+              aria-label={t.mentions.remove}
+              onClick={(e) => {
+                e.stopPropagation();
+                removeChip(i);
+              }}
+              className="flex-none text-[12px] leading-none text-goldBright/80"
+            >
+              ×
+            </button>
+          </span>
+        ))}
+        {multiline ? (
+          <textarea {...shared} rows={rows} className={textClass} />
+        ) : (
+          <input type="text" {...shared} className={textClass} />
+        )}
+      </div>
 
       {open ? (
         <ul

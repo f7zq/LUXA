@@ -2811,7 +2811,8 @@ export const id = {
     "hint": "Ketik @ untuk menyebutkan anggota",
     "listLabel": "saran anggota",
     "reply": "Membalas",
-    "replyTo": "Balas ke {nama}"
+    "replyTo": "Balas ke {nama}",
+    "remove": "Hapus penyebutannya"
   },
   "sampleComments": {
     "post-1": [

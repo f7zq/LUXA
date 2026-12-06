@@ -2811,7 +2811,8 @@ export const ur = {
     "listLabel": "اراکین کی تجاویز",
     "hint": "کسی ممبر کا ذکر کرنے کے لیے @ ٹائپ کریں۔",
     "reply": "جواب دیں۔",
-    "replyTo": "{name} کو جواب دیں"
+    "replyTo": "{name} کو جواب دیں",
+    "remove": "ذکر کو ہٹا دیں۔"
   },
   "sampleComments": {
     "post-2": [

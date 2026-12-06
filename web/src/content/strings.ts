@@ -2595,6 +2595,7 @@ export const mentions = {
   hint: 'اكتب @ لإشارة عضو',
   reply: 'رد',
   replyTo: 'الرد على {name}',
+  remove: 'إزالة الإشارة',
 };
 
 export const memberProfile = {

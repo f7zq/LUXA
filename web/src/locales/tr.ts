@@ -2811,7 +2811,8 @@ export const tr = {
     "listLabel": "Üye önerileri",
     "hint": "Bir üyeden bahsetmek için @ yazın",
     "reply": "Cevap vermek",
-    "replyTo": "{name}'e yanıt ver"
+    "replyTo": "{name}'e yanıt ver",
+    "remove": "Bahsi kaldır"
   },
   "sampleComments": {
     "post-2": [

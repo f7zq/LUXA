@@ -237,21 +237,18 @@ export function StoryFeed() {
                     )}
 
                     {open === key ? (
-                      <div className="flex items-center gap-1.5">
+                      /* The answer gets the full width and wraps, so a reply naming someone still reads in full
+                         instead of scrolling inside a narrow single-line box. */
+                      <div className="flex flex-col gap-1.5">
                         <MentionField
                           autoFocus
+                          multiline
+                          rows={2}
                           value={text}
                           onChange={setText}
-                          onSubmit={() => {
-                            if (!text.trim()) return;
-                            addFeedback(story.id, kind, text.trim(), me, myInitial);
-                            setText('');
-                            setOpen(null);
-                          }}
                           extra={{ 'data-fb-input': kind }}
                           placeholder={kind === 'good' ? d.goodPh : d.fixPh}
-                          className="min-w-0 flex-1"
-                          fieldClassName="h-8 w-full rounded-[7px] border border-line bg-surface2 px-2 text-[10.5px] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+                          fieldClassName="w-full rounded-[7px] border border-line bg-surface2 px-2 py-1.5 text-[10.5px] leading-[1.8] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
                         />
                         <button
                           type="button"
@@ -262,7 +259,7 @@ export function StoryFeed() {
                             setText('');
                             setOpen(null);
                           }}
-                          className="h-8 flex-none rounded-[7px] bg-goldgrad px-2.5 text-[10px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
+                          className="h-8 self-end rounded-[7px] bg-goldgrad px-3 text-[10px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
                         >
                           {d.send}
                         </button>

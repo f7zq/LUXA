@@ -2811,7 +2811,8 @@ export const zh = {
     "listLabel": "会员建议",
     "hint": "输入@以提及成员",
     "reply": "回复",
-    "replyTo": "回复{名字}"
+    "replyTo": "回复{名字}",
+    "remove": "删除提及"
   },
   "sampleComments": {
     "post-1": [

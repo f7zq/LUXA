@@ -2811,7 +2811,8 @@ export const sv = {
     "hint": "Skriv @ för att nämna en medlem",
     "listLabel": "Medlemsförslag",
     "reply": "Svar",
-    "replyTo": "Svara till {name}"
+    "replyTo": "Svara till {name}",
+    "remove": "Ta bort omnämnandet"
   },
   "sampleComments": {
     "post-2": [

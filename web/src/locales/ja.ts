@@ -2811,7 +2811,8 @@ export const ja = {
     "listLabel": "メンバーの提案",
     "hint": "@ を入力してメンバーに言及します",
     "reply": "返事",
-    "replyTo": "{名前} に返信"
+    "replyTo": "{名前} に返信",
+    "remove": "言及を削除する"
   },
   "sampleComments": {
     "post-1": [

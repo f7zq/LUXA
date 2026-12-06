@@ -2811,7 +2811,8 @@ export const el = {
     "listLabel": "Προτάσεις μελών",
     "hint": "Πληκτρολογήστε @ για να αναφέρετε ένα μέλος",
     "reply": "Απάντηση",
-    "replyTo": "Απάντηση στο {name}"
+    "replyTo": "Απάντηση στο {name}",
+    "remove": "Αφαιρέστε την αναφορά"
   },
   "sampleComments": {
     "post-1": [

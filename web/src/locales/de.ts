@@ -2811,7 +2811,8 @@ export const de = {
     "listLabel": "Vorschläge für Mitglieder",
     "hint": "Geben Sie @ ein, um ein Mitglied zu erwähnen",
     "reply": "Antwort",
-    "replyTo": "Antwort an {Name}"
+    "replyTo": "Antwort an {Name}",
+    "remove": "Entfernen Sie die Erwähnung"
   },
   "sampleComments": {
     "post-1": [

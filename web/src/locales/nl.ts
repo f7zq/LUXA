@@ -2811,7 +2811,8 @@ export const nl = {
     "hint": "Typ @ om een ​​lid te vermelden",
     "listLabel": "Suggesties van leden",
     "reply": "Antwoord",
-    "replyTo": "Reageer op {naam}"
+    "replyTo": "Reageer op {naam}",
+    "remove": "Verwijder de vermelding"
   },
   "sampleComments": {
     "post-1": [
