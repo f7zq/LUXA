@@ -172,7 +172,12 @@ export const pl = {
     "postActions": {
       "like": "upodobania",
       "comment": "uwagi",
-      "writeComment": "Napisz komentarz…"
+      "writeComment": "Napisz komentarz…",
+      "report": "Raport",
+      "close": "Zamknąć",
+      "commentsTitle": "Uwagi",
+      "unsave": "Usuń z zapisanych",
+      "save": "Zapisz post"
     },
     "copyLink": "Skopiuj link do posta",
     "postsLabel": "Słowa w tym poście",

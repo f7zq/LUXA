@@ -165,7 +165,12 @@ export const ru = {
     "postActions": {
       "like": "любит",
       "comment": "комментарии",
-      "writeComment": "Написать комментарий…"
+      "writeComment": "Написать комментарий…",
+      "unsave": "Удалить из сохраненных",
+      "close": "Закрывать",
+      "commentsTitle": "Комментарии",
+      "report": "Отчет",
+      "save": "Сохранить публикацию"
     },
     "posts": [
       {

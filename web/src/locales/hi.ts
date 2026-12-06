@@ -169,7 +169,12 @@ export const hi = {
     "postActions": {
       "like": "पसंद है",
       "comment": "टिप्पणियाँ",
-      "writeComment": "एक टिप्पणी लिखें…"
+      "writeComment": "एक टिप्पणी लिखें…",
+      "close": "बंद करना",
+      "commentsTitle": "टिप्पणियाँ",
+      "unsave": "सहेजे गए से हटाएँ",
+      "report": "प्रतिवेदन",
+      "save": "पोस्ट सहेजें"
     },
     "storyMute": "खाता म्यूट करें",
     "storyMenu": "कहानी के विकल्प",

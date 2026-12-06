@@ -172,7 +172,12 @@ export const ko = {
     "postActions": {
       "like": "좋아한다",
       "comment": "댓글",
-      "writeComment": "댓글을 쓰세요…"
+      "writeComment": "댓글을 쓰세요…",
+      "commentsTitle": "댓글",
+      "report": "보고서",
+      "close": "닫다",
+      "save": "게시물 저장",
+      "unsave": "저장된 항목에서 삭제"
     },
     "postsLabel": "이번 포스팅에 나온 단어",
     "posts": [

@@ -170,7 +170,12 @@ export const fa = {
     "postActions": {
       "like": "دوست دارد",
       "comment": "نظرات",
-      "writeComment": "نظر بنویس…"
+      "writeComment": "نظر بنویس…",
+      "close": "بستن",
+      "report": "گزارش دهید",
+      "commentsTitle": "نظرات",
+      "save": "ذخیره پست",
+      "unsave": "حذف از ذخیره شده"
     },
     "storyMuted": "حساب قطع شد",
     "storyMute": "بی‌صدا کردن حساب",

@@ -513,8 +513,14 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
   );
 }
 
-function PostMenu({ label }: { label: string }) {
+/* The options on a post itself. The mockup puts the same three rows here for everyone, and the author's own post
+   is the one that will carry edit and delete once the feed can rewrite a published post. */
+function PostMenu({ label, id }: { label: string; id: string }) {
   const { t } = useI18n();
+  const { s, toggleSave } = useStore();
+  const saved = s.saved[id] === true;
+  const item =
+    'cursor-pointer rounded-[8px] px-3 py-2 text-sm2 text-ink2 outline-none data-[highlighted]:bg-surface3';
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
@@ -526,13 +532,19 @@ function PostMenu({ label }: { label: string }) {
         <DropdownMenu.Content
           align="start"
           sideOffset={6}
-          className="min-w-[180px] rounded-md border border-line bg-surface2 p-1 shadow-pop"
+          className="min-w-[200px] rounded-md border border-line bg-surface2 p-1 shadow-pop"
         >
+          <DropdownMenu.Item className={item} onSelect={() => toggleSave(id)}>
+            {saved ? t.home.postActions.unsave : t.home.postActions.save}
+          </DropdownMenu.Item>
           <DropdownMenu.Item
-            className="cursor-pointer rounded-[8px] px-3 py-2 text-sm2 text-ink2 outline-none data-[highlighted]:bg-surface3"
+            className={item}
             onSelect={() => void navigator.clipboard?.writeText(location.href)}
           >
             {t.home.copyLink}
+          </DropdownMenu.Item>
+          <DropdownMenu.Item className={item} onSelect={() => undefined}>
+            {t.home.postActions.report}
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
@@ -627,31 +639,59 @@ function PostActions({
           </button>
         ) : null}
       </div>
+      {/* The thread opens over the feed the way the mockup draws it: an overlay with a header, the list, and the
+          writing box under it, instead of stretching the post inside the feed. */}
       {open ? (
-        <MentionField
-          autoFocus
-          value={draft}
-          onChange={setDraft}
-          onSubmit={submitComment}
-          placeholder={t.home.postActions.writeComment}
-          fieldClassName="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
-        />
+        <div
+          className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.home.postActions.commentsTitle}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setOpen(false);
+          }}
+        >
+          <div className="flex max-h-[86vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[14px] border border-line bg-surface shadow-pop">
+            <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+              <h2 className="m-0 text-base2 font-bold text-ink">
+                {t.home.postActions.commentsTitle} · <span className="font-en text-ink3">{comments + extra}</span>
+              </h2>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={t.home.postActions.close}
+                className="text-[10.5px] font-semibold text-goldBright"
+              >
+                {t.home.postActions.close}
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-3.5 py-2">
+              <CommentThread
+                rows={rows}
+                selfHandle={selfHandle}
+                onReply={(handle) => setDraft((d) => startWithMention(d, handle))}
+                replyLabel={t.mentions.reply}
+                replyToLabel={t.mentions.replyTo}
+                pinnedId={owner ? (s.pinnedComment ?? {})[id] ?? '' : ''}
+                onPin={owner ? (commentId) => pinComment(id, (s.pinnedComment ?? {})[id] === commentId ? null : commentId) : undefined}
+                pinLabel={t.pins.pin}
+                unpinLabel={t.pins.unpin}
+                pinnedLabel={t.pins.badge}
+              />
+            </div>
+            <div className="border-t border-line px-3.5 py-2.5">
+              <MentionField
+                autoFocus
+                value={draft}
+                onChange={setDraft}
+                onSubmit={submitComment}
+                placeholder={t.home.postActions.writeComment}
+                fieldClassName="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+              />
+            </div>
+          </div>
+        </div>
       ) : null}
-      <CommentThread
-        rows={rows}
-        selfHandle={selfHandle}
-        onReply={(handle) => {
-          setDraft((d) => startWithMention(d, handle));
-          setOpen(true);
-        }}
-        replyLabel={t.mentions.reply}
-        replyToLabel={t.mentions.replyTo}
-        pinnedId={owner ? (s.pinnedComment ?? {})[id] ?? '' : ''}
-        onPin={owner ? (commentId) => pinComment(id, (s.pinnedComment ?? {})[id] === commentId ? null : commentId) : undefined}
-        pinLabel={t.pins.pin}
-        unpinLabel={t.pins.unpin}
-        pinnedLabel={t.pins.badge}
-      />
     </>
   );
 }
@@ -671,6 +711,7 @@ function NewPost({ post }: { post: OwnPost }) {
             {t.home.composer.now} · <span dir="ltr" className="font-en">{when}</span>
           </span>
         </div>
+        <PostMenu label={t.home.posts[0].menu} id={post.id} />
       </div>
       <p className="m-0 whitespace-pre-wrap text-body2 text-inkStrong">{post.body}</p>
       <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0].share} save={t.home.posts[0].save} owner />
@@ -693,7 +734,7 @@ function PostOne() {
             <span dir="ltr">{p.handle}</span> · {p.meta}
           </span>
         </Link>
-        <PostMenu label={p.menu} />
+        <PostMenu label={p.menu} id="post-1" />
       </div>
       <p className="m-0 text-body2 text-inkStrong">
         {p.body} <strong className="font-bold text-inkStrong">{p.bodyStrong}</strong>
@@ -726,7 +767,7 @@ function PostTwo() {
             <span dir="ltr">{p.handle}</span> · {p.meta}
           </span>
         </Link>
-        <PostMenu label={p.menu} />
+        <PostMenu label={p.menu} id="post-2" />
       </div>
       <p className="m-0 text-body2 text-inkStrong">{p.body}</p>
       <div className="flex flex-col gap-2">

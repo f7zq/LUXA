@@ -164,7 +164,12 @@ export const de = {
     "postActions": {
       "comment": "Kommentare",
       "like": "mag",
-      "writeComment": "Schreibe einen Kommentar…"
+      "writeComment": "Schreibe einen Kommentar…",
+      "commentsTitle": "Kommentare",
+      "close": "Schließen",
+      "report": "Bericht",
+      "unsave": "Aus gespeicherten Dateien entfernen",
+      "save": "Beitrag speichern"
     },
     "postsLabel": "Wörter in diesem Beitrag",
     "copyLink": "Link zum Beitrag kopieren",

@@ -172,7 +172,12 @@ export const ja = {
     "postActions": {
       "like": "好き",
       "comment": "コメント",
-      "writeComment": "コメントを書いて…"
+      "writeComment": "コメントを書いて…",
+      "close": "近い",
+      "report": "報告",
+      "commentsTitle": "コメント",
+      "save": "投稿を保存する",
+      "unsave": "保存済みから削除"
     },
     "postsLabel": "この投稿の言葉",
     "posts": [

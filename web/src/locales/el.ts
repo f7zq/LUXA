@@ -172,7 +172,12 @@ export const el = {
     "postActions": {
       "comment": "σχόλια",
       "writeComment": "Γράψτε ένα σχόλιο…",
-      "like": "αρέσει"
+      "like": "αρέσει",
+      "close": "Κοντά",
+      "report": "Εκθεση",
+      "unsave": "Κατάργηση από αποθηκευμένο",
+      "commentsTitle": "Σχόλια",
+      "save": "Αποθήκευση ανάρτησης"
     },
     "postsLabel": "Λέξεις σε αυτή την ανάρτηση",
     "posts": [

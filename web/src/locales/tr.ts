@@ -164,7 +164,12 @@ export const tr = {
     "postActions": {
       "like": "beğeniler",
       "comment": "yorumlar",
-      "writeComment": "Bir yorum yazın…"
+      "writeComment": "Bir yorum yazın…",
+      "report": "Rapor",
+      "unsave": "Kaydedilenlerden kaldır",
+      "close": "Kapalı",
+      "commentsTitle": "Yorumlar",
+      "save": "Gönderiyi kaydet"
     },
     "posts": [
       {

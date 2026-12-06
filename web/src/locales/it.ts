@@ -172,7 +172,12 @@ export const it = {
     "postActions": {
       "like": "piace",
       "comment": "commenti",
-      "writeComment": "Scrivi un commento..."
+      "writeComment": "Scrivi un commento...",
+      "commentsTitle": "Commenti",
+      "close": "Vicino",
+      "report": "Rapporto",
+      "save": "Salva messaggio",
+      "unsave": "Rimuovi da salvato"
     },
     "postsLabel": "Parole in questo post",
     "posts": [

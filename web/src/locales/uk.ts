@@ -173,7 +173,12 @@ export const uk = {
     "postActions": {
       "comment": "коментарі",
       "like": "подобається",
-      "writeComment": "Напишіть коментар…"
+      "writeComment": "Напишіть коментар…",
+      "unsave": "Видалити зі збережених",
+      "report": "звіт",
+      "commentsTitle": "Коментарі",
+      "close": "Закрити",
+      "save": "Зберегти публікацію"
     },
     "copyLink": "Копіювати посилання на публікацію",
     "posts": [

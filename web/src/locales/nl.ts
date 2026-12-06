@@ -172,7 +172,12 @@ export const nl = {
     "postActions": {
       "comment": "opmerkingen",
       "writeComment": "Schrijf een reactie…",
-      "like": "houdt"
+      "like": "houdt",
+      "report": "Rapport",
+      "close": "Dichtbij",
+      "commentsTitle": "Opmerkingen",
+      "save": "Bericht opslaan",
+      "unsave": "Verwijderen uit opgeslagen"
     },
     "posts": [
       {

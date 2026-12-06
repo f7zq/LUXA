@@ -164,7 +164,12 @@ export const fr = {
     "postActions": {
       "like": "goûts",
       "writeComment": "Écrivez un commentaire…",
-      "comment": "commentaires"
+      "comment": "commentaires",
+      "report": "Rapport",
+      "unsave": "Supprimer de l'enregistrement",
+      "close": "Fermer",
+      "commentsTitle": "Commentaires",
+      "save": "Enregistrer la publication"
     },
     "posts": [
       {

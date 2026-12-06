@@ -213,7 +213,12 @@ export const sv = {
     "postActions": {
       "like": "gillar",
       "writeComment": "Skriv en kommentar...",
-      "comment": "kommentarer"
+      "comment": "kommentarer",
+      "close": "Nära",
+      "report": "Rapportera",
+      "unsave": "Ta bort från sparade",
+      "save": "Spara inlägget",
+      "commentsTitle": "Kommentarer"
     },
     "copyLink": "Kopiera länken till inlägget",
     "postsLabel": "Ord i detta inlägg",

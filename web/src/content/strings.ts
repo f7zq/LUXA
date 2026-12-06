@@ -119,7 +119,16 @@ export const home = {
     nearby: 'قريب منك',
   },
   postsLabel: 'كلمات في المنشور',
-  postActions: { like: 'إعجاب', comment: 'تعليق', writeComment: '⟦اكتب|اكتبي⟧ تعليقًا…' },
+  postActions: {
+    like: 'إعجاب',
+    comment: 'تعليق',
+    writeComment: '⟦اكتب|اكتبي⟧ تعليقًا…',
+    commentsTitle: 'التعليقات',
+    close: 'إغلاق',
+    save: 'حفظ المنشور',
+    unsave: 'إلغاء الحفظ',
+    report: 'إبلاغ',
+  },
   copyLink: 'نسخ رابط المنشور',
   sortLabel: 'ترتيب المنشورات',
   posts: [

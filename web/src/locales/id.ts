@@ -172,7 +172,12 @@ export const id = {
     "postActions": {
       "like": "suka",
       "comment": "komentar",
-      "writeComment": "Tulis komentar…"
+      "writeComment": "Tulis komentar…",
+      "close": "Menutup",
+      "unsave": "Hapus dari yang disimpan",
+      "report": "Laporan",
+      "commentsTitle": "Komentar",
+      "save": "Simpan postingan"
     },
     "postsLabel": "Kata-kata dalam postingan ini",
     "sortLabel": "Urutkan postingan",

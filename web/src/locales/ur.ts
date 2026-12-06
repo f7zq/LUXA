@@ -172,7 +172,12 @@ export const ur = {
     "postActions": {
       "like": "پسند کرتا ہے",
       "comment": "تبصرے",
-      "writeComment": "ایک تبصرہ لکھیں…"
+      "writeComment": "ایک تبصرہ لکھیں…",
+      "report": "رپورٹ",
+      "close": "بند",
+      "save": "پوسٹ محفوظ کریں۔",
+      "commentsTitle": "تبصرے",
+      "unsave": "محفوظ کردہ سے ہٹا دیں۔"
     },
     "posts": [
       {

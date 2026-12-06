@@ -164,7 +164,12 @@ export const zh = {
     "postActions": {
       "like": "喜欢",
       "comment": "评论",
-      "writeComment": "写评论..."
+      "writeComment": "写评论...",
+      "close": "关闭",
+      "commentsTitle": "评论",
+      "report": "报告",
+      "save": "保存帖子",
+      "unsave": "从已保存的中删除"
     },
     "sortLabel": "对帖子进行排序",
     "copyLink": "复制链接到帖子",

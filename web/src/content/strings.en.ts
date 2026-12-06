@@ -226,7 +226,16 @@ export const en: Dict = {
       nearby: 'Near you',
     },
     postsLabel: 'Words in this post',
-    postActions: { like: 'likes', comment: 'comments', writeComment: 'Write a comment…' },
+    postActions: {
+      like: 'likes',
+      comment: 'comments',
+      writeComment: 'Write a comment…',
+      commentsTitle: 'Comments',
+      close: 'Close',
+      save: 'Save post',
+      unsave: 'Remove from saved',
+      report: 'Report',
+    },
     copyLink: 'Copy link to post',
     sortLabel: 'Sort posts',
     posts: [

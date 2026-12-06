@@ -172,7 +172,12 @@ export const he = {
     "postActions": {
       "like": "אוהב",
       "comment": "הערות",
-      "writeComment": "כתוב תגובה…"
+      "writeComment": "כתוב תגובה…",
+      "close": "לִסְגוֹר",
+      "unsave": "הסר מהשמורות",
+      "commentsTitle": "הערות",
+      "report": "דִוּוּחַ",
+      "save": "שמור פוסט"
     },
     "postsLabel": "מילים בפוסט הזה",
     "copyLink": "העתק קישור לפוסט",

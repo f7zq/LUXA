@@ -164,7 +164,12 @@ export const es = {
     "postActions": {
       "like": "gustos",
       "comment": "comentarios",
-      "writeComment": "Escribe un comentario…"
+      "writeComment": "Escribe un comentario…",
+      "close": "Cerca",
+      "report": "Informe",
+      "commentsTitle": "Comentarios",
+      "save": "Guardar publicación",
+      "unsave": "Quitar de guardado"
     },
     "sortLabel": "Ordenar publicaciones",
     "posts": [
