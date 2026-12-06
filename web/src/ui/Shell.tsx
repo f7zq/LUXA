@@ -62,15 +62,12 @@ export function TopBar() {
   );
 }
 
-export function PageHead({ title, eyebrow, aside }: { title: string; eyebrow: string; aside?: React.ReactNode }) {
+export function PageHead({ title, aside }: { title: string; aside?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-start gap-1.5 pb-3.5 pt-4 lg:flex-row lg:items-end lg:justify-between lg:gap-3 lg:pt-0">
       <h1 className="m-0 text-title font-bold">{title}</h1>
       <div className="flex items-center gap-2.5">
         {aside}
-        <span dir="ltr" className="whitespace-nowrap font-en text-[10px] uppercase leading-none tracking-[0.18em] text-gold/60 lg:text-[11px]">
-          {eyebrow}
-        </span>
       </div>
     </div>
   );

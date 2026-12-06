@@ -144,7 +144,6 @@ export function Admin() {
       <div className="flex flex-col gap-3">
         <header className="pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{a.title}</h1>
-          <p className="m-0 mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-goldBright">{a.eyebrow}</p>
           <p className="m-0 mt-2 text-meta leading-[1.9] text-ink2">{a.sub}</p>
         </header>
 
@@ -1119,7 +1118,6 @@ export function AdminReports() {
       <div className="flex flex-col gap-3">
         <header className="pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{r.title}</h1>
-          <p className="m-0 mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-goldBright">{r.eyebrow}</p>
         </header>
 
         <div className="flex items-center gap-2">

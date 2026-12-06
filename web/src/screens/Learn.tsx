@@ -219,7 +219,6 @@ export function Learn() {
       <div className="flex flex-col gap-3">
         <header className="flex items-start justify-between gap-2 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{l.title}</h1>
-          <span className="mt-1.5 flex-none text-[10px] font-semibold uppercase tracking-[0.18em] text-goldBright">{l.eyebrow}</span>
         </header>
 
         <section className="card p-3.5 lg:hidden">

@@ -602,7 +602,7 @@ export function Home() {
 
   return (
     <Shell path="/">
-      <PageHead title={t.home.title} eyebrow={t.home.eyebrow} />
+      <PageHead title={t.home.title} />
       <div className="flex flex-col gap-3.5">
         <Stories onOpen={(index, mine) => setStory({ index, mine })} />
         <WordCard />

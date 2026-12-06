@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
+import type { IconName } from '../ui/icons';
+import { Toast } from '../ui/Toast';
 import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 
@@ -19,17 +21,6 @@ const EMOJI = ['❤', '😂', '😮', '😢', '👍', '👌', '😍', '😀', '�
    blocking put a badge in the header, deleting takes the conversation out of the list. Nothing is saved anywhere. */
 const threadState = { muted: false, blocked: false, deleted: false, toast: '' };
 
-function Toast({ text }: { text: string }) {
-  return (
-    <p
-      role="status"
-      className="fixed inset-x-0 top-[68px] z-40 mx-auto w-fit rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-sm2 font-semibold text-goldBright shadow-pop"
-    >
-      {text}
-    </p>
-  );
-}
-
 function Conversations() {
   const { t } = useI18n();
   const m = t.messages;
@@ -46,7 +37,6 @@ function Conversations() {
     <section className="card flex flex-col gap-3 p-3">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="m-0 text-[10px] font-semibold uppercase tracking-[0.18em] text-goldBright">{m.eyebrow}</p>
           <h1 className="m-0 text-title font-bold">{m.title}</h1>
         </div>
         <button
@@ -146,6 +136,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const [muted, setMuted] = useState(threadState.muted);
   const [blocked, setBlocked] = useState(threadState.blocked);
   const [toast, setToast] = useState('');
+  const [toastIcon, setToastIcon] = useState<IconName>('check');
   const nav = useNavigate();
 
   useEffect(() => {
@@ -155,34 +146,41 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   }, [toast]);
 
   const menuItems = [
-    { label: th.menuProfile, run: () => nav('/profile') },
+    { label: th.menuProfile, icon: 'user' as const, run: () => nav('/profile') },
     {
       label: th.menuReport,
+      icon: 'flag' as const,
       run: () => {
         setMenu(false);
+        setToastIcon('flag');
         setToast(th.menuReported);
       },
     },
     {
       label: th.menuMute,
+      icon: 'bellOff' as const,
       run: () => {
         threadState.muted = !muted;
         setMuted(!muted);
         setMenu(false);
+        setToastIcon(muted ? 'bell' : 'bellOff');
         setToast(muted ? th.menuUnmuted : th.menuMuted);
       },
     },
     {
       label: th.menuBlock,
+      icon: 'eyeOff' as const,
       run: () => {
         threadState.blocked = !blocked;
         setBlocked(!blocked);
         setMenu(false);
+        setToastIcon(blocked ? 'check' : 'eyeOff');
         setToast(blocked ? th.menuUnblocked : th.menuBlocked);
       },
     },
     {
       label: th.menuDelete,
+      icon: 'close' as const,
       run: () => {
         threadState.deleted = true;
         threadState.toast = th.menuDeleted;
@@ -224,29 +222,34 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
 
         <section className="card flex h-[calc(100dvh-176px)] flex-col overflow-hidden p-0 lg:h-auto lg:min-h-[560px]">
           <header className="relative flex items-center gap-2.5 border-b border-line px-3 py-2.5">
-            <button
-              type="button"
-              aria-label={th.menu}
-              aria-expanded={menu}
-              onClick={() => setMenu((v) => !v)}
-              className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2"
-            >
-              <Icon name="dots" size={16} />
-            </button>
-            {menu ? (
-              <div className="absolute end-3 top-[52px] z-20 w-56 overflow-hidden rounded-[12px] border border-line bg-surface2 p-1 shadow-pop">
-                {menuItems.map((item) => (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={item.run}
-                    className="block w-full rounded-[8px] px-3 py-2.5 text-start text-sm2 text-ink hover:bg-surface3"
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            ) : null}
+            <span className="relative flex-none">
+              <button
+                type="button"
+                aria-label={th.menu}
+                aria-expanded={menu}
+                onClick={() => setMenu((v) => !v)}
+                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface2 text-ink2"
+              >
+                <Icon name="dots" size={16} />
+              </button>
+              {menu ? (
+                <div className="absolute start-0 top-full z-20 mt-2.5 w-52 rounded-[12px] border border-line bg-surface2 p-2 shadow-pop">
+                  {menuItems.map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={item.run}
+                      className="flex h-11 w-full items-center gap-2.5 rounded-[8px] px-2.5 text-start text-sm2 text-ink hover:bg-surface3"
+                    >
+                      <span className="grid h-5 w-5 flex-none place-items-center text-goldBright">
+                        <Icon name={item.icon} size={15} />
+                      </span>
+                      <span className="truncate">{item.label}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </span>
             <span className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright">
               {th.initials}
               <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
@@ -410,7 +413,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
           </div>
         </section>
       </div>
-      {toast ? <Toast text={toast} /> : null}
+      {toast ? <Toast text={toast} icon={toastIcon} /> : null}
     </Shell>
   );
 }
