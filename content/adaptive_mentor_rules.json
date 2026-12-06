@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-connected",
+  "generated_on": "2026-12-06",
+  "principle": "When a learner does not understand, change the teaching route rather than repeating the same explanation.",
+  "diagnose_order": [
+    "prerequisite-gap",
+    "meaning",
+    "sound-or-listening",
+    "spelling-or-form",
+    "grammar-or-pattern",
+    "transfer-or-production"
+  ],
+  "pathways": {
+    "prerequisite-gap": [
+      "Check the prerequisite.",
+      "Teach one prerequisite micro-step.",
+      "Give one easier example.",
+      "Retest the prerequisite.",
+      "Return to the original task."
+    ],
+    "meaning": [
+      "Show a concrete situation.",
+      "Contrast with a nearby meaning.",
+      "Show one non-example.",
+      "Ask the learner to select the meaning in a new context."
+    ],
+    "sound-or-listening": [
+      "Play a slower approved model.",
+      "Show place and manner of articulation.",
+      "Contrast a minimal pair.",
+      "Test sound discrimination before speaking.",
+      "Repeat in a short phrase."
+    ],
+    "spelling-or-form": [
+      "Segment the word or pattern.",
+      "Show the letter/sound relation.",
+      "Compare the correct and common incorrect forms.",
+      "Use dictated recall.",
+      "Apply in a new item."
+    ],
+    "grammar-or-pattern": [
+      "Reduce the sentence to a frame.",
+      "Show two contrasting examples.",
+      "Highlight the changing part.",
+      "Build one guided sentence.",
+      "Remove the frame and request independent production."
+    ],
+    "transfer-or-production": [
+      "Give a realistic scenario.",
+      "Provide a small word bank only if necessary.",
+      "Ask for a first attempt.",
+      "Give targeted feedback.",
+      "Ask for a different scenario without the word bank."
+    ]
+  },
+  "learner_actions": {
+    "explain_simpler": "Shorten the language and remove secondary details.",
+    "explain_in_my_language": "Use the selected explanation locale while keeping target English examples.",
+    "different_example": "Change the context, not only names or surface words.",
+    "pronounce_slowly": "Play an approved slow audio asset only when one exists.",
+    "compare_two_words": "Show contrast in sound, meaning, grammar or usage.",
+    "start_from_zero": "Find and teach the smallest unmet prerequisite.",
+    "easier_practice": "Reduce working-memory and language load.",
+    "quiz_me": "Generate a fresh item for the same objective.",
+    "explain_my_error": "Name the error type and give a correction with a reason.",
+    "help_me_make_a_sentence": "Scaffold subject + verb + complement, then fade the scaffold."
+  },
+  "safeguards": {
+    "do_not_repeat_same_explanation_verbatim": true,
+    "do_not_reveal_answer_before_attempt": true,
+    "do_not_change_answer_key_based_on_model_guess": true,
+    "do_not_invent_audio_or_images": true,
+    "preserve_original_learning_goal": true,
+    "limit_rescue_steps_per_session": 3,
+    "escalate_to_human_or_later_review_when_uncertain": true
+  },
+  "completion_test": "Use a fresh question or production task in a different context before resolving a learning gap."
+}
