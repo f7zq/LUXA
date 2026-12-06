@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 66 · 67 — /mistakes. أخطائي: كل كلمة غلطت فيها بصوتها وصورتها ومعناها وبديلها،
    وملخص الأخطاء وتصدير البطاقات على الشاشة الكبيرة. الأعداد في الملف مش في القاموس. */
@@ -16,6 +17,7 @@ export function Mistakes() {
   const { t } = useI18n();
   const m = t.mistakes;
   const nav = useNavigate();
+  const { s, masterWord } = useStore();
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
@@ -41,8 +43,44 @@ export function Mistakes() {
             <p className="m-0 mt-1 text-[10.5px] leading-[1.85] text-ink3">{m.lead}</p>
           </header>
 
+          <section className="rounded-[12px] border border-line bg-surface p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <b className="text-[12px] font-bold text-ink">{m.mineTitle}</b>
+              <span className="text-[10px] text-ink3" dir="ltr">
+                {s.mistakes.length}
+              </span>
+            </div>
+            {s.mistakes.length === 0 ? (
+              <p className="m-0 mt-1.5 text-[10.5px] leading-[1.85] text-ink3">{m.mineEmpty}</p>
+            ) : (
+              <ul className="m-0 mt-1.5 flex list-none flex-col gap-1.5 p-0">
+                {s.mistakes.map((w) => (
+                  <li key={w.word} className="flex items-center gap-2 rounded-[10px] border border-line bg-surface2 px-2.5 py-2">
+                    <span className="min-w-0 flex-1">
+                      <b className="block truncate text-[12.5px] font-bold text-ink" dir="ltr">
+                        {w.word}
+                      </b>
+                      <span className="block truncate text-[10px] text-ink3">{w.ar}</span>
+                    </span>
+                    <button
+                      type="button"
+                      data-master={w.word}
+                      onClick={() => {
+                        masterWord(w.word);
+                        say(m.masteredToast);
+                      }}
+                      className="h-8 flex-none rounded-[8px] border border-gold/55 px-2.5 text-[10.5px] font-semibold text-goldBright"
+                    >
+                      {m.mastered}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <b className="text-[12px] font-bold text-ink">{fill(m.count, { n: m.words.length })}</b>
+            <b className="text-[12px] font-bold text-ink">{fill(m.count, { n: m.words.length + s.mistakes.length })}</b>
             <span className="text-[10px] text-ink3">{m.range}</span>
             <button
               type="button"

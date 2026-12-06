@@ -6,12 +6,13 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs, type ProfileTab } from './profileParts';
 import { useStore } from '../store';
+import { VerifiedBadge } from '../ui/VerifiedBadge';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
    كل زرار بيعمل حاجة: إعجاب، حفظ، مشاركة، تعليق، وقائمة «...» بتنسخ رابط الملف. */
 
-type Post = { id: string; name: string; time: string; body: string; word: string; wordLabel: string; wordsChip: string; image: string | null; likes: string; comments: string; shares: string };
+type Post = { id: string; name: string; time: string; body: string; word: string; wordLabel: string; wordsChip: string; image: string | null; likes: string; comments: string; shares: string; own?: boolean };
 
 export function Profile() {
   const { t, lang } = useI18n();
@@ -33,7 +34,8 @@ export function Profile() {
   const when = (iso: string) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
   const mine: Post[] = s.posts.map((x) => ({
     id: x.id,
-    name: t.home.composer.you,
+    own: true,
+    name: s.profile.name || t.home.composer.you,
     time: when(x.at),
     body: x.body,
     word: '',
@@ -84,7 +86,10 @@ export function Profile() {
                       {p.avatar}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <b className="block truncate text-[12px] font-bold text-ink">{post.name}</b>
+                      <b className="flex items-center gap-1 truncate text-[12px] font-bold text-ink">
+                        <span className="truncate">{post.name}</span>
+                        {post.own ? <VerifiedBadge memberId="self" /> : null}
+                      </b>
                       <span className="block text-[9.5px] text-ink3">{post.time}</span>
                     </span>
                   </div>

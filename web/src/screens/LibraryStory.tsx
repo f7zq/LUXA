@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 80 · 81 — /library/story. صفحة القراءة: الغلاف بصوته، نص القصة، كلمات القصة بمعانيها،
    وجملة نموذجية تتقرأ. «شارك» بينسخ الرابط، و«احفظ PDF» بيفتح نافذة الطباعة للحفظ كـ PDF.
@@ -10,6 +12,8 @@ import { useI18n } from '../i18n';
 
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+const STORY_ID = 'a1';
 
 const STORY = {
   titleAr: 'الرحلة إلى أسوان',
@@ -65,8 +69,14 @@ const WORDS: Word[] = [
 
 export function LibraryStory() {
   const { t, lang } = useI18n();
+  const nav = useNavigate();
   const S = t.story;
   const [toast, setToast] = useState('');
+  const { markReading } = useStore();
+  /* Opening the story is what puts it on the library's «كمل القراءة» card, and finishing it marks it read. */
+  useEffect(() => {
+    markReading(STORY_ID, 1);
+  }, [markReading]);
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -155,6 +165,19 @@ export function LibraryStory() {
                 </p>
               </div>
             </section>
+
+            <button
+              type="button"
+              data-finish
+              onClick={() => {
+                markReading(STORY_ID, 100);
+                say(S.finishedToast);
+                window.setTimeout(() => nav('/library'), 900);
+              }}
+              className="min-h-11 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk shadow-goldBtn"
+            >
+              {S.finish}
+            </button>
 
             <div className="flex items-center gap-2.5">
               <button

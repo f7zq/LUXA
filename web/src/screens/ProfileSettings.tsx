@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
-import { useTheme } from '../theme';
+import { useTheme, THEME_CHOICES } from '../theme';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs } from './profileParts';
 import { askPermission, permissionState, pushNotification } from '../notify';
 import { LANGS } from '../locales';
 import { useStore } from '../store';
+import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
+import { VerifiedBadge } from '../ui/VerifiedBadge';
+import { downscaleAvatar } from '../avatar';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
    كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
@@ -94,17 +97,22 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
   const { t, lang, setLang } = useI18n();
   const p = t.profile;
   const s = p.settings;
-  const { theme, setTheme } = useTheme();
+  const { choice: themeChoice, setTheme } = useTheme();
   const nav = useNavigate();
 
   const [toast, setToast] = useState('');
-  const { s: store, resetAll } = useStore();
+  const { s: store, resetAll, setProfile, signOut, requestVerification } = useStore();
+  const af = t.accountFlow;
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2000);
   };
 
-  const [email, setEmail] = useStored('luxa-email', s.email.value);
+  const [name, setName] = useState(store.profile.name);
+  const [bio, setBio] = useState(store.profile.bio);
+  const [email, setEmail] = useState(store.profile.email || s.email.value);
+  const [uname, setUname] = useState(store.profile.username);
+  const avatarFile = useRef<HTMLInputElement>(null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(email);
   const [bad, setBad] = useState(false);
@@ -144,6 +152,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
       return;
     }
     setEmail(value);
+    setProfile({ email: value });
     setEditing(false);
     setBad(false);
     say(s.email.saved);
@@ -156,7 +165,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
       privacy,
       sound,
       devices: devices.map((d) => ({ name: d.name, lastActive: d.meta })),
-      prefs: { theme, lang },
+      prefs: { theme: themeChoice, lang },
       store,
       exportedAt: new Date().toISOString(),
     };
@@ -236,6 +245,144 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
         )}
 
         <Section title={s.sections.account}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <b className="text-[12.5px] font-bold text-ink">{s.profileForm.title}</b>
+            <span className="text-[10px] leading-[1.8] text-ink3">{s.profileForm.sub}</span>
+            <div className="flex items-center gap-3">
+              <span className="grid h-14 w-14 flex-none place-items-center overflow-hidden rounded-full border border-gold/50 bg-surface2 text-goldBright">
+                {store.profile.avatar ? <img src={store.profile.avatar} alt="" className="h-full w-full object-cover" /> : <Icon name="user" size={20} />}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => avatarFile.current?.click()} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
+                  {af.avatarAdd}
+                </button>
+                {store.profile.avatar ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfile({ avatar: '' });
+                      say(s.saved);
+                    }}
+                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2"
+                  >
+                    {af.avatarRemove}
+                  </button>
+                ) : null}
+                <input
+                  ref={avatarFile}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!f) return;
+                    if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type) || f.size > 2_000_000) {
+                      say(af.avatarError);
+                      return;
+                    }
+                    downscaleAvatar(f)
+                      .then((avatar) => {
+                        setProfile({ avatar });
+                        say(s.saved);
+                      })
+                      .catch(() => say(af.avatarError));
+                  }}
+                />
+              </div>
+            </div>
+            <label className="flex flex-col gap-1">
+              <span className="text-[10.5px] font-semibold text-ink2">{s.profileForm.name}</span>
+              <input
+                data-pf="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={s.profileForm.name}
+                className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[10.5px] font-semibold text-ink2">{s.profileForm.bio}</span>
+              <textarea
+                data-pf="bio"
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                rows={3}
+                placeholder={s.profileForm.bio}
+                className="w-full resize-none rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[11.5px] leading-[1.8] text-ink outline-none placeholder:text-ink3"
+              />
+            </label>
+            <button
+              type="button"
+              data-pf="save"
+              onClick={() => {
+                setProfile({ name: name.trim(), bio: bio.trim() });
+                say(s.profileForm.saved);
+              }}
+              className="h-10 w-full rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+            >
+              {s.profileForm.save}
+            </button>
+          </div>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <b className="text-[12.5px] font-bold text-ink">{af.settingsTitle}</b>
+            <span className="text-[10px] font-semibold text-ink2">{af.gender}</span>
+            <div className="flex gap-2">
+              {(['female', 'male'] as const).map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  aria-pressed={store.profile.gender === g}
+                  onClick={() => {
+                    setProfile({ gender: g });
+                    say(af.genderSaved);
+                  }}
+                  className={
+                    'h-9 flex-1 rounded-[10px] border text-[11.5px] font-semibold ' +
+                    (store.profile.gender === g ? 'border-gold bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                  }
+                >
+                  {af[g]}
+                </button>
+              ))}
+            </div>
+            <span className="mt-1 text-[10px] font-semibold text-ink2">{af.username}</span>
+            <span
+              className="flex items-center overflow-hidden rounded-[10px] border border-line bg-surface2 focus-within:border-gold"
+              dir="ltr"
+            >
+              <b className="px-3 text-[12px] text-goldBright">{HANDLE_PREFIX}</b>
+              <input
+                value={uname}
+                onChange={(e) => setUname(cleanUsername(e.target.value.replace(/\s/g, '')))}
+                maxLength={20}
+                aria-label={af.username}
+                className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[12px] text-ink outline-none"
+              />
+            </span>
+            <span role="status" className={'text-[10px] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
+              {checkUsername(uname) === 'ok' ? af.usernameRules : checkUsername(uname) === 'reserved' ? af.usernameReserved : af.usernameInvalid}
+            </span>
+            <button
+              type="button"
+              disabled={checkUsername(uname) !== 'ok' || uname === store.profile.username}
+              onClick={() => {
+                setProfile({ username: uname });
+                say(af.usernameSaved);
+              }}
+              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+            >
+              {checkUsername(uname) === 'ok' && uname === store.profile.username ? af.usernameSaved : s.profileForm.save}
+            </button>
+            <span className="mt-1 flex items-center justify-between text-[10.5px] text-ink3">
+              <span>{af.birth}</span>
+              <b className="font-semibold text-ink2">
+                {store.profile.birthDate
+                  ? new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(new Date(store.profile.birthDate + 'T00:00:00'))
+                  : '—'}
+              </b>
+            </span>
+          </div>
           {editing ? (
             <div className="flex flex-col gap-2 px-3.5 py-3">
               <b className="text-[12.5px] font-bold text-ink">{s.email.title}</b>
@@ -334,16 +481,83 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
           />
         </Section>
 
+        <Section title={af.verificationTitle}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span className="flex items-center gap-2">
+              <VerifiedBadge memberId="self" />
+              <b className="text-[12.5px] font-bold text-ink">
+                {store.verification.status === 'verified' ? af.verified : store.verification.status === 'pending' ? af.pending : af.unverified}
+              </b>
+            </span>
+            {store.verification.status === 'unverified' ? (
+              <button
+                type="button"
+                onClick={() => {
+                  requestVerification();
+                  say(af.saved);
+                }}
+                className="h-10 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+              >
+                {af.request}
+              </button>
+            ) : null}
+            {store.verification.status === 'pending' ? (
+              <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{af.pendingNote}</p>
+            ) : null}
+            <p className="m-0 text-[10px] leading-[1.8] text-ink3">{af.verificationNote}</p>
+          </div>
+        </Section>
+
         <Section title={s.sections.appearance}>
-          <ToggleRow
-            title={s.theme.title}
-            sub={s.theme.sub}
-            on={theme === 'dark'}
-            onChange={() => {
-              setTheme(theme === 'dark' ? 'light' : 'dark');
-              say(s.saved);
-            }}
-          />
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{s.theme.title}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{s.theme.sub}</span>
+            </span>
+            <div className="flex flex-col gap-1.5">
+              {THEME_CHOICES.map((mode) => {
+                const active = themeChoice === mode;
+                const swatch: Record<string, string> = {
+                  auto: 'linear-gradient(90deg,#111 0 50%,#f5efe2 50% 100%)',
+                  dark: '#111114',
+                  light: '#f7f2e6',
+                  turquoise: '#40e0d0',
+                  amoled: '#000000',
+                  contrast: '#ffffff',
+                  warm: '#f3e6cf',
+                };
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={active}
+                    data-theme-mode={mode}
+                    onClick={() => {
+                      setTheme(mode);
+                      say(s.saved);
+                    }}
+                    className={
+                      'flex items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-start ' +
+                      (active ? 'border-gold bg-gold/10' : 'border-line bg-surface2')
+                    }
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-6 w-6 flex-none rounded-full border border-line"
+                      style={{ background: swatch[mode] }}
+                    />
+                    <span className="min-w-0 flex-1">
+                      <b className={'block text-[11.5px] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
+                      <span className="block text-[10px] leading-[1.6] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
+                    </span>
+                    <span className={'flex-none ' + (active ? 'text-goldBright' : 'text-transparent')} aria-hidden={!active}>
+                      <Icon name="check" size={14} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           <button
             type="button"
             onClick={() => {
@@ -548,7 +762,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
             <h2 className="m-0 text-base2 font-bold text-ink">{s.signoutTitle}</h2>
             <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{s.signoutBody}</p>
             <div className="mt-4 flex items-center gap-2">
-              <button type="button" onClick={() => nav('/login')} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
+              <button type="button" onClick={() => { signOut(); nav('/login'); }} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
                 {s.signoutConfirm}
               </button>
               <button type="button" onClick={() => setDialog(null)} className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2">

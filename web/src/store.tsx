@@ -1,3 +1,5 @@
+import { makeCredential, checkCredential, normalizeContact } from './accountCrypto';
+import { isThemeChoice, type ThemeChoice } from './theme';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 /* Shared client-side state for the whole build. There is no server: everything a screen changes lands here,
@@ -6,6 +8,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
    here, so switching language re-reads it in the new language; only what the reader does is stored. */
 
 const KEY = 'luxa.store.v1';
+
+export type VerificationStatus = 'unverified' | 'pending' | 'verified';
+export type Account = { contact: string; kind: 'email' | 'phone'; salt: string; hash: string; code: string; expiresAt: number; contactConfirmed: boolean; profileComplete: boolean; guardianConsentAt: string | null };
 
 export type Plan = 'free' | 'plus';
 
@@ -23,13 +28,19 @@ export type Story = { id: string; author: string; initials: string; body: string
 export type Order = { id: string; term: string; total: string; amount: number; at: string; status: 'review' | 'paid' | 'canceled' };
 
 export type State = {
-  profile: { name: string; username: string; email: string; bio: string };
+  profile: { name: string; firstName: string; familyName: string; username: string; email: string; phone: string; bio: string; birthDate: string; gender: 'female' | 'male' | ''; country: string; governorate: string; avatar: string; leaderboard: boolean };
+  account: Account | null;
+  signedIn: boolean;
+  verification: { status: VerificationStatus; requestedAt: string | null };
+  memberVerification: Record<string, VerificationStatus>;
   points: number;
   streak: number;
   lastDay: string;
   wordsLearned: Word[];
   wordsSkipped: Word[];
   wordsSaved: Word[];
+  /** Words the reader got wrong in review; «أتقنتها» takes one back out. */
+  mistakes: Word[];
   lessonsDone: string[];
   posts: OwnPost[];
   liked: Record<string, boolean>;
@@ -49,19 +60,28 @@ export type State = {
   clubs: string[];
   answers: Record<string, string>;
   recentSearches: string[];
+  /** How far into each library piece the reader got, and when they were last in it. */
+  reading: Record<string, { pct: number; at: string }>;
   stories: Story[];
   feedback: Record<string, { good: Feedback[]; fix: Feedback[] }>;
   claps: Record<string, boolean>;
+  /** The display mode the account keeps; `auto` follows the device. */
+  themeChoice: ThemeChoice;
 };
 
 const EMPTY: State = {
-  profile: { name: '', username: '', email: '', bio: '' },
+  profile: { name: '', firstName: '', familyName: '', username: '', email: '', phone: '', bio: '', birthDate: '', gender: '', country: '', governorate: '', avatar: '', leaderboard: false },
+  account: null,
+  signedIn: false,
+  verification: { status: 'unverified', requestedAt: null },
+  memberVerification: {},
   points: 0,
   streak: 0,
   lastDay: '',
   wordsLearned: [],
   wordsSkipped: [],
   wordsSaved: [],
+  mistakes: [],
   lessonsDone: [],
   posts: [],
   liked: {},
@@ -81,9 +101,11 @@ const EMPTY: State = {
   clubs: [],
   answers: {},
   recentSearches: [],
+  reading: {},
   stories: [],
   feedback: {},
   claps: {},
+  themeChoice: 'auto',
 };
 
 /* A local calendar day, so a streak follows the reader's own midnight and not UTC's. */
@@ -106,9 +128,11 @@ function read(): State {
     const parsed: unknown = JSON.parse(raw);
     if (typeof parsed !== 'object' || parsed === null) return EMPTY;
     const stored = parsed as Partial<State>;
+    const legacyTheme = localStorage.getItem('luxa-theme');
     return {
       ...EMPTY,
       ...stored,
+      themeChoice: isThemeChoice(stored.themeChoice) ? stored.themeChoice : isThemeChoice(legacyTheme) ? legacyTheme : EMPTY.themeChoice,
       profile: { ...EMPTY.profile, ...(stored.profile ?? {}) },
     };
   } catch {
@@ -128,6 +152,8 @@ export type Store = {
   learnWord: (w: Word) => void;
   skipWord: (w: Word) => void;
   toggleSavedWord: (w: Word) => void;
+  missWord: (w: Word) => void;
+  masterWord: (word: string) => void;
   completeLesson: (id: string) => void;
   publish: (body: string) => void;
   toggleLike: (key: string) => void;
@@ -147,10 +173,19 @@ export type Store = {
   setAnswer: (key: string, value: string) => void;
   rememberSearch: (q: string) => void;
   forgetSearches: () => void;
+  markReading: (id: string, pct: number) => void;
   postStory: (body: string, author: string, initials: string) => Story;
   addFeedback: (story: string, kind: 'good' | 'fix', text: string, author: string, initials: string) => void;
   toggleClap: (story: string) => void;
   setProfile: (patch: Partial<State['profile']>) => void;
+  registerAccount: (contact: string, kind: 'email' | 'phone', password: string, extra: { username: string; gender: 'female' | 'male'; firstName: string; familyName: string; birthDate: string; country: string; governorate: string; guardianConsent: boolean }) => Promise<void>;
+  confirmContact: (code: string) => boolean;
+  newCode: () => void;
+  finishProfile: (profile: Partial<State['profile']>) => void;
+  signIn: (contact: string, password: string) => Promise<boolean>;
+  signOut: () => void;
+  requestVerification: () => void;
+  setThemeChoice: (choice: ThemeChoice) => void;
   resetAll: () => void;
 };
 
@@ -182,7 +217,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* The actions never read the state they are handed a copy of, so they are built once and keep the same
      identity. That matters: a screen that calls one inside an effect would otherwise loop, because every state
      change would hand it a new function. */
-  const actions = useMemo<Omit<Store, 's'>>(() => {
+  const actions = useMemo<Omit<Store, 's' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification'>>(() => {
     const addPoints = (n: number) => patch((p) => ({ ...p, points: Math.max(0, p.points + n) }));
 
     return {
@@ -207,6 +242,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             ? p.wordsSaved.filter((x) => x.word !== w.word)
             : [w, ...p.wordsSaved],
         })),
+      missWord: (w) =>
+        patch((p) =>
+          p.mistakes.some((x) => x.word === w.word) ? p : { ...p, mistakes: [w, ...p.mistakes] },
+        ),
+      masterWord: (word) => patch((p) => ({ ...p, mistakes: p.mistakes.filter((x) => x.word !== word) })),
       completeLesson: (id) =>
         patch((p) => (p.lessonsDone.includes(id) ? p : { ...p, lessonsDone: [id, ...p.lessonsDone] })),
       publish: (body) =>
@@ -265,6 +305,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           return { ...p, recentSearches: [term, ...p.recentSearches.filter((x) => x !== term)].slice(0, 6) };
         }),
       forgetSearches: () => patch((p) => ({ ...p, recentSearches: [] })),
+      markReading: (id, pct) =>
+        patch((p) => ({
+          ...p,
+          reading: { ...p.reading, [id]: { pct: Math.max(p.reading[id]?.pct ?? 0, pct), at: new Date().toISOString() } },
+        })),
       postStory: (body, author, initials) => {
         const story: Story = { id: uid('story'), author, initials, body, note: '', at: new Date().toISOString() };
         patch((p) => ({ ...p, stories: [story, ...p.stories] }));
@@ -278,11 +323,40 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         }),
       toggleClap: (story) => patch((p) => ({ ...p, claps: { ...p.claps, [story]: !p.claps[story] } })),
       setProfile: (fields) => patch((p) => ({ ...p, profile: { ...p.profile, ...fields } })),
+      setThemeChoice: (choice) => patch((p) => ({ ...p, themeChoice: choice })),
       resetAll: () => setS(EMPTY),
     };
   }, [patch, touch]);
 
-  const value = useMemo<Store>(() => ({ s, ...actions }), [s, actions]);
+  const registerAccount = useCallback(async (contact: string, kind: 'email' | 'phone', password: string, extra: { username: string; gender: 'female' | 'male'; firstName: string; familyName: string; birthDate: string; country: string; governorate: string; guardianConsent: boolean }) => {
+    if (s.account) throw new Error('exists');
+    const credential = await makeCredential(password);
+    const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    const value = normalizeContact(contact, kind);
+    patch((p) => ({ ...p, signedIn: false,
+      account: { contact: value, kind, ...credential, code, expiresAt: Date.now() + 600000, contactConfirmed: false, profileComplete: false, guardianConsentAt: extra.guardianConsent ? new Date().toISOString() : null },
+      profile: { ...p.profile, username: extra.username, gender: extra.gender, firstName: extra.firstName, familyName: extra.familyName, name: `${extra.firstName} ${extra.familyName}`.trim(), birthDate: extra.birthDate, country: extra.country, governorate: extra.governorate, [kind === 'email' ? 'email' : 'phone']: value },
+    }));
+  }, [s.account, patch]);
+  const confirmContact = useCallback((code: string) => {
+    if (!s.account || s.account.code !== code || Date.now() > s.account.expiresAt) return false;
+    patch((p) => p.account ? ({ ...p, account: { ...p.account, contactConfirmed: true, code: '', expiresAt: 0 } }) : p);
+    return true;
+  }, [s.account, patch]);
+  const newCode = useCallback(() => {
+    const code = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+    patch((p) => p.account && !p.account.contactConfirmed ? ({ ...p, account: { ...p.account, code, expiresAt: Date.now() + 600000 } }) : p);
+  }, [patch]);
+  const finishProfile = useCallback((profile: Partial<State['profile']>) => patch((p) =>
+    p.account?.contactConfirmed ? ({ ...p, signedIn: true, profile: { ...p.profile, ...profile }, account: { ...p.account, profileComplete: true } }) : p), [patch]);
+  const signIn = useCallback(async (contact: string, password: string) => {
+    if (!s.account || normalizeContact(contact, s.account.kind) !== s.account.contact) return false;
+    if (!await checkCredential(password, s.account.salt, s.account.hash)) return false;
+    patch((p) => ({ ...p, signedIn: true })); return true;
+  }, [s.account, patch]);
+  const signOut = useCallback(() => patch((p) => ({ ...p, signedIn: false })), [patch]);
+  const requestVerification = useCallback(() => patch((p) => p.verification.status !== 'unverified' ? p : ({ ...p, verification: { status: 'pending', requestedAt: new Date().toISOString() } })), [patch]);
+  const value = useMemo<Store>(() => ({ s, ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification }), [s, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

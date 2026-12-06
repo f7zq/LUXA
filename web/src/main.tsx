@@ -10,14 +10,14 @@ import { StoreProvider } from './store';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider>
-      <I18nProvider>
-        <StoreProvider>
+    <StoreProvider>
+      <ThemeProvider>
+        <I18nProvider>
           <BrowserRouter>
             <App />
           </BrowserRouter>
-        </StoreProvider>
-      </I18nProvider>
-    </ThemeProvider>
+        </I18nProvider>
+      </ThemeProvider>
+    </StoreProvider>
   </StrictMode>,
 );

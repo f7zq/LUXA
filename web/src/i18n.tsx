@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useStore } from './store';
+import { resolveGender } from './gender';
 import { dictFor, isLang, langMeta, type LangCode } from './locales';
 import type { Dict } from './content/strings.en';
 
@@ -27,6 +29,7 @@ function readLang(): Lang {
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>(readLang);
   const dir = langMeta(lang).dir;
+  const gender = useStore().s.profile.gender;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -38,11 +41,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     () => ({
       lang,
       dir,
-      t: dictFor(lang),
+      t: resolveGender(dictFor(lang), gender),
       setLang,
       toggle: () => setLang(lang === 'ar' ? 'en' : 'ar'),
     }),
-    [lang, dir],
+    [lang, dir, gender],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

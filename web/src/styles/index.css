@@ -122,6 +122,200 @@
     --luxa-shadow-pop: 0 18px 50px rgb(52 40 18 / 0.14);
   }
 
+  /* Turquoise — the approved dark layout with the accent swapped for turquoise and every surface left as it is,
+     so structure and rhythm do not move between the two accent modes. */
+  [data-theme='turquoise'] {
+    color-scheme: dark;
+
+    --luxa-page: 10 13 13;
+    --luxa-bg: 9 12 12;
+    --luxa-surface: 20 25 25;
+    --luxa-surface2: 28 35 35;
+    --luxa-surface3: 16 20 20;
+    --luxa-field: 22 28 28;
+    --luxa-tabbar: 12 16 16;
+    --luxa-wordfoot: 16 22 22;
+    --luxa-segactive: 39 49 49;
+
+    --luxa-line: 38 47 47;
+    --luxa-line-warm: 44 58 56;
+
+    --luxa-ink: 240 246 245;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 190 204 202;
+    --luxa-ink3: 138 156 154;
+
+    --luxa-gold: 64 224 208;
+    --luxa-gold-bright: 130 242 228;
+    --luxa-gold-ink: 6 32 29;
+    --luxa-gold-mark-ink: 4 26 24;
+    --luxa-gold-fill-from: 118 238 226;
+    --luxa-gold-fill-mid: 64 224 208;
+    --luxa-gold-fill-to: 40 176 164;
+
+    --luxa-ok: 110 235 180;
+    --luxa-danger: 255 146 150;
+    --luxa-navy: 120 160 255;
+
+    --luxa-avatar-from: 22 44 42;
+    --luxa-avatar-to: 14 26 25;
+
+    --luxa-scrim: 9 12 12;
+    --luxa-photo-ink: 240 246 245;
+
+    --luxa-shadow-gold: 0 6px 18px rgb(64 224 208 / 0.16);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(64 224 208 / 0.16);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.42);
+  }
+
+  /* AMOLED — true black page and bar so an OLED panel draws nothing behind the content; the gold accent is
+     unchanged and the surfaces sit just above black so cards still read as layers. */
+  [data-theme='amoled'] {
+    color-scheme: dark;
+
+    --luxa-page: 0 0 0;
+    --luxa-bg: 0 0 0;
+    --luxa-surface: 8 8 9;
+    --luxa-surface2: 15 15 17;
+    --luxa-surface3: 4 4 5;
+    --luxa-field: 11 11 13;
+    --luxa-tabbar: 0 0 0;
+    --luxa-wordfoot: 6 6 8;
+    --luxa-segactive: 28 28 32;
+
+    --luxa-line: 33 32 37;
+    --luxa-line-warm: 52 46 38;
+
+    --luxa-ink: 246 243 236;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 200 194 182;
+    --luxa-ink3: 154 147 136;
+
+    --luxa-gold: 216 177 94;
+    --luxa-gold-bright: 233 200 121;
+    --luxa-gold-ink: 33 23 6;
+    --luxa-gold-mark-ink: 23 19 10;
+    --luxa-gold-fill-from: 232 199 124;
+    --luxa-gold-fill-mid: 216 177 94;
+    --luxa-gold-fill-to: 184 145 63;
+
+    --luxa-ok: 95 224 173;
+    --luxa-danger: 255 141 145;
+    --luxa-navy: 91 140 255;
+
+    --luxa-avatar-from: 34 28 18;
+    --luxa-avatar-to: 18 15 11;
+
+    --luxa-scrim: 0 0 0;
+    --luxa-photo-ink: 246 243 236;
+
+    --luxa-shadow-gold: 0 6px 18px rgb(216 177 94 / 0.20);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(216 177 94 / 0.20);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.72);
+  }
+
+  /* High contrast — white ink on black with brighter borders and a brighter accent, so text and controls
+     keep a strong edge even on a dim screen. */
+  [data-theme='contrast'] {
+    color-scheme: dark;
+
+    --luxa-page: 0 0 0;
+    --luxa-bg: 0 0 0;
+    --luxa-surface: 0 0 0;
+    --luxa-surface2: 22 22 22;
+    --luxa-surface3: 8 8 8;
+    --luxa-field: 10 10 10;
+    --luxa-tabbar: 0 0 0;
+    --luxa-wordfoot: 0 0 0;
+    --luxa-segactive: 60 60 60;
+
+    --luxa-line: 150 150 150;
+    --luxa-line-warm: 150 142 120;
+
+    --luxa-ink: 255 255 255;
+    --luxa-ink-strong: 255 255 255;
+    --luxa-ink2: 238 238 238;
+    --luxa-ink3: 214 214 214;
+
+    --luxa-gold: 255 208 84;
+    --luxa-gold-bright: 255 226 130;
+    --luxa-gold-ink: 18 12 0;
+    --luxa-gold-mark-ink: 14 10 0;
+    --luxa-gold-fill-from: 255 226 130;
+    --luxa-gold-fill-mid: 255 208 84;
+    --luxa-gold-fill-to: 226 176 40;
+
+    --luxa-ok: 130 255 200;
+    --luxa-danger: 255 150 155;
+    --luxa-navy: 170 195 255;
+
+    --luxa-avatar-from: 40 34 20;
+    --luxa-avatar-to: 20 17 12;
+
+    --luxa-scrim: 0 0 0;
+    --luxa-photo-ink: 255 255 255;
+
+    --luxa-shadow-gold: 0 6px 18px rgb(255 208 84 / 0.28);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(255 208 84 / 0.28);
+    --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.8);
+  }
+
+  /* Warm reading — a low-blue sepia page with dark brown ink, built for long reading. The accent deepens so
+     it stays legible on the warm paper. */
+  [data-theme='warm'] {
+    color-scheme: light;
+
+    --luxa-page: 246 238 222;
+    --luxa-bg: 250 244 232;
+    --luxa-surface: 255 251 242;
+    --luxa-surface2: 243 233 214;
+    --luxa-surface3: 247 240 226;
+    --luxa-field: 255 252 245;
+    --luxa-tabbar: 249 242 229;
+    --luxa-wordfoot: 245 236 219;
+    --luxa-segactive: 235 224 202;
+
+    --luxa-line: 220 205 180;
+    --luxa-line-warm: 208 188 152;
+
+    --luxa-ink: 58 46 32;
+    --luxa-ink-strong: 40 30 18;
+    --luxa-ink2: 96 78 56;
+    --luxa-ink3: 118 100 76;
+
+    --luxa-gold: 142 100 30;
+    --luxa-gold-bright: 116 80 20;
+    --luxa-gold-ink: 33 23 6;
+    --luxa-gold-mark-ink: 23 19 10;
+    --luxa-gold-fill-from: 232 199 124;
+    --luxa-gold-fill-mid: 216 177 94;
+    --luxa-gold-fill-to: 184 145 63;
+
+    --luxa-ok: 10 118 84;
+    --luxa-danger: 172 30 42;
+    --luxa-navy: 40 80 170;
+
+    --luxa-avatar-from: 240 229 205;
+    --luxa-avatar-to: 226 212 182;
+
+    --luxa-story-0: 214 197 166;
+    --luxa-story-1: 236 226 208;
+    --luxa-story-2: 246 240 229;
+    --luxa-wordart-0: 226 213 186;
+    --luxa-wordart-1: 238 230 214;
+    --luxa-wordart-2: 247 242 233;
+    --luxa-media-0: 222 208 180;
+    --luxa-media-1: 236 226 208;
+    --luxa-media-2: 246 240 230;
+
+    --luxa-scrim: 24 18 10;
+    --luxa-photo-ink: 246 238 222;
+
+    --luxa-shadow-gold: 0 6px 18px rgb(142 100 30 / 0.16);
+    --luxa-shadow-gold-btn: 0 10px 30px rgb(142 100 30 / 0.18);
+    --luxa-shadow-pop: 0 18px 50px rgb(74 56 26 / 0.18);
+  }
+
   body { @apply bg-page text-body2 text-ink antialiased; margin: 0; }
   body, button { font-family: 'LUXA Arabic', 'Noto Kufi Arabic', system-ui, sans-serif; }
   html[lang='en'] body,
@@ -158,9 +352,11 @@
 
   /* photograph scrims. The mobile band fades into the page; the aside fades into the form column, and its
      page-coloured edge follows the writing direction so it always sits beside the form. */
-  [data-theme='light'] .word-media { display: none; }
+  [data-theme='light'] .word-media,
+  [data-theme='warm'] .word-media { display: none; }
   .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.30) 0%, rgb(var(--luxa-scrim) / 0.62) 40%, rgb(var(--luxa-page)) 100%); }
-  [data-theme='light'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.14) 0%, transparent 38%); }
+  [data-theme='light'] .photo-band,
+  [data-theme='warm'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.14) 0%, transparent 38%); }
   /* the photographs fade out through a mask instead of a colour wash, so the edge stays clean in both themes */
   .photo-fade-x { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 170px), rgba(0, 0, 0, 0.9) calc(100% - 118px), rgba(0, 0, 0, 0.68) calc(100% - 72px), rgba(0, 0, 0, 0.35) calc(100% - 34px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 170px), rgba(0, 0, 0, 0.9) calc(100% - 118px), rgba(0, 0, 0, 0.68) calc(100% - 72px), rgba(0, 0, 0, 0.35) calc(100% - 34px), transparent 100%); }
   [dir='ltr'] .photo-fade-x { -webkit-mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - 170px), rgba(0, 0, 0, 0.9) calc(100% - 118px), rgba(0, 0, 0, 0.68) calc(100% - 72px), rgba(0, 0, 0, 0.35) calc(100% - 34px), transparent 100%); mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - 170px), rgba(0, 0, 0, 0.9) calc(100% - 118px), rgba(0, 0, 0, 0.68) calc(100% - 72px), rgba(0, 0, 0, 0.35) calc(100% - 34px), transparent 100%); }
@@ -168,8 +364,10 @@
   .photo-aside { background-image: linear-gradient(90deg, rgb(var(--luxa-scrim) / 0.12) 0%, rgb(var(--luxa-scrim) / 0.30) 55%, rgb(var(--luxa-scrim) / 0.06) 100%); }
   [dir='ltr'] .photo-aside { background-image: linear-gradient(270deg, rgb(var(--luxa-scrim) / 0.12) 0%, rgb(var(--luxa-scrim) / 0.30) 55%, rgb(var(--luxa-scrim) / 0.06) 100%); }
   /* the light theme keeps the photograph clean: only a scrim under the caption and a narrow edge blend */
-  [data-theme='light'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%); }
-  [data-theme='light'][dir='ltr'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%); }
+  [data-theme='light'] .photo-aside,
+  [data-theme='warm'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%); }
+  [data-theme='light'][dir='ltr'] .photo-aside,
+  [data-theme='warm'][dir='ltr'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%); }
 
   /* small labelled chip */
   .word-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 py-1.5 text-meta font-semibold text-goldBright; }

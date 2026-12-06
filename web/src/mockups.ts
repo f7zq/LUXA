@@ -36,8 +36,6 @@ export const MOCKUPS: Mockup[] = [
   { n: '33', file: '33-register-desktop-1440.png', ar: 'إنشاء حساب', en: 'Create account', w: 1440, route: '/register' },
   { n: '34', file: '34-verify-mobile-390.png', ar: 'تأكيد الإيميل', en: 'Verify email', w: 390, route: '/verify' },
   { n: '35', file: '35-verify-desktop-1440.png', ar: 'تأكيد الإيميل', en: 'Verify email', w: 1440, route: '/verify' },
-  { n: '36', file: '36-auth-confirm-mobile-390.png', ar: 'تأكيد الدخول', en: 'Auth confirmation', w: 390, route: '/auth-confirm' },
-  { n: '37', file: '37-auth-confirm-desktop-1440.png', ar: 'تأكيد الدخول', en: 'Auth confirmation', w: 1440, route: '/auth-confirm' },
   { n: '38', file: '38-reset-mobile-390.png', ar: 'استعادة كلمة المرور', en: 'Password reset', w: 390, route: '/reset' },
   { n: '39', file: '39-reset-desktop-1440.png', ar: 'استعادة كلمة المرور', en: 'Password reset', w: 1440, route: '/reset' },
   { n: '40', file: '40-reset-new-mobile-390.png', ar: 'كلمة مرور جديدة', en: 'New password', w: 390, route: '/reset/new' },

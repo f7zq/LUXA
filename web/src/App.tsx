@@ -3,10 +3,9 @@ import type { ComponentType } from 'react';
 import { MOCKUPS } from './mockups';
 import { Home } from './screens/Home';
 import { Terms } from './screens/Legal';
-import { Register } from './screens/Register';
-import { Login } from './screens/Login';
+import { Signup } from './screens/Signup';
+import { Signin } from './screens/Signin';
 import { Verify } from './screens/Verify';
-import { AuthConfirm } from './screens/AuthConfirm';
 import { Reset } from './screens/Reset';
 import { ResetNew } from './screens/ResetNew';
 import { Landing } from './screens/Landing';
@@ -44,16 +43,16 @@ import { ProfileSettings } from './screens/ProfileSettings';
 import { Notifications } from './screens/Notifications';
 import { Admin, AdminReports } from './screens/Admin';
 import { Shell } from './ui/Shell';
+import { RequireAuth } from './ui/RequireAuth';
 import { useI18n } from './i18n';
 
 /* One route per approved screen. A screen that is not drawn yet keeps its route and says so, so the set of
    addresses always matches the mockup index. */
 const BUILT: Record<string, ComponentType> = {
-  '/register': Register,
+  '/register': Signup,
   '/': Home,
-  '/login': Login,
+  '/login': Signin,
   '/verify': Verify,
-  '/auth-confirm': AuthConfirm,
   '/reset': Reset,
   '/reset/new': ResetNew,
   '/landing': Landing,
@@ -120,6 +119,7 @@ function Pending({ route }: { route: string }) {
 export function App() {
   const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)]));
   return (
+    <RequireAuth>
     <Routes>
       <Route path="/terms" element={<Terms />} />
       {routes.map((r) => {
@@ -128,5 +128,6 @@ export function App() {
       })}
       <Route path="*" element={<Pending route="*" />} />
     </Routes>
+    </RequireAuth>
   );
 }

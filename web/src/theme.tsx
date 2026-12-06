@@ -1,32 +1,56 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useStore } from './store';
 
-/* The theme lives on <html data-theme>. Dark is the approved default; the reader's system preference wins
-   on the first visit and the choice is kept in localStorage afterwards. */
-export type Theme = 'dark' | 'light';
+/* Display modes live on <html data-theme> and every screen reads them through the CSS tokens, so a new
+   mode is one token block and nothing else. `auto` follows the device setting and re-resolves when the
+   device flips; the rest are fixed. The choice is part of the account state, so it persists with the
+   account and survives a reload. */
+export type ThemeChoice = 'auto' | 'dark' | 'light' | 'turquoise' | 'amoled' | 'contrast' | 'warm';
+export type ResolvedTheme = Exclude<ThemeChoice, 'auto'>;
 
-const STORAGE_KEY = 'luxa-theme';
+export const THEME_CHOICES: ThemeChoice[] = ['auto', 'dark', 'light', 'turquoise', 'amoled', 'contrast', 'warm'];
 
-type ThemeValue = { theme: Theme; setTheme: (theme: Theme) => void; toggle: () => void };
+export function isThemeChoice(v: string | null | undefined): v is ThemeChoice {
+  return !!v && (THEME_CHOICES as string[]).includes(v);
+}
 
-const ThemeContext = createContext<ThemeValue>({ theme: 'dark', setTheme: () => {}, toggle: () => {} });
+type ThemeValue = { choice: ThemeChoice; theme: ResolvedTheme; setTheme: (choice: ThemeChoice) => void; toggle: () => void };
 
-function readTheme(): Theme {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+const ThemeContext = createContext<ThemeValue>({ choice: 'auto', theme: 'dark', setTheme: () => {}, toggle: () => {} });
+
+function systemPrefersDark(): boolean {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(readTheme);
+  const { s, setThemeChoice } = useStore();
+  const choice = s.themeChoice;
+  const [systemDark, setSystemDark] = useState(systemPrefersDark);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => setSystemDark(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const theme: ResolvedTheme = choice === 'auto' ? (systemDark ? 'dark' : 'light') : choice;
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem(STORAGE_KEY, theme);
+    /* the resolved mode is also kept under the older key, so the screenshot tooling and any saved page
+       that reads it stay in step with the account */
+    localStorage.setItem('luxa-theme', theme);
   }, [theme]);
 
   const value = useMemo<ThemeValue>(
-    () => ({ theme, setTheme, toggle: () => setTheme(theme === 'dark' ? 'light' : 'dark') }),
-    [theme],
+    () => ({
+      choice,
+      theme,
+      setTheme: setThemeChoice,
+      toggle: () => setThemeChoice(theme === 'light' || theme === 'warm' ? 'dark' : 'light'),
+    }),
+    [choice, theme, setThemeChoice],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

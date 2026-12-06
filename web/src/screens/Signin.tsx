@@ -1,0 +1,130 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Brand } from '../ui/Brand';
+import { PrefsSwitch } from '../ui/PrefsSwitch';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+import { useStore } from '../store';
+
+/* تسجيل الدخول — صفحة مستقلة ببنيتها الخاصة: شريط علوي فيه الشعار ومفاتيح التفضيلات، وبطاقة
+   واحدة في المنتصف فيها وسيلة الاتصال وكلمة المرور. الدخول يتحقق من الحساب المحلي المخزّن،
+   والخطأ يظهر في مكانه تحت الحقل. */
+export function Signin() {
+  const { t } = useI18n();
+  const d = t.accountFlow;
+  const a = t.auth.login;
+  const nav = useNavigate();
+  const { s, signIn } = useStore();
+
+  const [contact, setContact] = useState('');
+  const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    if (!contact.trim() || !password) {
+      setError(d.mismatch);
+      return;
+    }
+    setBusy(true);
+    try {
+      const ok = await signIn(contact, password);
+      if (ok) nav('/');
+      else setError(d.mismatch);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const field =
+    'h-11 w-full rounded-[10px] border bg-field px-3 text-[13px] text-ink outline-none focus:border-gold ';
+
+  return (
+    <div className="relative flex min-h-screen flex-col bg-page">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-72"
+        style={{ background: 'radial-gradient(65% 100% at 50% 100%, color-mix(in srgb, var(--gold) 12%, transparent), transparent)' }}
+      />
+      <header className="relative z-10 mx-auto flex w-full max-w-[400px] items-center justify-between px-5 pt-5">
+        <Brand gold />
+        <PrefsSwitch />
+      </header>
+
+      <main className="relative z-10 mx-auto grid w-full max-w-[400px] flex-1 place-items-center px-5 pb-14 pt-6">
+        <div className="w-full rounded-[18px] border border-line bg-surface p-6 shadow-pop">
+          <h1 className="m-0 text-center text-title font-bold text-ink">{a.title}</h1>
+          <p className="m-0 mt-1.5 text-center text-[11.5px] leading-[1.8] text-ink3">{a.sub}</p>
+          <p className="mt-3 rounded-[10px] border border-line bg-surface2 p-2.5 text-[10.5px] leading-[1.8] text-ink3">{d.local}</p>
+
+          <form onSubmit={submit} className="mt-4 flex flex-col gap-3.5" noValidate>
+            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+              {d.contactLabel}
+              <input
+                value={contact}
+                onChange={(e) => {
+                  setContact(e.target.value);
+                  setError('');
+                }}
+                dir="ltr"
+                autoComplete="username"
+                inputMode="email"
+                placeholder={s.account?.kind === 'phone' ? '+201000000000' : 'name@example.com'}
+                className={field + (error ? 'border-danger' : 'border-line')}
+              />
+            </label>
+            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+              {a.password}
+              <span className="relative">
+                <input
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setError('');
+                  }}
+                  type={show ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  className={field + 'pe-11 ' + (error ? 'border-danger' : 'border-line')}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShow(!show)}
+                  aria-label={show ? a.hidePassword : a.showPassword}
+                  aria-pressed={show}
+                  className="absolute end-1 top-0 grid h-11 w-10 place-items-center text-ink2"
+                >
+                  <Icon name={show ? 'eyeOff' : 'eye'} size={16} />
+                </button>
+              </span>
+            </label>
+            {error ? (
+              <p role="alert" className="m-0 text-[10.5px] text-danger">
+                {error}
+              </p>
+            ) : null}
+            <button
+              type="submit"
+              disabled={busy}
+              className="h-12 rounded-[10px] bg-goldgrad text-[13px] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"
+            >
+              {busy ? d.busy : a.submit}
+            </button>
+            <Link to="/reset" className="text-center text-[11px] text-ink2 underline">
+              {a.forgot}
+            </Link>
+          </form>
+
+          <p className="mb-0 mt-5 border-t border-line pt-4 text-center text-[11px] text-ink3">
+            {a.noAccount}{' '}
+            <Link to="/register" className="font-semibold text-goldBright">
+              {a.create}
+            </Link>
+          </p>
+        </div>
+      </main>
+    </div>
+  );
+}

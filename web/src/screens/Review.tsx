@@ -19,7 +19,7 @@ export function Review() {
   const r = t.review;
   const [i, setI] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
-  const { s } = useStore();
+  const { s, missWord } = useStore();
   /* The reader's own words come first: what they skipped or finished in the lesson is what today's review
      is made of. The sample cards stay behind them so the queue is never empty. */
   const own = [...s.wordsSkipped, ...s.wordsLearned].map((w) => ({ word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en }));
@@ -57,7 +57,13 @@ export function Review() {
         <RowsCard title={r.question} kicker={`${cards.length}`} rows={r.rows} />
 
         <TrainActions
-          left={{ label: r.forgot, onClick: () => next(r.forgotToast) }}
+          left={{
+            label: r.forgot,
+            onClick: () => {
+              missWord(card);
+              next(r.forgotToast);
+            },
+          }}
           right={{ label: r.keep, onClick: () => next(r.keepToast) }}
         />
         <p className="m-0 text-center text-[10px] leading-[1.8] text-ink3">{r.note}</p>

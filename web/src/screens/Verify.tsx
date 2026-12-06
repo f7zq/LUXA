@@ -1,66 +1,99 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { AuthLayout } from '../ui/AuthLayout';
-import { AuthBadge, EnvelopeIcon } from '../ui/AuthBits';
-import { readRegisterDraft } from '../draft';
+import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { Brand } from '../ui/Brand';
+import { PrefsSwitch } from '../ui/PrefsSwitch';
+import { AccountSteps } from '../ui/AccountSteps';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
-/* 34 · verify email (390) and 35 · verify email (1440).
-   The mockup showed a live "resend" button next to a countdown that said it could not be used yet; here the
-   button is disabled for the whole countdown and the line below counts down with it. */
-const WAIT = 45;
-
+/* رمز التأكيد — الخطوة الثانية. محاكاة محلية صريحة: الرمز معروض على الشاشة نفسها، ولم تُرسل أي
+   رسالة، والنص يقول ذلك بوضوح. الرمز تنتهي صلاحيته بعد عشر دقائق ويمكن إنشاء رمز جديد. */
 export function Verify() {
-  const { t: dict } = useI18n();
-  const t = dict.auth.verify;
-  const [email] = useState(() => readRegisterDraft().email ?? 'mostafa@example.com');
-  const [left, setLeft] = useState(WAIT);
-  const [sent, setSent] = useState(false);
+  const { t } = useI18n();
+  const d = t.accountFlow;
+  const { s, confirmContact, newCode } = useStore();
+  const nav = useNavigate();
+  const [code, setCode] = useState('');
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (left <= 0) return;
-    const id = window.setTimeout(() => setLeft(left - 1), 1000);
-    return () => window.clearTimeout(id);
-  }, [left]);
-
-  const resend = () => {
-    setLeft(WAIT);
-    setSent(true);
-  };
+  if (!s.account) return <Navigate to="/register" replace />;
+  if (s.account.contactConfirmed) return <Navigate to="/welcome" replace />;
 
   return (
-    <AuthLayout>
-      <div className="text-center">
-        <AuthBadge>
-          <EnvelopeIcon />
-        </AuthBadge>
-        <h1 className="mb-0 mt-4 text-title font-bold">{t.title}</h1>
-        <p className="mb-0 mt-2 text-sm2 leading-[1.9] text-ink3">{t.sub}</p>
-      </div>
+    <div className="relative min-h-screen bg-page">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72"
+        style={{ background: 'radial-gradient(65% 100% at 50% 0%, color-mix(in srgb, var(--gold) 13%, transparent), transparent)' }}
+      />
+      <header className="relative z-10 mx-auto flex w-full max-w-[430px] items-center justify-between px-5 pt-5">
+        <Brand gold />
+        <PrefsSwitch />
+      </header>
 
-      <p dir="ltr" className="mx-auto mb-0 mt-4 max-w-full truncate rounded-full border border-line bg-surface px-3.5 py-1.5 text-center text-sm2 text-ink2">
-        {email}
-      </p>
+      <main className="relative z-10 mx-auto w-full max-w-[430px] px-5 pb-12 pt-5">
+        <div className="rounded-[18px] border border-line bg-surface p-5 shadow-pop">
+          <AccountSteps current={2} />
+          <h1 className="m-0 mt-4 text-center text-title font-bold text-ink">{d.codeTitle}</h1>
+          <p className="m-0 mt-2 text-[11px] leading-[1.9] text-ink3">{d.codeNote}</p>
+          <p dir="ltr" className="mt-3 rounded-full border border-line px-3 py-2 text-center text-[12px] text-ink2">
+            {s.account.contact}
+          </p>
 
-      <button
-        type="button"
-        onClick={resend}
-        disabled={left > 0}
-        className="mt-5 h-12 rounded-[10px] bg-goldgrad text-base2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
-      >
-        {t.resend}
-      </button>
+          <div className="mt-3 rounded-[12px] border border-gold/40 bg-surface2 p-4 text-center">
+            <span className="text-[10px] text-ink3">{d.demoCode}</span>
+            <b data-demo-code dir="ltr" className="mt-2 block font-mono text-[26px] tracking-[.3em] text-goldBright">
+              {s.account.code}
+            </b>
+            <p className="mb-0 mt-2 text-[10px] text-ink3">{d.codeExpiry}</p>
+          </div>
 
-      <p role="status" className="mb-0 mt-2 text-center text-[11px] leading-[1.8] text-ink3">
-        {sent && left === WAIT ? t.sent + ' ' : ''}
-        {left > 0 ? `${t.resendIn} ${left} ${t.resendUnit}` : t.resendReady}
-      </p>
-
-      <p className="mb-0 mt-4 text-center text-sm2 text-ink3">
-        <Link to="/login" className="font-semibold text-goldBright">
-          {t.back}
-        </Link>
-      </p>
-    </AuthLayout>
+          <form
+            className="mt-4 flex flex-col gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (confirmContact(code)) nav('/welcome');
+              else setError(d.codeError);
+            }}
+          >
+            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+              {d.codeLabel}
+              <input
+                autoComplete="one-time-code"
+                inputMode="numeric"
+                maxLength={6}
+                value={code}
+                onChange={(e) => {
+                  setCode(e.target.value.replace(/\D/g, ''));
+                  setError('');
+                }}
+                dir="ltr"
+                className={
+                  'h-12 rounded-[10px] border bg-field px-3 text-center text-[22px] tracking-[.3em] text-ink outline-none focus:border-gold ' +
+                  (error ? 'border-danger' : 'border-line')
+                }
+              />
+            </label>
+            {error ? (
+              <p role="alert" className="m-0 text-[10.5px] text-danger">
+                {error}
+              </p>
+            ) : null}
+            <button className="h-12 rounded-[10px] bg-goldgrad text-[13px] font-bold text-goldInk shadow-goldBtn">{d.continue}</button>
+            <button
+              type="button"
+              className="h-10 text-[11px] text-ink2 underline"
+              onClick={() => {
+                newCode();
+                setCode('');
+                setError('');
+              }}
+            >
+              {d.newCode}
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
   );
 }

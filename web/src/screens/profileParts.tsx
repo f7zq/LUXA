@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { VerifiedBadge } from '../ui/VerifiedBadge';
+import { HANDLE_PREFIX } from '../accountCrypto';
 
 /* الرأس المشترك لصفحات الملف الشخصي (07 · 08 · 09 / 20 · 21 · 22): الغلاف والأفاتار والاسم
    والإحصاء والتابات، عشان التلات تابات يبقى لهم نفس الهيدر بالظبط. */
@@ -20,6 +22,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
   const name = s.profile.name || p.name;
   const bio = s.profile.bio || p.bio;
   const initial = name.slice(0, 1);
+  const handle = s.profile.username ? HANDLE_PREFIX + s.profile.username : p.handle;
   const stats = p.stats.map((st) =>
     st.id === 'posts'
       ? { ...st, value: String(s.posts.length + p.posts.length) }
@@ -47,8 +50,8 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
     <section className="card overflow-hidden p-0">
       <div className="relative">
         <img src="/images/story-2.jpg" alt="" className="h-[150px] w-full object-cover lg:h-[210px]" />
-        <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
-          {initial}
+        <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
+          {s.profile.avatar ? <img src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : initial}
         </span>
       </div>
 
@@ -57,10 +60,11 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
           <div className="flex items-center gap-2">
             <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
             <b className="text-[15px] font-bold text-ink">{name}</b>
+            <VerifiedBadge memberId="self" />
           </div>
         </div>
 
-        <span className="text-[10.5px] text-ink3">{p.handle}</span>
+        <span className="self-start text-[10.5px] text-ink3" dir="ltr">{handle}</span>
         <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{bio}</p>
 
         <div className="mt-1 flex items-center gap-1.5">

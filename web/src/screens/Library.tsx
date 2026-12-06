@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 78 · 79 — /library. فلتر بالتصنيف فوق القائمة، صفوف على الموبايل وكروت بصور متدرجة على الديسكتوب،
    وكارت «كمل القراءة» اللي بيوصل لمكان الوقوف. العناوين والمستويات والدقايق بيانات في الملف. */
@@ -41,11 +42,20 @@ export function Library() {
   const L = t.library;
   const nav = useNavigate();
   const [filter, setFilter] = useState<'all' | Kind>('all');
+  const { s, toggleSavedWord } = useStore();
 
   const shown = filter === 'all' ? ITEMS : ITEMS.filter((i) => i.kind === filter);
   const kindName = (k: Kind) => (k === 'story' ? L.stories : k === 'dialog' ? L.dialogues : L.articles);
   const title = (i: Item) => (lang === 'ar' ? i.titleAr : i.titleEn);
-  const current = ITEMS.find((i) => i.id === CONTINUE.id) ?? ITEMS[0];
+  /* Where to continue is whatever the reader was last in; with nothing read yet it is the sample card. */
+  const lastRead = Object.entries(s.reading).sort((a, b) => b[1].at.localeCompare(a[1].at))[0];
+  const current = ITEMS.find((i) => i.id === (lastRead?.[0] ?? CONTINUE.id)) ?? ITEMS[0];
+  const currentPct = lastRead ? lastRead[1].pct : CONTINUE.pct;
+  const state = (id: string) => {
+    const r = s.reading[id];
+    if (!r) return '';
+    return r.pct >= 100 ? L.read : L.reading;
+  };
 
   const chips: { key: 'all' | Kind; label: string }[] = [
     { key: 'all', label: L.all },
@@ -77,9 +87,9 @@ export function Library() {
             <b className="mt-0.5 block text-[14px] font-bold text-ink">{title(current)}</b>
             <div className="mt-1">{meta(current)}</div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
-              <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${CONTINUE.pct}%` }} />
+              <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${currentPct}%` }} />
             </div>
-            <span className="mt-0.5 block text-end text-[9px] text-ink3">{fill(L.stoppedAt, { n: CONTINUE.pct })}</span>
+            <span className="mt-0.5 block text-end text-[9px] text-ink3">{fill(L.stoppedAt, { n: currentPct })}</span>
           </div>
           <button
             type="button"
@@ -129,6 +139,11 @@ export function Library() {
                     <b className="block text-[12.5px] font-bold text-ink">{title(i)}</b>
                     <span className="mt-0.5 block">{meta(i)}</span>
                   </span>
+                  {state(i.id) ? (
+                    <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9px] font-semibold text-goldBright">
+                      {state(i.id)}
+                    </span>
+                  ) : null}
                   <span className="flex-none text-ink3">
                     <Icon name="chevron" size={14} />
                   </span>
@@ -163,6 +178,38 @@ export function Library() {
             </div>
           </>
         )}
+
+        <section className="card flex flex-col p-0">
+          <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+            <span className="font-en text-[9.5px] text-ink3">{s.wordsSaved.length}</span>
+            <h2 className="m-0 text-[12.5px] font-bold text-ink">{L.savedTitle}</h2>
+          </div>
+          {s.wordsSaved.length === 0 ? (
+            <p className="m-0 px-3.5 py-4 text-center text-[10.5px] text-ink3">{L.savedEmpty}</p>
+          ) : (
+            <ul className="m-0 flex list-none flex-col p-0">
+              {s.wordsSaved.map((w, i) => (
+                <li key={w.word} className={'flex items-center gap-2.5 px-3.5 py-2.5 ' + (i ? 'border-t border-line' : '')}>
+                  <button
+                    type="button"
+                    data-unsave={w.word}
+                    onClick={() => toggleSavedWord(w)}
+                    aria-label={w.word}
+                    className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line text-ink3"
+                  >
+                    <Icon name="close" size={12} />
+                  </button>
+                  <span className="min-w-0 flex-1 text-end">
+                    <b className="block font-en text-[12px] font-bold text-ink" dir="ltr">
+                      {w.word}
+                    </b>
+                    <span className="mt-0.5 block text-[10px] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </Shell>
   );

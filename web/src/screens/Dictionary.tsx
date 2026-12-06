@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
    وأنت بتكتب، وكارت الأكثر بحثًا على الديسكتوب. الكلمات والنطق والجمل بيانات في الملف، مش في القاموس. */
@@ -75,6 +76,7 @@ const TOP = [
 export function Dictionary() {
   const { t, lang } = useI18n();
   const d = t.dictionary;
+  const { s, toggleSavedWord } = useStore();
   const [q, setQ] = useState('');
   const [toast, setToast] = useState('');
   const say = (text: string) => {
@@ -217,6 +219,22 @@ export function Dictionary() {
                         </span>
                         <span className="mt-0.5 block text-[10px] text-ink2">{lang === 'ar' ? w.ar : w.en}</span>
                       </div>
+                      <button
+                        type="button"
+                        data-save={w.word}
+                        aria-pressed={s.wordsSaved.some((x) => x.word === w.word)}
+                        aria-label={s.wordsSaved.some((x) => x.word === w.word) ? d.savedTo : d.saveTo}
+                        title={s.wordsSaved.some((x) => x.word === w.word) ? d.savedTo : d.saveTo}
+                        onClick={() => toggleSavedWord({ word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en })}
+                        className={
+                          'grid h-8 w-8 flex-none place-items-center rounded-full border ' +
+                          (s.wordsSaved.some((x) => x.word === w.word)
+                            ? 'border-gold/55 bg-gold/10 text-goldBright'
+                            : 'border-line bg-surface2 text-ink2')
+                        }
+                      >
+                        <Icon name="bookmark" size={13} />
+                      </button>
                       {playButton(w.word, 'plain')}
                       <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3" dir="ltr">
                         {w.level}

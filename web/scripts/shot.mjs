@@ -39,6 +39,11 @@ if (theme || lang) {
   );
 }
 
+if (process.env.LUXA_STORE) {
+  const seed = process.env.LUXA_STORE;
+  await page.evaluateOnNewDocument((v) => { try { localStorage.setItem('luxa.store.v1', v); } catch { /* first document */ } }, seed);
+}
+
 const viewportOnly = process.env.LUXA_VIEWPORT === '1';
 const scrollTo = process.env.LUXA_SCROLL;
 const tag = process.env.LUXA_TAG ? '-' + process.env.LUXA_TAG : '';

@@ -6,7 +6,7 @@ import { useTheme } from '../theme';
 export function PrefsSwitch() {
   const { t, lang, toggle: toggleLang } = useI18n();
   const { theme, toggle: toggleTheme } = useTheme();
-  const toLight = theme === 'dark';
+  const toLight = !(theme === 'light' || theme === 'warm');
 
   return (
     <div className="flex items-center gap-2">
