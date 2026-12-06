@@ -156,11 +156,16 @@ export function Profile() {
                       <Icon name="heart" size={13} />
                       {Number(post.likes) + (isLiked ? 1 : 0)}
                     </button>
-                    <button type="button" onClick={() => setCommentOn(commentOn === post.id ? null : post.id)} className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label={p.commentLabel}
+                      onClick={() => setCommentOn(commentOn === post.id ? null : post.id)}
+                      className="flex items-center gap-1"
+                    >
                       <Icon name="comment" size={13} />
                       {commentCount + list.length}
                     </button>
-                    <button type="button" onClick={() => share(post.id)} className="flex items-center gap-1">
+                    <button type="button" aria-label={p.shareLabel} onClick={() => share(post.id)} className="flex items-center gap-1">
                       <Icon name="share" size={13} />
                       {post.shares}
                     </button>

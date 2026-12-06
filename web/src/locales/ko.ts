@@ -1888,7 +1888,9 @@ export const ko = {
         "sub": "사람들이 귀하의 프로필에서 보는 이름과 행입니다.",
         "bio": "바이오"
       }
-    }
+    },
+    "shareLabel": "게시물을 공유하세요",
+    "commentLabel": "게시물에 달린 댓글"
   },
   "notifications": {
     "title": "알림",

@@ -1888,7 +1888,9 @@ export const pt = {
         "name": "Nome",
         "sub": "O nome e a linha que as pessoas veem no seu perfil."
       }
-    }
+    },
+    "shareLabel": "Compartilhe a postagem",
+    "commentLabel": "Comentários na postagem"
   },
   "notifications": {
     "title": "Notificações",

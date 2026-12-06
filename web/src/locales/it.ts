@@ -1888,7 +1888,9 @@ export const it = {
         "bio": "Bio",
         "sub": "Il nome e la riga che le persone vedono sul tuo profilo."
       }
-    }
+    },
+    "commentLabel": "Commenti al post",
+    "shareLabel": "Condividi il post"
   },
   "notifications": {
     "title": "Notifiche",

@@ -458,10 +458,10 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
             <div className="mx-3 mb-2 flex items-start gap-2 rounded-[10px] border border-gold/40 bg-surface2 px-3 py-2">
               <span className="mt-0.5 h-6 w-0.5 flex-none rounded-full bg-gold" />
               <span className="flex min-w-0 flex-1 flex-col items-start">
-                <b className="text-[11px] font-bold text-goldBright">
+                <b className="w-full truncate text-start text-[11px] font-bold text-goldBright">
                   {th.replyTo} {target.name}
                 </b>
-                <span className="truncate text-[11px] text-ink2">{target.text}</span>
+                <span className="w-full truncate text-start text-[11px] text-ink2">{target.text}</span>
               </span>
               <button type="button" aria-label={th.closeReply} onClick={() => setReply(null)} className="grid h-6 w-6 flex-none place-items-center text-ink3">
                 <Icon name="close" size={14} />
@@ -477,6 +477,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                     <button
                       key={e}
                       type="button"
+                      aria-label={e}
                       onClick={() => setDraft((d) => d + e)}
                       className="grid h-9 place-items-center rounded-[8px] text-[18px] hover:bg-surface3"
                     >

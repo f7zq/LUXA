@@ -260,7 +260,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
 function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void }) {
   const { t } = useI18n();
   return (
-    <div className="flex gap-2.5 overflow-hidden pb-0.5 lg:gap-3">
+    <div className="flex gap-2.5 overflow-x-auto pb-0.5 [scrollbar-width:none] lg:gap-3 [&::-webkit-scrollbar]:hidden">
       {t.home.stories.map((s, i) => (
         <button
           key={s.label}

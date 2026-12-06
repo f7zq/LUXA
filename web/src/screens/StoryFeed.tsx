@@ -2,48 +2,50 @@ import { useState } from 'react';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { MentionField, MentionText } from '../ui/Mention';
-import { useStore, type Feedback } from '../store';
+import { useStore } from '../store';
 
 /* «صحّح لي» — the community hub tab where a member posts a line of their own and the others answer in the two
    ways that help: what was good about it, and what needs fixing. The encouragement counter sits on the post
    itself. Text only; the sample authors are the only other people here and everything the reader writes stays
    in this browser. */
 
-type Sample = { id: string; author: string; initials: string; when: { ar: string; en: string }; body: string; note: string };
+type Bi = { ar: string; en: string };
+type Sample = { id: string; author: Bi; initials: Bi; when: Bi; body: string; note: Bi };
+type SampleNote = { id: string; author: Bi; initials: Bi; text: Bi; at: string };
 
 const SAMPLES: Sample[] = [
   {
     id: 'story-1',
-    author: 'يوسف كامل',
-    initials: 'ي',
+    author: { ar: 'يوسف كامل', en: 'Yousef Kamel' },
+    initials: { ar: 'ي', en: 'YK' },
     when: { ar: 'قبل ساعتين', en: '2 hours ago' },
     body: 'I have went to the market yesterday and buyed three apples.',
-    note: 'بتحكي عن يوم أمس في السوق.',
+    note: { ar: 'بتحكي عن يوم أمس في السوق.', en: 'A line about yesterday at the market.' },
   },
   {
     id: 'story-2',
-    author: 'نورهان سعيد',
-    initials: 'ن',
+    author: { ar: 'نورهان سعيد', en: 'Nourhan Saeed' },
+    initials: { ar: 'ن', en: 'NS' },
     when: { ar: 'قبل ٥ ساعات', en: '5 hours ago' },
     body: 'She don’t like coffee, but she drink tea every morning.',
-    note: 'جملة عن عادات حد بتحبه.',
+    note: { ar: 'جملة عن عادات حد بتحبه.', en: 'A line about someone’s habits.' },
   },
 ];
 
-const SAMPLE_FEEDBACK: Record<string, { good: Feedback[]; fix: Feedback[] }> = {
+const SAMPLE_FEEDBACK: Record<string, { good: SampleNote[]; fix: SampleNote[] }> = {
   'story-1': {
     good: [
-      { id: 'f1', author: 'سلوى عبد الرحمن', initials: 'س', text: 'الترتيب واضح والفكرة وصلت من أول قراية.', at: '' },
-      { id: 'f2', author: 'كريم فؤاد', initials: 'ك', text: 'حلو إنك كتبت تفاصيل: السوق وعدد التفاح.', at: '' },
+      { id: 'f1', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'الترتيب واضح والفكرة وصلت من أول قراية.', en: 'The order is clear and the idea lands on the first read.' }, at: '' },
+      { id: 'f2', author: { ar: 'كريم فؤاد', en: 'Karim Fouad' }, initials: { ar: 'ك', en: 'KF' }, text: { ar: 'حلو إنك كتبت تفاصيل: السوق وعدد التفاح.', en: 'Nice that you added details: the market and the number of apples.' }, at: '' },
     ],
     fix: [
-      { id: 'f3', author: 'مريم الجندي', initials: 'م', text: 'بعد have بنستخدم التصريف التالت: gone مش went.', at: '' },
-      { id: 'f4', author: 'مريم الجندي', initials: 'م', text: 'buyed مش كلمة: الماضي من buy هو bought.', at: '' },
+      { id: 'f3', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'بعد have بنستخدم التصريف التالت: gone مش went.', en: 'After "have" we use the third form: gone, not went.' }, at: '' },
+      { id: 'f4', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'buyed مش كلمة: الماضي من buy هو bought.', en: '"buyed" is not a word: the past of buy is bought.' }, at: '' },
     ],
   },
   'story-2': {
-    good: [{ id: 'f5', author: 'يوسف كامل', initials: 'ي', text: 'الربط بـ but طبيعي جدًا هنا.', at: '' }],
-    fix: [{ id: 'f6', author: 'سلوى عبد الرحمن', initials: 'س', text: 'مع she بنقول doesn’t، والفعل بعدها يبقى drinks.', at: '' }],
+    good: [{ id: 'f5', author: { ar: 'يوسف كامل', en: 'Yousef Kamel' }, initials: { ar: 'ي', en: 'YK' }, text: { ar: 'الربط بـ but طبيعي جدًا هنا.', en: 'The link with "but" is very natural here.' }, at: '' }],
+    fix: [{ id: 'f6', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'مع she بنقول doesn’t، والفعل بعدها يبقى drinks.', en: 'With "she" we say doesn’t, and the verb after it is drinks.' }, at: '' }],
   },
 };
 
@@ -59,16 +61,35 @@ export function StoryFeed() {
   const [posted, setPosted] = useState(false);
 
   const count = (n: number) => d.counter.replace('{n}', new Intl.NumberFormat(lang).format(n));
+  /* The sample people and their notes are written in both languages in this file, so the English screen shows
+     English names and English notes instead of Arabic text sitting inside it. */
+  const L = (v: Bi) => (lang === 'ar' ? v.ar : v.en);
 
   const stories = [
     ...s.stories.map((x) => ({
       ...x,
       when: new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).format(new Date(x.at)),
     })),
-    ...SAMPLES.map((x) => ({ ...x, at: '', when: lang === 'ar' ? x.when.ar : x.when.en })),
+    ...SAMPLES.map((x) => ({
+      ...x,
+      at: '',
+      author: L(x.author),
+      initials: L(x.initials),
+      note: L(x.note),
+      when: L(x.when),
+    })),
   ];
 
-  const thread = (id: string, kind: 'good' | 'fix') => [...(s.feedback[id]?.[kind] ?? []), ...(SAMPLE_FEEDBACK[id]?.[kind] ?? [])];
+  const thread = (id: string, kind: 'good' | 'fix') => [
+    ...(s.feedback[id]?.[kind] ?? []),
+    ...(SAMPLE_FEEDBACK[id]?.[kind] ?? []).map((f) => ({
+      id: f.id,
+      author: L(f.author),
+      initials: L(f.initials),
+      text: L(f.text),
+      at: f.at,
+    })),
+  ];
 
   const submit = () => {
     if (!draft.trim()) return;

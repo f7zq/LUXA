@@ -1888,7 +1888,9 @@ export const tr = {
         "name": "İsim",
         "sub": "İnsanların profilinizde gördüğü ad ve satır."
       }
-    }
+    },
+    "shareLabel": "Gönderiyi paylaş",
+    "commentLabel": "Gönderiye yapılan yorumlar"
   },
   "notifications": {
     "title": "Bildirimler",

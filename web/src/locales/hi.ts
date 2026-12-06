@@ -1888,7 +1888,9 @@ export const hi = {
         "name": "नाम",
         "sub": "लोग आपकी प्रोफ़ाइल पर जो नाम और पंक्ति देखते हैं।"
       }
-    }
+    },
+    "commentLabel": "पोस्ट पर टिप्पणियाँ",
+    "shareLabel": "पोस्ट शेयर करें"
   },
   "notifications": {
     "unreadUnit": "अपठित ग",

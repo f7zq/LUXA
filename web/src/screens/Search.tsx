@@ -14,12 +14,17 @@ const fill = (s: string, v: Record<string, string | number>) =>
 type Kind = 'word' | 'lesson' | 'library';
 
 /* Every result opens the screen that holds it, so a search is a way into the app and not a list to look at. */
-const RESULTS: { kind: Kind; term: string; gloss: string; sub: string; kw: string; to: string }[] = [
-  { kind: 'word', term: 'context', gloss: 'السياق', sub: 'r1', kw: 'context سياق context', to: '/dictionary' },
-  { kind: 'word', term: 'content', gloss: 'المحتوى', sub: 'r2', kw: 'content محتوى context', to: '/dictionary' },
-  { kind: 'lesson', term: 'كلمات في السياق', gloss: '', sub: 'r3', kw: 'context سياق كلمات lesson', to: '/lesson/new-word' },
-  { kind: 'library', term: 'إزاي نتعلم من السياق مش من الحفظ', gloss: '', sub: 'r4', kw: 'context سياق تعلم article', to: '/library/story' },
-  { kind: 'lesson', term: 'المفردات اللي بتتشابه', gloss: '', sub: 'r5', kw: 'context مفردات lesson', to: '/practice' },
+type Row = { kind: Kind; term: string; gloss: string; en: { term: string; gloss: string }; sub: string; kw: string; to: string };
+
+/* Each row carries its own English wording, because these results are sample content rather than dictionary
+   strings: an English screen has to show English results instead of Arabic ones sitting inside it. The search
+   text matches either language, so the same query works whichever language the reader is in. */
+const RESULTS: Row[] = [
+  { kind: 'word', term: 'context', gloss: 'السياق', en: { term: 'context', gloss: 'the context' }, sub: 'r1', kw: 'context سياق context', to: '/dictionary' },
+  { kind: 'word', term: 'content', gloss: 'المحتوى', en: { term: 'content', gloss: 'the content' }, sub: 'r2', kw: 'content محتوى context', to: '/dictionary' },
+  { kind: 'lesson', term: 'كلمات في السياق', gloss: '', en: { term: 'Words in context', gloss: '' }, sub: 'r3', kw: 'context سياق كلمات lesson', to: '/lesson/new-word' },
+  { kind: 'library', term: 'إزاي نتعلم من السياق مش من الحفظ', gloss: '', en: { term: 'Learning from context, not memorising', gloss: '' }, sub: 'r4', kw: 'context سياق تعلم article', to: '/library/story' },
+  { kind: 'lesson', term: 'المفردات اللي بتتشابه', gloss: '', en: { term: 'Words that look alike', gloss: '' }, sub: 'r5', kw: 'context مفردات lesson', to: '/practice' },
 ];
 
 const KINDS: Kind[] = ['word', 'lesson', 'library'];
@@ -37,11 +42,14 @@ export function Search() {
     field.current?.blur();
   };
 
+  /* The wording of a result in the language on screen. */
+  const pick = (r: Row) => (lang === 'ar' ? { term: r.term, gloss: r.gloss } : r.en);
+
   const shown = useMemo(() => {
     const term = q.trim().toLowerCase();
     return RESULTS.filter((r) => {
       const inKind = kind === 'all' || r.kind === kind;
-      const text = (r.term + ' ' + r.gloss + ' ' + r.kw + ' ' + d[r.sub as K]).toLowerCase();
+      const text = [r.term, r.gloss, r.en.term, r.en.gloss, r.kw, d[r.sub as K]].join(' ').toLowerCase();
       return inKind && (term === '' || text.includes(term));
     });
   }, [q, kind, d]);
@@ -77,6 +85,7 @@ export function Search() {
                 if (e.key === 'Enter') submit();
               }}
               placeholder={d.placeholder}
+              aria-label={d.placeholder}
               className="min-w-0 flex-1 bg-transparent text-[11.5px] text-ink outline-none placeholder:text-ink3/70"
             />
             {q ? (
@@ -93,7 +102,9 @@ export function Search() {
 
         {shown.length ? (
           <section className="card flex flex-col p-0">
-            {shown.map((r, i) => (
+            {shown.map((r, i) => {
+              const label = pick(r);
+              return (
               <Link
                 key={r.term}
                 to={r.to}
@@ -105,7 +116,7 @@ export function Search() {
                 </span>
                 <div className="min-w-0 flex-1 text-end">
                   <b className="block text-[12px] font-bold text-ink">
-                    {r.gloss ? r.term + ' · ' + r.gloss : r.term}
+                    {label.gloss ? label.term + ' · ' + label.gloss : label.term}
                   </b>
                   <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d[r.sub as K]}</span>
                 </div>
@@ -113,7 +124,8 @@ export function Search() {
                   {d[('kind_' + r.kind) as K]}
                 </span>
               </Link>
-            ))}
+              );
+            })}
           </section>
         ) : (
           <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[10.5px] text-ink3">

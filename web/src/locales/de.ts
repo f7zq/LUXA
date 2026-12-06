@@ -1888,7 +1888,9 @@ export const de = {
         "bio": "Bio",
         "sub": "Der Name und die Zeile, die die Leute in Ihrem Profil sehen."
       }
-    }
+    },
+    "commentLabel": "Kommentare zum Beitrag",
+    "shareLabel": "Teile den Beitrag"
   },
   "notifications": {
     "title": "Benachrichtigungen",

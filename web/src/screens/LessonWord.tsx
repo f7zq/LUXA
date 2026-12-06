@@ -49,9 +49,9 @@ const WORDS = [
 ];
 
 const AHEAD = [
-  { word: 'spread', ar: 'ينشر، يوزع على سطح', img: '/images/story-2.jpg' },
-  { word: 'deck', ar: 'مجموعة البطاقات', img: '/images/story-3.jpg' },
-  { word: 'shuffle', ar: 'يخلط البطاقات', img: '/images/story-4.jpg' },
+  { word: 'spread', ar: 'ينشر، يوزع على سطح', en: 'to spread over a surface', img: '/images/story-2.jpg' },
+  { word: 'deck', ar: 'مجموعة البطاقات', en: 'a set of cards', img: '/images/story-3.jpg' },
+  { word: 'shuffle', ar: 'يخلط البطاقات', en: 'to mix the cards', img: '/images/story-4.jpg' },
 ];
 
 const STEPS = ['word', 'meaning', 'example', 'drill', 'sound', 'review'] as const;
@@ -119,7 +119,7 @@ export function LessonWord() {
             <b className="block text-[11.5px] font-bold text-ink" dir="ltr">
               {a.word}
             </b>
-            <span className="mt-0.5 block text-[9.5px] text-ink3">{a.ar}</span>
+            <span className="mt-0.5 block text-[9.5px] text-ink3">{lang === 'ar' ? a.ar : a.en}</span>
           </div>
           <img src={a.img} alt="" className="h-8 w-8 flex-none rounded-[6px] object-cover" />
         </div>

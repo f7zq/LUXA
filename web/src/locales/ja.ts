@@ -1888,7 +1888,9 @@ export const ja = {
         "saved": "プロファイルが保存されました",
         "sub": "あなたのプロフィールに表示される名前と行。"
       }
-    }
+    },
+    "commentLabel": "投稿へのコメント",
+    "shareLabel": "投稿をシェアする"
   },
   "notifications": {
     "title": "通知",

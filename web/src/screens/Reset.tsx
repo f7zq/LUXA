@@ -51,6 +51,7 @@ export function Reset() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t.emailPlaceholder}
+          aria-label={t.emailPlaceholder}
           aria-invalid={!!err}
           className={`h-12 rounded-[10px] border bg-field px-4 text-base2 text-ink placeholder:text-ink3 focus:outline-none ${fieldAlign} ${err ? 'border-danger/60 focus:border-danger' : 'border-line focus:border-gold/50'}`}
         />

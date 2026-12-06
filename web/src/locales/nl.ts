@@ -1888,7 +1888,9 @@ export const nl = {
         "title": "Profiel",
         "sub": "De naam en de regel die mensen op uw profiel zien."
       }
-    }
+    },
+    "commentLabel": "Opmerkingen over het bericht",
+    "shareLabel": "Deel het bericht"
   },
   "notifications": {
     "title": "Meldingen",

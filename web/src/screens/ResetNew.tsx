@@ -74,6 +74,7 @@ export function ResetNew() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder={dict.auth.login.passwordPlaceholder}
+            aria-label={dict.auth.login.passwordPlaceholder}
             className={`h-12 w-full rounded-[10px] border border-gold/45 bg-field px-4 pe-11 text-base2 tracking-[0.15em] text-ink placeholder:text-ink3 focus:border-gold/70 focus:outline-none ${fieldAlign}`}
           />
           {eye}
@@ -95,6 +96,7 @@ export function ResetNew() {
             value={again}
             onChange={(e) => setAgain(e.target.value)}
             placeholder={dict.auth.login.passwordPlaceholder}
+            aria-label={dict.auth.login.passwordPlaceholder}
             aria-invalid={!!err}
             className={`h-12 w-full rounded-[10px] border bg-field px-4 pe-11 text-base2 tracking-[0.15em] text-ink placeholder:text-ink3 focus:outline-none ${fieldAlign} ${err ? 'border-danger/60 focus:border-danger' : 'border-line focus:border-gold/50'}`}
           />

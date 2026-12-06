@@ -1888,7 +1888,9 @@ export const id = {
         "name": "Nama",
         "sub": "Nama dan baris yang dilihat orang di profil Anda."
       }
-    }
+    },
+    "commentLabel": "Komentar di postingan",
+    "shareLabel": "Bagikan kiriman tersebut"
   },
   "notifications": {
     "title": "Pemberitahuan",

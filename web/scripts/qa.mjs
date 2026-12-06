@@ -60,13 +60,24 @@ const probe = () => {
     if (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0') continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) continue;
-    if (r.right > W + 2 || r.left < -2) {
+    const inScroller = (() => {
+      let n = el.parentElement;
+      while (n && n !== document.body) {
+        const ox = getComputedStyle(n).overflowX;
+        if (ox === 'auto' || ox === 'scroll') return true;
+        n = n.parentElement;
+      }
+      return false;
+    })();
+    if ((r.right > W + 2 || r.left < -2) && !inScroller) {
       if (overflow.length < 25) overflow.push({ el: name(el), text: txt(el), left: Math.round(r.left), right: Math.round(r.right) });
     }
     const interactive = el.matches('button, a, input, select, textarea, [role="button"], [role="tab"], [role="switch"]');
     if (interactive) {
       if ((r.width < 32 || r.height < 32) && r.width > 0 && small.length < 15) small.push({ el: name(el), text: txt(el), w: Math.round(r.width), h: Math.round(r.height) });
+      const labelledByWrapper = el.closest('label') !== null || (el.labels && el.labels.length > 0);
       const label = (el.getAttribute('aria-label') || el.getAttribute('title') || txt(el)).trim();
+      if (!label && labelledByWrapper) continue;
       if (!label && nameless.length < 15) nameless.push({ el: name(el), html: el.outerHTML.slice(0, 120) });
     }
     // text node contrast
@@ -87,7 +98,7 @@ const probe = () => {
       }
     }
     if (el.tagName === 'IMG' && el.complete && el.naturalWidth === 0 && broken.length < 10) broken.push(el.getAttribute('src'));
-    if (el.scrollWidth > el.clientWidth + 2 && st.overflowX !== 'auto' && st.overflowX !== 'scroll' && st.textOverflow !== 'ellipsis' && el.children.length === 0 && clipped.length < 15) {
+    if (!/sr-only/.test(el.className || '') && el.scrollWidth > el.clientWidth + 2 && st.overflowX !== 'auto' && st.overflowX !== 'scroll' && st.textOverflow !== 'ellipsis' && el.children.length === 0 && clipped.length < 15) {
       clipped.push({ el: name(el), text: txt(el), scrollW: el.scrollWidth, clientW: el.clientWidth });
     }
   }

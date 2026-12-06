@@ -14,7 +14,7 @@ const fill = (s: string, v: Record<string, string | number>) =>
 const SUMMARY_VALUES: Record<string, number> = { need: 3, week: 3, fixed: 11 };
 
 export function Mistakes() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const m = t.mistakes;
   const nav = useNavigate();
   const { s, masterWord } = useStore();
@@ -60,7 +60,7 @@ export function Mistakes() {
                       <b className="block truncate text-[12.5px] font-bold text-ink" dir="ltr">
                         {w.word}
                       </b>
-                      <span className="block truncate text-[10px] text-ink3">{w.ar}</span>
+                      <span className="block truncate text-[10px] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
                     </span>
                     <button
                       type="button"

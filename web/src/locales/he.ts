@@ -1888,7 +1888,9 @@ export const he = {
         "bio": "ביו",
         "saved": "הפרופיל נשמר"
       }
-    }
+    },
+    "commentLabel": "הערות על הפוסט",
+    "shareLabel": "שתפו את הפוסט"
   },
   "notifications": {
     "title": "התראות",

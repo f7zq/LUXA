@@ -1888,7 +1888,9 @@ export const sv = {
         "sub": "Namnet och raden personer ser på din profil.",
         "bio": "Bio"
       }
-    }
+    },
+    "shareLabel": "Dela inlägget",
+    "commentLabel": "Kommentarer till inlägget"
   },
   "notifications": {
     "unreadUnit": "oläst",

@@ -83,6 +83,7 @@ export function Orders() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={d.searchPlaceholder}
+            aria-label={d.searchPlaceholder}
             className="h-10 min-w-0 flex-1 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
           />
         </div>

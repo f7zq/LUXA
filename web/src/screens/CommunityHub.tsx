@@ -192,6 +192,7 @@ export function CommunityHub() {
                   setSent(false);
                 }}
                 placeholder={d.ideasPlaceholder}
+                aria-label={d.ideasPlaceholder}
                 className="h-9 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] text-ink outline-none placeholder:text-ink3/70"
               />
             </form>

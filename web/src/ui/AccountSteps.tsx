@@ -16,22 +16,24 @@ export function AccountSteps({ current }: { current: 1 | 2 | 3 }) {
         const done = n < current;
         const active = n === current;
         return (
-          <li key={label} className="flex min-w-0 flex-1 items-start" aria-current={active ? 'step' : undefined}>
-            <span className="flex min-w-0 flex-col items-center gap-1">
+          <li key={label} className="flex min-w-0 flex-1 flex-col items-center gap-1" aria-current={active ? 'step' : undefined}>
+            <span className="flex w-full items-center">
               <span
                 className={
-                  'grid h-6 w-6 place-items-center rounded-full border text-[10px] font-bold ' +
+                  'grid h-6 w-6 flex-none place-items-center rounded-full border text-[10px] font-bold ' +
                   (done || active ? 'border-gold bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink3')
                 }
               >
                 {done ? <Icon name="check" size={11} /> : <span aria-hidden="true">{fmt.format(n)}</span>}
                 <span className="sr-only">{label}</span>
               </span>
-              <span className={'max-w-full truncate text-center text-[9px] leading-tight ' + (active ? 'font-bold text-goldBright' : 'text-ink3')}>
-                {label}
-              </span>
+              {n < 3 ? <span className={'mx-1 h-px flex-1 ' + (done ? 'bg-gold' : 'bg-line')} aria-hidden="true" /> : null}
             </span>
-            {n < 3 ? <span className={'mx-1 mt-3 h-px flex-1 ' + (done ? 'bg-gold' : 'bg-line')} aria-hidden="true" /> : null}
+            {/* The label sits under the whole step, not inside the dot's column, so a longer step name has the
+                full width to wrap into instead of being cut off at 390 px. */}
+            <span className={'w-full text-balance px-0.5 text-center text-[9px] leading-tight ' + (active ? 'font-bold text-goldBright' : 'text-ink3')}>
+              {label}
+            </span>
           </li>
         );
       })}

@@ -1888,7 +1888,9 @@ export const zh = {
         "title": "轮廓",
         "sub": "人们在您的个人资料上看到的姓名和线路。"
       }
-    }
+    },
+    "shareLabel": "分享帖子",
+    "commentLabel": "对帖子的评论"
   },
   "notifications": {
     "unreadUnit": "未读",
