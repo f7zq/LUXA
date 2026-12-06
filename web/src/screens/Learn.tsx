@@ -1,0 +1,310 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Icon } from '../ui/icons';
+import type { IconName } from '../ui/icons';
+import { useI18n } from '../i18n';
+import { Toast } from '../ui/Toast';
+
+/* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
+   كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
+
+function StepsSheet({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  const l = t.learn;
+  return (
+    <section className="card border-gold/45 p-3.5">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="m-0 text-sm2 font-bold text-ink">{l.lesson.sheetTitle}</h2>
+        <button type="button" onClick={onClose} className="text-[10.5px] font-semibold text-goldBright">
+          {l.lesson.close}
+        </button>
+      </div>
+      <ol className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
+        {l.steps.map((s, i) => (
+          <li key={s.id} className="flex items-center gap-2 text-[11.5px]">
+            <span
+              className={
+                'grid h-5 w-5 flex-none place-items-center rounded-full border text-[9px] ' +
+                (s.done ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line text-ink3')
+              }
+            >
+              {s.done ? <Icon name="check" size={10} /> : i + 1}
+            </span>
+            <span className={s.done ? 'text-ink2' : 'text-ink'}>{s.label}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="m-0 mt-2 flex items-start gap-2 border-t border-line pt-2 text-[10px] leading-[1.8] text-ink3">
+        <span className="flex-none rounded-full border border-dashed border-line px-2 py-0.5 text-[9px] font-semibold">
+          {l.lesson.start}
+        </span>
+        {l.lesson.sheetNote}
+      </p>
+    </section>
+  );
+}
+
+function WordCard({ say }: { say: (s: string) => void }) {
+  const { t } = useI18n();
+  const w = t.learn.word;
+  const [saved, setSaved] = useState(false);
+  const [more, setMore] = useState(false);
+
+  const speak = () => {
+    try {
+      const u = new SpeechSynthesisUtterance(w.word);
+      u.lang = 'en-GB';
+      window.speechSynthesis.speak(u);
+    } catch {
+      say(t.learn.speakFail);
+    }
+  };
+
+  return (
+    <section className="card flex flex-col gap-1.5 p-3.5">
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{w.kicker}</span>
+        <button
+          type="button"
+          onClick={speak}
+          aria-label={w.listen}
+          className="grid h-8 w-8 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2"
+        >
+          <Icon name="video" size={14} />
+        </button>
+      </div>
+      <div className="flex flex-col items-start">
+        <b className="text-[22px] font-bold leading-tight text-ink">{w.word}</b>
+        <span className="text-[10.5px] text-ink3">{w.phonetic}</span>
+      </div>
+      <p className="m-0 mt-1 text-start text-[11.5px] leading-[1.9] text-ink2">{w.meaning}</p>
+      <p className="m-0 text-start text-[11px] leading-[1.9] text-ink3">{w.quote}</p>
+      {more ? (
+        <ul className="m-0 flex list-none flex-col gap-1 border-t border-line pt-1.5 text-start text-[11px] leading-[1.9] text-ink2">
+          {w.examples.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="mt-1 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          aria-pressed={saved}
+          onClick={() => setSaved((v) => !v)}
+          className={
+            'h-9 rounded-[9px] px-3 text-[11.5px] font-bold ' +
+            (saved ? 'border border-gold/45 bg-surface2 text-goldBright' : 'bg-goldgrad text-goldInk shadow-goldBtn')
+          }
+        >
+          {saved ? w.saved : w.save}
+        </button>
+        <button
+          type="button"
+          onClick={speak}
+          className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] font-semibold text-ink"
+        >
+          {w.listen}
+        </button>
+        <button
+          type="button"
+          aria-expanded={more}
+          onClick={() => setMore((v) => !v)}
+          className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] font-semibold text-ink"
+        >
+          {more ? w.less : w.more}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  const { t } = useI18n();
+  const s = t.learn.skills;
+  const [active, setActive] = useState(s.items[0]?.id ?? '');
+  const now = s.items.find((i) => i.id === active) ?? s.items[0];
+  return (
+    <section className="flex flex-col gap-2">
+      <div className="flex items-baseline justify-between">
+        <h2 className="m-0 text-sm2 font-bold text-ink">{s.title}</h2>
+        <span className="text-[10px] text-ink3">{s.sub}</span>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {s.items.map((i) => (
+          <button
+            key={i.id}
+            type="button"
+            aria-pressed={i.id === active}
+            onClick={() => setActive(i.id)}
+            className={
+              'h-8 rounded-full border px-2.5 text-[11px] font-semibold ' +
+              (i.id === active ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
+            }
+          >
+            {i.label}
+          </button>
+        ))}
+      </div>
+      {now ? (
+        <div className="flex items-center gap-2">
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface3">
+            <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${now.pct}%` }} />
+          </div>
+          <span className="text-[10px] text-ink3">{now.pct}%</span>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function Review({ onOpen }: { onOpen: () => void }) {
+  const { t } = useI18n();
+  const r = t.learn.review;
+  return (
+    <section className="card flex items-center justify-between gap-2.5 p-3">
+      <div className="min-w-0">
+        <b className="block text-[12.5px] font-bold text-ink">{r.title}</b>
+        <span className="text-[10.5px] text-ink3">{r.sub}</span>
+      </div>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="h-9 flex-none rounded-[9px] bg-goldgrad px-3.5 text-[11.5px] font-bold text-goldInk shadow-goldBtn"
+      >
+        {r.cta}
+      </button>
+    </section>
+  );
+}
+
+function Upcoming({ onOpen }: { onOpen: () => void }) {
+  const { t } = useI18n();
+  const u = t.learn.upcoming;
+  return (
+    <section className="card flex flex-col p-0 px-3">
+      <h2 className="m-0 py-2.5 text-sm2 font-bold text-ink">{u.title}</h2>
+      <ul className="m-0 flex list-none flex-col p-0">
+        {u.rows.map((r) => (
+          <li key={r.id} className="border-t border-line">
+            <button type="button" onClick={onOpen} className="flex w-full items-center gap-2.5 py-2.5 text-start">
+              <span className="grid h-8 w-8 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+                <Icon name={r.icon as IconName} size={14} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <b className="block truncate text-[12px] font-bold text-ink">{r.title}</b>
+                <span className="block text-[10px] text-ink3">{r.meta}</span>
+              </span>
+              <Icon name="chevron" size={13} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function Learn() {
+  const { t } = useI18n();
+  const l = t.learn;
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2000);
+  };
+  const [sheet, setSheet] = useState(false);
+  const open = () => setSheet(true);
+
+  return (
+    <Shell path="/learn">
+      <div className="flex flex-col gap-3">
+        <header className="flex items-start justify-between gap-2 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{l.title}</h1>
+          <span className="mt-1.5 flex-none text-[10px] font-semibold uppercase tracking-[0.18em] text-goldBright">{l.eyebrow}</span>
+        </header>
+
+        <section className="card p-3.5 lg:hidden">
+          <div className="flex items-baseline justify-between">
+            <b className="text-[12.5px] font-bold text-ink">{l.streak.label}</b>
+            <span className="text-[10px] text-ink3">{l.streak.week}</span>
+          </div>
+          <div className="mt-2.5 flex items-center justify-between gap-1">
+            {l.streak.days.map((d, i) => (
+              <span
+                key={d}
+                className={
+                  'grid h-9 flex-1 place-items-center rounded-[9px] border text-[11px] font-semibold ' +
+                  (i === l.streak.gold
+                    ? 'border-transparent bg-goldgrad text-goldInk'
+                    : 'border-line bg-surface2 text-ink3')
+                }
+              >
+                {d}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <div className="hidden gap-2.5 lg:grid lg:grid-cols-3">
+          {l.stats.map((s) => (
+            <div key={s.id} className="card flex flex-col items-end gap-1 p-3">
+              <span className="text-[10.5px] text-ink3">{s.label}</span>
+              <b className="text-[19px] font-bold leading-none text-ink">{s.value}</b>
+            </div>
+          ))}
+        </div>
+
+        <section className="card border-gold/45 p-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{l.lesson.day}</span>
+            <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink2">{l.lesson.meta}</span>
+          </div>
+          <b className="mt-1.5 block text-[14px] font-bold text-ink">{l.lesson.title}</b>
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
+            <span className="block h-full rounded-full bg-goldgrad" style={{ width: '36%' }} />
+          </div>
+          <div className="mt-1.5 flex items-baseline justify-between text-[10px] text-ink3">
+            <span>{l.lesson.path}</span>
+            <span>{l.lesson.steps}</span>
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={open}
+              className="h-10 rounded-[10px] bg-goldgrad px-4 text-[12px] font-bold text-goldInk shadow-goldBtn"
+            >
+              {l.lesson.start}
+            </button>
+            <button
+              type="button"
+              onClick={open}
+              className="h-10 rounded-[10px] border border-line bg-surface2 px-4 text-[12px] font-semibold text-ink"
+            >
+              {l.lesson.review}
+            </button>
+          </div>
+        </section>
+
+        {sheet ? <StepsSheet onClose={() => setSheet(false)} /> : null}
+
+        <div className="flex flex-col gap-3 lg:hidden">
+          <WordCard say={say} />
+          <Skills />
+          <Review onOpen={open} />
+          <Upcoming onOpen={open} />
+        </div>
+
+        <div className="hidden lg:flex lg:flex-col lg:gap-3">
+          <div className="grid grid-cols-2 gap-3">
+            <Upcoming onOpen={open} />
+            <WordCard say={say} />
+          </div>
+          <div className="grid grid-cols-2 items-start gap-3">
+            <Skills />
+            <Review onOpen={open} />
+          </div>
+        </div>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

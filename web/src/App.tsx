@@ -12,6 +12,8 @@ import { ResetNew } from './screens/ResetNew';
 import { Landing } from './screens/Landing';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
+import { Games } from './screens/Games';
+import { Learn } from './screens/Learn';
 import { Admin, AdminReports } from './screens/Admin';
 import { Shell } from './ui/Shell';
 import { useI18n } from './i18n';
@@ -28,6 +30,8 @@ const BUILT: Record<string, ComponentType> = {
   '/reset/new': ResetNew,
   '/landing': Landing,
   '/communities': Communities,
+  '/games': Games,
+  '/learn': Learn,
   '/admin': Admin,
   '/admin/reports': AdminReports,
   '/messages': Messages,

@@ -5,6 +5,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { Toast } from '../ui/Toast';
 
 /* 85 · 86 — لوحة التحكم، و87 · 88 — البلاغات، وعشر وحدات إدارة كاملة.
    كل رقم وكل صف من الموكاب المعتمد أو مثال محلي قصير: مفيش خادم ومفيش بيانات حقيقية.
@@ -21,17 +22,6 @@ type AuditRow = { actor: string; action: string; when: string };
 type Cfg = { site: string; email: string; lang: string; points: string; maintenance: boolean; registration: boolean };
 type Matrix = Record<string, Record<string, boolean>>;
 type ModProps = { say: (s: string) => void; push: (s: string) => void };
-
-function Toast({ text }: { text: string }) {
-  return (
-    <p
-      role="status"
-      className="fixed inset-x-0 top-[68px] z-40 mx-auto w-fit rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-sm2 font-semibold text-goldBright shadow-pop"
-    >
-      {text}
-    </p>
-  );
-}
 
 /* A real CSV file from the rows on screen, so the export button does what it says. */
 function downloadCsv(name: string, rows: string[][]) {

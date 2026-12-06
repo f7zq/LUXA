@@ -1,0 +1,236 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Icon } from '../ui/icons';
+import type { IconName } from '../ui/icons';
+import { useI18n } from '../i18n';
+import { Toast } from '../ui/Toast';
+
+/* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
+   المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
+   لعبة الموكاب 05 كانت بتعرض ترتيب متضارب (المركز 2 بنقاط أعلى من المركز 1)، فاتوحّد الترتيب مع الموكاب 18. */
+
+type Duel = { id: string; name: string; score: string; state: string };
+
+const GAME_ICON: Record<string, IconName> = {
+  spelling: 'pencil',
+  race: 'flag',
+  sentence: 'poll',
+  guess: 'search',
+  duel: 'star',
+  listening: 'video',
+};
+
+export function Games() {
+  const { t } = useI18n();
+  const g = t.games;
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2000);
+  };
+  const [daily, setDaily] = useState(false);
+  const [card, setCard] = useState<string | null>(null);
+  const [duels, setDuels] = useState<Duel[]>(() => g.duels.map((d) => ({ id: d.id, name: d.name, score: d.score, state: d.state })));
+  const [allDuels, setAllDuels] = useState(false);
+  const [allBoard, setAllBoard] = useState(false);
+  const [row, setRow] = useState<string | null>(null);
+
+  const playDuel = (id: string) => {
+    setDuels((ds) => ds.map((d) => (d.id === id ? { ...d, state: 'waiting' } : d)));
+    say(g.played);
+  };
+
+  const top3 = g.board.slice(0, 3);
+
+  return (
+    <Shell path="/games">
+      <div className="flex flex-col gap-3">
+        <header className="flex items-start justify-between gap-2 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{g.title}</h1>
+          <span className="mt-1.5 flex-none text-[10px] font-semibold uppercase tracking-[0.18em] text-goldBright">{g.eyebrow}</span>
+        </header>
+
+        <section className="card p-3.5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <b className="block text-[13px] font-bold text-ink">{g.level.title}</b>
+              <span className="text-[10.5px] text-ink3">{g.level.sub}</span>
+            </div>
+            <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[10px] font-semibold text-goldBright">
+              {g.level.chip}
+            </span>
+          </div>
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
+            <span className="block h-full rounded-full bg-goldgrad" style={{ width: '75%' }} />
+          </div>
+        </section>
+
+        <section className="card p-3.5">
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{g.daily.kicker}</span>
+              <b className="mt-0.5 block text-[13px] font-bold text-ink">{g.daily.title}</b>
+              <span className="text-[10.5px] text-ink3">{g.daily.meta}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDaily((v) => !v)}
+              className="h-9 flex-none rounded-[9px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk shadow-goldBtn"
+            >
+              {daily ? g.daily.close : g.daily.start}
+            </button>
+          </div>
+          {daily ? (
+            <p className="m-0 mt-2.5 flex items-start gap-2 border-t border-line pt-2.5 text-[10.5px] leading-[1.8] text-ink3">
+              <span className="flex-none rounded-full border border-dashed border-line px-2 py-0.5 text-[9px] font-semibold">
+                {g.daily.start}
+              </span>
+              {g.daily.note}
+            </p>
+          ) : null}
+        </section>
+
+        <div className="flex items-baseline justify-between">
+          <h2 className="m-0 text-sm2 font-bold text-ink">{g.section.games}</h2>
+          <span className="text-[10px] text-ink3">{g.section.count}</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
+          {g.cards.map((c) => {
+            const open = card === c.id;
+            return (
+              <div key={c.id} className={'card flex flex-col gap-1 p-3 ' + (open ? 'border-gold/45' : '')}>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => setCard(open ? null : c.id)}
+                  className="flex flex-col items-start gap-1 text-start"
+                >
+                  <span className="flex w-full items-center justify-between">
+                    <span className="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-ink3">{c.tag}</span>
+                    <Icon name={GAME_ICON[c.id] ?? 'star'} size={15} />
+                  </span>
+                  <b className="text-[12.5px] font-bold text-ink">{c.title}</b>
+                  <span className="text-[10px] leading-[1.7] text-ink3">{c.sub}</span>
+                  <span className="mt-1 flex w-full items-baseline justify-between text-[9.5px] text-ink3">
+                    <span>{g.section.best}</span>
+                    <b className="text-[11.5px] font-bold text-ink2">{c.best}</b>
+                  </span>
+                </button>
+                {open ? (
+                  <div className="mt-1 flex flex-col gap-1 border-t border-line pt-1.5 text-[9.5px] text-ink3">
+                    <span>
+                      {c.plays} · {g.section.last}: {c.last}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="rounded-full border border-dashed border-line px-2 py-0.5 text-[9px] font-semibold">
+                        {g.daily.start}
+                      </span>
+                      {g.daily.note}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex items-baseline justify-between">
+          <h2 className="m-0 text-sm2 font-bold text-ink">{g.section.duels}</h2>
+          <button
+            type="button"
+            onClick={() => setAllDuels((v) => !v)}
+            className="text-[10.5px] font-semibold text-goldBright lg:hidden"
+          >
+            {allDuels ? g.section.less : g.section.duelsAll}
+          </button>
+        </div>
+
+        <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:grid lg:grid-cols-3">
+          {duels.map((d) => (
+            <li
+              key={d.id}
+              className={
+                'card flex items-center gap-2 p-2.5 ' +
+                (d.state === 'turn' ? 'border-gold/45 ' : '') +
+                (d.state === 'turn' || allDuels ? 'flex' : 'hidden lg:flex')
+              }
+            >
+              <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-goldBright">
+                {d.name.slice(0, 1)}
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <b className="block truncate text-[12px] font-bold text-ink">{d.name}</b>
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[10px] text-ink3">{d.score}</span>
+                  {d.state === 'turn' ? (
+                    <button
+                      type="button"
+                      onClick={() => playDuel(d.id)}
+                      className="h-7 rounded-[7px] bg-goldgrad px-2 text-[10px] font-bold text-goldInk shadow-goldBtn"
+                    >
+                      {g.states.turn}
+                    </button>
+                  ) : (
+                    <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3">
+                      {g.states.waiting}
+                    </span>
+                  )}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-baseline justify-between">
+          <h2 className="m-0 text-sm2 font-bold text-ink lg:hidden">{g.section.podium}</h2>
+          <h2 className="m-0 hidden text-sm2 font-bold text-ink lg:block">{g.section.board}</h2>
+          <button
+            type="button"
+            onClick={() => setAllBoard((v) => !v)}
+            className="text-[10.5px] font-semibold text-goldBright lg:hidden"
+          >
+            {allBoard ? g.section.less : g.section.all}
+          </button>
+        </div>
+
+        <div className={'grid grid-cols-3 gap-2 ' + (allBoard ? 'hidden' : 'lg:hidden')}>
+          {top3.map((r) => (
+            <div key={r.id} className="card flex flex-col items-center gap-1 p-2.5">
+              <span className="text-[10px] font-bold text-ink3">{r.rank}</span>
+              <b className="w-full truncate text-center text-[11px] font-bold text-ink">{r.name}</b>
+              <span className="text-[10px] text-ink3">{r.points}</span>
+            </div>
+          ))}
+        </div>
+
+        <ul className={'card m-0 list-none p-0 px-3 ' + (allBoard ? 'block' : 'hidden lg:block')}>
+          {g.board.map((r) => (
+            <li key={r.id} className="border-b border-line last:border-0">
+              <button
+                type="button"
+                aria-expanded={row === r.id}
+                onClick={() => setRow(row === r.id ? null : r.id)}
+                className="flex w-full items-center gap-2 py-2 text-start"
+              >
+                <span className="w-3 flex-none text-[10.5px] font-bold text-ink3">{r.rank}</span>
+                <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-goldBright">
+                  {r.name.slice(0, 1)}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <b className="block truncate text-[12px] font-bold text-ink">
+                    {r.name}
+                    {r.id === 'b4' ? <span className="ms-1.5 text-[9px] font-semibold text-goldBright">{g.me}</span> : null}
+                  </b>
+                  {row === r.id ? <span className="block text-[9.5px] text-ink3">{r.detail}</span> : null}
+                </span>
+                <b className="flex-none text-[11.5px] font-bold text-ink2">{r.points}</b>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}
