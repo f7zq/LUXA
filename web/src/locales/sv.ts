@@ -1787,7 +1787,9 @@ export const sv = {
         "sub": "Gränssnittsspråk och sidriktning",
         "noMatch": "Inget språk matchar den sökningen.",
         "ar": "العربية",
-        "pick": "Välj ett språk"
+        "pick": "Välj ett språk",
+        "other": "Fler språk",
+        "popular": "Mest använda"
       },
       "password": {
         "title": "Lösenord",
@@ -1993,5 +1995,43 @@ export const sv = {
     "stepNow": "Nu",
     "stepNext": "Nästa",
     "lockedNote": "Denna enhet öppnas efter föregående enhetstest."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Komplett",
+        "title": "Förklaring · Länkord",
+        "meta": "Kärn · förklaring"
+      },
+      {
+        "title": "Öva · Välj länkordet",
+        "chip": "Börja lektionen",
+        "meta": "Kärn · praktik"
+      },
+      {
+        "chip": "Låst",
+        "title": "Kontrollera · Slutför meningarna",
+        "meta": "Kärna · kontrollera"
+      },
+      {
+        "chip": "Låst",
+        "title": "Lyssna · En dialog på marknaden",
+        "meta": "Valfritt · lyssna"
+      }
+    ],
+    "title": "Enhet 3 · Vardagen",
+    "kicker": "ENHET 3 · A2",
+    "test": {
+      "title": "Enhetstest",
+      "cta": "Starta enhetstestet",
+      "locked": "Testet förblir låst tills kärnaktiviteterna är klara.",
+      "note": "Testet öppnar när kärnaktiviteterna är klara."
+    },
+    "words": {
+      "kicker": "8 ord · från förklaringen",
+      "title": "Enhetens ordförråd"
+    },
+    "open": "Lektionen öppnad",
+    "lockedToast": "Den här lektionen börjar efter den före den."
   }
 };

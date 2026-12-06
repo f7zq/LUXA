@@ -1787,7 +1787,9 @@ export const id = {
         "close": "Menutup",
         "pick": "Pilih bahasa",
         "sub": "Bahasa antarmuka dan arah halaman",
-        "noMatch": "Tidak ada bahasa yang cocok dengan penelusuran itu."
+        "noMatch": "Tidak ada bahasa yang cocok dengan penelusuran itu.",
+        "other": "Lebih banyak bahasa",
+        "popular": "Paling banyak digunakan"
       },
       "password": {
         "title": "Kata sandi",
@@ -1993,5 +1995,43 @@ export const id = {
     "stepNow": "Sekarang",
     "stepNext": "Berikutnya",
     "lockedNote": "Unit ini terbuka setelah pengujian unit sebelumnya."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Menyelesaikan",
+        "title": "Penjelasan · Kata penghubung",
+        "meta": "Inti · penjelasan"
+      },
+      {
+        "meta": "Inti · latihan",
+        "chip": "Mulailah pelajaran",
+        "title": "Latihan · Pilih kata penghubung"
+      },
+      {
+        "chip": "Terkunci",
+        "title": "Periksa · Lengkapi kalimatnya",
+        "meta": "Inti · periksa"
+      },
+      {
+        "chip": "Terkunci",
+        "title": "Dengarkan · Dialog di pasar",
+        "meta": "Opsional · mendengarkan"
+      }
+    ],
+    "title": "Unit 3 · Kehidupan sehari-hari",
+    "kicker": "SATUAN 3 · A2",
+    "test": {
+      "cta": "Mulai pengujian unit",
+      "title": "Tes satuan",
+      "note": "Tes dibuka setelah kegiatan inti selesai.",
+      "locked": "Tes tetap terkunci sampai aktivitas inti selesai."
+    },
+    "open": "Pelajaran dibuka",
+    "words": {
+      "title": "Satuan kosakata",
+      "kicker": "8 kata · dari penjelasan"
+    },
+    "lockedToast": "Pelajaran ini dibuka setelah pelajaran sebelumnya."
   }
 };

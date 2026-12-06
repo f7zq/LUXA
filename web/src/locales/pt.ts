@@ -1787,7 +1787,9 @@ export const pt = {
         "search": "Idiomas de pesquisa",
         "noMatch": "Nenhum idioma corresponde a essa pesquisa.",
         "sub": "Idioma da interface e direção da página",
-        "pick": "Escolha um idioma"
+        "pick": "Escolha um idioma",
+        "other": "Mais idiomas",
+        "popular": "Mais usado"
       },
       "password": {
         "title": "Senha",
@@ -1993,5 +1995,43 @@ export const pt = {
     "stepNow": "Agora",
     "stepNext": "Próximo",
     "lockedNote": "Esta unidade abre após o teste de unidade anterior."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Completo",
+        "meta": "Núcleo · explicação",
+        "title": "Explicação · Palavras de ligação"
+      },
+      {
+        "chip": "Comece a lição",
+        "title": "Pratique · Escolha a palavra de ligação",
+        "meta": "Núcleo · prática"
+      },
+      {
+        "chip": "Bloqueado",
+        "title": "Confira · Complete as frases",
+        "meta": "Núcleo · verificar"
+      },
+      {
+        "chip": "Bloqueado",
+        "meta": "Opcional · ouvindo",
+        "title": "Ouça · Um diálogo no mercado"
+      }
+    ],
+    "title": "Unidade 3 · Vida cotidiana",
+    "kicker": "UNIDADE 3 · A2",
+    "test": {
+      "title": "Teste de unidade",
+      "note": "O teste é aberto assim que as atividades principais são concluídas.",
+      "locked": "O teste permanece bloqueado até que as atividades principais sejam concluídas.",
+      "cta": "Inicie o teste de unidade"
+    },
+    "words": {
+      "kicker": "8 palavras · da explicação",
+      "title": "Vocabulário da unidade"
+    },
+    "open": "Lição aberta",
+    "lockedToast": "Esta lição abre depois da anterior."
   }
 };

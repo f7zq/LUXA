@@ -1787,7 +1787,9 @@ export const zh = {
         "search": "搜索语言",
         "close": "关闭",
         "sub": "界面语言和页面方向",
-        "noMatch": "没有语言与该搜索匹配。"
+        "noMatch": "没有语言与该搜索匹配。",
+        "other": "更多语言",
+        "popular": "最常用的"
       },
       "browser": {
         "off": "离开",
@@ -1993,5 +1995,43 @@ export const zh = {
     "stepNext": "下一个",
     "lockedNote": "该单元在上一个单元测试之后打开。",
     "stepWord": "课"
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "完全的",
+        "meta": "核心·讲解",
+        "title": "说明·连接词"
+      },
+      {
+        "meta": "核心·实践",
+        "chip": "开始上课",
+        "title": "练习 · 选择连接词"
+      },
+      {
+        "chip": "锁定",
+        "meta": "核心·检查",
+        "title": "检查·完成句子"
+      },
+      {
+        "meta": "可选 · 听力",
+        "chip": "锁定",
+        "title": "听·市场对话"
+      }
+    ],
+    "title": "第三单元·日常生活",
+    "kicker": "单元 3 · A2",
+    "test": {
+      "title": "单元测试",
+      "note": "核心活动完成后，测试就会开始。",
+      "cta": "开始单元测试",
+      "locked": "测试保持锁定状态，直到核心活动完成。"
+    },
+    "lockedToast": "本课在前一课之后开始。",
+    "words": {
+      "kicker": "8个字·来自解释",
+      "title": "单元词汇"
+    },
+    "open": "开课了"
   }
 };

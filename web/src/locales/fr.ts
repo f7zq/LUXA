@@ -1787,7 +1787,9 @@ export const fr = {
         "ar": "العربية",
         "pick": "Choisissez une langue",
         "noMatch": "Aucune langue ne correspond à cette recherche.",
-        "sub": "Langue de l'interface et orientation des pages"
+        "sub": "Langue de l'interface et orientation des pages",
+        "popular": "Le plus utilisé",
+        "other": "Plus de langues"
       },
       "browser": {
         "on": "Activé pour cet appareil",
@@ -1993,5 +1995,43 @@ export const fr = {
     "stepNext": "Suivant",
     "lockedNote": "Cette unité s'ouvre après le test unitaire précédent.",
     "stepWord": "Leçon"
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Complet",
+        "title": "Explication · Mots de liaison",
+        "meta": "Noyau · explication"
+      },
+      {
+        "title": "Entraînement · Choisissez le mot de liaison",
+        "chip": "Commencer la leçon",
+        "meta": "Base · pratique"
+      },
+      {
+        "meta": "Noyau · vérifier",
+        "title": "Vérifier · Compléter les phrases",
+        "chip": "Fermé"
+      },
+      {
+        "chip": "Fermé",
+        "title": "Écouter · Un dialogue au marché",
+        "meta": "Facultatif · écoute"
+      }
+    ],
+    "kicker": "UNITÉ 3 · A2",
+    "title": "Unité 3 · Vie quotidienne",
+    "test": {
+      "title": "Test unitaire",
+      "cta": "Démarrer le test unitaire",
+      "note": "Le test s'ouvre une fois les activités principales terminées.",
+      "locked": "Le test reste verrouillé jusqu'à ce que les activités principales soient terminées."
+    },
+    "open": "Leçon ouverte",
+    "words": {
+      "title": "Vocabulaire de l'unité",
+      "kicker": "8 mots · de l'explication"
+    },
+    "lockedToast": "Cette leçon s’ouvre après celle qui la précède."
   }
 };

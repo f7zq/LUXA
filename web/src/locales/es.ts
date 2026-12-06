@@ -1787,7 +1787,9 @@ export const es = {
         "close": "Cerca",
         "sub": "Idioma de la interfaz y dirección de la página.",
         "noMatch": "Ningún idioma coincide con esa búsqueda.",
-        "pick": "Elige un idioma"
+        "pick": "Elige un idioma",
+        "other": "Más idiomas",
+        "popular": "Más usado"
       },
       "browser": {
         "title": "Notificaciones del navegador en este dispositivo",
@@ -1993,5 +1995,43 @@ export const es = {
     "stepNow": "Ahora",
     "stepNext": "Próximo",
     "lockedNote": "Esta unidad se abre después de la prueba unitaria anterior."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Completo",
+        "meta": "Núcleo · explicación",
+        "title": "Explicación · Palabras de enlace"
+      },
+      {
+        "meta": "Núcleo · práctica",
+        "chip": "comenzar la lección",
+        "title": "Practica · Elige la palabra de enlace"
+      },
+      {
+        "chip": "bloqueado",
+        "title": "Comprobar · Completar las frases",
+        "meta": "Núcleo · comprobar"
+      },
+      {
+        "title": "Escuchar · Un diálogo en el mercado",
+        "chip": "bloqueado",
+        "meta": "Opcional · escuchar"
+      }
+    ],
+    "title": "Unidad 3 · La vida cotidiana",
+    "kicker": "UNIDAD 3 · A2",
+    "test": {
+      "cta": "Iniciar la prueba unitaria",
+      "title": "prueba unitaria",
+      "locked": "La prueba permanece bloqueada hasta que se realizan las actividades principales.",
+      "note": "La prueba se abre una vez realizadas las actividades principales."
+    },
+    "words": {
+      "kicker": "8 palabras · de la explicación",
+      "title": "Vocabulario unitario"
+    },
+    "lockedToast": "Esta lección comienza después de la anterior.",
+    "open": "Lección abierta"
   }
 };

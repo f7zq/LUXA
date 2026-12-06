@@ -11,6 +11,7 @@ import { Reset } from './screens/Reset';
 import { ResetNew } from './screens/ResetNew';
 import { Landing } from './screens/Landing';
 import { Lesson } from './screens/Lesson';
+import { Unit3 } from './screens/Unit3';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -38,6 +39,7 @@ const BUILT: Record<string, ComponentType> = {
   '/games': Games,
   '/learn': Learn,
   '/lesson': Lesson,
+  '/unit/3': Unit3,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,

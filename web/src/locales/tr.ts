@@ -1787,7 +1787,9 @@ export const tr = {
         "close": "Kapalı",
         "sub": "Arayüz dili ve sayfa yönü",
         "noMatch": "Bu aramayla eşleşen dil yok.",
-        "pick": "Bir dil seçin"
+        "pick": "Bir dil seçin",
+        "other": "Daha fazla dil",
+        "popular": "En çok kullanılan"
       },
       "password": {
         "title": "Şifre",
@@ -1993,5 +1995,43 @@ export const tr = {
     "stepNow": "Şimdi",
     "stepNext": "Sonraki",
     "lockedNote": "Bu ünite önceki ünite testinden sonra açılır."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Tamamlamak",
+        "meta": "Temel · açıklama",
+        "title": "Açıklama · Kelimeleri bağlama"
+      },
+      {
+        "chip": "Dersi başlat",
+        "title": "Alıştırma · Bağlantı veren kelimeyi seçin",
+        "meta": "Temel · uygulama"
+      },
+      {
+        "chip": "Kilitli",
+        "title": "Kontrol et · Cümleleri tamamla",
+        "meta": "Çekirdek · kontrol et"
+      },
+      {
+        "chip": "Kilitli",
+        "meta": "İsteğe bağlı · dinleme",
+        "title": "Dinle · Piyasada bir diyalog"
+      }
+    ],
+    "kicker": "ÜNİTE 3 · A2",
+    "title": "Ünite 3 · Günlük yaşam",
+    "test": {
+      "note": "Test, temel faaliyetler tamamlandıktan sonra açılır.",
+      "title": "Birim testi",
+      "locked": "Test, temel faaliyetler tamamlanana kadar kilitli kalır.",
+      "cta": "Birim testini başlatın"
+    },
+    "open": "Ders açıldı",
+    "words": {
+      "title": "Ünite kelime bilgisi",
+      "kicker": "8 kelime · açıklamadan"
+    },
+    "lockedToast": "Bu ders bir öncekinden sonra açılıyor."
   }
 };

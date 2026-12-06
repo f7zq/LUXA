@@ -1787,7 +1787,9 @@ export const de = {
         "close": "Schließen",
         "noMatch": "Zu dieser Suche passt keine Sprache.",
         "sub": "Schnittstellensprache und Seitenrichtung",
-        "pick": "Wählen Sie eine Sprache"
+        "pick": "Wählen Sie eine Sprache",
+        "other": "Weitere Sprachen",
+        "popular": "Am häufigsten verwendet"
       },
       "password": {
         "title": "Passwort",
@@ -1993,5 +1995,43 @@ export const de = {
     "stepNow": "Jetzt",
     "stepNext": "Nächste",
     "lockedNote": "Diese Einheit wird nach dem vorherigen Einheitentest geöffnet."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Vollständig",
+        "meta": "Kern · Erklärung",
+        "title": "Erklärung · Verknüpfungswörter"
+      },
+      {
+        "chip": "Beginnen Sie mit der Lektion",
+        "title": "Üben · Wählen Sie das verbindende Wort",
+        "meta": "Kern · Praxis"
+      },
+      {
+        "chip": "Gesperrt",
+        "meta": "Kern · prüfen",
+        "title": "Überprüfen Sie · Vervollständigen Sie die Sätze"
+      },
+      {
+        "chip": "Gesperrt",
+        "meta": "Optional · Zuhören",
+        "title": "Hören Sie zu · Ein Dialog auf dem Markt"
+      }
+    ],
+    "kicker": "EINHEIT 3 · A2",
+    "title": "Einheit 3 ​​· Alltag",
+    "test": {
+      "title": "Unit-Test",
+      "note": "Der Test wird geöffnet, sobald die Kernaktivitäten abgeschlossen sind.",
+      "locked": "Der Test bleibt gesperrt, bis die Kernaktivitäten abgeschlossen sind.",
+      "cta": "Starten Sie den Unit-Test"
+    },
+    "words": {
+      "title": "Einheitenvokabular",
+      "kicker": "8 Wörter · aus der Erklärung"
+    },
+    "open": "Lektion eröffnet",
+    "lockedToast": "Diese Lektion beginnt nach der davor."
   }
 };

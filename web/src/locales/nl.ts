@@ -1787,7 +1787,9 @@ export const nl = {
         "search": "Zoek talen",
         "sub": "Interfacetaal en paginarichting",
         "noMatch": "Er is geen taal die overeenkomt met die zoekopdracht.",
-        "pick": "Kies een taal"
+        "pick": "Kies een taal",
+        "other": "Meer talen",
+        "popular": "Meest gebruikt"
       },
       "password": {
         "title": "Wachtwoord",
@@ -1993,5 +1995,43 @@ export const nl = {
     "stepNow": "Nu",
     "stepNext": "Volgende",
     "lockedNote": "Deze unit wordt geopend na de vorige unittest."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Compleet",
+        "title": "Uitleg · Verbindingswoorden",
+        "meta": "Kern · uitleg"
+      },
+      {
+        "title": "Oefenen · Kies het verbindende woord",
+        "chip": "Begin de les",
+        "meta": "Kernoefening"
+      },
+      {
+        "chip": "Vergrendeld",
+        "meta": "Kern · controleren",
+        "title": "Controle · Maak de zinnen af"
+      },
+      {
+        "chip": "Vergrendeld",
+        "meta": "Optioneel · luisteren",
+        "title": "Luister · Een dialoog op de markt"
+      }
+    ],
+    "kicker": "EENHEID 3 · A2",
+    "title": "Unit 3 · Het dagelijks leven",
+    "test": {
+      "title": "Eenheidstest",
+      "note": "De test wordt geopend zodra de kernactiviteiten zijn voltooid.",
+      "locked": "De toets blijft vergrendeld totdat de kernactiviteiten zijn voltooid.",
+      "cta": "Start de unittest"
+    },
+    "words": {
+      "kicker": "8 woorden · uit de uitleg",
+      "title": "Eenheid woordenschat"
+    },
+    "lockedToast": "Deze les begint na de vorige.",
+    "open": "Les geopend"
   }
 };

@@ -1886,4 +1886,23 @@ export const en: Dict = {
       stepNext: 'Next',
       lockedNote: 'This unit opens after the previous unit test.',
     },
+    unit: {
+      kicker: 'UNIT 3 · A2',
+      title: 'Unit 3 · Everyday life',
+      lessons: [
+        { id: 'l1', title: 'Explanation · Linking words', meta: 'Core · explanation', state: 'done', chip: 'Complete' },
+        { id: 'l2', title: 'Practice · Pick the linking word', meta: 'Core · practice', state: 'next', chip: 'Start the lesson' },
+        { id: 'l3', title: 'Check · Complete the sentences', meta: 'Core · check', state: 'locked', chip: 'Locked' },
+        { id: 'l4', title: 'Listen · A dialogue at the market', meta: 'Optional · listening', state: 'locked', chip: 'Locked' },
+      ],
+      test: {
+        title: 'Unit test',
+        note: 'The test opens once the core activities are done.',
+        cta: 'Start the unit test',
+        locked: 'The test stays locked until the core activities are done.',
+      },
+      words: { title: 'Unit vocabulary', kicker: '8 words · from the explanation' },
+      open: 'Lesson opened',
+      lockedToast: 'This lesson opens after the one before it.',
+    },
 };

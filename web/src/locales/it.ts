@@ -1787,7 +1787,9 @@ export const it = {
         "close": "Vicino",
         "pick": "Scegli una lingua",
         "ar": "العربية",
-        "noMatch": "Nessuna lingua corrisponde a quella ricerca."
+        "noMatch": "Nessuna lingua corrisponde a quella ricerca.",
+        "other": "Più lingue",
+        "popular": "Il più utilizzato"
       },
       "password": {
         "title": "Password",
@@ -1993,5 +1995,43 @@ export const it = {
     "stepDone": "Fatto",
     "stepNow": "Ora",
     "lockedNote": "Questa unità si apre dopo il precedente test dell'unità."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Completare",
+        "meta": "Fondamento · spiegazione",
+        "title": "Spiegazione · Collegare le parole"
+      },
+      {
+        "chip": "Inizia la lezione",
+        "title": "Esercizio · Scegli la parola di collegamento",
+        "meta": "· Pratica fondamentale"
+      },
+      {
+        "chip": "Bloccato",
+        "title": "Controlla · Completa le frasi",
+        "meta": "Nucleo · controlla"
+      },
+      {
+        "chip": "Bloccato",
+        "title": "Ascolta · Un dialogo al mercato",
+        "meta": "Facoltativo · ascolto"
+      }
+    ],
+    "title": "Unità 3 · Vita quotidiana",
+    "kicker": "UNITÀ 3 · A2",
+    "test": {
+      "title": "Prova unitaria",
+      "note": "Il test si apre una volta completate le attività principali.",
+      "cta": "Avviare il test dell'unità",
+      "locked": "Il test rimane bloccato finché non vengono completate le attività principali."
+    },
+    "lockedToast": "Questa lezione si apre dopo quella precedente.",
+    "words": {
+      "kicker": "8 parole · dalla spiegazione",
+      "title": "Vocabolario unitario"
+    },
+    "open": "Lezione aperta"
   }
 };

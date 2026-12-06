@@ -1787,7 +1787,9 @@ export const pl = {
         "close": "Zamknąć",
         "ar": "العربية",
         "pick": "Wybierz język",
-        "noMatch": "Żaden język nie pasuje do tego wyszukiwania."
+        "noMatch": "Żaden język nie pasuje do tego wyszukiwania.",
+        "other": "Więcej języków",
+        "popular": "Najczęściej używany"
       },
       "password": {
         "title": "Hasło",
@@ -1993,5 +1995,43 @@ export const pl = {
     "stepDone": "Zrobione",
     "stepNext": "Następny",
     "lockedNote": "To urządzenie otwiera się po poprzednim teście urządzenia."
+  },
+  "unit": {
+    "lessons": [
+      {
+        "chip": "Kompletny",
+        "meta": "Rdzeń · wyjaśnienie",
+        "title": "Wyjaśnienie · Łączenie słów"
+      },
+      {
+        "chip": "Rozpocznij lekcję",
+        "title": "Ćwicz · Wybierz słowo łączące",
+        "meta": "Rdzeń · praktyka"
+      },
+      {
+        "chip": "Zamknięty",
+        "title": "Sprawdź · Uzupełnij zdania",
+        "meta": "Rdzeń · sprawdź"
+      },
+      {
+        "title": "Słuchaj · Dialog na rynku",
+        "chip": "Zamknięty",
+        "meta": "Opcjonalnie · słuchanie"
+      }
+    ],
+    "title": "Część 3 · Życie codzienne",
+    "kicker": "JEDNOSTKA 3 · A2",
+    "test": {
+      "cta": "Rozpocznij test jednostkowy",
+      "title": "Test jednostkowy",
+      "locked": "Test pozostaje zablokowany do czasu wykonania podstawowych czynności.",
+      "note": "Test otwiera się po wykonaniu podstawowych czynności."
+    },
+    "words": {
+      "kicker": "8 słów · z wyjaśnienia",
+      "title": "Słownictwo jednostkowe"
+    },
+    "lockedToast": "Ta lekcja rozpoczyna się po poprzedniej.",
+    "open": "Lekcja otwarta"
   }
 };

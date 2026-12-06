@@ -25,7 +25,29 @@ const ICONS: Record<string, IconName> = {
 };
 
 const icon = (to: string): IconName => ICONS[to] ?? 'home';
-const isOn = (path: string, to: string) => (to === '/' ? path === '/' : path === to || path.startsWith(to + '/'));
+/* Screens that live under a tab without sharing its route still light that tab up. */
+const SECTION: Record<string, string> = {
+  '/lesson': '/learn',
+  '/unit/3': '/learn',
+  '/lesson/new-word': '/learn',
+  '/review': '/learn',
+  '/flashcards': '/learn',
+  '/speed': '/learn',
+  '/practice': '/learn',
+  '/questions': '/learn',
+  '/mistakes': '/learn',
+  '/placement': '/learn',
+  '/level-test': '/learn',
+  '/daily-assessment': '/learn',
+  '/dictionary': '/learn',
+  '/library': '/learn',
+  '/library/story': '/learn',
+};
+
+const isOn = (path: string, to: string) => {
+  const p = SECTION[path] ?? path;
+  return to === '/' ? p === '/' : p === to || p.startsWith(to + '/');
+};
 
 export function TopBar({ wide = false }: { wide?: boolean }) {
   const { t } = useI18n();
