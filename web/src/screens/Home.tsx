@@ -21,13 +21,14 @@ const STORY_IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/sto
 const STORY_MS = 5000;
 const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
-function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: () => void }) {
+function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
   const total = mine ? 1 : t.home.stories.length;
   const [i, setI] = useState(mine ? 0 : index);
   const [open, setOpen] = useState(false);
   const [reactOpen, setReactOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [note, setNote] = useState('');
   const [reacted, setReacted] = useState('');
@@ -57,6 +58,30 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
     setReactOpen(false);
   };
 
+  /* Copy the story link: the clipboard API first, then the old selection trick for a browser that refuses it. */
+  const copyLink = async () => {
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      return;
+    } catch {
+      /* fall through to the selection trick */
+    }
+    const field = document.createElement('textarea');
+    field.value = url;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      /* nothing else to try */
+    }
+    document.body.removeChild(field);
+  };
+
   const pickReaction = (emoji: string) => {
     setReacted(emoji);
     setNote(t.home.storyReactSent);
@@ -65,8 +90,17 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={caption}>
-      <div className="mx-auto flex w-full max-w-[430px] flex-col gap-2.5 px-3.5 pt-3.5">
+      <div className="relative mx-auto flex w-full max-w-[430px] flex-col gap-2.5 px-3.5 pt-3.5">
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={t.home.storyMenu}
+            aria-expanded={menuOpen}
+            className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface text-ink2"
+          >
+            <Icon name="dots" size={16} />
+          </button>
           <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink3/25">
             <motion.span
               key={i}
@@ -78,13 +112,39 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           </span>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onClose()}
             aria-label={t.home.storyClose}
             className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface text-ink2"
           >
             <Icon name="close" size={18} />
           </button>
         </div>
+
+        {menuOpen ? (
+          <div className="absolute end-3.5 top-[52px] z-20 w-52 overflow-hidden rounded-[12px] border border-line bg-surface2 p-1 shadow-pop">
+            {[
+              [t.home.storyReport, t.home.storyReported],
+              [t.home.storyHide, t.home.storyHidden],
+              [t.home.storyMute, t.home.storyMuted],
+              [t.home.storyCopyLink, t.home.storyLinkCopied],
+            ].map(([label, done]) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => {
+                  if (done === t.home.storyLinkCopied) {
+                    void copyLink().then(() => onClose(done));
+                    return;
+                  }
+                  onClose(done);
+                }}
+                className="block w-full rounded-[8px] px-3 py-2.5 text-start text-sm2 text-ink hover:bg-surface3"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         <div className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/50 bg-surface2 text-[11px] font-bold text-goldBright">
@@ -99,7 +159,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
 
       <button
         type="button"
-        onClick={() => (reactOpen ? setReactOpen(false) : onClose())}
+        onClick={() => (menuOpen ? setMenuOpen(false) : reactOpen ? setReactOpen(false) : onClose())}
         className="mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2 text-start"
         aria-label={t.home.storyClose}
       >
@@ -528,6 +588,13 @@ export function Home() {
   const reduce = useReducedMotion();
   const [story, setStory] = useState<{ index: number; mine: boolean } | null>(null);
   const [published, setPublished] = useState<{ id: number; text: string }[]>([]);
+  const [toast, setToast] = useState('');
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(''), 2400);
+    return () => window.clearTimeout(id);
+  }, [toast]);
 
   return (
     <Shell path="/">
@@ -561,7 +628,24 @@ export function Home() {
           <PostTwo />
         </motion.div>
       </div>
-      {story ? <StoryViewer index={story.index} mine={story.mine} onClose={() => setStory(null)} /> : null}
+      {toast ? (
+        <p
+          role="status"
+          className="fixed inset-x-0 top-[68px] z-40 mx-auto w-fit rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-sm2 font-semibold text-goldBright shadow-pop"
+        >
+          {toast}
+        </p>
+      ) : null}
+      {story ? (
+        <StoryViewer
+          index={story.index}
+          mine={story.mine}
+          onClose={(note) => {
+            setStory(null);
+            if (note) setToast(note);
+          }}
+        />
+      ) : null}
     </Shell>
   );
 }

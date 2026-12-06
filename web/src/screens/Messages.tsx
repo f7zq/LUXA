@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Emoji } from '../ui/Emoji';
@@ -15,9 +15,33 @@ import { useI18n } from '../i18n';
 type Mode = 'base' | 'reply' | 'emoji';
 const EMOJI = ['❤', '😂', '😮', '😢', '👍', '👌', '😍', '😀', '😊', '😉', '😎', '⭐'];
 
+/* The header menu changes things the list shows as well, so these three flags live outside the screen: muting and
+   blocking put a badge in the header, deleting takes the conversation out of the list. Nothing is saved anywhere. */
+const threadState = { muted: false, blocked: false, deleted: false, toast: '' };
+
+function Toast({ text }: { text: string }) {
+  return (
+    <p
+      role="status"
+      className="fixed inset-x-0 top-[68px] z-40 mx-auto w-fit rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-sm2 font-semibold text-goldBright shadow-pop"
+    >
+      {text}
+    </p>
+  );
+}
+
 function Conversations() {
   const { t } = useI18n();
   const m = t.messages;
+  const [toast, setToast] = useState(threadState.toast);
+
+  useEffect(() => {
+    if (!toast) return;
+    threadState.toast = '';
+    const id = window.setTimeout(() => setToast(''), 2400);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
   return (
     <section className="card flex flex-col gap-3 p-3">
       <div className="flex items-center justify-between gap-2">
@@ -61,7 +85,9 @@ function Conversations() {
       </div>
 
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
-        {m.conversations.map((c) => (
+        {m.conversations
+          .filter((c) => !(c.active && threadState.deleted))
+          .map((c) => (
           <li key={c.name}>
             <Link
               to="/messages/thread"
@@ -95,6 +121,7 @@ function Conversations() {
       </ul>
 
       <p className="m-0 text-center text-[11px] text-ink3">{m.note}</p>
+      {toast ? <Toast text={toast} /> : null}
     </section>
   );
 }
@@ -115,6 +142,54 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const [reply, setReply] = useState<number | null>(mode === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
   const [picker, setPicker] = useState(mode === 'emoji');
   const [liked, setLiked] = useState<number[]>([]);
+  const [menu, setMenu] = useState(false);
+  const [muted, setMuted] = useState(threadState.muted);
+  const [blocked, setBlocked] = useState(threadState.blocked);
+  const [toast, setToast] = useState('');
+  const nav = useNavigate();
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(''), 2400);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  const menuItems = [
+    { label: th.menuProfile, run: () => nav('/profile') },
+    {
+      label: th.menuReport,
+      run: () => {
+        setMenu(false);
+        setToast(th.menuReported);
+      },
+    },
+    {
+      label: th.menuMute,
+      run: () => {
+        threadState.muted = !muted;
+        setMuted(!muted);
+        setMenu(false);
+        setToast(muted ? th.menuUnmuted : th.menuMuted);
+      },
+    },
+    {
+      label: th.menuBlock,
+      run: () => {
+        threadState.blocked = !blocked;
+        setBlocked(!blocked);
+        setMenu(false);
+        setToast(blocked ? th.menuUnblocked : th.menuBlocked);
+      },
+    },
+    {
+      label: th.menuDelete,
+      run: () => {
+        threadState.deleted = true;
+        threadState.toast = th.menuDeleted;
+        nav('/messages');
+      },
+    },
+  ];
 
   const send = () => {
     const text = draft.trim();
@@ -148,16 +223,44 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
         </div>
 
         <section className="card flex h-[calc(100dvh-176px)] flex-col overflow-hidden p-0 lg:h-auto lg:min-h-[560px]">
-          <header className="flex items-center gap-2.5 border-b border-line px-3 py-2.5">
-            <button type="button" aria-label={th.menu} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
+          <header className="relative flex items-center gap-2.5 border-b border-line px-3 py-2.5">
+            <button
+              type="button"
+              aria-label={th.menu}
+              aria-expanded={menu}
+              onClick={() => setMenu((v) => !v)}
+              className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2"
+            >
               <Icon name="dots" size={16} />
             </button>
+            {menu ? (
+              <div className="absolute end-3 top-[52px] z-20 w-56 overflow-hidden rounded-[12px] border border-line bg-surface2 p-1 shadow-pop">
+                {menuItems.map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={item.run}
+                    className="block w-full rounded-[8px] px-3 py-2.5 text-start text-sm2 text-ink hover:bg-surface3"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
             <span className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright">
               {th.initials}
               <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
             </span>
             <div className="flex min-w-0 flex-1 flex-col items-start">
-              <b className="truncate text-sm2 font-bold text-ink">{th.name}</b>
+              <span className="flex items-center gap-1.5">
+                <b className="truncate text-sm2 font-bold text-ink">{th.name}</b>
+                {muted ? (
+                  <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[9px] font-semibold text-ink2">{th.badgeMuted}</span>
+                ) : null}
+                {blocked ? (
+                  <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[9px] font-semibold text-ink2">{th.badgeBlocked}</span>
+                ) : null}
+              </span>
               <span className="truncate text-[11px] text-ink3">{th.pinned}</span>
             </div>
             <Link to="/messages" aria-label={th.back} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
@@ -278,7 +381,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
               <button
                 type="button"
                 onClick={send}
-                disabled={draft.trim().length === 0}
+                disabled={blocked || draft.trim().length === 0}
                 className="h-10 flex-none rounded-[10px] bg-goldgrad px-4 text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
               >
                 {th.send}
@@ -295,6 +398,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
               <input
                 aria-label={th.placeholder}
                 placeholder={th.placeholder}
+                disabled={blocked}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => {
@@ -306,6 +410,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
           </div>
         </section>
       </div>
+      {toast ? <Toast text={toast} /> : null}
     </Shell>
   );
 }
