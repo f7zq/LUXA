@@ -634,8 +634,10 @@ function PostTwo() {
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-2.5">
-        <span className="text-meta text-ink3">{p.votes}</span>
+      {/* The vote line and the actions share a row until the phone is too narrow to hold both, then the
+          actions drop under the line instead of pushing the card past the edge. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-2">
+        <span className="min-w-0 text-meta text-ink3">{p.votes}</span>
         <PostActions id="post-2" like={p.like} comments={p.comments} />
       </div>
     </article>
