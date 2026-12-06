@@ -1144,3 +1144,24 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Migration 161's curriculum admin RPCs are owner+AAL2 gated, and student submissions are tied to the authenticated user's session/day and server-calculated answer review in the sampled function body. No attempt was made to tamper with live sessions.
 - CI workflow `.github/workflows/luxa-phase0-audit.yml` has `concurrency.cancel-in-progress: true` for the entire shared work branch. Several consecutive audit runs (including 47589390855, 47589689773, 47590063280, and 47590314861) were cancelled as later commits arrived; the most recent run observed during this review was also cancelled before its backend suite completed. This makes a full backend result unreliable while the branch receives frequent commits. Frontend ESLint failures and static SQL scan pass are consistent across the observed runs.
 - No source, tests, database policies, or workflow configuration were modified. This entry documents read-only findings only.
+
+
+### Phase 0 — latest workflow and mockup inventory confirmation — 2026-12-06
+- Re-read the branch at head `1aed1e10894c77440e878bbb1eedc911a00a0557` before this documentation update. No application files, migrations, tests, or deployment settings were edited.
+- Confirmed workflow run `47590714577` is **cancelled**, not passed. Its Backend migration test job `145896278198` was cancelled before the test command completed; therefore there is no full backend-suite result. The Frontend checks job `145896278452` failed; the Static SQL security scan job `145896278503` passed.
+- Frontend output confirms architecture, translation, and UI-contract checks passed. ESLint then stopped the fail-fast check script with 10 errors:
+  - `src/admin/Curriculum.tsx:29`: effect calls `load()`, which synchronously sets state.
+  - `src/admin/ResourceControl.tsx:89`: inline style blocked by the configured CSP lint rule.
+  - `src/components/Layout.tsx:25`: synchronous state reset inside an effect.
+  - `src/components/RobotDock.tsx:110`: repeated render-time reads of `el.current` (four diagnostics); line 141 also uses an inline style blocked by CSP.
+  - `src/feed/Feed.tsx:240` and `src/profile/Profile.tsx:51`: synchronous state updates inside effects.
+  - The total is 10 ESLint errors, zero warnings. TypeScript and Vite build did not run because `npm run check` stopped at lint.
+- The same frontend job reported 4 moderate npm audit findings during dependency installation. No `npm audit` detail was collected in this audit pass; do not run `npm audit fix --force` or change dependencies without reviewing the affected packages and compatibility.
+- Confirmed the workflow's `concurrency.cancel-in-progress: true` groups all runs for this shared branch. Each later push cancels the prior run, which explains the repeated incomplete backend suites. The current workflow has only a `push` trigger; no workflow configuration was changed. A clean full backend result requires a quiet branch interval after the triggering commit, or a separately approved workflow change.
+- Independently counted the PNGs from the current Git tree: **86 total, 42 mobile and 44 desktop**. The inventory is intentionally sparse-numbered: IDs 87–89 exist, while 02 and 15 are intentionally omitted and 82 is also absent from the table; the README's 86-image count is accurate. The latest set includes 87/88 moderation (mobile/desktop) and 89 search (mobile only). This is not evidence of a missing 90th image.
+- Re-read `docs/design/mockups/README.md`: it explicitly says `/account/style` is intentionally cancelled and no screen exists. The implementation still has a route/feature according to the earlier route audit; this is a product-scope conflict, not authorization to delete it. Keep it intact until the owner explicitly approves removal or retention.
+- The passing static SQL scan is limited to SQL syntax/hardening checks (balanced dollar-quote tags and `search_path='' ` on parsed SECURITY DEFINER functions); it does not establish authorization, RLS, Storage-policy correctness, or live deployment security.
+- Phase 0 remains open. The full backend suite has not completed; frontend lint is failing; TypeScript/Vite build has not run; live Supabase grants, RLS, Storage policies, and deployed proxy selection have not been verified. Source-level findings recorded above remain unpatched pending explicit approval for database/Storage changes.
+- No frontend/backend application code, tests, dependencies, SQL migrations, RLS/Storage policies, secrets, deployment, or production data were changed. This entry is documentation-only.
+
+| 2026-12-06 | ChatGPT | work/luxa-social-experience | pending | Recorded cancelled backend workflow, exact frontend lint blockers, SQL scan scope, and verified 86-file mockup count at head 1aed1e1. Documentation-only Phase 0 continuation. |
