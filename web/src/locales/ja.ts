@@ -2758,7 +2758,10 @@ export const ja = {
     "photoConfirmTitle": "写真のアップロードを確認する",
     "photoConfirmAsk": "写真をアップロードしてもよろしいですか?その場合は、「ok」と入力してください",
     "photoCancelNote": "キャンセルすると、別の写真を選択することができます。何も保存されません。",
-    "photoConfirmHint": "フィールドに「ok」と入力して、アップロード ボタンを有効にします。それ以前は何もアップロードされません。"
+    "photoConfirmHint": "フィールドに「ok」と入力して、アップロード ボタンを有効にします。それ以前は何もアップロードされません。",
+    "photoReset": "リセット",
+    "photoZoom": "ズーム",
+    "photoAdjustHint": "画像をドラッグしてフレーム内に移動し、スライダーでズームします。円は救われるものです。"
   },
   "themeModes": {
     "light": "ライト",

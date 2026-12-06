@@ -2758,7 +2758,10 @@ export const zh = {
     "photoConfirmTitle": "确认照片上传",
     "photoConfirmUpload": "上传照片",
     "photoConfirmHint": "在字段中键入 ok 以启用上传按钮。在此之前没有上传任何内容。",
-    "photoCancelNote": "取消会让您返回选择另一张照片。什么都没有保存。"
+    "photoCancelNote": "取消会让您返回选择另一张照片。什么都没有保存。",
+    "photoReset": "重置",
+    "photoZoom": "飞涨",
+    "photoAdjustHint": "拖动图片将其移动到框架内，然后使用滑块进行缩放。圆圈就是被保存的东西。"
   },
   "themeModes": {
     "turquoise": "绿松石",

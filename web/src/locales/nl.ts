@@ -2758,7 +2758,10 @@ export const nl = {
     "photoConfirmTitle": "Bevestig de foto-upload",
     "photoConfirmAsk": "Weet je zeker dat je de foto wilt uploaden? Zo ja, typ dan ok",
     "photoConfirmHint": "Typ ok in het veld om de uploadknop in te schakelen. Daarvoor wordt niets geüpload.",
-    "photoCancelNote": "Als u annuleert, gaat u terug en kunt u een andere foto kiezen. Er wordt niets opgeslagen."
+    "photoCancelNote": "Als u annuleert, gaat u terug en kunt u een andere foto kiezen. Er wordt niets opgeslagen.",
+    "photoReset": "Opnieuw instellen",
+    "photoZoom": "Zoom",
+    "photoAdjustHint": "Sleep de afbeelding om deze binnen het frame te verplaatsen en zoom in met de schuifregelaar. De cirkel is wat wordt gered."
   },
   "themeModes": {
     "dark": "Donker",

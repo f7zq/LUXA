@@ -2758,7 +2758,10 @@ export const it = {
     "photoConfirmTitle": "Conferma il caricamento della foto",
     "photoConfirmAsk": "Sei sicuro di voler caricare la foto? Se è così, digita ok",
     "photoCancelNote": "L'annullamento ti riporta alla scelta di un'altra foto. Niente viene salvato.",
-    "photoConfirmHint": "Digita ok nel campo per abilitare il pulsante di caricamento. Prima di ciò non viene caricato nulla."
+    "photoConfirmHint": "Digita ok nel campo per abilitare il pulsante di caricamento. Prima di ciò non viene caricato nulla.",
+    "photoReset": "Reset",
+    "photoZoom": "Zoom",
+    "photoAdjustHint": "Trascina l'immagine per spostarla all'interno della cornice e ingrandisci con il cursore. Il cerchio è ciò che viene salvato."
   },
   "themeModes": {
     "dark": "Buio",

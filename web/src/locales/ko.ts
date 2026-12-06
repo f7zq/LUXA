@@ -2758,7 +2758,10 @@ export const ko = {
     "photoConfirmUpload": "사진 업로드",
     "photoConfirmTitle": "사진 업로드 확인",
     "photoConfirmHint": "업로드 버튼을 활성화하려면 필드에 ok를 입력하세요. 그 전에는 아무것도 업로드되지 않습니다.",
-    "photoCancelNote": "취소하면 다시 다른 사진을 선택할 수 있습니다. 아무것도 저장되지 않습니다."
+    "photoCancelNote": "취소하면 다시 다른 사진을 선택할 수 있습니다. 아무것도 저장되지 않습니다.",
+    "photoZoom": "줌",
+    "photoReset": "다시 놓기",
+    "photoAdjustHint": "사진을 드래그하여 프레임 안으로 이동하고 슬라이더로 확대/축소합니다. 원은 구원받는 것입니다."
   },
   "themeModes": {
     "auto": "오토매틱",

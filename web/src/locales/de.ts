@@ -2758,7 +2758,10 @@ export const de = {
     "photoConfirmTitle": "Bestätigen Sie den Foto-Upload",
     "photoCancelNote": "Wenn Sie den Vorgang abbrechen, kehren Sie zurück und können ein anderes Foto auswählen. Es wird nichts gespeichert.",
     "photoConfirmAsk": "Möchten Sie das Foto wirklich hochladen? Wenn ja, geben Sie ok ein",
-    "photoConfirmHint": "Geben Sie „ok“ in das Feld ein, um die Schaltfläche „Upload“ zu aktivieren. Davor wird nichts hochgeladen."
+    "photoConfirmHint": "Geben Sie „ok“ in das Feld ein, um die Schaltfläche „Upload“ zu aktivieren. Davor wird nichts hochgeladen.",
+    "photoReset": "Zurücksetzen",
+    "photoZoom": "Zoom",
+    "photoAdjustHint": "Ziehen Sie das Bild, um es innerhalb des Rahmens zu verschieben, und zoomen Sie mit dem Schieberegler. Der Kreis ist das, was gerettet wird."
   },
   "themeModes": {
     "turquoise": "Türkis",

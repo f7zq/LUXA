@@ -2758,7 +2758,10 @@ export const sv = {
     "photoConfirmTitle": "Bekräfta fotouppladdningen",
     "photoConfirmAsk": "Är du säker på att du vill ladda upp fotot? Om så är fallet, skriv ok",
     "photoConfirmHint": "Skriv ok i fältet för att aktivera uppladdningsknappen. Inget laddas upp innan dess.",
-    "photoCancelNote": "Om du avbryter går du tillbaka för att välja ett annat foto. Ingenting sparas."
+    "photoCancelNote": "Om du avbryter går du tillbaka för att välja ett annat foto. Ingenting sparas.",
+    "photoZoom": "Zoom",
+    "photoReset": "Återställa",
+    "photoAdjustHint": "Dra bilden för att flytta den inuti ramen och zooma med skjutreglaget. Cirkeln är det som räddas."
   },
   "themeModes": {
     "dark": "Mörk",

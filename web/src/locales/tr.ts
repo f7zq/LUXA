@@ -2758,7 +2758,10 @@ export const tr = {
     "photoConfirmTitle": "Fotoğraf yüklemeyi onaylayın",
     "photoConfirmAsk": "Fotoğrafı yüklemek istediğinizden emin misiniz? Eğer öyleyse, tamam yazın",
     "photoCancelNote": "İptal etmek sizi başka bir fotoğraf seçmek üzere geri götürür. Hiçbir şey kaydedilmedi.",
-    "photoConfirmHint": "Yükleme düğmesini etkinleştirmek için alana tamam yazın. Bundan önce hiçbir şey yüklenmedi."
+    "photoConfirmHint": "Yükleme düğmesini etkinleştirmek için alana tamam yazın. Bundan önce hiçbir şey yüklenmedi.",
+    "photoReset": "Sıfırla",
+    "photoZoom": "Yakınlaştır",
+    "photoAdjustHint": "Resmi çerçevenin içine taşımak için sürükleyin ve kaydırıcıyı kullanarak yakınlaştırın. Çember kurtarılan şeydir."
   },
   "themeModes": {
     "turquoise": "Turkuaz",

@@ -2758,7 +2758,10 @@ export const es = {
     "photoConfirmUpload": "Sube la foto",
     "photoCancelNote": "Al cancelar, volverás a elegir otra foto. No se salva nada.",
     "photoConfirmAsk": "¿Estás seguro de que quieres subir la foto? Si es así, escribe ok",
-    "photoConfirmHint": "Escriba ok en el campo para habilitar el botón de carga. No se carga nada antes de eso."
+    "photoConfirmHint": "Escriba ok en el campo para habilitar el botón de carga. No se carga nada antes de eso.",
+    "photoReset": "Reiniciar",
+    "photoZoom": "Zoom",
+    "photoAdjustHint": "Arrastra la imagen para moverla dentro del marco y haz zoom con el control deslizante. El círculo es lo que se salva."
   },
   "themeModes": {
     "dark": "Oscuro",

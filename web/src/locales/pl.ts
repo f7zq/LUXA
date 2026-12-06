@@ -2758,7 +2758,10 @@ export const pl = {
     "photoConfirmHint": "Wpisz OK w polu, aby włączyć przycisk przesyłania. Nic nie jest przesyłane wcześniej.",
     "photoCancelNote": "Anulowanie powoduje powrót do wyboru innego zdjęcia. Nic nie jest zapisane.",
     "photoConfirmUpload": "Prześlij zdjęcie",
-    "photoConfirmAsk": "Czy na pewno chcesz przesłać zdjęcie? Jeśli tak, wpisz OK"
+    "photoConfirmAsk": "Czy na pewno chcesz przesłać zdjęcie? Jeśli tak, wpisz OK",
+    "photoZoom": "Brzęczenie",
+    "photoReset": "Nastawić",
+    "photoAdjustHint": "Przeciągnij zdjęcie, aby przenieść je do ramki i powiększ za pomocą suwaka. Krąg jest tym, co zostaje zapisane."
   },
   "themeModes": {
     "auto": "Automatyczny",

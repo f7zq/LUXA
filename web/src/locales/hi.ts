@@ -2758,7 +2758,10 @@ export const hi = {
     "photoConfirmTitle": "फोटो अपलोड की पुष्टि करें",
     "photoCancelNote": "रद्द करने पर आप दूसरी फ़ोटो चुनने के लिए वापस आ जाते हैं। कुछ भी नहीं बचा.",
     "photoConfirmAsk": "क्या आप वाकई फ़ोटो अपलोड करना चाहते हैं? यदि हां, तो ठीक टाइप करें",
-    "photoConfirmUpload": "फोटो अपलोड करें"
+    "photoConfirmUpload": "फोटो अपलोड करें",
+    "photoReset": "रीसेट करें",
+    "photoZoom": "ज़ूम",
+    "photoAdjustHint": "चित्र को फ़्रेम के अंदर ले जाने के लिए खींचें और स्लाइडर से ज़ूम करें। वर्तुल वही है जो बच जाता है।"
   },
   "themeModes": {
     "turquoise": "फ़िरोज़ा",

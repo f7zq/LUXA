@@ -2758,7 +2758,10 @@ export const id = {
     "photoConfirmTitle": "Konfirmasikan unggahan foto",
     "photoConfirmAsk": "Yakin ingin mengupload fotonya? Jika ya, ketik ok",
     "photoCancelNote": "Membatalkan akan membawa Anda kembali untuk memilih foto lain. Tidak ada yang disimpan.",
-    "photoConfirmHint": "Ketik ok di kolom untuk mengaktifkan tombol unggah. Tidak ada yang diunggah sebelum itu."
+    "photoConfirmHint": "Ketik ok di kolom untuk mengaktifkan tombol unggah. Tidak ada yang diunggah sebelum itu.",
+    "photoZoom": "Perbesar",
+    "photoReset": "Mengatur ulang",
+    "photoAdjustHint": "Seret gambar untuk memindahkannya ke dalam bingkai, dan perbesar dengan penggeser. Lingkaran itulah yang disimpan."
   },
   "themeModes": {
     "dark": "Gelap",

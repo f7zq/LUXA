@@ -2758,7 +2758,10 @@ export const fr = {
     "photoConfirmUpload": "Téléchargez la photo",
     "photoConfirmAsk": "Êtes-vous sûr de vouloir télécharger la photo ? Si oui, tapez ok",
     "photoCancelNote": "L'annulation vous ramène à la sélection d'une autre photo. Rien n'est sauvegardé.",
-    "photoConfirmHint": "Tapez ok dans le champ pour activer le bouton de téléchargement. Rien n'est téléchargé avant cela."
+    "photoConfirmHint": "Tapez ok dans le champ pour activer le bouton de téléchargement. Rien n'est téléchargé avant cela.",
+    "photoReset": "Réinitialiser",
+    "photoZoom": "Zoom",
+    "photoAdjustHint": "Faites glisser l'image pour la déplacer à l'intérieur du cadre et zoomez avec le curseur. Le cercle est ce qui est sauvegardé."
   },
   "themeModes": {
     "contrast": "Contraste élevé",

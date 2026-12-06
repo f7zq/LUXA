@@ -2758,7 +2758,10 @@ export const pt = {
     "photoConfirmUpload": "Carregue a foto",
     "photoConfirmTitle": "Confirme o upload da foto",
     "photoCancelNote": "O cancelamento leva você de volta para escolher outra foto. Nada é salvo.",
-    "photoConfirmHint": "Digite ok no campo para ativar o botão de upload. Nada é carregado antes disso."
+    "photoConfirmHint": "Digite ok no campo para ativar o botão de upload. Nada é carregado antes disso.",
+    "photoReset": "Reiniciar",
+    "photoZoom": "Zoom",
+    "photoAdjustHint": "Arraste a imagem para movê-la dentro do quadro e aplique zoom com o controle deslizante. O círculo é o que é salvo."
   },
   "themeModes": {
     "turquoise": "Turquesa",

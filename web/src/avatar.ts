@@ -13,6 +13,24 @@ export function loadPhoto(file: File): Promise<{ url: string; width: number; hei
   });
 }
 
+/* Draw the square the reader framed in the adjust step, at 256px, so the saved avatar is exactly the part they
+   chose rather than a crop decided here. `sx`/`sy`/`side` are in the picture's own pixels. */
+export function renderAvatar(url: string, crop: { sx: number; sy: number; side: number }): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 256;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      c.getContext('2d')!.drawImage(img, crop.sx, crop.sy, crop.side, crop.side, 0, 0, size, size);
+      resolve(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => reject(new Error('image'));
+    img.src = url;
+  });
+}
+
 /* Square-crop and shrink a picked photo to a 256px JPEG data URL, so the stored avatar stays small
    enough for localStorage and previews instantly without a server. */
 export function downscaleAvatar(file: File): Promise<string> {

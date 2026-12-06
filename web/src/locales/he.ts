@@ -2758,7 +2758,10 @@ export const he = {
     "photoCancelNote": "ביטול מחזיר אותך לבחירת תמונה אחרת. שום דבר לא נשמר.",
     "photoConfirmUpload": "תעלה את התמונה",
     "photoConfirmTitle": "אשר את העלאת התמונה",
-    "photoConfirmAsk": "האם אתה בטוח שאתה רוצה להעלות את התמונה? אם כן, הקלד אוקיי"
+    "photoConfirmAsk": "האם אתה בטוח שאתה רוצה להעלות את התמונה? אם כן, הקלד אוקיי",
+    "photoReset": "אִתחוּל",
+    "photoZoom": "זום",
+    "photoAdjustHint": "גרור את התמונה כדי להזיז אותה בתוך המסגרת, והתקרב עם המחוון. המעגל הוא מה שניצל."
   },
   "themeModes": {
     "turquoise": "טוּרקִיז",

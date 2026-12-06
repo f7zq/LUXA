@@ -85,7 +85,7 @@ export function Landing() {
        the sweep. Clipping the horizontal axis keeps that decoration from widening the page on a phone. */
     <div className="flex min-h-screen flex-col bg-page" style={{ overflowX: 'clip' }}>
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex h-topbar max-w-[1120px] items-center gap-3 px-4 lg:h-[72px] lg:px-6">
+        <div className="mx-auto flex h-topbar max-w-none items-center gap-3 px-4 lg:h-[72px] lg:px-8">
           <Brand gold />
           <div className="ms-auto flex items-center gap-2 lg:gap-2.5">
             <PrefsSwitch />
@@ -102,7 +102,7 @@ export function Landing() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pb-10 lg:px-6 lg:pb-7">
+      <main className="mx-auto w-full max-w-none flex-1 px-4 pb-10 lg:px-8 lg:pb-7">
         <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-6 lg:pt-6">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.hero.eyebrow}</span>
@@ -185,7 +185,7 @@ export function Landing() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-3.5 text-[11px] text-ink3 lg:flex-row-reverse lg:justify-between lg:px-6 lg:py-5">
+        <div className="mx-auto flex max-w-none flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-3.5 text-[11px] text-ink3 lg:flex-row-reverse lg:justify-between lg:px-8 lg:py-5">
           <nav className="flex flex-wrap items-center justify-center gap-2.5 lg:gap-5" aria-label={t.nav.aria}>
             <span>{l.footer.privacy}</span>
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">

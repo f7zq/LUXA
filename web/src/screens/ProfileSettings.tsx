@@ -11,7 +11,7 @@ import { LANGS } from '../locales';
 import { useStore } from '../store';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
-import { downscaleAvatar, loadPhoto } from '../avatar';
+import { loadPhoto, renderAvatar } from '../avatar';
 import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
@@ -94,6 +94,19 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+/* The photo step frames the picture in the same circle the profile shows. The reader drags and zooms to choose
+   the part that survives, and the saved file is exactly that square, so nothing is cropped behind their back. */
+const FRAME = 200;
+const coverScale = (w: number, h: number, zoom: number) => Math.max(FRAME / w, FRAME / h) * zoom;
+const centred = (w: number, h: number, zoom: number) => {
+  const k = coverScale(w, h, zoom);
+  return { x: (FRAME - w * k) / 2, y: (FRAME - h * k) / 2 };
+};
+const clamped = (x: number, y: number, w: number, h: number, zoom: number) => {
+  const k = coverScale(w, h, zoom);
+  return { x: Math.min(0, Math.max(FRAME - w * k, x)), y: Math.min(0, Math.max(FRAME - h * k, y)) };
+};
+
 export function ProfileSettings({ standalone = false }: { standalone?: boolean } = {}) {
   const { t, lang, setLang } = useI18n();
   const p = t.profile;
@@ -121,6 +134,11 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
      panel. Nothing is stored before that, and cancelling throws the pick away. */
   const [picked, setPicked] = useState<null | { file: File; url: string; width: number; height: number }>(null);
   const [photoOk, setPhotoOk] = useState('');
+  /* Where the picture sits inside the circle: zoom from 1 (covers the frame) to 3, and the offset of its
+     top-left corner in frame pixels. Both are clamped so the frame is never left half empty. */
+  const [zoom, setZoom] = useState(1);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const drag = useRef<null | { px: number; py: number; x: number; y: number }>(null);
 
   const [twoFa, setTwoFa] = useStored('luxa-2fa', false);
   const [devices, setDevices] = useState(s.devices.list.map((d) => ({ ...d })));
@@ -292,6 +310,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                       .then((photo) => {
                         setPicked({ file: f, ...photo });
                         setPhotoOk('');
+                        setZoom(1);
+                        setPos(centred(photo.width, photo.height, 1));
                       })
                       .catch(() => say(af.avatarError));
                   }}
@@ -836,13 +856,71 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
           <div className="flex max-h-[88vh] w-full max-w-[380px] flex-col overflow-y-auto rounded-[14px] border border-gold/35 bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{af.photoConfirmTitle}</h2>
             <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{af.photoConfirmAsk}</p>
-            <div className="mt-3 grid place-items-center rounded-[10px] border border-line bg-surface3 p-2">
-              {/* the picture keeps its own proportions: no fixed frame, no stretching */}
-              <img src={picked.url} alt="" className="max-h-[38vh] w-auto max-w-full rounded-[6px] object-contain" />
+            <div className="mt-3 flex flex-col items-center gap-2">
+              <div
+                dir="ltr"
+                role="application"
+                aria-label={af.photoAdjustHint}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  drag.current = { px: e.clientX, py: e.clientY, x: pos.x, y: pos.y };
+                }}
+                onPointerMove={(e) => {
+                  const d = drag.current;
+                  if (!d) return;
+                  setPos(clamped(d.x + (e.clientX - d.px), d.y + (e.clientY - d.py), picked.width, picked.height, zoom));
+                }}
+                onPointerUp={() => {
+                  drag.current = null;
+                }}
+                onPointerCancel={() => {
+                  drag.current = null;
+                }}
+                className="relative touch-none select-none overflow-hidden rounded-full border border-gold/50 bg-surface3"
+                style={{ width: FRAME, height: FRAME }}
+              >
+                <img
+                  src={picked.url}
+                  alt=""
+                  draggable={false}
+                  className="absolute left-0 top-0 max-w-none"
+                  style={{
+                    width: picked.width * coverScale(picked.width, picked.height, zoom),
+                    height: picked.height * coverScale(picked.width, picked.height, zoom),
+                    transform: `translate(${pos.x}px, ${pos.y}px)`,
+                  }}
+                />
+              </div>
+              <div className="flex w-full items-center gap-2">
+                <span className="text-[10.5px] font-semibold text-ink3">{af.photoZoom}</span>
+                <input
+                  type="range"
+                  min={1}
+                  max={3}
+                  step={0.01}
+                  value={zoom}
+                  aria-label={af.photoZoom}
+                  onChange={(e) => {
+                    const next = Number(e.target.value);
+                    const r = coverScale(picked.width, picked.height, next) / coverScale(picked.width, picked.height, zoom);
+                    setZoom(next);
+                    setPos(clamped(FRAME / 2 - (FRAME / 2 - pos.x) * r, FRAME / 2 - (FRAME / 2 - pos.y) * r, picked.width, picked.height, next));
+                  }}
+                  className="h-1 flex-1 accent-gold"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZoom(1);
+                    setPos(centred(picked.width, picked.height, 1));
+                  }}
+                  className="h-7 flex-none rounded-full border border-line bg-surface2 px-2.5 text-[10px] font-semibold text-ink2"
+                >
+                  {af.photoReset}
+                </button>
+              </div>
+              <span className="text-center text-[10px] leading-[1.7] text-ink3">{af.photoAdjustHint}</span>
             </div>
-            <span className="mt-1.5 block text-center text-[10px] text-ink3" dir="ltr">
-              {picked.width} × {picked.height}
-            </span>
             <input
               autoFocus
               value={photoOk}
@@ -858,8 +936,9 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 type="button"
                 disabled={photoOk.trim().toLowerCase() !== af.photoConfirmWord}
                 onClick={() => {
-                  const { file, url } = picked;
-                  downscaleAvatar(file)
+                  const { url, width, height } = picked;
+                  const k = coverScale(width, height, zoom);
+                  renderAvatar(url, { sx: -pos.x / k, sy: -pos.y / k, side: FRAME / k })
                     .then((avatar) => {
                       setProfile({ avatar });
                       say(s.saved);
