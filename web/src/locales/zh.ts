@@ -2336,5 +2336,19 @@ export const zh = {
     "pickFirst": "首先选择一个答案",
     "tries": "尝试",
     "doneToast": "今天的测评结束了"
+  },
+  "dictionary": {
+    "title": "字典",
+    "kicker": "字典",
+    "results": "搜索结果",
+    "search": "搜索",
+    "listen": "听到这个词",
+    "topKicker": "{n} 个单词",
+    "count": "{n} 个结果",
+    "empty": "没有结果。尝试另外两个字母。",
+    "weekWord": "本周单词",
+    "top": "本周搜索次数最多的",
+    "needTwo": "至少输入两个字母",
+    "subtitle": "课程中的每个单词都附有图片、声音和示例。输入任意两个字母进行搜索。"
   }
 };

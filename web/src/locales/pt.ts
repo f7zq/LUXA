@@ -2336,5 +2336,19 @@ export const pt = {
     "tries": "Tentativas",
     "pickFirst": "Escolha uma resposta primeiro",
     "toPass": "Para passar"
+  },
+  "dictionary": {
+    "results": "Resultados da pesquisa",
+    "kicker": "DICIONÁRIO",
+    "title": "Dicionário",
+    "search": "Procurar",
+    "listen": "Ouça a palavra",
+    "topKicker": "{n} palavras",
+    "weekWord": "Palavra da semana",
+    "top": "Mais pesquisados ​​esta semana",
+    "empty": "Sem resultados. Tente mais duas letras.",
+    "count": "{n} resultados",
+    "subtitle": "Cada palavra das aulas, com sua imagem, seu som e um exemplo. Digite quaisquer duas letras para pesquisar.",
+    "needTwo": "Digite pelo menos duas letras"
   }
 };

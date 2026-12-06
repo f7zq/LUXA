@@ -2336,5 +2336,19 @@ export const id = {
     "tries": "Upaya",
     "doneToast": "Penilaian hari ini selesai",
     "subtitle": "Anda memerlukan setidaknya 80% untuk lulus hari ini. Jika tidak lulus, Anda dapat mengikuti tes kembali."
+  },
+  "dictionary": {
+    "search": "Mencari",
+    "kicker": "KAMUS",
+    "title": "Kamus",
+    "listen": "Dengarkan kata itu",
+    "topKicker": "{n} kata-kata",
+    "empty": "Tidak ada hasil. Coba dua huruf lainnya.",
+    "weekWord": "Kata minggu ini",
+    "top": "Paling banyak ditelusuri minggu ini",
+    "count": "{n} hasil",
+    "results": "Hasil pencarian",
+    "needTwo": "Ketikkan setidaknya dua huruf",
+    "subtitle": "Setiap kata dalam pelajaran, beserta gambarnya, bunyinya dan contohnya. Ketikkan dua huruf apa saja untuk dicari."
   }
 };

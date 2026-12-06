@@ -2336,5 +2336,19 @@ export const fr = {
     "toPass": "Passer",
     "passChip": "80% pour réussir",
     "pickFirst": "Choisissez d'abord une réponse"
+  },
+  "dictionary": {
+    "search": "Recherche",
+    "kicker": "DICTIONNAIRE",
+    "title": "Dictionnaire",
+    "results": "Résultats de la recherche",
+    "listen": "Écoutez le mot",
+    "needTwo": "Tapez au moins deux lettres",
+    "count": "{n} résultats",
+    "top": "Les plus recherchés cette semaine",
+    "topKicker": "{n} mots",
+    "weekWord": "Le mot de la semaine",
+    "empty": "Aucun résultat. Essayez deux autres lettres.",
+    "subtitle": "Chaque mot des leçons, avec son image, son son et un exemple. Tapez deux lettres à rechercher."
   }
 };

@@ -2336,5 +2336,19 @@ export const de = {
     "prompt": "Vervollständigen Sie den Satz",
     "subtitle": "Um heute zu bestehen, benötigen Sie mindestens 80 %. Wenn Sie die Prüfung nicht bestehen, können Sie die Prüfung wiederholen.",
     "doneToast": "Die heutige Bewertung ist abgeschlossen"
+  },
+  "dictionary": {
+    "search": "Suchen",
+    "results": "Suchergebnisse",
+    "kicker": "WÖRTERBUCH",
+    "title": "Wörterbuch",
+    "listen": "Höre das Wort",
+    "count": "{n} Ergebnisse",
+    "topKicker": "{n} Wörter",
+    "empty": "Keine Ergebnisse. Versuchen Sie es mit zwei weiteren Buchstaben.",
+    "weekWord": "Wort der Woche",
+    "top": "Am häufigsten wurde diese Woche gesucht",
+    "subtitle": "Jedes Wort aus den Lektionen, mit seinem Bild, seinem Ton und einem Beispiel. Geben Sie zwei beliebige Buchstaben ein, um zu suchen.",
+    "needTwo": "Geben Sie mindestens zwei Buchstaben ein"
   }
 };

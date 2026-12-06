@@ -2336,5 +2336,19 @@ export const it = {
     "doneToast": "La valutazione di oggi è terminata",
     "subtitle": "Per passare oggi è necessario almeno l'80%. Se non lo superi puoi ripetere il test.",
     "note": "Puoi ascoltare la frase più di una volta prima di scegliere."
+  },
+  "dictionary": {
+    "search": "Ricerca",
+    "results": "Risultati della ricerca",
+    "kicker": "DIZIONARIO",
+    "title": "Dizionario",
+    "listen": "Ascolta la parola",
+    "weekWord": "Parola della settimana",
+    "topKicker": "{n} parole",
+    "count": "{n} risultati",
+    "empty": "Nessun risultato. Prova altre due lettere.",
+    "top": "I più cercati questa settimana",
+    "needTwo": "Digita almeno due lettere",
+    "subtitle": "Ogni parola delle lezioni, con la sua immagine, il suo suono e un esempio. Digita due lettere qualsiasi per eseguire la ricerca."
   }
 };

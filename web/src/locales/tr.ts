@@ -2336,5 +2336,19 @@ export const tr = {
     "kicker": "GÜNLÜK DEĞERLENDİRME",
     "tries": "denemeler",
     "note": "Seçim yapmadan önce cümleyi birden fazla duyabilirsiniz."
+  },
+  "dictionary": {
+    "results": "Arama sonuçları",
+    "search": "Aramak",
+    "title": "Sözlük",
+    "kicker": "SÖZLÜK",
+    "listen": "Kelimeyi duy",
+    "needTwo": "En az iki harf yazın",
+    "subtitle": "Derslerdeki her kelime, resmiyle, sesiyle, örneğiyle. Aramak için herhangi iki harfi yazın.",
+    "topKicker": "{n} kelime",
+    "empty": "Sonuç yok. İki harf daha dene.",
+    "weekWord": "Haftanın sözü",
+    "top": "Bu hafta en çok arananlar",
+    "count": "{n} sonuç"
   }
 };

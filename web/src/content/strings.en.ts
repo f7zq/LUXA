@@ -2117,4 +2117,18 @@ export const en: Dict = {
       of: 'of',
       note: 'You can hear the sentence more than once before you choose.',
     },
+    dictionary: {
+      title: 'Dictionary',
+      kicker: 'DICTIONARY',
+      subtitle: 'Every word from the lessons, with its picture, its sound and an example. Type any two letters to search.',
+      search: 'Search',
+      weekWord: 'Word of the week',
+      results: 'Search results',
+      count: '{n} results',
+      empty: 'No results. Try another two letters.',
+      needTwo: 'Type at least two letters',
+      top: 'Most searched this week',
+      topKicker: '{n} words',
+      listen: 'Hear the word',
+    },
 };

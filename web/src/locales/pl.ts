@@ -2336,5 +2336,19 @@ export const pl = {
     "prompt": "Dokończ zdanie",
     "toPass": "Aby przejść",
     "passChip": "80% do zaliczenia"
+  },
+  "dictionary": {
+    "search": "Szukaj",
+    "title": "Słownik",
+    "results": "Wyniki wyszukiwania",
+    "kicker": "SŁOWNIK",
+    "listen": "Usłysz to słowo",
+    "needTwo": "Wpisz co najmniej dwie litery",
+    "subtitle": "Każde słowo z lekcji, z jego obrazem, dźwiękiem i przykładem. Wpisz dowolne dwie litery, aby wyszukać.",
+    "topKicker": "{n} słów",
+    "count": "Wyniki: {n}",
+    "empty": "Brak wyników. Spróbuj jeszcze dwie litery.",
+    "top": "Najczęściej wyszukiwane w tym tygodniu",
+    "weekWord": "Słowo tygodnia"
   }
 };

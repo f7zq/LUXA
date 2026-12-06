@@ -2336,5 +2336,19 @@ export const nl = {
     "listen": "Luister naar de zin",
     "passChip": "80% om te slagen",
     "title": "Dagelijkse beoordeling"
+  },
+  "dictionary": {
+    "results": "Zoekresultaten",
+    "title": "Woordenboek",
+    "kicker": "WOORDENBOEK",
+    "search": "Zoekopdracht",
+    "listen": "Hoor het woord",
+    "empty": "Geen resultaten. Probeer nog twee letters.",
+    "topKicker": "{n} woorden",
+    "count": "{n} resultaten",
+    "weekWord": "Woord van de week",
+    "top": "Meest gezocht deze week",
+    "needTwo": "Typ minimaal twee letters",
+    "subtitle": "Elk woord uit de lessen, met zijn afbeelding, zijn geluid en een voorbeeld. Typ twee willekeurige letters om te zoeken."
   }
 };

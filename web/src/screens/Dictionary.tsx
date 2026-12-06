@@ -1,0 +1,238 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Toast } from '../ui/Toast';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
+   وأنت بتكتب، وكارت الأكثر بحثًا على الديسكتوب. الكلمات والنطق والجمل بيانات في الملف، مش في القاموس. */
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+type Word = {
+  id: string;
+  word: string;
+  phonetic: string;
+  level: string;
+  ar: string;
+  en: string;
+  sentence: string;
+  img: string;
+};
+
+const WORDS: Word[] = [
+  {
+    id: 'w1',
+    word: 'gather',
+    phonetic: '/ˈɡæðə/',
+    level: 'A2',
+    ar: 'يجمع · يلمّ',
+    en: 'to bring things together',
+    sentence: 'They gathered the papers from the desk.',
+    img: '/images/story-2.jpg',
+  },
+  {
+    id: 'w2',
+    word: 'gathering',
+    phonetic: '/ˈɡæðərɪŋ/',
+    level: 'B1',
+    ar: 'تجمع · لقاء',
+    en: 'a meeting or a group of people',
+    sentence: 'The gathering started after sunset.',
+    img: '/images/story-3.jpg',
+  },
+  {
+    id: 'w3',
+    word: 'gather up',
+    phonetic: '/ˌɡæðər ˈʌp/',
+    level: 'B1',
+    ar: 'يجمع الأشياء المتناثرة',
+    en: 'to pick scattered things up',
+    sentence: 'Gather up the cards before you leave.',
+    img: '/images/story-4.jpg',
+  },
+];
+
+const SAMPLE_QUERY = 'gather';
+
+const WEEK = {
+  word: 'harvest',
+  phonetic: '/ˈhɑːvɪst/',
+  ar: 'الحصاد · موسم جمع المحصول.',
+  en: 'Harvest · the grain-collecting season.',
+  sentence: 'The harvest begins in September.',
+  sentenceAr: 'يبدأ الحصاد في سبتمبر.',
+  img: '/images/word.jpg',
+};
+
+const TOP = [
+  { id: 't1', word: 'achieve', ar: 'يُحقّق', en: 'to reach a goal', count: 84, img: '/images/story-5.jpg' },
+  { id: 't2', word: 'seldom', ar: 'نادرًا', en: 'not often', count: 61, img: '/images/story-2.jpg' },
+  { id: 't3', word: 'gathering', ar: 'تجمع · لقاء', en: 'a meeting', count: 47, img: '/images/story-3.jpg' },
+];
+
+export function Dictionary() {
+  const { t, lang } = useI18n();
+  const d = t.dictionary;
+  const [q, setQ] = useState('');
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const speak = (text: string) => {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      window.speechSynthesis.speak(u);
+    } catch {
+      /* no speech in this browser */
+    }
+  };
+
+  const query = q.trim().toLowerCase();
+  const shown = query.length >= 2 ? WORDS.filter((w) => w.word.toLowerCase().includes(query)) : WORDS;
+
+  const playButton = (text: string, tone: 'plain' | 'solid') => (
+    <button
+      type="button"
+      onClick={() => speak(text)}
+      aria-label={d.listen}
+      className={
+        'grid flex-none place-items-center rounded-full ' +
+        (tone === 'solid'
+          ? 'h-9 w-9 border border-gold/60 bg-bg/70 text-goldBright'
+          : 'h-8 w-8 border border-line bg-surface2 text-ink2')
+      }
+    >
+      <Icon name="play" size={13} />
+    </button>
+  );
+
+  return (
+    <Shell path="/dictionary">
+      <div className="flex flex-col gap-3">
+        <header className="flex flex-col items-end gap-1 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
+          <span className="mt-0.5 text-end text-[10.5px] leading-[1.9] text-ink3">{d.subtitle}</span>
+        </header>
+
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5">
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={SAMPLE_QUERY}
+                aria-label={d.search}
+                className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-ink3 focus:border-gold focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => (q.trim().length >= 2 ? say(fill(d.count, { n: shown.length })) : say(d.needTwo))}
+                className="h-11 flex-none rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+              >
+                {d.search}
+              </button>
+            </div>
+
+            <section className="relative h-[168px] overflow-hidden rounded-[12px] border border-line">
+              <img src={WEEK.img} alt="" className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/30 to-bg/40" />
+              <span className="absolute top-2.5 end-2.5 rounded-full border border-lineWarm bg-bg/70 px-2.5 py-1 text-[9px] font-semibold text-goldBright">
+                {d.weekWord}
+              </span>
+              <span className="absolute top-2.5 start-2.5">{playButton(WEEK.word, 'solid')}</span>
+              <div className="absolute inset-x-0 bottom-3 flex flex-col items-center gap-0.5">
+                <b className="font-en text-[30px] font-bold leading-none text-ink" dir="ltr">
+                  {WEEK.word}
+                </b>
+                <span className="font-en text-[10px] text-ink2" dir="ltr">
+                  {WEEK.phonetic}
+                </span>
+              </div>
+            </section>
+
+            <span className="text-end text-[10.5px] text-ink3">{lang === 'ar' ? WEEK.ar : WEEK.en}</span>
+
+            <div className="flex items-center gap-2.5 rounded-[12px] border border-line bg-surface p-2.5">
+              <img src={WEEK.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
+              <div className="min-w-0 flex-1">
+                <p className="m-0 text-[11.5px] font-semibold text-ink" dir="ltr">
+                  {WEEK.sentence}
+                </p>
+                {lang === 'ar' && <p className="m-0 mt-0.5 text-[10px] text-ink3">{WEEK.sentenceAr}</p>}
+              </div>
+              {playButton(WEEK.sentence, 'plain')}
+            </div>
+
+            <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="m-0 text-[12px] font-bold text-ink">{d.top}</h2>
+                <span className="text-[9.5px] text-ink3">{fill(d.topKicker, { n: TOP.length })}</span>
+              </div>
+              <ul className="m-0 mt-1 flex list-none flex-col p-0">
+                {TOP.map((w) => (
+                  <li key={w.id} className="flex items-center gap-2.5 border-t border-line py-2">
+                    <img src={w.img} alt="" className="h-9 w-11 flex-none rounded-[6px] object-cover" />
+                    <div className="min-w-0 flex-1">
+                      <b className="block font-en text-[11px] font-bold text-ink" dir="ltr">
+                        {w.word}
+                      </b>
+                      <span className="block text-[9.5px] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                    </div>
+                    <span className="text-[10px] font-semibold text-ink3" dir="ltr">
+                      {w.count}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          <div className="flex flex-col gap-2.5">
+            <div className="flex items-center justify-between gap-2 lg:hidden">
+              <h2 className="m-0 text-[12px] font-bold text-ink">{d.results}</h2>
+              <span className="text-[9.5px] text-ink3">{fill(d.count, { n: shown.length })}</span>
+            </div>
+
+            {shown.length === 0 ? (
+              <p className="m-0 rounded-[12px] border border-line bg-surface px-3.5 py-6 text-center text-[10.5px] text-ink3">
+                {d.empty}
+              </p>
+            ) : (
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                {shown.map((w) => (
+                  <li key={w.id} className="rounded-[12px] border border-line bg-surface">
+                    <div className="flex items-center gap-2.5 p-2.5">
+                      <img src={w.img} alt="" className="h-12 w-12 flex-none rounded-[8px] object-cover" />
+                      <div className="min-w-0 flex-1">
+                        <b className="block font-en text-[12.5px] font-bold text-ink" dir="ltr">
+                          {w.word}
+                        </b>
+                        <span className="mt-0.5 block font-en text-[9.5px] text-ink3" dir="ltr">
+                          {w.phonetic}
+                        </span>
+                        <span className="mt-0.5 block text-[10px] text-ink2">{lang === 'ar' ? w.ar : w.en}</span>
+                      </div>
+                      {playButton(w.word, 'plain')}
+                      <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3" dir="ltr">
+                        {w.level}
+                      </span>
+                    </div>
+                    <p className="m-0 border-t border-line px-3 py-2 text-center text-[10.5px] text-ink2" dir="ltr">
+                      {w.sentence}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

@@ -2336,5 +2336,19 @@ export const es = {
     "note": "Puedes escuchar la frase más de una vez antes de elegir.",
     "doneToast": "La evaluación de hoy ha terminado.",
     "subtitle": "Necesitas al menos el 80% para aprobar hoy. Si no lo apruebas, puedes volver a realizar el examen."
+  },
+  "dictionary": {
+    "search": "Buscar",
+    "kicker": "DICCIONARIO",
+    "title": "Diccionario",
+    "results": "Resultados de la búsqueda",
+    "listen": "escucha la palabra",
+    "weekWord": "palabra de la semana",
+    "subtitle": "Cada palabra de las lecciones, con su imagen, su sonido y un ejemplo. Escriba dos letras cualesquiera para buscar.",
+    "needTwo": "Escribe al menos dos letras",
+    "empty": "Sin resultados. Pruebe con otras dos letras.",
+    "topKicker": "{n} palabras",
+    "count": "{n} resultados",
+    "top": "Lo más buscado esta semana"
   }
 };

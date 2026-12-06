@@ -2336,5 +2336,19 @@ export const sv = {
     "pickFirst": "Välj ett svar först",
     "toPass": "Att passera",
     "tries": "Försök"
+  },
+  "dictionary": {
+    "search": "Söka",
+    "kicker": "ORDBOK",
+    "results": "Sökresultat",
+    "title": "Ordbok",
+    "listen": "Hör ordet",
+    "top": "De flesta sökte den här veckan",
+    "weekWord": "Veckans ord",
+    "count": "{n} resultat",
+    "topKicker": "{n} ord",
+    "empty": "Inga resultat. Prova ytterligare två bokstäver.",
+    "needTwo": "Skriv minst två bokstäver",
+    "subtitle": "Varje ord från lektionerna, med dess bild, dess ljud och ett exempel. Skriv valfria två bokstäver för att söka."
   }
 };
