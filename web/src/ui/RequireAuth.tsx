@@ -1,14 +1,30 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useStore } from '../store';
 
-/* Screens that belong to a signed-in member. A signed-out visitor goes to sign in when this browser already has an
-   account and to sign up when it does not. */
-const OPEN = ['/register', '/login', '/verify', '/reset', '/reset/new', '/landing', '/terms', '/welcome'];
+/* The pages that hold someone's own account: their profile, their settings, their orders, their messages and
+   the staff console. A visitor who has not signed in is sent to sign in from these, and every other screen in
+   the build is open to them, so the site can be read before an account exists. */
+const MEMBER_ONLY = [
+  '/profile',
+  '/profile/achievements',
+  '/profile/settings',
+  '/settings',
+  '/security',
+  '/sessions',
+  '/your-data',
+  '/orders',
+  '/notifications',
+  '/messages',
+  '/messages/thread',
+  '/messages/reply',
+  '/messages/emoji',
+  '/admin',
+  '/admin/reports',
+];
 
-export function RequireAuth({ children, known = [] }: { children: React.ReactNode; known?: string[] }) {
+export function RequireAuth({ children }: { children: React.ReactNode }) {
   const { s } = useStore();
   const { pathname } = useLocation();
-  /* A path this build has no screen for is not private: it reaches the 404, which picks its own frame. */
-  if (s.signedIn || OPEN.includes(pathname) || !known.includes(pathname)) return <>{children}</>;
-  return <Navigate to={s.account ? '/login' : '/register'} replace />;
+  if (s.signedIn || !MEMBER_ONLY.includes(pathname)) return <>{children}</>;
+  return <Navigate to="/login" replace />;
 }

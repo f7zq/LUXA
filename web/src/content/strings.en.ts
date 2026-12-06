@@ -99,6 +99,7 @@ export const en: Dict = {
   "contactLabel": "Email or phone number",
   "countryRequired": "Enter your country and governorate.",
   "termsRequired": "Accepting the terms of use and privacy policy is required.",
+  "termsFirst": "Open the Terms of Use first to enable this box.",
   "confirmPassword": "Confirm password",
   },
   app: {

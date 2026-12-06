@@ -2747,7 +2747,8 @@ export const id = {
     "termsRequired": "Menerima persyaratan penggunaan dan kebijakan privasi diperlukan.",
     "guardianRequired": "Akun tidak dapat dibuat tanpa persetujuan wali.",
     "codeLength": "Kode terdiri dari 8 hingga 14 karakter. Periksa apakah Anda menyalin semuanya.",
-    "codeLengthHint": "Kodenya terdiri dari 8 sampai 14 huruf atau angka; huruf besar dan kecil diperlakukan sama."
+    "codeLengthHint": "Kodenya terdiri dari 8 sampai 14 huruf atau angka; huruf besar dan kecil diperlakukan sama.",
+    "termsFirst": "Buka Ketentuan Penggunaan terlebih dahulu untuk mengaktifkan kotak ini."
   },
   "themeModes": {
     "dark": "Gelap",

@@ -47,12 +47,20 @@ import { NotFound } from './screens/NotFound';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { useI18n } from './i18n';
+import { useStore } from './store';
 
 /* One route per approved screen. A screen that is not drawn yet keeps its route and says so, so the set of
    addresses always matches the mockup index. */
+/* The front door. A visitor who has not signed in gets the public landing page, and a member gets the feed,
+   so the first thing anyone sees is a real page rather than a sign-up form. */
+function Root() {
+  const { s } = useStore();
+  return s.signedIn ? <Home /> : <Landing />;
+}
+
 const BUILT: Record<string, ComponentType> = {
   '/register': Signup,
-  '/': Home,
+  '/': Root,
   '/login': Signin,
   '/verify': Verify,
   '/reset': Reset,
@@ -121,7 +129,7 @@ function Pending({ route }: { route: string }) {
 export function App() {
   const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)]));
   return (
-    <RequireAuth known={routes}>
+    <RequireAuth>
     <Routes>
       <Route path="/terms" element={<Terms />} />
       <Route path="/u/:handle" element={<MemberProfile />} />

@@ -9,6 +9,9 @@ import { useI18n } from '../i18n';
    band. Every button that starts or resumes an account points at the two auth screens that already exist. */
 
 const ORBIT_ICONS: IconName[] = ['users', 'gamepad', 'book'];
+/* The three reasons are also the three ways in: a visitor reads the page, then opens the part of the app it
+   describes without making an account first. */
+const SECTION_LINKS = ['/communities', '/games', '/learn'];
 
 function Orbit() {
   const { t } = useI18n();
@@ -78,7 +81,9 @@ export function Landing() {
   const l = t.landing;
 
   return (
-    <div className="min-h-screen bg-page">
+    /* The orbit's cards are rotated, so their bounding box reaches a few pixels past the column at some points of
+       the sweep. Clipping the horizontal axis keeps that decoration from widening the page on a phone. */
+    <div className="min-h-screen bg-page" style={{ overflowX: 'clip' }}>
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-topbar max-w-[1120px] items-center gap-3 px-4 lg:h-[72px] lg:px-6">
           <Brand gold />
@@ -145,7 +150,11 @@ export function Landing() {
 
           <div className="mt-4 flex flex-col gap-2.5 lg:mt-6 lg:grid lg:grid-cols-3 lg:gap-4">
             {l.section.cards.map((card, i) => (
-              <div key={card.title} className="rounded-xl border border-line bg-surface px-3.5 py-3 lg:px-5 lg:py-5">
+              <Link
+                key={card.title}
+                to={SECTION_LINKS[i]}
+                className="rounded-xl border border-line bg-surface px-3.5 py-3 transition-colors hover:border-gold/40 lg:px-5 lg:py-5"
+              >
                 <div className="flex items-start gap-2.5 lg:flex-col lg:gap-3">
                   <span className="grid h-8 w-8 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright lg:me-auto [&_svg]:h-4 [&_svg]:w-4">
                     <Icon name={ORBIT_ICONS[i]} />
@@ -155,7 +164,7 @@ export function Landing() {
                     <p className="mb-0 mt-1 text-[11.5px] leading-[1.8] text-ink3 lg:text-meta">{card.body}</p>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

@@ -2747,7 +2747,8 @@ export const zh = {
     "guardianTitle": "监护人同意",
     "monthHelp": "出生月份。",
     "codeLength": "该代码由 8 至 14 个字符组成。检查您是否复制了所有内容。",
-    "codeLengthHint": "代码为8至14个字母或数字；大写和小写的处理方式相同。"
+    "codeLengthHint": "代码为8至14个字母或数字；大写和小写的处理方式相同。",
+    "termsFirst": "首先打开使用条款以启用此框。"
   },
   "themeModes": {
     "turquoise": "绿松石",

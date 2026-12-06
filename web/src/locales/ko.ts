@@ -2747,7 +2747,8 @@ export const ko = {
     "countryRequired": "국가와 행정구역을 입력하세요.",
     "confirmPassword": "비밀번호 확인",
     "codeLength": "코드는 8~14자입니다. 모두 복사했는지 확인하세요.",
-    "codeLengthHint": "코드는 8~14자의 문자 또는 숫자입니다. 대문자와 소문자는 동일하게 취급됩니다."
+    "codeLengthHint": "코드는 8~14자의 문자 또는 숫자입니다. 대문자와 소문자는 동일하게 취급됩니다.",
+    "termsFirst": "이 상자를 활성화하려면 먼저 이용 약관을 여세요."
   },
   "themeModes": {
     "auto": "오토매틱",

@@ -2747,7 +2747,8 @@ export const it = {
     "guardianNote": "La tua data di nascita dimostra che sei minorenne, quindi un genitore o tutore deve approvare prima che l'account venga creato.",
     "guardianRequired": "L'account non può essere creato senza il consenso del tutore.",
     "codeLengthHint": "Il codice è composto da 8 a 14 lettere o cifre; le lettere maiuscole e minuscole vengono trattate allo stesso modo.",
-    "codeLength": "Il codice è composto da 8 a 14 caratteri. Controlla di averlo copiato tutto."
+    "codeLength": "Il codice è composto da 8 a 14 caratteri. Controlla di averlo copiato tutto.",
+    "termsFirst": "Apri prima le Condizioni d'uso per abilitare questa casella."
   },
   "themeModes": {
     "dark": "Buio",

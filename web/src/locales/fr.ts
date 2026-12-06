@@ -2747,7 +2747,8 @@ export const fr = {
     "signedOutTitle": "Connectez-vous pour continuer",
     "guardianTitle": "Consentement du tuteur",
     "codeLengthHint": "Le code comprend 8 à 14 lettres ou chiffres ; les majuscules et les minuscules sont traitées de la même manière.",
-    "codeLength": "Le code comporte de 8 à 14 caractères. Vérifiez que vous avez tout copié."
+    "codeLength": "Le code comporte de 8 à 14 caractères. Vérifiez que vous avez tout copié.",
+    "termsFirst": "Ouvrez d'abord les conditions d'utilisation pour activer cette case."
   },
   "themeModes": {
     "contrast": "Contraste élevé",

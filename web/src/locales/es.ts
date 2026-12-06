@@ -2747,7 +2747,8 @@ export const es = {
     "birthRequired": "Selecciona tu fecha de nacimiento completa: día, mes y año.",
     "guardianCheck": "Confirmo que mi padre o tutor revisó y aprobó esta cuenta.",
     "codeLengthHint": "El código tiene de 8 a 14 letras o dígitos; Las mayúsculas y las minúsculas se tratan de la misma manera.",
-    "codeLength": "El código tiene de 8 a 14 caracteres. Comprueba que lo has copiado todo."
+    "codeLength": "El código tiene de 8 a 14 caracteres. Comprueba que lo has copiado todo.",
+    "termsFirst": "Abra primero los Términos de uso para habilitar esta casilla."
   },
   "themeModes": {
     "dark": "Oscuro",

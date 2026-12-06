@@ -2747,7 +2747,8 @@ export const nl = {
     "guardianCheck": "Ik bevestig dat mijn ouder of voogd dit account heeft gecontroleerd en goedgekeurd.",
     "guardianRequired": "Het account kan niet worden aangemaakt zonder toestemming van de voogd.",
     "codeLength": "De code is 8 tot 14 tekens. Controleer of je alles hebt gekopieerd.",
-    "codeLengthHint": "De code bestaat uit 8 tot 14 letters of cijfers; hoofdletters en kleine letters worden op dezelfde manier behandeld."
+    "codeLengthHint": "De code bestaat uit 8 tot 14 letters of cijfers; hoofdletters en kleine letters worden op dezelfde manier behandeld.",
+    "termsFirst": "Open eerst de Gebruiksvoorwaarden om dit vak in te schakelen."
   },
   "themeModes": {
     "dark": "Donker",

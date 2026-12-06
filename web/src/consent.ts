@@ -2,6 +2,12 @@
    browser only: the moment it happened and which revision of the terms it covered. */
 const KEY = 'luxa.consent.terms';
 
+/* The record of opening the terms. The sign-up box stays locked until this browser has actually shown the
+   terms page, so nobody can agree to a document they never saw. A second tab writes the same record, which is
+   why it is read again whenever the form comes back into view. */
+const SEEN_KEY = 'luxa.terms.seen';
+let seenThisVisit: string | null = null;
+
 export const CONSENT_VERSION = '2026-12';
 
 export type Consent = { at: string; version: string };
@@ -18,6 +24,23 @@ export function readConsent(): Consent | null {
       : null;
   } catch {
     return null;
+  }
+}
+
+export function readTermsSeen(): string | null {
+  try {
+    return localStorage.getItem(SEEN_KEY) ?? seenThisVisit;
+  } catch {
+    return seenThisVisit;
+  }
+}
+
+export function markTermsSeen(): void {
+  seenThisVisit = new Date().toISOString();
+  try {
+    if (!localStorage.getItem(SEEN_KEY)) localStorage.setItem(SEEN_KEY, seenThisVisit);
+  } catch {
+    /* storage can be blocked; the visit still counts for this tab */
   }
 }
 

@@ -2747,7 +2747,8 @@ export const tr = {
     "termsRequired": "Kullanım koşulları ve gizlilik politikasının kabul edilmesi gerekmektedir.",
     "guardianTitle": "Veli onayı",
     "codeLengthHint": "Kod 8 ila 14 harf veya rakamdan oluşur; büyük ve küçük harfler aynı şekilde ele alınır.",
-    "codeLength": "Kod 8 ila 14 karakterden oluşur. Tamamını kopyalayıp kopyalamadığınızı kontrol edin."
+    "codeLength": "Kod 8 ila 14 karakterden oluşur. Tamamını kopyalayıp kopyalamadığınızı kontrol edin.",
+    "termsFirst": "Bu kutuyu etkinleştirmek için önce Kullanım Koşulları'nı açın."
   },
   "themeModes": {
     "turquoise": "Turkuaz",

@@ -2747,7 +2747,8 @@ export const sv = {
     "countryRequired": "Gå in i ditt land och guvernör.",
     "confirmPassword": "Bekräfta lösenord",
     "codeLength": "Koden är 8 till 14 tecken. Kontrollera att du har kopierat allt.",
-    "codeLengthHint": "Koden är 8 till 14 bokstäver eller siffror; stora och små bokstäver behandlas lika."
+    "codeLengthHint": "Koden är 8 till 14 bokstäver eller siffror; stora och små bokstäver behandlas lika.",
+    "termsFirst": "Öppna användarvillkoren först för att aktivera denna ruta."
   },
   "themeModes": {
     "dark": "Mörk",

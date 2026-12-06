@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { LegalLayout } from '../ui/LegalLayout';
 import { ConsentGate } from '../ui/ConsentGate';
 import { useI18n } from '../i18n';
 import { BackLink } from '../ui/ScreenLinks';
+import { markTermsSeen } from '../consent';
 
 /* The terms page, drawn from the dictionary, so a new section is a copy change in src/content and never a layout
    change here. The agreement step is part of the sign-up path only. */
@@ -45,6 +47,12 @@ function useOrigin(): boolean {
 export function Terms() {
   const { t } = useI18n();
   const from = useOrigin();
+
+  /* Opening the page is what unlocks the box on the sign-up form, whether it was opened from the form or in a
+     tab of its own, so the record is written on arrival rather than on agreeing. */
+  useEffect(() => {
+    markTermsSeen();
+  }, []);
 
   if (!from) return <LegalScreen doc={t.legal.terms} />;
 

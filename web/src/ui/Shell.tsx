@@ -73,7 +73,7 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
       <div
         className={
           'mx-auto flex h-topbar items-center gap-2 px-4 lg:h-[68px] lg:px-6 ' +
-          (wide ? 'lg:max-w-[1380px]' : 'lg:max-w-shell')
+          (wide ? 'lg:max-w-[1440px]' : 'lg:max-w-shell')
         }
       >
       <div className="flex-none">
@@ -86,21 +86,43 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
           a second set of rules. At lg the group dissolves into the row, so the search field centres between the
           brand and the account as the desktop mockup draws it. */}
       <div className="ms-auto flex items-center gap-2.5 lg:contents">
-        <Link to="/profile" aria-label={t.app.account} className="order-2 flex-none lg:order-3">
-          <UserAvatar className="h-9 w-9 rounded-full" />
-        </Link>
-        <Link
-          to="/notifications"
-          aria-label={t.app.notifications}
-          className="order-3 relative grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
-        >
-          <Icon name="bell" size={17} />
-          {unread ? (
-            <span className="absolute -top-0.5 end-0 grid h-[15px] min-w-[15px] place-items-center rounded-full bg-gold px-[3px] font-en text-[9px] font-bold text-goldInk">
-              {unread}
-            </span>
-          ) : null}
-        </Link>
+        {/* A member sees their account and their notifications; a visitor sees the two ways in, so the site can be
+            read first and the account made after. The sign-in link waits for a wide phone to keep the bar on one
+            line at 320, and the sign-up button is the one gold mark the bar carries. */}
+        {s.signedIn ? (
+          <>
+            <Link to="/profile" aria-label={t.app.account} className="order-2 flex-none lg:order-3">
+              <UserAvatar className="h-9 w-9 rounded-full" />
+            </Link>
+            <Link
+              to="/notifications"
+              aria-label={t.app.notifications}
+              className="order-3 relative grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
+            >
+              <Icon name="bell" size={17} />
+              {unread ? (
+                <span className="absolute -top-0.5 end-0 grid h-[15px] min-w-[15px] place-items-center rounded-full bg-gold px-[3px] font-en text-[9px] font-bold text-goldInk">
+                  {unread}
+                </span>
+              ) : null}
+            </Link>
+          </>
+        ) : (
+          <>
+            <Link
+              to="/login"
+              className="order-2 hidden h-9 flex-none items-center rounded-full border border-line px-3.5 text-[11.5px] font-semibold text-ink2 sm:flex lg:order-3"
+            >
+              {t.landing.nav.login}
+            </Link>
+            <Link
+              to="/register"
+              className="order-3 flex h-9 flex-none items-center rounded-full bg-goldgrad px-3.5 text-[11.5px] font-bold text-goldInk shadow-goldBtn lg:order-4"
+            >
+              {t.auth.register.title}
+            </Link>
+          </>
+        )}
         <Link
           to="/search"
           aria-label={t.app.search}
@@ -311,11 +333,14 @@ export function Shell({
       <div
         className={
           'mx-auto lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
+          /* The two side columns hold a range and the middle takes whatever is left, so the three read as one
+             block: the gutters between them stay equal at every width and no empty band is left at either edge.
+             A fixed middle was what left the learning column stranded far from the feed on a wide screen. */
           (bare
             ? 'block'
             : wide
-              ? 'lg:max-w-[1380px] lg:grid-cols-[252px_minmax(0,820px)_248px]'
-              : 'lg:max-w-shell lg:grid-cols-[252px_minmax(0,620px)_248px]')
+              ? 'lg:max-w-[1440px] lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)]'
+              : 'lg:max-w-shell lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)]')
         }
       >
         {bare ? null : <SideNav path={p} />}
