@@ -2750,7 +2750,14 @@ export const ja = {
     "termsRequired": "利用規約とプライバシーポリシーに同意する必要があります。",
     "codeLengthHint": "コードは 8 ～ 14 文字の文字または数字です。大文字と小文字は同じように扱われます。",
     "codeLength": "コードは 8 ～ 14 文字です。すべてコピーしたことを確認してください。",
-    "termsFirst": "このボックスを有効にするには、まず利用規約を開いてください。"
+    "termsFirst": "このボックスを有効にするには、まず利用規約を開いてください。",
+    "photoConfirmCancel": "キャンセル",
+    "photoConfirmWord": "わかりました",
+    "photoConfirmUpload": "写真をアップロードする",
+    "photoConfirmTitle": "写真のアップロードを確認する",
+    "photoConfirmAsk": "写真をアップロードしてもよろしいですか?その場合は、「ok」と入力してください",
+    "photoCancelNote": "キャンセルすると、別の写真を選択することができます。何も保存されません。",
+    "photoConfirmHint": "フィールドに「ok」と入力して、アップロード ボタンを有効にします。それ以前は何もアップロードされません。"
   },
   "themeModes": {
     "light": "ライト",

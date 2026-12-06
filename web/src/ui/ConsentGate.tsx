@@ -37,6 +37,7 @@ export function ConsentGate({ from }: { from: string }) {
     : '';
 
   const accept = () => {
+    if (!atEnd) return;
     if (!record) setRecord(saveConsent());
     navigate(from, { replace: true });
   };
@@ -51,7 +52,7 @@ export function ConsentGate({ from }: { from: string }) {
           <button
             type="button"
             onClick={accept}
-            disabled={!atEnd && !record}
+            disabled={!atEnd}
             aria-describedby="consent-state"
             className="h-11 shrink-0 rounded-[10px] bg-goldgrad px-5 text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
           >

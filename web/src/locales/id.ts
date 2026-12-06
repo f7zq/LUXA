@@ -2750,7 +2750,14 @@ export const id = {
     "guardianRequired": "Akun tidak dapat dibuat tanpa persetujuan wali.",
     "codeLength": "Kode terdiri dari 8 hingga 14 karakter. Periksa apakah Anda menyalin semuanya.",
     "codeLengthHint": "Kodenya terdiri dari 8 sampai 14 huruf atau angka; huruf besar dan kecil diperlakukan sama.",
-    "termsFirst": "Buka Ketentuan Penggunaan terlebih dahulu untuk mengaktifkan kotak ini."
+    "termsFirst": "Buka Ketentuan Penggunaan terlebih dahulu untuk mengaktifkan kotak ini.",
+    "photoConfirmWord": "Oke",
+    "photoConfirmCancel": "Membatalkan",
+    "photoConfirmUpload": "Unggah fotonya",
+    "photoConfirmTitle": "Konfirmasikan unggahan foto",
+    "photoConfirmAsk": "Yakin ingin mengupload fotonya? Jika ya, ketik ok",
+    "photoCancelNote": "Membatalkan akan membawa Anda kembali untuk memilih foto lain. Tidak ada yang disimpan.",
+    "photoConfirmHint": "Ketik ok di kolom untuk mengaktifkan tombol unggah. Tidak ada yang diunggah sebelum itu."
   },
   "themeModes": {
     "dark": "Gelap",

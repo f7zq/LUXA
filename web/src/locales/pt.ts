@@ -2750,7 +2750,14 @@ export const pt = {
     "termsRequired": "É necessário aceitar os termos de uso e a política de privacidade.",
     "codeLengthHint": "O código tem de 8 a 14 letras ou dígitos; maiúsculas e minúsculas são tratadas da mesma forma.",
     "codeLength": "O código tem de 8 a 14 caracteres. Verifique se você copiou tudo.",
-    "termsFirst": "Abra os Termos de Uso primeiro para ativar esta caixa."
+    "termsFirst": "Abra os Termos de Uso primeiro para ativar esta caixa.",
+    "photoConfirmWord": "OK",
+    "photoConfirmCancel": "Cancelar",
+    "photoConfirmAsk": "Tem certeza de que deseja enviar a foto? Se sim, digite ok",
+    "photoConfirmUpload": "Carregue a foto",
+    "photoConfirmTitle": "Confirme o upload da foto",
+    "photoCancelNote": "O cancelamento leva você de volta para escolher outra foto. Nada é salvo.",
+    "photoConfirmHint": "Digite ok no campo para ativar o botão de upload. Nada é carregado antes disso."
   },
   "themeModes": {
     "turquoise": "Turquesa",

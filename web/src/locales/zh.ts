@@ -2750,7 +2750,14 @@ export const zh = {
     "monthHelp": "出生月份。",
     "codeLength": "该代码由 8 至 14 个字符组成。检查您是否复制了所有内容。",
     "codeLengthHint": "代码为8至14个字母或数字；大写和小写的处理方式相同。",
-    "termsFirst": "首先打开使用条款以启用此框。"
+    "termsFirst": "首先打开使用条款以启用此框。",
+    "photoConfirmCancel": "取消",
+    "photoConfirmWord": "好的",
+    "photoConfirmAsk": "您确定要上传照片吗？如果是这样，请输入“确定”",
+    "photoConfirmTitle": "确认照片上传",
+    "photoConfirmUpload": "上传照片",
+    "photoConfirmHint": "在字段中键入 ok 以启用上传按钮。在此之前没有上传任何内容。",
+    "photoCancelNote": "取消会让您返回选择另一张照片。什么都没有保存。"
   },
   "themeModes": {
     "turquoise": "绿松石",

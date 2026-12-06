@@ -2750,7 +2750,14 @@ export const sv = {
     "confirmPassword": "Bekräfta lösenord",
     "codeLength": "Koden är 8 till 14 tecken. Kontrollera att du har kopierat allt.",
     "codeLengthHint": "Koden är 8 till 14 bokstäver eller siffror; stora och små bokstäver behandlas lika.",
-    "termsFirst": "Öppna användarvillkoren först för att aktivera denna ruta."
+    "termsFirst": "Öppna användarvillkoren först för att aktivera denna ruta.",
+    "photoConfirmWord": "ok",
+    "photoConfirmCancel": "Avboka",
+    "photoConfirmUpload": "Ladda upp fotot",
+    "photoConfirmTitle": "Bekräfta fotouppladdningen",
+    "photoConfirmAsk": "Är du säker på att du vill ladda upp fotot? Om så är fallet, skriv ok",
+    "photoConfirmHint": "Skriv ok i fältet för att aktivera uppladdningsknappen. Inget laddas upp innan dess.",
+    "photoCancelNote": "Om du avbryter går du tillbaka för att välja ett annat foto. Ingenting sparas."
   },
   "themeModes": {
     "dark": "Mörk",

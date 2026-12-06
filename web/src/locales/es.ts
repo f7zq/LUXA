@@ -2750,7 +2750,14 @@ export const es = {
     "guardianCheck": "Confirmo que mi padre o tutor revisó y aprobó esta cuenta.",
     "codeLengthHint": "El código tiene de 8 a 14 letras o dígitos; Las mayúsculas y las minúsculas se tratan de la misma manera.",
     "codeLength": "El código tiene de 8 a 14 caracteres. Comprueba que lo has copiado todo.",
-    "termsFirst": "Abra primero los Términos de uso para habilitar esta casilla."
+    "termsFirst": "Abra primero los Términos de uso para habilitar esta casilla.",
+    "photoConfirmCancel": "Cancelar",
+    "photoConfirmWord": "OK",
+    "photoConfirmTitle": "Confirma la carga de la foto.",
+    "photoConfirmUpload": "Sube la foto",
+    "photoCancelNote": "Al cancelar, volverás a elegir otra foto. No se salva nada.",
+    "photoConfirmAsk": "¿Estás seguro de que quieres subir la foto? Si es así, escribe ok",
+    "photoConfirmHint": "Escriba ok en el campo para habilitar el botón de carga. No se carga nada antes de eso."
   },
   "themeModes": {
     "dark": "Oscuro",

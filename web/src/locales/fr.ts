@@ -2750,7 +2750,14 @@ export const fr = {
     "guardianTitle": "Consentement du tuteur",
     "codeLengthHint": "Le code comprend 8 à 14 lettres ou chiffres ; les majuscules et les minuscules sont traitées de la même manière.",
     "codeLength": "Le code comporte de 8 à 14 caractères. Vérifiez que vous avez tout copié.",
-    "termsFirst": "Ouvrez d'abord les conditions d'utilisation pour activer cette case."
+    "termsFirst": "Ouvrez d'abord les conditions d'utilisation pour activer cette case.",
+    "photoConfirmCancel": "Annuler",
+    "photoConfirmWord": "d'accord",
+    "photoConfirmTitle": "Confirmez le téléchargement de la photo",
+    "photoConfirmUpload": "Téléchargez la photo",
+    "photoConfirmAsk": "Êtes-vous sûr de vouloir télécharger la photo ? Si oui, tapez ok",
+    "photoCancelNote": "L'annulation vous ramène à la sélection d'une autre photo. Rien n'est sauvegardé.",
+    "photoConfirmHint": "Tapez ok dans le champ pour activer le bouton de téléchargement. Rien n'est téléchargé avant cela."
   },
   "themeModes": {
     "contrast": "Contraste élevé",

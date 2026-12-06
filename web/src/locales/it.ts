@@ -2750,7 +2750,14 @@ export const it = {
     "guardianRequired": "L'account non può essere creato senza il consenso del tutore.",
     "codeLengthHint": "Il codice è composto da 8 a 14 lettere o cifre; le lettere maiuscole e minuscole vengono trattate allo stesso modo.",
     "codeLength": "Il codice è composto da 8 a 14 caratteri. Controlla di averlo copiato tutto.",
-    "termsFirst": "Apri prima le Condizioni d'uso per abilitare questa casella."
+    "termsFirst": "Apri prima le Condizioni d'uso per abilitare questa casella.",
+    "photoConfirmWord": "OK",
+    "photoConfirmCancel": "Cancellare",
+    "photoConfirmUpload": "Carica la foto",
+    "photoConfirmTitle": "Conferma il caricamento della foto",
+    "photoConfirmAsk": "Sei sicuro di voler caricare la foto? Se è così, digita ok",
+    "photoCancelNote": "L'annullamento ti riporta alla scelta di un'altra foto. Niente viene salvato.",
+    "photoConfirmHint": "Digita ok nel campo per abilitare il pulsante di caricamento. Prima di ciò non viene caricato nulla."
   },
   "themeModes": {
     "dark": "Buio",

@@ -2750,7 +2750,14 @@ export const tr = {
     "guardianTitle": "Veli onayı",
     "codeLengthHint": "Kod 8 ila 14 harf veya rakamdan oluşur; büyük ve küçük harfler aynı şekilde ele alınır.",
     "codeLength": "Kod 8 ila 14 karakterden oluşur. Tamamını kopyalayıp kopyalamadığınızı kontrol edin.",
-    "termsFirst": "Bu kutuyu etkinleştirmek için önce Kullanım Koşulları'nı açın."
+    "termsFirst": "Bu kutuyu etkinleştirmek için önce Kullanım Koşulları'nı açın.",
+    "photoConfirmWord": "Tamam",
+    "photoConfirmCancel": "İptal etmek",
+    "photoConfirmUpload": "Fotoğrafı yükle",
+    "photoConfirmTitle": "Fotoğraf yüklemeyi onaylayın",
+    "photoConfirmAsk": "Fotoğrafı yüklemek istediğinizden emin misiniz? Eğer öyleyse, tamam yazın",
+    "photoCancelNote": "İptal etmek sizi başka bir fotoğraf seçmek üzere geri götürür. Hiçbir şey kaydedilmedi.",
+    "photoConfirmHint": "Yükleme düğmesini etkinleştirmek için alana tamam yazın. Bundan önce hiçbir şey yüklenmedi."
   },
   "themeModes": {
     "turquoise": "Turkuaz",

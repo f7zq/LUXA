@@ -2750,7 +2750,14 @@ export const nl = {
     "guardianRequired": "Het account kan niet worden aangemaakt zonder toestemming van de voogd.",
     "codeLength": "De code is 8 tot 14 tekens. Controleer of je alles hebt gekopieerd.",
     "codeLengthHint": "De code bestaat uit 8 tot 14 letters of cijfers; hoofdletters en kleine letters worden op dezelfde manier behandeld.",
-    "termsFirst": "Open eerst de Gebruiksvoorwaarden om dit vak in te schakelen."
+    "termsFirst": "Open eerst de Gebruiksvoorwaarden om dit vak in te schakelen.",
+    "photoConfirmCancel": "Annuleren",
+    "photoConfirmWord": "OK",
+    "photoConfirmUpload": "Upload de foto",
+    "photoConfirmTitle": "Bevestig de foto-upload",
+    "photoConfirmAsk": "Weet je zeker dat je de foto wilt uploaden? Zo ja, typ dan ok",
+    "photoConfirmHint": "Typ ok in het veld om de uploadknop in te schakelen. Daarvoor wordt niets geüpload.",
+    "photoCancelNote": "Als u annuleert, gaat u terug en kunt u een andere foto kiezen. Er wordt niets opgeslagen."
   },
   "themeModes": {
     "dark": "Donker",

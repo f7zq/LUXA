@@ -2750,7 +2750,14 @@ export const pl = {
     "countryRequired": "Wpisz swój kraj i prowincję.",
     "codeLength": "Kod ma od 8 do 14 znaków. Sprawdź, czy skopiowałeś całość.",
     "codeLengthHint": "Kod składa się z 8 do 14 liter lub cyfr; wielkie i małe litery są traktowane tak samo.",
-    "termsFirst": "Najpierw otwórz Warunki użytkowania, aby włączyć to pole."
+    "termsFirst": "Najpierw otwórz Warunki użytkowania, aby włączyć to pole.",
+    "photoConfirmCancel": "Anulować",
+    "photoConfirmWord": "OK",
+    "photoConfirmTitle": "Potwierdź przesłanie zdjęcia",
+    "photoConfirmHint": "Wpisz OK w polu, aby włączyć przycisk przesyłania. Nic nie jest przesyłane wcześniej.",
+    "photoCancelNote": "Anulowanie powoduje powrót do wyboru innego zdjęcia. Nic nie jest zapisane.",
+    "photoConfirmUpload": "Prześlij zdjęcie",
+    "photoConfirmAsk": "Czy na pewno chcesz przesłać zdjęcie? Jeśli tak, wpisz OK"
   },
   "themeModes": {
     "auto": "Automatyczny",

@@ -11,7 +11,7 @@ import { LANGS } from '../locales';
 import { useStore } from '../store';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
-import { downscaleAvatar } from '../avatar';
+import { downscaleAvatar, loadPhoto } from '../avatar';
 import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
@@ -117,6 +117,10 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(email);
   const [bad, setBad] = useState(false);
+  /* A picked photo waits here, in its own shape, until the reader types the word on the confirmation
+     panel. Nothing is stored before that, and cancelling throws the pick away. */
+  const [picked, setPicked] = useState<null | { file: File; url: string; width: number; height: number }>(null);
+  const [photoOk, setPhotoOk] = useState('');
 
   const [twoFa, setTwoFa] = useStored('luxa-2fa', false);
   const [devices, setDevices] = useState(s.devices.list.map((d) => ({ ...d })));
@@ -284,10 +288,10 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                       say(af.avatarError);
                       return;
                     }
-                    downscaleAvatar(f)
-                      .then((avatar) => {
-                        setProfile({ avatar });
-                        say(s.saved);
+                    loadPhoto(f)
+                      .then((photo) => {
+                        setPicked({ file: f, ...photo });
+                        setPhotoOk('');
                       })
                       .catch(() => say(af.avatarError));
                   }}
@@ -812,6 +816,78 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 {s.cancel}
               </button>
             </div>
+          </div>
+        </div>
+      ) : null}
+
+      {picked ? (
+        <div
+          className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={af.photoConfirmTitle}
+          onKeyDown={(e) => {
+            if (e.key !== 'Escape') return;
+            URL.revokeObjectURL(picked.url);
+            setPicked(null);
+            setPhotoOk('');
+          }}
+        >
+          <div className="flex max-h-[88vh] w-full max-w-[380px] flex-col overflow-y-auto rounded-[14px] border border-gold/35 bg-surface p-4 shadow-pop">
+            <h2 className="m-0 text-base2 font-bold text-ink">{af.photoConfirmTitle}</h2>
+            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{af.photoConfirmAsk}</p>
+            <div className="mt-3 grid place-items-center rounded-[10px] border border-line bg-surface3 p-2">
+              {/* the picture keeps its own proportions: no fixed frame, no stretching */}
+              <img src={picked.url} alt="" className="max-h-[38vh] w-auto max-w-full rounded-[6px] object-contain" />
+            </div>
+            <span className="mt-1.5 block text-center text-[10px] text-ink3" dir="ltr">
+              {picked.width} × {picked.height}
+            </span>
+            <input
+              autoFocus
+              value={photoOk}
+              onChange={(e) => setPhotoOk(e.target.value)}
+              dir="ltr"
+              aria-label={af.photoConfirmHint}
+              placeholder={af.photoConfirmWord}
+              className="mt-3 h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+            />
+            <p className="m-0 mt-2 text-[10.5px] leading-[1.8] text-ink3">{af.photoConfirmHint}</p>
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                disabled={photoOk.trim().toLowerCase() !== af.photoConfirmWord}
+                onClick={() => {
+                  const { file, url } = picked;
+                  downscaleAvatar(file)
+                    .then((avatar) => {
+                      setProfile({ avatar });
+                      say(s.saved);
+                    })
+                    .catch(() => say(af.avatarError))
+                    .finally(() => {
+                      URL.revokeObjectURL(url);
+                      setPicked(null);
+                      setPhotoOk('');
+                    });
+                }}
+                className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
+              >
+                {af.photoConfirmUpload}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  URL.revokeObjectURL(picked.url);
+                  setPicked(null);
+                  setPhotoOk('');
+                }}
+                className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+              >
+                {af.photoConfirmCancel}
+              </button>
+            </div>
+            <p className="m-0 mt-2 text-[10px] leading-[1.8] text-ink3">{af.photoCancelNote}</p>
           </div>
         </div>
       ) : null}

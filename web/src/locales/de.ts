@@ -2750,7 +2750,14 @@ export const de = {
     "guardianRequired": "Das Konto kann nicht ohne Zustimmung des Erziehungsberechtigten erstellt werden.",
     "codeLength": "Der Code ist 8 bis 14 Zeichen lang. Überprüfen Sie, ob Sie alles kopiert haben.",
     "codeLengthHint": "Der Code besteht aus 8 bis 14 Buchstaben oder Ziffern; Groß- und Kleinschreibung werden gleich behandelt.",
-    "termsFirst": "Öffnen Sie zunächst die Nutzungsbedingungen, um dieses Feld zu aktivieren."
+    "termsFirst": "Öffnen Sie zunächst die Nutzungsbedingungen, um dieses Feld zu aktivieren.",
+    "photoConfirmWord": "OK",
+    "photoConfirmCancel": "Stornieren",
+    "photoConfirmUpload": "Laden Sie das Foto hoch",
+    "photoConfirmTitle": "Bestätigen Sie den Foto-Upload",
+    "photoCancelNote": "Wenn Sie den Vorgang abbrechen, kehren Sie zurück und können ein anderes Foto auswählen. Es wird nichts gespeichert.",
+    "photoConfirmAsk": "Möchten Sie das Foto wirklich hochladen? Wenn ja, geben Sie ok ein",
+    "photoConfirmHint": "Geben Sie „ok“ in das Feld ein, um die Schaltfläche „Upload“ zu aktivieren. Davor wird nichts hochgeladen."
   },
   "themeModes": {
     "turquoise": "Türkis",

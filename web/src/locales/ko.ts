@@ -2750,7 +2750,14 @@ export const ko = {
     "confirmPassword": "비밀번호 확인",
     "codeLength": "코드는 8~14자입니다. 모두 복사했는지 확인하세요.",
     "codeLengthHint": "코드는 8~14자의 문자 또는 숫자입니다. 대문자와 소문자는 동일하게 취급됩니다.",
-    "termsFirst": "이 상자를 활성화하려면 먼저 이용 약관을 여세요."
+    "termsFirst": "이 상자를 활성화하려면 먼저 이용 약관을 여세요.",
+    "photoConfirmWord": "좋아요",
+    "photoConfirmCancel": "취소",
+    "photoConfirmAsk": "사진을 업로드하시겠습니까? 그렇다면 ok를 입력하세요.",
+    "photoConfirmUpload": "사진 업로드",
+    "photoConfirmTitle": "사진 업로드 확인",
+    "photoConfirmHint": "업로드 버튼을 활성화하려면 필드에 ok를 입력하세요. 그 전에는 아무것도 업로드되지 않습니다.",
+    "photoCancelNote": "취소하면 다시 다른 사진을 선택할 수 있습니다. 아무것도 저장되지 않습니다."
   },
   "themeModes": {
     "auto": "오토매틱",
