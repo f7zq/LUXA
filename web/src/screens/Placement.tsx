@@ -81,7 +81,7 @@ export function Placement() {
                   onClick={() => choose(i)}
                   aria-pressed={picked === i}
                   className={
-                    'flex h-11 w-full items-center justify-between gap-3 rounded-[10px] border px-3 text-start ' +
+                    'flex h-11 w-full items-center justify-start gap-2.5 rounded-[10px] border px-3 text-start ' +
                     (picked === i ? 'border-gold bg-gold/10' : 'border-line bg-surface')
                   }
                 >
