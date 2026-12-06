@@ -74,7 +74,8 @@ export const hi = {
   "app": {
     "notifications": "सूचनाएं",
     "search": "लोग, गेम या विषय खोजें...",
-    "account": "आपका खाता"
+    "account": "आपका खाता",
+    "messages": "संदेशों"
   },
   "side": {
     "discoverRows": [

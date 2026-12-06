@@ -3,7 +3,8 @@ export const it = {
   "app": {
     "notifications": "Notifiche",
     "account": "Il tuo conto",
-    "search": "Cerca persone, giochi o argomenti..."
+    "search": "Cerca persone, giochi o argomenti...",
+    "messages": "Messaggi"
   },
   "nav": {
     "groups": [

@@ -7,6 +7,7 @@ export const app = {
   search: '⟦ابحث عن أشخاص أو ألعاب أو مواضيع...|ابحثي عن أشخاص أو ألعاب أو مواضيع...|البحث عن أشخاص أو ألعاب أو مواضيع...⟧',
   account: 'حسابك',
   notifications: 'الإشعارات',
+  messages: 'الرسائل',
 } as const;
 
 export const nav = {

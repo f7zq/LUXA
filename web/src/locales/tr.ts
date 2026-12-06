@@ -74,7 +74,8 @@ export const tr = {
   "app": {
     "notifications": "Bildirimler",
     "search": "Kişileri, oyunları veya konuları arayın...",
-    "account": "Hesabınız"
+    "account": "Hesabınız",
+    "messages": "Mesajlar"
   },
   "side": {
     "learningKicker": "SONRAKİ ÖĞRENME ADIMINIZ",

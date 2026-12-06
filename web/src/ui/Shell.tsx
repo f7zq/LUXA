@@ -74,8 +74,8 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div
         className={
-          'mx-auto flex h-topbar items-center gap-2 px-4 lg:h-[68px] lg:px-6 ' +
-          (wide ? 'lg:max-w-[1440px]' : 'lg:max-w-shell')
+          'mx-auto flex h-topbar items-center gap-2 px-4 lg:h-[68px] lg:max-w-none lg:px-6 ' +
+          (wide ? 'xl:px-10' : 'xl:px-8')
         }
       >
       <div className="flex-none">
@@ -95,6 +95,15 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
           <>
             <Link to="/profile" aria-label={t.app.account} className="order-2 flex-none lg:order-3">
               <UserAvatar className="h-9 w-9 rounded-full" />
+            </Link>
+            {/* Private messages sit beside the account so they are one tap away from any screen. The phone
+                bar already carries الرسائل in its tabs, so this one only draws from lg up and never doubles it. */}
+            <Link
+              to="/messages"
+              aria-label={t.app.messages}
+              className="order-2 hidden h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:order-2 lg:grid"
+            >
+              <Icon name="message" size={17} />
             </Link>
             <Link
               to="/notifications"
@@ -128,7 +137,7 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
         <Link
           to="/search"
           aria-label={t.app.search}
-          className="order-1 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:order-2 lg:mx-auto lg:flex lg:h-9 lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
+          className="order-1 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:order-1 lg:mx-auto lg:flex lg:h-9 lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
         >
           <Icon name="search" size={17} />
           <span className="hidden truncate lg:inline">{t.app.search}</span>
@@ -366,14 +375,12 @@ export function Shell({
       <div
         className={
           'mx-auto lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
-          /* The two side columns hold a range and the middle takes whatever is left, so the three read as one
-             block: the gutters between them stay equal at every width and no empty band is left at either edge.
-             A fixed middle was what left the learning column stranded far from the feed on a wide screen. */
+          /* The three columns fill the window instead of sitting in a capped box: the two sides keep the width the
+             mockups gave them and the middle takes whatever is left, so a wide screen grows the feed rather than
+             leaving an empty band at either edge. Only the page's own padding stays at the sides. */
           (bare
             ? 'block'
-            : wide
-              ? 'lg:max-w-[1440px] lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)]'
-              : 'lg:max-w-shell lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)]')
+            : 'lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)] ' + (wide ? 'xl:px-10' : 'xl:px-8'))
         }
       >
         {bare ? null : <SideNav path={p} />}

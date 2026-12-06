@@ -74,7 +74,8 @@ export const zh = {
   "app": {
     "notifications": "通知",
     "account": "您的帐户",
-    "search": "搜索人物、游戏或主题..."
+    "search": "搜索人物、游戏或主题...",
+    "messages": "留言"
   },
   "side": {
     "learningCta": "打开你的道路",

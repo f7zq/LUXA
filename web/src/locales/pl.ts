@@ -74,7 +74,8 @@ export const pl = {
   "app": {
     "notifications": "Powiadomienia",
     "account": "Twoje konto",
-    "search": "Szukaj osób, gier lub tematów..."
+    "search": "Szukaj osób, gier lub tematów...",
+    "messages": "Wiadomości"
   },
   "side": {
     "discoverRows": [

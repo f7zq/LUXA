@@ -3,7 +3,8 @@ export const fa = {
   "app": {
     "account": "حساب شما",
     "notifications": "اطلاعیه ها",
-    "search": "جستجوی افراد، بازی ها یا موضوعات..."
+    "search": "جستجوی افراد، بازی ها یا موضوعات...",
+    "messages": "پیام ها"
   },
   "nav": {
     "groups": [

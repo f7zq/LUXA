@@ -3,7 +3,8 @@ export const ko = {
   "app": {
     "notifications": "알림",
     "account": "귀하의 계정",
-    "search": "사람, 게임, 주제 검색..."
+    "search": "사람, 게임, 주제 검색...",
+    "messages": "메시지"
   },
   "nav": {
     "groups": [

@@ -3,7 +3,8 @@ export const uk = {
   "app": {
     "notifications": "Сповіщення",
     "search": "Шукайте людей, ігри чи теми...",
-    "account": "Ваш рахунок"
+    "account": "Ваш рахунок",
+    "messages": "Повідомлення"
   },
   "nav": {
     "groups": [

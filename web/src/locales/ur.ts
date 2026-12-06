@@ -74,7 +74,8 @@ export const ur = {
   "app": {
     "account": "آپ کا اکاؤنٹ",
     "notifications": "اطلاعات",
-    "search": "لوگوں، گیمز یا موضوعات کو تلاش کریں..."
+    "search": "لوگوں، گیمز یا موضوعات کو تلاش کریں...",
+    "messages": "پیغامات"
   },
   "side": {
     "discoverRows": [

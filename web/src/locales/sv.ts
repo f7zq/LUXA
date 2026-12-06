@@ -74,7 +74,8 @@ export const sv = {
   "app": {
     "notifications": "Aviseringar",
     "account": "Ditt konto",
-    "search": "Sök efter personer, spel eller ämnen..."
+    "search": "Sök efter personer, spel eller ämnen...",
+    "messages": "Meddelanden"
   },
   "side": {
     "learningTitle": "Din inlärningsväg",

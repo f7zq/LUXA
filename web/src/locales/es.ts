@@ -74,7 +74,8 @@ export const es = {
   "app": {
     "notifications": "Notificaciones",
     "account": "tu cuenta",
-    "search": "Buscar personas, juegos o temas..."
+    "search": "Buscar personas, juegos o temas...",
+    "messages": "Mensajes"
   },
   "side": {
     "learningKicker": "TU PRÓXIMO PASO DE APRENDIZAJE",

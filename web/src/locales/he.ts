@@ -74,7 +74,8 @@ export const he = {
   "app": {
     "notifications": "התראות",
     "search": "חפש אנשים, משחקים או נושאים...",
-    "account": "החשבון שלך"
+    "account": "החשבון שלך",
+    "messages": "הודעות"
   },
   "side": {
     "discoverRows": [

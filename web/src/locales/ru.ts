@@ -74,7 +74,8 @@ export const ru = {
   "app": {
     "account": "Ваш аккаунт",
     "notifications": "Уведомления",
-    "search": "Поиск людей, игр или тем..."
+    "search": "Поиск людей, игр или тем...",
+    "messages": "Сообщения"
   },
   "side": {
     "learningKicker": "ВАШ СЛЕДУЮЩИЙ ШАГ ОБУЧЕНИЯ",

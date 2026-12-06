@@ -74,7 +74,8 @@ export const nl = {
   "app": {
     "notifications": "Meldingen",
     "account": "Uw rekening",
-    "search": "Zoek mensen, games of onderwerpen..."
+    "search": "Zoek mensen, games of onderwerpen...",
+    "messages": "Berichten"
   },
   "side": {
     "learningTitle": "Jouw leertraject",

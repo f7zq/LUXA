@@ -74,7 +74,8 @@ export const id = {
   "app": {
     "notifications": "Pemberitahuan",
     "search": "Cari orang, permainan, atau topik...",
-    "account": "Akun Anda"
+    "account": "Akun Anda",
+    "messages": "Pesan"
   },
   "side": {
     "discoverRows": [

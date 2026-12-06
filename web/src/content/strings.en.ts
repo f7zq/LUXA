@@ -114,6 +114,7 @@ export const en: Dict = {
     search: 'Search people, games or topics...',
     account: 'Your account',
     notifications: 'Notifications',
+    messages: 'Messages',
   },
   nav: {
     groups: [
