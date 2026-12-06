@@ -1200,3 +1200,19 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - No frontend/backend source, tests, migrations, content JSON, seed files, dependencies, RLS/Storage policies, secrets, deployment configuration, or production data were changed. This handoff update only records the confirmed CI findings and latest mockup revision.
 
 | 2026-12-06 | ChatGPT | work/luxa-social-experience | pending | Recorded run 47591735118: 34/85 backend test files pass; 50 fail due missing f10 seed in PGlite bootstrap before migration 158; t025 has one time-dependent assertion failure; frontend still has 10 lint errors; SQL static scan passes. Updated mockup batch of 29 existing images noted. |
+
+
+### Phase 0 — latest complete CI run 47593245041 — 2026-12-06 (read-only)
+- Verified the branch head remained `3c9c79764043cc1fb3820046f494aa7b9f88eee7` throughout the run; no newer branch commit was present when the result was collected.
+- Workflow run `47593245041` completed with overall **failure**:
+  - Backend migration test suite: **failure**.
+  - Frontend checks: **failure**.
+  - Static SQL security scan: **success**.
+- Backend log confirms **34/85 test files passed**. The failure split is unchanged from the prior completed run:
+  1. `t025_medals.mjs`: **33/34 assertions passed**; the only failure is the time-of-day-sensitive assertion that a member who never studied late should not receive the night-owl badge. This is a test-fixture/time-dependence issue; do not alter production badge logic to satisfy it.
+  2. **50 test files** from `t031` onward abort while applying migration 158 because `app.learn_path` lacks prerequisite row `f10` (`learn_path_requires_fkey`). This reproduces the already confirmed missing base-content seed in the PGlite harness. It is not evidence of a production seed failure and must not be fixed by weakening the FK or migration.
+- Frontend log confirms the architecture, translation, and UI-contract checks all pass. ESLint then fails with **10 errors / 0 warnings**: state updates in effects in Curriculum, Layout, Feed, and Profile; inline-style/CSP violations in ResourceControl and RobotDock; and render-time ref reads in RobotDock. The fail-fast script therefore does not reach TypeScript or the Vite production build. Dependency installation also reports **4 moderate npm audit findings**; package-level details were not inspected, and no automated dependency fix was applied.
+- Static SQL scan passed, with the previously documented narrow scope only (balanced SQL dollar-quote tags and `search_path=''` checks for parsed SECURITY DEFINER functions). It is not a runtime authorization or RLS/Storage security clearance.
+- Phase 0 remains **open**. No frontend/backend application code, tests, dependencies, SQL migrations, RLS/Storage policies, secrets, deployment configuration, or production data were changed. This is a documentation-only CI result update.
+ 
+| 2026-12-06 | ChatGPT | work/luxa-social-experience | pending | Recorded completed run 47593245041: backend 34/85 pass with 50 migration-158 seed-fixture aborts plus the t025 time-dependent assertion; frontend architecture/translations/UI contracts pass but ESLint has 10 errors; static SQL scan passes; TypeScript/Vite build remains unexecuted. Read-only audit. |
