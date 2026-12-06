@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../ui/AuthLayout';
 import { useI18n } from '../i18n';
 import { readConsent } from '../consent';
@@ -16,6 +16,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function Register() {
   const { t: dict, lang } = useI18n();
   const t = dict.auth.register;
+  const navigate = useNavigate();
   const fieldAlign = lang === 'ar' ? 'text-end' : 'text-start';
   const [draft] = useState(readRegisterDraft);
   const [username, setUsername] = useState(draft.username ?? 'mostafa_eg');
@@ -38,7 +39,11 @@ export function Register() {
     if (!EMAIL.test(email.trim())) next.email = dict.auth.login.errEmail;
     if (!password.trim()) next.password = dict.auth.login.errPassword;
     setErr(next);
-    setNotice(Object.keys(next).length ? '' : dict.auth.login.notice);
+    if (Object.keys(next).length) {
+      setNotice('');
+      return;
+    }
+    navigate('/verify');
   };
 
   return (

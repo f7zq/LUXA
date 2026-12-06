@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../ui/AuthLayout';
 import { useI18n } from '../i18n';
 
@@ -25,6 +25,7 @@ function GoogleMark() {
 export function Login() {
   const { t: dict, lang } = useI18n();
   const t = dict.auth.login;
+  const navigate = useNavigate();
   const fieldAlign = lang === 'ar' ? 'text-end' : 'text-start';
   const [email, setEmail] = useState('mostafa@example.com');
   const [password, setPassword] = useState('luxa-preview');
@@ -39,7 +40,11 @@ export function Login() {
     if (!EMAIL.test(email.trim())) next.email = t.errEmail;
     if (!password.trim()) next.password = t.errPassword;
     setErr(next);
-    setNotice(Object.keys(next).length ? '' : t.notice);
+    if (Object.keys(next).length) {
+      setNotice('');
+      return;
+    }
+    navigate('/');
   };
 
   return (

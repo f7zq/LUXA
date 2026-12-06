@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../ui/AuthLayout';
 import { AuthBadge, EnvelopeIcon } from '../ui/AuthBits';
 import { useI18n } from '../i18n';
@@ -11,6 +11,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function Reset() {
   const { t: dict, lang } = useI18n();
   const t = dict.auth.reset;
+  const navigate = useNavigate();
   const fieldAlign = lang === 'ar' ? 'text-end' : 'text-start';
   const [email, setEmail] = useState('');
   const [err, setErr] = useState('');
@@ -25,6 +26,7 @@ export function Reset() {
     }
     setErr('');
     setSent(true);
+    navigate('/reset/new');
   };
 
   return (
