@@ -28,6 +28,7 @@ import { Sessions } from './screens/Sessions';
 import { Security } from './screens/Security';
 import { YourData } from './screens/YourData';
 import { Subscription } from './screens/Subscription';
+import { SubscriptionDone } from './screens/SubscriptionDone';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -72,6 +73,7 @@ const BUILT: Record<string, ComponentType> = {
   '/security': Security,
   '/your-data': YourData,
   '/subscription': Subscription,
+  '/subscription/done': SubscriptionDone,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,

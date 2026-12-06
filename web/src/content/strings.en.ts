@@ -2230,4 +2230,18 @@ export const en: Dict = {
       needProof: 'Attach the transfer image or type the transaction number first.',
       footnote: 'The request is checked and settled by hand, and activation happens within 24 hours.',
     },
+    subscriptionDone: {
+      title: 'Your request arrived',
+      sub: 'Reviewed by hand. Activation follows once the transfer is confirmed.',
+      orderNoLabel: 'Your request number: keep it, it follows your status',
+      planLabel: 'Plan',
+      amountLabel: 'Amount',
+      statusLabel: 'Status',
+      statusValue: 'Under review',
+      note: 'The platform team reviews it: activation happens after the transfer is confirmed, usually within hours and within 24 hours at most.',
+      moreTitle: 'Need more?',
+      moreBody: 'You will get a message when it is activated. You can come back to "My requests" from your account at any time and check the status with this number.',
+      openOrders: 'Open "My requests"',
+      home: 'Back to home',
+    },
 };
