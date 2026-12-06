@@ -2301,5 +2301,40 @@ export const sv = {
     "prompt": "Välj rätt ord",
     "easier": "Välj en nivå ett steg lättare",
     "easierToast": "Börjar från en lättare nivå"
+  },
+  "levelTest": {
+    "level": "Nivå",
+    "done": "Komplett",
+    "unit": "Enhet",
+    "questions": "Frågor",
+    "minutes": "Varaktighet",
+    "ctaBody": "Du har avslutat varje enhet på denna nivå. Klara provet för att flytta till {to}.",
+    "startToast": "Nivåprovet har börjat",
+    "lockedToast": "Enhet 6 öppnar sig från inlärningsvägen",
+    "title": "Nivåprov",
+    "questionValue": "{n} frågor",
+    "kicker": "NIVÅ EXAM",
+    "pickUnit": "Välj enheten",
+    "start": "Starta nivåprovet",
+    "minuteValue": "{n} minuter",
+    "pass": "Godkänt märke",
+    "details": "Tentamens detaljer",
+    "ctaTitle": "Nivåprov"
+  },
+  "daily": {
+    "next": "Nästa",
+    "question": "Fråga",
+    "of": "av",
+    "subtitle": "Du behöver minst 80 % för att klara idag. Om du inte blir godkänd kan du göra om provet.",
+    "doneToast": "Dagens bedömning är klar",
+    "note": "Du kan höra meningen mer än en gång innan du väljer.",
+    "prompt": "Slutför meningen",
+    "title": "Daglig bedömning",
+    "listen": "Hör meningen",
+    "kicker": "DAGLIG BEDÖMNING",
+    "passChip": "80% att klara",
+    "pickFirst": "Välj ett svar först",
+    "toPass": "Att passera",
+    "tries": "Försök"
   }
 };

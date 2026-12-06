@@ -2301,5 +2301,40 @@ export const id = {
     "progress": "{n} / 15",
     "easier": "Pilih level satu langkah lebih mudah",
     "easierToast": "Dimulai dari level yang lebih mudah"
+  },
+  "levelTest": {
+    "unit": "Satuan",
+    "done": "Menyelesaikan",
+    "level": "Tingkat",
+    "minutes": "Lamanya",
+    "questions": "Pertanyaan",
+    "lockedToast": "Unit 6 dibuka dari jalur pembelajaran",
+    "ctaBody": "Anda telah menyelesaikan setiap unit pada level ini. Lulus ujian untuk pindah ke {to}.",
+    "startToast": "Ujian tingkat telah dimulai",
+    "pass": "Tanda lulus",
+    "ctaTitle": "Ujian tingkat",
+    "title": "Ujian tingkat",
+    "start": "Mulai ujian level",
+    "questionValue": "{n} pertanyaan",
+    "details": "Detail ujian",
+    "pickUnit": "Pilih unitnya",
+    "minuteValue": "{n} menit",
+    "kicker": "UJIAN TINGKAT"
+  },
+  "daily": {
+    "next": "Berikutnya",
+    "question": "Pertanyaan",
+    "of": "dari",
+    "note": "Anda dapat mendengar kalimat tersebut lebih dari sekali sebelum Anda memilih.",
+    "pickFirst": "Pilih jawaban terlebih dahulu",
+    "toPass": "Untuk lulus",
+    "prompt": "Lengkapi kalimatnya",
+    "title": "Penilaian harian",
+    "passChip": "80% untuk lulus",
+    "kicker": "PENILAIAN HARIAN",
+    "listen": "Dengarkan kalimatnya",
+    "tries": "Upaya",
+    "doneToast": "Penilaian hari ini selesai",
+    "subtitle": "Anda memerlukan setidaknya 80% untuk lulus hari ini. Jika tidak lulus, Anda dapat mengikuti tes kembali."
   }
 };

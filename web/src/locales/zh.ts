@@ -2301,5 +2301,40 @@ export const zh = {
     "prompt": "选择正确的词",
     "easier": "更轻松地选择级别",
     "easierToast": "从更简单的水平开始"
+  },
+  "levelTest": {
+    "level": "等级",
+    "details": "考试详情",
+    "unit": "单元",
+    "done": "完全的",
+    "questions": "问题",
+    "minutes": "期间",
+    "ctaBody": "您已完成该级别的每个单元。通过考试即可移至{to}。",
+    "startToast": "等级考试开始了",
+    "lockedToast": "第 6 单元从学习路径开始",
+    "title": "等级考试",
+    "start": "开始等级考试",
+    "minuteValue": "{n} 分钟",
+    "ctaTitle": "等级考试",
+    "questionValue": "{n} 个问题",
+    "kicker": "水平考试",
+    "pickUnit": "选择单位",
+    "pass": "通过标志"
+  },
+  "daily": {
+    "subtitle": "今天你至少需要 80% 才能通过。如果没有通过，您可以重新参加考试。",
+    "prompt": "完成句子",
+    "title": "每日评估",
+    "question": "问题",
+    "next": "下一个",
+    "of": "的",
+    "note": "在选择之前，您可以多次听到该句子。",
+    "passChip": "80%通过",
+    "kicker": "每日评估",
+    "listen": "听到这句话",
+    "toPass": "通过",
+    "pickFirst": "首先选择一个答案",
+    "tries": "尝试",
+    "doneToast": "今天的测评结束了"
   }
 };

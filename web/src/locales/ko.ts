@@ -2301,5 +2301,40 @@ export const ko = {
     "kicker": "배치 테스트",
     "title": "배치고사",
     "doneToast": "테스트가 끝났습니다"
+  },
+  "levelTest": {
+    "done": "완벽한",
+    "level": "수준",
+    "unit": "단위",
+    "minutes": "지속",
+    "questions": "질문",
+    "ctaBody": "이 수준의 모든 단원을 완료했습니다. 시험에 합격하여 {to}로 이동하세요.",
+    "startToast": "레벨테스트가 시작되었습니다",
+    "lockedToast": "단원 6은 학습 경로에서 열립니다.",
+    "kicker": "레벨 시험",
+    "questionValue": "{n}개의 질문",
+    "pass": "합격 표시",
+    "details": "시험 세부정보",
+    "start": "레벨 시험 시작",
+    "minuteValue": "{n}분",
+    "ctaTitle": "레벨 시험",
+    "pickUnit": "단위를 선택하세요",
+    "title": "레벨 시험"
+  },
+  "daily": {
+    "next": "다음",
+    "question": "질문",
+    "of": "~의",
+    "doneToast": "오늘의 평가는 끝났습니다",
+    "subtitle": "오늘 통과하려면 최소 80%가 필요합니다. 통과하지 못한 경우, 시험에 다시 응시할 수 있습니다.",
+    "title": "일일 평가",
+    "passChip": "80% 합격",
+    "kicker": "일일 평가",
+    "prompt": "문장을 완성하세요",
+    "pickFirst": "먼저 답변을 선택하세요.",
+    "listen": "문장을 들어보세요",
+    "tries": "시도",
+    "toPass": "통과하려면",
+    "note": "선택하기 전에 문장을 두 번 이상 들을 수 있습니다."
   }
 };

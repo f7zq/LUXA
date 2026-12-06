@@ -2301,5 +2301,40 @@ export const it = {
     "progress": "{n}/15",
     "doneToast": "La prova è terminata",
     "title": "Prova di posizionamento"
+  },
+  "levelTest": {
+    "level": "Livello",
+    "done": "Completare",
+    "questions": "Domande",
+    "minutes": "Durata",
+    "unit": "Unità",
+    "start": "Inizia l'esame di livello",
+    "pass": "Voto minimo",
+    "details": "Dettagli dell'esame",
+    "title": "Esame di livello",
+    "pickUnit": "Scegli l'unità",
+    "questionValue": "{n} domande",
+    "minuteValue": "{n} minuti",
+    "kicker": "ESAME DI LIVELLO",
+    "ctaTitle": "Esame di livello",
+    "startToast": "L'esame di livello è iniziato",
+    "ctaBody": "Hai completato ogni unità di questo livello. Supera l'esame per trasferirti a {to}.",
+    "lockedToast": "L'Unità 6 si apre dal percorso di apprendimento"
+  },
+  "daily": {
+    "next": "Prossimo",
+    "question": "Domanda",
+    "of": "Di",
+    "listen": "Ascolta la frase",
+    "passChip": "80% per passare",
+    "kicker": "VALUTAZIONE GIORNALIERA",
+    "tries": "Tentativi",
+    "toPass": "Passare",
+    "prompt": "Completa la frase",
+    "title": "Valutazione quotidiana",
+    "pickFirst": "Scegli prima una risposta",
+    "doneToast": "La valutazione di oggi è terminata",
+    "subtitle": "Per passare oggi è necessario almeno l'80%. Se non lo superi puoi ripetere il test.",
+    "note": "Puoi ascoltare la frase più di una volta prima di scegliere."
   }
 };

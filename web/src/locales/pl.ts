@@ -2301,5 +2301,40 @@ export const pl = {
     "easier": "Wybierz poziom o jeden krok łatwiejszy",
     "progress": "{rzecz.} / 15",
     "easierToast": "Zaczynając od łatwiejszego poziomu"
+  },
+  "levelTest": {
+    "done": "Kompletny",
+    "level": "Poziom",
+    "unit": "Jednostka",
+    "questions": "Pytania",
+    "minutes": "Czas trwania",
+    "title": "Egzamin na poziomie",
+    "pass": "Znak przejścia",
+    "pickUnit": "Wybierz jednostkę",
+    "minuteValue": "{n} minut",
+    "kicker": "EGZAMIN POZIOMU",
+    "questionValue": "{n} pytań",
+    "ctaTitle": "Egzamin na poziomie",
+    "details": "Szczegóły egzaminu",
+    "start": "Rozpocznij egzamin poziomowy",
+    "lockedToast": "Jednostka 6 otwiera się ze ścieżki edukacyjnej",
+    "ctaBody": "Ukończyłeś każdą jednostkę na tym poziomie. Zdaj egzamin, aby przejść do {to}.",
+    "startToast": "Rozpoczął się egzamin poziomujący"
+  },
+  "daily": {
+    "next": "Następny",
+    "question": "Pytanie",
+    "of": "z",
+    "tries": "Próbowanie",
+    "doneToast": "Dzisiejsza ocena dobiegła końca",
+    "subtitle": "Aby dzisiaj zdać, musisz uzyskać co najmniej 80%. Jeśli nie zdasz, możesz przystąpić do egzaminu ponownie.",
+    "note": "Możesz usłyszeć zdanie więcej niż raz, zanim dokonasz wyboru.",
+    "listen": "Posłuchaj zdania",
+    "kicker": "CODZIENNA OCENA",
+    "pickFirst": "Najpierw wybierz odpowiedź",
+    "title": "Codzienna ocena",
+    "prompt": "Dokończ zdanie",
+    "toPass": "Aby przejść",
+    "passChip": "80% do zaliczenia"
   }
 };

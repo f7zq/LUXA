@@ -2301,5 +2301,40 @@ export const fr = {
     "doneToast": "L'essai est terminé",
     "easier": "Choisissez un niveau un peu plus facilement",
     "easierToast": "Partir d'un niveau plus facile"
+  },
+  "levelTest": {
+    "level": "Niveau",
+    "done": "Complet",
+    "unit": "Unité",
+    "minutes": "Durée",
+    "questions": "Questions",
+    "startToast": "L'examen de niveau a commencé",
+    "lockedToast": "L'unité 6 s'ouvre à partir du parcours d'apprentissage",
+    "ctaBody": "Vous avez terminé chaque unité à ce niveau. Réussissez l'examen pour déménager à {to}.",
+    "questionValue": "{n} questions",
+    "title": "Examen de niveau",
+    "start": "Commencer l'examen de niveau",
+    "pass": "Note de passage",
+    "pickUnit": "Choisissez l'unité",
+    "minuteValue": "{n} minutes",
+    "ctaTitle": "Examen de niveau",
+    "kicker": "EXAMEN DE NIVEAU",
+    "details": "Détails de l'examen"
+  },
+  "daily": {
+    "title": "Évaluation quotidienne",
+    "kicker": "ÉVALUATION QUOTIDIENNE",
+    "next": "Suivant",
+    "question": "Question",
+    "of": "de",
+    "tries": "Tentatives",
+    "note": "Vous pouvez entendre la phrase plusieurs fois avant de choisir.",
+    "subtitle": "Il vous faut au moins 80 % pour réussir aujourd'hui. Si vous ne réussissez pas, vous pouvez repasser le test.",
+    "doneToast": "L'évaluation d'aujourd'hui est terminée",
+    "prompt": "Complétez la phrase",
+    "listen": "Écoutez la phrase",
+    "toPass": "Passer",
+    "passChip": "80% pour réussir",
+    "pickFirst": "Choisissez d'abord une réponse"
   }
 };

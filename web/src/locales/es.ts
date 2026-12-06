@@ -2301,5 +2301,40 @@ export const es = {
     "roundChip": "Ronda 3",
     "easierToast": "Empezando desde un nivel más fácil",
     "easier": "Elige un nivel un paso más fácil"
+  },
+  "levelTest": {
+    "unit": "Unidad",
+    "level": "Nivel",
+    "done": "Completo",
+    "questions": "Preguntas",
+    "minutes": "Duración",
+    "minuteValue": "{n} minutos",
+    "title": "examen de nivel",
+    "pass": "Marca de aprobado",
+    "ctaTitle": "examen de nivel",
+    "start": "Iniciar el examen de nivel",
+    "kicker": "EXAMEN DE NIVEL",
+    "details": "Detalles del examen",
+    "pickUnit": "Elige la unidad",
+    "questionValue": "{n} preguntas",
+    "startToast": "El examen de nivel ha comenzado.",
+    "lockedToast": "La unidad 6 se abre desde el camino del aprendizaje.",
+    "ctaBody": "Has terminado todas las unidades en este nivel. Aprobar el examen para pasar a {to}."
+  },
+  "daily": {
+    "tries": "Intentos",
+    "question": "Pregunta",
+    "next": "Próximo",
+    "of": "de",
+    "pickFirst": "Elige una respuesta primero",
+    "prompt": "Completa la frase",
+    "passChip": "80% para aprobar",
+    "listen": "escucha la frase",
+    "kicker": "EVALUACIÓN DIARIA",
+    "toPass": "pasar",
+    "title": "Evaluación diaria",
+    "note": "Puedes escuchar la frase más de una vez antes de elegir.",
+    "doneToast": "La evaluación de hoy ha terminado.",
+    "subtitle": "Necesitas al menos el 80% para aprobar hoy. Si no lo apruebas, puedes volver a realizar el examen."
   }
 };

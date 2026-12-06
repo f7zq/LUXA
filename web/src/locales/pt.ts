@@ -2301,5 +2301,40 @@ export const pt = {
     "progress": "{n} / 15",
     "roundChip": "Rodada 3",
     "title": "Teste de nivelamento"
+  },
+  "levelTest": {
+    "level": "Nível",
+    "done": "Completo",
+    "unit": "Unidade",
+    "minutes": "Duração",
+    "questions": "Questões",
+    "title": "Exame de nível",
+    "pass": "Marca de aprovação",
+    "details": "Detalhes do exame",
+    "minuteValue": "{n} minutos",
+    "start": "Comece o exame de nível",
+    "pickUnit": "Escolha a unidade",
+    "ctaTitle": "Exame de nível",
+    "questionValue": "{n} perguntas",
+    "kicker": "EXAME DE NÍVEL",
+    "lockedToast": "A unidade 6 abre no caminho de aprendizagem",
+    "startToast": "O exame de nível começou",
+    "ctaBody": "Você concluiu todas as unidades neste nível. Passe no exame para passar para {to}."
+  },
+  "daily": {
+    "next": "Próximo",
+    "question": "Pergunta",
+    "of": "de",
+    "note": "Você pode ouvir a frase mais de uma vez antes de escolher.",
+    "subtitle": "Você precisa de pelo menos 80% para passar hoje. Se você não passar, poderá refazer o teste.",
+    "doneToast": "A avaliação de hoje terminou",
+    "listen": "Ouça a frase",
+    "kicker": "AVALIAÇÃO DIÁRIA",
+    "prompt": "Complete a frase",
+    "passChip": "80% para passar",
+    "title": "Avaliação diária",
+    "tries": "Tentativas",
+    "pickFirst": "Escolha uma resposta primeiro",
+    "toPass": "Para passar"
   }
 };

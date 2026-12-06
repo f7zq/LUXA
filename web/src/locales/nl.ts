@@ -2301,5 +2301,40 @@ export const nl = {
     "progress": "{n} / 15",
     "doneToast": "De test is voltooid",
     "kicker": "PLAATSING TEST"
+  },
+  "levelTest": {
+    "unit": "Eenheid",
+    "done": "Compleet",
+    "level": "Niveau",
+    "minutes": "Duur",
+    "questions": "Vragen",
+    "lockedToast": "Unit 6 opent vanuit het leertraject",
+    "startToast": "Het niveau-examen is begonnen",
+    "ctaBody": "Je hebt elke eenheid op dit niveau voltooid. Slaag voor het examen om naar {to} te verhuizen.",
+    "minuteValue": "{n} minuten",
+    "ctaTitle": "Niveau examen",
+    "title": "Niveau examen",
+    "start": "Start het niveau-examen",
+    "details": "Examendetails",
+    "pass": "Geslaagd",
+    "questionValue": "{n} vragen",
+    "pickUnit": "Kies de eenheid",
+    "kicker": "NIVEAU EXAMEN"
+  },
+  "daily": {
+    "next": "Volgende",
+    "question": "Vraag",
+    "of": "van",
+    "note": "Je kunt de zin meerdere keren horen voordat je kiest.",
+    "subtitle": "Je hebt minimaal 80% nodig om vandaag te slagen. Als u niet slaagt, kunt u de toets opnieuw maken.",
+    "doneToast": "De evaluatie van vandaag is afgerond",
+    "kicker": "DAGELIJKSE BEOORDELING",
+    "pickFirst": "Kies eerst een antwoord",
+    "tries": "Pogingen",
+    "toPass": "Om te slagen",
+    "prompt": "Maak de zin af",
+    "listen": "Luister naar de zin",
+    "passChip": "80% om te slagen",
+    "title": "Dagelijkse beoordeling"
   }
 };

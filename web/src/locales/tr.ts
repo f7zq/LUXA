@@ -2301,5 +2301,40 @@ export const tr = {
     "roundChip": "3. Tur",
     "prompt": "Doğru kelimeyi seç",
     "title": "Yerleştirme testi"
+  },
+  "levelTest": {
+    "level": "Seviye",
+    "unit": "Birim",
+    "done": "Tamamlamak",
+    "minutes": "Süre",
+    "questions": "Sorular",
+    "minuteValue": "{n} dakika",
+    "pickUnit": "Birimi seç",
+    "pass": "Geçiş notu",
+    "details": "Sınav ayrıntıları",
+    "ctaTitle": "Seviye sınavı",
+    "title": "Seviye sınavı",
+    "kicker": "SEVİYE SINAVI",
+    "start": "Seviye sınavına başlayın",
+    "questionValue": "{n} soru",
+    "lockedToast": "Ünite 6 öğrenme yolundan açılıyor",
+    "ctaBody": "Bu seviyedeki her üniteyi bitirdiniz. {to} konumuna geçmek için sınavı geçin.",
+    "startToast": "Seviye sınavı başladı"
+  },
+  "daily": {
+    "next": "Sonraki",
+    "question": "Soru",
+    "doneToast": "Bugünkü değerlendirme bitti",
+    "subtitle": "Bugün geçmek için en az %80'e ihtiyacınız var. Geçemezseniz sınava tekrar girebilirsiniz.",
+    "of": "ile ilgili",
+    "toPass": "Geçmek",
+    "pickFirst": "Önce bir cevap seçin",
+    "title": "Günlük değerlendirme",
+    "prompt": "Cümleyi tamamla",
+    "passChip": "%80'i geçecek",
+    "listen": "Cümleyi duy",
+    "kicker": "GÜNLÜK DEĞERLENDİRME",
+    "tries": "denemeler",
+    "note": "Seçim yapmadan önce cümleyi birden fazla duyabilirsiniz."
   }
 };

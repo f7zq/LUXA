@@ -2301,5 +2301,40 @@ export const ja = {
     "progress": "{n} / 15",
     "easierToast": "より簡単なレベルから始める",
     "easier": "レベルを一段階簡単に選択できます"
+  },
+  "levelTest": {
+    "level": "レベル",
+    "done": "完了",
+    "unit": "ユニット",
+    "questions": "質問",
+    "minutes": "間隔",
+    "minuteValue": "{n}分",
+    "details": "試験の詳細",
+    "ctaTitle": "レベル試験",
+    "pickUnit": "ユニットを選択してください",
+    "start": "レベル試験を開始します",
+    "kicker": "レベル試験",
+    "lockedToast": "ユニット 6 は学習パスから始まります",
+    "ctaBody": "このレベルのすべての単元を完了しました。試験に合格して {to} に進みます。",
+    "questionValue": "{n} 個の質問",
+    "title": "レベル試験",
+    "pass": "合格点",
+    "startToast": "レベル試験が始まりました"
+  },
+  "daily": {
+    "tries": "試み",
+    "question": "質問",
+    "next": "次",
+    "of": "の",
+    "note": "選択する前に、文を複数回聞くことができます。",
+    "subtitle": "今日合格するには少なくとも 80% が必要です。不合格の場合は、再試験を受けることができます。",
+    "doneToast": "本日の評価は終了しました",
+    "title": "日々の評価",
+    "prompt": "文を完成させてください",
+    "pickFirst": "最初に答えを選んでください",
+    "passChip": "80% で合格",
+    "listen": "文を聞いてください",
+    "toPass": "合格するには",
+    "kicker": "毎日の評価"
   }
 };

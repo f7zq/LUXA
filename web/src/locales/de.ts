@@ -2301,5 +2301,40 @@ export const de = {
     "subtitle": "Stellen Sie zunächst Ihr Level ein",
     "prompt": "Wählen Sie das richtige Wort",
     "doneToast": "Der Test ist beendet"
+  },
+  "levelTest": {
+    "done": "Vollständig",
+    "level": "Ebene",
+    "unit": "Einheit",
+    "minutes": "Dauer",
+    "startToast": "Die Einstufungsprüfung hat begonnen",
+    "ctaBody": "Sie haben jede Einheit auf dieser Ebene abgeschlossen. Bestehen Sie die Prüfung, um nach {to} zu wechseln.",
+    "lockedToast": "Einheit 6 wird vom Lernpfad aus geöffnet",
+    "kicker": "NIVEAUPRÜFUNG",
+    "pass": "Bestehensnote",
+    "start": "Starten Sie die Levelprüfung",
+    "questions": "Fragen",
+    "questionValue": "{n} Fragen",
+    "pickUnit": "Wählen Sie die Einheit aus",
+    "title": "Level-Prüfung",
+    "ctaTitle": "Level-Prüfung",
+    "details": "Prüfungsdetails",
+    "minuteValue": "{n} Minuten"
+  },
+  "daily": {
+    "next": "Nächste",
+    "question": "Frage",
+    "tries": "Versuche",
+    "of": "von",
+    "note": "Sie können den Satz mehrmals hören, bevor Sie ihn auswählen.",
+    "toPass": "Passen",
+    "listen": "Hören Sie den Satz",
+    "passChip": "80 % zum Bestehen",
+    "title": "Tägliche Beurteilung",
+    "kicker": "TÄGLICHE BEWERTUNG",
+    "pickFirst": "Wählen Sie zuerst eine Antwort",
+    "prompt": "Vervollständigen Sie den Satz",
+    "subtitle": "Um heute zu bestehen, benötigen Sie mindestens 80 %. Wenn Sie die Prüfung nicht bestehen, können Sie die Prüfung wiederholen.",
+    "doneToast": "Die heutige Bewertung ist abgeschlossen"
   }
 };
