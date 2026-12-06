@@ -332,4 +332,36 @@ export const en: Dict = {
     },
   },
 
+  landing: {
+    nav: { login: 'Sign in', signIn: 'Sign in', start: 'Start for free' },
+    hero: {
+      eyebrow: 'Community · Games · Learning',
+      titleA: 'Learn with people,',
+      titleB: 'and play to get ahead.',
+      body: 'LUXA is a social learning company: friends, posts, games and challenges in one experience that is actually fun.',
+      cta: 'Start for free',
+      haveAccount: 'Already have an account?',
+      signIn: 'Sign in',
+      proof: 'Learn, share and compete with your circle',
+      orbit: 'LEARN · PLAY · CONNECT',
+      cards: [
+        { title: 'Community', sub: 'Friends and ideas' },
+        { title: 'Challenges', sub: 'Play and improve' },
+        { title: 'Daily learning', sub: 'One step a day' },
+      ],
+    },
+    section: {
+      eyebrow: 'Everything in one place',
+      title: 'Not just a learning site',
+      sub: 'A small social space, and always something new to find.',
+      cards: [
+        { title: 'A real community', body: 'Post your ideas, follow your friends and share what you achieve.' },
+        { title: 'Learning games', body: 'Solo and group challenges that make learning fun.' },
+        { title: 'Progress at your pace', body: 'Lessons, skills and levels that follow how you are doing.' },
+      ],
+    },
+    band: { eyebrow: 'Ready to start?', title: 'Your place is waiting at LUXA.', cta: 'Join for free', arrow: '\u2192' },
+    footer: { rights: '© LUXA 2026', terms: 'Terms', privacy: 'Privacy', pricing: 'Pricing', contact: 'Contact' },
+  },
+
 };

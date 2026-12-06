@@ -1,0 +1,181 @@
+import { Link } from 'react-router-dom';
+import { Brand } from '../ui/Brand';
+import { PrefsSwitch } from '../ui/PrefsSwitch';
+import { Icon, LogoMark, type IconName } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* 12 · signed-out landing (390) and 27 · signed-out landing (1440).
+   The marketing page for someone who is not signed in: the hero and its orbit, the three reasons, and the closing
+   band. Every button that starts or resumes an account points at the two auth screens that already exist. */
+
+const ORBIT_ICONS: IconName[] = ['users', 'gamepad', 'book'];
+
+function Orbit() {
+  const { t } = useI18n();
+  const o = t.landing.hero;
+
+  return (
+    <div className="relative mx-auto mt-5 h-[244px] w-full max-w-[400px] lg:mt-0 lg:h-[360px] lg:max-w-none">
+      <span className="absolute left-1/2 top-1/2 h-[156px] w-[156px] lg:h-[230px] lg:w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line" aria-hidden="true" />
+      <span className="absolute left-1/2 top-1/2 h-[200px] w-[200px] lg:h-[300px] lg:w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/20" aria-hidden="true" />
+      <span className="absolute left-1/2 top-1/2 h-[244px] w-[244px] lg:h-[360px] lg:w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line/70" aria-hidden="true" />
+
+      <div className="absolute left-1/2 top-1/2 flex h-[96px] w-[96px] lg:h-[112px] lg:w-[112px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.06] text-gold [&_svg]:h-7 [&_svg]:w-7 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.8]">
+        <LogoMark />
+        <span dir="ltr" className="font-en whitespace-nowrap text-[6.5px] font-bold tracking-[0.12em] text-goldBright lg:text-[7.5px]">{o.orbit}</span>
+      </div>
+
+      {o.cards.map((card, i) => (
+        <div
+          key={card.title}
+          className={
+            'absolute flex items-center gap-2 rounded-xl border border-line bg-surface px-2.5 py-2 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.9)] ' +
+            (i === 0
+              ? 'start-0 top-0 lg:start-2'
+              : i === 1
+                ? 'end-0 bottom-9 lg:end-0 lg:top-1/2 lg:-translate-y-1/2 lg:bottom-auto'
+                : 'inset-x-0 bottom-0 mx-auto hidden w-fit lg:flex')
+          }
+        >
+          <span className="grid h-7 w-7 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright [&_svg]:h-3.5 [&_svg]:w-3.5">
+            <Icon name={ORBIT_ICONS[i]} />
+          </span>
+          <span>
+            <b className="block text-[11px] leading-tight text-ink">{card.title}</b>
+            <small className="block text-[9.5px] leading-tight text-ink3">{card.sub}</small>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Face() {
+  return (
+    <span className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface2 text-ink3 [&_svg]:h-3.5 [&_svg]:w-3.5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.6" r="3.4" />
+        <path d="M5.2 20c1.1-3.2 3.6-4.9 6.8-4.9s5.7 1.7 6.8 4.9" />
+      </svg>
+    </span>
+  );
+}
+
+export function Landing() {
+  const { t } = useI18n();
+  const l = t.landing;
+
+  return (
+    <div className="min-h-screen bg-page">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+        <div className="mx-auto flex h-topbar max-w-[1120px] items-center gap-3 px-4 lg:h-[72px] lg:px-6">
+          <Brand gold />
+          <div className="ms-auto flex items-center gap-2 lg:gap-2.5">
+            <PrefsSwitch />
+            <Link to="/login" className="hidden h-9 items-center rounded-full border border-line px-4 text-meta font-semibold text-ink2 lg:flex">
+              {l.nav.signIn}
+            </Link>
+            <Link to="/register" className="hidden h-9 items-center rounded-full bg-goldgrad px-4 text-meta font-bold text-goldInk shadow-goldBtn lg:flex">
+              {l.nav.start}
+            </Link>
+            <Link to="/login" className="flex h-9 items-center rounded-full border border-line px-4 text-meta font-semibold text-ink2 lg:hidden">
+              {l.nav.login}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[1120px] px-4 pb-10 lg:px-6">
+        <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-8 lg:pt-14">
+          <div className="text-start">
+            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.hero.eyebrow}</span>
+            <h1 className="mb-0 mt-2 text-[30px] font-bold leading-[1.35] lg:text-[42px] lg:leading-[1.45]">
+              {l.hero.titleA}
+              <br />
+              <span className="text-goldBright">{l.hero.titleB}</span>
+            </h1>
+            <p className="mb-0 mt-3 max-w-[46ch] text-sm2 leading-[1.95] text-ink2 lg:me-auto lg:max-w-[400px] lg:text-base2">{l.hero.body}</p>
+
+            <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-start lg:gap-5">
+              <Link
+                to="/register"
+                className="flex h-12 w-full items-center justify-center rounded-[10px] bg-goldgrad px-6 text-base2 font-bold text-goldInk shadow-goldBtn lg:w-[230px]"
+              >
+                {l.hero.cta}
+              </Link>
+              <p className="mb-0 text-center text-sm2 text-ink3 lg:text-start">
+                {l.hero.haveAccount}{' '}
+                <Link to="/login" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-gold">
+                  {l.hero.signIn}
+                </Link>
+              </p>
+            </div>
+
+            <div className="mt-4 flex items-center justify-center gap-2.5 lg:justify-start">
+              <span className="flex -space-x-2 space-x-reverse">
+                <Face />
+                <Face />
+                <Face />
+              </span>
+              <span className="text-[11px] text-ink3">{l.hero.proof}</span>
+            </div>
+          </div>
+
+          <Orbit />
+        </section>
+
+        <section className="mt-7 lg:mt-14">
+          <div className="text-start">
+            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.section.eyebrow}</span>
+            <h2 className="mb-0 mt-2 text-title font-bold">{l.section.title}</h2>
+            <p className="mb-0 mt-1.5 text-meta text-ink3">{l.section.sub}</p>
+          </div>
+
+          <div className="mt-4 flex flex-col gap-2.5 lg:mt-6 lg:grid lg:grid-cols-3 lg:gap-4">
+            {l.section.cards.map((card, i) => (
+              <div key={card.title} className="rounded-xl border border-line bg-surface px-3.5 py-3 lg:px-5 lg:py-5">
+                <div className="flex items-start gap-2.5 lg:flex-col lg:gap-3">
+                  <span className="grid h-8 w-8 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright lg:me-auto [&_svg]:h-4 [&_svg]:w-4">
+                    <Icon name={ORBIT_ICONS[i]} />
+                  </span>
+                  <div className="min-w-0 lg:w-full lg:text-start">
+                    <b className="block text-sm2 text-ink lg:text-base2">{card.title}</b>
+                    <p className="mb-0 mt-1 text-[11.5px] leading-[1.8] text-ink3 lg:text-meta">{card.body}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-10 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-7">
+          <div className="text-start">
+            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.band.eyebrow}</span>
+            <h2 className="mb-0 mt-2 text-[20px] font-bold lg:text-title">{l.band.title}</h2>
+          </div>
+          <Link
+            to="/register"
+            className="mt-3.5 flex h-12 items-center justify-center gap-2 rounded-[10px] bg-goldgrad text-base2 font-bold text-goldInk shadow-goldBtn lg:mt-0 lg:w-[180px]"
+          >
+            {l.band.cta}
+            <span aria-hidden="true" className="hidden lg:inline">{l.band.arrow}</span>
+          </Link>
+        </section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-3.5 text-[11px] text-ink3 lg:flex-row-reverse lg:justify-between lg:px-6 lg:py-5">
+          <nav className="flex flex-wrap items-center justify-center gap-2.5 lg:gap-5" aria-label={t.nav.aria}>
+            <span>{l.footer.privacy}</span>
+            <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
+              {l.footer.terms}
+            </Link>
+            <span className="hidden lg:inline">{l.footer.pricing}</span>
+            <span className="hidden lg:inline">{l.footer.contact}</span>
+          </nav>
+          <span>{l.footer.rights}</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
