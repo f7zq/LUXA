@@ -1029,3 +1029,21 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - This update records status only; no app, CSS, route, backend, migration, RLS, or production data was changed.
 
 | 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Rechecked Phase 0 workflow 47586158821: static SQL scan passed, frontend check failed, backend migration suite still running. Phase 0 remains open; read-only. |
+
+
+### CI diagnostics and migration-chain review — 2026-12-06 (read-only; Phase 0)
+- Rechecked latest branch head `93bec7e1c02494de135d81fd7610d72315a7d9e3` and workflow run [47586698857](https://github.com/f7zq/LUXA/actions/runs/47586698857).
+- Frontend job `145883314770` logs now confirm architecture, translation, and UI-contract checks all pass; ESLint fails with **10 errors, 0 warnings**. Exact diagnostics:
+  - `src/admin/Curriculum.tsx:29`: synchronous state update through `load()` inside effect (`react-hooks/set-state-in-effect`).
+  - `src/admin/ResourceControl.tsx:89`: inline style forbidden by the strict CSP lint rule.
+  - `src/components/Layout.tsx:25`: synchronous state update in route-change effect.
+  - `src/components/RobotDock.tsx:110`: render-time ref reads (reported through multiple diagnostics); line 141 inline style forbidden by CSP.
+  - `src/feed/Feed.tsx:240`: synchronous state updates while loading composer draft in an effect.
+  - `src/profile/Profile.tsx:51`: synchronous state reset in route/profile effect.
+  - Since `check.sh` is fail-fast, TypeScript and Vite production build were not reached. Do not call this a build failure; the build was not run.
+- Frontend dependency installation reports **4 moderate npm audit vulnerabilities** and deprecated-package warnings for `glob@10.5.0` and `eslint@9.39.5`. The audit details were not included in the available job output, so package attribution and exploitability remain unverified. Do not run `npm audit fix --force` or upgrade dependencies without compatibility review.
+- Re-read `code/backend/tests/harness.mjs`, `tests/run-all.mjs`, `apply-migrations.mjs`, `package.json`, and migration 158. Confirmed the PGlite harness creates a fresh empty database and applies each migration twice, but does not import `content/learn_path.json` or `content/learn_content.json`. Migration 158 inserts Foundation path rows with prerequisite `f10`; the previously observed clean-harness failure (`23503`, missing `app.learn_path(activity_id='f10')`) is therefore consistent with the missing seed/bootstrap step. The production migration order must be documented/verified before declaring the migration intrinsically invalid; no database changes were made.
+- Latest workflow job snapshot: static SQL security scan passed; frontend job failed as above; backend migration test job `145883315084` remained `in_progress`. The workflow run itself was still `in_progress`; backend outcome remains pending.
+- No app source, tests, dependencies, migrations, RLS, deployment, or production data were modified.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Captured exact frontend CI diagnostics (10 lint errors), 4 moderate npm audit advisory count, and confirmed the migration-158 missing-seed dependency in the empty PGlite harness. Backend job still running; read-only. |
