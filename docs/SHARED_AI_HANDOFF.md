@@ -1017,3 +1017,15 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - **P2 — XP daily cap has a concurrency race:** `app.award_xp` reads the user's current daily XP sum, computes remaining capacity, and inserts a new `xp_log` row without an evident per-user/day lock or atomic cap reservation in the inspected function. Concurrent award transactions may both observe the same remaining capacity and collectively exceed the configured 300 XP cap. Confirm transaction isolation and all callers in staging; a future fix should serialize/reserve per user and Cairo day, with regression tests.
 - **P2 — repeated lobby score submissions award XP repeatedly:** `api.lobby_score` updates the stored member score with `greatest(score,p_score)` but calls `app.award_xp` on every accepted submission. The daily XP cap limits total exposure, but there is no per-round/per-member reward idempotency visible in the reviewed function. Add one-time reward accounting or award only on a validated final result.
 - These findings are source-level review observations, not runtime exploit demonstrations. No code, migration, RLS, production data, or deployment was changed. Build/tests remain not run because the available execution environment previously failed DNS resolution for GitHub.
+
+
+### Latest CI recheck — 2026-12-06 (read-only; Phase 0)
+- Verified coordination branch head remains `b853e9fdcf5a725a72a96963e08901e865ebca81`; no application or database files were changed.
+- GitHub Actions run [47586158821](https://github.com/f7zq/LUXA/actions/runs/47586158821), workflow `LUXA Phase 0 Audit`, is still `in_progress` at the latest API check.
+- Job `Static SQL security scan` (145881624750): completed successfully.
+- Job `Frontend checks` (145881624971): failed at `Run frontend checks`. Dependency installation passed. The check script is fail-fast and runs architecture, translations, UI contracts, lint, then build; prior baseline diagnostics identify the lint blockers. TypeScript/Vite build cannot be assumed to have run after the lint failure.
+- Job `Backend migration test suite` (145881624972): still `in_progress` at the latest API check; no pass/fail conclusion is recorded.
+- Phase 0 remains open. Do not start Phase 1 or modify application/database assets until the audit gate and evidence are complete.
+- This update records status only; no app, CSS, route, backend, migration, RLS, or production data was changed.
+
+| 2026-12-06 | ChatGPT | `work/luxa-social-experience` | pending | Rechecked Phase 0 workflow 47586158821: static SQL scan passed, frontend check failed, backend migration suite still running. Phase 0 remains open; read-only. |
