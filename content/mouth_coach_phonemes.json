@@ -1,0 +1,697 @@
+{
+  "schema_version": "1.0",
+  "status": "articulatory-data-draft-no-audio-or-visual-assets",
+  "generated_on": "2026-12-06",
+  "accent": "en-US-General-American",
+  "specialist_review_required": true,
+  "warning": "Simplified educational cues, not anatomical diagnosis. The inventory reflects a common General American reference model; regional mergers and allophones are noted separately.",
+  "consonants": [
+    {
+      "ipa": "p",
+      "manner": "stop",
+      "place": "bilabial",
+      "voiced": false,
+      "example_words": [
+        "pen",
+        "happy",
+        "map"
+      ],
+      "tongue": "Close both lips, build pressure, then release.",
+      "lips_and_jaw": "Neutral to slightly open.",
+      "airflow": "Brief release of air; no sustained friction.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "b",
+      "manner": "stop",
+      "place": "bilabial",
+      "voiced": true,
+      "example_words": [
+        "book",
+        "baby",
+        "cab"
+      ],
+      "tongue": "Close both lips, then release.",
+      "lips_and_jaw": "Neutral to slightly open.",
+      "airflow": "Brief release with vocal-fold vibration.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "t",
+      "manner": "stop",
+      "place": "alveolar",
+      "voiced": false,
+      "example_words": [
+        "ten",
+        "water",
+        "cat"
+      ],
+      "tongue": "Tongue tip or blade closes at the ridge behind the upper teeth.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Brief release; aspiration can occur initially in stressed syllables.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "d",
+      "manner": "stop",
+      "place": "alveolar",
+      "voiced": true,
+      "example_words": [
+        "day",
+        "ladder",
+        "bad"
+      ],
+      "tongue": "Tongue tip or blade closes at the alveolar ridge.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Brief release with voicing.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "k",
+      "manner": "stop",
+      "place": "velar",
+      "voiced": false,
+      "example_words": [
+        "cat",
+        "key",
+        "back"
+      ],
+      "tongue": "Back of the tongue closes against the soft palate.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Brief release; aspiration can occur initially in stressed syllables.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "g",
+      "manner": "stop",
+      "place": "velar",
+      "voiced": true,
+      "example_words": [
+        "go",
+        "begin",
+        "bag"
+      ],
+      "tongue": "Back of the tongue closes against the soft palate.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Brief release with voicing.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "tʃ",
+      "manner": "affricate",
+      "place": "postalveolar",
+      "voiced": false,
+      "example_words": [
+        "chair",
+        "teacher",
+        "watch"
+      ],
+      "tongue": "Tongue blade makes a closure behind the alveolar ridge, then releases into friction.",
+      "lips_and_jaw": "Slightly open; lips may round slightly.",
+      "airflow": "Stop release followed by sustained friction.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "dʒ",
+      "manner": "affricate",
+      "place": "postalveolar",
+      "voiced": true,
+      "example_words": [
+        "job",
+        "giant",
+        "bridge"
+      ],
+      "tongue": "Closure behind the alveolar ridge followed by voiced friction.",
+      "lips_and_jaw": "Slightly open; lips may round slightly.",
+      "airflow": "Stop release followed by voiced friction.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "f",
+      "manner": "fricative",
+      "place": "labiodental",
+      "voiced": false,
+      "example_words": [
+        "fine",
+        "coffee",
+        "leaf"
+      ],
+      "tongue": "Upper teeth rest lightly against the lower lip.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Continuous air through the lip-teeth gap; no voice.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "v",
+      "manner": "fricative",
+      "place": "labiodental",
+      "voiced": true,
+      "example_words": [
+        "very",
+        "seven",
+        "move"
+      ],
+      "tongue": "Upper teeth touch the lower lip lightly.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Continuous friction with voicing.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "θ",
+      "manner": "fricative",
+      "place": "dental",
+      "voiced": false,
+      "example_words": [
+        "think",
+        "bath",
+        "three"
+      ],
+      "tongue": "Tongue tip is lightly between or very close behind the upper teeth.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Continuous air; no voice.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "ð",
+      "manner": "fricative",
+      "place": "dental",
+      "voiced": true,
+      "example_words": [
+        "this",
+        "mother",
+        "breathe"
+      ],
+      "tongue": "Tongue tip is lightly between or close behind the upper teeth.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Continuous friction with voicing.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "s",
+      "manner": "fricative",
+      "place": "alveolar",
+      "voiced": false,
+      "example_words": [
+        "see",
+        "city",
+        "bus"
+      ],
+      "tongue": "Tongue blade near the alveolar ridge with a narrow central groove.",
+      "lips_and_jaw": "Close to slightly open.",
+      "airflow": "Focused central airflow; no voice.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "z",
+      "manner": "fricative",
+      "place": "alveolar",
+      "voiced": true,
+      "example_words": [
+        "zoo",
+        "easy",
+        "buzz"
+      ],
+      "tongue": "Same general tongue groove as /s/.",
+      "lips_and_jaw": "Close to slightly open.",
+      "airflow": "Narrow central airflow with voicing.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "ʃ",
+      "manner": "fricative",
+      "place": "postalveolar",
+      "voiced": false,
+      "example_words": [
+        "she",
+        "nation",
+        "wash"
+      ],
+      "tongue": "Tongue blade raised farther back than for /s/.",
+      "lips_and_jaw": "Slightly open; lips often lightly rounded.",
+      "airflow": "Broad, sustained friction; no voice.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "ʒ",
+      "manner": "fricative",
+      "place": "postalveolar",
+      "voiced": true,
+      "example_words": [
+        "vision",
+        "measure",
+        "usual"
+      ],
+      "tongue": "Tongue blade raised behind the alveolar ridge.",
+      "lips_and_jaw": "Slightly open; lips often lightly rounded.",
+      "airflow": "Sustained friction with voicing.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "h",
+      "manner": "fricative",
+      "place": "glottal",
+      "voiced": false,
+      "example_words": [
+        "hat",
+        "ahead",
+        "home"
+      ],
+      "tongue": "No strong oral closure; tongue and lips prepare for the next vowel.",
+      "lips_and_jaw": "Moves toward the next vowel.",
+      "airflow": "Breathy airflow through the open glottis.",
+      "training_note": "Keep the airflow clear without adding voice."
+    },
+    {
+      "ipa": "m",
+      "manner": "nasal",
+      "place": "bilabial",
+      "voiced": true,
+      "example_words": [
+        "man",
+        "summer",
+        "team"
+      ],
+      "tongue": "Lips close; tongue is relaxed.",
+      "lips_and_jaw": "Relaxed.",
+      "airflow": "Air flows through the nose.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "n",
+      "manner": "nasal",
+      "place": "alveolar",
+      "voiced": true,
+      "example_words": [
+        "no",
+        "dinner",
+        "sun"
+      ],
+      "tongue": "Tongue tip closes at the alveolar ridge.",
+      "lips_and_jaw": "Relaxed.",
+      "airflow": "Air flows through the nose.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "ŋ",
+      "manner": "nasal",
+      "place": "velar",
+      "voiced": true,
+      "example_words": [
+        "sing",
+        "long",
+        "thinking"
+      ],
+      "tongue": "Back of the tongue closes against the soft palate.",
+      "lips_and_jaw": "Relaxed.",
+      "airflow": "Air flows through the nose; avoid adding /g/ unless it belongs to the word.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "l",
+      "manner": "lateral-approximant",
+      "place": "alveolar",
+      "voiced": true,
+      "example_words": [
+        "light",
+        "yellow",
+        "feel"
+      ],
+      "tongue": "Tongue tip contacts the alveolar ridge; air passes around the sides.",
+      "lips_and_jaw": "Slightly open.",
+      "airflow": "Voiced lateral airflow.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "ɹ",
+      "manner": "approximant",
+      "place": "postalveolar",
+      "voiced": true,
+      "example_words": [
+        "red",
+        "around",
+        "car"
+      ],
+      "tongue": "Tongue tip is raised or bunched without touching the roof; sides may brace near upper molars.",
+      "lips_and_jaw": "Slightly open; lips may round.",
+      "airflow": "Smooth voiced airflow without friction.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "j",
+      "manner": "approximant",
+      "place": "palatal",
+      "voiced": true,
+      "example_words": [
+        "yes",
+        "yellow",
+        "use"
+      ],
+      "tongue": "Front of tongue approaches the hard palate.",
+      "lips_and_jaw": "Moves quickly into the next vowel.",
+      "airflow": "Smooth glide.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    },
+    {
+      "ipa": "w",
+      "manner": "approximant",
+      "place": "labiovelar",
+      "voiced": true,
+      "example_words": [
+        "we",
+        "away",
+        "quick"
+      ],
+      "tongue": "Back of tongue raises toward the soft palate.",
+      "lips_and_jaw": "Lips round and narrow.",
+      "airflow": "Smooth glide.",
+      "training_note": "Keep the articulatory shape steady and feel the vibration where appropriate."
+    }
+  ],
+  "vowels": [
+    {
+      "ipa": "i",
+      "category": "high-front-tense",
+      "example_words": [
+        "see",
+        "meet",
+        "happy"
+      ],
+      "tongue": "Tongue high and front.",
+      "lips": "Lips spread or neutral.",
+      "jaw": "Relatively close."
+    },
+    {
+      "ipa": "ɪ",
+      "category": "near-high-front-lax",
+      "example_words": [
+        "sit",
+        "ship",
+        "little"
+      ],
+      "tongue": "Tongue high-front but lower and more relaxed than /i/.",
+      "lips": "Neutral.",
+      "jaw": "Slightly more open than /i/."
+    },
+    {
+      "ipa": "ɛ",
+      "category": "mid-front-lax",
+      "example_words": [
+        "bed",
+        "head",
+        "ready"
+      ],
+      "tongue": "Tongue mid-front.",
+      "lips": "Neutral.",
+      "jaw": "Moderately open."
+    },
+    {
+      "ipa": "æ",
+      "category": "low-front",
+      "example_words": [
+        "cat",
+        "map",
+        "black"
+      ],
+      "tongue": "Tongue front and low; quality varies by phonetic context.",
+      "lips": "Neutral to slightly spread.",
+      "jaw": "Open."
+    },
+    {
+      "ipa": "ɑ",
+      "category": "low-back-unrounded",
+      "example_words": [
+        "father",
+        "hot",
+        "stop"
+      ],
+      "tongue": "Tongue low and back.",
+      "lips": "Unrounded.",
+      "jaw": "Open."
+    },
+    {
+      "ipa": "ɔ",
+      "category": "low-mid-back-rounded-regional",
+      "example_words": [
+        "thought",
+        "law",
+        "caught"
+      ],
+      "tongue": "Tongue back and mid-low.",
+      "lips": "Rounded.",
+      "jaw": "Moderately open; merge with /ɑ/ where the chosen accent model does."
+    },
+    {
+      "ipa": "ʊ",
+      "category": "near-high-back-lax",
+      "example_words": [
+        "book",
+        "put",
+        "good"
+      ],
+      "tongue": "Tongue high-back but relaxed and lower than /u/.",
+      "lips": "Lightly rounded.",
+      "jaw": "Relatively close."
+    },
+    {
+      "ipa": "u",
+      "category": "high-back-tense",
+      "example_words": [
+        "food",
+        "blue",
+        "move"
+      ],
+      "tongue": "Tongue high and back; may be fronted in some contexts.",
+      "lips": "Rounded.",
+      "jaw": "Close."
+    },
+    {
+      "ipa": "ʌ",
+      "category": "mid-central-back-stressed",
+      "example_words": [
+        "cup",
+        "luck",
+        "sun"
+      ],
+      "tongue": "Tongue central to back-central, mid-low.",
+      "lips": "Neutral.",
+      "jaw": "Moderately open."
+    },
+    {
+      "ipa": "ə",
+      "category": "schwa-unstressed",
+      "example_words": [
+        "about",
+        "sofa",
+        "support"
+      ],
+      "tongue": "Tongue central and relaxed.",
+      "lips": "Relaxed.",
+      "jaw": "Small, relaxed opening; keep unstressed."
+    },
+    {
+      "ipa": "ɝ",
+      "category": "stressed-r-colored",
+      "example_words": [
+        "bird",
+        "turn",
+        "learn"
+      ],
+      "tongue": "Central vowel with r-coloring; no single tongue contact point is required.",
+      "lips": "Neutral or slightly rounded.",
+      "jaw": "Moderately open."
+    },
+    {
+      "ipa": "ɚ",
+      "category": "unstressed-r-colored",
+      "example_words": [
+        "teacher",
+        "mother",
+        "better"
+      ],
+      "tongue": "Reduced central vowel with r-coloring.",
+      "lips": "Neutral.",
+      "jaw": "Relaxed."
+    },
+    {
+      "ipa": "eɪ",
+      "category": "diphthong",
+      "example_words": [
+        "day",
+        "name",
+        "late"
+      ],
+      "tongue": "Moves from mid-front toward high-front.",
+      "lips": "Neutral toward slight spread.",
+      "jaw": "Starts more open and closes slightly.",
+      "glide_note": "Teach as one smooth vowel movement, not two disconnected sounds."
+    },
+    {
+      "ipa": "aɪ",
+      "category": "diphthong",
+      "example_words": [
+        "my",
+        "time",
+        "light"
+      ],
+      "tongue": "Moves from low-central/front toward high-front.",
+      "lips": "Neutral then more spread.",
+      "jaw": "Starts open and closes.",
+      "glide_note": "Teach as one smooth vowel movement, not two disconnected sounds."
+    },
+    {
+      "ipa": "ɔɪ",
+      "category": "diphthong",
+      "example_words": [
+        "boy",
+        "choice",
+        "voice"
+      ],
+      "tongue": "Moves from back-mid toward high-front.",
+      "lips": "Starts rounded, then spreads.",
+      "jaw": "Starts open, then closes.",
+      "glide_note": "Teach as one smooth vowel movement, not two disconnected sounds."
+    },
+    {
+      "ipa": "aʊ",
+      "category": "diphthong",
+      "example_words": [
+        "now",
+        "house",
+        "out"
+      ],
+      "tongue": "Moves from low-central toward high-back.",
+      "lips": "Moves from neutral toward rounded.",
+      "jaw": "Starts open and closes.",
+      "glide_note": "Teach as one smooth vowel movement, not two disconnected sounds."
+    },
+    {
+      "ipa": "oʊ",
+      "category": "diphthong",
+      "example_words": [
+        "go",
+        "home",
+        "road"
+      ],
+      "tongue": "Moves from mid-back toward high-back.",
+      "lips": "Rounded throughout; rounding may increase.",
+      "jaw": "Starts mid and closes slightly.",
+      "glide_note": "Teach as one smooth vowel movement, not two disconnected sounds."
+    }
+  ],
+  "connected_speech": [
+    {
+      "label": "American flap",
+      "symbol": "ɾ",
+      "examples": [
+        "water",
+        "better",
+        "city"
+      ],
+      "note": "Common realization of /t/ or /d/ in certain unstressed intervocalic contexts; an allophone, not a separate phoneme here."
+    },
+    {
+      "label": "Reduced schwa",
+      "symbol": "ə",
+      "examples": [
+        "about",
+        "support",
+        "problem"
+      ],
+      "note": "Unstressed vowels may reduce; teach stress before rapid speech."
+    },
+    {
+      "label": "Linking",
+      "symbol": null,
+      "examples": [
+        "turn it on",
+        "pick it up"
+      ],
+      "note": "Word boundaries may be smooth; teach natural phrases as well as isolated words."
+    },
+    {
+      "label": "R-colored vowels",
+      "symbol": "ɝ/ɚ",
+      "examples": [
+        "bird",
+        "teacher",
+        "better"
+      ],
+      "note": "Rhoticity is characteristic of the chosen General American reference model."
+    }
+  ],
+  "training_stages": [
+    "listen",
+    "observe",
+    "isolate",
+    "discriminate",
+    "word",
+    "phrase",
+    "sentence",
+    "connected_speech",
+    "self_check",
+    "transfer"
+  ],
+  "minimal_pairs": [
+    {
+      "a": "ship",
+      "b": "sheep",
+      "phoneme_a": "ɪ",
+      "phoneme_b": "i"
+    },
+    {
+      "a": "full",
+      "b": "fool",
+      "phoneme_a": "ʊ",
+      "phoneme_b": "u"
+    },
+    {
+      "a": "pen",
+      "b": "pan",
+      "phoneme_a": "ɛ",
+      "phoneme_b": "æ"
+    },
+    {
+      "a": "fan",
+      "b": "van",
+      "phoneme_a": "f",
+      "phoneme_b": "v"
+    },
+    {
+      "a": "sip",
+      "b": "zip",
+      "phoneme_a": "s",
+      "phoneme_b": "z"
+    },
+    {
+      "a": "thin",
+      "b": "sin",
+      "phoneme_a": "θ",
+      "phoneme_b": "s"
+    },
+    {
+      "a": "then",
+      "b": "zen",
+      "phoneme_a": "ð",
+      "phoneme_b": "z"
+    },
+    {
+      "a": "cheap",
+      "b": "jeep",
+      "phoneme_a": "tʃ",
+      "phoneme_b": "dʒ"
+    },
+    {
+      "a": "right",
+      "b": "light",
+      "phoneme_a": "ɹ",
+      "phoneme_b": "l"
+    }
+  ],
+  "assets_policy": {
+    "audio": "not-created",
+    "slow_audio": "not-created",
+    "diagrams": "not-created",
+    "animation": "not-created",
+    "learner_recordings_require_consent": true
+  }
+}
