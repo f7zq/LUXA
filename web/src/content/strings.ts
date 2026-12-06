@@ -1912,3 +1912,38 @@ export const unit = {
   open: 'الدرس فتح',
   lockedToast: 'الدرس ده مقفول لحد ما تخلص اللي قبله.',
 };
+
+export const review = {
+  title: 'مراجعة اليوم',
+  kicker: 'REVIEW',
+  question: 'ليه ظهرت النهاردة؟',
+  rows: [
+    { id: 'r1', label: 'آخر مرة راجعتها', value: 'قبل 4 أيام' },
+    { id: 'r2', label: 'اختلاف فيها', value: 'مرتين' },
+    { id: 'r3', label: 'موعدها', value: 'النهاردة' },
+  ],
+  forgot: 'نسيتها',
+  keep: 'أنتظرها',
+  note: 'لو نسيتها هترجعلك بكرة، ولو عرفتها هتتباعد 4 أيام.',
+  forgotToast: 'هترجعلك بكرة',
+  keepToast: 'هتبتعد 4 أيام',
+  done: 'خلصت مراجعة النهاردة',
+};
+
+export const flashcards = {
+  title: 'البطاقات',
+  kicker: 'أدوات الربط · FLASHCARDS',
+  meaning: 'المعنى',
+  collection: 'المجموعة',
+  rows: [
+    { id: 'f1', label: 'عمرها', value: '4 بطاقات' },
+    { id: 'f2', label: 'مش متأكد', value: '1 بطاقة' },
+    { id: 'f3', label: 'فاضل', value: '15 بطاقة' },
+  ],
+  unsure: 'مش متأكد',
+  know: 'أعرفها',
+  note: 'اقلب البطاقة عشان تشوف المعنى.',
+  flip: 'اقلب',
+  unsureToast: 'هتتراجع تاني بعد شوية',
+  knowToast: 'اتحفظت',
+};

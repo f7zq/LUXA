@@ -1,0 +1,107 @@
+import { Icon } from '../ui/icons';
+
+/* Shared pieces for the training screens: head with a counter and progress, the media card that holds the
+   word, the rows card for the numbers, and the two answer buttons. */
+
+export function TrainHead({ title, kicker, index, total }: { title: string; kicker: string; index: number; total: number }) {
+  const pct = Math.round((index / Math.max(total, 1)) * 100);
+  return (
+    <header className="flex flex-col gap-1.5 pt-1">
+      <div className="flex items-end justify-between gap-3">
+        <h1 className="m-0 text-title font-bold text-ink">{title}</h1>
+        <span className="text-[11px] font-semibold text-ink2" dir="ltr">
+          {index} / {total}
+        </span>
+      </div>
+      <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{kicker}</span>
+      <div className="mt-0.5 h-1 w-full overflow-hidden rounded-full bg-surface2">
+        <div className="h-full rounded-full bg-goldgrad" style={{ width: pct + '%' }} />
+      </div>
+    </header>
+  );
+}
+
+export function MediaCard({
+  src,
+  word,
+  phonetic,
+  onPlay,
+  playLabel,
+}: {
+  src: string;
+  word: string;
+  phonetic: string;
+  onPlay: () => void;
+  playLabel: string;
+}) {
+  return (
+    <section className="relative overflow-hidden rounded-[14px] border border-line">
+      <img src={src} alt="" className="h-[210px] w-full object-cover lg:h-[300px]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20" />
+      <button
+        type="button"
+        onClick={onPlay}
+        aria-label={playLabel}
+        className="absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-white/40 bg-black/35 text-white backdrop-blur"
+      >
+        <Icon name="play" size={14} />
+      </button>
+      <div className="absolute inset-x-3 bottom-3 flex flex-col items-start gap-0.5 text-white">
+        <b className="text-[26px] font-bold leading-tight" dir="ltr">
+          {word}
+        </b>
+        <span className="text-[11px] text-white/80" dir="ltr">
+          {phonetic}
+        </span>
+      </div>
+    </section>
+  );
+}
+
+export function RowsCard({
+  title,
+  kicker,
+  rows,
+}: {
+  title: string;
+  kicker?: string;
+  rows: readonly { id: string; label: string; value: string }[];
+}) {
+  return (
+    <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="m-0 text-[12px] font-bold text-ink">{title}</h2>
+        {kicker ? <span className="text-[9.5px] text-ink3">{kicker}</span> : null}
+      </div>
+      <ul className="m-0 mt-1 flex list-none flex-col p-0">
+        {rows.map((row, i) => (
+          <li key={row.id} className={'flex items-center justify-between gap-3 py-2 ' + (i ? 'border-t border-line' : '')}>
+            <span className="text-[11px] text-ink3">{row.label}</span>
+            <span className="text-[11px] font-semibold text-ink2">{row.value}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function TrainActions({ left, right }: { left: { label: string; onClick: () => void }; right: { label: string; onClick: () => void } }) {
+  return (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={left.onClick}
+        className="h-11 flex-1 rounded-[11px] border border-line bg-surface2 text-[12px] font-semibold text-ink2"
+      >
+        {left.label}
+      </button>
+      <button
+        type="button"
+        onClick={right.onClick}
+        className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
+      >
+        {right.label}
+      </button>
+    </div>
+  );
+}
