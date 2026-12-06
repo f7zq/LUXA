@@ -20,7 +20,7 @@ export function Signup() {
   const { t, lang, setLang } = useI18n();
   const d = t.accountFlow;
   const nav = useNavigate();
-  const { s, registerAccount, setProfile } = useStore();
+  const { s, registerAccount } = useStore();
 
   const [gender, setGender] = useState<'' | 'female' | 'male'>('');
   const [first, setFirst] = useState('');
@@ -153,7 +153,6 @@ export function Signup() {
                     aria-pressed={gender === g}
                     onClick={() => {
                       setGender(g);
-                      setProfile({ gender: g });
                       clear('gender');
                     }}
                     className={
