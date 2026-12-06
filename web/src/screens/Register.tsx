@@ -114,7 +114,7 @@ export function Register() {
             aria-pressed={show}
             className="absolute inset-y-0 end-3 my-auto grid h-6 w-6 place-items-center text-ink3"
           >
-            <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.6}>
+            <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7}>
               <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
               <circle cx="12" cy="12" r="3.2" />
             </svg>
@@ -174,7 +174,7 @@ export function Register() {
             htmlFor="reg-consent"
             className="mt-0.5 grid h-[18px] w-[18px] shrink-0 cursor-pointer place-items-center rounded-[5px] border border-line bg-field text-goldInk transition-colors peer-checked:border-gold peer-checked:bg-gold peer-focus-visible:ring-2 peer-focus-visible:ring-gold/40 peer-checked:[&_svg]:opacity-100"
           >
-            <svg viewBox="0 0 24 24" width={12} height={12} fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="opacity-0 transition-opacity">
+            <svg viewBox="0 0 24 24" width={12} height={12} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="opacity-0 transition-opacity">
               <path d="M20 6 9 17l-5-5" />
             </svg>
           </label>

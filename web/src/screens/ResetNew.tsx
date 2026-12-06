@@ -44,7 +44,7 @@ export function ResetNew() {
       aria-pressed={show}
       className="absolute inset-y-0 end-3 my-auto grid h-6 w-6 place-items-center text-ink3"
     >
-      <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.6}>
+      <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7}>
         <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
         <circle cx="12" cy="12" r="3.2" />
       </svg>
