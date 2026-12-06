@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageHead, Shell } from '../ui/Shell';
+import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 
@@ -99,12 +99,8 @@ function Conversations() {
 }
 
 export function Messages() {
-  const { t } = useI18n();
   return (
     <Shell path="/messages" wide>
-      <div className="lg:hidden">
-        <PageHead title={t.messages.title} eyebrow={t.messages.eyebrow} />
-      </div>
       <Conversations />
     </Shell>
   );
@@ -117,6 +113,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const [draft, setDraft] = useState('');
   const [reply, setReply] = useState<number | null>(mode === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
   const [picker, setPicker] = useState(mode === 'emoji');
+  const [liked, setLiked] = useState<number[]>([]);
 
   const send = () => {
     const text = draft.trim();
@@ -149,55 +146,50 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
           <Conversations />
         </div>
 
-        <section className="card flex min-h-[520px] flex-col overflow-hidden p-0">
+        <section className="card flex h-[calc(100dvh-176px)] flex-col overflow-hidden p-0 lg:h-auto lg:min-h-[560px]">
           <header className="flex items-center gap-2.5 border-b border-line px-3 py-2.5">
+            <button type="button" aria-label={th.menu} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
+              <Icon name="dots" size={16} />
+            </button>
+            <span className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright">
+              {th.initials}
+              <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
+            </span>
+            <div className="flex min-w-0 flex-1 flex-col items-start">
+              <b className="truncate text-sm2 font-bold text-ink">{th.name}</b>
+              <span className="truncate text-[11px] text-ink3">{th.pinned}</span>
+            </div>
             <Link to="/messages" aria-label={th.back} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
               <span className="rotate-180">
                 <Icon name="chevron" size={16} />
               </span>
             </Link>
-            <span className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright">
-              {th.initials}
-              <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
-            </span>
-            <div className="flex min-w-0 flex-1 flex-col">
-              <b className="truncate text-sm2 font-bold text-ink">{th.name}</b>
-              <span className="truncate text-[11px] text-ink3">{th.pinned}</span>
-            </div>
-            <button type="button" aria-label={th.menu} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
-              <Icon name="dots" size={16} />
-            </button>
           </header>
 
-          <div className="flex flex-1 flex-col gap-2 px-3 py-3">
+          <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-3 py-3">
             <span className="mx-auto rounded-full border border-line bg-surface2 px-3 py-1 text-[11px] text-ink3">{th.today}</span>
             {list.map((m, i) => {
               const prev = list[i - 1];
-              const grouped = prev && prev.mine === m.mine && prev.name === m.name;
+              const grouped = prev && prev.mine === m.mine;
               return (
-                <div key={i} className={'flex gap-2 ' + (m.mine ? 'flex-row-reverse self-start' : 'self-end')}>
-                  <span className="mt-auto w-7 flex-none">
-                    {grouped ? null : (
-                      <span className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface3 text-[10px] font-bold text-ink2">
-                        {m.initials}
-                      </span>
-                    )}
-                  </span>
-                  <div className={'flex max-w-[76%] flex-col gap-1 ' + (m.mine ? 'items-start' : 'items-end')}>
+                <div key={i} className={'flex w-full gap-2 ' + (m.mine ? 'justify-end' : 'justify-start')}>
+                  {m.mine ? null : (
+                    <span className="mt-auto w-7 flex-none">
+                      {grouped ? null : (
+                        <span className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface3 text-[10px] font-bold text-ink2">{m.initials}</span>
+                      )}
+                    </span>
+                  )}
+                  <div className={'flex max-w-[78%] flex-col gap-1 ' + (m.mine ? 'items-end' : 'items-start')}>
                     <div
                       className={
-                        'relative rounded-[14px] px-3 py-2 text-sm2 leading-[1.7] ' +
+                        'rounded-[14px] px-3 py-2 text-sm2 leading-[1.7] ' +
                         (m.mine ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink')
                       }
                     >
-                      {grouped ? null : (
-                        <span className="mb-1 flex items-center gap-1.5 text-[11px] font-bold">
-                          <span className={m.mine ? 'text-goldInk/80' : 'text-goldBright'}>{m.name}</span>
-                          {m.admin ? (
-                            <span className="rounded-[4px] bg-ok/20 px-1 py-px text-[9px] font-semibold text-ok">{th.admin}</span>
-                          ) : null}
-                        </span>
-                      )}
+                      {m.admin ? (
+                        <span className="mb-1 inline-block rounded-[4px] bg-ok/20 px-1.5 py-px text-[9px] font-semibold text-ok">{th.admin}</span>
+                      ) : null}
                       {m.quote ? (
                         <span className={'mb-1.5 block border-s-2 ps-2 ' + (m.mine ? 'border-goldInk/50' : 'border-gold/60')}>
                           <span className={'block text-[10.5px] font-bold ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}>{m.quote.name}</span>
@@ -205,13 +197,25 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                         </span>
                       ) : null}
                       <span className="block">{m.text}</span>
-                      <span className={'mt-1 block text-end text-[10px] ' + (m.mine ? 'text-goldInk/70' : 'text-ink3')}>{m.time}</span>
+                      <span className={'mt-1 block text-[10px] ' + (m.mine ? 'text-goldInk/70' : 'text-ink3')}>{m.time}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-[11px] text-ink3">
+                    <div className="flex items-center gap-1.5 text-[11px] text-ink3">
+                      <button type="button" aria-label={th.reply} onClick={() => setReply(i)} className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2">
+                        <Icon name="reply" size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={th.react}
+                        aria-pressed={liked.includes(i)}
+                        onClick={() => setLiked((l) => (l.includes(i) ? l.filter((x) => x !== i) : [...l, i]))}
+                        className={'grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2 ' + (liked.includes(i) ? 'text-goldBright' : '')}
+                      >
+                        <Icon name="heart" size={12} />
+                      </button>
                       {m.replies > 0 ? (
-                        <span className="inline-flex items-center gap-1">
-                          <Icon name="reply" size={12} /> {m.replies}
+                        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-1.5">
+                          <Icon name="reply" size={11} /> {m.replies}
                         </span>
                       ) : null}
                       {m.reactions.map((r) => (
@@ -219,11 +223,15 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                           {r.emoji} {r.count}
                         </span>
                       ))}
-                      <button type="button" aria-label={th.reply} onClick={() => setReply(i)} className="inline-flex items-center gap-1 text-ink3">
-                        <Icon name="reply" size={12} />
-                      </button>
                     </div>
                   </div>
+                  {m.mine ? (
+                    <span className="mt-auto w-7 flex-none">
+                      {grouped ? null : (
+                        <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/45 bg-surface3 text-[10px] font-bold text-goldBright">{m.initials}</span>
+                      )}
+                    </span>
+                  ) : null}
                 </div>
               );
             })}
@@ -236,7 +244,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
           {target ? (
             <div className="mx-3 mb-2 flex items-start gap-2 rounded-[10px] border border-gold/40 bg-surface2 px-3 py-2">
               <span className="mt-0.5 h-6 w-0.5 flex-none rounded-full bg-gold" />
-              <span className="flex min-w-0 flex-1 flex-col">
+              <span className="flex min-w-0 flex-1 flex-col items-start">
                 <b className="text-[11px] font-bold text-goldBright">
                   {th.replyTo} {target.name}
                 </b>
@@ -257,7 +265,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                       key={e}
                       type="button"
                       onClick={() => setDraft((d) => d + e)}
-                      className="grid h-9 place-items-center rounded-[8px] text-[18px] hover:bg-surface3"
+                      className="emoji grid h-9 place-items-center rounded-[8px] text-[18px] hover:bg-surface3"
                     >
                       {e}
                     </button>

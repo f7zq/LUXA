@@ -400,6 +400,7 @@ export const messages = {
     closeReply: 'إلغاء الرد',
     admin: 'مشرف',
     reply: 'رد',
+    react: 'تفاعل',
     emoji: 'الإيموجي',
     you: 'أنت',
     youInitial: 'أ',

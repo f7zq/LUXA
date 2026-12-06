@@ -403,6 +403,7 @@ export const en: Dict = {
       closeReply: 'Cancel reply',
       admin: 'Moderator',
       reply: 'Reply',
+      react: 'React',
       emoji: 'Emoji',
       you: 'You',
       youInitial: 'Y',
