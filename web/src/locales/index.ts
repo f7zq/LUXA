@@ -39,7 +39,10 @@ export function isLang(value: string | null | undefined): value is LangCode {
 /** Deep-merge a partial dictionary over English so missing keys never render empty. */
 export function withFallback(partial: unknown): Dict {
   const merge = (base: unknown, over: unknown): unknown => {
-    if (Array.isArray(base)) return Array.isArray(over) ? over : base;
+    if (Array.isArray(base)) {
+      if (!Array.isArray(over)) return base;
+      return over.map((item, i) => (i < base.length ? merge(base[i], item) : item));
+    }
     if (base && typeof base === 'object') {
       if (!over || typeof over !== 'object') return base;
       const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };

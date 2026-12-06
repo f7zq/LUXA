@@ -8,16 +8,13 @@ export const zh = {
             "label": "家"
           },
           {
-            "label": "教训",
-            "to": "/学习"
+            "label": "教训"
           },
           {
-            "label": "实践",
-            "to": "/学习/训练"
+            "label": "实践"
           },
           {
-            "label": "积分",
-            "to": "/点"
+            "label": "积分"
           }
         ],
         "title": "开始学习"
@@ -25,15 +22,12 @@ export const zh = {
       {
         "items": [
           {
-            "label": "社区",
-            "to": "/社区"
+            "label": "社区"
           },
           {
-            "label": "游戏",
-            "to": "/游戏"
+            "label": "游戏"
           },
           {
-            "to": "/消息",
             "label": "留言"
           }
         ],
@@ -42,16 +36,13 @@ export const zh = {
       {
         "items": [
           {
-            "label": "轮廓",
-            "to": "/轮廓"
+            "label": "轮廓"
           },
           {
-            "label": "通知",
-            "to": "/通知"
+            "label": "通知"
           },
           {
-            "label": "设置",
-            "to": "/设置"
+            "label": "设置"
           }
         ],
         "title": "你的空间"
@@ -62,26 +53,21 @@ export const zh = {
         "label": "家"
       },
       {
-        "label": "教训",
-        "to": "/学习"
+        "label": "教训"
       },
       {
-        "label": "社区",
-        "to": "/社区"
+        "label": "社区"
       },
       {
-        "label": "游戏",
-        "to": "/游戏"
+        "label": "游戏"
       },
       {
-        "to": "/消息",
         "label": "留言"
       }
     ],
     "more": "更多的",
     "aria": "导航",
     "plus": {
-      "title": "卢克萨加",
       "sub": "会员额外功能"
     }
   },
@@ -98,17 +84,14 @@ export const zh = {
     "discoverRows": [
       {
         "title": "游戏",
-        "to": "/游戏",
         "sub": "通过竞争学习"
       },
       {
         "title": "社区",
-        "to": "/社区",
         "sub": "兴趣爱好聚集你"
       },
       {
         "title": "教训",
-        "to": "/学习",
         "sub": "你的学习路径"
       }
     ],
@@ -157,23 +140,12 @@ export const zh = {
     "storyLinkCopied": "链接已复制",
     "storySent": "您的回复已发送",
     "storyReply": "发送回复...",
-    "word": {
-      "stop": "停止",
-      "term": "收集",
-      "play": "听到这个词",
-      "ipa": "/ˈɡæð.ər/",
-      "cta": "打开课程",
-      "kicker": "每日一词·来自连接词课",
-      "gloss": "将分散的事物聚集到一处",
-      "foot": "词型·参见示例"
-    },
     "storyReactSent": "您的回复已发送",
     "storyMenu": "故事选项",
     "storyMuted": "帐户已静音",
     "storyMute": "静音帐户",
     "composer": {
       "publish": "邮政",
-      "image": "照片",
       "video": "视频",
       "poll": "轮询",
       "disabledHint": "尚不可用",
@@ -260,9 +232,6 @@ export const zh = {
       "title": "登入",
       "email": "电子邮件",
       "emailPlaceholder": "姓名@example.com",
-      "password": "密码",
-      "showPassword": "显示密码",
-      "hidePassword": "隐藏密码",
       "remember": "记住账号",
       "forgot": "忘记密码了吗？",
       "submit": "登入",
@@ -270,26 +239,22 @@ export const zh = {
       "sub": "从上次停下的地方继续——您的课程和社区正在等待您。",
       "google": "继续使用谷歌",
       "create": "创建一个",
-      "errPassword": "输入您的密码。",
       "errEmail": "输入有效的电子邮件地址。",
       "notice": "这只是 UI 预览。没有连接服务器，因此登录不会执行任何操作。",
       "noAccount": "还没有帐户？"
     },
-    "quoteSource": "LUXA社区·来自每月读书会",
     "quote": "每天迈一小步，一年后你会发现自己在别的地方。",
     "register": {
       "title": "创建账户",
       "username": "用户名",
       "available": "可用的",
       "email": "电子邮件",
-      "password": "密码",
       "strengthLabel": "密码强度：",
       "strengthValue": "中等的",
       "submit": "创建账户",
       "signIn": "登入",
       "haveAccount": "已经有帐户？",
       "consentLead": "我同意",
-      "termsLabel": "使用条款",
       "strengthHint": "至少 12 个字符，并且不是常用词或众所周知的名称。",
       "sub": "一分钟后，我们就开始您的第一节课。",
       "consentAria": "同意使用条款和隐私政策",
@@ -326,7 +291,6 @@ export const zh = {
     },
     "resetNew": {
       "title": "新密码",
-      "password": "新密码",
       "strengthLabel": "密码强度：",
       "strengthWeak": "虚弱的",
       "strengthMedium": "中等的",
@@ -345,82 +309,6 @@ export const zh = {
       "accept": "我同意条款",
       "ready": "你已经到达终点了。你现在可以同意了。",
       "hint": "滚动到条款末尾以启用协议按钮。"
-    },
-    "terms": {
-      "title": "使用条款",
-      "updated": "最后更新时间：2026 年 12 月",
-      "sections": [
-        {
-          "title": "LUXA 是什么",
-          "body": [
-            "LUXA 是一个将课程和社区集中于一处的语言学习平台。我们不断开发它，并且我们可能会在不损害您权利的情况下添加或更改功能。",
-            "某些功能可能在您所在的国家/地区处于实验阶段或不可用；在适用的情况下我们会这样说。"
-          ]
-        },
-        {
-          "title": "您的帐户",
-          "body": [
-            "大多数功能都需要一个帐户。您注册的姓名和电子邮件必须准确，并且每人一个帐户。",
-            "您有责任保证您的密码安全以及通过您的帐户进行的所有操作。如果您发现您无法识别的登录，请立即告诉我们。"
-          ]
-        },
-        {
-          "title": "可接受的使用",
-          "body": [
-            "不得使用该平台辱骂、威胁或冒充任何人，或发布非法、误导或恶意内容。",
-            "请勿尝试破坏服务、绕过其技术限制或未经许可自动收集其他会员的数据。"
-          ]
-        },
-        {
-          "title": "社区规则",
-          "body": [
-            "LUXA 是一个共同学习的地方。尊重与你意见不同的人，远离仇恨言论、欺凌和煽动。",
-            "您可以举报违反这些规则的内容，我们会审核举报并采取行动。当违规行为重复发生时，我们可能会删除内容或限制帐户。"
-          ]
-        },
-        {
-          "title": "内容和所有权",
-          "body": [
-            "您的内容归您所有。通过发布它，您向我们提供了非独家许可，可以在平台内以会员看到的方式展示和分发它。",
-            "平台设计、课程、材料和标志属于LUXA或其许可方，不得复制或转售。"
-          ]
-        },
-        {
-          "title": "课程和材料",
-          "body": [
-            "学习材料仅供个人使用。未经书面许可，不得重新发布、出售或用于培训其他产品。",
-            "我们努力保持材料的准确性，但学习是您自己的工作，我们不承诺特定的考试结果或水平。"
-          ]
-        },
-        {
-          "title": "订阅和付款",
-          "body": [
-            "任何订阅的详细信息、价格和时长都会在您购买之前显示，未经您明确同意，不会收取任何费用。",
-            "此版本的平台不支持付款。显示的任何价格或付费功能仅是界面的预览。"
-          ]
-        },
-        {
-          "title": "结束您的帐户",
-          "body": [
-            "您可以随时从个人资料设置中删除您的帐户。删除会停止您的访问并删除您自己的内容。",
-            "我们可能会暂停违反这些条款的帐户，并尽可能告诉您原因。"
-          ]
-        },
-        {
-          "title": "这些条款的变更",
-          "body": [
-            "我们可能会随着服务或规则的变化而更新这些条款。更新已在此处发布并附有日期，如果更改重大，我们将在平台内告诉您。",
-            "更新后继续使用该平台意味着您接受有效的版本。"
-          ]
-        },
-        {
-          "title": "接触",
-          "body": [
-            "如果对这些条款有任何疑问，请写信至 support@luxa.example，我们将尽快回复。"
-          ]
-        }
-      ],
-      "intro": "欢迎来到卢萨。这些条款涵盖您对平台的使用：课程、社区、游戏和消息。使用该平台即表示您同意它们。按照您自己的节奏阅读，如果有任何需要解释的地方，请写信给我们。"
     }
   },
   "landing": {
@@ -450,7 +338,6 @@ export const zh = {
         }
       ],
       "eyebrow": "社区·游戏·学习",
-      "body": "LUXA 是一家社交学习公司：将朋友、帖子、游戏和挑战融为一体，真正有趣。",
       "proof": "与您的圈子一起学习、分享和竞争",
       "orbit": "学习·玩耍·联系"
     },
@@ -479,7 +366,6 @@ export const zh = {
       "title": "LUXA 正在等待您的位置。"
     },
     "footer": {
-      "terms": "条款",
       "privacy": "隐私",
       "pricing": "定价",
       "contact": "接触",
@@ -567,23 +453,19 @@ export const zh = {
     },
     "tiles": [
       {
-        "icon": "查看",
         "title": "审查",
         "sub": "竞赛与组织"
       },
       {
         "title": "报告",
-        "icon": "旗帜",
         "sub": "报告及内容"
       },
       {
         "title": "机器人",
-        "icon": "火花",
         "sub": "建议的答复和问题"
       },
       {
         "title": "支持",
-        "icon": "用户",
         "sub": "检查转账和付款"
       }
     ],
@@ -604,7 +486,6 @@ export const zh = {
     "eyebrow": "管理员·审核",
     "items": [
       {
-        "id": "邮政",
         "state": "打开",
         "tag": "虐待",
         "time": "3 分钟前",
@@ -613,7 +494,6 @@ export const zh = {
         "body": "该帖子点名并攻击了一名学生。"
       },
       {
-        "id": "评论",
         "state": "审查",
         "time": "22 分钟前",
         "title": "评论已举报",
@@ -622,7 +502,6 @@ export const zh = {
         "body": "该评论针对同一线程中的另一个成员。"
       },
       {
-        "id": "帐户",
         "state": "审查",
         "place": "留言",
         "tag": "垃圾邮件",
@@ -678,13 +557,11 @@ export const zh = {
     "activity": {
       "filters": {
         "posts": "帖子",
-        "all": "全部",
-        "comments": "评论"
+        "all": "全部"
       },
       "items": [
         {
           "time": "35 分钟前",
-          "term": "一致性",
           "name": "玛丽雅姆·埃尔根迪",
           "place": "在读书俱乐部",
           "text": "我记下了今天这篇文章的五个笔记，我停下来的每一个字都进入了我的笔记本。我们明天应该尝试进行小组评审吗？"
@@ -841,54 +718,34 @@ export const zh = {
     "count": "行",
     "modules": [
       {
-        "id": "概述",
-        "label": "概述",
-        "icon": "轮询"
+        "label": "概述"
       },
       {
-        "id": "用户",
-        "label": "用户",
-        "icon": "用户"
+        "label": "用户"
       },
       {
-        "id": "内容",
-        "label": "内容",
-        "icon": "书"
+        "label": "内容"
       },
       {
-        "id": "计费",
-        "label": "订阅",
-        "icon": "星星"
+        "label": "订阅"
       },
       {
-        "id": "通知",
-        "icon": "钟",
         "label": "批量通知"
       },
       {
-        "id": "审计",
-        "label": "审核日志",
-        "icon": "铅笔"
+        "label": "审核日志"
       },
       {
-        "label": "角色",
-        "id": "角色",
-        "icon": "查看"
+        "label": "角色"
       },
       {
-        "id": "设置",
-        "label": "站点设置",
-        "icon": "设置"
+        "label": "站点设置"
       },
       {
-        "id": "支持",
-        "label": "支持票",
-        "icon": "信息"
+        "label": "支持票"
       },
       {
-        "id": "健康",
-        "label": "系统健康状况",
-        "icon": "火花"
+        "label": "系统健康状况"
       }
     ],
     "users": {
@@ -916,8 +773,7 @@ export const zh = {
       "actions": {
         "block": "堵塞",
         "unblock": "解锁",
-        "export": "导出 CSV",
-        "password": "重置密码"
+        "export": "导出 CSV"
       },
       "sub": "搜索和过滤、阻止和取消阻止、更改角色以及每个帐户的最后活动。",
       "searchPh": "按姓名或电子邮件搜索",
@@ -926,7 +782,6 @@ export const zh = {
       "rows": [
         {
           "name": "萨尔瓦·阿卜杜拉赫曼",
-          "id": "u1",
           "status": "积极的",
           "role": "成员",
           "last": "4 分钟前",
@@ -934,7 +789,6 @@ export const zh = {
           "email": "salwa@luxa.app"
         },
         {
-          "id": "u2",
           "name": "穆罕默德·阿德尔",
           "role": "成员",
           "status": "积极的",
@@ -947,13 +801,11 @@ export const zh = {
           "role": "主持人",
           "status": "积极的",
           "joined": "1月28日",
-          "id": "u3",
           "email": "mariam@luxa.app",
           "last": "一小时前"
         },
         {
           "email": "youssef@luxa.app",
-          "id": "u4",
           "name": "优素福·埃尔沙里夫",
           "joined": "4 月 9 日",
           "status": "被阻止",
@@ -966,21 +818,18 @@ export const zh = {
           "joined": "12月15日",
           "status": "积极的",
           "name": "努尔·哈桑",
-          "email": "nour@luxa.app",
-          "id": "u5"
+          "email": "nour@luxa.app"
         },
         {
           "role": "成员",
           "status": "积极的",
           "last": "3天前",
           "joined": "5月20日",
-          "id": "u6",
           "name": "艾哈迈德·萨米",
           "email": "ahmed@luxa.app"
         }
       ],
       "roleChanged": "角色改变",
-      "passwordNote": "密码重置是一个占位符：它需要一个有效的邮箱。",
       "empty": "没有用户匹配搜索。"
     },
     "empty": "没有匹配的行。",
@@ -988,7 +837,6 @@ export const zh = {
       "title": "内容管理",
       "tabs": {
         "lessons": "教训",
-        "words": "字",
         "stories": "故事",
         "games": "游戏"
       },
@@ -1019,27 +867,23 @@ export const zh = {
       "items": [
         {
           "tab": "教训",
-          "id": "l1",
           "status": "发表",
           "updated": "2天前",
           "title": "发音基础知识"
         },
         {
-          "id": "l2",
           "tab": "教训",
           "status": "发表",
           "updated": "4 天前",
           "title": "现在时"
         },
         {
-          "id": "l3",
           "tab": "教训",
           "status": "草稿",
           "updated": "一小时前",
           "title": "50个常用词"
         },
         {
-          "id": "l4",
           "tab": "教训",
           "status": "已归档",
           "updated": "一周前",
@@ -1049,67 +893,57 @@ export const zh = {
           "tab": "字",
           "title": "一致性",
           "updated": "昨天",
-          "status": "发表",
-          "id": "w1"
+          "status": "发表"
         },
         {
           "tab": "字",
           "updated": "昨天",
           "status": "发表",
-          "id": "w2",
           "title": "聚集起来"
         },
         {
           "title": "期待",
           "tab": "字",
           "status": "草稿",
-          "updated": "3小时前",
-          "id": "w3"
+          "updated": "3小时前"
         },
         {
           "tab": "字",
           "title": "分解",
           "status": "已归档",
-          "updated": "9 天前",
-          "id": "w4"
+          "updated": "9 天前"
         },
         {
-          "id": "s1",
           "tab": "故事",
           "status": "发表",
           "updated": "3天前",
           "title": "老城的故事"
         },
         {
-          "id": "s2",
           "status": "草稿",
           "tab": "故事",
           "updated": "今天",
           "title": "来自开罗的一封信"
         },
         {
-          "id": "s3",
           "tab": "故事",
           "status": "已归档",
           "updated": "12天前",
           "title": "最后一次旅行"
         },
         {
-          "id": "g1",
           "tab": "游戏",
           "status": "发表",
           "updated": "2天前",
           "title": "文字挑战"
         },
         {
-          "id": "g2",
           "tab": "游戏",
           "status": "发表",
           "updated": "5天前",
           "title": "给句子排序"
         },
         {
-          "id": "g3",
           "tab": "游戏",
           "status": "草稿",
           "updated": "今天",
@@ -1141,20 +975,17 @@ export const zh = {
       "plans": [
         {
           "name": "每月",
-          "id": "p1",
           "note": "每月",
           "price": "450 埃及镑",
           "members": "840 名会员"
         },
         {
-          "id": "p2",
           "name": "每年",
           "price": "4,500 埃及镑",
           "note": "每年 · 17% 折扣",
           "members": "2,100 名会员"
         },
         {
-          "id": "p3",
           "name": "学校",
           "price": "风俗",
           "note": "每学期",
@@ -1213,19 +1044,15 @@ export const zh = {
       "audience": "观众",
       "audiences": [
         {
-          "id": "全部",
           "label": "每个人"
         },
         {
-          "id": "积极的",
           "label": "活跃会员"
         },
         {
-          "id": "版主",
           "label": "版主"
         },
         {
-          "id": "被阻止",
           "label": "帐户被冻结"
         }
       ],
@@ -1290,27 +1117,21 @@ export const zh = {
       },
       "perms": [
         {
-          "id": "用户",
           "label": "用户管理"
         },
         {
-          "id": "内容",
           "label": "内容管理"
         },
         {
-          "id": "计费",
           "label": "付款方式"
         },
         {
-          "id": "报告",
           "label": "报告"
         },
         {
-          "id": "设置",
           "label": "站点设置"
         },
         {
-          "id": "审计",
           "label": "审核日志"
         }
       ],
@@ -1464,7 +1285,6 @@ export const zh = {
     },
     "cards": [
       {
-        "id": "拼写",
         "last": "昨天",
         "sub": "听到这个词并正确拼写",
         "title": "拼写挑战",
@@ -1472,7 +1292,6 @@ export const zh = {
         "plays": "12 场演出"
       },
       {
-        "id": "种族",
         "tag": "文字竞赛",
         "title": "文字竞赛",
         "last": "2天前",
@@ -1480,7 +1299,6 @@ export const zh = {
         "plays": "9 场演出"
       },
       {
-        "id": "句子",
         "tag": "句子",
         "title": "给句子排序",
         "last": "3天前",
@@ -1488,7 +1306,6 @@ export const zh = {
         "plays": "7 场演出"
       },
       {
-        "id": "猜测",
         "sub": "尝试 6 次后根据定义进行猜测",
         "last": "今天",
         "plays": "15 场演出",
@@ -1496,7 +1313,6 @@ export const zh = {
         "title": "猜词"
       },
       {
-        "id": "决斗",
         "last": "4 天前",
         "plays": "4 场演出",
         "title": "词汇对决",
@@ -1504,7 +1320,6 @@ export const zh = {
         "sub": "根据你的课程单词与玩家决斗"
       },
       {
-        "id": "倾听",
         "tag": "听力",
         "last": "昨天",
         "plays": "11 场演出",
@@ -1515,17 +1330,14 @@ export const zh = {
     "played": "轮到你了，等待对手",
     "duels": [
       {
-        "id": "d1",
         "state": "转动",
         "name": "塔里克·曼苏尔"
       },
       {
         "state": "等待",
-        "id": "d2",
         "name": "萨米·阿卜杜拉赫曼"
       },
       {
-        "id": "d3",
         "name": "优素福·卡迈勒",
         "state": "等待"
       }
@@ -1536,27 +1348,22 @@ export const zh = {
     },
     "board": [
       {
-        "id": "b1",
         "detail": "92% 准确率 · 24 场决斗",
         "name": "萨米·阿卜杜拉赫曼"
       },
       {
-        "id": "b2",
         "name": "优素福·卡迈勒",
         "detail": "88% 准确度 · 19 场决斗"
       },
       {
-        "id": "b3",
         "name": "卡里姆·埃尔根迪",
         "detail": "85% 准确度 · 21 场决斗"
       },
       {
-        "id": "b4",
         "name": "穆斯塔法·埃尔戈哈里",
         "detail": "81% 准确度 · 16 场决斗"
       },
       {
-        "id": "b5",
         "name": "卡里姆·福阿德",
         "detail": "79% 准确度 · 14 场决斗"
       }
@@ -1581,16 +1388,12 @@ export const zh = {
     "eyebrow": "您的 90 天路径",
     "stats": [
       {
-        "id": "s1",
         "label": "连续几天"
       },
       {
-        "id": "s2",
-        "value": "15分钟",
         "label": "今日目标"
       },
       {
-        "id": "s3",
         "label": "要复习的话"
       }
     ],
@@ -1608,122 +1411,82 @@ export const zh = {
     },
     "steps": [
       {
-        "id": "t1",
         "label": "课程介绍"
       },
       {
-        "id": "t2",
         "label": "6个新词"
       },
       {
-        "label": "先听听",
-        "id": "t3"
+        "label": "先听听"
       },
       {
-        "id": "t4",
         "label": "填补空白"
       },
       {
-        "id": "t5",
         "label": "第二听"
       },
       {
-        "id": "t6",
         "label": "说的话"
       },
       {
-        "id": "t7",
         "label": "短译"
       },
       {
-        "id": "t8",
         "label": "用它造句"
       },
       {
-        "id": "t9",
         "label": "快速审核"
       },
       {
-        "label": "课程测验",
-        "id": "t10"
+        "label": "课程测验"
       },
       {
-        "id": "t11",
         "label": "总结和要点"
       }
     ],
-    "word": {
-      "word": "便宜货",
-      "kicker": "每日一词",
-      "saved": "已保存",
-      "less": "较少的",
-      "more": "更多示例",
-      "listen": "听到它",
-      "phonetic": "/ˈbɑː.ɡɪn/",
-      "save": "保存这个词",
-      "quote": "“这件夹克是我打折买的。” — 我以非常优惠的价格买到了这件夹克。",
-      "meaning": "一笔划算的交易 · 低于其价值的东西",
-      "examples": [
-        "与首都相比，这里的房地产很便宜。",
-        "她讨价还价了十分钟，终于把价格降了下来。"
-      ]
-    },
     "skills": {
       "sub": "本星期",
       "items": [
         {
-          "id": "词汇",
           "label": "词汇"
         },
         {
-          "id": "语法",
           "label": "语法"
         },
         {
-          "id": "倾听",
           "label": "听力"
         },
         {
-          "id": "请讲",
           "label": "请讲"
         },
         {
-          "id": "阅读",
           "label": "阅读"
         },
         {
-          "id": "写作",
           "label": "写作"
         },
         {
-          "id": "讲话",
           "label": "对话"
         }
       ],
       "title": "你的技能"
     },
     "upcoming": {
+      "title": "你的下一堂课",
       "rows": [
         {
-          "id": "u1",
-          "icon": "书",
           "title": "会话中的词汇",
           "meta": "第 15 课 · 7 分钟"
         },
         {
-          "id": "u2",
-          "icon": "视频",
           "meta": "第 8 课 · 12 分钟",
           "title": "聆听：在市场上"
         },
         {
-          "id": "u3",
           "title": "每日一词",
-          "icon": "火花",
           "meta": "快速审阅·4分钟"
         }
-      ],
-      "title": "你的下一堂课"
+      ]
     },
     "review": {
       "title": "审查到期",
@@ -1737,7 +1500,6 @@ export const zh = {
     "title": "我的个人资料",
     "eyebrow": "轮廓",
     "avatar": "磷",
-    "plus": "卢克萨加",
     "name": "穆斯塔法·埃尔戈哈里",
     "handle": "@mostafa · 加入 2025",
     "edit": "编辑个人资料",
@@ -1749,19 +1511,15 @@ export const zh = {
     },
     "stats": [
       {
-        "id": "帖子",
         "label": "帖子"
       },
       {
-        "id": "追随者",
         "label": "追随者"
       },
       {
-        "id": "下列的",
         "label": "下列的"
       },
       {
-        "id": "等级",
         "label": "等级"
       }
     ],
@@ -1772,50 +1530,38 @@ export const zh = {
     },
     "posts": [
       {
-        "id": "p1",
         "name": "穆斯塔法·埃尔戈哈里",
-        "wordLabel": "预约",
-        "word": "预约",
         "body": "今天听了15分钟，没有翻译。 “约会”这个词在一个完整的句子中要容易得多。",
-        "wordsChip": "帖子里的话",
         "time": "3小时前·公开"
       },
       {
-        "id": "p2",
         "name": "穆斯塔法·埃尔戈哈里",
-        "word": "语境",
-        "wordLabel": "语境",
         "body": "我在没有字典的情况下阅读的第一篇完整文章。不同之处在于这些词位于清晰的上下文中。",
-        "time": "昨天·读书群里",
-        "image": "/图片/word.jpg",
-        "wordsChip": "帖子里的话"
+        "time": "昨天·读书群里"
       }
     ],
     "bio": "我每天学习英语并分享我学到的东西。我关心设计和社区，并且喜欢在睡觉前进行词汇挑战。",
     "commentPh": "写评论",
     "send": "发送",
+    "saved": "帖子已保存",
+    "liked": "喜欢",
     "ach": {
       "items": [
         {
-          "id": "a1",
           "title": "前 100 个字",
           "sub": "词汇"
         },
         {
-          "id": "a2",
           "sub": "条纹",
           "title": "连续7天"
         },
         {
-          "id": "a3",
           "sub": "游戏",
           "title": "第一次决斗"
         }
       ],
       "title": "最新成果"
     },
-    "saved": "帖子已保存",
-    "liked": "喜欢",
     "stories": {
       "title": "你的故事",
       "empty": "尚未发表任何故事。"
@@ -1825,79 +1571,53 @@ export const zh = {
       "showLess": "显示较少",
       "medals": [
         {
-          "id": "米1",
-          "icon": "铅笔",
           "label": "100字",
           "note": "在本周的练习中写 100 个单词。"
         },
         {
-          "id": "平方米",
-          "icon": "耳机",
           "label": "7天聆听",
           "note": "每天听一节课，连续 7 天。"
         },
         {
-          "icon": "引用",
-          "id": "立方米",
           "note": "在完整的句子中使用一个新单词。",
           "label": "上下文中的单词"
         }
       ],
       "medalsTitle": "每周奖牌",
       "badgesTitle": "徽章",
+      "badgesUnit": "徽章",
       "badges": [
         {
-          "icon": "玩",
-          "id": "b1",
           "label": "第一课"
         },
         {
-          "id": "b2",
-          "icon": "书",
           "label": "10 节课"
         },
         {
-          "id": "b3",
-          "icon": "层数",
           "label": "第一单元"
         },
         {
-          "id": "b4",
-          "icon": "毕业生",
           "label": "50 节课"
         },
         {
-          "icon": "火花",
-          "id": "b5",
           "label": "掌握20个单词"
         },
         {
-          "id": "b6",
-          "icon": "网格",
           "label": "10 单位"
         },
         {
-          "icon": "火焰",
-          "id": "b7",
           "label": "连续3天"
         },
         {
-          "id": "b8",
-          "icon": "日历",
           "label": "连续一周"
         },
         {
-          "id": "b9",
-          "icon": "杯",
           "label": "500分"
         },
         {
-          "icon": "月亮",
-          "id": "乙10",
           "label": "猫头鹰"
         }
-      ],
-      "badgesUnit": "徽章"
+      ]
     },
     "settings": {
       "email": {
@@ -1905,7 +1625,6 @@ export const zh = {
         "ph": "新电子邮件",
         "cancel": "取消",
         "save": "节省",
-        "value": "mostafa@example.com",
         "bad": "输入有效的电子邮件",
         "private": "任何人都不可见",
         "saved": "电子邮件已更新"
@@ -1925,17 +1644,14 @@ export const zh = {
         "title": "已登录的设备",
         "list": [
           {
-            "id": "d1",
             "meta": "开罗 · 今天 9:41 PM",
             "name": "谷歌浏览器·Windows"
           },
           {
-            "id": "d2",
             "name": "Safari·iPhone",
             "meta": "开罗 · 昨天 11:02 PM"
           },
           {
-            "id": "d3",
             "name": "铬·MacBook",
             "meta": "亚历山大 · 周四下午 6:20"
           }
@@ -1952,7 +1668,6 @@ export const zh = {
         "title": "删除帐户",
         "modalTitle": "删除帐户",
         "confirm": "删除帐户",
-        "word": "删除",
         "sub": "永久且不可撤销",
         "placeholder": "此版本中无法删除（占位符）",
         "modalBody": "删除是永久性的且无法撤消。输入“删除”进行确认。",
@@ -1981,18 +1696,6 @@ export const zh = {
         "sub": "界面语言和页面方向",
         "noMatch": "没有语言与该搜索匹配。"
       },
-      "password": {
-        "title": "密码",
-        "modalTitle": "更改密码",
-        "current": "当前密码",
-        "next": "新密码",
-        "confirm": "确认新密码",
-        "short": "至少 8 个字符",
-        "save": "节省",
-        "bad": "两个密码不匹配",
-        "done": "密码已更新",
-        "sub": "最后更改于 3 个月前"
-      },
       "browser": {
         "off": "离开",
         "sub": "即使网站在后台也会显示系统通知",
@@ -2009,27 +1712,22 @@ export const zh = {
       "notifPrefs": {
         "rows": [
           {
-            "id": "评论",
             "label": "评论",
             "sub": "当有人评论你的帖子时"
           },
           {
-            "id": "追随者",
             "label": "追随者",
             "sub": "当有人开始关注你时"
           },
           {
-            "id": "喜欢",
             "label": "喜欢",
             "sub": "当有人喜欢你的帖子时"
           },
           {
-            "id": "消息",
             "label": "留言",
             "sub": "来自社区的新消息"
           },
           {
-            "id": "宣布",
             "label": "公告",
             "sub": "平台及研讨会公告"
           }
@@ -2079,7 +1777,6 @@ export const zh = {
     },
     "items": [
       {
-        "id": "n1",
         "initials": "S",
         "time": "12 分钟前",
         "name": "萨尔瓦·阿卜杜勒·拉赫曼",
@@ -2087,7 +1784,6 @@ export const zh = {
         "sub": "你关于从上下文中学习单词的帖子"
       },
       {
-        "id": "n2",
         "name": "优素福·卡迈勒",
         "initials": "是",
         "time": "一小时前",
@@ -2096,12 +1792,10 @@ export const zh = {
       {
         "initials": "右",
         "text": "在帖子中提到你",
-        "id": "n3",
         "time": "两小时前",
         "name": "阅读社区"
       },
       {
-        "id": "n4",
         "initials": "K",
         "time": "昨天",
         "name": "卡里姆·法蒂",
@@ -2111,14 +1805,12 @@ export const zh = {
       {
         "name": "连续日数",
         "time": "昨天",
-        "text": "如果您没有完成今天的课程，您将失去连续记录",
-        "id": "n5"
+        "text": "如果您没有完成今天的课程，您将失去连续记录"
       },
       {
         "name": "公告",
         "time": "两天前",
-        "text": "周四晚上 8 点发音研讨会",
-        "id": "n6"
+        "text": "周四晚上 8 点发音研讨会"
       }
     ],
     "markedAll": "所有通知均标记为已读",
@@ -2128,7 +1820,6 @@ export const zh = {
       "sub": "通知在这些时间内保持静音且不会振动，并在结束后恢复。",
       "from": "从",
       "on": "在",
-      "to": "到",
       "off": "离开",
       "onToast": "安静时间已开启",
       "offToast": "安静时间已关闭"
@@ -2152,26 +1843,21 @@ export const zh = {
     "levels": [
       {
         "name": "基础",
-        "note": "完全的",
-        "id": "f"
+        "note": "完全的"
       },
       {
-        "id": "a1",
         "note": "完全的",
         "name": "A1级"
       },
       {
-        "id": "a2",
         "name": "A2级",
         "note": "12 单位中的 6 单位"
       },
       {
-        "id": "b1",
         "note": "锁定",
         "name": "B1级"
       },
       {
-        "id": "b2",
         "note": "锁定",
         "name": "B2级"
       }
@@ -2180,7 +1866,6 @@ export const zh = {
     "unitsTitle": "单位",
     "units": [
       {
-        "id": "u1",
         "name": "第一单元",
         "label": "完全的",
         "state": "完毕",
@@ -2188,20 +1873,17 @@ export const zh = {
       },
       {
         "label": "完全的",
-        "id": "u2",
         "state": "完毕",
         "name": "第二单元",
         "sub": "日常生活·12课·单元测试"
       },
       {
         "name": "第三单元",
-        "id": "u3",
         "state": "现在",
         "label": "进行中",
         "sub": "购物和购买 · 12 课中的 6 课"
       },
       {
-        "id": "u4",
         "name": "第四单元",
         "label": "锁定",
         "state": "锁定",
@@ -2209,7 +1891,6 @@ export const zh = {
       }
     ],
     "stepsTitle": "课程步骤",
-    "stepWord": "课",
     "stepDone": "完毕",
     "stepNow": "现在",
     "stepNext": "下一个",

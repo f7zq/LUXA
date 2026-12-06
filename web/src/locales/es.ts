@@ -8,16 +8,13 @@ export const es = {
             "label": "Hogar"
           },
           {
-            "label": "Lecciones",
-            "to": "/aprender"
+            "label": "Lecciones"
           },
           {
-            "label": "Práctica",
-            "to": "/aprender/entrenar"
+            "label": "Práctica"
           },
           {
-            "label": "Agujas",
-            "to": "/agujas"
+            "label": "Agujas"
           }
         ],
         "title": "Empezar a aprender"
@@ -25,16 +22,13 @@ export const es = {
       {
         "items": [
           {
-            "label": "Comunidad",
-            "to": "/comunidades"
+            "label": "Comunidad"
           },
           {
-            "label": "Juegos",
-            "to": "/juegos"
+            "label": "Juegos"
           },
           {
-            "label": "Mensajes",
-            "to": "/mensajes"
+            "label": "Mensajes"
           }
         ],
         "title": "Conéctate y explora"
@@ -43,16 +37,13 @@ export const es = {
         "title": "tu espacio",
         "items": [
           {
-            "label": "Perfil",
-            "to": "/perfil"
+            "label": "Perfil"
           },
           {
-            "label": "Notificaciones",
-            "to": "/notificaciones"
+            "label": "Notificaciones"
           },
           {
-            "label": "Ajustes",
-            "to": "/ajustes"
+            "label": "Ajustes"
           }
         ]
       }
@@ -62,26 +53,21 @@ export const es = {
         "label": "Hogar"
       },
       {
-        "label": "Lecciones",
-        "to": "/aprender"
+        "label": "Lecciones"
       },
       {
-        "label": "Comunidad",
-        "to": "/comunidades"
+        "label": "Comunidad"
       },
       {
-        "label": "Juegos",
-        "to": "/juegos"
+        "label": "Juegos"
       },
       {
-        "label": "Mensajes",
-        "to": "/mensajes"
+        "label": "Mensajes"
       }
     ],
     "aria": "Navegación",
     "more": "Más",
     "plus": {
-      "title": "LUJO Plus",
       "sub": "Funciones adicionales para miembros"
     }
   },
@@ -95,17 +81,14 @@ export const es = {
     "discoverRows": [
       {
         "title": "Juegos",
-        "to": "/juegos",
         "sub": "Aprende compitiendo"
       },
       {
         "title": "Comunidades",
-        "to": "/comunidades",
         "sub": "Intereses que te reúnen"
       },
       {
         "title": "Lecciones",
-        "to": "/aprender",
         "sub": "Tu camino de aprendizaje"
       }
     ],
@@ -161,18 +144,7 @@ export const es = {
     "storyReactSent": "Tu reacción fue enviada",
     "storyMenu": "Opciones de historia",
     "storyLinkCopied": "Enlace copiado",
-    "word": {
-      "stop": "Detener",
-      "term": "recolectar",
-      "gloss": "Reunir cosas dispersas en un solo lugar.",
-      "kicker": "Palabra del día · de la lección de palabras enlazadas",
-      "foot": "Tipo de palabra · ver un ejemplo",
-      "ipa": "/ˈɡæð.ər/",
-      "cta": "abre la lección",
-      "play": "escucha la palabra"
-    },
     "composer": {
-      "image": "Foto",
       "publish": "Correo",
       "video": "Video",
       "poll": "Encuesta",
@@ -259,10 +231,7 @@ export const es = {
     "login": {
       "email": "Correo electrónico",
       "title": "Iniciar sesión",
-      "password": "Contraseña",
       "emailPlaceholder": "nombre@ejemplo.com",
-      "showPassword": "Mostrar contraseña",
-      "hidePassword": "Ocultar contraseña",
       "remember": "Acuérdate de mí",
       "forgot": "¿Olvidaste tu contraseña?",
       "submit": "Iniciar sesión",
@@ -270,7 +239,6 @@ export const es = {
       "google": "Continuar con Google",
       "noAccount": "¿Aún no tienes cuenta?",
       "create": "Crea uno",
-      "errPassword": "Ingrese su contraseña.",
       "sub": "Continúe donde lo dejó: sus lecciones y comunidades lo están esperando.",
       "errEmail": "Ingrese una dirección de correo electrónico válida.",
       "notice": "Esta es solo una vista previa de la interfaz de usuario. No hay ningún servidor conectado, por lo que iniciar sesión no hace nada."
@@ -280,13 +248,11 @@ export const es = {
       "username": "Nombre de usuario",
       "available": "Disponible",
       "email": "Correo electrónico",
-      "password": "Contraseña",
       "strengthLabel": "Fuerza de la contraseña:",
       "strengthValue": "Medio",
       "submit": "Crear una cuenta",
       "signIn": "Iniciar sesión",
       "haveAccount": "¿Ya tienes una cuenta?",
-      "termsLabel": "Condiciones de uso",
       "sub": "Un minuto y comenzamos tu primera lección.",
       "privacyLabel": "y la Política de Privacidad",
       "usernamePlaceholder": "mostafa_eg",
@@ -294,7 +260,6 @@ export const es = {
       "consentAria": "Acepte los Términos de uso y la Política de privacidad",
       "strengthHint": "Al menos 12 caracteres y no una palabra común ni un nombre conocido."
     },
-    "quoteSource": "Comunidad LUXA · del encuentro mensual de lectura",
     "quote": "Un pequeño paso al día y dentro de un año te encontrarás en otro lugar.",
     "verify": {
       "title": "Confirma tu correo electrónico",
@@ -326,7 +291,6 @@ export const es = {
     },
     "resetNew": {
       "title": "Nueva contraseña",
-      "password": "Nueva contraseña",
       "strengthLabel": "Fuerza de la contraseña:",
       "strengthWeak": "Débil",
       "strengthMedium": "Medio",
@@ -345,82 +309,6 @@ export const es = {
       "ready": "Has llegado al final. Puedes aceptar ahora.",
       "accept": "Acepto los términos",
       "acceptedOn": "Su acuerdo se registró en este dispositivo el"
-    },
-    "terms": {
-      "sections": [
-        {
-          "body": [
-            "LUXA es una plataforma de aprendizaje de idiomas que mantiene las lecciones y la comunidad en un solo lugar. Seguimos desarrollándolo y podemos agregar o cambiar funciones sin perjudicar sus derechos.",
-            "Algunas funciones pueden ser experimentales o no estar disponibles en su país; lo diremos cuando corresponda."
-          ],
-          "title": "¿Qué es LUXA?"
-        },
-        {
-          "title": "tu cuenta",
-          "body": [
-            "Necesita una cuenta para la mayoría de las funciones. El nombre y correo electrónico que registres deben ser exactos y una cuenta por persona.",
-            "Usted es responsable de mantener segura su contraseña y de todo lo que se haga desde su cuenta. Díganos de inmediato si nota un inicio de sesión que no reconoce."
-          ]
-        },
-        {
-          "title": "Uso aceptable",
-          "body": [
-            "No utilice la plataforma para abusar, amenazar o hacerse pasar por nadie, ni para publicar contenido ilegal, engañoso o malicioso.",
-            "No intente interrumpir el servicio, eludir sus límites técnicos ni recopilar datos de otros miembros automáticamente sin permiso."
-          ]
-        },
-        {
-          "title": "Normas comunitarias",
-          "body": [
-            "LUXA es un lugar para aprender juntos. Respete a las personas que no estén de acuerdo con usted y manténgase alejado del discurso de odio, el acoso y la incitación.",
-            "Puede denunciar contenido que infrinja estas reglas, y nosotros revisamos los informes y actuamos en consecuencia. Podemos eliminar contenido o restringir una cuenta cuando se repite una infracción."
-          ]
-        },
-        {
-          "title": "Contenido y propiedad",
-          "body": [
-            "Tu contenido sigue siendo tuyo. Al publicarlo, nos otorga una licencia no exclusiva para mostrarlo y distribuirlo dentro de la plataforma tal como lo ven los miembros.",
-            "El diseño de la plataforma, las lecciones, los materiales y las marcas pertenecen a LUXA o sus licenciantes y no pueden copiarse ni revenderse."
-          ]
-        },
-        {
-          "title": "Lecciones y materiales",
-          "body": [
-            "Los materiales de aprendizaje son para uso personal. No se pueden volver a publicar, vender ni utilizar para entrenar otro producto sin permiso por escrito.",
-            "Trabajamos para mantener el material preciso, pero el aprendizaje es su propio trabajo y no prometemos un resultado o nivel de examen en particular."
-          ]
-        },
-        {
-          "body": [
-            "Los detalles, el precio y la duración de cualquier suscripción aparecen antes de comprar y no se cobra nada sin su consentimiento explícito.",
-            "Los pagos no están habilitados en esta versión de la plataforma. Cualquier precio o función paga que se muestre es solo una vista previa de la interfaz."
-          ],
-          "title": "Suscripciones y pagos"
-        },
-        {
-          "title": "Finalizando tu cuenta",
-          "body": [
-            "Puede eliminar su cuenta en cualquier momento desde la configuración de su perfil. La eliminación detiene su acceso y elimina su propio contenido.",
-            "Podemos suspender una cuenta que infrinja estos términos y le informaremos el motivo en la medida de lo posible."
-          ]
-        },
-        {
-          "title": "Cambios a estos términos",
-          "body": [
-            "Podemos actualizar estos términos a medida que cambien el servicio o las reglas. La actualización se publica aquí con su fecha, y te informaremos dentro de la plataforma si el cambio es significativo.",
-            "Continuar utilizando la plataforma después de una actualización significa que aceptas la versión vigente."
-          ]
-        },
-        {
-          "title": "Contacto",
-          "body": [
-            "Para cualquier pregunta sobre estos términos escribe a support@luxa.example y te responderemos lo antes posible."
-          ]
-        }
-      ],
-      "title": "Condiciones de uso",
-      "intro": "Bienvenidos a LUXA. Estos términos cubren su uso de la plataforma: las lecciones, la comunidad, los juegos y los mensajes. Al utilizar la plataforma, usted los acepta. Léelos a tu propio ritmo y escríbenos si necesitas explicar algo.",
-      "updated": "Última actualización: diciembre de 2026"
     }
   },
   "landing": {
@@ -450,7 +338,6 @@ export const es = {
           "title": "Aprendizaje diario"
         }
       ],
-      "body": "LUXA es una empresa de aprendizaje social: amigos, publicaciones, juegos y desafíos en una experiencia realmente divertida.",
       "orbit": "APRENDER · JUGAR · CONECTAR",
       "proof": "Aprende, comparte y compite con tu círculo"
     },
@@ -479,7 +366,6 @@ export const es = {
       "cta": "Únete gratis"
     },
     "footer": {
-      "terms": "Términos",
       "privacy": "Privacidad",
       "pricing": "Precios",
       "contact": "Contacto",
@@ -568,22 +454,18 @@ export const es = {
     "tiles": [
       {
         "title": "Revisar",
-        "icon": "controlar",
         "sub": "Competición y organización"
       },
       {
         "title": "Informes",
-        "icon": "bandera",
         "sub": "Informes y contenido"
       },
       {
         "title": "Bot",
-        "icon": "brillar",
         "sub": "Respuestas y preguntas sugeridas"
       },
       {
         "title": "Apoyo",
-        "icon": "usuarios",
         "sub": "Consultar transferencias y pagos"
       }
     ],
@@ -602,9 +484,9 @@ export const es = {
       "ignore": "ignorar el informe",
       "log": "Historia"
     },
+    "empty": "No hay informes en este filtro.",
     "items": [
       {
-        "id": "correo",
         "state": "abierto",
         "tag": "Abuso",
         "time": "hace 3 minutos",
@@ -613,7 +495,6 @@ export const es = {
         "body": "La publicación nombra y ataca a un estudiante."
       },
       {
-        "id": "comentario",
         "state": "revisar",
         "body": "El comentario está dirigido a otro miembro del mismo hilo.",
         "title": "Comentario reportado",
@@ -623,7 +504,6 @@ export const es = {
       },
       {
         "state": "revisar",
-        "id": "cuenta",
         "tag": "Correo basura",
         "place": "Mensajes",
         "body": "La cuenta envía enlaces pagos en privado.",
@@ -631,7 +511,6 @@ export const es = {
         "time": "Hace 51 minutos"
       }
     ],
-    "empty": "No hay informes en este filtro.",
     "logged": "La historia está sólo en la maqueta aprobada.",
     "ignored": "Informe ignorado",
     "hidden": "Contenido oculto"
@@ -678,14 +557,12 @@ export const es = {
     "activity": {
       "filters": {
         "all": "Todo",
-        "posts": "Publicaciones",
-        "comments": "Comentarios"
+        "posts": "Publicaciones"
       },
       "items": [
         {
           "place": "en el club de lectura",
           "name": "Mariam Elgendy",
-          "term": "consistencia",
           "time": "hace 35 minutos",
           "text": "Guardé cinco notas del artículo de hoy y cada palabra en la que me detuve fue a mi cuaderno. ¿Deberíamos intentar una revisión grupal mañana?"
         }
@@ -836,59 +713,39 @@ export const es = {
     "me": "Tú",
     "now": "Ahora",
     "system": "Sistema",
+    "count": "filas",
     "modules": [
       {
-        "id": "descripción general",
-        "label": "Descripción general",
-        "icon": "encuesta"
+        "label": "Descripción general"
       },
       {
-        "id": "usuarios",
-        "label": "Usuarios",
-        "icon": "usuarios"
+        "label": "Usuarios"
       },
       {
-        "id": "contenido",
-        "label": "Contenido",
-        "icon": "libro"
+        "label": "Contenido"
       },
       {
-        "id": "facturación",
-        "label": "Suscripciones",
-        "icon": "estrella"
+        "label": "Suscripciones"
       },
       {
-        "id": "notificar",
-        "icon": "campana",
         "label": "Notificaciones masivas"
       },
       {
-        "id": "auditoría",
-        "label": "Registro de auditoría",
-        "icon": "lápiz"
+        "label": "Registro de auditoría"
       },
       {
-        "id": "roles",
-        "icon": "controlar",
         "label": "Roles"
       },
       {
-        "label": "Configuración del sitio",
-        "id": "ajustes",
-        "icon": "ajustes"
+        "label": "Configuración del sitio"
       },
       {
-        "id": "apoyo",
-        "icon": "mensaje",
         "label": "Tickets de soporte"
       },
       {
-        "id": "salud",
-        "icon": "brillar",
         "label": "Salud del sistema"
       }
     ],
-    "count": "filas",
     "placeholder": "Marcador de posición",
     "users": {
       "title": "Gestión de usuarios",
@@ -916,13 +773,11 @@ export const es = {
       "actions": {
         "unblock": "Desatascar",
         "block": "Bloquear",
-        "export": "Exportar CSV",
-        "password": "Restablecer la contraseña"
+        "export": "Exportar CSV"
       },
       "sub": "Busque y filtre, bloquee y desbloquee, cambie el rol y la última actividad en cada cuenta.",
       "rows": [
         {
-          "id": "u1",
           "name": "Salwa Abdelrahman",
           "email": "salwa@luxa.app",
           "last": "hace 4 minutos",
@@ -931,7 +786,6 @@ export const es = {
           "joined": "12 de marzo"
         },
         {
-          "id": "u2",
           "role": "miembro",
           "status": "activo",
           "last": "hace 18 minutos",
@@ -940,7 +794,6 @@ export const es = {
           "email": "m.adel@luxa.app"
         },
         {
-          "id": "u3",
           "name": "Mariam Elgendy",
           "role": "moderador",
           "email": "mariam@luxa.app",
@@ -950,7 +803,6 @@ export const es = {
         },
         {
           "role": "miembro",
-          "id": "u4",
           "last": "Ayer",
           "status": "obstruido",
           "name": "Youssef El Sharif",
@@ -961,7 +813,6 @@ export const es = {
           "role": "administración",
           "status": "activo",
           "last": "Ahora",
-          "id": "u5",
           "name": "Nour Hasan",
           "email": "nour@luxa.app",
           "joined": "15 de diciembre"
@@ -972,15 +823,13 @@ export const es = {
           "last": "Hace 3 días",
           "email": "ahmed@luxa.app",
           "name": "Ahmed Sami",
-          "id": "u6",
           "joined": "20 mayo"
         }
       ],
       "roleChanged": "Rol cambiado",
       "unblocked": "Cuenta desbloqueada",
       "blocked": "Cuenta bloqueada",
-      "empty": "Ningún usuario coincide con la búsqueda.",
-      "passwordNote": "El restablecimiento de contraseña es un marcador de posición: necesita un buzón que funcione."
+      "empty": "Ningún usuario coincide con la búsqueda."
     },
     "exported": "Archivo descargado",
     "empty": "No hay filas coincidentes.",
@@ -988,7 +837,6 @@ export const es = {
       "title": "Gestión de contenidos",
       "tabs": {
         "lessons": "Lecciones",
-        "words": "Palabras",
         "stories": "Historias",
         "games": "Juegos"
       },
@@ -1018,7 +866,6 @@ export const es = {
       "editPh": "Nombre del artículo",
       "items": [
         {
-          "id": "l1",
           "tab": "lecciones",
           "status": "publicado",
           "updated": "Hace 2 días",
@@ -1028,18 +875,15 @@ export const es = {
           "tab": "lecciones",
           "status": "publicado",
           "updated": "Hace 4 días",
-          "title": "el tiempo presente",
-          "id": "l2"
+          "title": "el tiempo presente"
         },
         {
-          "id": "l3",
           "tab": "lecciones",
           "status": "borrador",
           "updated": "hace una hora",
           "title": "50 palabras comunes"
         },
         {
-          "id": "l4",
           "tab": "lecciones",
           "status": "archivado",
           "updated": "hace una semana",
@@ -1049,32 +893,27 @@ export const es = {
           "title": "consistencia",
           "tab": "palabras",
           "status": "publicado",
-          "updated": "Ayer",
-          "id": "w1"
+          "updated": "Ayer"
         },
         {
           "title": "recoger",
           "status": "publicado",
-          "id": "w2",
           "tab": "palabras",
           "updated": "Ayer"
         },
         {
-          "id": "w3",
           "title": "pensar",
           "status": "borrador",
           "tab": "palabras",
           "updated": "hace 3 horas"
         },
         {
-          "id": "w4",
           "tab": "palabras",
           "title": "descomponer",
           "updated": "Hace 9 días",
           "status": "archivado"
         },
         {
-          "id": "s1",
           "tab": "historias",
           "status": "publicado",
           "updated": "Hace 3 días",
@@ -1082,14 +921,12 @@ export const es = {
         },
         {
           "tab": "historias",
-          "id": "s2",
           "status": "borrador",
           "updated": "Hoy",
           "title": "Una carta desde El Cairo"
         },
         {
           "tab": "historias",
-          "id": "s3",
           "status": "archivado",
           "updated": "Hace 12 días",
           "title": "el ultimo viaje"
@@ -1098,18 +935,15 @@ export const es = {
           "tab": "juegos",
           "status": "publicado",
           "updated": "Hace 2 días",
-          "title": "desafío de palabras",
-          "id": "g1"
+          "title": "desafío de palabras"
         },
         {
-          "id": "g2",
           "tab": "juegos",
           "title": "Ordena la frase",
           "updated": "Hace 5 días",
           "status": "publicado"
         },
         {
-          "id": "g3",
           "status": "borrador",
           "tab": "juegos",
           "updated": "Hoy",
@@ -1139,14 +973,12 @@ export const es = {
       "refunded": "Reintegrado",
       "plans": [
         {
-          "id": "p1",
           "name": "Mensual",
           "note": "por mes",
           "members": "840 miembros",
           "price": "450 libras esterlinas"
         },
         {
-          "id": "p2",
           "name": "Anual",
           "price": "4.500 libras esterlinas",
           "note": "por año · 17% de descuento",
@@ -1154,7 +986,6 @@ export const es = {
         },
         {
           "price": "Costumbre",
-          "id": "p3",
           "name": "Escuelas",
           "members": "12 escuelas",
           "note": "por término"
@@ -1213,19 +1044,15 @@ export const es = {
       "audience": "Audiencia",
       "audiences": [
         {
-          "id": "todo",
           "label": "Todos"
         },
         {
-          "id": "activo",
           "label": "Miembros activos"
         },
         {
-          "id": "moderadores",
           "label": "Moderadores"
         },
         {
-          "id": "obstruido",
           "label": "Cuentas bloqueadas"
         }
       ],
@@ -1290,27 +1117,21 @@ export const es = {
       },
       "perms": [
         {
-          "id": "usuarios",
           "label": "Gestión de usuarios"
         },
         {
-          "id": "contenido",
           "label": "Gestión de contenidos"
         },
         {
-          "label": "Pagos",
-          "id": "facturación"
+          "label": "Pagos"
         },
         {
-          "id": "informes",
           "label": "Informes"
         },
         {
-          "id": "ajustes",
           "label": "Configuración del sitio"
         },
         {
-          "id": "auditoría",
           "label": "Registro de auditoría"
         }
       ],
@@ -1466,13 +1287,11 @@ export const es = {
       {
         "last": "Ayer",
         "tag": "ORTOGRAFÍA",
-        "id": "ortografía",
         "title": "desafío de ortografía",
         "plays": "12 jugadas",
         "sub": "Escucha la palabra y deletréala bien"
       },
       {
-        "id": "carrera",
         "last": "Hace 2 días",
         "title": "carrera de palabras",
         "tag": "CARRERA DE PALABRAS",
@@ -1480,7 +1299,6 @@ export const es = {
         "sub": "Elige el sinónimo antes de que acabe el tiempo"
       },
       {
-        "id": "oración",
         "tag": "ORACIÓN",
         "title": "Ordena la frase",
         "last": "Hace 3 días",
@@ -1488,7 +1306,6 @@ export const es = {
         "plays": "7 jugadas"
       },
       {
-        "id": "adivinar",
         "last": "Hoy",
         "plays": "15 jugadas",
         "tag": "Adivina la palabra",
@@ -1496,7 +1313,6 @@ export const es = {
         "sub": "Adivina la definición en 6 intentos."
       },
       {
-        "id": "duelo",
         "title": "duelo de vocabulario",
         "tag": "DUELO DE VOCABIO",
         "last": "Hace 4 días",
@@ -1504,7 +1320,6 @@ export const es = {
         "plays": "4 jugadas"
       },
       {
-        "id": "escuchando",
         "tag": "ESCUCHANDO",
         "last": "Ayer",
         "sub": "Escucha el clip y elige la palabra.",
@@ -1515,18 +1330,15 @@ export const es = {
     "played": "Ha llegado tu turno, esperando al oponente.",
     "duels": [
       {
-        "id": "d1",
         "state": "doblar",
         "name": "Tarek Mansour"
       },
       {
-        "id": "d2",
         "state": "espera",
         "name": "Sami Abdelrahman"
       },
       {
         "name": "Youssef Kamel",
-        "id": "d3",
         "state": "espera"
       }
     ],
@@ -1536,27 +1348,22 @@ export const es = {
     },
     "board": [
       {
-        "id": "b1",
         "detail": "92% de precisión · 24 duelos",
         "name": "Sami Abdelrahman"
       },
       {
-        "id": "b2",
         "name": "Youssef Kamel",
         "detail": "88% de precisión · 19 duelos"
       },
       {
         "name": "Karim Elgendy",
-        "id": "b3",
         "detail": "85% de precisión · 21 duelos"
       },
       {
-        "id": "b4",
         "detail": "81% de precisión · 16 duelos",
         "name": "Mostafa Elgohary"
       },
       {
-        "id": "b5",
         "name": "Karim Fouad",
         "detail": "79% de precisión · 14 duelos"
       }
@@ -1581,16 +1388,12 @@ export const es = {
     },
     "stats": [
       {
-        "id": "s1",
         "label": "Días seguidos"
       },
       {
-        "id": "s2",
-        "value": "15 minutos",
         "label": "objetivo de hoy"
       },
       {
-        "id": "s3",
         "label": "Palabras para repasar"
       }
     ],
@@ -1608,95 +1411,61 @@ export const es = {
     },
     "steps": [
       {
-        "id": "t1",
         "label": "Introducción a la lección"
       },
       {
-        "id": "t2",
         "label": "6 nuevas palabras"
       },
       {
-        "id": "t3",
         "label": "primero escucha"
       },
       {
-        "id": "t4",
         "label": "llenar el hueco"
       },
       {
-        "id": "t5",
         "label": "Segunda escucha"
       },
       {
-        "label": "Di las palabras",
-        "id": "t6"
+        "label": "Di las palabras"
       },
       {
-        "id": "t7",
         "label": "Traducción corta"
       },
       {
-        "id": "t8",
         "label": "Úselo en una oración"
       },
       {
-        "id": "t9",
         "label": "Revisión rápida"
       },
       {
-        "id": "t10",
         "label": "cuestionario de lección"
       },
       {
-        "id": "t11",
         "label": "Resumen y puntos"
       }
     ],
-    "word": {
-      "word": "negociar",
-      "phonetic": "/ˈbɑː.ɡɪn/",
-      "kicker": "PALABRA DEL DÍA",
-      "less": "Menos",
-      "quote": "\"Conseguí esta chaqueta a precio de ganga\". — Conseguí esta chaqueta a muy buen precio.",
-      "meaning": "Un buen trato · algo por debajo de su valor",
-      "examples": [
-        "Los bienes raíces aquí son una ganga en comparación con la capital.",
-        "Negoció durante diez minutos y bajó el precio."
-      ],
-      "save": "guarda la palabra",
-      "saved": "Guardado",
-      "listen": "Escúchalo",
-      "more": "Más ejemplos"
-    },
     "skills": {
       "sub": "Esta semana",
       "items": [
         {
-          "id": "vocabulario",
           "label": "Vocabulario"
         },
         {
-          "id": "gramática",
           "label": "Gramática"
         },
         {
-          "id": "escuchando",
           "label": "Escuchando"
         },
         {
-          "id": "discurso",
           "label": "Discurso"
         },
         {
-          "id": "lectura",
           "label": "Lectura"
         },
         {
-          "id": "escribiendo",
           "label": "Escribiendo"
         },
         {
-          "id": "hablar",
           "label": "Conversación"
         }
       ],
@@ -1710,21 +1479,15 @@ export const es = {
     "upcoming": {
       "rows": [
         {
-          "id": "u1",
-          "icon": "libro",
           "title": "Vocabulario en la conversación.",
           "meta": "Lección 15 · 7 minutos"
         },
         {
-          "id": "u2",
-          "icon": "video",
           "title": "Escuchando: en el mercado",
           "meta": "Lección 8 · 12 minutos"
         },
         {
-          "id": "u3",
           "meta": "Revisión rápida · 4 minutos",
-          "icon": "brillar",
           "title": "palabra del dia"
         }
       ],
@@ -1737,7 +1500,6 @@ export const es = {
     "title": "mi perfil",
     "eyebrow": "PERFIL",
     "avatar": "PAG",
-    "plus": "LUJO Plus",
     "edit": "Editar perfil",
     "name": "Mostafa Elgohary",
     "menu": {
@@ -1748,19 +1510,15 @@ export const es = {
     },
     "stats": [
       {
-        "id": "publicaciones",
         "label": "publicaciones"
       },
       {
-        "id": "seguidores",
         "label": "seguidores"
       },
       {
-        "id": "siguiente",
         "label": "siguiente"
       },
       {
-        "id": "nivel",
         "label": "nivel"
       }
     ],
@@ -1771,23 +1529,14 @@ export const es = {
     },
     "posts": [
       {
-        "id": "p1",
         "name": "Mostafa Elgohary",
-        "wordLabel": "cita",
-        "word": "cita",
         "body": "Terminé 15 minutos de escucha hoy sin traducción. La palabra cita era mucho más fácil dentro de una oración completa.",
-        "time": "Hace 3 horas · público",
-        "wordsChip": "Palabras en la publicación"
+        "time": "Hace 3 horas · público"
       },
       {
-        "id": "p2",
         "name": "Mostafa Elgohary",
-        "word": "contexto",
-        "wordLabel": "contexto",
-        "wordsChip": "Palabras en la publicación",
         "time": "Ayer · en el grupo de lectura",
-        "body": "El primer artículo completo que leí sin diccionario. Lo que marcó la diferencia fue que las palabras estaban en un contexto claro.",
-        "image": "/imagenes/palabra.jpg"
+        "body": "El primer artículo completo que leí sin diccionario. Lo que marcó la diferencia fue que las palabras estaban en un contexto claro."
       }
     ],
     "bio": "Aprendo inglés todos los días y comparto lo que aprendo. Me preocupo por el diseño y las comunidades, y me gusta un desafío de vocabulario antes de dormir.",
@@ -1797,17 +1546,14 @@ export const es = {
     "ach": {
       "items": [
         {
-          "id": "a1",
           "sub": "Vocabulario",
           "title": "Primeras 100 palabras"
         },
         {
-          "id": "a2",
           "sub": "Racha",
           "title": "7 días seguidos"
         },
         {
-          "id": "a3",
           "sub": "Juegos",
           "title": "primer duelo"
         }
@@ -1817,80 +1563,54 @@ export const es = {
     "saved": "Publicación guardada",
     "commentPh": "Escribe un comentario",
     "achPage": {
+      "showLess": "Mostrar menos",
+      "showAll": "Mostrar todo",
       "medals": [
         {
-          "icon": "lápiz",
-          "id": "m1",
           "label": "100 palabras",
           "note": "Escribe 100 palabras en los ejercicios de esta semana."
         },
         {
-          "id": "m2",
-          "icon": "auriculares",
           "label": "7 días de escucha",
           "note": "Escuche una lección todos los días durante siete días."
         },
         {
-          "icon": "cita",
-          "id": "m3",
           "label": "Palabra en contexto",
           "note": "Utilice una palabra nueva en una oración completa."
         }
       ],
-      "showLess": "Mostrar menos",
-      "showAll": "Mostrar todo",
       "medalsTitle": "medallas semanales",
       "badgesTitle": "Insignias",
       "badgesUnit": "insignias",
       "badges": [
         {
-          "icon": "jugar",
-          "id": "b1",
           "label": "Primera lección"
         },
         {
-          "icon": "libro",
-          "id": "b2",
           "label": "10 lecciones"
         },
         {
-          "id": "b3",
-          "icon": "capas",
           "label": "Primera unidad"
         },
         {
-          "id": "b4",
-          "icon": "graduado",
           "label": "50 lecciones"
         },
         {
-          "id": "b5",
-          "icon": "brillar",
           "label": "20 palabras dominadas"
         },
         {
-          "id": "b6",
-          "icon": "red",
           "label": "10 unidades"
         },
         {
-          "icon": "llama",
-          "label": "racha de 3 días",
-          "id": "b7"
+          "label": "racha de 3 días"
         },
         {
-          "icon": "calendario",
-          "id": "b8",
           "label": "Racha de semana"
         },
         {
-          "id": "b9",
-          "icon": "trofeo",
           "label": "500 puntos"
         },
         {
-          "id": "b10",
-          "icon": "luna",
           "label": "Ave nocturna"
         }
       ]
@@ -1907,7 +1627,6 @@ export const es = {
         "bad": "Introduce un correo electrónico válido",
         "save": "Ahorrar",
         "cancel": "Cancelar",
-        "value": "mostafa@ejemplo.com",
         "saved": "Correo electrónico actualizado",
         "private": "No visible para nadie"
       },
@@ -1927,17 +1646,14 @@ export const es = {
         "last": "último activo en la computadora, hoy",
         "list": [
           {
-            "id": "d1",
             "name": "Cromo · Windows",
             "meta": "El Cairo · hoy 21:41"
           },
           {
-            "id": "d2",
             "name": "Safari · iPhone",
             "meta": "El Cairo · ayer 23:02"
           },
           {
-            "id": "d3",
             "meta": "Alejandría · Jueves 6:20 p.m.",
             "name": "Cromo · MacBook"
           }
@@ -1951,7 +1667,6 @@ export const es = {
       "delete": {
         "title": "Eliminar cuenta",
         "modalTitle": "Eliminar cuenta",
-        "word": "borrar",
         "confirm": "Eliminar cuenta",
         "modalBody": "La eliminación es permanente y no se puede deshacer. Escriba \"eliminar\" para confirmar.",
         "sub": "Permanente y no se puede deshacer.",
@@ -1981,18 +1696,6 @@ export const es = {
         "noMatch": "Ningún idioma coincide con esa búsqueda.",
         "pick": "Elige un idioma"
       },
-      "password": {
-        "title": "Contraseña",
-        "modalTitle": "Cambiar la contraseña",
-        "current": "Contraseña actual",
-        "next": "Nueva contraseña",
-        "confirm": "Confirmar nueva contraseña",
-        "save": "Ahorrar",
-        "short": "Al menos 8 caracteres",
-        "bad": "Las dos contraseñas no coinciden",
-        "done": "Contraseña actualizada",
-        "sub": "Último cambio hace 3 meses"
-      },
       "browser": {
         "title": "Notificaciones del navegador en este dispositivo",
         "off": "Apagado",
@@ -2017,17 +1720,14 @@ export const es = {
             "sub": "cuando alguien empieza a seguirte"
           },
           {
-            "id": "gustos",
             "label": "Gustos",
             "sub": "cuando a alguien le gusta tu publicación"
           },
           {
-            "id": "mensajes",
             "label": "Mensajes",
             "sub": "nuevos mensajes de la comunidad"
           },
           {
-            "id": "anunciar",
             "label": "Anuncios",
             "sub": "anuncios de plataformas y talleres"
           }

@@ -13,16 +13,13 @@ export const de = {
             "label": "Heim"
           },
           {
-            "to": "/lernen",
             "label": "Unterricht"
           },
           {
-            "label": "Üben",
-            "to": "/lernen/trainieren"
+            "label": "Üben"
           },
           {
-            "label": "Punkte",
-            "to": "/Punkte"
+            "label": "Punkte"
           }
         ],
         "title": "Fangen Sie an zu lernen"
@@ -30,16 +27,13 @@ export const de = {
       {
         "items": [
           {
-            "label": "Gemeinschaft",
-            "to": "/communities"
+            "label": "Gemeinschaft"
           },
           {
-            "label": "Spiele",
-            "to": "/Spiele"
+            "label": "Spiele"
           },
           {
-            "label": "Nachrichten",
-            "to": "/Nachrichten"
+            "label": "Nachrichten"
           }
         ],
         "title": "Verbinden und erkunden"
@@ -48,16 +42,13 @@ export const de = {
         "title": "Dein Raum",
         "items": [
           {
-            "label": "Profil",
-            "to": "/Profil"
+            "label": "Profil"
           },
           {
-            "label": "Benachrichtigungen",
-            "to": "/Benachrichtigungen"
+            "label": "Benachrichtigungen"
           },
           {
-            "label": "Einstellungen",
-            "to": "/Einstellungen"
+            "label": "Einstellungen"
           }
         ]
       }
@@ -67,26 +58,21 @@ export const de = {
         "label": "Heim"
       },
       {
-        "label": "Unterricht",
-        "to": "/lernen"
+        "label": "Unterricht"
       },
       {
-        "label": "Gemeinschaft",
-        "to": "/communities"
+        "label": "Gemeinschaft"
       },
       {
-        "to": "/Spiele",
         "label": "Spiele"
       },
       {
-        "to": "/Nachrichten",
         "label": "Nachrichten"
       }
     ],
     "aria": "Navigation",
     "more": "Mehr",
     "plus": {
-      "title": "LUXA Plus",
       "sub": "Zusätzliche Funktionen für Mitglieder"
     }
   },
@@ -94,18 +80,15 @@ export const de = {
     "discoverRows": [
       {
         "title": "Spiele",
-        "sub": "Lernen Sie, indem Sie konkurrieren",
-        "to": "/Spiele"
+        "sub": "Lernen Sie, indem Sie konkurrieren"
       },
       {
-        "to": "/communities",
         "title": "Gemeinschaften",
         "sub": "Interessen, die Sie verbinden"
       },
       {
         "sub": "Ihr Lernpfad",
-        "title": "Unterricht",
-        "to": "/lernen"
+        "title": "Unterricht"
       }
     ],
     "learningCta": "Öffne deinen Weg",
@@ -162,20 +145,9 @@ export const de = {
     "storySent": "Ihre Antwort wurde gesendet",
     "storyReactSent": "Ihre Reaktion wurde gesendet",
     "storyReply": "Senden Sie eine Antwort...",
-    "word": {
-      "stop": "Stoppen",
-      "term": "versammeln",
-      "kicker": "Wort des Tages · aus der Lektion „Verknüpfungswörter“.",
-      "ipa": "/ˈɡæð.ər/",
-      "play": "Höre das Wort",
-      "cta": "Öffnen Sie die Lektion",
-      "foot": "Worttyp · siehe Beispiel",
-      "gloss": "verstreute Dinge an einem Ort zusammenbringen"
-    },
     "composer": {
       "publish": "Post",
       "video": "Video",
-      "image": "Foto",
       "poll": "Umfrage",
       "disabledHint": "Noch nicht verfügbar",
       "now": "Soeben",
@@ -259,8 +231,6 @@ export const de = {
     "login": {
       "title": "anmelden",
       "email": "E-Mail",
-      "password": "Passwort",
-      "showPassword": "Passwort anzeigen",
       "remember": "Erinnere dich an mich",
       "forgot": "Passwort vergessen?",
       "submit": "anmelden",
@@ -268,15 +238,12 @@ export const de = {
       "noAccount": "Noch kein Konto?",
       "google": "Weiter mit Google",
       "errEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
-      "errPassword": "Geben Sie Ihr Passwort ein.",
       "create": "Erstellen Sie eins",
-      "hidePassword": "Passwort verbergen",
       "emailPlaceholder": "name@example.com",
       "notice": "Dies ist nur eine UI-Vorschau. Es ist kein Server verbunden, daher führt die Anmeldung zu nichts.",
       "sub": "Machen Sie dort weiter, wo Sie aufgehört haben – Ihre Lektionen und Communities warten auf Sie."
     },
     "quote": "Ein kleiner Schritt am Tag und in einem Jahr finden Sie sich woanders wieder.",
-    "quoteSource": "LUXA-Community · vom monatlichen Lesetreffen",
     "register": {
       "title": "Benutzerkonto erstellen",
       "username": "Benutzername",
@@ -284,11 +251,9 @@ export const de = {
       "available": "Verfügbar",
       "usernamePlaceholder": "mostafa_eg",
       "email": "E-Mail",
-      "password": "Passwort",
       "strengthValue": "Medium",
       "submit": "Benutzerkonto erstellen",
       "haveAccount": "Sie haben bereits ein Konto?",
-      "termsLabel": "Nutzungsbedingungen",
       "signIn": "anmelden",
       "consentLead": "Ich stimme dem zu",
       "privacyLabel": "und die Datenschutzerklärung",
@@ -333,89 +298,12 @@ export const de = {
       "back": "Zurück zur Anmeldung",
       "confirm": "Geben Sie das Passwort erneut ein",
       "title": "Neues Passwort",
-      "password": "Neues Passwort",
       "sub": "Wählen Sie ein neues Passwort. Es wird überall verwendet.",
       "errMatch": "Die beiden Passwörter stimmen nicht überein.",
       "errShort": "Verwenden Sie mindestens 12 Zeichen."
     }
   },
   "legal": {
-    "terms": {
-      "title": "Nutzungsbedingungen",
-      "sections": [
-        {
-          "body": [
-            "LUXA ist eine Sprachlernplattform, die Unterricht und Gemeinschaft an einem Ort vereint. Wir entwickeln es ständig weiter und können Funktionen hinzufügen oder ändern, ohne Ihre Rechte zu beeinträchtigen.",
-            "Einige Funktionen sind in Ihrem Land möglicherweise experimentell oder nicht verfügbar. wir werden es sagen, wenn das zutrifft."
-          ],
-          "title": "Was LUXA ist"
-        },
-        {
-          "title": "Ihr Konto",
-          "body": [
-            "Für die meisten Funktionen benötigen Sie ein Konto. Der Name und die E-Mail-Adresse, die Sie registrieren, müssen korrekt sein und es gilt ein Konto pro Person.",
-            "Sie sind dafür verantwortlich, Ihr Passwort sicher aufzubewahren und für alles, was Sie über Ihr Konto tun. Informieren Sie uns umgehend, wenn Ihnen ein Login auffällt, das Sie nicht kennen."
-          ]
-        },
-        {
-          "title": "Akzeptable Verwendung",
-          "body": [
-            "Nutzen Sie die Plattform nicht, um jemanden zu missbrauchen, zu bedrohen oder sich als jemand auszugeben oder um rechtswidrige, irreführende oder böswillige Inhalte zu veröffentlichen.",
-            "Versuchen Sie nicht, den Dienst zu unterbrechen, seine technischen Grenzen zu umgehen oder ohne Erlaubnis automatisch die Daten anderer Mitglieder zu sammeln."
-          ]
-        },
-        {
-          "title": "Gemeinschaftsregeln",
-          "body": [
-            "LUXA ist ein Ort zum gemeinsamen Lernen. Respektieren Sie Menschen, die nicht Ihrer Meinung sind, und halten Sie sich von Hassreden, Mobbing und Hetze fern.",
-            "Sie können Inhalte melden, die gegen diese Regeln verstoßen. Wir prüfen die Meldungen und reagieren entsprechend. Wir können Inhalte entfernen oder ein Konto einschränken, wenn sich ein Verstoß wiederholt."
-          ]
-        },
-        {
-          "title": "Inhalt und Eigentum",
-          "body": [
-            "Ihre Inhalte bleiben Ihnen. Indem Sie es veröffentlichen, erteilen Sie uns eine nicht exklusive Lizenz, es innerhalb der Plattform zu zeigen und zu verbreiten, wenn Mitglieder es sehen.",
-            "Das Plattformdesign, die Lektionen, Materialien und Marken sind Eigentum von LUXA oder seinen Lizenzgebern und dürfen nicht kopiert oder weiterverkauft werden."
-          ]
-        },
-        {
-          "title": "Unterricht und Materialien",
-          "body": [
-            "Lernmaterialien sind für den persönlichen Gebrauch bestimmt. Sie dürfen ohne schriftliche Genehmigung nicht erneut veröffentlicht, verkauft oder zur Schulung eines anderen Produkts verwendet werden.",
-            "Wir bemühen uns, den Stoff korrekt zu halten, aber Lernen ist Ihre eigene Arbeit und wir versprechen kein bestimmtes Prüfungsergebnis oder Niveau."
-          ]
-        },
-        {
-          "title": "Abonnements und Zahlungen",
-          "body": [
-            "Die Einzelheiten, der Preis und die Dauer eines Abonnements werden vor dem Kauf angezeigt. Ohne Ihre ausdrückliche Zustimmung wird nichts berechnet.",
-            "Zahlungen sind in dieser Version der Plattform nicht aktiviert. Bei allen angezeigten Preisen oder kostenpflichtigen Funktionen handelt es sich lediglich um eine Vorschau der Benutzeroberfläche."
-          ]
-        },
-        {
-          "body": [
-            "Sie können Ihr Konto jederzeit in Ihren Profileinstellungen löschen. Durch das Löschen wird Ihr Zugriff gesperrt und Ihre eigenen Inhalte werden entfernt.",
-            "Wir können ein Konto sperren, das gegen diese Bedingungen verstößt, und teilen Ihnen nach Möglichkeit die Gründe dafür mit."
-          ],
-          "title": "Kündigung Ihres Kontos"
-        },
-        {
-          "title": "Änderungen dieser Bedingungen",
-          "body": [
-            "Wir können diese Bedingungen aktualisieren, wenn sich der Service oder die Regeln ändern. Das Update wird hier mit Datum veröffentlicht und wir informieren Sie innerhalb der Plattform, wenn die Änderung erheblich ist.",
-            "Wenn Sie die Plattform nach einem Update weiterhin nutzen, akzeptieren Sie die jeweils gültige Version."
-          ]
-        },
-        {
-          "title": "Kontakt",
-          "body": [
-            "Bei Fragen zu diesen Bedingungen schreiben Sie an support@luxa.example und wir werden so schnell wie möglich antworten."
-          ]
-        }
-      ],
-      "updated": "Letzte Aktualisierung: Dezember 2026",
-      "intro": "Willkommen bei LUXA. Diese Bedingungen decken Ihre Nutzung der Plattform ab: die Lektionen, die Community, die Spiele und die Nachrichten. Durch die Nutzung der Plattform stimmen Sie diesen zu. Lesen Sie sie in Ihrem eigenen Tempo und schreiben Sie uns, wenn etwas erklärt werden muss."
-    },
     "consent": {
       "hint": "Scrollen Sie zum Ende der Bedingungen, um die Schaltfläche „Vereinbarung“ zu aktivieren.",
       "acceptedOn": "Ihre Vereinbarung wurde am auf diesem Gerät aufgezeichnet",
@@ -434,7 +322,6 @@ export const de = {
       "cta": "Starten Sie kostenlos",
       "haveAccount": "Sie haben bereits ein Konto?",
       "signIn": "anmelden",
-      "body": "LUXA ist ein Social-Learning-Unternehmen: Freunde, Beiträge, Spiele und Herausforderungen in einem Erlebnis, das wirklich Spaß macht.",
       "cards": [
         {
           "title": "Gemeinschaft",
@@ -479,7 +366,6 @@ export const de = {
       "cta": "Melden Sie sich kostenlos an"
     },
     "footer": {
-      "terms": "Bedingungen",
       "privacy": "Privatsphäre",
       "pricing": "Preise",
       "contact": "Kontakt",
@@ -568,23 +454,19 @@ export const de = {
     "tiles": [
       {
         "title": "Rezension",
-        "icon": "überprüfen",
         "sub": "Wettbewerb und Organisation"
       },
       {
         "sub": "Berichte und Inhalte",
-        "title": "Berichte",
-        "icon": "Flagge"
+        "title": "Berichte"
       },
       {
-        "icon": "funkeln",
         "title": "Bot",
         "sub": "Vorgeschlagene Antworten und Fragen"
       },
       {
         "title": "Unterstützung",
-        "sub": "Überprüfen Sie Überweisungen und Zahlungen",
-        "icon": "Benutzer"
+        "sub": "Überprüfen Sie Überweisungen und Zahlungen"
       }
     ],
     "soon": "Dieser Bildschirm ist noch nicht im genehmigten Satz."
@@ -606,7 +488,6 @@ export const de = {
     "items": [
       {
         "state": "offen",
-        "id": "Post",
         "tag": "Missbrauch",
         "time": "Vor 3 Minuten",
         "body": "Der Beitrag nennt einen Studenten und greift ihn an.",
@@ -614,7 +495,6 @@ export const de = {
         "title": "Beitrag gemeldet"
       },
       {
-        "id": "Kommentar",
         "state": "Rezension",
         "tag": "Targeting",
         "place": "Lerngemeinschaft",
@@ -625,7 +505,6 @@ export const de = {
       {
         "state": "Rezension",
         "tag": "Spam",
-        "id": "Konto",
         "time": "Vor 51 Minuten",
         "place": "Nachrichten",
         "body": "Das Konto sendet kostenpflichtige Links privat.",
@@ -677,14 +556,12 @@ export const de = {
     },
     "activity": {
       "filters": {
-        "comments": "Kommentare",
         "all": "Alle",
         "posts": "Beiträge"
       },
       "items": [
         {
           "time": "Vor 35 Minuten",
-          "term": "Konsistenz",
           "name": "Mariam Elgendy",
           "place": "im Leseclub",
           "text": "Ich habe mir fünf Notizen zum heutigen Artikel gemacht und jedes Wort, bei dem ich stehen blieb, landete in meinem Notizbuch. Sollten wir morgen eine Gruppenbesprechung versuchen?"
@@ -841,54 +718,34 @@ export const de = {
     "me": "Du",
     "modules": [
       {
-        "id": "Überblick",
-        "label": "Überblick",
-        "icon": "Umfrage"
+        "label": "Überblick"
       },
       {
-        "id": "Benutzer",
-        "icon": "Benutzer",
         "label": "Benutzer"
       },
       {
-        "id": "Inhalt",
-        "label": "Inhalt",
-        "icon": "Buch"
+        "label": "Inhalt"
       },
       {
-        "label": "Abonnements",
-        "icon": "Stern",
-        "id": "Abrechnung"
+        "label": "Abonnements"
       },
       {
-        "id": "benachrichtigen",
-        "icon": "Glocke",
         "label": "Massenbenachrichtigungen"
       },
       {
-        "id": "Prüfung",
-        "icon": "Bleistift",
         "label": "Audit-Protokoll"
       },
       {
-        "id": "Rollen",
-        "label": "Rollen",
-        "icon": "überprüfen"
+        "label": "Rollen"
       },
       {
-        "id": "Einstellungen",
-        "icon": "Einstellungen",
         "label": "Site-Einstellungen"
       },
       {
-        "id": "Unterstützung",
-        "icon": "Nachricht",
         "label": "Support-Tickets"
       },
       {
-        "id": "Gesundheit",
-        "label": "Systemgesundheit",
-        "icon": "funkeln"
+        "label": "Systemgesundheit"
       }
     ],
     "count": "Reihen",
@@ -918,11 +775,9 @@ export const de = {
       "actions": {
         "export": "CSV exportieren",
         "unblock": "Entsperren",
-        "block": "Block",
-        "password": "Setzen Sie das Passwort zurück"
+        "block": "Block"
       },
       "sub": "Suchen und filtern, blockieren und entsperren, die Rolle und die letzte Aktivität für jedes Konto ändern.",
-      "passwordNote": "Das Zurücksetzen des Passworts ist ein Platzhalter: Es benötigt ein funktionierendes Postfach.",
       "unblocked": "Konto entsperrt",
       "blocked": "Konto gesperrt",
       "roleChanged": "Rolle geändert",
@@ -933,11 +788,9 @@ export const de = {
           "role": "Mitglied",
           "status": "aktiv",
           "joined": "12. März",
-          "email": "salwa@luxa.app",
-          "id": "u1"
+          "email": "salwa@luxa.app"
         },
         {
-          "id": "u2",
           "role": "Mitglied",
           "status": "aktiv",
           "name": "Mohamed Adel",
@@ -950,12 +803,10 @@ export const de = {
           "name": "Mariam Elgendy",
           "email": "mariam@luxa.app",
           "last": "Vor einer Stunde",
-          "id": "u3",
           "role": "Moderator",
           "joined": "28. Januar"
         },
         {
-          "id": "u4",
           "role": "Mitglied",
           "email": "youssef@luxa.app",
           "status": "blockiert",
@@ -966,7 +817,6 @@ export const de = {
         {
           "status": "aktiv",
           "last": "Jetzt",
-          "id": "u5",
           "joined": "15. Dezember",
           "email": "nour@luxa.app",
           "role": "Administrator",
@@ -974,7 +824,6 @@ export const de = {
         },
         {
           "name": "Ahmed Samy",
-          "id": "u6",
           "role": "Mitglied",
           "status": "aktiv",
           "last": "Vor 3 Tagen",
@@ -987,7 +836,6 @@ export const de = {
     "content": {
       "tabs": {
         "lessons": "Unterricht",
-        "words": "Worte",
         "stories": "Geschichten",
         "games": "Spiele"
       },
@@ -1021,11 +869,9 @@ export const de = {
           "tab": "Unterricht",
           "updated": "Vor 2 Tagen",
           "status": "veröffentlicht",
-          "title": "Grundlagen der Aussprache",
-          "id": "l1"
+          "title": "Grundlagen der Aussprache"
         },
         {
-          "id": "l2",
           "tab": "Unterricht",
           "updated": "Vor 4 Tagen",
           "status": "veröffentlicht",
@@ -1035,25 +881,21 @@ export const de = {
           "status": "Entwurf",
           "tab": "Unterricht",
           "updated": "Vor einer Stunde",
-          "title": "50 gebräuchliche Wörter",
-          "id": "l3"
+          "title": "50 gebräuchliche Wörter"
         },
         {
           "tab": "Unterricht",
           "status": "archiviert",
           "updated": "Vor einer Woche",
-          "id": "l4",
           "title": "Alltagsgespräch"
         },
         {
           "title": "Konsistenz",
           "status": "veröffentlicht",
           "updated": "Gestern",
-          "tab": "Worte",
-          "id": "w1"
+          "tab": "Worte"
         },
         {
-          "id": "w2",
           "status": "veröffentlicht",
           "updated": "Gestern",
           "tab": "Worte",
@@ -1063,25 +905,21 @@ export const de = {
           "tab": "Worte",
           "status": "Entwurf",
           "updated": "Vor 3 Stunden",
-          "id": "w3",
           "title": "freue mich darauf"
         },
         {
           "tab": "Worte",
           "title": "abbauen",
           "status": "archiviert",
-          "id": "w4",
           "updated": "Vor 9 Tagen"
         },
         {
           "tab": "Geschichten",
           "status": "veröffentlicht",
           "updated": "Vor 3 Tagen",
-          "title": "Die Altstadtgeschichte",
-          "id": "s1"
+          "title": "Die Altstadtgeschichte"
         },
         {
-          "id": "s2",
           "tab": "Geschichten",
           "updated": "Heute",
           "status": "Entwurf",
@@ -1091,11 +929,9 @@ export const de = {
           "tab": "Geschichten",
           "status": "archiviert",
           "updated": "Vor 12 Tagen",
-          "title": "Die letzte Reise",
-          "id": "s3"
+          "title": "Die letzte Reise"
         },
         {
-          "id": "g1",
           "tab": "Spiele",
           "status": "veröffentlicht",
           "updated": "Vor 2 Tagen",
@@ -1105,13 +941,11 @@ export const de = {
           "tab": "Spiele",
           "status": "veröffentlicht",
           "updated": "Vor 5 Tagen",
-          "title": "Ordnen Sie den Satz",
-          "id": "g2"
+          "title": "Ordnen Sie den Satz"
         },
         {
           "tab": "Spiele",
           "title": "Hören und schreiben Sie",
-          "id": "g3",
           "updated": "Heute",
           "status": "Entwurf"
         }
@@ -1139,21 +973,18 @@ export const de = {
       "refunded": "Erstattet",
       "plans": [
         {
-          "id": "p1",
           "name": "Monatlich",
           "note": "pro Monat",
           "members": "840 Mitglieder",
           "price": "450 EGP"
         },
         {
-          "id": "p2",
           "name": "Jährlich",
           "price": "4.500 EGP",
           "note": "pro Jahr · 17 % Rabatt",
           "members": "2.100 Mitglieder"
         },
         {
-          "id": "p3",
           "name": "Schulen",
           "price": "Brauch",
           "members": "12 Schulen",
@@ -1214,19 +1045,13 @@ export const de = {
       "audience": "Publikum",
       "audiences": [
         {
-          "id": "alle",
           "label": "Alle"
         },
         {
-          "id": "aktiv",
           "label": "Aktive Mitglieder"
         },
         {
-          "label": "Moderatoren",
-          "id": "Moderatoren"
-        },
-        {
-          "id": "blockiert"
+          "label": "Moderatoren"
         }
       ],
       "send": "Schicken",

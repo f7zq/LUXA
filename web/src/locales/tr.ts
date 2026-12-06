@@ -8,16 +8,13 @@ export const tr = {
             "label": "Ev"
           },
           {
-            "to": "/öğrenmek",
             "label": "Dersler"
           },
           {
-            "label": "Pratik",
-            "to": "/öğren/eğitim ver"
+            "label": "Pratik"
           },
           {
-            "label": "Puanlar",
-            "to": "/puan"
+            "label": "Puanlar"
           }
         ],
         "title": "Öğrenmeye başlayın"
@@ -25,16 +22,13 @@ export const tr = {
       {
         "items": [
           {
-            "label": "Toplum",
-            "to": "/topluluklar"
+            "label": "Toplum"
           },
           {
-            "label": "Oyunlar",
-            "to": "/oyunlar"
+            "label": "Oyunlar"
           },
           {
-            "label": "Mesajlar",
-            "to": "/mesajlar"
+            "label": "Mesajlar"
           }
         ],
         "title": "Bağlanın ve keşfedin"
@@ -43,16 +37,13 @@ export const tr = {
         "title": "Alanınız",
         "items": [
           {
-            "label": "Profil",
-            "to": "/profil"
+            "label": "Profil"
           },
           {
-            "label": "Bildirimler",
-            "to": "/bildirimler"
+            "label": "Bildirimler"
           },
           {
-            "label": "Ayarlar",
-            "to": "/ayarlar"
+            "label": "Ayarlar"
           }
         ]
       }
@@ -62,26 +53,21 @@ export const tr = {
         "label": "Ev"
       },
       {
-        "to": "/öğrenmek",
         "label": "Dersler"
       },
       {
-        "label": "Toplum",
-        "to": "/topluluklar"
+        "label": "Toplum"
       },
       {
-        "label": "Oyunlar",
-        "to": "/oyunlar"
+        "label": "Oyunlar"
       },
       {
-        "label": "Mesajlar",
-        "to": "/mesajlar"
+        "label": "Mesajlar"
       }
     ],
     "more": "Daha",
     "aria": "Navigasyon",
     "plus": {
-      "title": "LUXA Plus",
       "sub": "Üyeler için ekstra özellikler"
     }
   },
@@ -96,18 +82,15 @@ export const tr = {
     "discoverRows": [
       {
         "title": "Oyunlar",
-        "to": "/oyunlar",
         "sub": "Yarışarak öğrenin"
       },
       {
         "title": "Topluluklar",
-        "to": "/topluluklar",
         "sub": "Sizi bir araya getiren ilgi alanları"
       },
       {
         "title": "Dersler",
-        "sub": "Öğrenme yolunuz",
-        "to": "/öğrenmek"
+        "sub": "Öğrenme yolunuz"
       }
     ],
     "learningText": "90'ın 12. günündesiniz. Bugün ekranda ve kapalı olarak 15 dakika sürüyor ve 18 kelimenin gözden geçirilmesi gerekiyor.",
@@ -162,19 +145,8 @@ export const tr = {
     "storyMine": "Hikayeniz",
     "storyReactSent": "Tepkiniz gönderildi",
     "storyReply": "Bir yanıt gönder...",
-    "word": {
-      "stop": "Durmak",
-      "term": "toplamak",
-      "kicker": "Günün kelimesi · bağlayıcı kelimeler dersinden",
-      "gloss": "dağınık şeyleri tek bir yerde bir araya getirmek",
-      "foot": "Kelime türü · bir örneğe bakın",
-      "cta": "Dersi aç",
-      "ipa": "/ˈɡæð.ər/",
-      "play": "Kelimeyi duy"
-    },
     "composer": {
       "publish": "Postalamak",
-      "image": "Fotoğraf",
       "video": "Video",
       "poll": "Anket",
       "disabledHint": "Henüz mevcut değil",
@@ -259,16 +231,12 @@ export const tr = {
     "login": {
       "email": "E-posta",
       "title": "Oturum aç",
-      "password": "Şifre",
-      "showPassword": "Şifreyi göster",
       "remember": "Beni Hatırla",
-      "hidePassword": "Şifreyi gizle",
       "submit": "Oturum aç",
       "forgot": "Şifrenizi mi unuttunuz?",
       "or": "veya",
       "google": "Google ile devam et",
       "noAccount": "Henüz hesabınız yok mu?",
-      "errPassword": "Şifrenizi girin.",
       "emailPlaceholder": "isim@example.com",
       "create": "Bir tane oluştur",
       "sub": "Kaldığınız yerden devam edin; dersleriniz ve topluluklarınız sizi bekliyor.",
@@ -280,14 +248,12 @@ export const tr = {
       "username": "Kullanıcı adı",
       "available": "Mevcut",
       "email": "E-posta",
-      "password": "Şifre",
       "strengthValue": "Orta",
       "submit": "Hesap oluşturmak",
       "haveAccount": "Zaten bir hesabınız var mı?",
       "signIn": "Oturum aç",
       "consentLead": "katılıyorum",
       "sub": "Bir dakika sonra ilk dersinize başlıyoruz.",
-      "termsLabel": "Kullanım Koşulları",
       "privacyLabel": "ve Gizlilik Politikası",
       "strengthLabel": "Şifre gücü:",
       "usernamePlaceholder": "mostafa_eg",
@@ -295,7 +261,6 @@ export const tr = {
       "consentAria": "Kullanım Koşullarını ve Gizlilik Politikasını kabul edin"
     },
     "quote": "Günde küçük bir adım attığınızda, bundan bir yıl sonra kendinizi başka bir yerde buluyorsunuz.",
-    "quoteSource": "LUXA topluluğu · aylık okuma buluşmasından",
     "verify": {
       "title": "E-postanızı onaylayın",
       "back": "Oturum açmak için geri dön",
@@ -327,7 +292,6 @@ export const tr = {
     "resetNew": {
       "title": "Yeni Şifre",
       "strengthLabel": "Şifre gücü:",
-      "password": "Yeni Şifre",
       "strengthMedium": "Orta",
       "strengthWeak": "Zayıf",
       "strengthStrong": "Güçlü",
@@ -345,82 +309,6 @@ export const tr = {
       "ready": "Sonuna ulaştın. Artık kabul edebilirsiniz.",
       "accept": "Şartları kabul ediyorum",
       "acceptedOn": "Sözleşmeniz bu cihaza şu tarihte kaydedildi:"
-    },
-    "terms": {
-      "title": "Kullanım Koşulları",
-      "sections": [
-        {
-          "body": [
-            "LUXA, dersleri ve topluluğu tek bir yerde tutan bir dil öğrenme platformudur. Geliştirmeye devam ediyoruz ve haklarınıza zarar vermeden özellikler ekleyebilir veya değiştirebiliriz.",
-            "Bazı özellikler ülkenizde deneysel veya kullanılamıyor olabilir; bunun geçerli olduğu yerde öyle söyleyeceğiz."
-          ],
-          "title": "LUXA nedir?"
-        },
-        {
-          "title": "Hesabınız",
-          "body": [
-            "Çoğu özellik için bir hesaba ihtiyacınız vardır. Kaydettiğiniz ad ve e-posta adresi doğru olmalı ve kişi başına bir hesap olmalıdır.",
-            "Şifrenizi güvende tutmaktan ve hesabınızdan yapılan her şeyden siz sorumlusunuz. Tanımadığınız bir oturum açma işlemi fark ederseniz hemen bize bildirin."
-          ]
-        },
-        {
-          "title": "Kabul edilebilir kullanım",
-          "body": [
-            "Platformu herhangi bir kişiyi kötüye kullanmak, tehdit etmek veya başkasının kimliğine bürünmek veya yasa dışı, yanıltıcı veya kötü niyetli içerik yayınlamak için kullanmayın.",
-            "Hizmeti ihlal etmeye, teknik sınırlarını aşmaya veya izinsiz olarak diğer üyelerin verilerini otomatik olarak toplamaya çalışmayın."
-          ]
-        },
-        {
-          "title": "Topluluk kuralları",
-          "body": [
-            "LUXA birlikte öğrenebileceğiniz bir yerdir. Sizinle aynı fikirde olmayan insanlara saygı gösterin, nefret söyleminden, zorbalıktan ve kışkırtmadan uzak durun.",
-            "Bu kuralları ihlal eden içerikleri bildirebilirsiniz; biz de raporları inceleyip bunlara göre hareket ederiz. İhlal tekrarlandığında içeriği kaldırabilir veya bir hesabı kısıtlayabiliriz."
-          ]
-        },
-        {
-          "title": "İçerik ve sahiplik",
-          "body": [
-            "İçeriğiniz size ait kalır. Bunu yayınlayarak bize, bunu üyelerin göreceği şekilde platformda göstermemiz ve dağıtmamız için münhasır olmayan bir lisans vermiş olursunuz.",
-            "Platform tasarımı, dersler, materyaller ve markalar LUXA'ya veya lisans verenlerine aittir ve kopyalanamaz veya yeniden satılamaz."
-          ]
-        },
-        {
-          "title": "Dersler ve materyaller",
-          "body": [
-            "Öğrenme materyalleri kişisel kullanım içindir. Yazılı izin olmadan yeniden yayınlanamaz, satılamaz veya başka bir ürünü eğitmek amacıyla kullanılamaz.",
-            "Materyali doğru tutmak için çalışıyoruz, ancak öğrenme sizin kendi işinizdir ve belirli bir sınav sonucu veya seviye sözü vermiyoruz."
-          ]
-        },
-        {
-          "body": [
-            "Herhangi bir aboneliğin ayrıntıları, fiyatı ve süresi, satın almadan önce görünür ve açık onayınız olmadan hiçbir ücret alınmaz.",
-            "Platformun bu sürümünde ödemeler etkin değil. Gösterilen herhangi bir fiyat veya ücretli özellik yalnızca arayüzün önizlemesidir."
-          ],
-          "title": "Abonelikler ve ödemeler"
-        },
-        {
-          "body": [
-            "Hesabınızı istediğiniz zaman profil ayarlarınızdan silebilirsiniz. Silme işlemi erişiminizi durdurur ve kendi içeriğinizi kaldırır.",
-            "Bu koşulları ihlal eden bir hesabı askıya alabiliriz ve bunun nedenini size bildirebiliriz."
-          ],
-          "title": "Hesabınızın sonlandırılması"
-        },
-        {
-          "title": "Bu şartlarda yapılan değişiklikler",
-          "body": [
-            "Hizmet veya kurallar değiştikçe bu şartları güncelleyebiliriz. Güncelleme tarihiyle birlikte burada yayınlanıyor ve değişikliğin önemli olup olmadığını platform içerisinde size bildireceğiz.",
-            "Bir güncellemeden sonra platformu kullanmaya devam etmeniz, yürürlükteki sürümü kabul ettiğiniz anlamına gelir."
-          ]
-        },
-        {
-          "title": "Temas etmek",
-          "body": [
-            "Bu şartlarla ilgili sorularınız için support@luxa.example adresine yazın; mümkün olan en kısa sürede yanıt vereceğiz."
-          ]
-        }
-      ],
-      "intro": "LUXA'ya hoş geldiniz. Bu şartlar platformu kullanımınızı kapsar: dersler, topluluk, oyunlar ve mesajlar. Platformu kullanarak bunları kabul etmiş olursunuz. Bunları kendi hızınızda okuyun ve açıklanması gereken bir şey olursa bize yazın.",
-      "updated": "Son güncelleme: Aralık 2026"
     }
   },
   "landing": {
@@ -450,7 +338,6 @@ export const tr = {
         }
       ],
       "eyebrow": "Topluluk · Oyunlar · Öğrenme",
-      "body": "LUXA bir sosyal öğrenme şirketidir: arkadaşlar, gönderiler, oyunlar ve mücadeleler gerçekten eğlenceli tek bir deneyimde.",
       "orbit": "ÖĞREN · OYNA · BAĞLAN",
       "proof": "Çevrenizle öğrenin, paylaşın ve rekabet edin"
     },
@@ -474,7 +361,6 @@ export const tr = {
       "sub": "Küçük bir sosyal alan ve her zaman bulunacak yeni bir şeyler."
     },
     "footer": {
-      "terms": "Şartlar",
       "privacy": "Mahremiyet",
       "pricing": "Fiyatlandırma",
       "contact": "Temas etmek",
@@ -568,22 +454,18 @@ export const tr = {
     "tiles": [
       {
         "title": "Gözden geçirmek",
-        "icon": "kontrol etmek",
         "sub": "Rekabet ve organizasyon"
       },
       {
         "title": "Raporlar",
-        "icon": "bayrak",
         "sub": "Raporlar ve içerik"
       },
       {
         "title": "Bot",
-        "sub": "Önerilen yanıtlar ve sorular",
-        "icon": "ışıltı"
+        "sub": "Önerilen yanıtlar ve sorular"
       },
       {
         "title": "Destek",
-        "icon": "kullanıcılar",
         "sub": "Transferleri ve ödemeleri kontrol edin"
       }
     ],
@@ -603,9 +485,9 @@ export const tr = {
       "ignore": "Raporu dikkate almayın"
     },
     "logged": "Geçmiş yalnızca onaylanmış modelde bulunur.",
+    "empty": "Bu filtrede rapor yok.",
     "items": [
       {
-        "id": "postalamak",
         "state": "açık",
         "tag": "Suistimal etmek",
         "title": "Gönderi bildirildi",
@@ -614,7 +496,6 @@ export const tr = {
         "body": "Gönderi bir öğrenciye isim veriyor ve saldırıyor."
       },
       {
-        "id": "Yorum",
         "state": "gözden geçirmek",
         "title": "Yorum bildirildi",
         "time": "22 dakika önce",
@@ -623,7 +504,6 @@ export const tr = {
         "body": "Yorum aynı başlıktaki başka bir üyeyi hedef alıyor."
       },
       {
-        "id": "hesap",
         "state": "gözden geçirmek",
         "tag": "İstenmeyen e-posta",
         "place": "Mesajlar",
@@ -632,7 +512,6 @@ export const tr = {
         "body": "Hesap ücretli bağlantıları gizli olarak gönderir."
       }
     ],
-    "empty": "Bu filtrede rapor yok.",
     "ignored": "Rapor göz ardı edildi",
     "hidden": "İçerik gizlendi"
   },
@@ -678,24 +557,22 @@ export const tr = {
     "activity": {
       "filters": {
         "all": "Tüm",
-        "comments": "Yorumlar",
         "posts": "Gönderiler"
       },
-      "items": [
-        {
-          "term": "tutarlılık",
-          "time": "35 dakika önce",
-          "name": "Meryem Elgendy",
-          "place": "Okuma kulübünde",
-          "text": "Bugünkü yazıdan beş not tuttum ve durduğum her kelime defterime geçti. Yarın grup incelemesini deneyelim mi?"
-        }
-      ],
       "copied": "Bağlantı kopyalandı",
       "like": "Beğenmek",
       "comment": "Yorum",
       "share": "Paylaşmak",
       "empty": "Henüz bu tür bir aktivite yok.",
-      "title": "Topluluklarınızdaki en son etkinlik"
+      "title": "Topluluklarınızdaki en son etkinlik",
+      "items": [
+        {
+          "time": "35 dakika önce",
+          "name": "Meryem Elgendy",
+          "place": "Okuma kulübünde",
+          "text": "Bugünkü yazıdan beş not tuttum ve durduğum her kelime defterime geçti. Yarın grup incelemesini deneyelim mi?"
+        }
+      ]
     },
     "exploreMore": "Daha az göster",
     "sheet": {
@@ -840,53 +717,33 @@ export const tr = {
     "count": "satırlar",
     "modules": [
       {
-        "icon": "anket",
-        "label": "Genel Bakış",
-        "id": "genel bakış"
+        "label": "Genel Bakış"
       },
       {
-        "id": "kullanıcılar",
-        "icon": "kullanıcılar",
         "label": "Kullanıcılar"
       },
       {
-        "id": "içerik",
-        "label": "İçerik",
-        "icon": "kitap"
+        "label": "İçerik"
       },
       {
-        "label": "Abonelikler",
-        "icon": "yıldız",
-        "id": "faturalandırma"
+        "label": "Abonelikler"
       },
       {
-        "id": "bildirmek",
-        "label": "Toplu bildirimler",
-        "icon": "zil"
+        "label": "Toplu bildirimler"
       },
       {
-        "id": "denetim",
-        "icon": "kalem",
         "label": "Denetim günlüğü"
       },
       {
-        "icon": "kontrol etmek",
-        "label": "Roller",
-        "id": "roller"
+        "label": "Roller"
       },
       {
-        "id": "ayarlar",
-        "icon": "ayarlar",
         "label": "Site ayarları"
       },
       {
-        "id": "Destek",
-        "icon": "mesaj",
         "label": "Destek biletleri"
       },
       {
-        "id": "sağlık",
-        "icon": "ışıltı",
         "label": "Sistem sağlığı"
       }
     ],
@@ -918,8 +775,7 @@ export const tr = {
       "actions": {
         "block": "Engellemek",
         "unblock": "Engellemeyi kaldır",
-        "export": "CSV'yi dışa aktar",
-        "password": "Şifreyi sıfırla"
+        "export": "CSV'yi dışa aktar"
       },
       "sub": "Her hesapta arama yapın ve filtreleyin, engelleyin ve engellemeyi kaldırın, rolü ve son etkinliği değiştirin.",
       "blocked": "Hesap engellendi",
@@ -929,7 +785,6 @@ export const tr = {
           "role": "üye",
           "status": "aktif",
           "email": "salwa@luxa.app",
-          "id": "u1",
           "last": "4 dakika önce",
           "joined": "12 Mart"
         },
@@ -939,14 +794,12 @@ export const tr = {
           "last": "18 dakika önce",
           "email": "m.adel@luxa.app",
           "name": "Muhammed Adel",
-          "joined": "3 Şubat",
-          "id": "u2"
+          "joined": "3 Şubat"
         },
         {
           "name": "Meryem Elgendy",
           "email": "mariam@luxa.app",
           "role": "moderatör",
-          "id": "u3",
           "status": "aktif",
           "last": "Bir saat önce",
           "joined": "28 Ocak"
@@ -957,12 +810,10 @@ export const tr = {
           "last": "Dün",
           "email": "youssef@luxa.app",
           "name": "Yusuf El Şerif",
-          "joined": "9 Nisan",
-          "id": "u4"
+          "joined": "9 Nisan"
         },
         {
           "name": "Nur Hasan",
-          "id": "u5",
           "last": "Şimdi",
           "status": "aktif",
           "role": "yönetici",
@@ -972,7 +823,6 @@ export const tr = {
         {
           "role": "üye",
           "status": "aktif",
-          "id": "u6",
           "email": "ahmed@luxa.app",
           "name": "Ahmed Sami",
           "joined": "20 Mayıs",
@@ -981,8 +831,7 @@ export const tr = {
       ],
       "roleChanged": "Rol değişti",
       "unblocked": "Hesabın blokesi kaldırıldı",
-      "empty": "Aramayla eşleşen kullanıcı yok.",
-      "passwordNote": "Parola sıfırlama bir yer tutucudur: çalışan bir posta kutusuna ihtiyacı vardır."
+      "empty": "Aramayla eşleşen kullanıcı yok."
     },
     "content": {
       "title": "İçerik yönetimi",
@@ -995,7 +844,6 @@ export const tr = {
       "tabs": {
         "lessons": "Dersler",
         "games": "Oyunlar",
-        "words": "Kelimeler",
         "stories": "Hikayeler"
       },
       "actions": {
@@ -1022,21 +870,18 @@ export const tr = {
         {
           "tab": "dersler",
           "status": "yayınlandı",
-          "id": "l1",
           "updated": "2 gün önce",
           "title": "Telaffuz temelleri"
         },
         {
           "tab": "dersler",
           "status": "yayınlandı",
-          "id": "l2",
           "title": "şimdiki zaman",
           "updated": "4 gün önce"
         },
         {
           "tab": "dersler",
           "title": "50 ortak kelime",
-          "id": "l3",
           "status": "taslak",
           "updated": "Bir saat önce"
         },
@@ -1044,26 +889,22 @@ export const tr = {
           "status": "arşivlendi",
           "tab": "dersler",
           "title": "Günlük konuşma",
-          "updated": "Bir hafta önce",
-          "id": "l4"
+          "updated": "Bir hafta önce"
         },
         {
           "tab": "kelimeler",
           "title": "tutarlılık",
           "status": "yayınlandı",
-          "updated": "Dün",
-          "id": "w1"
+          "updated": "Dün"
         },
         {
           "tab": "kelimeler",
           "status": "yayınlandı",
           "updated": "Dün",
-          "id": "w2",
           "title": "toplanmak"
         },
         {
           "tab": "kelimeler",
-          "id": "w3",
           "title": "sabırsızlıkla bekliyorum",
           "updated": "3 saat önce",
           "status": "taslak"
@@ -1072,25 +913,21 @@ export const tr = {
           "tab": "kelimeler",
           "status": "arşivlendi",
           "title": "bozulma",
-          "updated": "9 gün önce",
-          "id": "w4"
+          "updated": "9 gün önce"
         },
         {
           "status": "yayınlandı",
           "updated": "3 gün önce",
           "tab": "hikayeler",
-          "title": "Eski şehrin hikayesi",
-          "id": "s1"
+          "title": "Eski şehrin hikayesi"
         },
         {
-          "id": "s2",
           "status": "taslak",
           "updated": "Bugün",
           "title": "Kahire'den bir mektup",
           "tab": "hikayeler"
         },
         {
-          "id": "s3",
           "tab": "hikayeler",
           "status": "arşivlendi",
           "title": "Son yolculuk",
@@ -1100,18 +937,15 @@ export const tr = {
           "tab": "oyunlar",
           "status": "yayınlandı",
           "updated": "2 gün önce",
-          "title": "Kelime mücadelesi",
-          "id": "g1"
+          "title": "Kelime mücadelesi"
         },
         {
           "tab": "oyunlar",
           "status": "yayınlandı",
           "updated": "5 gün önce",
-          "id": "g2",
           "title": "Cümleyi sırala"
         },
         {
-          "id": "g3",
           "tab": "oyunlar",
           "status": "taslak",
           "updated": "Bugün",
@@ -1139,21 +973,18 @@ export const tr = {
       "refunded": "Geri ödeme yapıldı",
       "plans": [
         {
-          "id": "p1",
           "name": "Aylık",
           "price": "450 EGP",
           "members": "840 üye",
           "note": "aylık"
         },
         {
-          "id": "p2",
           "name": "Yıllık",
           "members": "2.100 üye",
           "price": "4.500 EGP",
           "note": "yıllık · %17 indirim"
         },
         {
-          "id": "p3",
           "price": "Gelenek",
           "name": "Okullar",
           "note": "dönem başına",
@@ -1212,19 +1043,15 @@ export const tr = {
       "audience": "Kitle",
       "audiences": [
         {
-          "id": "Tümü",
           "label": "Herkes"
         },
         {
-          "id": "aktif",
           "label": "Aktif üyeler"
         },
         {
-          "id": "moderatörler",
           "label": "Moderatörler"
         },
         {
-          "id": "engellendi",
           "label": "Engellenen hesaplar"
         }
       ],
