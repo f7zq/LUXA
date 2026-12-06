@@ -2784,6 +2784,18 @@ export const pl = {
     },
     "mohamed": {
       "name": "Mohamed Adel"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
+    },
+    "yasser_mounir": {
+      "name": "Jaser Mounir"
+    },
+    "salma_adel": {
+      "name": "Salmy Adel"
+    },
+    "omar_zaki": {
+      "name": "Omar Zaki"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const pl = {
   },
   "mentions": {
     "listLabel": "Sugestie członków",
-    "hint": "Wpisz @, aby wspomnieć o członku"
+    "hint": "Wpisz @, aby wspomnieć o członku",
+    "reply": "Odpowiedź",
+    "replyTo": "Odpowiedz dla {name}"
+  },
+  "sampleComments": {
+    "post-1": [
+      {
+        "text": "Dobry pomysł. Spróbuj także czytać na głos raz w tygodniu.",
+        "member": "ty"
+      },
+      {
+        "member": "Mariam",
+        "text": "Czytanie bez tłumaczenia jest na początku trudne, potem staje się znacznie łatwiejsze."
+      }
+    ],
+    "post-2": [
+      {
+        "text": "chociaż dla mnie też jest to najtrudniejsze.",
+        "member": "karim"
+      },
+      {
+        "member": "salma",
+        "text": "Łatwiej mi to przychodzi, gdy ćwiczysz dźwięk „th”."
+      }
+    ],
+    "p2": [
+      {
+        "member": "Ahmed",
+        "text": "Ta sama uwaga dotyczy wymowy, zwłaszcza czasowników."
+      }
+    ],
+    "p1": [
+      {
+        "member": "Nourhan",
+        "text": "Twój opis eksperymentu jest jasny i bezpośredni. Podobało mi się."
+      }
+    ],
+    "c0": [
+      {
+        "member": "salma",
+        "text": "Używam tej samej metody z nowymi słowami."
+      }
+    ],
+    "c1": [
+      {
+        "member": "karim",
+        "text": "Dziękuję za udostępnienie, wypróbuję w tym tygodniu."
+      }
+    ]
   }
 };

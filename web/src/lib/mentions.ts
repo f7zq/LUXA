@@ -47,6 +47,14 @@ export function splitMentions(text: string): Part[] {
   return parts;
 }
 
+/** Start a reply to a member: their handle leads the text, and a second tap does not double it. */
+export function startWithMention(text: string, handle: string): string {
+  const body = text.replace(/^\s+/, '');
+  const low = body.toLowerCase();
+  if (low === handle.toLowerCase() || low.startsWith(handle.toLowerCase() + ' ')) return body;
+  return `${handle} ${body}`;
+}
+
 /** The handles a body mentions, once each, for storing with the comment. */
 export function mentionedHandles(text: string): string[] {
   const seen = new Set<string>();

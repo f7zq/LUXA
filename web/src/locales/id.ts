@@ -2784,6 +2784,18 @@ export const id = {
     },
     "karim": {
       "name": "Karim Fouad"
+    },
+    "omar_zaki": {
+      "name": "Umar Zaki"
+    },
+    "salma_adel": {
+      "name": "Salma Adel"
+    },
+    "yasser_mounir": {
+      "name": "Yasser Mounir"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const id = {
   },
   "mentions": {
     "hint": "Ketik @ untuk menyebutkan anggota",
-    "listLabel": "saran anggota"
+    "listLabel": "saran anggota",
+    "reply": "Membalas",
+    "replyTo": "Balas ke {nama}"
+  },
+  "sampleComments": {
+    "post-1": [
+      {
+        "member": "kamusef",
+        "text": "Ide bagus. Cobalah juga membaca dengan suara keras seminggu sekali."
+      },
+      {
+        "text": "Membaca tanpa terjemahan pada awalnya sulit, kemudian menjadi lebih mudah.",
+        "member": "mariam"
+      }
+    ],
+    "post-2": [
+      {
+        "text": "meskipun itu yang tersulit bagiku juga.",
+        "member": "karim"
+      },
+      {
+        "member": "salma",
+        "text": "Saya merasa lebih mudah setelah Anda melatih bunyinya."
+      }
+    ],
+    "p2": [
+      {
+        "member": "ahmed",
+        "text": "Catatan yang sama di sini tentang pengucapan, terutama dengan kata kerja."
+      }
+    ],
+    "p1": [
+      {
+        "member": "nourhan",
+        "text": "Deskripsi eksperimen Anda jelas dan langsung. Saya menyukainya."
+      }
+    ],
+    "c0": [
+      {
+        "member": "salma",
+        "text": "Saya menggunakan metode yang sama dengan kata-kata baru."
+      }
+    ],
+    "c1": [
+      {
+        "member": "karim",
+        "text": "Terima kasih telah berbagi, saya akan mencobanya minggu ini."
+      }
+    ]
   }
 };

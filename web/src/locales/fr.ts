@@ -2784,6 +2784,18 @@ export const fr = {
     },
     "ahmed": {
       "name": "Ahmed Samy"
+    },
+    "yasser_mounir": {
+      "name": "Yasser Mounir"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
+    },
+    "salma_adel": {
+      "name": "Salma Adel"
+    },
+    "omar_zaki": {
+      "name": "Omar Zaki"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const fr = {
   },
   "mentions": {
     "hint": "Tapez @ pour mentionner un membre",
-    "listLabel": "Suggestions des membres"
+    "listLabel": "Suggestions des membres",
+    "reply": "Répondre",
+    "replyTo": "Répondre à {nom}"
+  },
+  "sampleComments": {
+    "post-1": [
+      {
+        "member": "Yousef",
+        "text": "Bonne idée. Essayez également de lire à haute voix une fois par semaine."
+      },
+      {
+        "member": "mariam",
+        "text": "Lire sans traduction est difficile au début, puis cela devient beaucoup plus facile."
+      }
+    ],
+    "post-2": [
+      {
+        "text": "mais c'est aussi le plus difficile pour moi.",
+        "member": "Karim"
+      },
+      {
+        "member": "Salma",
+        "text": "Je trouve plus facile une fois que vous pratiquez le son."
+      }
+    ],
+    "p2": [
+      {
+        "member": "ahmed",
+        "text": "Même remarque ici à propos de la prononciation, notamment avec les verbes."
+      }
+    ],
+    "c0": [
+      {
+        "member": "Salma",
+        "text": "J'utilise la même méthode avec de nouveaux mots."
+      }
+    ],
+    "p1": [
+      {
+        "text": "Votre description de l’expérience est claire et directe. J'ai aimé.",
+        "member": "nourhan"
+      }
+    ],
+    "c1": [
+      {
+        "member": "Karim",
+        "text": "Merci pour le partage, je vais l'essayer cette semaine."
+      }
+    ]
   }
 };

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { MentionField, MentionText } from '../ui/Mention';
+import { startWithMention } from '../lib/mentions';
+import { handleOf } from '../content/members';
 import { useStore } from '../store';
 
 /* «صحّح لي» — the community hub tab where a member posts a line of their own and the others answer in the two
@@ -11,7 +13,9 @@ import { useStore } from '../store';
 
 type Bi = { ar: string; en: string };
 type Sample = { id: string; author: Bi; initials: Bi; when: Bi; body: string; note: Bi };
-type SampleNote = { id: string; author: Bi; initials: Bi; text: Bi; at: string };
+type SampleNote = { id: string; author: Bi; initials: Bi; text: Bi; at: string; member?: string };
+/** One answer as the screen draws it, whether a member wrote it or the reader did. */
+type FeedRow = { id: string; author: string; initials: string; text: string; at: string; member?: string };
 
 const SAMPLES: Sample[] = [
   {
@@ -35,17 +39,17 @@ const SAMPLES: Sample[] = [
 const SAMPLE_FEEDBACK: Record<string, { good: SampleNote[]; fix: SampleNote[] }> = {
   'story-1': {
     good: [
-      { id: 'f1', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'الترتيب واضح والفكرة وصلت من أول قراية.', en: 'The order is clear and the idea lands on the first read.' }, at: '' },
-      { id: 'f2', author: { ar: 'كريم فؤاد', en: 'Karim Fouad' }, initials: { ar: 'ك', en: 'KF' }, text: { ar: 'حلو إنك كتبت تفاصيل: السوق وعدد التفاح.', en: 'Nice that you added details: the market and the number of apples.' }, at: '' },
+      { id: 'f1', member: 'salma', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'الترتيب واضح والفكرة وصلت من أول قراية.', en: 'The order is clear and the idea lands on the first read.' }, at: '' },
+      { id: 'f2', member: 'karim', author: { ar: 'كريم فؤاد', en: 'Karim Fouad' }, initials: { ar: 'ك', en: 'KF' }, text: { ar: 'حلو إنك كتبت تفاصيل: السوق وعدد التفاح.', en: 'Nice that you added details: the market and the number of apples.' }, at: '' },
     ],
     fix: [
-      { id: 'f3', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'بعد have بنستخدم التصريف التالت: gone مش went.', en: 'After "have" we use the third form: gone, not went.' }, at: '' },
-      { id: 'f4', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'buyed مش كلمة: الماضي من buy هو bought.', en: '"buyed" is not a word: the past of buy is bought.' }, at: '' },
+      { id: 'f3', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'بعد have بنستخدم التصريف التالت: gone مش went.', en: 'After "have" we use the third form: gone, not went.' }, at: '' },
+      { id: 'f4', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'buyed مش كلمة: الماضي من buy هو bought.', en: '"buyed" is not a word: the past of buy is bought.' }, at: '' },
     ],
   },
   'story-2': {
-    good: [{ id: 'f5', author: { ar: 'يوسف كامل', en: 'Yousef Kamel' }, initials: { ar: 'ي', en: 'YK' }, text: { ar: 'الربط بـ but طبيعي جدًا هنا.', en: 'The link with "but" is very natural here.' }, at: '' }],
-    fix: [{ id: 'f6', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'مع she بنقول doesn’t، والفعل بعدها يبقى drinks.', en: 'With "she" we say doesn’t, and the verb after it is drinks.' }, at: '' }],
+    good: [{ id: 'f5', member: 'yousef', author: { ar: 'يوسف كامل', en: 'Yousef Kamel' }, initials: { ar: 'ي', en: 'YK' }, text: { ar: 'الربط بـ but طبيعي جدًا هنا.', en: 'The link with "but" is very natural here.' }, at: '' }],
+    fix: [{ id: 'f6', member: 'salma', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'مع she بنقول doesn’t، والفعل بعدها يبقى drinks.', en: 'With "she" we say doesn’t, and the verb after it is drinks.' }, at: '' }],
   },
 };
 
@@ -80,7 +84,7 @@ export function StoryFeed() {
     })),
   ];
 
-  const thread = (id: string, kind: 'good' | 'fix') => [
+  const thread = (id: string, kind: 'good' | 'fix'): FeedRow[] => [
     ...(s.feedback[id]?.[kind] ?? []),
     ...(SAMPLE_FEEDBACK[id]?.[kind] ?? []).map((f) => ({
       id: f.id,
@@ -88,6 +92,7 @@ export function StoryFeed() {
       initials: L(f.initials),
       text: L(f.text),
       at: f.at,
+      member: f.member,
     })),
   ];
 
@@ -212,6 +217,19 @@ export function StoryFeed() {
                             <span className="min-w-0 flex-1 text-end">
                               <b className="block text-[9.5px] font-semibold text-ink2">{f.author}</b>
                               <MentionText text={f.text} className="block text-[10.5px] leading-[1.8] text-ink" />
+                              {f.member ? (
+                                <button
+                                  type="button"
+                                  aria-label={t.mentions.replyTo.replace('{name}', f.author)}
+                                  onClick={() => {
+                                    setText((v) => startWithMention(v, handleOf(f.member!)));
+                                    setOpen(key);
+                                  }}
+                                  className="mt-1 rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-goldBright"
+                                >
+                                  {t.mentions.reply}
+                                </button>
+                              ) : null}
                             </span>
                           </li>
                         ))}

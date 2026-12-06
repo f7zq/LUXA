@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
-import { members } from '../content/members';
+import { handleOf, members } from '../content/members';
 import { applyMention, mentionQuery, splitMentions } from '../lib/mentions';
 
 /* The field every comment box uses. Typing @ opens the member list, the list narrows as the reader types, and
@@ -196,5 +196,77 @@ export function MentionText({ text, className = '' }: { text: string; className?
         ),
       )}
     </p>
+  );
+}
+
+/* --------------------------------------------------------------------------------------------------------- */
+/* Comments and replies                                                                                      */
+
+export type ThreadRow = { id: string; name: string; initials: string; handle: string; text: string };
+
+/** A member's sample comments under a post, resolved to the member's name, initials and handle. */
+export function sampleRows(t: { members: Record<string, { name: string; initials: string }>; sampleComments: unknown }, key: string): ThreadRow[] {
+  const list = ((t.sampleComments as Record<string, { member: string; text: string }[] | undefined>)[key] ?? []);
+  return list.map((c, i) => {
+    const info = t.members[c.member];
+    return {
+      id: `${key}-${i}`,
+      name: info?.name ?? c.member,
+      initials: info?.initials ?? '',
+      handle: handleOf(c.member),
+      text: c.text,
+    };
+  });
+}
+
+/** The comment list under a post. Replying to a comment starts the reply with that author's handle, which is how
+    the person being answered is named; your own comments have no reply action. */
+export function CommentThread({
+  rows,
+  selfHandle,
+  onReply,
+  replyLabel,
+  replyToLabel,
+  className = '',
+}: {
+  rows: ThreadRow[];
+  selfHandle: string;
+  onReply: (handle: string) => void;
+  replyLabel: string;
+  replyToLabel: string;
+  className?: string;
+}) {
+  if (rows.length === 0) return null;
+  return (
+    <ul className={'m-0 flex list-none flex-col gap-1.5 ' + className}>
+      {rows.map((row) => {
+        const canReply = row.handle !== '' && row.handle.toLowerCase() !== selfHandle.toLowerCase();
+        return (
+          <li key={row.id} className="rounded-[8px] border border-line bg-surface2 px-2.5 py-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex min-w-0 items-center gap-1.5">
+                {row.initials ? (
+                  <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
+                    {row.initials}
+                  </span>
+                ) : null}
+                <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
+              </span>
+              {canReply ? (
+                <button
+                  type="button"
+                  aria-label={replyToLabel.replace('{name}', row.name)}
+                  onClick={() => onReply(row.handle)}
+                  className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-goldBright"
+                >
+                  {replyLabel}
+                </button>
+              ) : null}
+            </div>
+            <MentionText text={row.text} className="mt-0.5 text-[11px] leading-[1.8] text-ink2" />
+          </li>
+        );
+      })}
+    </ul>
   );
 }

@@ -2584,11 +2584,17 @@ export const members = {
   mohamed: { name: 'محمد عادل', initials: 'مع' },
   nour: { name: 'نور حسن', initials: 'نح' },
   ahmed: { name: 'أحمد سامي', initials: 'أس' },
+  salma_adel: { name: 'سلمى عادل', initials: 'سع' },
+  yasser_mounir: { name: 'ياسر منير', initials: 'يم' },
+  hoda_samir: { name: 'هدى سمير', initials: 'هـس' },
+  omar_zaki: { name: 'عمر زكي', initials: 'عز' },
 };
 
 export const mentions = {
   listLabel: 'اقتراحات الأعضاء',
   hint: 'اكتب @ لإشارة عضو',
+  reply: 'رد',
+  replyTo: 'الرد على {name}',
 };
 
 export const memberProfile = {
@@ -2599,4 +2605,30 @@ export const memberProfile = {
   notFound: 'لا يوجد عضو بهذا الاسم في هذه النسخة.',
   notFoundNote: 'قائمة الأعضاء هنا من بيانات تجريبية محلية فقط.',
   mentionHint: 'للإشارة إليه في تعليق، اكتب @ ثم اختر اسمه من القائمة.',
+};
+
+/* Comments from the sample members under the sample posts and the community feed. The author is a member key, so
+   the name, the initials and the handle all come from one place, and only the text is written per language. A
+   reply to one of these comments mentions its author, which is why the author is a real member and not a label. */
+export const sampleComments = {
+  'post-1': [
+    { member: 'yousef', text: 'فكرة جيدة. جرّب أيضًا القراءة بصوت عالٍ مرة في الأسبوع.' },
+    { member: 'mariam', text: 'القراءة بلا ترجمة صعبة في البداية، ثم تصبح أسهل بكثير.' },
+  ],
+  'post-2': [
+    { member: 'karim', text: 'كلمة though هي الأصعب عندي أيضًا.' },
+    { member: 'salma', text: 'أرى أن through أسهل بعد التدريب على نطق th.' },
+  ],
+  p1: [
+    { member: 'nourhan', text: 'وصفك للتجربة واضح ومباشر، أعجبني.' },
+  ],
+  p2: [
+    { member: 'ahmed', text: 'نفس الملاحظة عندي عن النطق، وخصوصًا مع الأفعال.' },
+  ],
+  c0: [
+    { member: 'salma', text: 'أستخدم الطريقة نفسها مع الكلمات الجديدة.' },
+  ],
+  c1: [
+    { member: 'karim', text: 'شكرًا على المشاركة، سأجربها هذا الأسبوع.' },
+  ],
 };

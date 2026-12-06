@@ -2784,6 +2784,18 @@ export const nl = {
     },
     "nour": {
       "name": "Nour Hassan"
+    },
+    "omar_zaki": {
+      "name": "Omar Zaki"
+    },
+    "yasser_mounir": {
+      "name": "Yasser Mounir"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
+    },
+    "salma_adel": {
+      "name": "Salma Adel"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const nl = {
   },
   "mentions": {
     "hint": "Typ @ om een ​​lid te vermelden",
-    "listLabel": "Suggesties van leden"
+    "listLabel": "Suggesties van leden",
+    "reply": "Antwoord",
+    "replyTo": "Reageer op {naam}"
+  },
+  "sampleComments": {
+    "post-1": [
+      {
+        "member": "jijzelf",
+        "text": "Goed idee. Probeer ook eens per week hardop voor te lezen."
+      },
+      {
+        "member": "Mariam",
+        "text": "Lezen zonder vertaling is in het begin moeilijk, maar daarna wordt het veel gemakkelijker."
+      }
+    ],
+    "post-2": [
+      {
+        "member": "Karim",
+        "text": "al is dat voor mij ook het moeilijkste."
+      },
+      {
+        "member": "salma",
+        "text": "Ik vind het gemakkelijker als je het e-geluid oefent."
+      }
+    ],
+    "p1": [
+      {
+        "member": "nourhan",
+        "text": "Uw beschrijving van het experiment is duidelijk en direct. Ik vond het leuk."
+      }
+    ],
+    "c0": [
+      {
+        "member": "salma",
+        "text": "Ik gebruik dezelfde methode met nieuwe woorden."
+      }
+    ],
+    "c1": [
+      {
+        "member": "Karim",
+        "text": "Bedankt voor het delen, ik ga het deze week proberen."
+      }
+    ],
+    "p2": [
+      {
+        "text": "Dezelfde opmerking hier over de uitspraak, vooral bij werkwoorden.",
+        "member": "ahmed"
+      }
+    ]
   }
 };

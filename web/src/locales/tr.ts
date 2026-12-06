@@ -1890,7 +1890,8 @@ export const tr = {
       }
     },
     "shareLabel": "Gönderiyi paylaş",
-    "commentLabel": "Gönderiye yapılan yorumlar"
+    "commentLabel": "Gönderiye yapılan yorumlar",
+    "saveLabel": "Gönderiyi kaydet"
   },
   "notifications": {
     "title": "Bildirimler",
@@ -2783,6 +2784,18 @@ export const tr = {
     },
     "ahmed": {
       "name": "Ahmed Sami"
+    },
+    "salma_adel": {
+      "name": "Salma Adel"
+    },
+    "yasser_mounir": {
+      "name": "Yaser Münir"
+    },
+    "omar_zaki": {
+      "name": "Ömer Zaki"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
     }
   },
   "memberProfile": {
@@ -2796,6 +2809,54 @@ export const tr = {
   },
   "mentions": {
     "listLabel": "Üye önerileri",
-    "hint": "Bir üyeden bahsetmek için @ yazın"
+    "hint": "Bir üyeden bahsetmek için @ yazın",
+    "reply": "Cevap vermek",
+    "replyTo": "{name}'e yanıt ver"
+  },
+  "sampleComments": {
+    "post-2": [
+      {
+        "member": "karim",
+        "text": "ama benim için de en zor olanı."
+      },
+      {
+        "member": "salma",
+        "text": "Bu sesi denedikten sonra işi daha kolay buluyorum."
+      }
+    ],
+    "p1": [
+      {
+        "member": "Nurhan",
+        "text": "Deneye ilişkin açıklamanız açık ve doğrudandır. Hoşuma gitti."
+      }
+    ],
+    "post-1": [
+      {
+        "member": "Yusuf",
+        "text": "İyi bir fikir. Haftada bir kez de yüksek sesle okumayı deneyin."
+      },
+      {
+        "member": "Meryem",
+        "text": "Çeviri olmadan okumak ilk başlarda zor olsa da daha sonra çok daha kolay hale geliyor."
+      }
+    ],
+    "c1": [
+      {
+        "member": "karim",
+        "text": "Paylaşım için teşekkürler, bu hafta deneyeceğim."
+      }
+    ],
+    "c0": [
+      {
+        "member": "salma",
+        "text": "Yeni kelimelerde de aynı yöntemi kullanıyorum."
+      }
+    ],
+    "p2": [
+      {
+        "text": "Telaffuzla ilgili, özellikle fiillerle ilgili aynı not burada.",
+        "member": "Ahmet"
+      }
+    ]
   }
 };

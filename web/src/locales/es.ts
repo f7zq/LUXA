@@ -2784,6 +2784,18 @@ export const es = {
     },
     "ahmed": {
       "name": "Ahmed Sami"
+    },
+    "omar_zaki": {
+      "name": "Omar Zaki"
+    },
+    "hoda_samir": {
+      "name": "hoda samir"
+    },
+    "yasser_mounir": {
+      "name": "Yasser Mounir"
+    },
+    "salma_adel": {
+      "name": "salma adela"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const es = {
   },
   "mentions": {
     "hint": "Escribe @ para mencionar a un miembro",
-    "listLabel": "Sugerencias de miembros"
+    "listLabel": "Sugerencias de miembros",
+    "reply": "Responder",
+    "replyTo": "Responder a {nombre}"
+  },
+  "sampleComments": {
+    "post-1": [
+      {
+        "member": "yousef",
+        "text": "Buena idea. Intente leer también en voz alta una vez a la semana."
+      },
+      {
+        "member": "maria",
+        "text": "Leer sin traducción es difícil al principio, luego se vuelve mucho más fácil."
+      }
+    ],
+    "p2": [
+      {
+        "member": "ahmed",
+        "text": "La misma nota aquí sobre la pronunciación, especialmente con los verbos."
+      }
+    ],
+    "post-2": [
+      {
+        "member": "karim",
+        "text": "Aunque también es el más difícil para mí."
+      },
+      {
+        "member": "salma",
+        "text": "Me resulta más fácil una vez que practicas el décimo sonido."
+      }
+    ],
+    "c0": [
+      {
+        "member": "salma",
+        "text": "Utilizo el mismo método con palabras nuevas."
+      }
+    ],
+    "c1": [
+      {
+        "member": "karim",
+        "text": "Gracias por compartirlo, lo probaré esta semana."
+      }
+    ],
+    "p1": [
+      {
+        "member": "nourhan",
+        "text": "Tu descripción del experimento es clara y directa. Me gustó."
+      }
+    ]
   }
 };

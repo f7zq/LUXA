@@ -2549,10 +2549,16 @@ export const en: Dict = {
     mohamed: { name: 'Mohamed Adel', initials: 'MA' },
     nour: { name: 'Nour Hassan', initials: 'NH' },
     ahmed: { name: 'Ahmed Samy', initials: 'AS' },
+    salma_adel: { name: 'Salma Adel', initials: 'SA' },
+    yasser_mounir: { name: 'Yasser Mounir', initials: 'YM' },
+    hoda_samir: { name: 'Hoda Samir', initials: 'HS' },
+    omar_zaki: { name: 'Omar Zaki', initials: 'OZ' },
   },
   mentions: {
     listLabel: 'Member suggestions',
     hint: 'Type @ to mention a member',
+    reply: 'Reply',
+    replyTo: 'Reply to {name}',
   },
   memberProfile: {
     back: 'Back',
@@ -2562,5 +2568,19 @@ export const en: Dict = {
     notFound: 'No member has this handle in this build.',
     notFoundNote: 'The member list here is local sample data only.',
     mentionHint: 'To mention this member in a comment, type @ and pick the name.',
+  },
+  sampleComments: {
+    'post-1': [
+      { member: 'yousef', text: 'Good idea. Try reading aloud once a week as well.' },
+      { member: 'mariam', text: 'Reading with no translation is hard at first, then it gets much easier.' },
+    ],
+    'post-2': [
+      { member: 'karim', text: 'though is the hardest one for me too.' },
+      { member: 'salma', text: 'I find through easier once you practise the th sound.' },
+    ],
+    p1: [{ member: 'nourhan', text: 'Your description of the experiment is clear and direct. I liked it.' }],
+    p2: [{ member: 'ahmed', text: 'Same note here about pronunciation, especially with verbs.' }],
+    c0: [{ member: 'salma', text: 'I use the same method with new words.' }],
+    c1: [{ member: 'karim', text: 'Thanks for sharing, I will try it this week.' }],
   },
 };

@@ -4,8 +4,8 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
-import { MentionField, MentionText } from '../ui/Mention';
-import { mentionedHandles } from '../lib/mentions';
+import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
+import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { useStore } from '../store';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
@@ -19,6 +19,7 @@ export function Communities() {
   const { t } = useI18n();
   const c = t.communities;
   const { s, toggleJoin, addComment } = useStore();
+  const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
   const joined = s.joined.includes('featured');
   const [filter, setFilter] = useState<'all' | 'posts' | 'comments'>('all');
   const [liked, setLiked] = useState(false);
@@ -156,7 +157,7 @@ export function Communities() {
 
       <div className="mt-2 flex flex-col gap-2">
         {posts.length === 0 ? <p className="m-0 py-6 text-center text-meta text-ink3">{c.activity.empty}</p> : null}
-        {posts.map((it) => (
+        {posts.map((it, idx) => (
           <article key={it.name} className="card p-3.5">
             <header className="flex items-start gap-2.5">
               <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[11px] font-bold text-goldBright">
@@ -220,17 +221,22 @@ export function Communities() {
                 fieldClassName="h-10 w-full rounded-full border border-line bg-surface3 px-4 text-sm2 text-ink placeholder:text-ink3"
               />
             ) : null}
-            {(s.commentLog ?? []).some((x) => x.key === it.name) ? (
-              <ul className="m-0 mt-2 flex list-none flex-col gap-1.5">
-                {(s.commentLog ?? [])
+            <CommentThread
+              className="mt-2"
+              rows={[
+                ...sampleRows(t, 'c' + idx),
+                ...(s.commentLog ?? [])
                   .filter((x) => x.key === it.name)
-                  .map((x) => (
-                    <li key={x.id} className="rounded-[8px] border border-line bg-surface2 px-2.5 py-1.5">
-                      <MentionText text={x.body} className="text-[11px] leading-[1.8] text-ink2" />
-                    </li>
-                  ))}
-              </ul>
-            ) : null}
+                  .map((x) => ({ id: x.id, name: t.home.composer.you, initials: '', handle: selfHandle, text: x.body })),
+              ]}
+              selfHandle={selfHandle}
+              onReply={(handle) => {
+                setComment((d) => startWithMention(d, handle));
+                setCommenting(true);
+              }}
+              replyLabel={t.mentions.reply}
+              replyToLabel={t.mentions.replyTo}
+            />
           </article>
         ))}
       </div>

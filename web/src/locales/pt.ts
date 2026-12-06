@@ -2784,6 +2784,18 @@ export const pt = {
     },
     "ahmed": {
       "name": "Ahmed Samy"
+    },
+    "yasser_mounir": {
+      "name": "Yasser Mounir"
+    },
+    "salma_adel": {
+      "name": "Salma Adele"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
+    },
+    "omar_zaki": {
+      "name": "Omar Zaki"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const pt = {
   },
   "mentions": {
     "hint": "Digite @ para mencionar um membro",
-    "listLabel": "Sugestões de membros"
+    "listLabel": "Sugestões de membros",
+    "reply": "Responder",
+    "replyTo": "Responder a {nome}"
+  },
+  "sampleComments": {
+    "post-1": [
+      {
+        "member": "Youssef",
+        "text": "Boa ideia. Tente ler em voz alta também uma vez por semana."
+      },
+      {
+        "member": "Maria",
+        "text": "Ler sem tradução é difícil no começo, depois fica muito mais fácil."
+      }
+    ],
+    "post-2": [
+      {
+        "text": "embora seja o mais difícil para mim também.",
+        "member": "Karim"
+      },
+      {
+        "member": "salma",
+        "text": "Acho mais fácil quando você pratica o som."
+      }
+    ],
+    "p1": [
+      {
+        "member": "Nourhan",
+        "text": "Sua descrição do experimento é clara e direta. Eu gostei."
+      }
+    ],
+    "p2": [
+      {
+        "member": "Ahmed",
+        "text": "A mesma observação aqui sobre a pronúncia, especialmente com verbos."
+      }
+    ],
+    "c1": [
+      {
+        "member": "Karim",
+        "text": "Obrigado por compartilhar, vou tentar esta semana."
+      }
+    ],
+    "c0": [
+      {
+        "text": "Eu uso o mesmo método com palavras novas.",
+        "member": "salma"
+      }
+    ]
   }
 };

@@ -6,8 +6,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { PageHead, Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
-import { MentionField, MentionText } from '../ui/Mention';
-import { mentionedHandles } from '../lib/mentions';
+import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
+import { mentionedHandles, startWithMention } from '../lib/mentions';
+import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
@@ -225,7 +226,12 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           ) : (
             <button
               type="button"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setOpen(true);
+                /* The story is written by a member, so the reply opens already naming them. */
+                const author = mine ? '' : handleOf(storyAuthors[i % storyAuthors.length]);
+                if (author) setDraft((d) => startWithMention(d, author));
+              }}
               className="h-11 flex-1 rounded-full border border-line bg-surface px-4 text-start text-sm2 text-ink3"
             >
               {t.home.storyReply}
@@ -440,7 +446,12 @@ function PostActions({ id, like, comments, share, save }: { id: string; like: nu
   const extra = s.comments[id] ?? 0;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
+  const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
   const thread = (s.commentLog ?? []).filter((c) => c.key === id);
+  const rows = [
+    ...sampleRows(t, id),
+    ...thread.map((c) => ({ id: c.id, name: t.home.composer.you, initials: '', handle: selfHandle, text: c.body })),
+  ];
 
   const submitComment = () => {
     const body = draft.trim();
@@ -507,15 +518,16 @@ function PostActions({ id, like, comments, share, save }: { id: string; like: nu
           fieldClassName="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
         />
       ) : null}
-      {thread.length > 0 ? (
-        <ul className="m-0 flex list-none flex-col gap-1.5">
-          {thread.map((c) => (
-            <li key={c.id} className="rounded-[8px] border border-line bg-surface2 px-2.5 py-1.5">
-              <MentionText text={c.body} className="text-[11px] leading-[1.8] text-ink2" />
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <CommentThread
+        rows={rows}
+        selfHandle={selfHandle}
+        onReply={(handle) => {
+          setDraft((d) => startWithMention(d, handle));
+          setOpen(true);
+        }}
+        replyLabel={t.mentions.reply}
+        replyToLabel={t.mentions.replyTo}
+      />
     </>
   );
 }

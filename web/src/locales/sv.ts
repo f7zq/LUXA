@@ -2784,6 +2784,18 @@ export const sv = {
     },
     "ahmed": {
       "name": "Ahmed Samy"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
+    },
+    "omar_zaki": {
+      "name": "Omar Zaki"
+    },
+    "salma_adel": {
+      "name": "Salma Adel"
+    },
+    "yasser_mounir": {
+      "name": "Yasser Mounir"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const sv = {
   },
   "mentions": {
     "hint": "Skriv @ för att nämna en medlem",
-    "listLabel": "Medlemsförslag"
+    "listLabel": "Medlemsförslag",
+    "reply": "Svar",
+    "replyTo": "Svara till {name}"
+  },
+  "sampleComments": {
+    "post-2": [
+      {
+        "member": "karim",
+        "text": "men det är det svåraste för mig också."
+      },
+      {
+        "member": "salma",
+        "text": "Jag kommer igenom lättare när du övar på det th ljudet."
+      }
+    ],
+    "p1": [
+      {
+        "member": "nourhan",
+        "text": "Din beskrivning av experimentet är tydlig och direkt. Jag gillade det."
+      }
+    ],
+    "post-1": [
+      {
+        "member": "yousef",
+        "text": "Bra idé. Testa att läsa högt en gång i veckan också."
+      },
+      {
+        "member": "mariam",
+        "text": "Att läsa utan översättning är svårt i början, sedan blir det mycket lättare."
+      }
+    ],
+    "c1": [
+      {
+        "member": "karim",
+        "text": "Tack för att du delar med dig, jag ska prova den här veckan."
+      }
+    ],
+    "c0": [
+      {
+        "member": "salma",
+        "text": "Jag använder samma metod med nya ord."
+      }
+    ],
+    "p2": [
+      {
+        "text": "Samma anmärkning här om uttal, särskilt med verb.",
+        "member": "Ahmed"
+      }
+    ]
   }
 };

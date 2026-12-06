@@ -2784,6 +2784,18 @@ export const de = {
     },
     "ahmed": {
       "name": "Ahmed Samy"
+    },
+    "yasser_mounir": {
+      "name": "Yasser Mounir"
+    },
+    "salma_adel": {
+      "name": "Salma Adel"
+    },
+    "omar_zaki": {
+      "name": "Omar Zaki"
+    },
+    "hoda_samir": {
+      "name": "Hoda Samir"
     }
   },
   "memberProfile": {
@@ -2797,6 +2809,54 @@ export const de = {
   },
   "mentions": {
     "listLabel": "Vorschläge für Mitglieder",
-    "hint": "Geben Sie @ ein, um ein Mitglied zu erwähnen"
+    "hint": "Geben Sie @ ein, um ein Mitglied zu erwähnen",
+    "reply": "Antwort",
+    "replyTo": "Antwort an {Name}"
+  },
+  "sampleComments": {
+    "post-1": [
+      {
+        "member": "yousef",
+        "text": "Gute Idee. Versuchen Sie auch, einmal pro Woche laut vorzulesen."
+      },
+      {
+        "text": "Das Lesen ohne Übersetzung ist zunächst schwierig, dann wird es viel einfacher.",
+        "member": "Mariam"
+      }
+    ],
+    "post-2": [
+      {
+        "text": "Allerdings ist es für mich auch das Schwierigste.",
+        "member": "karim"
+      },
+      {
+        "text": "Ich komme leichter durch, wenn man den Laut übt.",
+        "member": "Salma"
+      }
+    ],
+    "p2": [
+      {
+        "text": "Gleicher Hinweis hier zur Aussprache, insbesondere bei Verben.",
+        "member": "Ahmed"
+      }
+    ],
+    "c0": [
+      {
+        "member": "Salma",
+        "text": "Ich verwende die gleiche Methode mit neuen Wörtern."
+      }
+    ],
+    "p1": [
+      {
+        "text": "Ihre Beschreibung des Experiments ist klar und direkt. Es hat mir gefallen.",
+        "member": "Nurhan"
+      }
+    ],
+    "c1": [
+      {
+        "member": "karim",
+        "text": "Danke fürs Teilen, ich werde es diese Woche versuchen."
+      }
+    ]
   }
 };

@@ -6,8 +6,8 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs, type ProfileTab } from './profileParts';
 import { useStore } from '../store';
-import { MentionField, MentionText } from '../ui/Mention';
-import { mentionedHandles } from '../lib/mentions';
+import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
+import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
@@ -78,7 +78,13 @@ export function Profile() {
             {posts.map((post) => {
               const isLiked = s.liked[post.id] === true;
               const isSaved = s.saved[post.id] === true;
-              const list = (s.commentLog ?? []).filter((c) => c.key === post.id);
+              const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
+              const list = [
+                ...sampleRows(t, post.id),
+                ...(s.commentLog ?? [])
+                  .filter((c) => c.key === post.id)
+                  .map((c) => ({ id: c.id, name: t.home.composer.you, initials: '', handle: selfHandle, text: c.body })),
+              ];
               const commentCount = Number(post.comments) + (s.comments[post.id] ?? 0);
               return (
                 <article key={post.id} className="card flex flex-col gap-2 p-3.5">
@@ -112,13 +118,17 @@ export function Profile() {
 
                   {post.image ? <img src={post.image} alt="" className="h-36 w-full rounded-[9px] object-cover" /> : null}
 
-                  {list.length > 0 ? (
-                    <ul className="m-0 flex list-none flex-col gap-1 border-t border-line pt-2 text-[10.5px] text-ink2">
-                      {list.map((c) => (
-                        <li key={c.id}><MentionText text={c.body} /></li>
-                      ))}
-                    </ul>
-                  ) : null}
+                  <CommentThread
+                    rows={list}
+                    selfHandle={selfHandle}
+                    onReply={(handle) => {
+                      setDraft((d) => startWithMention(d, handle));
+                      setCommentOn(post.id);
+                    }}
+                    replyLabel={t.mentions.reply}
+                    replyToLabel={t.mentions.replyTo}
+                    className="border-t border-line pt-2"
+                  />
 
                   {commentOn === post.id ? (
                     <div className="flex items-center gap-1.5">
