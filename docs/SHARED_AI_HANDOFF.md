@@ -1126,3 +1126,11 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - No application code, tests, SQL migrations, RLS/storage policies, secrets, deployment, or production data were changed. Documentation-only audit update.
 
 | 2026-12-06 | ChatGPT | work/luxa-social-experience | pending | Reviewed foundational RLS grants and sampled feed/chat/community/profile authorization; identified migration 137's authenticated-wide chat image read policy as inconsistent with its route-level room authorization; recorded CI state. Read-only source audit. |
+
+
+
+### Phase 0 — security-check coverage clarification — 2026-12-06
+- Inspected `code/backend/scripts/check-sql-security.mjs`: the passing static SQL check validates balanced dollar-quote tags and requires `SET search_path=''` on parsed SECURITY DEFINER functions. It does **not** analyze authorization predicates, table/Storage policy scope, function grants, row ownership, or direct Storage access. Therefore its pass is a syntax/hardening baseline, not a security clearance.
+- Inspected `t002_security.mjs`: it tests session ownership, AAL2/staff restrictions, recovery-code hashing/replay/rate limits, device blocking, account export/deletion, and direct denial of one sensitive app table. It is valuable targeted coverage but does not validate all API RPCs or the chat-image Storage SELECT policy.
+- Migration 040's comments explicitly describe seven previously un-RLS-protected tables that were unreachable only because clients had no grants and access was through SECURITY DEFINER RPCs; migration 125 similarly closes `app.chat_stickers` and revokes default PUBLIC execution from app functions. This reinforces that direct table grants and SECURITY DEFINER authorization must be audited together. The sampled migrations show the intended closed-by-default pattern, but I have not yet established exhaustive RLS enablement and grant coverage for every current table.
+- No code or policy was changed. Phase 0 remains open: frontend lint is failing; backend suite is still running; TypeScript/Vite build and live deployment/Storage verification remain unperformed; the chat image read policy mismatch remains unresolved.
