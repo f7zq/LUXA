@@ -4,6 +4,7 @@ import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
    وأنت بتكتب، وكارت الأكثر بحثًا على الديسكتوب. الكلمات والنطق والجمل بيانات في الملف، مش في القاموس. */
@@ -251,6 +252,13 @@ export function Dictionary() {
         </div>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/review', icon: 'book', label: t.review.title },
+            { to: '/library', icon: 'layers', label: t.library.title },
+            { to: '/learn', icon: 'grad', label: t.learn.title },
+        ]}
+      />
     </Shell>
   );
 }

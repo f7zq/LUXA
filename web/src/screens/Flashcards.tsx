@@ -5,6 +5,7 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { useStore } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 58 · 59 — /flashcards. البطاقة والكلمة، المعنى والمثال، وحالة المجموعة، وزرارين.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -78,6 +79,13 @@ export function Flashcards() {
       </div>
 
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/review', icon: 'book', label: t.review.title },
+            { to: '/speed', icon: 'flame', label: t.speed.title },
+            { to: '/practice', icon: 'pencil', label: t.practice.title },
+        ]}
+      />
     </Shell>
   );
 }

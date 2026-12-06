@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 11 · 25 — /lesson. رحلتك التعليمية: هيرو «تابع من حيث وقفت»، المستويات، والوحدات بخطوات الدروس
    (عيب 18: الأرقام بترتيبها الصح، وعيب 32: كل وحدة بتفتح خطواتها). */
@@ -138,6 +139,13 @@ export function Lesson() {
           </ul>
         </section>
       </div>
+      <NextSteps
+        rows={[
+            { to: '/review', icon: 'book', label: t.review.title },
+            { to: '/practice', icon: 'pencil', label: t.practice.title },
+            { to: '/unit/3', icon: 'layers', label: t.unit.title },
+        ]}
+      />
     </Shell>
   );
 }

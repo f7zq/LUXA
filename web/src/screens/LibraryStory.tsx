@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 80 · 81 — /library/story. صفحة القراءة: الغلاف بصوته، نص القصة، كلمات القصة بمعانيها،
    وجملة نموذجية تتقرأ. «شارك» بينسخ الرابط، و«احفظ PDF» بيفتح نافذة الطباعة للحفظ كـ PDF.
@@ -235,6 +236,13 @@ export function LibraryStory() {
         </div>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/library', icon: 'layers', label: t.library.title },
+            { to: '/dictionary', icon: 'search', label: t.dictionary.title },
+            { to: '/review', icon: 'book', label: t.review.title },
+        ]}
+      />
     </Shell>
   );
 }

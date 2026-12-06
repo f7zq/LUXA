@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 78 · 79 — /library. فلتر بالتصنيف فوق القائمة، صفوف على الموبايل وكروت بصور متدرجة على الديسكتوب،
    وكارت «كمل القراءة» اللي بيوصل لمكان الوقوف. العناوين والمستويات والدقايق بيانات في الملف. */
@@ -211,6 +212,13 @@ export function Library() {
           )}
         </section>
       </div>
+      <NextSteps
+        rows={[
+            { to: '/dictionary', icon: 'search', label: t.dictionary.title },
+            { to: '/library/story', icon: 'book', label: t.library.stories },
+            { to: '/review', icon: 'layers', label: t.review.title },
+        ]}
+      />
     </Shell>
   );
 }

@@ -6,6 +6,7 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { isEgyptVisitor } from '../lib/egypt';
 import { useStore } from '../store';
+import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 50 · 51 — /subscription. اختيار الباقة، رقم المحفظة، وإثبات التحويل.
    الأسعار أرقام بيانات مش نصوص مترجمة. الزرار الذهبي الوحيد في الشاشة هو "أرسل الطلب". */
@@ -76,6 +77,8 @@ export function Subscription() {
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
           <span className="text-[10.5px] leading-[1.7] text-ink3">{egypt ? d.sub : d.subPlain}</span>
         </header>
+
+        <SettingsTabs path="/subscription" />
 
         <section className="card flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">

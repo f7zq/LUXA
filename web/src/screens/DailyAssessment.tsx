@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 72 · 73 — /daily-assessment. سؤال اليوم: صورة ومشغل، جملة ناقصة وأربع اختيارات،
    والاختيار بيسجل والزر بينقل للسؤال اللي بعده، والنقاط تحت بتتحرك مع التقدم.
@@ -171,6 +172,13 @@ export function DailyAssessment() {
         </section>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/learn', icon: 'book', label: t.learn.title },
+            { to: '/review', icon: 'layers', label: t.review.title },
+            { to: '/profile/achievements', icon: 'trophy', label: t.profile.tabs.achievements },
+        ]}
+      />
     </Shell>
   );
 }

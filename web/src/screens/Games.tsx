@@ -5,6 +5,7 @@ import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { Toast } from '../ui/Toast';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
    المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
@@ -235,6 +236,13 @@ export function Games() {
         </ul>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/practice', icon: 'pencil', label: t.practice.title },
+            { to: '/communities', icon: 'users', label: t.communities.title },
+            { to: '/profile/achievements', icon: 'trophy', label: t.profile.tabs.achievements },
+        ]}
+      />
     </Shell>
   );
 }

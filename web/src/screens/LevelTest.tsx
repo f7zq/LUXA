@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 70 · 71 — /level-test. قائمة وحدات المستوى الحالي بحالة كل وحدة، وكارت يفتح اختبار المستوى،
    وتفاصيل الاختبار على الديسكتوب. أسماء الوحدات والمستويات بيانات في الملف، مش في القاموس. */
@@ -113,6 +114,13 @@ export function LevelTest() {
         </section>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/placement', icon: 'grid', label: t.placement.title },
+            { to: '/daily-assessment', icon: 'calendar', label: t.daily.title },
+            { to: '/learn', icon: 'book', label: t.learn.title },
+        ]}
+      />
     </Shell>
   );
 }

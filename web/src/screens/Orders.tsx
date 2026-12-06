@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 54 · 55 — /orders. كل طلب بحالته ورقمه. البحث بيرشّح بالرقم فعلًا، والإلغاء بيغيّر الحالة.
    الأرقام والتواريخ بيانات، مش نصوص مترجمة. */
@@ -73,6 +74,8 @@ export function Orders() {
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
           <span className="text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
         </header>
+
+        <SettingsTabs path="/orders" />
 
         <div className="flex items-center gap-2">
           <span className="grid min-h-10 flex-none place-items-center rounded-[9px] border border-gold/50 px-4 text-[11px] font-bold text-goldBright">

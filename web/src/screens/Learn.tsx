@@ -6,6 +6,7 @@ import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { useStore } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
    كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
@@ -317,6 +318,14 @@ export function Learn() {
         </div>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/lesson', icon: 'book', label: t.lesson.title },
+            { to: '/dictionary', icon: 'search', label: t.dictionary.title },
+            { to: '/library', icon: 'layers', label: t.library.title },
+            { to: '/placement', icon: 'grid', label: t.placement.title },
+        ]}
+      />
     </Shell>
   );
 }

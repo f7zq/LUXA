@@ -6,6 +6,7 @@ import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
    والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
@@ -269,6 +270,13 @@ export function LessonWord() {
       </div>
 
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/review', icon: 'book', label: t.review.title },
+            { to: '/dictionary', icon: 'search', label: t.dictionary.title },
+            { to: '/practice', icon: 'pencil', label: t.practice.title },
+        ]}
+      />
     </Shell>
   );
 }

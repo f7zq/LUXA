@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
@@ -6,6 +7,17 @@ import { useStore } from '../store';
 
 /* 10 · 23 — الإشعارات. كل حاجة شغالة: الضغط على إشعار بيعلّمه مقروء، «علّم الكل مقروء» بيصفّر
    العداد، تاب التفضيلات بيعرض بطاقات التفضيل، وساعات الهدوء ووقت التذكير بيتغيّروا فعلاً. */
+
+/* Each notice opens the screen it is about: a comment or a mention lands in the community hub, the streak
+   warning on the lesson path, the workshop on the community centre. */
+const DEST: Record<string, string> = {
+  n1: '/community/hub',
+  n2: '/communities',
+  n3: '/community/hub',
+  n4: '/community/hub',
+  n5: '/learn',
+  n6: '/communities',
+};
 
 export function Notifications() {
   const { t } = useI18n();
@@ -122,13 +134,12 @@ export function Notifications() {
           <>
             <section className="card divide-y divide-line overflow-hidden p-0">
               {items.map((item) => (
-                <button
+                <Link
                   key={item.id}
-                  type="button"
+                  to={DEST[item.id] ?? '/notifications'}
                   onClick={() => {
                     if (!item.unread) return;
                     readNotifs([item.id]);
-                    say(n.markedOne);
                   }}
                   className="flex w-full items-start gap-2.5 px-3.5 py-3 text-start"
                 >
@@ -151,7 +162,8 @@ export function Notifications() {
                     {item.sub ? <span className="block text-[10px] text-ink3">{item.sub}</span> : null}
                     <span className="mt-0.5 block text-[10px] text-ink3">{item.time}</span>
                   </span>
-                </button>
+                  <span className="mt-1 flex-none text-[11px] text-ink3" aria-hidden="true">↗</span>
+                </Link>
               ))}
             </section>
 

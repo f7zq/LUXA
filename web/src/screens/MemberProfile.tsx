@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { Shell } from '../ui/Shell';
 import { memberByHandle } from '../content/members';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* The page a mention opens. The member list in this build is the sample content the app already shows, so the
    page says plainly what it can and cannot know, and shows that member's sample posts when there are any. */
@@ -73,6 +74,13 @@ export function MemberProfile() {
           </section>
         )}
       </div>
+      <NextSteps
+        rows={[
+            { to: '/communities', icon: 'users', label: t.communities.title },
+            { to: '/messages', icon: 'message', label: t.messages.title },
+            { to: '/profile', icon: 'user', label: t.profile.title },
+        ]}
+      />
     </Shell>
   );
 }

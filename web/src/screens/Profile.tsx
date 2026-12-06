@@ -9,6 +9,7 @@ import { useStore } from '../store';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
@@ -212,6 +213,13 @@ export function Profile() {
         ) : null}
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/orders', icon: 'grid', label: t.orders.title },
+            { to: '/subscription', icon: 'star', label: t.subscription.title },
+            { to: '/messages', icon: 'message', label: t.messages.title },
+        ]}
+      />
     </Shell>
   );
 }

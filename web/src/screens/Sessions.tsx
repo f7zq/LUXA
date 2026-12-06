@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 44 · 45 — /sessions. الأجهزة المسجّل دخولها: الجهاز الحالي بيتعلّم عليه، وكل جهاز تاني ليه «إنهاء الجلسة»،
    وفيه زرار بينهي الباقي كله. الإنهاء بيشيل الصف فعلاً، مش بيقول تم وهو سايب الحاجة زي ما هي. */
@@ -49,6 +50,8 @@ export function Sessions() {
           <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
         </header>
+
+        <SettingsTabs path="/sessions" />
 
         <section className="card flex flex-col p-0">
           {rows.map((s) => (

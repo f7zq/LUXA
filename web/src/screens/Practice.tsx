@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 62 · 63 — /practice. مركز التدريب: تبويبات المسارات، اقتراح اليوم، الكلمات المحتاجة مراجعة،
    المهارة الناقصة، وتحديات إضافية على الشاشة الكبيرة. الكلمات والنِسب بيانات في الملف، مش في القاموس. */
@@ -138,6 +139,13 @@ export function Practice() {
           </section>
         </div>
       </div>
+      <NextSteps
+        rows={[
+            { to: '/review', icon: 'book', label: t.review.title },
+            { to: '/questions', icon: 'quote', label: t.questions.title },
+            { to: '/mistakes', icon: 'flag', label: t.mistakes.title },
+        ]}
+      />
     </Shell>
   );
 }

@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 46 · 47 — /security. التحقق بخطوتين: حالة مفعل/متوقف بتتغيّر من الزرار الذهبي، وعدّاد أكواد الاسترجاع
    بيتصفّر لأكواد جديدة. مفيش نصوص إنجليزية جوّه الكومبوننت. */
@@ -41,6 +42,8 @@ export function Security() {
           <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
         </header>
+
+        <SettingsTabs path="/security" />
 
         <section className="card flex flex-col p-0">
           <div className="flex items-center gap-2.5 px-3.5 py-3">

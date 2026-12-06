@@ -558,7 +558,9 @@ function NewPost({ post }: { post: OwnPost }) {
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
-        <UserAvatar className="h-10 w-10 rounded-full" />
+        <Link to="/profile" className="flex-none">
+          <UserAvatar className="h-10 w-10 rounded-full" />
+        </Link>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{t.home.composer.you}</b>
           <span className="text-meta text-ink3">
@@ -578,13 +580,15 @@ function PostOne() {
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
-        <span className="avatar">{p.initials}</span>
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <Link to={'/u/' + p.handle} className="flex-none" aria-label={p.name}>
+          <span className="avatar">{p.initials}</span>
+        </Link>
+        <Link to={'/u/' + p.handle} className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{p.name}</b>
           <span className="text-meta text-ink3">
             <span dir="ltr">{p.handle}</span> · {p.meta}
           </span>
-        </div>
+        </Link>
         <PostMenu label={p.menu} />
       </div>
       <p className="m-0 text-body2 text-inkStrong">
@@ -609,13 +613,15 @@ function PostTwo() {
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
-        <span className="avatar">{p.initials}</span>
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <Link to={'/u/' + p.handle} className="flex-none" aria-label={p.name}>
+          <span className="avatar">{p.initials}</span>
+        </Link>
+        <Link to={'/u/' + p.handle} className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{p.name}</b>
           <span className="text-meta text-ink3">
             <span dir="ltr">{p.handle}</span> · {p.meta}
           </span>
-        </div>
+        </Link>
         <PostMenu label={p.menu} />
       </div>
       <p className="m-0 text-body2 text-inkStrong">{p.body}</p>

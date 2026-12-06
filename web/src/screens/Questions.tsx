@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { MentionField, MentionText } from '../ui/Mention';
 import { startWithMention } from '../lib/mentions';
 import { handleOf } from '../content/members';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 64 · 65 — /questions. أسئلة المتعلمين: زر «اطرح سؤالًا» بيفتح كتابة سؤال، وكل سؤال بيفتح إجاباته في نفس المكان.
    الأسئلة والإجابات بيانات في القاموس لأنها نص مقروء، والأعداد والبادئات بتيجي من المصفوفة نفسها. */
@@ -208,6 +209,13 @@ export function Questions() {
         </ul>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/practice', icon: 'pencil', label: t.practice.title },
+            { to: '/mistakes', icon: 'flag', label: t.mistakes.title },
+            { to: '/community/hub', icon: 'users', label: t.communityHub.title },
+        ]}
+      />
     </Shell>
   );
 }

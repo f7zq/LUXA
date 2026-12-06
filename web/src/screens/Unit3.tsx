@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 74 · 75 — /unit/3. صفحة الوحدة: أنشطتها الأربعة بحالتها، اختبار الوحدة، ومفردات الوحدة.
    الأرقام والكلمات نفسها بيانات في الملف ده، مش في القاموس، فمابتمرّش على الترجمة. */
@@ -111,6 +112,13 @@ export function Unit3() {
       </div>
 
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/lesson', icon: 'book', label: t.lesson.title },
+            { to: '/review', icon: 'layers', label: t.review.title },
+            { to: '/dictionary', icon: 'search', label: t.dictionary.title },
+        ]}
+      />
     </Shell>
   );
 }

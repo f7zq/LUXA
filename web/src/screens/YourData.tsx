@@ -4,6 +4,7 @@ import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 48 · 49 — /your-data. تنزيل نسخة من البيانات، وحذف الحساب بتأكيدين:
    كلمة السر + كلمة DELETE مكتوبة بالإيد. الزرار الأحمر مش بيتفعّل غير لما الاتنين يتحققوا. */
@@ -50,6 +51,8 @@ export function YourData() {
           <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
           <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
         </header>
+
+        <SettingsTabs path="/your-data" />
 
         <section className="card flex flex-col p-0">
           <div className="flex items-start gap-2.5 px-3.5 py-3">

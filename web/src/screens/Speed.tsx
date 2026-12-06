@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 60 · 61 — /speed. تحدي السرعة: مؤقت، كلمة، أربع اختيارات، وإحصاءات الجلسة.
    الكلمات والاختيارات والأرقام بيانات في الملف، مش في القاموس. */
@@ -141,6 +142,13 @@ export function Speed() {
       </div>
 
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/flashcards', icon: 'layers', label: t.flashcards.title },
+            { to: '/review', icon: 'book', label: t.review.title },
+            { to: '/mistakes', icon: 'flag', label: t.mistakes.title },
+        ]}
+      />
     </Shell>
   );
 }

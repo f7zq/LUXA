@@ -12,6 +12,7 @@ import { useStore } from '../store';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { downscaleAvatar } from '../avatar';
+import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
    كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
@@ -243,6 +244,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
             }}
           />
         )}
+
+        <SettingsTabs path="/settings" />
 
         <Section title={s.sections.account}>
           <div className="flex flex-col gap-2 px-3.5 py-3">

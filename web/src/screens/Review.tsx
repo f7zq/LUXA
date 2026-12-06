@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { useStore } from '../store';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -70,6 +71,13 @@ export function Review() {
       </div>
 
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/flashcards', icon: 'layers', label: t.flashcards.title },
+            { to: '/practice', icon: 'pencil', label: t.practice.title },
+            { to: '/mistakes', icon: 'flag', label: t.mistakes.title },
+        ]}
+      />
     </Shell>
   );
 }

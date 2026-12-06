@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { NextSteps } from '../ui/ScreenLinks';
 
 /* 68 · 69 — /placement. اختبار تحديد المستوى: سؤال اختيار من متعدد بعدّاد جولة وشريط تقدم،
    وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
@@ -136,6 +137,13 @@ export function Placement() {
         </section>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      <NextSteps
+        rows={[
+            { to: '/level-test', icon: 'grad', label: t.levelTest.title },
+            { to: '/daily-assessment', icon: 'calendar', label: t.daily.title },
+            { to: '/learn', icon: 'book', label: t.learn.title },
+        ]}
+      />
     </Shell>
   );
 }

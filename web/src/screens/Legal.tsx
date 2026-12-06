@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { LegalLayout } from '../ui/LegalLayout';
 import { ConsentGate } from '../ui/ConsentGate';
 import { useI18n } from '../i18n';
+import { BackLink } from '../ui/ScreenLinks';
 
 /* The terms page, drawn from the dictionary, so a new section is a copy change in src/content and never a layout
    change here. The agreement step is part of the sign-up path only. */
@@ -15,7 +16,8 @@ type Doc = {
 function LegalScreen({ doc, bar = false }: { doc: Doc; bar?: boolean }) {
   return (
     <LegalLayout bar={bar}>
-      <h1 className="m-0 text-hero font-bold">{doc.title}</h1>
+      {bar ? null : <BackLink to="/" />}
+      <h1 className="m-0 mt-3 text-hero font-bold">{doc.title}</h1>
       <p className="mb-0 mt-2 text-meta text-ink3">{doc.updated}</p>
       <p className="mb-0 mt-5 text-base2 leading-[1.95] text-ink2">{doc.intro}</p>
 
