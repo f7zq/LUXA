@@ -101,7 +101,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
   );
 }
 
-export function ProfileTabs({ active, onPick }: { active: ProfileTab; onPick: (k: ProfileTab) => void }) {
+export function ProfileTabs({ active, onPick }: { active: ProfileTab | null; onPick: (k: ProfileTab) => void }) {
   const { t } = useI18n();
   const p = t.profile;
   return (
