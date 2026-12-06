@@ -1,0 +1,2830 @@
+{
+  "schema_version": "1.0",
+  "status": "draft-content-not-imported",
+  "source_branch": "work/luxa-social-experience",
+  "generated_on": "2026-12-06",
+  "purpose": "23 fully authored additional graded stories, ready for editorial/audio review and later controlled import.",
+  "totals": {
+    "stories": 23,
+    "levels": {
+      "Foundation": 5,
+      "A1": 3,
+      "A2": 5,
+      "B1": 5,
+      "B2": 5
+    },
+    "sentences": 184,
+    "comprehension_questions": 92,
+    "path_rows": 23
+  },
+  "content_rows": [
+    {
+      "item_id": "st-foundation-01",
+      "ctype": "stories",
+      "level": "Foundation",
+      "ord": 1,
+      "payload": {
+        "id": "st-foundation-01",
+        "level": "Foundation",
+        "order": 1,
+        "title": "A New Classmate",
+        "title_ar": "زميل جديد في الفصل",
+        "category": "Story · Foundation",
+        "description": "A very short first story about names, classroom objects, and simple introductions.",
+        "sentences": [
+          {
+            "en": "This is Adam.",
+            "ar": "هذا آدم."
+          },
+          {
+            "en": "He is new at school.",
+            "ar": "هو جديد في المدرسة."
+          },
+          {
+            "en": "His teacher is Miss Sara.",
+            "ar": "معلمته الآنسة سارة."
+          },
+          {
+            "en": "Adam has a blue book.",
+            "ar": "مع آدم كتاب أزرق."
+          },
+          {
+            "en": "He sits next to Lina.",
+            "ar": "يجلس بجوار لينا."
+          },
+          {
+            "en": "Lina says, “Hello!”",
+            "ar": "تقول لينا: «مرحبًا!»"
+          },
+          {
+            "en": "Adam says, “My name is Adam.”",
+            "ar": "يقول آدم: «اسمي آدم»."
+          },
+          {
+            "en": "They are friends now.",
+            "ar": "أصبحا صديقين الآن."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What is the boy's name?",
+            "answer": "Adam",
+            "options": [
+              "Adam",
+              "Omar",
+              "Ali",
+              "Sam"
+            ],
+            "explanation": "The story introduces him as Adam."
+          },
+          {
+            "q": "Where is Adam new?",
+            "answer": "at school",
+            "options": [
+              "at home",
+              "at school",
+              "at the shop",
+              "at the park"
+            ],
+            "explanation": "He is new at school."
+          },
+          {
+            "q": "What color is his book?",
+            "answer": "blue",
+            "options": [
+              "red",
+              "green",
+              "yellow",
+              "blue"
+            ],
+            "explanation": "The book is blue."
+          },
+          {
+            "q": "Who sits next to Adam?",
+            "answer": "Lina",
+            "options": [
+              "Miss Sara",
+              "his brother",
+              "Lina",
+              "his father"
+            ],
+            "explanation": "Lina sits next to him."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "new",
+          "teacher",
+          "book",
+          "next to"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to each short sentence and repeat it slowly.",
+          "retell": "Say the story again using the pictures or key words.",
+          "write": "Copy two sentences, then write one new sentence about yourself.",
+          "create": "Change one object or person and say the new sentence.",
+          "discuss": "Tell a partner one thing you have in your school bag or home."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-foundation-02",
+      "ctype": "stories",
+      "level": "Foundation",
+      "ord": 2,
+      "payload": {
+        "id": "st-foundation-02",
+        "level": "Foundation",
+        "order": 2,
+        "title": "My Blue Bag",
+        "title_ar": "حقيبتي الزرقاء",
+        "category": "Story · Foundation",
+        "description": "A short story about familiar objects and simple descriptions.",
+        "sentences": [
+          {
+            "en": "I have a bag.",
+            "ar": "لدي حقيبة."
+          },
+          {
+            "en": "My bag is blue.",
+            "ar": "حقيبتي زرقاء."
+          },
+          {
+            "en": "I have two books.",
+            "ar": "لدي كتابان."
+          },
+          {
+            "en": "I have a pencil and a pen.",
+            "ar": "لدي قلم رصاص وقلم حبر."
+          },
+          {
+            "en": "There is an apple in my bag.",
+            "ar": "توجد تفاحة في حقيبتي."
+          },
+          {
+            "en": "My mother gives me a small notebook.",
+            "ar": "تعطيني أمي دفترًا صغيرًا."
+          },
+          {
+            "en": "I put it in my bag.",
+            "ar": "أضعه في حقيبتي."
+          },
+          {
+            "en": "I am ready for school.",
+            "ar": "أنا مستعد للذهاب إلى المدرسة."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What color is the bag?",
+            "answer": "blue",
+            "options": [
+              "black",
+              "blue",
+              "white",
+              "brown"
+            ],
+            "explanation": "The speaker says, “My bag is blue.”"
+          },
+          {
+            "q": "How many books are in the bag?",
+            "answer": "two",
+            "options": [
+              "one",
+              "two",
+              "three",
+              "four"
+            ],
+            "explanation": "The speaker has two books."
+          },
+          {
+            "q": "What fruit is in the bag?",
+            "answer": "an apple",
+            "options": [
+              "a banana",
+              "an orange",
+              "an apple",
+              "a pear"
+            ],
+            "explanation": "There is an apple in the bag."
+          },
+          {
+            "q": "Who gives the notebook?",
+            "answer": "the mother",
+            "options": [
+              "the teacher",
+              "the mother",
+              "the friend",
+              "the father"
+            ],
+            "explanation": "The mother gives the notebook."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "bag",
+          "pencil",
+          "notebook",
+          "ready"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to each short sentence and repeat it slowly.",
+          "retell": "Say the story again using the pictures or key words.",
+          "write": "Copy two sentences, then write one new sentence about yourself.",
+          "create": "Change one object or person and say the new sentence.",
+          "discuss": "Tell a partner one thing you have in your school bag or home."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-foundation-03",
+      "ctype": "stories",
+      "level": "Foundation",
+      "ord": 3,
+      "payload": {
+        "id": "st-foundation-03",
+        "level": "Foundation",
+        "order": 3,
+        "title": "The Little Cat",
+        "title_ar": "القطة الصغيرة",
+        "category": "Story · Foundation",
+        "description": "A simple story that practices animals, colors, and everyday actions.",
+        "sentences": [
+          {
+            "en": "I see a little cat.",
+            "ar": "أرى قطة صغيرة."
+          },
+          {
+            "en": "The cat is white and brown.",
+            "ar": "القطة بيضاء وبنية."
+          },
+          {
+            "en": "It is under a chair.",
+            "ar": "إنها تحت كرسي."
+          },
+          {
+            "en": "The cat looks at me.",
+            "ar": "تنظر القطة إليّ."
+          },
+          {
+            "en": "I give it some water.",
+            "ar": "أعطيها بعض الماء."
+          },
+          {
+            "en": "It drinks the water.",
+            "ar": "تشرب القطة الماء."
+          },
+          {
+            "en": "Then it sleeps in the sun.",
+            "ar": "ثم تنام في الشمس."
+          },
+          {
+            "en": "I smile and say, “Good night.”",
+            "ar": "أبتسم وأقول: «تصبحين على خير»."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What animal does the speaker see?",
+            "answer": "a cat",
+            "options": [
+              "a dog",
+              "a bird",
+              "a cat",
+              "a fish"
+            ],
+            "explanation": "The first sentence says it is a cat."
+          },
+          {
+            "q": "What colors is the cat?",
+            "answer": "white and brown",
+            "options": [
+              "black and white",
+              "white and brown",
+              "red and yellow",
+              "grey and black"
+            ],
+            "explanation": "The cat is white and brown."
+          },
+          {
+            "q": "Where is the cat first?",
+            "answer": "under a chair",
+            "options": [
+              "on a table",
+              "under a chair",
+              "in a box",
+              "near a door"
+            ],
+            "explanation": "It is under a chair."
+          },
+          {
+            "q": "What does the cat drink?",
+            "answer": "water",
+            "options": [
+              "milk",
+              "juice",
+              "water",
+              "tea"
+            ],
+            "explanation": "The speaker gives it water."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "little",
+          "under",
+          "chair",
+          "water"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to each short sentence and repeat it slowly.",
+          "retell": "Say the story again using the pictures or key words.",
+          "write": "Copy two sentences, then write one new sentence about yourself.",
+          "create": "Change one object or person and say the new sentence.",
+          "discuss": "Tell a partner one thing you have in your school bag or home."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-foundation-04",
+      "ctype": "stories",
+      "level": "Foundation",
+      "ord": 4,
+      "payload": {
+        "id": "st-foundation-04",
+        "level": "Foundation",
+        "order": 4,
+        "title": "At the School Gate",
+        "title_ar": "عند بوابة المدرسة",
+        "category": "Story · Foundation",
+        "description": "A simple school-day story with greetings and basic present-tense verbs.",
+        "sentences": [
+          {
+            "en": "It is Monday morning.",
+            "ar": "إنه صباح يوم الاثنين."
+          },
+          {
+            "en": "Mona is at the school gate.",
+            "ar": "منى عند بوابة المدرسة."
+          },
+          {
+            "en": "She sees her friend Noor.",
+            "ar": "ترى صديقتها نور."
+          },
+          {
+            "en": "Noor says, “Good morning!”",
+            "ar": "تقول نور: «صباح الخير!»"
+          },
+          {
+            "en": "They walk to the classroom.",
+            "ar": "تمشيان إلى الفصل."
+          },
+          {
+            "en": "Their teacher opens the door.",
+            "ar": "تفتح معلمتهما الباب."
+          },
+          {
+            "en": "The girls sit at their desks.",
+            "ar": "تجلس الفتاتان إلى مقعديهما."
+          },
+          {
+            "en": "They are ready to learn.",
+            "ar": "هما مستعدتان للتعلم."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What day is it?",
+            "answer": "Monday",
+            "options": [
+              "Sunday",
+              "Monday",
+              "Wednesday",
+              "Friday"
+            ],
+            "explanation": "The story begins on Monday morning."
+          },
+          {
+            "q": "Where is Mona?",
+            "answer": "at the school gate",
+            "options": [
+              "at home",
+              "at the school gate",
+              "at the market",
+              "at the library"
+            ],
+            "explanation": "Mona is at the school gate."
+          },
+          {
+            "q": "Who does Mona see?",
+            "answer": "Noor",
+            "options": [
+              "her teacher",
+              "her mother",
+              "Noor",
+              "her sister"
+            ],
+            "explanation": "She sees her friend Noor."
+          },
+          {
+            "q": "Where do the girls sit?",
+            "answer": "at their desks",
+            "options": [
+              "on the floor",
+              "at their desks",
+              "outside",
+              "in the playground"
+            ],
+            "explanation": "They sit at their desks."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "gate",
+          "morning",
+          "classroom",
+          "desk"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to each short sentence and repeat it slowly.",
+          "retell": "Say the story again using the pictures or key words.",
+          "write": "Copy two sentences, then write one new sentence about yourself.",
+          "create": "Change one object or person and say the new sentence.",
+          "discuss": "Tell a partner one thing you have in your school bag or home."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-foundation-05",
+      "ctype": "stories",
+      "level": "Foundation",
+      "ord": 5,
+      "payload": {
+        "id": "st-foundation-05",
+        "level": "Foundation",
+        "order": 5,
+        "title": "A Rainy Day",
+        "title_ar": "يوم ممطر",
+        "category": "Story · Foundation",
+        "description": "A first-level story about weather, clothes, and simple plans.",
+        "sentences": [
+          {
+            "en": "Today is a rainy day.",
+            "ar": "اليوم يوم ممطر."
+          },
+          {
+            "en": "I look out of the window.",
+            "ar": "أنظر من النافذة."
+          },
+          {
+            "en": "The sky is grey.",
+            "ar": "السماء رمادية."
+          },
+          {
+            "en": "I take my coat and umbrella.",
+            "ar": "آخذ معطفي ومظلتي."
+          },
+          {
+            "en": "My brother puts on his shoes.",
+            "ar": "يرتدي أخي حذاءه."
+          },
+          {
+            "en": "We walk to the small shop.",
+            "ar": "نمشي إلى المتجر الصغير."
+          },
+          {
+            "en": "We buy bread and juice.",
+            "ar": "نشتري الخبز والعصير."
+          },
+          {
+            "en": "Then we go home together.",
+            "ar": "ثم نعود إلى المنزل معًا."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What is the weather like?",
+            "answer": "rainy",
+            "options": [
+              "sunny",
+              "windy",
+              "rainy",
+              "hot"
+            ],
+            "explanation": "It is a rainy day."
+          },
+          {
+            "q": "What does the speaker take?",
+            "answer": "a coat and an umbrella",
+            "options": [
+              "a hat and a ball",
+              "a coat and an umbrella",
+              "a book and a pen",
+              "a bag and a cup"
+            ],
+            "explanation": "The speaker takes a coat and an umbrella."
+          },
+          {
+            "q": "Where do they go?",
+            "answer": "to the small shop",
+            "options": [
+              "to school",
+              "to the park",
+              "to the small shop",
+              "to the beach"
+            ],
+            "explanation": "They walk to the small shop."
+          },
+          {
+            "q": "What do they buy?",
+            "answer": "bread and juice",
+            "options": [
+              "bread and juice",
+              "milk and eggs",
+              "books and pens",
+              "rice and fish"
+            ],
+            "explanation": "They buy bread and juice."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "rainy",
+          "window",
+          "umbrella",
+          "together"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to each short sentence and repeat it slowly.",
+          "retell": "Say the story again using the pictures or key words.",
+          "write": "Copy two sentences, then write one new sentence about yourself.",
+          "create": "Change one object or person and say the new sentence.",
+          "discuss": "Tell a partner one thing you have in your school bag or home."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a1-08",
+      "ctype": "stories",
+      "level": "A1",
+      "ord": 6,
+      "payload": {
+        "id": "st-a1-08",
+        "level": "A1",
+        "order": 6,
+        "title": "The Wrong Bus",
+        "title_ar": "الحافلة الخطأ",
+        "category": "Story · A1",
+        "description": "An A1 story about asking for help, transport, and simple past events.",
+        "sentences": [
+          {
+            "en": "Omar takes the bus after work.",
+            "ar": "يركب عمر الحافلة بعد العمل."
+          },
+          {
+            "en": "He wants to go to the city library.",
+            "ar": "يريد الذهاب إلى مكتبة المدينة."
+          },
+          {
+            "en": "He reads the number too quickly.",
+            "ar": "يقرأ رقم الحافلة بسرعة كبيرة."
+          },
+          {
+            "en": "After ten minutes, he sees a different street.",
+            "ar": "بعد عشر دقائق، يرى شارعًا مختلفًا."
+          },
+          {
+            "en": "He asks the driver, “Is this the library bus?”",
+            "ar": "يسأل السائق: «هل هذه حافلة المكتبة؟»"
+          },
+          {
+            "en": "The driver says, “No, but I can help you.”",
+            "ar": "يقول السائق: «لا، لكن يمكنني مساعدتك»."
+          },
+          {
+            "en": "Omar gets off at the next stop and waits for the right bus.",
+            "ar": "ينزل عمر في المحطة التالية وينتظر الحافلة الصحيحة."
+          },
+          {
+            "en": "He arrives at the library a little late, but he is not worried.",
+            "ar": "يصل إلى المكتبة متأخرًا قليلًا، لكنه لا يشعر بالقلق."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Where does Omar want to go?",
+            "answer": "the city library",
+            "options": [
+              "the city library",
+              "the airport",
+              "his office",
+              "the market"
+            ],
+            "explanation": "He wants to visit the city library."
+          },
+          {
+            "q": "Why does he take the wrong bus?",
+            "answer": "he reads the number too quickly",
+            "options": [
+              "the driver changes the route",
+              "he reads the number too quickly",
+              "the bus is empty",
+              "he forgets his bag"
+            ],
+            "explanation": "He reads the number too quickly."
+          },
+          {
+            "q": "What does the driver offer to do?",
+            "answer": "help him",
+            "options": [
+              "call his family",
+              "give him money",
+              "help him",
+              "take him home"
+            ],
+            "explanation": "The driver says he can help."
+          },
+          {
+            "q": "How does Omar feel when he arrives?",
+            "answer": "not worried",
+            "options": [
+              "angry",
+              "not worried",
+              "very frightened",
+              "disappointed"
+            ],
+            "explanation": "The final sentence says he is not worried."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "library",
+          "driver",
+          "stop",
+          "arrive"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to the story sentence by sentence and repeat each sentence.",
+          "retell": "Retell the story in five short sentences.",
+          "write": "Write five sentences about a similar event in your life.",
+          "create": "Change the place or one character and write a different ending.",
+          "discuss": "Ask a partner two simple questions about the situation."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a1-09",
+      "ctype": "stories",
+      "level": "A1",
+      "ord": 7,
+      "payload": {
+        "id": "st-a1-09",
+        "level": "A1",
+        "order": 7,
+        "title": "A Helpful Neighbor",
+        "title_ar": "جار متعاون",
+        "category": "Story · A1",
+        "description": "An A1 story about neighbors, requests, and everyday home vocabulary.",
+        "sentences": [
+          {
+            "en": "Maya moves into a new apartment.",
+            "ar": "تنتقل مايا إلى شقة جديدة."
+          },
+          {
+            "en": "She has three heavy boxes.",
+            "ar": "لديها ثلاثة صناديق ثقيلة."
+          },
+          {
+            "en": "Her neighbor, Mr. Samir, sees her at the door.",
+            "ar": "يراها جارها السيد سمير عند الباب."
+          },
+          {
+            "en": "He asks, “Do you need some help?”",
+            "ar": "يسألها: «هل تحتاجين إلى بعض المساعدة؟»"
+          },
+          {
+            "en": "Maya says yes and gives him one box.",
+            "ar": "تقول مايا نعم وتعطيه صندوقًا واحدًا."
+          },
+          {
+            "en": "They carry the boxes upstairs together.",
+            "ar": "يحملان الصناديق إلى الطابق العلوي معًا."
+          },
+          {
+            "en": "Maya thanks him and offers him a cup of tea.",
+            "ar": "تشكره مايا وتعرض عليه كوبًا من الشاي."
+          },
+          {
+            "en": "They talk for a few minutes and become friends.",
+            "ar": "يتحدثان لبضع دقائق ويصبحان صديقين."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Where does Maya move?",
+            "answer": "a new apartment",
+            "options": [
+              "a new school",
+              "a new apartment",
+              "a hotel",
+              "a small shop"
+            ],
+            "explanation": "Maya moves into a new apartment."
+          },
+          {
+            "q": "How many boxes does she have?",
+            "answer": "three",
+            "options": [
+              "two",
+              "three",
+              "four",
+              "five"
+            ],
+            "explanation": "She has three boxes."
+          },
+          {
+            "q": "What does the neighbor help her do?",
+            "answer": "carry the boxes",
+            "options": [
+              "paint the wall",
+              "carry the boxes",
+              "buy furniture",
+              "clean the kitchen"
+            ],
+            "explanation": "They carry the boxes upstairs."
+          },
+          {
+            "q": "What does Maya offer him?",
+            "answer": "a cup of tea",
+            "options": [
+              "a cup of coffee",
+              "a sandwich",
+              "a cup of tea",
+              "a book"
+            ],
+            "explanation": "She offers him a cup of tea."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "neighbor",
+          "heavy",
+          "upstairs",
+          "offer"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to the story sentence by sentence and repeat each sentence.",
+          "retell": "Retell the story in five short sentences.",
+          "write": "Write five sentences about a similar event in your life.",
+          "create": "Change the place or one character and write a different ending.",
+          "discuss": "Ask a partner two simple questions about the situation."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a1-10",
+      "ctype": "stories",
+      "level": "A1",
+      "ord": 8,
+      "payload": {
+        "id": "st-a1-10",
+        "level": "A1",
+        "order": 8,
+        "title": "A Birthday Plan",
+        "title_ar": "خطة عيد الميلاد",
+        "category": "Story · A1",
+        "description": "An A1 story about invitations, time, shopping, and making a simple plan.",
+        "sentences": [
+          {
+            "en": "Lina's birthday is on Saturday.",
+            "ar": "عيد ميلاد لينا يوم السبت."
+          },
+          {
+            "en": "She wants to have a small party at home.",
+            "ar": "تريد إقامة حفلة صغيرة في المنزل."
+          },
+          {
+            "en": "She invites four friends by message.",
+            "ar": "تدعو أربعة أصدقاء عبر رسالة."
+          },
+          {
+            "en": "Her brother buys a chocolate cake.",
+            "ar": "يشتري أخوها كعكة بالشوكولاتة."
+          },
+          {
+            "en": "Lina makes a list of food and drinks.",
+            "ar": "تكتب لينا قائمة بالطعام والمشروبات."
+          },
+          {
+            "en": "They put the chairs in the garden.",
+            "ar": "يضعون الكراسي في الحديقة."
+          },
+          {
+            "en": "The friends arrive at five o'clock.",
+            "ar": "يصل الأصدقاء في الساعة الخامسة."
+          },
+          {
+            "en": "Everyone eats, talks, and enjoys the evening.",
+            "ar": "يأكل الجميع ويتحدثون ويستمتعون بالمساء."
+          }
+        ],
+        "questions": [
+          {
+            "q": "When is Lina's birthday?",
+            "answer": "on Saturday",
+            "options": [
+              "on Friday",
+              "on Saturday",
+              "on Sunday",
+              "on Monday"
+            ],
+            "explanation": "Her birthday is on Saturday."
+          },
+          {
+            "q": "Where is the party?",
+            "answer": "at home",
+            "options": [
+              "at school",
+              "at a restaurant",
+              "at home",
+              "in a shop"
+            ],
+            "explanation": "She plans a party at home."
+          },
+          {
+            "q": "Who buys the cake?",
+            "answer": "her brother",
+            "options": [
+              "her mother",
+              "her brother",
+              "her friend",
+              "her father"
+            ],
+            "explanation": "Her brother buys the cake."
+          },
+          {
+            "q": "What time do the friends arrive?",
+            "answer": "five o'clock",
+            "options": [
+              "four o'clock",
+              "five o'clock",
+              "six o'clock",
+              "seven o'clock"
+            ],
+            "explanation": "They arrive at five o'clock."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "birthday",
+          "invite",
+          "list",
+          "enjoy"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen to the story sentence by sentence and repeat each sentence.",
+          "retell": "Retell the story in five short sentences.",
+          "write": "Write five sentences about a similar event in your life.",
+          "create": "Change the place or one character and write a different ending.",
+          "discuss": "Ask a partner two simple questions about the situation."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a2-06",
+      "ctype": "stories",
+      "level": "A2",
+      "ord": 9,
+      "payload": {
+        "id": "st-a2-06",
+        "level": "A2",
+        "order": 9,
+        "title": "A Weekend Without Internet",
+        "title_ar": "عطلة نهاية أسبوع بلا إنترنت",
+        "category": "Story · A2",
+        "description": "An A2 story about plans, technology habits, and discovering offline activities.",
+        "sentences": [
+          {
+            "en": "When the internet stopped working on Friday, Salma felt annoyed.",
+            "ar": "عندما توقف الإنترنت يوم الجمعة، شعرت سلمى بالانزعاج."
+          },
+          {
+            "en": "She had planned to watch a film and chat with her friends.",
+            "ar": "كانت قد خططت لمشاهدة فيلم والدردشة مع أصدقائها."
+          },
+          {
+            "en": "At first, she kept checking her phone.",
+            "ar": "في البداية، ظلت تتفقد هاتفها."
+          },
+          {
+            "en": "Then her younger brother suggested going for a walk.",
+            "ar": "ثم اقترح أخوها الأصغر الخروج في نزهة."
+          },
+          {
+            "en": "They visited their grandmother and helped her prepare lunch.",
+            "ar": "زارا جدتهما وساعداها في إعداد الغداء."
+          },
+          {
+            "en": "In the afternoon, Salma read a book she had bought months earlier.",
+            "ar": "بعد الظهر، قرأت سلمى كتابًا كانت قد اشترته قبل أشهر."
+          },
+          {
+            "en": "On Sunday, she realized that she had enjoyed the quiet weekend.",
+            "ar": "يوم الأحد، أدركت أنها استمتعت بعطلة نهاية الأسبوع الهادئة."
+          },
+          {
+            "en": "When the connection returned, she decided to spend less time online.",
+            "ar": "وعندما عاد الاتصال، قررت قضاء وقت أقل على الإنترنت."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why did Salma feel annoyed on Friday?",
+            "answer": "the internet stopped working",
+            "options": [
+              "she lost her phone",
+              "the internet stopped working",
+              "she missed a bus",
+              "her book was lost"
+            ],
+            "explanation": "The internet stopped working."
+          },
+          {
+            "q": "What did her brother suggest?",
+            "answer": "going for a walk",
+            "options": [
+              "watching a film",
+              "going shopping",
+              "going for a walk",
+              "playing a game"
+            ],
+            "explanation": "He suggested going for a walk."
+          },
+          {
+            "q": "What did Salma do in the afternoon?",
+            "answer": "read a book",
+            "options": [
+              "read a book",
+              "visit a museum",
+              "cook dinner",
+              "call her teacher"
+            ],
+            "explanation": "She read a book she had bought earlier."
+          },
+          {
+            "q": "What did she decide after the weekend?",
+            "answer": "spend less time online",
+            "options": [
+              "buy a new phone",
+              "stop reading",
+              "spend less time online",
+              "move house"
+            ],
+            "explanation": "She decided to reduce her time online."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "connection",
+          "suggest",
+          "realize",
+          "quiet"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen once for meaning, then repeat selected sentences at a natural pace.",
+          "retell": "Retell the story using first, then, after that, and finally.",
+          "write": "Write a short paragraph describing what happened and why.",
+          "create": "Change one decision in the story and explain the result.",
+          "discuss": "Compare the character's choice with what you would do."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a2-07",
+      "ctype": "stories",
+      "level": "A2",
+      "ord": 10,
+      "payload": {
+        "id": "st-a2-07",
+        "level": "A2",
+        "order": 10,
+        "title": "The Delayed Train",
+        "title_ar": "القطار المتأخر",
+        "category": "Story · A2",
+        "description": "An A2 travel story about delays, announcements, and changing plans.",
+        "sentences": [
+          {
+            "en": "Hassan arrived at the station twenty minutes before his train.",
+            "ar": "وصل حسن إلى المحطة قبل موعد قطاره بعشرين دقيقة."
+          },
+          {
+            "en": "He checked the screen and saw that the train was delayed.",
+            "ar": "تفقد الشاشة ورأى أن القطار متأخر."
+          },
+          {
+            "en": "The announcement said that heavy rain had affected the line.",
+            "ar": "أعلن المذيع أن الأمطار الغزيرة أثرت في خط القطار."
+          },
+          {
+            "en": "Hassan called his cousin to explain the situation.",
+            "ar": "اتصل حسن بابن عمه ليشرح الموقف."
+          },
+          {
+            "en": "They agreed to meet at a café near the station instead.",
+            "ar": "اتفقا على اللقاء في مقهى بالقرب من المحطة بدلًا من ذلك."
+          },
+          {
+            "en": "While he waited, Hassan bought a drink and charged his phone.",
+            "ar": "وأثناء انتظاره، اشترى حسن مشروبًا وشحن هاتفه."
+          },
+          {
+            "en": "The train finally arrived forty minutes later.",
+            "ar": "وصل القطار أخيرًا بعد أربعين دقيقة."
+          },
+          {
+            "en": "Hassan sent a message to say that he would be late.",
+            "ar": "أرسل حسن رسالة ليخبره بأنه سيتأخر."
+          }
+        ],
+        "questions": [
+          {
+            "q": "How early did Hassan arrive?",
+            "answer": "twenty minutes",
+            "options": [
+              "ten minutes",
+              "twenty minutes",
+              "thirty minutes",
+              "one hour"
+            ],
+            "explanation": "He arrived twenty minutes before departure."
+          },
+          {
+            "q": "Why was the train delayed?",
+            "answer": "heavy rain",
+            "options": [
+              "a broken ticket machine",
+              "heavy rain",
+              "a staff meeting",
+              "a lost bag"
+            ],
+            "explanation": "The announcement mentions heavy rain."
+          },
+          {
+            "q": "Where did they agree to meet?",
+            "answer": "at a café",
+            "options": [
+              "at the airport",
+              "at a café",
+              "at Hassan's office",
+              "at a hotel"
+            ],
+            "explanation": "They chose a café near the station."
+          },
+          {
+            "q": "How long after the planned time did the train arrive?",
+            "answer": "forty minutes",
+            "options": [
+              "twenty minutes",
+              "thirty minutes",
+              "forty minutes",
+              "one hour"
+            ],
+            "explanation": "It arrived forty minutes later."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "station",
+          "delayed",
+          "announcement",
+          "instead"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen once for meaning, then repeat selected sentences at a natural pace.",
+          "retell": "Retell the story using first, then, after that, and finally.",
+          "write": "Write a short paragraph describing what happened and why.",
+          "create": "Change one decision in the story and explain the result.",
+          "discuss": "Compare the character's choice with what you would do."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a2-08",
+      "ctype": "stories",
+      "level": "A2",
+      "ord": 11,
+      "payload": {
+        "id": "st-a2-08",
+        "level": "A2",
+        "order": 11,
+        "title": "A Cooking Mistake",
+        "title_ar": "خطأ في الطهي",
+        "category": "Story · A2",
+        "description": "An A2 story about following instructions, mistakes, and learning a practical skill.",
+        "sentences": [
+          {
+            "en": "Nour wanted to prepare dinner for her family.",
+            "ar": "أرادت نور إعداد العشاء لأسرتها."
+          },
+          {
+            "en": "She found a simple recipe for vegetable soup.",
+            "ar": "وجدت وصفة بسيطة لحساء الخضروات."
+          },
+          {
+            "en": "She read the instructions but forgot to add enough water.",
+            "ar": "قرأت التعليمات لكنها نسيت إضافة كمية كافية من الماء."
+          },
+          {
+            "en": "After a few minutes, the soup became too thick.",
+            "ar": "بعد بضع دقائق، أصبح الحساء سميكًا جدًا."
+          },
+          {
+            "en": "Her sister noticed the problem and suggested adding some stock.",
+            "ar": "لاحظت أختها المشكلة واقترحت إضافة بعض المرق."
+          },
+          {
+            "en": "Nour followed her advice and stirred the soup slowly.",
+            "ar": "اتبعت نور نصيحتها وقلّبت الحساء ببطء."
+          },
+          {
+            "en": "The meal was ready later than expected, but it tasted good.",
+            "ar": "أصبحت الوجبة جاهزة متأخرة عن المتوقع، لكن طعمها كان جيدًا."
+          },
+          {
+            "en": "Nour wrote the change on the recipe so she would remember it next time.",
+            "ar": "كتبت نور التعديل على الوصفة حتى تتذكره في المرة القادمة."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What did Nour want to make?",
+            "answer": "vegetable soup",
+            "options": [
+              "a cake",
+              "vegetable soup",
+              "fried fish",
+              "a salad"
+            ],
+            "explanation": "She found a recipe for vegetable soup."
+          },
+          {
+            "q": "What did she forget to add?",
+            "answer": "enough water",
+            "options": [
+              "enough salt",
+              "enough oil",
+              "enough water",
+              "enough vegetables"
+            ],
+            "explanation": "She forgot to add enough water."
+          },
+          {
+            "q": "What did her sister suggest?",
+            "answer": "adding some stock",
+            "options": [
+              "turning off the oven",
+              "adding some stock",
+              "adding sugar",
+              "starting again"
+            ],
+            "explanation": "Her sister suggested adding stock."
+          },
+          {
+            "q": "Why did Nour write on the recipe?",
+            "answer": "to remember the change",
+            "options": [
+              "to share it online",
+              "to remember the change",
+              "to sell the recipe",
+              "to ask a question"
+            ],
+            "explanation": "She wanted to remember the change next time."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "recipe",
+          "instruction",
+          "thick",
+          "stir"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen once for meaning, then repeat selected sentences at a natural pace.",
+          "retell": "Retell the story using first, then, after that, and finally.",
+          "write": "Write a short paragraph describing what happened and why.",
+          "create": "Change one decision in the story and explain the result.",
+          "discuss": "Compare the character's choice with what you would do."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a2-09",
+      "ctype": "stories",
+      "level": "A2",
+      "ord": 12,
+      "payload": {
+        "id": "st-a2-09",
+        "level": "A2",
+        "order": 12,
+        "title": "A New Volunteer",
+        "title_ar": "متطوع جديد",
+        "category": "Story · A2",
+        "description": "An A2 story about volunteering, community activities, and personal motivation.",
+        "sentences": [
+          {
+            "en": "Every month, a group of volunteers cleans the public garden.",
+            "ar": "تنظف مجموعة من المتطوعين الحديقة العامة كل شهر."
+          },
+          {
+            "en": "This month, Mariam decided to join them.",
+            "ar": "قررت مريم الانضمام إليهم هذا الشهر."
+          },
+          {
+            "en": "The organizer showed her where to find gloves and bags.",
+            "ar": "أراها المنظم مكان القفازات والأكياس."
+          },
+          {
+            "en": "Mariam worked with two students near the flower beds.",
+            "ar": "عملت مريم مع طالبين بالقرب من أحواض الزهور."
+          },
+          {
+            "en": "They collected plastic bottles and paper from the grass.",
+            "ar": "جمعوا الزجاجات البلاستيكية والورق من العشب."
+          },
+          {
+            "en": "After the work, the group planted three small trees.",
+            "ar": "بعد العمل، زرعت المجموعة ثلاث أشجار صغيرة."
+          },
+          {
+            "en": "Mariam was tired, but she felt proud of the result.",
+            "ar": "كانت مريم متعبة، لكنها شعرت بالفخر بالنتيجة."
+          },
+          {
+            "en": "She signed up for the next activity before going home.",
+            "ar": "سجلت في النشاط التالي قبل أن تعود إلى المنزل."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What does the volunteer group clean?",
+            "answer": "the public garden",
+            "options": [
+              "a beach",
+              "a school",
+              "the public garden",
+              "a hospital"
+            ],
+            "explanation": "The group cleans the public garden."
+          },
+          {
+            "q": "Who showed Mariam where the supplies were?",
+            "answer": "the organizer",
+            "options": [
+              "a student",
+              "the organizer",
+              "her brother",
+              "a shopkeeper"
+            ],
+            "explanation": "The organizer showed her."
+          },
+          {
+            "q": "What did the group collect?",
+            "answer": "plastic bottles and paper",
+            "options": [
+              "old clothes",
+              "plastic bottles and paper",
+              "glass and food",
+              "books and toys"
+            ],
+            "explanation": "They collected plastic bottles and paper."
+          },
+          {
+            "q": "How did Mariam feel after the work?",
+            "answer": "proud",
+            "options": [
+              "angry",
+              "bored",
+              "proud",
+              "afraid"
+            ],
+            "explanation": "She felt proud of the result."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "volunteer",
+          "organizer",
+          "collect",
+          "proud"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen once for meaning, then repeat selected sentences at a natural pace.",
+          "retell": "Retell the story using first, then, after that, and finally.",
+          "write": "Write a short paragraph describing what happened and why.",
+          "create": "Change one decision in the story and explain the result.",
+          "discuss": "Compare the character's choice with what you would do."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-a2-10",
+      "ctype": "stories",
+      "level": "A2",
+      "ord": 13,
+      "payload": {
+        "id": "st-a2-10",
+        "level": "A2",
+        "order": 13,
+        "title": "The First Day at a New Job",
+        "title_ar": "اليوم الأول في وظيفة جديدة",
+        "category": "Story · A2",
+        "description": "An A2 workplace story about introductions, instructions, and asking questions.",
+        "sentences": [
+          {
+            "en": "On her first day, Huda arrived at the office early.",
+            "ar": "في يومها الأول، وصلت هدى إلى المكتب مبكرًا."
+          },
+          {
+            "en": "The receptionist welcomed her and showed her the meeting room.",
+            "ar": "رحب بها موظف الاستقبال وأراها غرفة الاجتماعات."
+          },
+          {
+            "en": "Her manager introduced her to the team.",
+            "ar": "قدمها مديرها إلى الفريق."
+          },
+          {
+            "en": "Huda listened carefully while her manager explained her tasks.",
+            "ar": "استمعت هدى باهتمام بينما شرح مديرها مهامها."
+          },
+          {
+            "en": "She was not sure how to use the new computer system.",
+            "ar": "لم تكن متأكدة من كيفية استخدام نظام الكمبيوتر الجديد."
+          },
+          {
+            "en": "Instead of guessing, she asked a colleague for help.",
+            "ar": "وبدلًا من التخمين، طلبت المساعدة من أحد زملائها."
+          },
+          {
+            "en": "He showed her the main steps and answered her questions.",
+            "ar": "أراها الخطوات الأساسية وأجاب عن أسئلتها."
+          },
+          {
+            "en": "Huda left work feeling more confident about the next day.",
+            "ar": "غادرت هدى العمل وهي أكثر ثقة بشأن اليوم التالي."
+          }
+        ],
+        "questions": [
+          {
+            "q": "When did Huda arrive?",
+            "answer": "early",
+            "options": [
+              "late",
+              "early",
+              "at noon",
+              "after the meeting"
+            ],
+            "explanation": "She arrived early."
+          },
+          {
+            "q": "Who introduced her to the team?",
+            "answer": "her manager",
+            "options": [
+              "the receptionist",
+              "her manager",
+              "a customer",
+              "her colleague"
+            ],
+            "explanation": "Her manager introduced her."
+          },
+          {
+            "q": "What was Huda unsure about?",
+            "answer": "the new computer system",
+            "options": [
+              "the office address",
+              "the lunch menu",
+              "the new computer system",
+              "the bus route"
+            ],
+            "explanation": "She was unsure how to use the system."
+          },
+          {
+            "q": "What did she do instead of guessing?",
+            "answer": "asked a colleague for help",
+            "options": [
+              "went home",
+              "changed the computer",
+              "asked a colleague for help",
+              "called a customer"
+            ],
+            "explanation": "She asked a colleague for help."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "receptionist",
+          "task",
+          "colleague",
+          "confident"
+        ],
+        "skill_tasks": {
+          "shadow": "Listen once for meaning, then repeat selected sentences at a natural pace.",
+          "retell": "Retell the story using first, then, after that, and finally.",
+          "write": "Write a short paragraph describing what happened and why.",
+          "create": "Change one decision in the story and explain the result.",
+          "discuss": "Compare the character's choice with what you would do."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b1-06",
+      "ctype": "stories",
+      "level": "B1",
+      "ord": 14,
+      "payload": {
+        "id": "st-b1-06",
+        "level": "B1",
+        "order": 14,
+        "title": "The Community Garden",
+        "title_ar": "حديقة المجتمع",
+        "category": "Story · B1",
+        "description": "A B1 story about cooperation, local decisions, and solving practical problems.",
+        "sentences": [
+          {
+            "en": "Residents in one neighborhood had an empty piece of land between two buildings.",
+            "ar": "كان لدى سكان أحد الأحياء قطعة أرض خالية بين مبنيين."
+          },
+          {
+            "en": "For years, people used it as an informal place to leave unwanted objects.",
+            "ar": "لسنوات، استخدمها الناس مكانًا غير رسمي لترك الأشياء التي لا يريدونها."
+          },
+          {
+            "en": "A local teacher suggested turning the space into a community garden.",
+            "ar": "اقترح معلم محلي تحويل المساحة إلى حديقة مجتمعية."
+          },
+          {
+            "en": "At the first meeting, some residents worried about the cost and the amount of work.",
+            "ar": "في الاجتماع الأول، قلق بعض السكان من التكلفة وحجم العمل."
+          },
+          {
+            "en": "The group agreed to begin with a small area and ask local shops for basic tools.",
+            "ar": "اتفق الفريق على البدء بمساحة صغيرة وطلب أدوات أساسية من المتاجر المحلية."
+          },
+          {
+            "en": "Within a month, volunteers had cleared the ground and planted vegetables.",
+            "ar": "في غضون شهر، كان المتطوعون قد نظفوا الأرض وزرعوا الخضروات."
+          },
+          {
+            "en": "The garden soon became a place where neighbors shared advice and fresh food.",
+            "ar": "سرعان ما أصبحت الحديقة مكانًا يتبادل فيه الجيران النصائح والطعام الطازج."
+          },
+          {
+            "en": "The project showed that a modest idea can bring people together when responsibilities are clear.",
+            "ar": "أظهر المشروع أن فكرة بسيطة يمكن أن تجمع الناس عندما تكون المسؤوليات واضحة."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What was the land used for before the project?",
+            "answer": "leaving unwanted objects",
+            "options": [
+              "a car park",
+              "leaving unwanted objects",
+              "a sports field",
+              "a market"
+            ],
+            "explanation": "People left unwanted objects there."
+          },
+          {
+            "q": "Who suggested the garden?",
+            "answer": "a local teacher",
+            "options": [
+              "a local teacher",
+              "a shop owner",
+              "a doctor",
+              "a city engineer"
+            ],
+            "explanation": "A local teacher suggested the idea."
+          },
+          {
+            "q": "How did the group reduce the initial difficulty?",
+            "answer": "they began with a small area",
+            "options": [
+              "they hired a large company",
+              "they began with a small area",
+              "they bought expensive machines",
+              "they closed the project"
+            ],
+            "explanation": "They agreed to start small."
+          },
+          {
+            "q": "What is the main lesson of the story?",
+            "answer": "clear shared responsibilities can unite people",
+            "options": [
+              "large projects never work",
+              "only experts can help",
+              "clear shared responsibilities can unite people",
+              "gardens require no planning"
+            ],
+            "explanation": "The final sentence emphasizes a shared idea and clear responsibilities."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "resident",
+          "informal",
+          "responsibility",
+          "modest"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow the full story, paying attention to stress and linking.",
+          "retell": "Summarize the situation, problem, response, and outcome.",
+          "write": "Write a connected paragraph giving your view of the decision.",
+          "create": "Add a realistic alternative ending and explain its consequences.",
+          "discuss": "Discuss the problem with a partner and support your view with reasons."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b1-07",
+      "ctype": "stories",
+      "level": "B1",
+      "ord": 15,
+      "payload": {
+        "id": "st-b1-07",
+        "level": "B1",
+        "order": 15,
+        "title": "A Difficult Choice",
+        "title_ar": "اختيار صعب",
+        "category": "Story · B1",
+        "description": "A B1 story about balancing study, work, and personal priorities.",
+        "sentences": [
+          {
+            "en": "When Karim received an offer to work in another city, he was excited but uncertain.",
+            "ar": "عندما تلقى كريم عرضًا للعمل في مدينة أخرى، شعر بالحماس لكنه لم يكن متأكدًا."
+          },
+          {
+            "en": "The position promised better pay and valuable experience.",
+            "ar": "كان المنصب يعده براتب أفضل وخبرة قيّمة."
+          },
+          {
+            "en": "However, accepting it would mean leaving his family and friends behind.",
+            "ar": "لكن قبوله كان يعني الابتعاد عن أسرته وأصدقائه."
+          },
+          {
+            "en": "He made a list of the advantages and disadvantages instead of deciding immediately.",
+            "ar": "كتب قائمة بالمزايا والعيوب بدلًا من اتخاذ القرار فورًا."
+          },
+          {
+            "en": "He also spoke to a former colleague who had moved for a similar reason.",
+            "ar": "كما تحدث إلى زميل سابق انتقل للسبب نفسه."
+          },
+          {
+            "en": "The colleague explained that the first months had been difficult, but the experience had helped him grow.",
+            "ar": "وأوضح الزميل أن الأشهر الأولى كانت صعبة، لكن التجربة ساعدته على التطور."
+          },
+          {
+            "en": "After several days, Karim accepted the offer and arranged regular visits home.",
+            "ar": "بعد عدة أيام، قبل كريم العرض ورتب زيارات منتظمة إلى المنزل."
+          },
+          {
+            "en": "He understood that a good decision is not always an easy one.",
+            "ar": "أدرك أن القرار الجيد ليس بالضرورة قرارًا سهلًا."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why was Karim uncertain?",
+            "answer": "the job required moving to another city",
+            "options": [
+              "the salary was too low",
+              "the job required moving to another city",
+              "the company had closed",
+              "his family had moved"
+            ],
+            "explanation": "The new position was in another city."
+          },
+          {
+            "q": "What did he do before deciding?",
+            "answer": "made a list of advantages and disadvantages",
+            "options": [
+              "resigned immediately",
+              "made a list of advantages and disadvantages",
+              "bought a ticket",
+              "asked his family to move"
+            ],
+            "explanation": "He compared the advantages and disadvantages."
+          },
+          {
+            "q": "Who gave him advice?",
+            "answer": "a former colleague",
+            "options": [
+              "his manager",
+              "a former colleague",
+              "a neighbor",
+              "a teacher"
+            ],
+            "explanation": "He spoke to a former colleague."
+          },
+          {
+            "q": "What did Karim decide?",
+            "answer": "to accept the offer",
+            "options": [
+              "to reject the offer",
+              "to delay for a year",
+              "to accept the offer",
+              "to change careers"
+            ],
+            "explanation": "He accepted the offer."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "uncertain",
+          "position",
+          "advantage",
+          "arrange"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow the full story, paying attention to stress and linking.",
+          "retell": "Summarize the situation, problem, response, and outcome.",
+          "write": "Write a connected paragraph giving your view of the decision.",
+          "create": "Add a realistic alternative ending and explain its consequences.",
+          "discuss": "Discuss the problem with a partner and support your view with reasons."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b1-08",
+      "ctype": "stories",
+      "level": "B1",
+      "ord": 16,
+      "payload": {
+        "id": "st-b1-08",
+        "level": "B1",
+        "order": 16,
+        "title": "A Small Business Idea",
+        "title_ar": "فكرة مشروع صغير",
+        "category": "Story · B1",
+        "description": "A B1 story about testing an idea, customer feedback, and responsible planning.",
+        "sentences": [
+          {
+            "en": "After noticing that many office workers skipped breakfast, Dina considered selling simple breakfast boxes.",
+            "ar": "بعد ملاحظة أن كثيرًا من الموظفين يتخطون الإفطار، فكرت دينا في بيع صناديق إفطار بسيطة."
+          },
+          {
+            "en": "She did not rent a shop immediately because she wanted to test the idea first.",
+            "ar": "لم تستأجر متجرًا فورًا لأنها أرادت اختبار الفكرة أولًا."
+          },
+          {
+            "en": "Instead, she prepared a small menu and shared it with people in her building.",
+            "ar": "بدلًا من ذلك، أعدت قائمة صغيرة وشاركتها مع سكان المبنى."
+          },
+          {
+            "en": "Their feedback helped her remove expensive items and add healthier choices.",
+            "ar": "ساعدتها ملاحظاتهم على حذف الأصناف المكلفة وإضافة اختيارات صحية."
+          },
+          {
+            "en": "For two weeks, she prepared a limited number of boxes in her own kitchen.",
+            "ar": "لمدة أسبوعين، أعدت عددًا محدودًا من الصناديق في مطبخها."
+          },
+          {
+            "en": "The first customers liked the food, but several asked for clearer delivery times.",
+            "ar": "أعجب الطعام العملاء الأوائل، لكن عددًا منهم طلب مواعيد توصيل أوضح."
+          },
+          {
+            "en": "Dina created a simple order form and set a realistic daily limit.",
+            "ar": "أنشأت دينا نموذج طلب بسيطًا وحددت حدًا يوميًا واقعيًا."
+          },
+          {
+            "en": "The experiment did not make her rich, but it gave her evidence to plan the next step.",
+            "ar": "لم تجعلها التجربة غنية، لكنها منحتها أدلة تساعدها على التخطيط للخطوة التالية."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why did Dina consider selling breakfast boxes?",
+            "answer": "many workers skipped breakfast",
+            "options": [
+              "the local shop closed",
+              "many workers skipped breakfast",
+              "she wanted to sell furniture",
+              "her office moved"
+            ],
+            "explanation": "She noticed that office workers often missed breakfast."
+          },
+          {
+            "q": "Why did she avoid renting a shop immediately?",
+            "answer": "she wanted to test the idea",
+            "options": [
+              "she had already bought one",
+              "she wanted to test the idea",
+              "there were no customers anywhere",
+              "she disliked cooking"
+            ],
+            "explanation": "She wanted evidence before making a large commitment."
+          },
+          {
+            "q": "What did customers ask for?",
+            "answer": "clearer delivery times",
+            "options": [
+              "larger boxes only",
+              "clearer delivery times",
+              "free cooking lessons",
+              "a new shop"
+            ],
+            "explanation": "Several customers asked for clearer delivery times."
+          },
+          {
+            "q": "What did the experiment provide?",
+            "answer": "evidence for the next step",
+            "options": [
+              "an immediate fortune",
+              "a permanent shop",
+              "evidence for the next step",
+              "a job in an office"
+            ],
+            "explanation": "The experiment gave her evidence to plan."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "skip",
+          "feedback",
+          "limited",
+          "realistic"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow the full story, paying attention to stress and linking.",
+          "retell": "Summarize the situation, problem, response, and outcome.",
+          "write": "Write a connected paragraph giving your view of the decision.",
+          "create": "Add a realistic alternative ending and explain its consequences.",
+          "discuss": "Discuss the problem with a partner and support your view with reasons."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b1-09",
+      "ctype": "stories",
+      "level": "B1",
+      "ord": 17,
+      "payload": {
+        "id": "st-b1-09",
+        "level": "B1",
+        "order": 17,
+        "title": "The Lost Photograph",
+        "title_ar": "الصورة المفقودة",
+        "category": "Story · B1",
+        "description": "A B1 story about memory, family history, and digital preservation.",
+        "sentences": [
+          {
+            "en": "While helping her grandmother organize a cupboard, Reem found an old empty photo frame.",
+            "ar": "بينما كانت تساعد جدتها في ترتيب خزانة، وجدت ريم إطار صورة قديمًا وفارغًا."
+          },
+          {
+            "en": "Her grandmother explained that the photograph inside it had disappeared many years earlier.",
+            "ar": "شرحت جدتها أن الصورة التي كانت بداخله اختفت منذ سنوات طويلة."
+          },
+          {
+            "en": "It showed the family standing outside their first home.",
+            "ar": "كانت تُظهر الأسرة واقفة أمام منزلها الأول."
+          },
+          {
+            "en": "Reem searched through boxes of letters but could not find the original.",
+            "ar": "بحثت ريم في صناديق الرسائل لكنها لم تجد الصورة الأصلية."
+          },
+          {
+            "en": "Then her uncle remembered that he had scanned some family pictures before moving abroad.",
+            "ar": "ثم تذكر عمها أنه مسح بعض صور العائلة ضوئيًا قبل سفره إلى الخارج."
+          },
+          {
+            "en": "He found a digital copy on an old hard drive and sent it to Reem.",
+            "ar": "وجد نسخة رقمية على قرص صلب قديم وأرسلها إلى ريم."
+          },
+          {
+            "en": "The family printed a new copy and placed it in the frame.",
+            "ar": "طبعت الأسرة نسخة جديدة ووضعتها في الإطار."
+          },
+          {
+            "en": "Reem also created a shared digital album so the memory would be easier to preserve.",
+            "ar": "أنشأت ريم أيضًا ألبومًا رقميًا مشتركًا حتى يسهل الحفاظ على الذكرى."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What did Reem find first?",
+            "answer": "an empty photo frame",
+            "options": [
+              "an old camera",
+              "an empty photo frame",
+              "a new letter",
+              "a broken clock"
+            ],
+            "explanation": "She found an old empty frame."
+          },
+          {
+            "q": "What did the missing photograph show?",
+            "answer": "the family outside their first home",
+            "options": [
+              "a school trip",
+              "the family outside their first home",
+              "a wedding at a hotel",
+              "a holiday at the beach"
+            ],
+            "explanation": "It showed the family outside their first home."
+          },
+          {
+            "q": "Who found the digital copy?",
+            "answer": "her uncle",
+            "options": [
+              "her grandmother",
+              "her uncle",
+              "her brother",
+              "her teacher"
+            ],
+            "explanation": "Her uncle found it on an old hard drive."
+          },
+          {
+            "q": "Why did Reem create a shared album?",
+            "answer": "to preserve the memory more easily",
+            "options": [
+              "to sell the pictures",
+              "to remove the old frame",
+              "to preserve the memory more easily",
+              "to publish family addresses"
+            ],
+            "explanation": "She wanted the memory to be easier to preserve."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "frame",
+          "original",
+          "digital copy",
+          "preserve"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow the full story, paying attention to stress and linking.",
+          "retell": "Summarize the situation, problem, response, and outcome.",
+          "write": "Write a connected paragraph giving your view of the decision.",
+          "create": "Add a realistic alternative ending and explain its consequences.",
+          "discuss": "Discuss the problem with a partner and support your view with reasons."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b1-10",
+      "ctype": "stories",
+      "level": "B1",
+      "ord": 18,
+      "payload": {
+        "id": "st-b1-10",
+        "level": "B1",
+        "order": 18,
+        "title": "A Meeting That Changed Things",
+        "title_ar": "اجتماع غيّر الأمور",
+        "category": "Story · B1",
+        "description": "A B1 workplace story about listening, constructive disagreement, and improvement.",
+        "sentences": [
+          {
+            "en": "The staff at a small clinic often complained that appointment times were confusing.",
+            "ar": "كان العاملون في عيادة صغيرة يشكون كثيرًا من أن مواعيد الحجز غير واضحة."
+          },
+          {
+            "en": "At the monthly meeting, the manager invited everyone to describe the problem.",
+            "ar": "في الاجتماع الشهري، دعا المدير الجميع إلى وصف المشكلة."
+          },
+          {
+            "en": "Some employees blamed the booking system, while others said the instructions were unclear.",
+            "ar": "ألقى بعض الموظفين اللوم على نظام الحجز، بينما قال آخرون إن التعليمات غير واضحة."
+          },
+          {
+            "en": "Rather than choosing a side, the manager asked the team to follow a typical appointment from beginning to end.",
+            "ar": "بدلًا من الانحياز إلى طرف، طلب المدير من الفريق تتبع حجز عادي من البداية إلى النهاية."
+          },
+          {
+            "en": "They discovered that two forms asked for the same information.",
+            "ar": "اكتشفوا أن نموذجين يطلبان المعلومات نفسها."
+          },
+          {
+            "en": "The team removed the repeated questions and rewrote the instructions in simpler language.",
+            "ar": "حذف الفريق الأسئلة المكررة وأعاد كتابة التعليمات بلغة أبسط."
+          },
+          {
+            "en": "A week later, fewer visitors needed help completing the forms.",
+            "ar": "بعد أسبوع، احتاج عدد أقل من الزوار إلى المساعدة في ملء النماذج."
+          },
+          {
+            "en": "The meeting worked because the team investigated the process instead of arguing about blame.",
+            "ar": "نجح الاجتماع لأن الفريق فحص العملية بدلًا من الجدال حول اللوم."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What problem did clinic staff report?",
+            "answer": "confusing appointment times",
+            "options": [
+              "low salaries",
+              "confusing appointment times",
+              "a broken lift",
+              "missing medicines"
+            ],
+            "explanation": "They complained that appointment times were confusing."
+          },
+          {
+            "q": "What did the manager ask the team to do?",
+            "answer": "follow a typical appointment process",
+            "options": [
+              "replace every computer",
+              "follow a typical appointment process",
+              "close the clinic",
+              "blame one employee"
+            ],
+            "explanation": "He asked them to examine the process from start to finish."
+          },
+          {
+            "q": "What caused some of the confusion?",
+            "answer": "two forms asked for the same information",
+            "options": [
+              "the clinic had no forms",
+              "two forms asked for the same information",
+              "visitors arrived too early",
+              "the manager changed the dates"
+            ],
+            "explanation": "They found duplicate questions in two forms."
+          },
+          {
+            "q": "Why did the meeting succeed?",
+            "answer": "the team investigated the process",
+            "options": [
+              "the manager blamed one person",
+              "the team investigated the process",
+              "nobody shared an opinion",
+              "the clinic stopped taking bookings"
+            ],
+            "explanation": "They focused on the process instead of blame."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "complain",
+          "blame",
+          "repeated",
+          "investigate"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow the full story, paying attention to stress and linking.",
+          "retell": "Summarize the situation, problem, response, and outcome.",
+          "write": "Write a connected paragraph giving your view of the decision.",
+          "create": "Add a realistic alternative ending and explain its consequences.",
+          "discuss": "Discuss the problem with a partner and support your view with reasons."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b2-06",
+      "ctype": "stories",
+      "level": "B2",
+      "ord": 19,
+      "payload": {
+        "id": "st-b2-06",
+        "level": "B2",
+        "order": 19,
+        "title": "The Cost of Convenience",
+        "title_ar": "ثمن الراحة",
+        "category": "Story · B2",
+        "description": "A B2 story about convenience, hidden costs, and evaluating everyday choices.",
+        "sentences": [
+          {
+            "en": "When a delivery service became available in her neighborhood, Farah initially considered it an obvious improvement.",
+            "ar": "عندما أصبحت خدمة التوصيل متاحة في حيها، اعتبرت فرح ذلك في البداية تحسنًا واضحًا."
+          },
+          {
+            "en": "It saved her time, particularly during weeks when work demands left little room for shopping.",
+            "ar": "وفرت عليها الوقت، خاصة خلال الأسابيع التي لم تترك فيها متطلبات العمل وقتًا كافيًا للتسوق."
+          },
+          {
+            "en": "Over time, however, she noticed that small service fees and impulse purchases were increasing her monthly spending.",
+            "ar": "لكنها لاحظت مع الوقت أن الرسوم الصغيرة والمشتريات الاندفاعية تزيد إنفاقها الشهري."
+          },
+          {
+            "en": "She also became less familiar with local shop owners and the people who lived nearby.",
+            "ar": "كما أصبحت أقل معرفة بأصحاب المتاجر المحلية وبالأشخاص الذين يعيشون بالقرب منها."
+          },
+          {
+            "en": "Rather than abandoning the service completely, she compared its benefits with its financial and social costs.",
+            "ar": "وبدلًا من التخلي عن الخدمة تمامًا، قارنت فوائدها بتكاليفها المالية والاجتماعية."
+          },
+          {
+            "en": "She decided to use delivery for heavy items but buy fresh food from nearby shops.",
+            "ar": "قررت استخدام التوصيل للأشياء الثقيلة، وشراء الطعام الطازج من المتاجر القريبة."
+          },
+          {
+            "en": "The change required slightly more planning, yet it gave her greater control over her budget.",
+            "ar": "تطلب التغيير قدرًا أكبر قليلًا من التخطيط، لكنه منحها تحكمًا أفضل في ميزانيتها."
+          },
+          {
+            "en": "Farah concluded that convenience is valuable, provided that its less visible costs are taken into account.",
+            "ar": "خلصت فرح إلى أن الراحة ذات قيمة، بشرط أخذ تكاليفها الأقل وضوحًا في الاعتبار."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What did Farah notice over time?",
+            "answer": "her spending was increasing",
+            "options": [
+              "delivery had become unavailable",
+              "her spending was increasing",
+              "local shops had closed",
+              "her work hours had ended"
+            ],
+            "explanation": "Small fees and impulse purchases increased her monthly spending."
+          },
+          {
+            "q": "What social change did she notice?",
+            "answer": "she knew fewer local people",
+            "options": [
+              "she knew fewer local people",
+              "she had more free time",
+              "she moved to another neighborhood",
+              "she stopped working"
+            ],
+            "explanation": "She became less familiar with local shop owners and neighbors."
+          },
+          {
+            "q": "What compromise did Farah choose?",
+            "answer": "delivery for heavy items and local shops for fresh food",
+            "options": [
+              "delivery for every purchase",
+              "local shops for every purchase",
+              "delivery for heavy items and local shops for fresh food",
+              "stop buying fresh food"
+            ],
+            "explanation": "She combined the two options according to their benefits."
+          },
+          {
+            "q": "What is the central argument?",
+            "answer": "convenience should be weighed against hidden costs",
+            "options": [
+              "convenience is always harmful",
+              "convenience should be weighed against hidden costs",
+              "planning is unnecessary",
+              "local shops are always cheaper"
+            ],
+            "explanation": "The conclusion asks the reader to consider less visible costs."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "impulse purchase",
+          "abandon",
+          "compromise",
+          "take into account"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow selected sentences, matching stress groups and connected speech.",
+          "retell": "Give a structured summary without reading the text.",
+          "write": "Write an analytical response with a clear position and supporting evidence.",
+          "create": "Rewrite the outcome from another person's perspective.",
+          "discuss": "Defend a position, respond to an objection, and qualify your conclusion."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b2-07",
+      "ctype": "stories",
+      "level": "B2",
+      "ord": 20,
+      "payload": {
+        "id": "st-b2-07",
+        "level": "B2",
+        "order": 20,
+        "title": "An Unexpected Opportunity",
+        "title_ar": "فرصة غير متوقعة",
+        "category": "Story · B2",
+        "description": "A B2 story about professional growth, uncertainty, and making a considered decision.",
+        "sentences": [
+          {
+            "en": "During a routine project review, Leila was asked to present a proposal that she had originally prepared for a small internal team.",
+            "ar": "خلال مراجعة اعتيادية لمشروع، طُلب من ليلى عرض مقترح كانت قد أعدته في الأصل لفريق داخلي صغير."
+          },
+          {
+            "en": "The director was impressed by the clarity of her analysis and invited her to join a regional initiative.",
+            "ar": "أُعجب المدير بوضوح تحليلها ودعاها إلى الانضمام إلى مبادرة إقليمية."
+          },
+          {
+            "en": "Although the opportunity was appealing, it would involve unfamiliar responsibilities and frequent travel.",
+            "ar": "ورغم جاذبية الفرصة، فإنها كانت ستتطلب مسؤوليات غير مألوفة وسفرًا متكررًا."
+          },
+          {
+            "en": "Leila asked for time to understand the expectations rather than accepting the offer immediately.",
+            "ar": "طلبت ليلى وقتًا لفهم التوقعات بدلًا من قبول العرض فورًا."
+          },
+          {
+            "en": "She spoke with two people who had taken similar roles and compared their experiences.",
+            "ar": "تحدثت مع شخصين شغلا مناصب مشابهة وقارنت تجاربهما."
+          },
+          {
+            "en": "Their advice helped her identify the support she would need to succeed.",
+            "ar": "ساعدتها نصائحهما على تحديد الدعم الذي ستحتاج إليه للنجاح."
+          },
+          {
+            "en": "She accepted after agreeing on a gradual transition and a clear review period.",
+            "ar": "وافقت بعد الاتفاق على انتقال تدريجي وفترة تقييم واضحة."
+          },
+          {
+            "en": "The opportunity proved demanding, but it expanded her confidence and professional perspective.",
+            "ar": "ثبت أن الفرصة كانت تتطلب جهدًا كبيرًا، لكنها وسعت ثقتها بنفسها ورؤيتها المهنية."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why was Leila invited to join the initiative?",
+            "answer": "her analysis was clear",
+            "options": [
+              "she had requested a transfer",
+              "her analysis was clear",
+              "she had managed the director",
+              "she had worked abroad"
+            ],
+            "explanation": "The director was impressed by the clarity of her analysis."
+          },
+          {
+            "q": "What made the opportunity challenging?",
+            "answer": "unfamiliar responsibilities and frequent travel",
+            "options": [
+              "a lower salary",
+              "unfamiliar responsibilities and frequent travel",
+              "a shorter working week",
+              "a different profession"
+            ],
+            "explanation": "The new role involved unfamiliar duties and travel."
+          },
+          {
+            "q": "Why did Leila ask for time?",
+            "answer": "to understand the expectations",
+            "options": [
+              "to avoid all responsibility",
+              "to understand the expectations",
+              "to ask for a holiday",
+              "to cancel the project"
+            ],
+            "explanation": "She wanted to understand the offer before accepting."
+          },
+          {
+            "q": "What condition helped her accept?",
+            "answer": "a gradual transition and a review period",
+            "options": [
+              "a guaranteed promotion",
+              "a gradual transition and a review period",
+              "no travel at all",
+              "a shorter contract"
+            ],
+            "explanation": "She agreed on a gradual transition and review period."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "proposal",
+          "initiative",
+          "appealing",
+          "perspective"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow selected sentences, matching stress groups and connected speech.",
+          "retell": "Give a structured summary without reading the text.",
+          "write": "Write an analytical response with a clear position and supporting evidence.",
+          "create": "Rewrite the outcome from another person's perspective.",
+          "discuss": "Defend a position, respond to an objection, and qualify your conclusion."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b2-08",
+      "ctype": "stories",
+      "level": "B2",
+      "ord": 21,
+      "payload": {
+        "id": "st-b2-08",
+        "level": "B2",
+        "order": 21,
+        "title": "The City That Changed Its Streets",
+        "title_ar": "مدينة غيّرت شوارعها",
+        "category": "Story · B2",
+        "description": "A B2 story about urban planning, public consultation, and competing priorities.",
+        "sentences": [
+          {
+            "en": "The city council announced a plan to reduce traffic in the historic center by widening pavements and adding protected cycle lanes.",
+            "ar": "أعلن مجلس المدينة خطة لتقليل الازدحام في المركز التاريخي عبر توسيع الأرصفة وإضافة مسارات دراجات محمية."
+          },
+          {
+            "en": "Shop owners feared that fewer parking spaces would discourage customers from visiting the area.",
+            "ar": "خشي أصحاب المتاجر أن يؤدي تقليل أماكن الانتظار إلى عزوف العملاء عن زيارة المنطقة."
+          },
+          {
+            "en": "Environmental groups, on the other hand, argued that cleaner air would benefit residents and businesses alike.",
+            "ar": "في المقابل، رأت جماعات البيئة أن الهواء الأنظف سيفيد السكان والشركات على حد سواء."
+          },
+          {
+            "en": "Rather than approving the proposal without discussion, the council organized public meetings and collected travel data.",
+            "ar": "وبدلًا من اعتماد المقترح دون نقاش، نظم المجلس اجتماعات عامة وجمع بيانات عن التنقل."
+          },
+          {
+            "en": "The evidence suggested that many visitors already arrived by bus or on foot.",
+            "ar": "أشارت الأدلة إلى أن كثيرًا من الزوار كانوا يصلون بالفعل بالحافلات أو سيرًا على الأقدام."
+          },
+          {
+            "en": "A revised plan preserved short-term loading spaces while giving pedestrians more room.",
+            "ar": "حافظت الخطة المعدلة على أماكن مؤقتة لتحميل البضائع، مع توفير مساحة أكبر للمشاة."
+          },
+          {
+            "en": "After a trial period, local businesses reported mixed results, while air-quality measurements improved.",
+            "ar": "بعد فترة تجريبية، أبلغت الشركات المحلية عن نتائج متفاوتة، بينما تحسنت قياسات جودة الهواء."
+          },
+          {
+            "en": "The experience demonstrated that urban change requires evidence, compromise, and ongoing evaluation.",
+            "ar": "أثبتت التجربة أن التغيير الحضري يحتاج إلى أدلة وتوافق وتقييم مستمر."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What was the main aim of the city's plan?",
+            "answer": "to reduce traffic in the historic center",
+            "options": [
+              "to close every local shop",
+              "to reduce traffic in the historic center",
+              "to remove all buses",
+              "to build a new airport"
+            ],
+            "explanation": "The plan aimed to reduce traffic."
+          },
+          {
+            "q": "What were shop owners worried about?",
+            "answer": "losing customers because of less parking",
+            "options": [
+              "higher bus fares",
+              "losing customers because of less parking",
+              "more office buildings",
+              "a lack of cycle lanes"
+            ],
+            "explanation": "They feared that fewer parking spaces could discourage customers."
+          },
+          {
+            "q": "What did the council collect?",
+            "answer": "public views and travel data",
+            "options": [
+              "only shop profits",
+              "public views and travel data",
+              "property taxes",
+              "school grades"
+            ],
+            "explanation": "It organized meetings and collected travel data."
+          },
+          {
+            "q": "What does the final sentence suggest?",
+            "answer": "urban policy needs evidence and continued review",
+            "options": [
+              "one meeting solves every issue",
+              "urban policy needs evidence and continued review",
+              "all residents share the same priorities",
+              "trial periods are unnecessary"
+            ],
+            "explanation": "The conclusion highlights evidence, compromise, and evaluation."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "pavement",
+          "discourage",
+          "revised",
+          "ongoing"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow selected sentences, matching stress groups and connected speech.",
+          "retell": "Give a structured summary without reading the text.",
+          "write": "Write an analytical response with a clear position and supporting evidence.",
+          "create": "Rewrite the outcome from another person's perspective.",
+          "discuss": "Defend a position, respond to an objection, and qualify your conclusion."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b2-09",
+      "ctype": "stories",
+      "level": "B2",
+      "ord": 22,
+      "payload": {
+        "id": "st-b2-09",
+        "level": "B2",
+        "order": 22,
+        "title": "A Question of Trust",
+        "title_ar": "مسألة ثقة",
+        "category": "Story · B2",
+        "description": "A B2 story about online information, verification, and responsible communication.",
+        "sentences": [
+          {
+            "en": "A popular post claimed that a local water supply had become unsafe, and it spread rapidly across neighborhood groups.",
+            "ar": "زعم منشور واسع الانتشار أن إمدادات المياه المحلية أصبحت غير آمنة، وانتشر بسرعة عبر مجموعات الحي."
+          },
+          {
+            "en": "Several residents shared it before checking where the information had come from.",
+            "ar": "شارك عدد من السكان المنشور قبل التحقق من مصدر المعلومات."
+          },
+          {
+            "en": "Nadia, who worked at a community center, noticed that the post contained no date or reference to an official report.",
+            "ar": "لاحظت نادية، التي كانت تعمل في مركز مجتمعي، أن المنشور لا يحتوي على تاريخ أو إشارة إلى تقرير رسمي."
+          },
+          {
+            "en": "She contacted the water authority and found that a routine maintenance notice had been misunderstood.",
+            "ar": "تواصلت مع هيئة المياه واكتشفت أن إشعار صيانة اعتياديًا قد أسيء فهمه."
+          },
+          {
+            "en": "The authority confirmed that there was no reported contamination, but it also published clearer guidance.",
+            "ar": "أكدت الهيئة عدم وجود تلوث مُبلّغ عنه، لكنها نشرت أيضًا إرشادات أكثر وضوحًا."
+          },
+          {
+            "en": "Nadia posted the verified update and explained why the original message was unreliable.",
+            "ar": "نشرت نادية التحديث المتحقق منه وشرحت سبب عدم موثوقية الرسالة الأصلية."
+          },
+          {
+            "en": "Some people apologized, while others argued that sharing warnings was safer than waiting.",
+            "ar": "اعتذر بعض الأشخاص، بينما رأى آخرون أن مشاركة التحذيرات أكثر أمانًا من الانتظار."
+          },
+          {
+            "en": "The discussion reminded the community that urgency does not remove the need to verify information.",
+            "ar": "ذكّر النقاش المجتمع بأن الاستعجال لا يلغي ضرورة التحقق من المعلومات."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why did the post seem unreliable to Nadia?",
+            "answer": "it had no date or official reference",
+            "options": [
+              "it was too short",
+              "it had no date or official reference",
+              "it used a photograph",
+              "it mentioned the water authority"
+            ],
+            "explanation": "The post lacked a date and an official report reference."
+          },
+          {
+            "q": "What had actually happened?",
+            "answer": "a maintenance notice had been misunderstood",
+            "options": [
+              "the water supply had been closed",
+              "a maintenance notice had been misunderstood",
+              "a new tax had been introduced",
+              "a storm had damaged the pipes"
+            ],
+            "explanation": "The authority explained that a routine notice was misunderstood."
+          },
+          {
+            "q": "What did Nadia do after checking?",
+            "answer": "shared a verified update",
+            "options": [
+              "deleted the community group",
+              "shared a verified update",
+              "blamed the residents",
+              "ignored the authority"
+            ],
+            "explanation": "She posted the verified update and explained the problem."
+          },
+          {
+            "q": "What is the main lesson?",
+            "answer": "urgent claims still need verification",
+            "options": [
+              "every warning is false",
+              "urgent claims still need verification",
+              "official information is never useful",
+              "sharing first is always best"
+            ],
+            "explanation": "The conclusion connects urgency with the need to verify."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "claim",
+          "authority",
+          "contamination",
+          "reliable"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow selected sentences, matching stress groups and connected speech.",
+          "retell": "Give a structured summary without reading the text.",
+          "write": "Write an analytical response with a clear position and supporting evidence.",
+          "create": "Rewrite the outcome from another person's perspective.",
+          "discuss": "Defend a position, respond to an objection, and qualify your conclusion."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    },
+    {
+      "item_id": "st-b2-10",
+      "ctype": "stories",
+      "level": "B2",
+      "ord": 23,
+      "payload": {
+        "id": "st-b2-10",
+        "level": "B2",
+        "order": 23,
+        "title": "The Power of a Small Decision",
+        "title_ar": "قوة قرار صغير",
+        "category": "Story · B2",
+        "description": "A B2 story about habit change, measurable results, and long-term impact.",
+        "sentences": [
+          {
+            "en": "For years, the employees at a design studio printed every draft because it seemed faster to review paper copies.",
+            "ar": "لسنوات، كان موظفو استوديو تصميم يطبعون كل مسودة لأن مراجعة النسخ الورقية بدت أسرع."
+          },
+          {
+            "en": "The habit continued even after the company introduced a shared digital review system.",
+            "ar": "استمرت العادة حتى بعد أن قدمت الشركة نظامًا رقميًا مشتركًا للمراجعة."
+          },
+          {
+            "en": "One afternoon, a new team member asked whether printing every version was actually necessary.",
+            "ar": "في أحد الأيام بعد الظهر، سأل عضو جديد في الفريق عما إذا كانت طباعة كل نسخة ضرورية فعلًا."
+          },
+          {
+            "en": "The question prompted the manager to compare paper use, review time, and the number of duplicated files.",
+            "ar": "دفع السؤال المدير إلى مقارنة استهلاك الورق ووقت المراجعة وعدد الملفات المكررة."
+          },
+          {
+            "en": "The results showed that a digital process could be both faster and easier to track, provided that file names were consistent.",
+            "ar": "أظهرت النتائج أن العملية الرقمية يمكن أن تكون أسرع وأسهل في التتبع، بشرط توحيد أسماء الملفات."
+          },
+          {
+            "en": "The team agreed to test the new approach for one month rather than impose it immediately.",
+            "ar": "اتفق الفريق على تجربة الأسلوب الجديد لمدة شهر بدلًا من فرضه فورًا."
+          },
+          {
+            "en": "After the trial, printing fell significantly and fewer comments were lost between versions.",
+            "ar": "بعد التجربة، انخفضت الطباعة بشكل ملحوظ وضاعت تعليقات أقل بين النسخ."
+          },
+          {
+            "en": "A simple question had encouraged a change that was practical, measurable, and widely accepted.",
+            "ar": "شجع سؤال بسيط تغييرًا عمليًا وقابلًا للقياس وحظي بقبول واسع."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why did employees keep printing drafts?",
+            "answer": "they believed paper was faster to review",
+            "options": [
+              "the digital system was forbidden",
+              "they believed paper was faster to review",
+              "they had no computers",
+              "the manager disliked files"
+            ],
+            "explanation": "They continued because paper seemed faster."
+          },
+          {
+            "q": "What did the manager compare?",
+            "answer": "paper use, review time, and duplicated files",
+            "options": [
+              "staff salaries and holidays",
+              "paper use, review time, and duplicated files",
+              "office rent and travel costs",
+              "design colors"
+            ],
+            "explanation": "The manager measured three aspects of the process."
+          },
+          {
+            "q": "Why did the team run a one-month trial?",
+            "answer": "to test the approach before imposing it",
+            "options": [
+              "to delay the project forever",
+              "to test the approach before imposing it",
+              "to avoid measuring results",
+              "to remove the digital system"
+            ],
+            "explanation": "They agreed to test the approach first."
+          },
+          {
+            "q": "Which words best describe the change?",
+            "answer": "practical and measurable",
+            "options": [
+              "expensive and secret",
+              "practical and measurable",
+              "unclear and temporary",
+              "forced and unpopular"
+            ],
+            "explanation": "The final sentence describes it as practical and measurable."
+          }
+        ],
+        "pass_score": 80,
+        "glossary": [
+          "draft",
+          "prompt",
+          "consistent",
+          "measurable"
+        ],
+        "skill_tasks": {
+          "shadow": "Shadow selected sentences, matching stress groups and connected speech.",
+          "retell": "Give a structured summary without reading the text.",
+          "write": "Write an analytical response with a clear position and supporting evidence.",
+          "create": "Rewrite the outcome from another person's perspective.",
+          "discuss": "Defend a position, respond to an objection, and qualify your conclusion."
+        },
+        "content_review": {
+          "status": "editorial-review-required",
+          "audio_status": "not-recorded",
+          "illustration_status": "not-created"
+        }
+      }
+    }
+  ],
+  "proposed_path_rows": [
+    {
+      "activity_id": "st-foundation-01",
+      "level": "Foundation",
+      "unit": "Story",
+      "path_order": 25,
+      "requires": "f24",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-foundation-02",
+      "level": "Foundation",
+      "unit": "Story",
+      "path_order": 26,
+      "requires": "st-foundation-01",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-foundation-03",
+      "level": "Foundation",
+      "unit": "Story",
+      "path_order": 27,
+      "requires": "st-foundation-02",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-foundation-04",
+      "level": "Foundation",
+      "unit": "Story",
+      "path_order": 28,
+      "requires": "st-foundation-03",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-foundation-05",
+      "level": "Foundation",
+      "unit": "Story",
+      "path_order": 29,
+      "requires": "st-foundation-04",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a1-08",
+      "level": "A1",
+      "unit": "Story",
+      "path_order": 927.5,
+      "requires": "st-a1-07",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a1-09",
+      "level": "A1",
+      "unit": "Story",
+      "path_order": 928.5,
+      "requires": "st-a1-08",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a1-10",
+      "level": "A1",
+      "unit": "Story",
+      "path_order": 929.5,
+      "requires": "st-a1-09",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a2-06",
+      "level": "A2",
+      "unit": "Story",
+      "path_order": 821.5,
+      "requires": "st-a2-02",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a2-07",
+      "level": "A2",
+      "unit": "Story",
+      "path_order": 822.5,
+      "requires": "st-a2-06",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a2-08",
+      "level": "A2",
+      "unit": "Story",
+      "path_order": 823.5,
+      "requires": "st-a2-07",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a2-09",
+      "level": "A2",
+      "unit": "Story",
+      "path_order": 824.5,
+      "requires": "st-a2-08",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-a2-10",
+      "level": "A2",
+      "unit": "Story",
+      "path_order": 825.5,
+      "requires": "st-a2-09",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b1-06",
+      "level": "B1",
+      "unit": "Story",
+      "path_order": 717.5,
+      "requires": "st-b1-05",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b1-07",
+      "level": "B1",
+      "unit": "Story",
+      "path_order": 718.5,
+      "requires": "st-b1-06",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b1-08",
+      "level": "B1",
+      "unit": "Story",
+      "path_order": 719.5,
+      "requires": "st-b1-07",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b1-09",
+      "level": "B1",
+      "unit": "Story",
+      "path_order": 720.5,
+      "requires": "st-b1-08",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b1-10",
+      "level": "B1",
+      "unit": "Story",
+      "path_order": 721.5,
+      "requires": "st-b1-09",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b2-06",
+      "level": "B2",
+      "unit": "Story",
+      "path_order": 623,
+      "requires": "st-b2-05",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b2-07",
+      "level": "B2",
+      "unit": "Story",
+      "path_order": 624,
+      "requires": "st-b2-06",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b2-08",
+      "level": "B2",
+      "unit": "Story",
+      "path_order": 625,
+      "requires": "st-b2-07",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b2-09",
+      "level": "B2",
+      "unit": "Story",
+      "path_order": 626,
+      "requires": "st-b2-08",
+      "mandatory": true
+    },
+    {
+      "activity_id": "st-b2-10",
+      "level": "B2",
+      "unit": "Story",
+      "path_order": 627,
+      "requires": "st-b2-09",
+      "mandatory": true
+    }
+  ]
+}
