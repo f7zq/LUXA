@@ -22,6 +22,10 @@ No migration in this package is approved to apply. No API contract is considered
 | [Security remediation register](SECURITY_REMEDIATION_REGISTER.md) | Source-level findings and required hardening/verification | Draft |
 | [Backend test matrix](TEST_MATRIX.md) | Required automated, integration, authorization, and concurrency tests | Draft |\n| [Existing backend traceability](EXISTING_BACKEND_TRACEABILITY.md) | Maps current learning RPCs, Pages handlers, test coverage, and implementation gaps | Draft |\n| [Learning runtime contracts](LEARNING_RUNTIME_CONTRACTS_DRAFT.md) | Proposed typed contracts for activities, mastery, reviews, daily packs, and Mouth Coach | Draft |
 
+## Educational engine package v0.6
+
+The expanded social and learning algorithm specifications are maintained in [Educational Engine v0.6](educational-engine/README.md). This package adds algorithms 24–32, social/learning event contracts, a release-readiness checklist, and a progress tracker. It remains documentation-only and does not authorize runtime, database, migration, RLS, Storage, or deployment changes.
+
 ## Source-of-truth rules
 
 1. The repository source and migration history remain authoritative for what exists today.
