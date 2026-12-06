@@ -1216,3 +1216,15 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Phase 0 remains **open**. No frontend/backend application code, tests, dependencies, SQL migrations, RLS/Storage policies, secrets, deployment configuration, or production data were changed. This is a documentation-only CI result update.
  
 | 2026-12-06 | ChatGPT | work/luxa-social-experience | pending | Recorded completed run 47593245041: backend 34/85 pass with 50 migration-158 seed-fixture aborts plus the t025 time-dependent assertion; frontend architecture/translations/UI contracts pass but ESLint has 10 errors; static SQL scan passes; TypeScript/Vite build remains unexecuted. Read-only audit. |
+
+
+## Education content planning update — 2026-12-06
+
+- Added `docs/learning/LUXA-EDUCATION-MASTER-PLAN-90D.md` on `work/luxa-social-experience`; documentation-only, not published to learners.
+- Audited the current content exports: 3,111 learning/path rows; 3,000 vocabulary sense entries; 65 grammar activities; 22 story activities; 24 Foundation activities. Every content ID currently has a matching path ID.
+- The 3,000 vocabulary entries contain 2,977 distinct written forms; 23 repeated forms represent separate senses/parts of speech and must not be blindly deleted. The dictionary contains 2,977 written-form rows, so multi-sense presentation needs review.
+- Current word-level allocation is A1 900 / A2 802 / B1 697 / B2 601. The intended learning path is separate from original Oxford CEFR metadata; do not overwrite source CEFR labels when remapping the three 1,000-word learning bands.
+- Existing story activities: A1 7, A2 5, B1 5, B2 5, Foundation 0; the 45-story target therefore needs 23 additional stories (5 Foundation, 3 A1, 5 A2, 5 B1, 5 B2). The separate `library_items` export currently contains only one sample record with an empty English body.
+- Critical 90-day engine constraint: migration 161 maps at most 20 existing activity IDs per day (maximum 1,800 direct activity assignments across 90 days), fewer than the 3,111 current content rows. The education plan recommends reviewing grouped Learning Packs or a higher activity limit; neither has been implemented or approved.
+- Do not make content migrations, change the daily engine, alter RLS, publish the curriculum, or modify UI pages as part of this planning pass. Await the user's page files before page implementation; do not invent page designs without references.
+- No application code, SQL, migrations, RLS, learner progress, production data, or deployment settings were changed in this pass.
