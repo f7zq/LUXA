@@ -20,7 +20,7 @@ No migration in this package is approved to apply. No API contract is considered
 | [Data model and migrations](DATA_MODEL_AND_MIGRATION_PLAN.md) | Schema ownership, migration rules, and proposed data domains | Draft |
 | [Learning algorithms](LEARNING_ALGORITHMS_SPEC.md) | Mastery, spaced repetition, adaptive pacing, assessment, Mentor, and Mouth Coach data | Draft |
 | [Security remediation register](SECURITY_REMEDIATION_REGISTER.md) | Source-level findings and required hardening/verification | Draft |
-| [Backend test matrix](TEST_MATRIX.md) | Required automated, integration, authorization, and concurrency tests | Draft |\n| [Existing backend traceability](EXISTING_BACKEND_TRACEABILITY.md) | Maps current learning RPCs, Pages handlers, test coverage, and implementation gaps | Draft |
+| [Backend test matrix](TEST_MATRIX.md) | Required automated, integration, authorization, and concurrency tests | Draft |\n| [Existing backend traceability](EXISTING_BACKEND_TRACEABILITY.md) | Maps current learning RPCs, Pages handlers, test coverage, and implementation gaps | Draft |\n| [Learning runtime contracts](LEARNING_RUNTIME_CONTRACTS_DRAFT.md) | Proposed typed contracts for activities, mastery, reviews, daily packs, and Mouth Coach | Draft |
 
 ## Source-of-truth rules
 
