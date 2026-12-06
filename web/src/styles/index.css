@@ -646,3 +646,16 @@
 @media (prefers-reduced-motion: reduce) {
   .orbit-ring, .orbit-slot, .orbit-upright, .orbit-float, .orbit-card, .orbit-glow { animation: none; }
 }
+
+/* A run of letters with no spaces is still text: it wraps inside its own card instead of pushing the page
+   sideways or opening a sideways scrollbar. Set once here so every reading surface and every field follows it. */
+@layer base {
+  body {
+    overflow-wrap: anywhere;
+  }
+  input,
+  textarea {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}

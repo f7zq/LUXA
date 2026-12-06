@@ -443,26 +443,39 @@ function WordCard() {
 function Composer({ onPublish }: { onPublish: (text: string) => void }) {
   const { t } = useI18n();
   const [draft, setDraft] = useState('');
+  const field = useRef<HTMLTextAreaElement>(null);
   const empty = draft.trim().length === 0;
 
   const publish = () => {
     if (empty) return;
     onPublish(draft.trim());
     setDraft('');
+    if (field.current) field.current.style.height = '';
   };
 
   return (
     <section className="rounded-lg border border-lineWarm bg-surface p-3">
       <div className="flex items-center gap-2.5">
-        <input
+        {/* A field that wraps: a run of letters with no spaces still breaks inside the box and grows the field
+            up to four lines instead of running off in one line. */}
+        <textarea
+          ref={field}
+          rows={1}
           aria-label={t.home.composer.placeholder}
           placeholder={t.home.composer.placeholder}
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') publish();
+          onChange={(e) => {
+            setDraft(e.target.value);
+            e.target.style.height = 'auto';
+            e.target.style.height = Math.min(e.target.scrollHeight, 104) + 'px';
           }}
-          className="h-11 flex-1 rounded-md border border-line bg-surface3 px-3.5 text-sm2 text-ink placeholder:text-ink3"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              publish();
+            }
+          }}
+          className="min-h-11 flex-1 resize-none overflow-y-auto rounded-md border border-line bg-surface3 px-3.5 py-2.5 text-sm2 leading-[1.7] text-ink placeholder:text-ink3"
         />
         <UserAvatar className="h-11 w-11 rounded-[13px]" />
       </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
@@ -9,7 +10,49 @@ import { useStore } from '../store';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
-import { NextSteps } from '../ui/ScreenLinks';
+
+/* The three destinations that used to sit in a card in the page body now live behind a ⋮ in the page header, so
+   the page opens on the profile itself and the rows take no space. */
+function ProfileMore() {
+  const { t } = useI18n();
+  const rows = [
+    { to: '/orders', icon: 'grid' as const, label: t.orders.title },
+    { to: '/subscription', icon: 'star' as const, label: t.subscription.title },
+    { to: '/messages', icon: 'message' as const, label: t.messages.title },
+  ];
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger asChild>
+        <button
+          type="button"
+          aria-label={t.nav.more}
+          className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2"
+        >
+          <Icon name="dots" size={18} />
+        </button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          align="end"
+          sideOffset={6}
+          className="min-w-[190px] rounded-[10px] border border-line bg-surface2 p-1 shadow-pop"
+        >
+          {rows.map((r) => (
+            <DropdownMenu.Item key={r.to} asChild>
+              <Link
+                to={r.to}
+                className="flex cursor-pointer items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-sm2 text-ink2 outline-none data-[highlighted]:bg-surface3"
+              >
+                <Icon name={r.icon} size={16} />
+                <span className="min-w-0 flex-1 truncate">{r.label}</span>
+              </Link>
+            </DropdownMenu.Item>
+          ))}
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
@@ -62,6 +105,7 @@ export function Profile() {
       <div className="flex flex-col gap-3">
         <header className="flex items-start justify-between gap-2 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
+          <ProfileMore />
         </header>
 
         <ProfileHeader say={say} />
@@ -213,13 +257,6 @@ export function Profile() {
         ) : null}
       </div>
       {toast ? <Toast text={toast} /> : null}
-      <NextSteps
-        rows={[
-            { to: '/orders', icon: 'grid', label: t.orders.title },
-            { to: '/subscription', icon: 'star', label: t.subscription.title },
-            { to: '/messages', icon: 'message', label: t.messages.title },
-        ]}
-      />
     </Shell>
   );
 }

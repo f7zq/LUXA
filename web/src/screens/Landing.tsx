@@ -103,7 +103,7 @@ export function Landing() {
       </header>
 
       <main className="mx-auto w-full max-w-none flex-1 px-4 pb-10 lg:px-8 lg:pb-7">
-        <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-6 lg:pt-6">
+        <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-6 lg:pt-6 xl:mx-auto xl:max-w-[1260px]">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.hero.eyebrow}</span>
             <h1 className="mb-0 mt-2 text-[30px] font-bold leading-[1.35] lg:text-[42px] lg:leading-[1.45]">
