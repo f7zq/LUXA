@@ -1,7 +1,7 @@
 /* One stroke icon set for the whole interface. Every icon is a 24×24 path drawn with currentColor. */
 const P = {
   home: 'M3.5 11.2 12 4l8.5 7.2V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z',
-  book: 'M5 19.5V5.2A1.7 1.7 0 0 1 6.7 3.5H19v15.3H6.7A1.7 1.7 0 0 0 5 20.5',
+  book: 'M12 7.1C10.4 5.8 8.4 5.1 6 5.1c-1 0-1.9.1-2.7.3v12.8c.8-.2 1.7-.3 2.7-.3 2.4 0 4.4.7 6 2 1.6-1.3 3.6-2 6-2 1 0 1.9.1 2.7.3V5.4c-.8-.2-1.7-.3-2.7-.3-2.4 0-4.4.7-6 2zM12 7.1v12.8',
   sparkle: 'M12 3v3.2M12 17.8V21M4.9 7.4l2.3 2.3M16.8 14.3l2.3 2.3M3 12h3.2M17.8 12H21M4.9 16.6l2.3-2.3M16.8 9.7l2.3-2.3',
   star: 'M12 3.4l2.7 5.6 6.1.8-4.5 4.2 1.2 6.1-5.5-3-5.5 3 1.2-6.1L3.2 9.8l6.1-.8z',
   users: 'M15.5 20v-1.7a3.8 3.8 0 0 0-3.8-3.8H6.8A3.8 3.8 0 0 0 3 18.3V20M9.2 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2M21 20v-1.7a3.8 3.8 0 0 0-2.9-3.7M15.4 4.1a3.6 3.6 0 0 1 0 7',
@@ -24,13 +24,14 @@ const P = {
   check: 'M4.5 12.5l5 5 10-11',
   close: 'M6 6l12 12M18 6 6 18',
   dots: 'M6 12h.01M12 12h.01M18 12h.01',
+  pencil: 'M4.6 19.4h3.6L19 8.6a2.2 2.2 0 0 0-3.1-3.1L5.1 16.2zM14.6 6.9l2.5 2.5',
 } as const;
 
 export type IconName = keyof typeof P;
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
       <path d={P[name]} />
     </svg>
   );

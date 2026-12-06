@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
@@ -11,7 +12,7 @@ import { useI18n } from '../i18n';
 const ICONS: Record<string, IconName> = {
   '/': 'home',
   '/learn': 'book',
-  '/learn/train': 'sparkle',
+  '/learn/train': 'pencil',
   '/points': 'star',
   '/communities': 'users',
   '/games': 'gamepad',
@@ -66,31 +67,69 @@ export function PageHead({ title, eyebrow, aside }: { title: string; eyebrow: st
 
 export function TabBar({ path }: { path: string }) {
   const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  /* The five tabs are the first five items of the same list the sidebar draws, so both bars carry the same
+     icons in the same order; everything else sits behind More with those same icons. */
+  const rest = t.nav.groups.flatMap((g) => g.items).filter((it) => !t.nav.tabs.some((tab) => tab.to === it.to));
+
   return (
-    <nav
-      className="fixed inset-x-0 bottom-0 z-40 grid h-tabbar grid-cols-6 items-center border-t border-line bg-tabbar pb-[env(safe-area-inset-bottom)] lg:hidden"
-      aria-label={t.nav.aria}
-    >
-      {t.nav.tabs.map((t) => {
-        const on = isOn(path, t.to);
-        return (
-          <Link
-            key={t.to}
-            to={t.to}
-            aria-current={on ? 'page' : undefined}
-            className={'relative flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
-          >
-            {on ? <span className="absolute top-0 h-[3px] w-[26px] rounded-full bg-gold" /> : null}
-            <Icon name={icon(t.to)} />
-            <span>{t.label}</span>
-          </Link>
-        );
-      })}
-      <button type="button" className="flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] text-ink3">
-        <span className="grid h-[22px] place-items-center text-[20px] leading-none tracking-[2px]">•••</span>
-        <span>{t.nav.more}</span>
-      </button>
-    </nav>
+    <>
+      {open ? (
+        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={t.nav.more}>
+          <button type="button" aria-label={t.nav.more} onClick={() => setOpen(false)} className="absolute inset-0 bg-scrim/60" />
+          <div className="absolute inset-x-0 bottom-[calc(88px+env(safe-area-inset-bottom))] rounded-t-2xl border-t border-line bg-bg p-2 pb-3">
+            {rest.map((it) => {
+              const on = isOn(path, it.to);
+              return (
+                <Link
+                  key={it.to}
+                  to={it.to}
+                  onClick={() => setOpen(false)}
+                  aria-current={on ? 'page' : undefined}
+                  className={
+                    'flex h-12 items-center gap-3 rounded-lg px-3 text-base2 font-semibold [&_svg]:h-[22px] [&_svg]:w-[22px] ' +
+                    (on ? 'bg-navActive text-goldBright' : 'text-ink2')
+                  }
+                >
+                  <Icon name={icon(it.to)} />
+                  <span>{it.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 grid h-tabbar grid-cols-6 items-center border-t border-line bg-tabbar pb-[env(safe-area-inset-bottom)] lg:hidden"
+        aria-label={t.nav.aria}
+      >
+        {t.nav.tabs.map((tab) => {
+          const on = isOn(path, tab.to);
+          return (
+            <Link
+              key={tab.to}
+              to={tab.to}
+              aria-current={on ? 'page' : undefined}
+              className={'relative flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
+            >
+              {on ? <span className="absolute top-0 h-[3px] w-[26px] rounded-full bg-gold" /> : null}
+              <Icon name={icon(tab.to)} />
+              <span>{tab.label}</span>
+            </Link>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className={'flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (open ? 'text-gold' : 'text-ink3')}
+        >
+          <Icon name="dots" />
+          <span>{t.nav.more}</span>
+        </button>
+      </nav>
+    </>
   );
 }
 
