@@ -2206,3 +2206,20 @@ export const security = {
   onDone: 'تم تفعيل التحقق بخطوتين',
   regenDone: 'تم عمل {n} أكواد جديدة',
 };
+
+export const yourData = {
+  title: 'بياناتك',
+  kicker: 'YOUR DATA',
+  downloadTitle: 'بياناتك',
+  downloadSub: 'نزّل نسخة من بياناتك في أي وقت',
+  downloadBtn: 'نزّل نسخة من بياناتك',
+  downloadDone: 'النسخة بتتجهز وهتوصلك على بريدك',
+  deleteTitle: 'حذف الحساب',
+  deleteSub: 'الحذف نهائي وبيتعطّل برنامجك، هيتشيل حسابك وتقدّمك ومنشوراتك.',
+  passwordLabel: 'اكتب كلمة السر للتأكيد',
+  confirmLabel: 'اكتب DELETE للتأكيد',
+  needBoth: 'الزرار بيتفعّل لما تكتب كلمة السر و DELETE.',
+  cancel: 'إلغاء',
+  deleteBtn: 'احذف حسابي نهائي',
+  deleteDone: 'طلب حذف الحساب اتسجل',
+};

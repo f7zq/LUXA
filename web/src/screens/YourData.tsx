@@ -1,0 +1,119 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Icon } from '../ui/icons';
+import { Toast } from '../ui/Toast';
+import { useI18n } from '../i18n';
+
+/* 48 · 49 — /your-data. تنزيل نسخة من البيانات، وحذف الحساب بتأكيدين:
+   كلمة السر + كلمة DELETE مكتوبة بالإيد. الزرار الأحمر مش بيتفعّل غير لما الاتنين يتحققوا. */
+
+const CONFIRM_WORD = 'DELETE';
+
+export function YourData() {
+  const { t } = useI18n();
+  const d = t.yourData;
+  const [password, setPassword] = useState('');
+  const [word, setWord] = useState('');
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2400);
+  };
+
+  const armed = password.length > 0 && word.trim().toUpperCase() === CONFIRM_WORD;
+
+  const download = () => say(d.downloadDone);
+  const reset = () => {
+    setPassword('');
+    setWord('');
+  };
+  const remove = () => {
+    reset();
+    say(d.deleteDone);
+  };
+
+  return (
+    <Shell path="/your-data">
+      <div className="flex flex-col gap-3">
+        <header className="flex flex-col items-end gap-1 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
+        </header>
+
+        <section className="card flex flex-col p-0">
+          <div className="flex items-start gap-2.5 px-3.5 py-3">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+              <Icon name="download" size={15} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{d.downloadTitle}</b>
+              <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d.downloadSub}</span>
+            </div>
+          </div>
+          <div className="px-3.5 pb-3.5">
+            <button
+              type="button"
+              onClick={download}
+              className="min-h-10 w-full rounded-[9px] border border-line bg-surface2 px-4 text-[11.5px] font-bold text-ink"
+            >
+              {d.downloadBtn}
+            </button>
+          </div>
+        </section>
+
+        <section className="card flex flex-col gap-2.5 p-3.5">
+          <div className="flex items-start gap-2.5">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-danger/40 bg-surface2 text-danger">
+              <Icon name="trash" size={15} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{d.deleteTitle}</b>
+              <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d.deleteSub}</span>
+            </div>
+          </div>
+
+          <label className="flex flex-col gap-1.5">
+            <span className="text-[10px] font-semibold text-ink3">{d.passwordLabel}</span>
+            <input
+              type="password"
+              dir="ltr"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] text-ink outline-none focus:border-gold/60"
+            />
+          </label>
+
+          <label className="flex flex-col gap-1.5">
+            <span className="text-[10px] font-semibold text-ink3">{d.confirmLabel}</span>
+            <input
+              type="text"
+              dir="ltr"
+              value={word}
+              onChange={(e) => setWord(e.target.value)}
+              placeholder={CONFIRM_WORD}
+              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] font-mono tracking-[0.08em] text-ink outline-none placeholder:text-ink3/60 focus:border-gold/60"
+            />
+          </label>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={reset}
+              className="min-h-10 flex-none rounded-[9px] border border-line bg-surface px-4 text-[11.5px] font-bold text-ink"
+            >
+              {d.cancel}
+            </button>
+            <button
+              type="button"
+              onClick={() => (armed ? remove() : say(d.needBoth))}
+              className="min-h-10 flex-1 rounded-[9px] border border-danger/70 bg-danger/10 px-4 text-[11.5px] font-bold text-danger"
+            >
+              {d.deleteBtn}
+            </button>
+          </div>
+        </section>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

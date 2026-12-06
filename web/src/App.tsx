@@ -26,6 +26,7 @@ import { Library } from './screens/Library';
 import { LibraryStory } from './screens/LibraryStory';
 import { Sessions } from './screens/Sessions';
 import { Security } from './screens/Security';
+import { YourData } from './screens/YourData';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -68,6 +69,7 @@ const BUILT: Record<string, ComponentType> = {
   '/library/story': LibraryStory,
   '/sessions': Sessions,
   '/security': Security,
+  '/your-data': YourData,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,
