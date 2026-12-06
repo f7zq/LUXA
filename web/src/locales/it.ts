@@ -2500,5 +2500,30 @@ export const it = {
     "photoLabel": "La tua foto",
     "birthLabel": "Anno di nascita",
     "hideLabel": "Nascondi la mia posizione dalla classifica"
+  },
+  "searchPage": {
+    "kind_word": "Parola",
+    "kind_lesson": "Lezione",
+    "searchBtn": "Ricerca",
+    "all": "Tutto",
+    "title": "Ricerca",
+    "kind_library": "Biblioteca",
+    "filterLabel": "Filtro:",
+    "sub": "Una ricerca in tutto il contenuto.",
+    "r5": "Lezione · 9 · Livello 15 · 81 minuti",
+    "empty": "Niente corrisponde a quella parola.",
+    "kicker": "UNA RICERCA SU TUTTI I CONTENUTI",
+    "r4": "Articolo · 6 minuti per leggere",
+    "r3": "Lezione · 4 · Livello 12 · 42 minuti",
+    "placeholder": "Cerca il contenuto",
+    "clear": "Cancella la ricerca",
+    "r1": "La parola come il discorso che la circonda la trasmette, ed è il motivo principale per cui ne capisci il significato senza una traduzione.",
+    "r2": "Il materiale stesso: l'articolo, il video o la lezione che stai leggendo.",
+    "results_few": "{n} risultati",
+    "results_two": "{n} risultati",
+    "results_many": "{n} risultati",
+    "results_other": "{n} risultati",
+    "results_one": "{n} risultato",
+    "results_zero": "0 risultati"
   }
 };

@@ -2500,5 +2500,30 @@ export const sv = {
     "birthLabel": "Födelseår",
     "photoLabel": "Ditt foto",
     "hideLabel": "Göm min plats från topplistan"
+  },
+  "searchPage": {
+    "kind_lesson": "Lektion",
+    "filterLabel": "Filtrera:",
+    "kind_library": "Bibliotek",
+    "all": "Alla",
+    "kind_word": "Ord",
+    "title": "Söka",
+    "searchBtn": "Söka",
+    "r1": "Ordet som talet omkring det bär det, och den främsta anledningen till att du förstår innebörden utan en översättning.",
+    "r2": "Själva materialet: artikeln, videon eller lektionen du läser.",
+    "r5": "Lektion · 9 · Nivå 15 · 81 minuter",
+    "r3": "Lektion · 4 · Nivå 12 · 42 minuter",
+    "empty": "Inget matchar det ordet.",
+    "r4": "Artikel · 6 minuter att läsa",
+    "kicker": "EN SÖKNING PÅ HELA INNEHÅLLET",
+    "sub": "En sökning över allt innehåll.",
+    "placeholder": "Sök i innehållet",
+    "clear": "Rensa sökningen",
+    "results_other": "{n} resultat",
+    "results_two": "{n} resultat",
+    "results_few": "{n} resultat",
+    "results_many": "{n} resultat",
+    "results_one": "{n} resultat",
+    "results_zero": "0 resultat"
   }
 };

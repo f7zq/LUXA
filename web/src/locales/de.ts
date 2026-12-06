@@ -2500,5 +2500,30 @@ export const de = {
     "birthLabel": "Geburtsjahr",
     "hideLabel": "Verstecke meinen Platz vor der Bestenliste",
     "minorNote": "Unter 18 Jahren ist der Kindermodus aktiviert: Chat und öffentliche Beiträge sind geschlossen."
+  },
+  "searchPage": {
+    "kind_lesson": "Lektion",
+    "kind_library": "Bibliothek",
+    "searchBtn": "Suchen",
+    "all": "Alle",
+    "title": "Suchen",
+    "filterLabel": "Filter:",
+    "kind_word": "Wort",
+    "r2": "Das Material selbst: der Artikel, das Video oder die Lektion, die Sie gerade lesen.",
+    "r1": "Das Wort als die Rede um es herum trägt es und ist der Hauptgrund dafür, dass Sie die Bedeutung ohne Übersetzung verstehen.",
+    "clear": "Löschen Sie die Suche",
+    "placeholder": "Durchsuchen Sie den Inhalt",
+    "kicker": "EINE SUCHE ÜBER DEN GESAMTEN INHALT",
+    "empty": "Nichts passt zu diesem Wort.",
+    "r4": "Artikel · 6 Minuten Lesezeit",
+    "sub": "Eine Suche über den gesamten Inhalt.",
+    "r3": "Lektion · 4 · Level 12 · 42 Minuten",
+    "r5": "Lektion · 9 · Level 15 · 81 Minuten",
+    "results_few": "{n} Ergebnisse",
+    "results_two": "{n} Ergebnisse",
+    "results_other": "{n} Ergebnisse",
+    "results_many": "{n} Ergebnisse",
+    "results_zero": "0 Ergebnisse",
+    "results_one": "{n} Ergebnis"
   }
 };

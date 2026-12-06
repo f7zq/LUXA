@@ -2500,5 +2500,30 @@ export const ko = {
     "changePhoto": "사진 변경",
     "nameLabel": "보여주는 이름",
     "photoLabel": "귀하의 사진"
+  },
+  "searchPage": {
+    "title": "찾다",
+    "filterLabel": "필터:",
+    "all": "모두",
+    "kind_lesson": "수업",
+    "kind_library": "도서관",
+    "searchBtn": "찾다",
+    "kind_word": "단어",
+    "r5": "레슨 · 9 · 레벨 15 · 81분",
+    "sub": "모든 콘텐츠를 한 번에 검색합니다.",
+    "kicker": "모든 콘텐츠를 단 한 번의 검색으로 검색",
+    "empty": "그 단어와 일치하는 것이 없습니다.",
+    "r4": "기사 · 읽는 데 6분",
+    "r3": "레슨 · 4 · 레벨 12 · 42분",
+    "clear": "검색 지우기",
+    "placeholder": "콘텐츠 검색",
+    "r1": "주변의 연설과 같은 단어가 그것을 전달하며, 번역 없이도 의미를 이해하는 주된 이유입니다.",
+    "r2": "자료 자체: 읽고 있는 기사, 비디오 또는 강의.",
+    "results_many": "{n} 결과",
+    "results_two": "{n} 결과",
+    "results_few": "{n} 결과",
+    "results_other": "{n} 결과",
+    "results_zero": "0개의 결과",
+    "results_one": "{n} 결과"
   }
 };

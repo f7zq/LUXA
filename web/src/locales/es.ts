@@ -2500,5 +2500,30 @@ export const es = {
     "nameLabel": "El nombre que muestra",
     "minorNote": "Menores de 18 años, el modo niños está activado: el chat y las publicaciones públicas están cerrados.",
     "hideLabel": "Ocultar mi lugar en la clasificación"
+  },
+  "searchPage": {
+    "filterLabel": "Filtrar:",
+    "kind_word": "Palabra",
+    "searchBtn": "Buscar",
+    "kind_library": "Biblioteca",
+    "title": "Buscar",
+    "all": "Todo",
+    "kind_lesson": "Lección",
+    "clear": "Limpiar la búsqueda",
+    "placeholder": "buscar el contenido",
+    "r1": "La palabra tal como la transmite el discurso que la rodea, y la razón principal por la que se entiende el significado sin traducción.",
+    "r2": "El material en sí: el artículo, el vídeo o la lección que estás leyendo.",
+    "empty": "Nada coincide con esa palabra.",
+    "sub": "Una búsqueda en todo el contenido.",
+    "kicker": "UNA BÚSQUEDA EN TODO EL CONTENIDO",
+    "r3": "Lección · 4 · Nivel 12 · 42 minutos",
+    "r5": "Lección · 9 · Nivel 15 · 81 minutos",
+    "r4": "Artículo · 6 minutos para leer",
+    "results_other": "{n} resultados",
+    "results_many": "{n} resultados",
+    "results_two": "{n} resultados",
+    "results_few": "{n} resultados",
+    "results_zero": "0 resultados",
+    "results_one": "{n} resultado"
   }
 };

@@ -2500,5 +2500,30 @@ export const tr = {
     "photoLabel": "Fotoğrafınız",
     "birthLabel": "Doğum yılı",
     "minorNote": "18 yaş altı çocuk modu açıktır: sohbet ve herkese açık paylaşımlar kapalıdır."
+  },
+  "searchPage": {
+    "all": "Tüm",
+    "searchBtn": "Aramak",
+    "filterLabel": "Filtre:",
+    "title": "Aramak",
+    "kind_word": "Kelime",
+    "kind_lesson": "Ders",
+    "kind_library": "Kütüphane",
+    "sub": "Tüm içerikte tek arama.",
+    "r4": "Makale · Okumak için 6 dakika",
+    "r3": "Ders · 4 · Seviye 12 · 42 dakika",
+    "r5": "Ders · 9 · Seviye 15 · 81 dakika",
+    "kicker": "TÜM İÇERİKLERDE TEK ARAMA",
+    "empty": "Bu kelimeye hiçbir şey uymuyor.",
+    "r1": "Kelimenin etrafındaki konuşma olarak onu taşıması ve asıl sebebi çeviri olmadan anlamını anlamanızdır.",
+    "r2": "Materyalin kendisi: okuduğunuz makale, video veya ders.",
+    "clear": "Aramayı temizle",
+    "placeholder": "İçeriği arayın",
+    "results_two": "{n} sonuç",
+    "results_many": "{n} sonuç",
+    "results_few": "{n} sonuç",
+    "results_other": "{n} sonuç",
+    "results_one": "{n} sonuç",
+    "results_zero": "0 sonuç"
   }
 };

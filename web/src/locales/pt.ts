@@ -2500,5 +2500,30 @@ export const pt = {
     "photoLabel": "Sua foto",
     "hideLabel": "Ocultar meu lugar da tabela de classificação",
     "minorNote": "Menores de 18 anos, o modo infantil está ativado: o chat e as postagens públicas estão fechados."
+  },
+  "searchPage": {
+    "searchBtn": "Procurar",
+    "title": "Procurar",
+    "filterLabel": "Filtro:",
+    "kind_word": "Palavra",
+    "kind_library": "Biblioteca",
+    "all": "Todos",
+    "kind_lesson": "Lição",
+    "clear": "Limpe a pesquisa",
+    "placeholder": "Pesquise o conteúdo",
+    "kicker": "UMA PESQUISA EM TODO O CONTEÚDO",
+    "r3": "Lição · 4 · Nível 12 · 42 minutos",
+    "sub": "Uma pesquisa em todo o conteúdo.",
+    "empty": "Nada corresponde a essa palavra.",
+    "r4": "Artigo · 6 minutos para ler",
+    "r5": "Lição · 9 · Nível 15 · 81 minutos",
+    "r2": "O material em si: o artigo, o vídeo ou a aula que você está lendo.",
+    "r1": "A palavra como o discurso ao seu redor a carrega, e a principal razão pela qual você entende o significado sem tradução.",
+    "results_two": "{n} resultados",
+    "results_many": "{n} resultados",
+    "results_other": "{n} resultados",
+    "results_few": "{n} resultados",
+    "results_zero": "0 resultados",
+    "results_one": "{n} resultado"
   }
 };

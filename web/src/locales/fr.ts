@@ -2500,5 +2500,30 @@ export const fr = {
     "nameLabel": "Le nom qui montre",
     "minorNote": "Moins de 18 ans, le mode enfants est activé : le chat et les publications publiques sont fermés.",
     "hideLabel": "Cacher ma place dans le classement"
+  },
+  "searchPage": {
+    "filterLabel": "Filtre:",
+    "searchBtn": "Recherche",
+    "all": "Tous",
+    "kind_word": "Mot",
+    "title": "Recherche",
+    "clear": "Effacer la recherche",
+    "kind_library": "Bibliothèque",
+    "kind_lesson": "Leçon",
+    "r1": "Le mot, tel que le discours qui l'entoure, le porte, et c'est la principale raison pour laquelle vous en comprenez le sens sans traduction.",
+    "r2": "Le matériel lui-même : l'article, la vidéo ou la leçon que vous lisez.",
+    "r3": "Leçon · 4 · Niveau 12 · 42 minutes",
+    "empty": "Rien ne correspond à ce mot.",
+    "sub": "Une recherche sur tout le contenu.",
+    "r5": "Leçon · 9 · Niveau 15 · 81 minutes",
+    "r4": "Article · 6 minutes à lire",
+    "kicker": "UNE RECHERCHE SUR TOUT LE CONTENU",
+    "placeholder": "Rechercher le contenu",
+    "results_other": "{n} résultats",
+    "results_two": "{n} résultats",
+    "results_few": "{n} résultats",
+    "results_many": "{n} résultats",
+    "results_zero": "0 résultats",
+    "results_one": "{n} résultat"
   }
 };

@@ -2500,5 +2500,30 @@ export const nl = {
     "changePhoto": "Foto wijzigen",
     "photoLabel": "Jouw foto",
     "birthLabel": "Geboorte jaar"
+  },
+  "searchPage": {
+    "searchBtn": "Zoekopdracht",
+    "all": "Alle",
+    "kind_library": "Bibliotheek",
+    "kind_word": "Woord",
+    "title": "Zoekopdracht",
+    "filterLabel": "Filter:",
+    "kind_lesson": "Les",
+    "r4": "Artikel · 6 minuten om te lezen",
+    "r5": "Les · 9 · Niveau 15 · 81 minuten",
+    "sub": "Eén zoekopdracht door alle inhoud.",
+    "r3": "Les · 4 · Niveau 12 · 42 minuten",
+    "empty": "Niets komt overeen met dat woord.",
+    "kicker": "ÉÉN ZOEKOPDRACHT DOOR ALLE INHOUD",
+    "r2": "De stof zelf: het artikel, de video of de les die je leest.",
+    "r1": "Het woord zoals de spraak eromheen draagt ​​het uit, en de belangrijkste reden waarom je de betekenis begrijpt zonder vertaling.",
+    "clear": "Wis de zoekopdracht",
+    "placeholder": "Zoek de inhoud",
+    "results_few": "{n} resultaten",
+    "results_many": "{n} resultaten",
+    "results_two": "{n} resultaten",
+    "results_other": "{n} resultaten",
+    "results_one": "{n} resultaat",
+    "results_zero": "0 resultaten"
   }
 };

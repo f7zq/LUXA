@@ -2500,5 +2500,30 @@ export const id = {
     "nameLabel": "Nama yang menunjukkan",
     "minorNote": "Di bawah 18 tahun, mode anak aktif: chat dan postingan publik ditutup.",
     "hideLabel": "Sembunyikan tempat saya dari papan peringkat"
+  },
+  "searchPage": {
+    "title": "Mencari",
+    "kind_library": "Perpustakaan",
+    "all": "Semua",
+    "searchBtn": "Mencari",
+    "filterLabel": "Menyaring:",
+    "kind_lesson": "Pelajaran",
+    "kind_word": "Kata",
+    "empty": "Tidak ada yang cocok dengan kata itu.",
+    "sub": "Satu pencarian di seluruh konten.",
+    "kicker": "SATU PENCARIAN DI SELURUH KONTEN",
+    "r5": "Pelajaran · 9 · Tingkat 15 · 81 menit",
+    "r4": "Artikel · 6 menit untuk membaca",
+    "r3": "Pelajaran · 4 · Tingkat 12 · 42 menit",
+    "placeholder": "Cari isinya",
+    "clear": "Hapus pencarian",
+    "r2": "Materi itu sendiri: artikel, video atau pelajaran yang sedang Anda baca.",
+    "r1": "Kata sebagai ucapan di sekitarnya membawanya, dan alasan utama Anda memahami maknanya tanpa terjemahan.",
+    "results_other": "{n} hasil",
+    "results_many": "{n} hasil",
+    "results_few": "{n} hasil",
+    "results_two": "{n} hasil",
+    "results_one": "{n} hasil",
+    "results_zero": "0 hasil"
   }
 };

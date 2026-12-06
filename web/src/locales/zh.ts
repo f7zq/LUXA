@@ -2500,5 +2500,30 @@ export const zh = {
     "hideLabel": "在排行榜中隐藏我的位置",
     "nameLabel": "显示的名称",
     "photoLabel": "你的照片"
+  },
+  "searchPage": {
+    "kind_lesson": "课",
+    "kind_library": "图书馆",
+    "filterLabel": "筛选：",
+    "all": "全部",
+    "clear": "清除搜索",
+    "searchBtn": "搜索",
+    "title": "搜索",
+    "kind_word": "单词",
+    "placeholder": "搜索内容",
+    "r1": "这个词作为它周围的言语承载着它，也是你无需翻译就能理解其含义的主要原因。",
+    "kicker": "一次搜索涵盖所有内容",
+    "r5": "课程 · 9 · 15 级 · 81 分钟",
+    "r3": "课程 · 4 · 12 级 · 42 分钟",
+    "sub": "一次搜索所有内容。",
+    "r4": "文章·6分钟阅读",
+    "empty": "没有任何东西符合这个词。",
+    "r2": "材料本身：您正在阅读的文章、视频或课程。",
+    "results_zero": "0 个结果",
+    "results_many": "{n} 个结果",
+    "results_other": "{n} 个结果",
+    "results_two": "{n} 个结果",
+    "results_few": "{n} 个结果",
+    "results_one": "{n} 个结果"
   }
 };
