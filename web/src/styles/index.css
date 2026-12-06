@@ -159,12 +159,16 @@
   /* photograph scrims. The mobile band fades into the page; the aside fades into the form column, and its
      page-coloured edge follows the writing direction so it always sits beside the form. */
   .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.30) 0%, rgb(var(--luxa-scrim) / 0.62) 40%, rgb(var(--luxa-page)) 100%); }
-  [data-theme='light'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.20) 0%, rgb(var(--luxa-scrim) / 0.04) 34%, rgb(var(--luxa-page) / 0.55) 74%, rgb(var(--luxa-page)) 100%); }
+  [data-theme='light'] .photo-band { background-image: linear-gradient(180deg, rgb(var(--luxa-scrim) / 0.14) 0%, transparent 38%); }
+  /* the photographs fade out through a mask instead of a colour wash, so the edge stays clean in both themes */
+  .photo-fade-x { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%); }
+  [dir='ltr'] .photo-fade-x { -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 84%, transparent 100%); mask-image: linear-gradient(270deg, #000 0%, #000 84%, transparent 100%); }
+  .photo-fade-y { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%); }
   .photo-aside { background-image: linear-gradient(90deg, rgb(var(--luxa-scrim) / 0.15) 0%, rgb(var(--luxa-scrim) / 0.35) 55%, rgb(var(--luxa-page)) 100%); }
   [dir='ltr'] .photo-aside { background-image: linear-gradient(270deg, rgb(var(--luxa-scrim) / 0.15) 0%, rgb(var(--luxa-scrim) / 0.35) 55%, rgb(var(--luxa-page)) 100%); }
   /* the light theme keeps the photograph clean: only a scrim under the caption and a narrow edge blend */
-  [data-theme='light'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%), linear-gradient(90deg, transparent 0%, transparent 72%, rgb(var(--luxa-page) / 0.6) 88%, rgb(var(--luxa-page)) 100%); }
-  [data-theme='light'][dir='ltr'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%), linear-gradient(270deg, transparent 0%, transparent 72%, rgb(var(--luxa-page) / 0.6) 88%, rgb(var(--luxa-page)) 100%); }
+  [data-theme='light'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%); }
+  [data-theme='light'][dir='ltr'] .photo-aside { background-image: linear-gradient(0deg, rgb(var(--luxa-scrim) / 0.74) 0%, rgb(var(--luxa-scrim) / 0.40) 15%, rgb(var(--luxa-scrim) / 0) 34%); }
 
   /* small labelled chip */
   .word-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 py-1.5 text-meta font-semibold text-goldBright; }

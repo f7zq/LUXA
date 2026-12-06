@@ -6,11 +6,11 @@ import { useI18n } from '../i18n';
 
 /* The frame for the readable pages: the same brand, the same preference switches, one narrow column of text
    and a footer that links the two policies and the way back to signing in. */
-export function LegalLayout({ children }: { children: React.ReactNode }) {
+export function LegalLayout({ children, bar = false }: { children: React.ReactNode; bar?: boolean }) {
   const { t } = useI18n();
 
   return (
-    <div className="min-h-screen bg-page">
+    <div className={"min-h-screen bg-page " + (bar ? "pb-[196px] lg:pb-[150px]" : "")}>
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-topbar max-w-[900px] items-center justify-between gap-3 px-5 lg:h-[72px]">
           <Brand gold />

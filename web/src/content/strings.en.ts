@@ -202,11 +202,20 @@ export const en: Dict = {
       submit: 'Create account',
       haveAccount: 'Already have an account?',
       signIn: 'Sign in',
+      consentLead: 'I agree to the',
+      consentAria: 'Agree to the Terms of Use and the Privacy Policy',
     },
 
   },
   legal: {
     back: 'Back to sign in',
+    consent: {
+      hint: 'Scroll to the end of the terms to enable the agreement button.',
+      ready: "You've reached the end. You can agree now.",
+      accept: 'I agree to the terms',
+      acceptedOn: 'Your agreement was recorded on this device on',
+      backLink: 'Back without agreeing',
+    },
     terms: {
       title: 'Terms of Use',
       updated: 'Last updated: December 2026',
