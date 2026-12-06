@@ -1,23 +1,25 @@
 # LUXA Educational Engine — Progress Tracker
 
-**Package:** v0.6  
+**Current package:** v0.7  
 **Branch:** work/luxa-educational-engine-v06  
-**Baseline commit:** 0b7a0a466b0034b660fc7891eae5ceabd7c833bb  
-**Scope:** documentation-only additions; no application/runtime or database changes.
+**Scope:** documentation/specification additions only. No application/runtime or database changes.
 
-| Item | Artifact | State |
+## Algorithm documents
+
+| Range | Area | State |
 |---|---|---|
-| 24 | Social feed ranking | Draft created |
-| 25 | People/communities discovery | Draft created |
-| 26 | Messaging/realtime | Draft created |
-| 27 | Notifications/digests | Draft created |
-| 28 | Games/fairness | Draft created |
-| 29 | User-generated learning content | Draft created |
-| 30 | Moderation/enforcement/appeals | Draft created |
-| 31 | Learning analytics/experimentation | Draft created |
-| 32 | Search/content retrieval | Draft created |
-| Shared | Social/learning event contracts | Draft created |
-| Ops | Release readiness checklist | Draft created |
+| 24–32 | Feed, discovery, messaging, notifications, games, UGC, moderation, analytics, search | Draft created |
+| 33–47 | Identity, social graph, posts, comments, reactions/polls, stories, reels, media, communities, live events, rewards, preferences, localization, accessibility, integrity | Draft created |
+
+## Shared artifacts
+
+| Artifact | State |
+|---|---|
+| Social and learning event contracts | Draft created |
+| Release readiness checklist | Draft created |
+| System dependency matrix | Draft created |
+| Architecture decision records | Proposed |
+| Specification quality standard | Draft created |
 
 ## Not claimed as complete
 - No runtime implementation.
@@ -26,10 +28,16 @@
 - No frontend changes.
 - No build, test suite, or deployment was run by this package creation.
 - No content has been imported or published.
+- No educator, security, privacy, safety, or accessibility review is claimed.
 
 ## Next required work
-1. Compare these drafts with existing backend/API contracts and active branch head.
-2. Review dependencies and data ownership against the completed Phase 0 audit.
-3. Add deterministic test vectors and typed schemas for each contract.
-4. Close documentation gaps and obtain educator/safety/privacy review.
-5. Implement only after the documented phase gate and owner approvals.
+1. Compare every specification with current frontend screens, actual API/RPC contracts, SQL objects, and existing tests.
+2. Build the verified system dependency and ownership map from source evidence.
+3. Convert the drafts into typed request/response/event schemas and deterministic test vectors.
+4. Review the content/curriculum and Mouth Coach requirements with qualified specialists.
+5. Close Phase 0 and resolve high-risk security gaps before runtime implementation.
+6. Implement in small vertical slices, with separate approval for schema, RLS, Storage, production, and deployment changes.
+
+## Version history
+- **v0.6:** Algorithms 24–32, social/learning event contracts, release readiness checklist.
+- **v0.7:** Algorithms 33–47, system dependency matrix, architecture decision records, specification quality standard.
