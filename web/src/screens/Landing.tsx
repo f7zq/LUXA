@@ -83,7 +83,7 @@ export function Landing() {
   return (
     /* The orbit's cards are rotated, so their bounding box reaches a few pixels past the column at some points of
        the sweep. Clipping the horizontal axis keeps that decoration from widening the page on a phone. */
-    <div className="min-h-screen bg-page" style={{ overflowX: 'clip' }}>
+    <div className="flex min-h-screen flex-col bg-page" style={{ overflowX: 'clip' }}>
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-topbar max-w-[1120px] items-center gap-3 px-4 lg:h-[72px] lg:px-6">
           <Brand gold />
@@ -102,8 +102,8 @@ export function Landing() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1120px] px-4 pb-10 lg:px-6">
-        <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-8 lg:pt-14">
+      <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pb-10 lg:px-6 lg:pb-7">
+        <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-6 lg:pt-6">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.hero.eyebrow}</span>
             <h1 className="mb-0 mt-2 text-[30px] font-bold leading-[1.35] lg:text-[42px] lg:leading-[1.45]">
@@ -141,14 +141,14 @@ export function Landing() {
           <Orbit />
         </section>
 
-        <section className="mt-7 lg:mt-14">
+        <section className="mt-7 lg:mt-8">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.section.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-title font-bold">{l.section.title}</h2>
             <p className="mb-0 mt-1.5 text-meta text-ink3">{l.section.sub}</p>
           </div>
 
-          <div className="mt-4 flex flex-col gap-2.5 lg:mt-6 lg:grid lg:grid-cols-3 lg:gap-4">
+          <div className="mt-4 flex flex-col gap-2.5 lg:mt-5 lg:grid lg:grid-cols-3 lg:gap-4">
             {l.section.cards.map((card, i) => (
               <Link
                 key={card.title}
@@ -169,7 +169,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-10 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-7">
+        <section className="mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-7 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-5">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.band.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-[20px] font-bold lg:text-title">{l.band.title}</h2>
