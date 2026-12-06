@@ -12,7 +12,7 @@ import { useI18n } from '../i18n';
    messages are the short samples in the dictionary. */
 
 type Mode = 'base' | 'reply' | 'emoji';
-const EMOJI = ['😀', '😍', '✨', '🔥', '👍', '🙏', '😢', '😮', '😡', '🎉', '📚', '💬'];
+const EMOJI = ['❤', '😂', '😮', '😢', '👍', '👌', '😍', '😀', '👏', '🙏', '😊', '😡'];
 
 function Conversations() {
   const { t } = useI18n();
