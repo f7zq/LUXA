@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "status": "template-only-not-published",
+  "lesson": {
+    "id": "lesson-example-001",
+    "level": "A1",
+    "unit_id": "unit-example-001",
+    "order": 1,
+    "title_en": "A simple example lesson",
+    "title_ar": "عنوان الدرس بالعربية",
+    "objectives": [
+      "Understand the target",
+      "Use it in a new sentence"
+    ],
+    "prerequisite_ids": [],
+    "estimated_minutes": 8,
+    "target_item_ids": [],
+    "grammar_item_ids": [],
+    "sections": [
+      {
+        "id": "recall",
+        "kind": "retrieval",
+        "title_en": "Remember",
+        "instruction_en": "Try to remember what you learned before.",
+        "content_refs": []
+      },
+      {
+        "id": "discover",
+        "kind": "discovery",
+        "title_en": "Discover",
+        "instruction_en": "Look at the example and notice the target.",
+        "content_refs": []
+      },
+      {
+        "id": "listen",
+        "kind": "listening",
+        "title_en": "Listen",
+        "instruction_en": "Listen to the model and replay it if needed.",
+        "audio_asset_ids": []
+      },
+      {
+        "id": "understand",
+        "kind": "explanation",
+        "title_en": "Understand",
+        "instruction_en": "Read the meaning and compare examples.",
+        "translation_keys": []
+      },
+      {
+        "id": "practice",
+        "kind": "guided-practice",
+        "title_en": "Practice",
+        "instruction_en": "Complete a guided exercise.",
+        "question_ids": []
+      },
+      {
+        "id": "produce",
+        "kind": "production",
+        "title_en": "Create your own",
+        "instruction_en": "Write or say a new example.",
+        "rubric_id": ""
+      },
+      {
+        "id": "communicate",
+        "kind": "social-transfer",
+        "title_en": "Use it with others",
+        "instruction_en": "Use the target in a real interaction.",
+        "prompt_key": ""
+      },
+      {
+        "id": "check",
+        "kind": "mastery-check",
+        "title_en": "Check your understanding",
+        "instruction_en": "Answer a fresh question in a new context.",
+        "question_ids": []
+      }
+    ],
+    "adaptive_help_keys": [
+      "explain_simpler",
+      "explain_in_my_language",
+      "different_example",
+      "pronounce_slowly",
+      "quiz_me"
+    ],
+    "review_target_ids": [],
+    "assessment": {
+      "pass_score": 80,
+      "allow_retry": true,
+      "randomize_question_order": true,
+      "require_new_context_on_retry": true
+    },
+    "assets": {
+      "image_asset_ids": [],
+      "audio_asset_ids": [],
+      "video_asset_ids": []
+    },
+    "editorial": {
+      "status": "draft",
+      "language_review": "pending",
+      "cefr_review": "pending",
+      "audio_review": "not-applicable",
+      "approved_by": null,
+      "approved_at": null
+    }
+  }
+}
