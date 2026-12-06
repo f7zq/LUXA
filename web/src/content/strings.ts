@@ -73,9 +73,11 @@ export const home = {
     { label: 'مريم · ورشة', flag: 'متابع' },
   ],
   storyMine: 'قصتك',
+  storyClose: 'إغلاق',
   word: {
     kicker: 'كلمة اليوم · من درس أدوات الربط',
     play: 'اسمع الكلمة',
+    stop: 'إيقاف',
     term: 'gather',
     ipa: '/ˈɡæð.ər/',
     gloss: 'يجمع · يلمّ الأشياء المتفرقة في مكان واحد',
@@ -89,6 +91,8 @@ export const home = {
     video: 'فيديو',
     poll: 'استطلاع',
     disabledHint: 'غير متاح بعد',
+    now: 'الآن',
+    you: 'أنت',
   },
   filters: {
     note: 'ترتيب حسب الأحدث',
@@ -97,7 +101,7 @@ export const home = {
     nearby: 'قريب منك',
   },
   postsLabel: 'كلمات في المنشور',
-  postActions: { like: 'إعجاب', comment: 'تعليق' },
+  postActions: { like: 'إعجاب', comment: 'تعليق', writeComment: 'اكتب تعليقًا…' },
   copyLink: 'نسخ رابط المنشور',
   sortLabel: 'ترتيب المنشورات',
   posts: [

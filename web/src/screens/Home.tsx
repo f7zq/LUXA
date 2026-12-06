@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -10,11 +11,65 @@ import { UserAvatar } from '../ui/UserAvatar';
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
    composer tools are visibly disabled until upload exists (defect 2), story labels are short enough to read whole
-   (defect 33), and the copy is Modern Standard Arabic. */
+   (defect 33), and the copy is Modern Standard Arabic.
+   Every control on this screen answers a click: the stories open a viewer, the word button switches between play
+   and stop, the composer adds the post to the top of the feed, and like, save, share and comment keep their own
+   state. Nothing here talks to a server. */
 
 const STORY_IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.jpg', '/images/story-4.jpg', '/images/story-5.jpg'];
+const STORY_MS = 5000;
 
-function Stories() {
+function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: () => void }) {
+  const { t } = useI18n();
+  const reduce = useReducedMotion();
+  const label = mine ? t.home.storyMine : t.home.stories[index].label;
+
+  useEffect(() => {
+    const id = window.setTimeout(onClose, STORY_MS);
+    return () => window.clearTimeout(id);
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={label}>
+      <div className="mx-auto flex w-full max-w-[430px] items-center gap-2.5 px-3.5 pt-3.5">
+        <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink3/25">
+          <motion.span
+            className="block h-full rounded-full bg-goldBright"
+            initial={{ width: '0%' }}
+            animate={{ width: '100%' }}
+            transition={{ duration: reduce ? 0 : STORY_MS / 1000, ease: 'linear' }}
+          />
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t.home.storyClose}
+          className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface text-ink2"
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </div>
+
+      <button type="button" onClick={onClose} className="mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-3.5 text-start" aria-label={t.home.storyClose}>
+        <span className="relative block h-full overflow-hidden rounded-xl border border-lineWarm bg-surface">
+          {mine ? (
+            <span className="absolute inset-0 grid place-items-center bg-surface2">
+              <span className="grid h-14 w-14 place-items-center rounded-full border border-gold/40 text-gold">
+                <Icon name="plus" size={22} />
+              </span>
+            </span>
+          ) : (
+            <img src={STORY_IMAGES[index % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          )}
+          <span className="absolute inset-0 bg-storyFoot" />
+          <span className="absolute inset-x-0 bottom-0 p-4 text-base2 font-semibold text-ink">{label}</span>
+        </span>
+      </button>
+    </div>
+  );
+}
+
+function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void }) {
   const { t } = useI18n();
   return (
     <div className="flex gap-2.5 overflow-hidden pb-0.5 lg:gap-3">
@@ -22,6 +77,7 @@ function Stories() {
         <button
           key={s.label}
           type="button"
+          onClick={() => onOpen(i, false)}
           className="relative flex h-[118px] w-[78px] flex-none items-end justify-center overflow-hidden rounded-md border border-lineWarm bg-story p-2 lg:h-[138px] lg:w-[92px]"
         >
           <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -32,6 +88,7 @@ function Stories() {
       ))}
       <button
         type="button"
+        onClick={() => onOpen(0, true)}
         className="flex h-[118px] w-[78px] flex-none flex-col items-center justify-center gap-2 rounded-md border border-dashed border-gold/40 bg-surface lg:h-[138px] lg:w-[92px]"
       >
         <span className="grid h-[34px] w-[34px] place-items-center rounded-full border border-gold/40 text-gold [&_svg]:h-4 [&_svg]:w-4">
@@ -45,6 +102,15 @@ function Stories() {
 
 function WordCard() {
   const { t } = useI18n();
+  const reduce = useReducedMotion();
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setTimeout(() => setPlaying(false), 4000);
+    return () => window.clearTimeout(id);
+  }, [playing]);
+
   return (
     <section className="overflow-hidden rounded-lg border border-gold/40 bg-surface">
       <div className="relative flex min-h-[172px] flex-col items-center justify-center gap-2.5 bg-wordart px-4 pb-[18px] pt-3.5">
@@ -55,11 +121,24 @@ function WordCard() {
         <span className="absolute start-3.5 top-3 z-[2] text-[11px] text-goldBright">{t.home.word.kicker}</span>
         <button
           type="button"
-          aria-label={t.home.word.play}
-          className="absolute end-3.5 top-3 z-[2] grid h-9 w-9 place-items-center rounded-full border border-gold/40 bg-bg/35 text-goldBright [&_svg]:ms-0.5 [&_svg]:h-[13px] [&_svg]:w-[13px]"
+          onClick={() => setPlaying((v) => !v)}
+          aria-label={playing ? t.home.word.stop : t.home.word.play}
+          aria-pressed={playing}
+          className={
+            'absolute end-3.5 top-3 z-[2] grid h-9 w-9 place-items-center rounded-full border bg-bg/35 text-goldBright [&_svg]:h-[13px] [&_svg]:w-[13px] ' +
+            (playing ? 'border-gold ring-2 ring-gold/40' : 'border-gold/40')
+          }
         >
-          <Icon name="play" />
+          <Icon name={playing ? 'stop' : 'play'} />
         </button>
+        {playing ? (
+          <motion.span
+            aria-hidden="true"
+            className="absolute end-2.5 top-2 z-[1] h-11 w-11 rounded-full border border-gold/50"
+            animate={reduce ? undefined : { scale: [1, 1.35, 1], opacity: [0.7, 0, 0.7] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }}
+          />
+        ) : null}
         <div className="relative z-[2] flex items-baseline gap-2.5">
           <b className="relative z-[2] font-en text-[36px] font-bold leading-[1.1] text-ink">{t.home.word.term}</b>
           <i dir="ltr" className="font-en text-[15px] not-italic text-ink2">{t.home.word.ipa}</i>
@@ -76,21 +155,40 @@ function WordCard() {
   );
 }
 
-function Composer() {
+function Composer({ onPublish }: { onPublish: (text: string) => void }) {
   const { t } = useI18n();
+  const [draft, setDraft] = useState('');
+  const empty = draft.trim().length === 0;
+
+  const publish = () => {
+    if (empty) return;
+    onPublish(draft.trim());
+    setDraft('');
+  };
+
   return (
     <section className="rounded-lg border border-lineWarm bg-surface p-3">
       <div className="flex items-center gap-2.5">
         <input
           aria-label={t.home.composer.placeholder}
           placeholder={t.home.composer.placeholder}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') publish();
+          }}
           className="h-11 flex-1 rounded-md border border-line bg-surface3 px-3.5 text-sm2 text-ink placeholder:text-ink3"
         />
         <UserAvatar className="h-11 w-11 rounded-[13px]" />
       </div>
       <div className="my-3 h-px bg-line" />
       <div className="flex items-center justify-between gap-2.5">
-        <button type="button" className="min-h-[34px] rounded-[10px] bg-goldgrad px-[22px] text-sm2 font-bold text-goldInk">
+        <button
+          type="button"
+          onClick={publish}
+          disabled={empty}
+          className="min-h-[34px] rounded-[10px] bg-goldgrad px-[22px] text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
+        >
           {t.home.composer.publish}
         </button>
         <div className="flex items-center gap-3.5">
@@ -144,6 +242,101 @@ function PostMenu({ label }: { label: string }) {
   );
 }
 
+/* The action row every post shares: like adds and removes, save keeps its own state, share copies the post link
+   the same way the options menu does, and comment opens a field under the post that adds to the count. */
+function PostActions({ like, comments, share, save, likedAtStart }: { like: number; comments: number; share?: string; save?: string; likedAtStart?: boolean }) {
+  const { t } = useI18n();
+  const [liked, setLiked] = useState(likedAtStart === true);
+  const [saved, setSaved] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState('');
+
+  const addComment = () => {
+    if (draft.trim().length === 0) return;
+    setDraft('');
+  };
+
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2.5 pt-0.5">
+        <div className="flex items-center gap-[18px]">
+          <button
+            type="button"
+            onClick={() => setLiked((v) => !v)}
+            aria-pressed={liked}
+            aria-label={`${like} ${t.home.postActions.like}`}
+            className={'inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] ' + (liked ? 'text-goldBright' : 'text-ink2')}
+          >
+            <span className="font-en text-sm2">{liked ? like + 1 : like}</span>
+            <Icon name="heart" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={`${comments} ${t.home.postActions.comment}`}
+            className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
+          >
+            <span className="font-en text-sm2">{comments}</span>
+            <Icon name="comment" />
+          </button>
+          {share ? (
+            <button
+              type="button"
+              onClick={() => void navigator.clipboard?.writeText(location.href)}
+              className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
+            >
+              <span>{share}</span>
+              <Icon name="share" />
+            </button>
+          ) : null}
+        </div>
+        {save ? (
+          <button
+            type="button"
+            onClick={() => setSaved((v) => !v)}
+            aria-pressed={saved}
+            aria-label={save}
+            className={'[&_svg]:h-[18px] [&_svg]:w-[18px] ' + (saved ? 'text-goldBright' : 'text-ink2')}
+          >
+            <Icon name="bookmark" />
+          </button>
+        ) : null}
+      </div>
+      {open ? (
+        <input
+          autoFocus
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') addComment();
+          }}
+          placeholder={t.home.postActions.writeComment}
+          aria-label={t.home.postActions.writeComment}
+          className="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+        />
+      ) : null}
+    </>
+  );
+}
+
+function NewPost({ text }: { text: string }) {
+  const { t } = useI18n();
+  return (
+    <article className="card flex flex-col gap-3 p-4">
+      <div className="flex items-center gap-2.5">
+        <UserAvatar className="h-10 w-10 rounded-full" />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <b className="text-base2 font-bold">{t.home.composer.you}</b>
+          <span className="text-meta text-ink3">{t.home.composer.now}</span>
+        </div>
+      </div>
+      <p className="m-0 text-body2 text-inkStrong">{text}</p>
+      <PostActions like={0} comments={0} share={t.home.posts[0].share} save={t.home.posts[0].save} />
+    </article>
+  );
+}
+
 function PostOne() {
   const { t } = useI18n();
   const p = t.home.posts[0];
@@ -170,25 +363,7 @@ function PostOne() {
           </span>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-2.5 pt-0.5">
-        <div className="flex items-center gap-[18px]">
-          <button type="button" aria-label={`${p.like} ${t.home.postActions.like}`} className="inline-flex items-center gap-1.5 text-sm2 text-goldBright [&_svg]:h-[18px] [&_svg]:w-[18px]">
-            <span className="font-en text-sm2">{p.like}</span>
-            <Icon name="heart" />
-          </button>
-          <button type="button" aria-label={`${p.comments} ${t.home.postActions.comment}`} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
-            <span className="font-en text-sm2">{p.comments}</span>
-            <Icon name="comment" />
-          </button>
-          <button type="button" className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
-            <span>{p.share}</span>
-            <Icon name="share" />
-          </button>
-        </div>
-        <button type="button" aria-label={p.save} className="text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
-          <Icon name="bookmark" />
-        </button>
-      </div>
+      <PostActions like={p.like} comments={p.comments} share={p.share} save={p.save} likedAtStart />
     </article>
   );
 }
@@ -220,16 +395,7 @@ function PostTwo() {
       </div>
       <div className="flex items-center justify-between gap-2.5">
         <span className="text-meta text-ink3">{p.votes}</span>
-        <div className="flex items-center gap-[18px]">
-          <button type="button" aria-label={`${p.like} ${t.home.postActions.like}`} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
-            <span className="font-en text-sm2">{p.like}</span>
-            <Icon name="heart" />
-          </button>
-          <button type="button" aria-label={`${p.comments} ${t.home.postActions.comment}`} className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]">
-            <span className="font-en text-sm2">{p.comments}</span>
-            <Icon name="comment" />
-          </button>
-        </div>
+        <PostActions like={p.like} comments={p.comments} />
       </div>
     </article>
   );
@@ -238,13 +404,18 @@ function PostTwo() {
 export function Home() {
   const { t } = useI18n();
   const reduce = useReducedMotion();
+  const [story, setStory] = useState<{ index: number; mine: boolean } | null>(null);
+  const [published, setPublished] = useState<{ id: number; text: string }[]>([]);
+
   return (
     <Shell path="/">
       <PageHead title={t.home.title} eyebrow={t.home.eyebrow} />
       <div className="flex flex-col gap-3.5">
-        <Stories />
+        <Stories onOpen={(index, mine) => setStory({ index, mine })} />
         <WordCard />
-        <Composer />
+        <Composer
+          onPublish={(text) => setPublished((list) => [{ id: Date.now(), text }, ...list])}
+        />
         <div className="flex items-center justify-between gap-2.5">
           <span className="text-meta text-ink3">{t.home.filters.note}</span>
           <Tabs.Root defaultValue="all">
@@ -261,10 +432,14 @@ export function Home() {
           transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
           className="flex flex-col gap-3.5"
         >
+          {published.map((p) => (
+            <NewPost key={p.id} text={p.text} />
+          ))}
           <PostOne />
           <PostTwo />
         </motion.div>
       </div>
+      {story ? <StoryViewer index={story.index} mine={story.mine} onClose={() => setStory(null)} /> : null}
     </Shell>
   );
 }

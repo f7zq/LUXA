@@ -83,9 +83,11 @@ export const en: Dict = {
       { label: 'Mariam · workshop', flag: 'Following' },
     ],
     storyMine: 'Your story',
+    storyClose: 'Close',
     word: {
       kicker: 'Word of the day · from the linking words lesson',
       play: 'Hear the word',
+      stop: 'Stop',
       term: 'gather',
       ipa: '/ˈɡæð.ər/',
       gloss: 'to bring scattered things together in one place',
@@ -99,6 +101,8 @@ export const en: Dict = {
       video: 'Video',
       poll: 'Poll',
       disabledHint: 'Not available yet',
+      now: 'Just now',
+      you: 'You',
     },
     filters: {
       note: 'Sorted by newest',
@@ -107,7 +111,7 @@ export const en: Dict = {
       nearby: 'Near you',
     },
     postsLabel: 'Words in this post',
-    postActions: { like: 'likes', comment: 'comments' },
+    postActions: { like: 'likes', comment: 'comments', writeComment: 'Write a comment…' },
     copyLink: 'Copy link to post',
     sortLabel: 'Sort posts',
     posts: [
