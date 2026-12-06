@@ -1,0 +1,125 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* الرأس المشترك لصفحات الملف الشخصي (07 · 08 · 09 / 20 · 21 · 22): الغلاف والأفاتار والاسم
+   والإحصاء والتابات، عشان التلات تابات يبقى لهم نفس الهيدر بالظبط. */
+
+export type ProfileTab = 'posts' | 'achievements' | 'stories';
+
+export function ProfileHeader({ say }: { say: (text: string) => void }) {
+  const { t } = useI18n();
+  const p = t.profile;
+  const nav = useNavigate();
+  const [menu, setMenu] = useState(false);
+
+  const copyLink = () => {
+    const url = window.location.origin + '/profile';
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => undefined);
+    setMenu(false);
+    say(p.menu.copied);
+  };
+
+  const share = () => {
+    const url = window.location.origin + '/profile';
+    if (navigator.share) navigator.share({ url }).catch(() => undefined);
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => undefined);
+    setMenu(false);
+    say(p.menu.shared);
+  };
+
+  return (
+    <section className="card overflow-hidden p-0">
+      <div className="relative">
+        <img src="/images/story-2.jpg" alt="" className="h-[150px] w-full object-cover lg:h-[210px]" />
+        <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
+          {p.avatar}
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-2 px-3.5 pb-3.5 pt-9 lg:pt-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
+            <b className="text-[15px] font-bold text-ink">{p.name}</b>
+          </div>
+        </div>
+
+        <span className="text-[10.5px] text-ink3">{p.handle}</span>
+        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{p.bio}</p>
+
+        <div className="mt-1 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => nav('/profile/settings')}
+            className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+          >
+            {p.edit}
+          </button>
+          <div className="relative">
+            <button
+              type="button"
+              aria-expanded={menu}
+              onClick={() => setMenu((v) => !v)}
+              aria-label={p.menu.share}
+              className="grid h-10 w-10 place-items-center rounded-[10px] border border-line bg-surface2 text-ink2"
+            >
+              <Icon name="dots" size={15} />
+            </button>
+            {menu ? (
+              <div className="absolute end-0 top-11 z-30 w-44 rounded-[10px] border border-line bg-surface2 p-1 shadow-pop">
+                <button type="button" onClick={copyLink} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink">
+                  {p.menu.copy}
+                </button>
+                <button type="button" onClick={share} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink">
+                  {p.menu.share}
+                </button>
+              </div>
+            ) : null}
+          </div>
+          <button
+            type="button"
+            onClick={() => nav('/profile/settings')}
+            aria-label={p.edit}
+            className="grid h-10 w-10 flex-none place-items-center rounded-[10px] border border-line bg-surface2 text-ink2"
+          >
+            <Icon name="settings" size={15} />
+          </button>
+        </div>
+
+        <div className="mt-1 grid grid-cols-4 gap-2">
+          {p.stats.map((s) => (
+            <div key={s.id} className="flex flex-col items-center gap-0.5 rounded-[9px] border border-line bg-surface2 py-2">
+              <b className="text-[14px] font-bold leading-none text-ink">{s.value}</b>
+              <span className="text-[9.5px] text-ink3">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ProfileTabs({ active, onPick }: { active: ProfileTab; onPick: (k: ProfileTab) => void }) {
+  const { t } = useI18n();
+  const p = t.profile;
+  return (
+    <div className="flex gap-1.5 rounded-full border border-line bg-surface2 p-1">
+      {(['posts', 'achievements', 'stories'] as const).map((k) => (
+        <button
+          key={k}
+          type="button"
+          aria-pressed={active === k}
+          onClick={() => onPick(k)}
+          className={
+            'h-8 flex-1 rounded-full text-[11.5px] font-semibold ' +
+            (active === k ? 'bg-goldgrad text-goldInk' : 'text-ink2')
+          }
+        >
+          {(p.tabs as Record<string, string>)[k]}
+        </button>
+      ))}
+    </div>
+  );
+}

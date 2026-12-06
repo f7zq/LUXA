@@ -1666,4 +1666,28 @@ export const profile = {
     title: 'قصصك',
     empty: 'مفيش قصص منشورة لسه.',
   },
+  achPage: {
+    medalsTitle: 'ميداليات الأسبوع',
+    showAll: 'عرض الكل',
+    showLess: 'عرض أقل',
+    medals: [
+      { id: 'm1', icon: 'pencil', label: '100 كلمة', note: 'تكتب 100 كلمة في تمارين الأسبوع.' },
+      { id: 'm2', icon: 'headphones', label: 'استماع 7 أيام', note: 'تسمع درسًا كل يوم لسبعة أيام.' },
+      { id: 'm3', icon: 'quote', label: 'سياق الكلمات', note: 'تستخدم الكلمة الجديدة في جملة كاملة.' },
+    ],
+    badgesTitle: 'الشارات',
+    badgesUnit: 'شارات',
+    badges: [
+      { id: 'b1', icon: 'play', label: 'أول درس' },
+      { id: 'b2', icon: 'book', label: '10 دروس' },
+      { id: 'b3', icon: 'layers', label: 'أول وحدة' },
+      { id: 'b4', icon: 'grad', label: '50 درس' },
+      { id: 'b5', icon: 'sparkle', label: '20 كلمة متقنة' },
+      { id: 'b6', icon: 'grid', label: '10 وحدات' },
+      { id: 'b7', icon: 'flame', label: '3 أيام متتالية' },
+      { id: 'b8', icon: 'calendar', label: 'أسبوع متتالي' },
+      { id: 'b9', icon: 'trophy', label: '500 نقطة' },
+      { id: 'b10', icon: 'moon', label: 'بومة الليل' },
+    ],
+  },
 };
