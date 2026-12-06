@@ -74,6 +74,8 @@ export const home = {
   ],
   storyMine: 'قصتك',
   storyClose: 'إغلاق',
+  storyNext: 'القصة التالية',
+  storyPrev: 'القصة السابقة',
   storyNow: 'الآن',
   storyReply: '⟦أرسل|أرسلي⟧ ردًا...',
   storySend: 'إرسال',

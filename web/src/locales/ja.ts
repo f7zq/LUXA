@@ -216,7 +216,9 @@ export const ja = {
       }
     ],
     "copyLink": "投稿へのリンクをコピーする",
-    "sortLabel": "投稿を並べ替える"
+    "sortLabel": "投稿を並べ替える",
+    "storyPrev": "前の話",
+    "storyNext": "次の話"
   },
   "pending": {
     "title": "進行中",

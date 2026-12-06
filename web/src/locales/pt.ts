@@ -216,7 +216,9 @@ export const pt = {
         "body": "Qual palavra em inglês mais te confunde quando você a pronuncia em voz alta?"
       }
     ],
-    "sortLabel": "Classificar postagens"
+    "sortLabel": "Classificar postagens",
+    "storyPrev": "História anterior",
+    "storyNext": "Próxima história"
   },
   "pending": {
     "title": "Em andamento",

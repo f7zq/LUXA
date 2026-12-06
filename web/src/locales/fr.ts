@@ -216,7 +216,9 @@ export const fr = {
       "term": "rassembler",
       "foot": "Type de mot · voir un exemple",
       "cta": "Ouvrir la leçon"
-    }
+    },
+    "storyPrev": "Histoire précédente",
+    "storyNext": "Histoire suivante"
   },
   "pending": {
     "title": "En cours",

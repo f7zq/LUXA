@@ -216,7 +216,9 @@ export const de = {
       "term": "versammeln",
       "foot": "Worttyp · siehe Beispiel",
       "cta": "Öffnen Sie die Lektion"
-    }
+    },
+    "storyPrev": "Vorherige Geschichte",
+    "storyNext": "Nächste Geschichte"
   },
   "mockupBoard": {
     "title": "Bildschirmbrett",

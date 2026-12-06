@@ -216,7 +216,9 @@ export const sv = {
     },
     "copyLink": "Kopiera länken till inlägget",
     "postsLabel": "Ord i detta inlägg",
-    "sortLabel": "Sortera inlägg"
+    "sortLabel": "Sortera inlägg",
+    "storyNext": "Nästa historia",
+    "storyPrev": "Tidigare berättelse"
   },
   "mockupBoard": {
     "title": "Skärmbräda",

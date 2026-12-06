@@ -216,7 +216,9 @@ export const tr = {
       "stop": "Durmak",
       "cta": "Dersi aç",
       "foot": "Kelime türü · bir örneğe bakın"
-    }
+    },
+    "storyNext": "Sonraki hikaye",
+    "storyPrev": "Önceki hikaye"
   },
   "pending": {
     "title": "Devam etmekte",

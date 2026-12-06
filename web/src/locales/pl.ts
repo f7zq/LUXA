@@ -216,7 +216,9 @@ export const pl = {
         "body": "Które angielskie słowo najbardziej Cię wzrusza, gdy wypowiadasz je na głos?"
       }
     ],
-    "sortLabel": "Sortuj posty"
+    "sortLabel": "Sortuj posty",
+    "storyPrev": "Poprzednia historia",
+    "storyNext": "Następna historia"
   },
   "pending": {
     "title": "W toku",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -27,9 +27,10 @@ const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
   const { t } = useI18n();
-  const reduce = useReducedMotion();
   const total = mine ? 1 : t.home.stories.length;
   const [i, setI] = useState(mine ? 0 : index);
+  const [elapsed, setElapsed] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [open, setOpen] = useState(false);
   const [reactOpen, setReactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,13 +48,79 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
     return () => window.clearTimeout(id);
   }, [note]);
 
+  /* The story runs on a clock of its own: a tick every 50ms moves the current segment forward while the viewer is
+     not held, so the bar always shows the real time left rather than an animation running beside it. */
   useEffect(() => {
-    const id = window.setTimeout(() => {
+    if (paused) return;
+    const id = window.setInterval(() => setElapsed((e) => Math.min(STORY_MS, e + 50)), 50);
+    return () => window.clearInterval(id);
+  }, [paused, i]);
+
+  /* The end of the last story closes the viewer, the way a story ends on its own. */
+  useEffect(() => {
+    if (elapsed < STORY_MS) return;
+    if (i + 1 < total) {
+      setI(i + 1);
+      setElapsed(0);
+    } else {
+      onClose();
+    }
+  }, [elapsed, i, total, onClose]);
+
+  const go = (dir: 1 | -1) => {
+    setPaused(false);
+    setElapsed(0);
+    if (dir === 1) {
       if (i + 1 < total) setI(i + 1);
       else onClose();
-    }, STORY_MS);
-    return () => window.clearTimeout(id);
-  }, [i, total, onClose]);
+    } else if (i > 0) {
+      setI(i - 1);
+    }
+  };
+
+  /* A finger held down pauses the story where it is. A press that lifts within a tap moves the story instead,
+     which is why the same press records both the moment and the side it started on. */
+  const heldAt = useRef(0);
+  const pressedSide = useRef<0 | 1 | -1>(0);
+  const press = (dir: 1 | -1) => {
+    heldAt.current = Date.now();
+    pressedSide.current = dir;
+    setPaused(true);
+  };
+  useEffect(() => {
+    const up = () => {
+      if (!pressedSide.current) return;
+      const held = Date.now() - heldAt.current;
+      const dir = pressedSide.current as 1 | -1;
+      pressedSide.current = 0;
+      setPaused(false);
+      if (held < 260) go(dir);
+    };
+    const drop = () => {
+      pressedSide.current = 0;
+      setPaused(false);
+    };
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', drop);
+    return () => {
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', drop);
+    };
+  });
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === ' ') {
+        e.preventDefault();
+        setPaused((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   const submit = () => {
     if (draft.trim()) setNote(t.home.storySent);
@@ -135,14 +202,17 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               </div>
             ) : null}
           </span>
-          <span className="h-1 flex-1 overflow-hidden rounded-full bg-ink3/25">
-            <motion.span
-              key={i}
-              className="block h-full rounded-full bg-goldBright"
-              initial={{ width: '0%' }}
-              animate={{ width: '100%' }}
-              transition={{ duration: reduce ? 0 : STORY_MS / 1000, ease: 'linear' }}
-            />
+          {/* One segment per story: the ones behind are full, the current one fills with the clock, the ones
+              ahead stay empty, so the reader sees where they are in the set and how much of this story is left. */}
+          <span className="flex flex-1 items-center gap-1" aria-hidden="true">
+            {Array.from({ length: total }, (_, j) => (
+              <span key={j} className="h-1 flex-1 overflow-hidden rounded-full bg-ink3/25">
+                <span
+                  className="block h-full rounded-full bg-goldBright"
+                  style={{ width: j < i ? '100%' : j === i ? `${(elapsed / STORY_MS) * 100}%` : '0%' }}
+                />
+              </span>
+            ))}
           </span>
           <button
             type="button"
@@ -165,13 +235,10 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => (menuOpen ? setMenuOpen(false) : reactOpen ? setReactOpen(false) : onClose())}
-        className="mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2 text-start"
-        aria-label={t.home.storyClose}
-      >
-        <span className="relative block h-full overflow-hidden rounded-xl border border-lineWarm bg-surface">
+      {/* The picture is the story surface: the right half moves forward, the left half goes back, and a finger
+          held down on either half stops the clock until it lifts. */}
+      <div className="relative mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2">
+        <div className="relative h-full overflow-hidden rounded-xl border border-lineWarm bg-surface">
           {mine ? (
             <span className="absolute inset-0 grid place-items-center bg-surface2">
               <span className="grid h-14 w-14 place-items-center rounded-full border border-gold/40 text-gold">
@@ -181,10 +248,31 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           ) : (
             <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           )}
-          <span className="absolute inset-0 bg-storyFoot" />
-          <span className="absolute inset-x-0 bottom-0 p-4 text-base2 font-semibold text-[#f7f2e7]">{caption}</span>
-        </span>
-      </button>
+          <span className="pointer-events-none absolute inset-0 bg-storyFoot" />
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-base2 font-semibold text-[#f7f2e7]">{caption}</span>
+          {paused ? (
+            <span className="pointer-events-none absolute inset-0 grid place-items-center">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-black/45 text-[#f7f2e7] backdrop-blur-sm">
+                <Icon name="pause" size={20} />
+              </span>
+            </span>
+          ) : null}
+          <button
+            type="button"
+            aria-label={t.home.storyPrev}
+            onPointerDown={() => press(-1)}
+            onContextMenu={(e) => e.preventDefault()}
+            className="absolute inset-y-0 left-0 w-1/2 touch-none select-none"
+          />
+          <button
+            type="button"
+            aria-label={t.home.storyNext}
+            onPointerDown={() => press(1)}
+            onContextMenu={(e) => e.preventDefault()}
+            className="absolute inset-y-0 right-0 w-1/2 touch-none select-none"
+          />
+        </div>
+      </div>
 
       <div className="relative mx-auto w-full max-w-[430px] px-3.5 pb-4">
         <p className="m-0 h-4 pb-2 text-center text-[11px] text-goldBright" role="status">

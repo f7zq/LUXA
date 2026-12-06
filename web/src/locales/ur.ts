@@ -216,7 +216,9 @@ export const ur = {
     ],
     "copyLink": "پوسٹ کے لیے لنک کاپی کریں۔",
     "postsLabel": "اس پوسٹ میں الفاظ",
-    "sortLabel": "پوسٹس کو ترتیب دیں۔"
+    "sortLabel": "پوسٹس کو ترتیب دیں۔",
+    "storyPrev": "پچھلی کہانی",
+    "storyNext": "اگلی کہانی"
   },
   "mockupBoard": {
     "all": "تمام اسکرینز",

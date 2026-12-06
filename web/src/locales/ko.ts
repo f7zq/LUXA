@@ -216,7 +216,9 @@ export const ko = {
       }
     ],
     "sortLabel": "게시물 정렬",
-    "copyLink": "게시물 링크 복사"
+    "copyLink": "게시물 링크 복사",
+    "storyNext": "다음 이야기",
+    "storyPrev": "이전 이야기"
   },
   "pending": {
     "title": "진행중",

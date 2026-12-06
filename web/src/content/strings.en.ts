@@ -171,6 +171,8 @@ export const en: Dict = {
     ],
     storyMine: 'Your story',
     storyClose: 'Close',
+    storyNext: 'Next story',
+    storyPrev: 'Previous story',
     storyNow: 'Now',
     storyReply: 'Send a reply...',
     storySend: 'Send',

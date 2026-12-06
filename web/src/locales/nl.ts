@@ -216,7 +216,9 @@ export const nl = {
     ],
     "sortLabel": "Sorteer berichten",
     "copyLink": "Kopieer link naar bericht",
-    "postsLabel": "Woorden in dit bericht"
+    "postsLabel": "Woorden in dit bericht",
+    "storyNext": "Volgende verhaal",
+    "storyPrev": "Vorig verhaal"
   },
   "mockupBoard": {
     "sub": "86 goedgekeurde schermen, ieder op zijn eigen route.",

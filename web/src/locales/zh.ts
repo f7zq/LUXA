@@ -216,7 +216,9 @@ export const zh = {
       "term": "收集",
       "cta": "打开课程",
       "foot": "词型·参见示例"
-    }
+    },
+    "storyPrev": "上一个故事",
+    "storyNext": "下一个故事"
   },
   "pending": {
     "title": "进行中",

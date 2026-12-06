@@ -216,7 +216,9 @@ export const es = {
       "term": "recolectar",
       "cta": "abre la lección",
       "foot": "Tipo de palabra · ver un ejemplo"
-    }
+    },
+    "storyPrev": "historia anterior",
+    "storyNext": "siguiente historia"
   },
   "pending": {
     "title": "En curso",

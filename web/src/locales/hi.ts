@@ -216,7 +216,9 @@ export const hi = {
       }
     ],
     "postsLabel": "इस पोस्ट में शब्द",
-    "sortLabel": "पोस्ट क्रमबद्ध करें"
+    "sortLabel": "पोस्ट क्रमबद्ध करें",
+    "storyNext": "अगली कहानी",
+    "storyPrev": "पिछली कहानी"
   },
   "pending": {
     "title": "प्रगति पर है",

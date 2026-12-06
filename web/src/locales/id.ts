@@ -216,7 +216,9 @@ export const id = {
         "meta": "4 jam yang lalu",
         "votes": "124 suara · 2 hari tersisa"
       }
-    ]
+    ],
+    "storyNext": "Cerita selanjutnya",
+    "storyPrev": "Cerita sebelumnya"
   },
   "pending": {
     "title": "Sedang berlangsung",

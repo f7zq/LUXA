@@ -216,7 +216,9 @@ export const it = {
       }
     ],
     "copyLink": "Copia il collegamento per pubblicare",
-    "sortLabel": "Ordina i post"
+    "sortLabel": "Ordina i post",
+    "storyNext": "Storia successiva",
+    "storyPrev": "Storia precedente"
   },
   "mockupBoard": {
     "all": "Tutti gli schermi",
