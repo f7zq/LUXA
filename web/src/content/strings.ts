@@ -327,20 +327,3 @@ export const legal = {
   },
 } as const;
 
-export const welcome = {
-  title: 'أكمل بياناتك',
-  photo: 'صورتك',
-  changePhoto: 'تغيير الصورة',
-  name: 'الاسم الذي سيظهر',
-  nameValue: 'مصطفى الجوهري',
-  year: 'سنة الميلاد',
-  yearValue: '2003',
-  country: 'البلد',
-  countryValue: 'مصر',
-  governorate: 'المحافظة',
-  governorateValue: 'قنا',
-  hidePlace: 'أخفِ موقعي من لوحة المتصدرين',
-  note: 'من هم تحت ١٣ سنة يلزمهم وضع الأطفال، والخصوصية والنشر العام مقفلان.',
-  submit: 'احفظ وأكمل',
-  saved: 'حُفظت البيانات على هذا الجهاز. لا يوجد خادم متصل بعد.',
-} as const;
