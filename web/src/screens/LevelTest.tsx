@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Toast } from '../ui/Toast';
+import { useI18n } from '../i18n';
+
+/* 70 · 71 — /level-test. قائمة وحدات المستوى الحالي بحالة كل وحدة، وكارت يفتح اختبار المستوى،
+   وتفاصيل الاختبار على الديسكتوب. أسماء الوحدات والمستويات بيانات في الملف، مش في القاموس. */
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+const LEVEL = 'A2';
+const NEXT = 'B1';
+const QUESTIONS = 20;
+const MINUTES = 25;
+const PASS = '80%';
+
+const UNITS = [
+  { id: 'u1', n: 1, ar: 'التحيات', en: 'Greetings', done: true },
+  { id: 'u2', n: 2, ar: 'العائلة', en: 'Family', done: true },
+  { id: 'u3', n: 3, ar: 'الحياة اليومية', en: 'Daily life', done: true },
+  { id: 'u4', n: 4, ar: 'العمل', en: 'Work', done: true },
+  { id: 'u5', n: 5, ar: 'السفر', en: 'Travel', done: true },
+  { id: 'u6', n: 6, ar: 'الصحة', en: 'Health', done: false },
+];
+const DONE = UNITS.filter((u) => u.done).length;
+
+export function LevelTest() {
+  const { t, lang } = useI18n();
+  const l = t.levelTest;
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+
+  const facts = [
+    { id: 'f1', label: l.questions, value: fill(l.questionValue, { n: QUESTIONS }) },
+    { id: 'f2', label: l.minutes, value: fill(l.minuteValue, { n: MINUTES }) },
+    { id: 'f3', label: l.pass, value: PASS },
+  ];
+
+  return (
+    <Shell path="/level-test">
+      <div className="flex flex-col gap-3 lg:gap-4">
+        <header className="flex flex-col items-end gap-1 pt-1">
+          <h1 className="m-0 text-title font-bold text-ink">{l.title}</h1>
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{l.kicker}</span>
+        </header>
+
+        <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
+          <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+            <div className="flex items-center justify-between gap-3 pb-1">
+              <b className="text-[12px] font-bold text-ink">
+                {l.level} {LEVEL}
+              </b>
+              <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2" dir="ltr">
+                {DONE} / {UNITS.length}
+              </span>
+            </div>
+            <ul className="m-0 flex list-none flex-col p-0">
+              {UNITS.map((u) => (
+                <li key={u.id} className="flex items-center justify-between gap-3 border-t border-line py-2.5">
+                  <span className="text-[10.5px] text-ink2">
+                    {l.unit} {u.n} · {lang === 'ar' ? u.ar : u.en}
+                  </span>
+                  {u.done ? (
+                    <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[9px] font-semibold text-goldBright">
+                      {l.done}
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => say(l.lockedToast)}
+                      className="rounded-full border border-line px-2.5 py-1 text-[9px] font-semibold text-ink3"
+                    >
+                      {l.pickUnit}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3.5">
+            <h2 className="m-0 text-[12px] font-bold text-ink">{l.ctaTitle}</h2>
+            <p className="m-0 mt-1 text-[10.5px] leading-[1.9] text-ink3">{fill(l.ctaBody, { to: NEXT })}</p>
+            <button
+              type="button"
+              onClick={() => say(l.startToast)}
+              className="mt-3 h-11 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk"
+            >
+              {l.start}
+            </button>
+          </section>
+        </div>
+
+        <section className="hidden lg:block">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="m-0 text-[12px] font-bold text-ink">{l.details}</h2>
+            <span className="text-[10px] font-semibold text-ink3" dir="ltr">
+              {LEVEL} → {NEXT}
+            </span>
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-3">
+            {facts.map((f) => (
+              <div key={f.id} className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+                <span className="block text-[9.5px] text-ink3">{f.label}</span>
+                <b className="mt-1 block text-[12.5px] font-bold text-ink">{f.value}</b>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

@@ -117,7 +117,7 @@ export function TabBar({ path }: { path: string }) {
       {open ? (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={t.nav.more}>
           <button type="button" aria-label={t.nav.more} onClick={() => setOpen(false)} className="absolute inset-0 bg-scrim/60" />
-          <div className="absolute inset-x-0 bottom-[calc(88px+env(safe-area-inset-bottom))] rounded-t-2xl border-t border-line bg-bg p-2 pb-3">
+          <div className="absolute inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] rounded-t-2xl border-t border-line bg-bg p-2 pb-3">
             {rest.map((it) => {
               const on = isOn(path, it.to);
               return (
@@ -141,7 +141,7 @@ export function TabBar({ path }: { path: string }) {
       ) : null}
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 grid h-tabbar grid-cols-6 items-center border-t border-line bg-tabbar pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid min-h-tabbar grid-cols-6 items-center border-t border-line bg-tabbar pb-[calc(5px+env(safe-area-inset-bottom))] pt-1 lg:hidden"
         aria-label={t.nav.aria}
       >
         {t.nav.tabs.map((tab) => {
@@ -151,7 +151,7 @@ export function TabBar({ path }: { path: string }) {
               key={tab.to}
               to={tab.to}
               aria-current={on ? 'page' : undefined}
-              className={'relative flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
+              className={'relative flex flex-col items-center gap-1 pt-0.5 text-[10px] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
             >
               {on ? <span className="absolute top-0 h-[3px] w-[26px] rounded-full bg-gold" /> : null}
               <Icon name={icon(tab.to)} />
@@ -163,7 +163,7 @@ export function TabBar({ path }: { path: string }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className={'flex flex-col items-center gap-1.5 pt-1.5 text-[10.5px] [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (open ? 'text-gold' : 'text-ink3')}
+          className={'flex flex-col items-center gap-1 pt-0.5 text-[10px] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (open ? 'text-gold' : 'text-ink3')}
         >
           <Icon name="dots" />
           <span>{t.nav.more}</span>
@@ -297,7 +297,7 @@ export function Shell({
         }
       >
         {bare ? null : <SideNav path={p} />}
-        <main className="px-page pb-[104px] lg:px-0 lg:pb-0">{children}</main>
+        <main className="px-page pb-[84px] lg:px-0 lg:pb-0">{children}</main>
         {bare ? null : <SideColumn />}
       </div>
       <TabBar path={p} />

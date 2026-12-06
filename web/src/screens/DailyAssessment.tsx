@@ -1,0 +1,176 @@
+import { useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Toast } from '../ui/Toast';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* 72 · 73 — /daily-assessment. سؤال اليوم: صورة ومشغل، جملة ناقصة وأربع اختيارات،
+   والاختيار بيسجل والزر بينقل للسؤال اللي بعده، والنقاط تحت بتتحرك مع التقدم.
+   الجمل والاختيارات بيانات إنجليزية في الملف. */
+
+const ITEMS = [
+  { id: 'd1', sentence: 'I ____ my homework before dinner.', options: ['finish', 'finished', 'finishing', 'finishes'] },
+  { id: 'd2', sentence: 'She ____ the bus every morning.', options: ['take', 'takes', 'taking', 'taken'] },
+  { id: 'd3', sentence: 'We ____ to the market yesterday.', options: ['go', 'went', 'gone', 'going'] },
+  { id: 'd4', sentence: 'They ____ dinner when I called.', options: ['have', 'were having', 'had had', 'having'] },
+  { id: 'd5', sentence: 'He ____ the keys on the table.', options: ['put', 'puts', 'putting', 'putted'] },
+];
+const TOTAL = ITEMS.length;
+const PASS = '80%';
+const TRIES = { done: 2, max: 3 };
+
+export function DailyAssessment() {
+  const { t } = useI18n();
+  const d = t.daily;
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const item = ITEMS[idx];
+
+  const speak = () => {
+    try {
+      const u = new SpeechSynthesisUtterance(item.sentence.replace('____', 'blank'));
+      u.lang = 'en-GB';
+      window.speechSynthesis.speak(u);
+    } catch {
+      /* no speech in this browser */
+    }
+  };
+
+  const next = () => {
+    if (picked === null) {
+      say(d.pickFirst);
+      return;
+    }
+    if (idx + 1 >= TOTAL) {
+      say(d.doneToast);
+      setPicked(null);
+      setIdx(0);
+      return;
+    }
+    setIdx((v) => v + 1);
+    setPicked(null);
+  };
+
+  return (
+    <Shell path="/daily-assessment">
+      <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1fr_260px] lg:items-start lg:gap-5">
+        <div className="flex flex-col gap-3">
+          <header className="flex flex-col items-end gap-1 pt-1">
+            <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
+            <span className="mt-0.5 text-end text-[10.5px] leading-[1.9] text-ink3">{d.subtitle}</span>
+          </header>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold text-ink2" dir="ltr">
+              {idx + 1} / {TOTAL}
+            </span>
+            <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2">
+              {d.passChip}
+            </span>
+          </div>
+
+          <div className="flex h-1 w-full overflow-hidden rounded-full bg-surface2">
+            <div className="h-full rounded-full bg-goldgrad" style={{ width: ((idx + 1) / TOTAL) * 100 + '%' }} />
+          </div>
+
+          <section className="overflow-hidden rounded-[12px] border border-line bg-surface">
+            <div className="relative h-[170px] w-full">
+              <img src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
+              <button
+                type="button"
+                onClick={speak}
+                aria-label={d.listen}
+                className="absolute top-3 start-3 grid h-9 w-9 place-items-center rounded-full border border-gold/60 bg-bg/70 text-goldBright"
+              >
+                <Icon name="play" size={14} />
+              </button>
+            </div>
+            <div className="px-3.5 py-3">
+              <span className="block text-[9.5px] text-ink3">{d.prompt}</span>
+              <p className="m-0 mt-2 text-center text-[12.5px] leading-[1.9] text-ink" dir="ltr">
+                {item.sentence}
+              </p>
+            </div>
+          </section>
+
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            {item.options.map((opt, i) => (
+              <li key={opt}>
+                <button
+                  type="button"
+                  onClick={() => setPicked(i)}
+                  aria-pressed={picked === i}
+                  className={
+                    'flex h-11 w-full items-center justify-start gap-2.5 rounded-[10px] border px-3 text-start ' +
+                    (picked === i ? 'border-gold bg-gold/10' : 'border-line bg-surface')
+                  }
+                >
+                  <span
+                    className={
+                      'grid h-5 w-5 flex-none place-items-center rounded-full text-[9.5px] font-bold ' +
+                      (picked === i ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink3')
+                    }
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="text-[12px] font-semibold text-ink" dir="ltr">
+                    {opt}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            onClick={next}
+            className="h-11 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk"
+          >
+            {d.next}
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5 pb-1">
+            {ITEMS.map((it, i) => (
+              <span
+                key={it.id}
+                className={'h-1.5 w-1.5 rounded-full ' + (i === idx ? 'bg-goldBright' : 'bg-surface2')}
+              />
+            ))}
+          </div>
+        </div>
+
+        <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
+          <h2 className="m-0 text-[12px] font-bold text-ink">{d.title}</h2>
+          <ul className="m-0 mt-1 flex list-none flex-col p-0">
+            <li className="flex items-center justify-between gap-3 py-2">
+              <span className="text-[10.5px] text-ink2">{d.question}</span>
+              <b className="text-[11px] font-bold text-ink">
+                {idx + 1} {d.of} {TOTAL}
+              </b>
+            </li>
+            <li className="flex items-center justify-between gap-3 py-2">
+              <span className="text-[10.5px] text-ink2">{d.toPass}</span>
+              <b className="text-[11px] font-bold text-ink" dir="ltr">
+                {PASS}
+              </b>
+            </li>
+            <li className="flex items-center justify-between gap-3 py-2">
+              <span className="text-[10.5px] text-ink2">{d.tries}</span>
+              <b className="text-[11px] font-bold text-ink">
+                {TRIES.done} {d.of} {TRIES.max}
+              </b>
+            </li>
+          </ul>
+          <p className="m-0 mt-1 text-[9.5px] leading-[1.8] text-ink3">{d.note}</p>
+        </section>
+      </div>
+      {toast ? <Toast text={toast} /> : null}
+    </Shell>
+  );
+}

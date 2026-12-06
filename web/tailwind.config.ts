@@ -43,7 +43,7 @@ export default {
       },
       spacing: {
         topbar: '62px',
-        tabbar: '88px',
+        tabbar: '58px',
         nav: '252px',
         aux: '248px',
         feed: '620px',

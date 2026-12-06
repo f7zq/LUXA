@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { LogoMark } from './icons';
 import { useI18n } from '../i18n';
 
-/** The LUXA lockup: mark tile plus wordmark and the approved tagline. One link, never a button.
+/** The LUXA lockup: mark tile plus the LUXA wordmark. One link, never a button.
     `gold` is for the signed-out screens, where the logo is the only gold mark on the page.
     `overPhoto` keeps the wordmark light when the lockup sits on the photograph. */
 export function Brand({
@@ -28,13 +28,8 @@ export function Brand({
           <LogoMark />
         </span>
       </span>
-      <span className="flex flex-col items-start gap-0.5">
-        <span className={'font-en font-bold leading-none tracking-[0.16em] ' + (overPhoto ? 'text-photoInk ' : 'text-ink ') + word}>
-          {t.app.name}
-        </span>
-        <span className={'font-en text-[7px] leading-none tracking-[0.2em] ' + (overPhoto ? 'text-photoInk/80' : 'text-ink2')}>
-          {t.app.tagline}
-        </span>
+      <span className={'font-en font-bold leading-none tracking-[0.16em] ' + (overPhoto ? 'text-photoInk ' : 'text-ink ') + word}>
+        {t.app.name}
       </span>
     </Link>
   );

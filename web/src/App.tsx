@@ -19,6 +19,8 @@ import { Practice } from './screens/Practice';
 import { Questions } from './screens/Questions';
 import { Mistakes } from './screens/Mistakes';
 import { Placement } from './screens/Placement';
+import { LevelTest } from './screens/LevelTest';
+import { DailyAssessment } from './screens/DailyAssessment';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -54,6 +56,8 @@ const BUILT: Record<string, ComponentType> = {
   '/questions': Questions,
   '/mistakes': Mistakes,
   '/placement': Placement,
+  '/level-test': LevelTest,
+  '/daily-assessment': DailyAssessment,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,

@@ -4,7 +4,6 @@
 
 export const app = {
   name: 'LUXA',
-  tagline: 'LEARN · CONNECT · GROW',
   search: 'ابحث عن أشخاص أو ألعاب أو مواضيع...',
   account: 'حسابك',
   notifications: 'الإشعارات',
@@ -2096,4 +2095,41 @@ export const placement = {
     minutes: 'دقائق',
     note: 'لا يوجد وقت محدد لكل سؤال. يتوقف الاختبار عند بلوغ بيت مستوى.',
   },
+};
+
+export const levelTest = {
+  title: 'اختيار المستوى',
+  kicker: 'LEVEL EXAM',
+  level: 'المستوى',
+  unit: 'الوحدة',
+  done: 'مكتمل',
+  pickUnit: 'اختر الوحدة',
+  lockedToast: 'الوحدة 6 تفتح من المسار التعليمي',
+  ctaTitle: 'اختيار المستوى',
+  ctaBody: 'لقد أكملت جميع وحدات هذا المستوى. اجتز الاختبار للانتقال إلى {to}.',
+  start: 'ابدأ اختبار المستوى',
+  startToast: 'بدأ اختبار المستوى',
+  details: 'تفاصيل الاختبار',
+  questions: 'الأسئلة',
+  minutes: 'المدة',
+  pass: 'النجاح',
+  questionValue: '{n} سؤالًا',
+  minuteValue: '{n} دقيقة',
+};
+
+export const daily = {
+  title: 'اختبار اليوم',
+  kicker: 'DAILY ASSESSMENT',
+  subtitle: 'تحتاج إلى 80% على الأقل لاجتياز اليوم. إذا لم تنجح، يمكنك إعادة الاختبار.',
+  passChip: '80% للاجتياز',
+  prompt: 'اكمل الجملة',
+  listen: 'اسمع الجملة',
+  next: 'التالي',
+  pickFirst: 'اختر إجابة أولًا',
+  doneToast: 'انتهى اختبار اليوم',
+  question: 'السؤال',
+  toPass: 'للاجتياز',
+  tries: 'المحاولات',
+  of: 'من',
+  note: 'يمكنك سماع الجملة أكثر من مرة قبل أن تختار.',
 };
