@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
+import { UserAvatar } from './UserAvatar';
 import { useI18n } from '../i18n';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
@@ -39,12 +40,8 @@ export function TopBar() {
         <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
       </Link>
 
-      <Link
-        to="/profile"
-        aria-label={t.app.account}
-        className="grid h-[38px] w-[38px] flex-none place-items-center rounded-xl border border-gold/40 bg-avatarGold font-ar text-[19px] font-bold leading-none text-goldBright"
-      >
-        {t.app.avatarInitial}
+      <Link to="/profile" aria-label={t.app.account} className="flex-none">
+        <UserAvatar />
       </Link>
       <Link to="/notifications" className="icon-btn flex-none lg:hidden" aria-label={t.app.notifications}>
         <Icon name="bell" />

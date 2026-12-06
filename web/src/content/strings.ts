@@ -7,7 +7,6 @@ export const app = {
   tagline: 'LEARN · CONNECT · GROW',
   search: 'ابحث عن أشخاص أو ألعاب أو مواضيع...',
   account: 'حسابك',
-  avatarInitial: 'م',
   notifications: 'الإشعارات',
 } as const;
 

@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { PageHead, Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { UserAvatar } from '../ui/UserAvatar';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -79,7 +80,7 @@ function Composer() {
           placeholder={t.home.composer.placeholder}
           className="h-11 flex-1 rounded-md border border-line bg-surface3 px-3.5 text-sm2 text-ink placeholder:text-ink3"
         />
-        <span className="grid h-11 w-11 place-items-center rounded-[13px] border border-gold/40 bg-avatarGold font-ar font-semibold text-goldBright">{t.app.avatarInitial}</span>
+        <UserAvatar className="h-11 w-11 rounded-[13px]" />
       </div>
       <div className="my-3 h-px bg-line" />
       <div className="flex items-center justify-between gap-2.5">

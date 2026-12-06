@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Brand } from './Brand';
+import { LogoMark } from './icons';
 import { PrefsSwitch } from './PrefsSwitch';
 import { useI18n } from '../i18n';
 
@@ -12,7 +13,7 @@ export function LegalLayout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-page">
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-topbar max-w-[900px] items-center justify-between gap-3 px-5 lg:h-[72px]">
-          <Brand />
+          <Brand gold />
           <PrefsSwitch />
         </div>
       </header>
@@ -21,7 +22,12 @@ export function LegalLayout({ children }: { children: React.ReactNode }) {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[900px] flex-wrap items-center justify-between gap-3 px-5 py-6 text-meta text-ink3">
-          <span className="font-en font-semibold tracking-[0.16em]">LUXA</span>
+          <span className="flex items-center gap-2">
+            <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-goldgrad text-goldMarkInk [&_svg]:h-[13px] [&_svg]:w-[13px] [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[2.2] [&_svg]:[stroke-linecap:round]">
+              <LogoMark />
+            </span>
+            <span className="font-en text-[11px] font-bold tracking-[0.16em] text-ink2">LUXA</span>
+          </span>
           <nav className="flex flex-wrap items-center gap-4" aria-label={t.nav.aria}>
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
               {t.legal.terms.title}
@@ -29,7 +35,7 @@ export function LegalLayout({ children }: { children: React.ReactNode }) {
             <Link to="/privacy" className="text-ink2 underline-offset-4 hover:underline">
               {t.legal.privacy.title}
             </Link>
-            <Link to="/login" className="font-semibold text-goldBright underline-offset-4 hover:underline">
+            <Link to="/login" className="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-gold">
               {t.legal.back}
             </Link>
           </nav>
