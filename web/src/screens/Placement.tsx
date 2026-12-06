@@ -85,9 +85,6 @@ export function Placement() {
                     (picked === i ? 'border-gold bg-gold/10' : 'border-line bg-surface')
                   }
                 >
-                  <span className="text-[12px] font-semibold text-ink" dir="ltr">
-                    {opt}
-                  </span>
                   <span
                     className={
                       'grid h-5 w-5 flex-none place-items-center rounded-full text-[9.5px] font-bold ' +
@@ -95,6 +92,9 @@ export function Placement() {
                     }
                   >
                     {i + 1}
+                  </span>
+                  <span className="text-[12px] font-semibold text-ink" dir="ltr">
+                    {opt}
                   </span>
                 </button>
               </li>
