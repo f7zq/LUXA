@@ -2463,5 +2463,27 @@ export const fr = {
     "moreBody": "Vous recevrez un message lorsqu'il sera activé. Vous pouvez à tout moment revenir sur « Mes demandes » depuis votre compte et vérifier l'état d'avancement grâce à ce numéro.",
     "note": "L’équipe de la plateforme l’examine : l’activation a lieu après la confirmation du transfert, généralement en quelques heures et au maximum dans les 24 heures.",
     "orderNoLabel": "Votre numéro de demande : conservez-le, il suit votre statut"
+  },
+  "orders": {
+    "status_rejected": "Rejeté",
+    "searchBtn": "Recherche",
+    "status_review": "En cours de révision",
+    "status_canceled": "Annulé",
+    "status_active": "Actif",
+    "newOrder": "Nouvelle demande",
+    "sub": "Suivez votre abonnement par numéro de demande",
+    "endsLabel": "Se termine le {date}",
+    "kicker": "MES COMMANDES",
+    "searchPlaceholder": "Recherche par numéro",
+    "canceledToast": "Demande annulée",
+    "cancel": "Annuler la demande",
+    "title": "Mes demandes",
+    "sentLabel": "Envoyé le {date}",
+    "reasonLabel": "Raison : {raison}",
+    "footnote": "Une demande rejetée ne vous empêche pas de réessayer.",
+    "empty": "Aucune demande avec ce numéro.",
+    "reasonMismatch": "Le numéro de transaction ne correspond pas.",
+    "paidToast": "Nous avons reçu votre note. L'examen confirmera le transfert.",
+    "paidNoActivation": "J'ai payé mais il n'est pas actif"
   }
 };

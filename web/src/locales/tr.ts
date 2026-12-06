@@ -2463,5 +2463,27 @@ export const tr = {
     "sub": "Elle incelendi. Etkinleştirme, aktarım onaylandıktan sonra gerçekleşir.",
     "orderNoLabel": "Talep numaranız: saklayın, durumunuzu takip eder",
     "moreBody": "Etkinleştirildiğinde bir mesaj alacaksınız. Dilediğiniz zaman hesabınızdan \"İsteklerim\" bölümüne dönebilir ve bu numaradan durumu kontrol edebilirsiniz."
+  },
+  "orders": {
+    "status_review": "İnceleniyor",
+    "status_canceled": "İptal edildi",
+    "status_rejected": "Reddedilmiş",
+    "status_active": "Aktif",
+    "searchBtn": "Aramak",
+    "newOrder": "Yeni istek",
+    "kicker": "SİPARİŞLERİM",
+    "cancel": "İsteği iptal et",
+    "searchPlaceholder": "Numaraya göre ara",
+    "endsLabel": "{date} tarihinde bitiyor",
+    "canceledToast": "İstek iptal edildi",
+    "title": "isteklerim",
+    "reasonLabel": "Sebep: {reason}",
+    "sentLabel": "{date} gönderildi",
+    "paidNoActivation": "Ödeme yaptım ama aktif değil",
+    "reasonMismatch": "İşlem numarası eşleşmiyor.",
+    "sub": "Aboneliğinizi istek numarasına göre takip edin",
+    "paidToast": "Notunu aldık. İnceleme transferi onaylayacaktır.",
+    "empty": "Bu numarayla herhangi bir talep yok.",
+    "footnote": "Reddedilen bir istek sizi tekrar denemekten alıkoymaz."
   }
 };

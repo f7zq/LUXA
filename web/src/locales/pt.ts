@@ -2463,5 +2463,27 @@ export const pt = {
     "sub": "Revisado à mão. A ativação ocorre assim que a transferência é confirmada.",
     "openOrders": "Abra \"Meus pedidos\"",
     "title": "Seu pedido chegou"
+  },
+  "orders": {
+    "status_review": "Em revisão",
+    "status_canceled": "Cancelado",
+    "status_active": "Ativo",
+    "searchBtn": "Procurar",
+    "status_rejected": "Rejeitado",
+    "newOrder": "Nova solicitação",
+    "sub": "Rastreie sua assinatura por número de solicitação",
+    "paidNoActivation": "Paguei mas não está ativo",
+    "reasonMismatch": "O número da transação não corresponde.",
+    "sentLabel": "Enviado em {data}",
+    "cancel": "Cancelar solicitação",
+    "paidToast": "Recebemos sua nota. A revisão confirmará a transferência.",
+    "searchPlaceholder": "Pesquisar por número",
+    "endsLabel": "Termina em {data}",
+    "title": "Meus pedidos",
+    "reasonLabel": "Motivo: {motivo}",
+    "kicker": "MEUS PEDIDOS",
+    "canceledToast": "Solicitação cancelada",
+    "empty": "Nenhuma solicitação com esse número.",
+    "footnote": "Uma solicitação rejeitada não impede você de tentar novamente."
   }
 };

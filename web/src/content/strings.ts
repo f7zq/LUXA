@@ -2268,3 +2268,26 @@ export const subscriptionDone = {
   openOrders: 'افتح «طلباتي»',
   home: 'ارجع للرئيسية',
 };
+
+export const orders = {
+  title: 'طلباتي',
+  kicker: 'MY ORDERS',
+  sub: 'تابع حالة اشتراكك برقم الطلب',
+  searchBtn: 'ابحث',
+  searchPlaceholder: 'ابحث بالرقم',
+  status_review: 'قيد المراجعة',
+  status_active: 'مفعل',
+  status_rejected: 'مرفوض',
+  status_canceled: 'ملغي',
+  sentLabel: 'أرسل {date}',
+  endsLabel: 'ينتهي في {date}',
+  reasonLabel: 'سبب الرفض: {reason}',
+  reasonMismatch: 'رقم العملية مش مطابق.',
+  cancel: 'إلغاء الطلب',
+  paidNoActivation: 'دفعت ولم يتفعّل',
+  newOrder: 'طلب جديد',
+  canceledToast: 'تم إلغاء الطلب',
+  paidToast: 'وصلنا إبلاغك، والمراجعة هتتأكد من التحويل.',
+  empty: 'مفيش طلب بالرقم ده.',
+  footnote: 'الطلب المرفوض مش بيمنعك من إنك تجرب تاني.',
+};

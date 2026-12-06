@@ -2463,5 +2463,27 @@ export const ko = {
     "title": "귀하의 요청이 도착했습니다",
     "sub": "직접 검토했습니다. 전송이 확인되면 활성화가 이루어집니다.",
     "openOrders": "\"내 요청\"을 엽니다."
+  },
+  "orders": {
+    "status_canceled": "취소",
+    "status_active": "활동적인",
+    "searchBtn": "찾다",
+    "status_rejected": "거부됨",
+    "status_review": "검토중",
+    "searchPlaceholder": "번호로 검색",
+    "cancel": "요청 취소",
+    "newOrder": "새로운 요청",
+    "kicker": "내 주문",
+    "title": "내 요청",
+    "reasonLabel": "이유: {이유}",
+    "endsLabel": "{date}에 종료됩니다.",
+    "canceledToast": "요청이 취소되었습니다.",
+    "sentLabel": "{날짜}에 보냄",
+    "reasonMismatch": "거래번호가 일치하지 않습니다.",
+    "paidNoActivation": "결제했는데 활성 상태가 아닙니다.",
+    "sub": "요청 번호로 구독 추적",
+    "empty": "해당 번호에는 요청이 없습니다.",
+    "footnote": "요청이 거부되더라도 다시 시도할 수 있습니다.",
+    "paidToast": "당신의 메모를 받았습니다. 검토를 통해 이전이 확인됩니다."
   }
 };

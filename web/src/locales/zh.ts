@@ -2463,5 +2463,27 @@ export const zh = {
     "sub": "手工审核。确认转移后即会激活。",
     "moreBody": "激活后您将收到一条消息。您可以随时从您的帐户返回“我的请求”并使用该号码查看状态。",
     "openOrders": "打开“我的请求”"
+  },
+  "orders": {
+    "title": "我的要求",
+    "status_active": "积极的",
+    "status_review": "审核中",
+    "searchBtn": "搜索",
+    "status_canceled": "取消",
+    "cancel": "取消请求",
+    "newOrder": "新请求",
+    "canceledToast": "请求已取消",
+    "sub": "通过请求号跟踪您的订阅",
+    "footnote": "请求被拒绝并不会阻止您重试。",
+    "empty": "没有对该号码的请求。",
+    "paidNoActivation": "我已付款但未激活",
+    "reasonMismatch": "交易编号不匹配。",
+    "endsLabel": "于{日期}结束",
+    "sentLabel": "发送{日期}",
+    "searchPlaceholder": "按号码搜索",
+    "reasonLabel": "原因：{原因}",
+    "kicker": "我的订单",
+    "status_rejected": "被拒绝",
+    "paidToast": "我们收到了你的便条。审核将确认转移。"
   }
 };

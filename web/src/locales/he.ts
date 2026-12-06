@@ -2463,5 +2463,27 @@ export const he = {
     "statusValue": "בבדיקה",
     "title": "הבקשה שלך הגיעה",
     "moreBody": "תקבל הודעה כאשר הוא יופעל. אתה יכול לחזור אל \"הבקשות שלי\" מחשבונך בכל עת ולבדוק את הסטטוס עם מספר זה."
+  },
+  "orders": {
+    "status_active": "פָּעִיל",
+    "status_review": "בבדיקה",
+    "status_rejected": "נִדחֶה",
+    "status_canceled": "בּוּטלָה",
+    "searchBtn": "לְחַפֵּשׂ",
+    "title": "הבקשות שלי",
+    "endsLabel": "מסתיים בתאריך {date}",
+    "cancel": "בטל בקשה",
+    "canceledToast": "הבקשה בוטלה",
+    "searchPlaceholder": "חפש לפי מספר",
+    "newOrder": "בקשה חדשה",
+    "reasonLabel": "סיבה: {סיבה}",
+    "kicker": "ההזמנות שלי",
+    "sentLabel": "נשלח {תאריך}",
+    "footnote": "בקשה שנדחתה לא מונעת ממך לנסות שוב.",
+    "paidToast": "קיבלנו את ההערה שלך. הבדיקה תאשר את ההעברה.",
+    "empty": "אין בקשה עם המספר הזה.",
+    "paidNoActivation": "שילמתי אבל זה לא פעיל",
+    "sub": "עקוב אחר המנוי שלך לפי מספר בקשה",
+    "reasonMismatch": "מספר העסקה אינו תואם."
   }
 };

@@ -2463,5 +2463,27 @@ export const sv = {
     "title": "Din förfrågan kom",
     "moreTitle": "Behöver du mer?",
     "moreBody": "Du får ett meddelande när den är aktiverad. Du kan när som helst komma tillbaka till \"Mina förfrågningar\" från ditt konto och kontrollera status med detta nummer."
+  },
+  "orders": {
+    "searchBtn": "Söka",
+    "status_rejected": "Avvisad",
+    "status_review": "Under granskning",
+    "status_canceled": "Avbruten",
+    "status_active": "Aktiv",
+    "newOrder": "Ny begäran",
+    "cancel": "Avbryt begäran",
+    "canceledToast": "Begäran avbruten",
+    "sentLabel": "Skickat {datum}",
+    "kicker": "MINA BESTÄLLNINGAR",
+    "title": "Mina önskemål",
+    "endsLabel": "Slutar den {date}",
+    "searchPlaceholder": "Sök efter nummer",
+    "reasonLabel": "Anledning: {reason}",
+    "paidNoActivation": "Jag betalade men den är inte aktiv",
+    "empty": "Ingen begäran med det numret.",
+    "reasonMismatch": "Transaktionsnumret stämmer inte överens.",
+    "sub": "Spåra din prenumeration genom begäran nummer",
+    "paidToast": "Vi har din anteckning. Granskningen kommer att bekräfta överföringen.",
+    "footnote": "En avvisad begäran hindrar dig inte från att försöka igen."
   }
 };

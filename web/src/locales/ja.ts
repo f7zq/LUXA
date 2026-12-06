@@ -2463,5 +2463,27 @@ export const ja = {
     "sub": "手作業でレビューしました。転送が確認されるとアクティベーションが行われます。",
     "moreBody": "有効化するとメッセージが表示されます。いつでもアカウントから「私のリクエスト」に戻って、この番号でステータスを確認できます。",
     "orderNoLabel": "リクエスト番号: ステータスに応じて保持します。"
+  },
+  "orders": {
+    "searchBtn": "検索",
+    "status_review": "検討中",
+    "status_rejected": "拒否されました",
+    "status_canceled": "キャンセル",
+    "status_active": "アクティブ",
+    "newOrder": "新しいリクエスト",
+    "reasonMismatch": "取引番号が一致しません。",
+    "paidNoActivation": "支払いましたがアクティブではありません",
+    "sub": "リクエスト番号でサブスクリプションを追跡する",
+    "endsLabel": "{日付}に終了します",
+    "searchPlaceholder": "番号で検索",
+    "canceledToast": "リクエストがキャンセルされました",
+    "reasonLabel": "理由: {理由}",
+    "sentLabel": "{日付}を送信しました",
+    "cancel": "リクエストのキャンセル",
+    "paidToast": "あなたのメモを受け取りました。レビューにより転送が確定します。",
+    "title": "私の要望",
+    "kicker": "私の注文",
+    "footnote": "リクエストが拒否されても、再試行が妨げられることはありません。",
+    "empty": "その番号ではリクエストはありません。"
   }
 };

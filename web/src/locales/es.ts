@@ -2463,5 +2463,27 @@ export const es = {
     "moreBody": "Recibirás un mensaje cuando esté activado. Puedes volver a \"Mis solicitudes\" desde tu cuenta en cualquier momento y comprobar el estado con este número.",
     "note": "El equipo de la plataforma lo revisa: la activación se produce después de que se confirma la transferencia, normalmente en unas horas y como máximo en 24 horas.",
     "orderNoLabel": "Su número de solicitud: guárdelo, sigue su estado"
+  },
+  "orders": {
+    "status_review": "En revisión",
+    "searchBtn": "Buscar",
+    "status_canceled": "Cancelado",
+    "status_active": "Activo",
+    "status_rejected": "Rechazado",
+    "newOrder": "Nueva solicitud",
+    "searchPlaceholder": "Buscar por número",
+    "title": "Mis peticiones",
+    "sentLabel": "Enviado {fecha}",
+    "kicker": "MIS PEDIDOS",
+    "cancel": "Cancelar solicitud",
+    "reasonLabel": "Razón: {razón}",
+    "endsLabel": "Termina el {fecha}",
+    "reasonMismatch": "El número de transacción no coincide.",
+    "sub": "Realice un seguimiento de su suscripción por número de solicitud",
+    "paidNoActivation": "Pagué pero no está activo.",
+    "paidToast": "Recibimos tu nota. La revisión confirmará la transferencia.",
+    "canceledToast": "Solicitud cancelada",
+    "footnote": "Una solicitud rechazada no le impide volver a intentarlo.",
+    "empty": "No hay solicitud con ese número."
   }
 };

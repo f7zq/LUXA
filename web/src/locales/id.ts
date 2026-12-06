@@ -2463,5 +2463,27 @@ export const id = {
     "sub": "Ditinjau dengan tangan. Aktivasi dilakukan setelah transfer dikonfirmasi.",
     "note": "Tim platform meninjaunya: aktivasi terjadi setelah transfer dikonfirmasi, biasanya dalam beberapa jam dan paling lama dalam 24 jam.",
     "orderNoLabel": "Nomor permintaan Anda: simpan, ini mengikuti status Anda"
+  },
+  "orders": {
+    "status_rejected": "Ditolak",
+    "status_canceled": "Dibatalkan",
+    "searchBtn": "Mencari",
+    "status_active": "Aktif",
+    "status_review": "Sedang ditinjau",
+    "newOrder": "Permintaan baru",
+    "paidNoActivation": "Saya sudah membayar tetapi tidak aktif",
+    "sub": "Lacak langganan Anda berdasarkan nomor permintaan",
+    "reasonMismatch": "Nomor transaksi tidak cocok.",
+    "kicker": "PESANAN SAYA",
+    "endsLabel": "Berakhir pada tanggal {tanggal}",
+    "canceledToast": "Permintaan dibatalkan",
+    "paidToast": "Kami mendapat catatanmu. Peninjauan akan mengkonfirmasi transfer.",
+    "reasonLabel": "Alasan: {alasan}",
+    "searchPlaceholder": "Cari berdasarkan nomor",
+    "sentLabel": "Dikirim pada tanggal {tanggal}",
+    "title": "Permintaan saya",
+    "cancel": "Batalkan permintaan",
+    "footnote": "Permintaan yang ditolak tidak menghentikan Anda untuk mencoba lagi.",
+    "empty": "Tidak ada permintaan dengan nomor itu."
   }
 };

@@ -2463,5 +2463,27 @@ export const de = {
     "title": "Ihre Anfrage ist angekommen",
     "openOrders": "Öffnen Sie „Meine Anfragen“",
     "sub": "Von Hand überprüft. Die Freischaltung erfolgt, sobald die Übertragung bestätigt ist."
+  },
+  "orders": {
+    "kicker": "MEINE BESTELLUNGEN",
+    "searchBtn": "Suchen",
+    "status_active": "Aktiv",
+    "status_canceled": "Abgesagt",
+    "status_review": "Wird überprüft",
+    "status_rejected": "Abgelehnt",
+    "endsLabel": "Endet am {Datum}",
+    "reasonLabel": "Grund: {Grund}",
+    "searchPlaceholder": "Suche nach Nummer",
+    "footnote": "Eine abgelehnte Anfrage hindert Sie nicht daran, es erneut zu versuchen.",
+    "paidNoActivation": "Ich habe bezahlt, aber es ist nicht aktiv",
+    "reasonMismatch": "Die Transaktionsnummer stimmt nicht überein.",
+    "sub": "Verfolgen Sie Ihr Abonnement anhand der Anforderungsnummer",
+    "empty": "Keine Anfrage mit dieser Nummer.",
+    "canceledToast": "Anfrage abgebrochen",
+    "sentLabel": "Gesendet am {Datum}",
+    "title": "Meine Wünsche",
+    "cancel": "Anfrage abbrechen",
+    "newOrder": "Neue Anfrage",
+    "paidToast": "Wir haben Ihre Nachricht erhalten. Die Überprüfung bestätigt die Übertragung."
   }
 };

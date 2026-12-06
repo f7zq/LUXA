@@ -2463,5 +2463,27 @@ export const pl = {
     "moreBody": "Otrzymasz wiadomość, gdy zostanie aktywowana. W każdej chwili możesz wrócić do „Moich wniosków” ze swojego konta i sprawdzić status za pomocą tego numeru.",
     "sub": "Recenzowany ręcznie. Aktywacja następuje po potwierdzeniu przelewu.",
     "orderNoLabel": "Numer Twojego żądania: zachowaj go, będzie on zależny od Twojego statusu"
+  },
+  "orders": {
+    "status_rejected": "Odrzucony",
+    "searchBtn": "Szukaj",
+    "status_canceled": "Odwołany",
+    "status_active": "Aktywny",
+    "status_review": "W trakcie przeglądu",
+    "title": "Moje prośby",
+    "canceledToast": "Żądanie anulowane",
+    "endsLabel": "Kończy się {data}",
+    "searchPlaceholder": "Szukaj według numeru",
+    "newOrder": "Nowa prośba",
+    "sentLabel": "Wysłano {data}",
+    "kicker": "MOJE ZAMÓWIENIA",
+    "reasonLabel": "Powód: {powód}",
+    "cancel": "Anuluj żądanie",
+    "paidNoActivation": "Zapłaciłem, ale jest nieaktywne",
+    "sub": "Śledź swoją subskrypcję według numeru żądania",
+    "reasonMismatch": "Numer transakcji nie jest zgodny.",
+    "footnote": "Odrzucona prośba nie powstrzymuje Cię przed ponowną próbą.",
+    "paidToast": "Mamy twoją notatkę. Recenzja potwierdzi transfer.",
+    "empty": "Nie ma prośby o ten numer."
   }
 };

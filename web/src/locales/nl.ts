@@ -2463,5 +2463,27 @@ export const nl = {
     "moreTitle": "Meer nodig?",
     "sub": "Met de hand beoordeeld. Activering volgt zodra de overdracht is bevestigd.",
     "openOrders": "Open \"Mijn aanvragen\""
+  },
+  "orders": {
+    "status_rejected": "Afgewezen",
+    "searchBtn": "Zoekopdracht",
+    "status_active": "Actief",
+    "status_canceled": "Geannuleerd",
+    "status_review": "Wordt beoordeeld",
+    "sub": "Volg uw abonnement op aanvraagnummer",
+    "reasonMismatch": "Het transactienummer komt niet overeen.",
+    "paidNoActivation": "Ik heb betaald, maar het is niet actief",
+    "reasonLabel": "Reden: {reden}",
+    "title": "Mijn verzoeken",
+    "canceledToast": "Verzoek geannuleerd",
+    "sentLabel": "Verzonden op {datum}",
+    "searchPlaceholder": "Zoek op nummer",
+    "endsLabel": "Eindigt op {date}",
+    "newOrder": "Nieuw verzoek",
+    "kicker": "MIJN BESTELLINGEN",
+    "cancel": "Aanvraag annuleren",
+    "footnote": "Een afgewezen verzoek weerhoudt u er niet van om het opnieuw te proberen.",
+    "empty": "Geen verzoek met dat nummer.",
+    "paidToast": "We hebben je briefje gekregen. De beoordeling bevestigt de overdracht."
   }
 };

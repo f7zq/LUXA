@@ -2463,5 +2463,27 @@ export const it = {
     "orderNoLabel": "Il tuo numero di richiesta: conservalo, segue il tuo stato",
     "sub": "Revisionato a mano. L'attivazione avviene una volta confermato il trasferimento.",
     "moreBody": "Riceverai un messaggio quando sarà attivato. Puoi tornare a \"Le mie richieste\" dal tuo account in qualsiasi momento e verificare lo stato con questo numero."
+  },
+  "orders": {
+    "status_rejected": "Respinto",
+    "status_active": "Attivo",
+    "status_canceled": "Annullato",
+    "searchBtn": "Ricerca",
+    "status_review": "In corso di revisione",
+    "sentLabel": "Inviato il {data}",
+    "cancel": "Annulla richiesta",
+    "reasonLabel": "Motivo: {motivo}",
+    "title": "Le mie richieste",
+    "searchPlaceholder": "Cerca per numero",
+    "endsLabel": "Termina il {data}",
+    "canceledToast": "Richiesta annullata",
+    "newOrder": "Nuova richiesta",
+    "kicker": "I MIEI ORDINI",
+    "paidNoActivation": "Ho pagato ma non è attivo",
+    "reasonMismatch": "Il numero di transazione non corrisponde.",
+    "empty": "Nessuna richiesta con quel numero.",
+    "sub": "Tieni traccia del tuo abbonamento in base al numero di richiesta",
+    "footnote": "Una richiesta respinta non ti impedisce di riprovare.",
+    "paidToast": "Abbiamo ricevuto la tua nota. La revisione confermerà il trasferimento."
   }
 };
