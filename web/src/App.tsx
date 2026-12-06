@@ -32,6 +32,7 @@ import { SubscriptionDone } from './screens/SubscriptionDone';
 import { Orders } from './screens/Orders';
 import { Welcome } from './screens/Welcome';
 import { Search } from './screens/Search';
+import { CommunityHub } from './screens/CommunityHub';
 import { Messages, Thread } from './screens/Messages';
 import { Communities } from './screens/Communities';
 import { Games } from './screens/Games';
@@ -80,6 +81,7 @@ const BUILT: Record<string, ComponentType> = {
   '/orders': Orders,
   '/welcome': Welcome,
   '/search': Search,
+  '/community/hub': CommunityHub,
   '/profile': Profile,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,

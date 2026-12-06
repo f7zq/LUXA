@@ -1,0 +1,206 @@
+import { useRef, useState } from 'react';
+import { Shell } from '../ui/Shell';
+import { Icon, type IconName } from '../ui/icons';
+import { useI18n } from '../i18n';
+
+/* 24 — /community/hub. سؤال اليوم، النقاش الأسبوعي، النوادي، وصندوق الاقتراحات،
+   والشرائح فوق بتوديك للقسم بتاعها وبتفضل معلّمة عليه. */
+
+type Tab = 'daily' | 'discuss' | 'clubs' | 'ideas' | 'stories';
+
+const TABS: Tab[] = ['daily', 'discuss', 'clubs', 'ideas', 'stories'];
+type CK = keyof typeof import('../content/strings.en').en.communityHub;
+
+const CLUBS: { name: string; sub: string; icon: IconName }[] = [
+  { name: 'club1', sub: 'club1sub', icon: 'book' },
+  { name: 'club2', sub: 'club2sub', icon: 'headphones' },
+  { name: 'club3', sub: 'club3sub', icon: 'pencil' },
+];
+
+export function CommunityHub() {
+  const { t } = useI18n();
+  const d = t.communityHub;
+  const [tab, setTab] = useState<Tab>('daily');
+  const [picked, setPicked] = useState<number | null>(null);
+  const [joined, setJoined] = useState<Record<string, boolean>>({});
+  const [idea, setIdea] = useState('');
+  const [sent, setSent] = useState(false);
+  const refs: Record<Tab, React.RefObject<HTMLDivElement | null>> = {
+    daily: useRef<HTMLDivElement>(null),
+    discuss: useRef<HTMLDivElement>(null),
+    clubs: useRef<HTMLDivElement>(null),
+    ideas: useRef<HTMLDivElement>(null),
+    stories: useRef<HTMLDivElement>(null),
+  };
+
+  const go = (k: Tab) => {
+    setTab(k);
+    refs[k].current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const options = [d.opt1, d.opt2, d.opt3, d.opt4];
+
+  return (
+    <Shell path="/community/hub">
+      <div className="flex flex-col gap-3">
+        <header className="flex flex-col gap-1">
+          <div className="flex flex-col items-end gap-1 md:flex-row-reverse md:items-baseline md:justify-between">
+            <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
+          </div>
+          <span className="text-end text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
+        </header>
+
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          {TABS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              data-tab={k}
+              onClick={() => go(k)}
+              className={
+                'min-h-8 rounded-full border px-3 text-[10px] font-semibold ' +
+                (tab === k ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
+              }
+            >
+              {d[('tab_' + k) as CK]}
+            </button>
+          ))}
+        </div>
+
+        <div ref={refs.daily}>
+          <section className="card flex flex-col gap-2.5 p-3.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="m-0 text-[12.5px] font-bold text-ink">{d.dailyTitle}</h2>
+              <span className="text-[9.5px] text-ink3">{d.dailyLabel}</span>
+            </div>
+            <p className="m-0 text-end text-[11.5px] font-bold text-ink">{d.dailyQ}</p>
+            <div className="flex flex-col gap-1.5">
+              {options.map((o, i) => {
+                const on = picked === i;
+                return (
+                  <button
+                    key={o}
+                    type="button"
+                    data-opt={i}
+                    onClick={() => setPicked(i)}
+                    className={
+                      'flex min-h-9 items-center gap-2 rounded-[8px] border px-3 text-start text-[10.5px] ' +
+                      (on ? 'border-gold/50 bg-gold/10 text-ink' : 'border-line bg-surface2 text-ink2')
+                    }
+                  >
+                    <span className={'flex-none text-[10px] font-bold ' + (on ? 'text-goldBright' : 'text-ink3')}>
+                      {i + 1}
+                    </span>
+                    <span className="flex-1">{o}</span>
+                    {on ? (
+                      <span className="flex-none text-goldBright">
+                        <Icon name="check" size={11} />
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="text-end text-[9.5px] text-ink3">{picked === null ? d.hint : d.chosen}</span>
+          </section>
+        </div>
+
+        <div ref={refs.discuss} className="grid gap-3 md:grid-cols-2">
+          <section className="card flex flex-col gap-2 p-3.5">
+            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.discussTitle}</h2>
+            <span className="text-end text-[10px] leading-[1.7] text-ink3">{d.discussLine}</span>
+            <div className="flex items-center justify-end gap-1.5">
+              <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2">{d.day}</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2">{d.time}</span>
+            </div>
+          </section>
+          <section className="card flex flex-col gap-2 p-3.5">
+            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.memberTitle}</h2>
+            <span className="text-end text-[10px] leading-[1.7] text-ink3">{d.memberLine}</span>
+            <div className="flex items-center justify-end">
+              <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3">{d.memberChip}</span>
+            </div>
+          </section>
+        </div>
+
+        <div ref={refs.clubs}>
+          <section className="card flex flex-col p-0">
+            <h2 className="m-0 border-b border-line px-3.5 py-2.5 text-end text-[12.5px] font-bold text-ink">{d.clubsTitle}</h2>
+            {CLUBS.map((c, i) => {
+              const on = !!joined[c.name];
+              return (
+                <div
+                  key={c.name}
+                  className={'flex items-center gap-2.5 px-3.5 py-2.5 ' + (i ? 'border-t border-line' : '')}
+                >
+                  <span className="flex-none text-ink3">
+                    <Icon name="arrowUpRight" size={12} />
+                  </span>
+                  <button
+                    type="button"
+                    data-club={c.name}
+                    onClick={() => setJoined((p) => ({ ...p, [c.name]: !p[c.name] }))}
+                    className={
+                      'min-h-7 flex-none rounded-full border px-2.5 text-[9.5px] font-semibold ' +
+                      (on ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                    }
+                  >
+                    {on ? d.joined : d.join}
+                  </button>
+                  <div className="min-w-0 flex-1 text-end">
+                    <b className="block text-[11.5px] font-bold text-ink">{d[c.name as CK]}</b>
+                    <span className="mt-0.5 block text-[9.5px] text-ink3">{d[c.sub as CK]}</span>
+                  </div>
+                  <span className="flex-none text-ink3">
+                    <Icon name={c.icon} size={13} />
+                  </span>
+                </div>
+              );
+            })}
+          </section>
+        </div>
+
+        <div ref={refs.ideas}>
+          <section className="card flex flex-col gap-2 p-3.5">
+            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.ideasTitle}</h2>
+            <span className="text-end text-[10px] text-ink3">{d.ideasSub}</span>
+            <form
+              className="flex items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!idea.trim()) return;
+                setIdea('');
+                setSent(true);
+              }}
+            >
+              <button
+                type="submit"
+                className="min-h-9 flex-none rounded-[8px] bg-goldgrad px-3.5 text-[10.5px] font-bold text-goldInk"
+              >
+                {d.send}
+              </button>
+              <input
+                value={idea}
+                onChange={(e) => {
+                  setIdea(e.target.value);
+                  setSent(false);
+                }}
+                placeholder={d.ideasPlaceholder}
+                className="h-9 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] text-ink outline-none placeholder:text-ink3/70"
+              />
+            </form>
+            {sent ? <span className="text-end text-[9.5px] text-goldBright">{d.thanks}</span> : null}
+          </section>
+        </div>
+
+        <div ref={refs.stories}>
+          <section className="card flex flex-col gap-1 p-3.5">
+            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.storiesTitle}</h2>
+            <span className="text-end text-[10px] text-ink3">{d.storiesEmpty}</span>
+          </section>
+        </div>
+      </div>
+    </Shell>
+  );
+}
