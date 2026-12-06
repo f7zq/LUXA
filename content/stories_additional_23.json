@@ -2687,7 +2687,7 @@
       "level": "A1",
       "unit": "Story",
       "path_order": 927.5,
-      "requires": "st-a1-07",
+      "requires": "st-a1-04",
       "mandatory": true
     },
     {
@@ -2711,7 +2711,7 @@
       "level": "A2",
       "unit": "Story",
       "path_order": 821.5,
-      "requires": "st-a2-02",
+      "requires": "st-a2-05",
       "mandatory": true
     },
     {
