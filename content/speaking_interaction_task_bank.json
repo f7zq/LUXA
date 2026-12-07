@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft",
+  "language": "en-US",
+  "notes": [
+    "All prompts are original draft instructional content pending editorial review.",
+    "No audio recordings, live voice transport, speech recognition, or automated scoring are included.",
+    "Facilitator/partner role text is a simulation script, not a connected conversational agent."
+  ],
+  "tasks": [
+    {
+      "id": "sp-foundation-01",
+      "level": "Foundation",
+      "title": "Meet a classmate",
+      "scenario": "You meet someone before a beginner class.",
+      "learner_role": "A new learner",
+      "partner_role": "A classmate",
+      "communicative_goal": "Greet the classmate and exchange names.",
+      "opening_prompt": "Your classmate says: Hello! What's your name?",
+      "follow_up_prompts": [
+        "Ask the classmate's name.",
+        "Say goodbye politely."
+      ],
+      "success_criteria": [
+        "Uses a suitable greeting.",
+        "Shares a name and responds to a question."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-foundation-02",
+      "level": "Foundation",
+      "title": "Ask for classroom help",
+      "scenario": "You cannot find the correct page in your workbook.",
+      "learner_role": "A learner",
+      "partner_role": "A helpful classmate",
+      "communicative_goal": "Ask for simple help and thank the person.",
+      "opening_prompt": "Your classmate asks: Are you ready? You need help finding page five.",
+      "follow_up_prompts": [
+        "Ask the person to repeat slowly.",
+        "Thank them for helping."
+      ],
+      "success_criteria": [
+        "Uses a simple help request.",
+        "Shows understanding with a short response."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-foundation-03",
+      "level": "Foundation",
+      "title": "Choose a snack",
+      "scenario": "You are buying a snack at a school kiosk.",
+      "learner_role": "A customer",
+      "partner_role": "A kiosk worker",
+      "communicative_goal": "Ask for one item and understand its price.",
+      "opening_prompt": "The worker says: Hi! What would you like?",
+      "follow_up_prompts": [
+        "Answer a simple question about size.",
+        "Say thank you and goodbye."
+      ],
+      "success_criteria": [
+        "Names the desired item.",
+        "Uses a polite request."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-a1-01",
+      "level": "A1",
+      "title": "Make a simple plan",
+      "scenario": "You and a friend want to meet after class.",
+      "learner_role": "A friend",
+      "partner_role": "Another friend",
+      "communicative_goal": "Agree on a place and time.",
+      "opening_prompt": "Your friend asks: Are you free this afternoon?",
+      "follow_up_prompts": [
+        "Suggest a time.",
+        "Confirm the meeting place."
+      ],
+      "success_criteria": [
+        "Makes a clear suggestion.",
+        "Confirms key details."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-a1-02",
+      "level": "A1",
+      "title": "Ask for directions",
+      "scenario": "You are looking for the town library.",
+      "learner_role": "A visitor",
+      "partner_role": "A local resident",
+      "communicative_goal": "Ask where the library is and check the route.",
+      "opening_prompt": "You are on the main street. Ask how to get to the library.",
+      "follow_up_prompts": [
+        "Check whether it is near the bus stop.",
+        "Thank the resident."
+      ],
+      "success_criteria": [
+        "Asks a clear where/how question.",
+        "Confirms one direction detail."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-a1-03",
+      "level": "A1",
+      "title": "Order a drink",
+      "scenario": "You are at a small café.",
+      "learner_role": "A customer",
+      "partner_role": "A server",
+      "communicative_goal": "Order a drink and respond to a simple choice question.",
+      "opening_prompt": "The server says: What can I get for you?",
+      "follow_up_prompts": [
+        "Choose a size.",
+        "Ask how much it costs."
+      ],
+      "success_criteria": [
+        "Makes a clear order.",
+        "Responds appropriately to a follow-up."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-a2-01",
+      "level": "A2",
+      "title": "Solve a booking problem",
+      "scenario": "Your appointment time is written incorrectly.",
+      "learner_role": "A customer",
+      "partner_role": "A reception worker",
+      "communicative_goal": "Explain the problem and agree on a new time.",
+      "opening_prompt": "The receptionist says: How can I help you today?",
+      "follow_up_prompts": [
+        "Explain the time you originally requested.",
+        "Respond to two alternative times."
+      ],
+      "success_criteria": [
+        "Explains the issue in sequence.",
+        "Negotiates and confirms a solution."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-a2-02",
+      "level": "A2",
+      "title": "Recommend a weekend activity",
+      "scenario": "A visiting friend asks what to do in your town.",
+      "learner_role": "A local friend",
+      "partner_role": "A visitor",
+      "communicative_goal": "Recommend an activity and explain why.",
+      "opening_prompt": "Your friend asks: What should we do this weekend?",
+      "follow_up_prompts": [
+        "Ask what the visitor enjoys.",
+        "Suggest a second option if needed."
+      ],
+      "success_criteria": [
+        "Gives a relevant recommendation.",
+        "Explains a reason and checks preferences."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-a2-03",
+      "level": "A2",
+      "title": "Return an item",
+      "scenario": "You bought a shirt in the wrong size.",
+      "learner_role": "A customer",
+      "partner_role": "A shop assistant",
+      "communicative_goal": "Explain the issue and request an exchange.",
+      "opening_prompt": "The assistant says: Is everything okay with your purchase?",
+      "follow_up_prompts": [
+        "Answer a question about the receipt.",
+        "Choose an exchange or refund."
+      ],
+      "success_criteria": [
+        "Describes the problem clearly.",
+        "Makes a polite request and responds to options."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-b1-01",
+      "level": "B1",
+      "title": "Discuss a project delay",
+      "scenario": "A team task may miss its deadline.",
+      "learner_role": "A team member",
+      "partner_role": "A project colleague",
+      "communicative_goal": "Explain the delay and negotiate a practical plan.",
+      "opening_prompt": "Your colleague asks: Are we still on track for Friday?",
+      "follow_up_prompts": [
+        "Explain the main cause and impact.",
+        "Suggest a revised plan and invite feedback."
+      ],
+      "success_criteria": [
+        "Explains causes and consequences.",
+        "Negotiates a realistic next step."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-b1-02",
+      "level": "B1",
+      "title": "Handle a travel disruption",
+      "scenario": "Your train has been cancelled and you need another route.",
+      "learner_role": "A traveler",
+      "partner_role": "A station employee",
+      "communicative_goal": "Explain your needs and compare alternatives.",
+      "opening_prompt": "The employee says: What is your destination?",
+      "follow_up_prompts": [
+        "Ask about the next available service.",
+        "Clarify a transfer or arrival time."
+      ],
+      "success_criteria": [
+        "Communicates constraints clearly.",
+        "Compares options and confirms details."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-b1-03",
+      "level": "B1",
+      "title": "Give constructive feedback",
+      "scenario": "A colleague asks for feedback on a presentation.",
+      "learner_role": "A colleague",
+      "partner_role": "A teammate",
+      "communicative_goal": "Balance positive feedback with specific improvement advice.",
+      "opening_prompt": "Your colleague asks: What did you think of my presentation?",
+      "follow_up_prompts": [
+        "Explain one strength with an example.",
+        "Suggest one improvement and its benefit."
+      ],
+      "success_criteria": [
+        "Supports opinions with examples.",
+        "Uses tactful, constructive language."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-b2-01",
+      "level": "B2",
+      "title": "Resolve competing priorities",
+      "scenario": "Two urgent tasks compete for limited team time.",
+      "learner_role": "A project lead",
+      "partner_role": "A stakeholder",
+      "communicative_goal": "Clarify priorities and reach an evidence-based agreement.",
+      "opening_prompt": "The stakeholder says: Both tasks are critical. How will you handle them?",
+      "follow_up_prompts": [
+        "Ask questions about impact and deadlines.",
+        "Present trade-offs and negotiate ownership."
+      ],
+      "success_criteria": [
+        "Explores assumptions and constraints.",
+        "Builds a justified, workable agreement."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-b2-02",
+      "level": "B2",
+      "title": "Challenge a proposal diplomatically",
+      "scenario": "A group is considering a proposal with an overlooked risk.",
+      "learner_role": "A discussion participant",
+      "partner_role": "A proposal owner",
+      "communicative_goal": "Challenge the proposal respectfully and offer an alternative.",
+      "opening_prompt": "The proposal owner asks: Does anyone see a concern with this plan?",
+      "follow_up_prompts": [
+        "Acknowledge the proposal's strengths.",
+        "Explain a risk and defend an alternative."
+      ],
+      "success_criteria": [
+        "Disagrees diplomatically and precisely.",
+        "Supports an alternative with reasoning."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    },
+    {
+      "id": "sp-b2-03",
+      "level": "B2",
+      "title": "Lead a problem-solving discussion",
+      "scenario": "A team needs to decide how to respond to customer complaints.",
+      "learner_role": "A meeting facilitator",
+      "partner_role": "A team member",
+      "communicative_goal": "Guide a discussion toward a decision and clear actions.",
+      "opening_prompt": "Open the meeting by framing the problem and inviting views.",
+      "follow_up_prompts": [
+        "Summarize contrasting viewpoints.",
+        "Confirm a decision, owners, and review point."
+      ],
+      "success_criteria": [
+        "Facilitates balanced participation.",
+        "Synthesizes views into actionable decisions."
+      ],
+      "coach_hints": [
+        "Listen to the whole question before responding.",
+        "If you need time, use a short clarification or thinking phrase."
+      ],
+      "status": "draft",
+      "audio_asset_status": "missing",
+      "live_voice_enabled": false
+    }
+  ]
+}
