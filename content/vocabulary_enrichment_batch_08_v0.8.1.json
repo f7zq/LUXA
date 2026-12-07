@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Eighth controlled batch enriching the next 20 uncovered vocabulary sense IDs in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "appropriate",
+      "word": "appropriate",
+      "level": "B2",
+      "source_definition": "Right or suitable for a particular situation or person.",
+      "collocations": [
+        {
+          "en": "appropriate behavior",
+          "ar": "سلوك مناسب"
+        },
+        {
+          "en": "appropriate for children",
+          "ar": "مناسب للأطفال"
+        }
+      ],
+      "additional_example": {
+        "en": "Please wear appropriate clothing for the weather.",
+        "ar": "يُرجى ارتداء ملابس مناسبة للطقس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If something is appropriate, it is…",
+        "answer": "suitable for the situation",
+        "options": [
+          "too expensive",
+          "suitable for the situation",
+          "very old",
+          "difficult to carry"
+        ],
+        "explanation_en": "“Appropriate” means suitable or right for a particular situation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "approval",
+      "word": "approval",
+      "level": "B2",
+      "source_definition": "Official permission to do something, or the feeling that someone or something is good.",
+      "collocations": [
+        {
+          "en": "official approval",
+          "ar": "موافقة رسمية"
+        },
+        {
+          "en": "get approval",
+          "ar": "يحصل على موافقة"
+        }
+      ],
+      "additional_example": {
+        "en": "The project cannot begin without the manager's approval.",
+        "ar": "لا يمكن أن يبدأ المشروع دون موافقة المدير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “approval” mean here?",
+        "answer": "permission or agreement",
+        "options": [
+          "permission or agreement",
+          "a warning",
+          "a delay",
+          "a complaint"
+        ],
+        "explanation_en": "“Approval” is the noun for permission or a positive judgment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "approve",
+      "word": "approve",
+      "level": "B2",
+      "source_definition": "To officially agree to a plan or request, or to think something is good.",
+      "collocations": [
+        {
+          "en": "approve a request",
+          "ar": "يوافق على طلب"
+        },
+        {
+          "en": "approve of an idea",
+          "ar": "يستحسن فكرة"
+        }
+      ],
+      "additional_example": {
+        "en": "The committee will approve the final plan tomorrow.",
+        "ar": "ستوافق اللجنة على الخطة النهائية غدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct phrase.",
+        "answer": "approve a request",
+        "options": [
+          "approve to a request",
+          "approve a request",
+          "approve for request",
+          "approve with request"
+        ],
+        "explanation_en": "Use “approve a request” for official agreement; “approve of” means think well of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "approximately",
+      "word": "approximately",
+      "level": "B1",
+      "source_definition": "Close to a particular number, time, or amount, but not exact.",
+      "collocations": [
+        {
+          "en": "approximately ten minutes",
+          "ar": "حوالي عشر دقائق"
+        },
+        {
+          "en": "approximately the same",
+          "ar": "متشابه تقريبًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The trip takes approximately two hours by train.",
+        "ar": "تستغرق الرحلة حوالي ساعتين بالقطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a journey takes approximately two hours, it takes…",
+        "answer": "about two hours",
+        "options": [
+          "exactly two hours",
+          "about two hours",
+          "less than one minute",
+          "at least two days"
+        ],
+        "explanation_en": "“Approximately” means about or nearly, not exactly."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "april",
+      "word": "April",
+      "level": "A1",
+      "source_definition": "The fourth month of the year, between March and May.",
+      "collocations": [
+        {
+          "en": "in April",
+          "ar": "في أبريل"
+        },
+        {
+          "en": "April weather",
+          "ar": "طقس أبريل"
+        }
+      ],
+      "additional_example": {
+        "en": "Our school year ends in April.",
+        "ar": "تنتهي سنتنا الدراسية في أبريل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which month comes after March?",
+        "answer": "April",
+        "options": [
+          "February",
+          "April",
+          "June",
+          "December"
+        ],
+        "explanation_en": "April is the fourth month of the year."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "architect",
+      "word": "architect",
+      "level": "A2",
+      "source_definition": "A person whose job is to design buildings and plan how they will be built.",
+      "collocations": [
+        {
+          "en": "building architect",
+          "ar": "مهندس معماري"
+        },
+        {
+          "en": "architectural design",
+          "ar": "تصميم معماري"
+        }
+      ],
+      "additional_example": {
+        "en": "The architect showed us a drawing of the new library.",
+        "ar": "أرانا المهندس المعماري رسمًا للمكتبة الجديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does an architect design?",
+        "answer": "buildings",
+        "options": [
+          "computer games only",
+          "buildings",
+          "clothing",
+          "food menus"
+        ],
+        "explanation_en": "An architect plans and designs buildings."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "architecture",
+      "word": "architecture",
+      "level": "A2",
+      "source_definition": "The art and study of designing buildings, or the style of a building.",
+      "collocations": [
+        {
+          "en": "modern architecture",
+          "ar": "العمارة الحديثة"
+        },
+        {
+          "en": "architecture firm",
+          "ar": "شركة هندسة معمارية"
+        }
+      ],
+      "additional_example": {
+        "en": "The city is famous for its modern architecture.",
+        "ar": "تشتهر المدينة بعمارتها الحديثة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does architecture mainly involve?",
+        "answer": "designing buildings",
+        "options": [
+          "designing buildings",
+          "growing crops",
+          "writing songs",
+          "repairing roads"
+        ],
+        "explanation_en": "Architecture is the art and practice of designing buildings."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "area",
+      "word": "area",
+      "level": "A1",
+      "source_definition": "A part of a place, town, or country, the size of a flat surface, or a subject of study.",
+      "collocations": [
+        {
+          "en": "residential area",
+          "ar": "منطقة سكنية"
+        },
+        {
+          "en": "research area",
+          "ar": "مجال بحث"
+        }
+      ],
+      "additional_example": {
+        "en": "This area of the city has many small cafés.",
+        "ar": "تضم هذه المنطقة من المدينة العديد من المقاهي الصغيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “a quiet area of town,” what does “area” mean?",
+        "answer": "part of a place",
+        "options": [
+          "part of a place",
+          "a person",
+          "a time of day",
+          "a type of food"
+        ],
+        "explanation_en": "“Area” can mean a part of a place, a surface size, or a subject field."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "argue",
+      "word": "argue",
+      "level": "A2",
+      "source_definition": "To speak angrily with someone because you disagree, or to give reasons to support an idea.",
+      "collocations": [
+        {
+          "en": "argue about money",
+          "ar": "يتجادل بشأن المال"
+        },
+        {
+          "en": "argue that something is true",
+          "ar": "يجادل بأن شيئًا ما صحيح"
+        }
+      ],
+      "additional_example": {
+        "en": "They often argue about how to spend their free time.",
+        "ar": "غالبًا ما يتجادلون حول كيفية قضاء وقت فراغهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “argue” to mean disagree angrily?",
+        "answer": "They argue about household chores.",
+        "options": [
+          "They argue about household chores.",
+          "They arrange the books.",
+          "They agree on the date.",
+          "They arrive before noon."
+        ],
+        "explanation_en": "“Argue” can mean have a disagreement or give reasons for a position."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "argument",
+      "word": "argument",
+      "level": "A2",
+      "source_definition": "An angry disagreement between people, or a set of reasons supporting an opinion.",
+      "collocations": [
+        {
+          "en": "have an argument",
+          "ar": "يدخل في جدال"
+        },
+        {
+          "en": "strong argument",
+          "ar": "حجة قوية"
+        }
+      ],
+      "additional_example": {
+        "en": "We had an argument about which movie to watch.",
+        "ar": "دخلنا في جدال حول الفيلم الذي سنشاهده."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “a strong argument for change,” what does “argument” mean?",
+        "answer": "reasons supporting an idea",
+        "options": [
+          "a physical object",
+          "reasons supporting an idea",
+          "a travel plan",
+          "a type of building"
+        ],
+        "explanation_en": "“Argument” can mean a disagreement or a set of reasons supporting an opinion."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "arise",
+      "word": "arise",
+      "level": "B2",
+      "source_definition": "To happen or start to exist, especially a problem, question, or opportunity.",
+      "collocations": [
+        {
+          "en": "problems arise",
+          "ar": "تنشأ مشكلات"
+        },
+        {
+          "en": "questions arise",
+          "ar": "تُطرح أسئلة / تنشأ أسئلة"
+        }
+      ],
+      "additional_example": {
+        "en": "If any problems arise, please contact the support team.",
+        "ar": "إذا ظهرت أي مشكلات، يُرجى التواصل مع فريق الدعم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “arise” mean in “problems may arise”?",
+        "answer": "happen or begin to exist",
+        "options": [
+          "disappear forever",
+          "happen or begin to exist",
+          "be solved immediately",
+          "be copied"
+        ],
+        "explanation_en": "“Arise” is a formal verb meaning happen or come into existence."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "arm",
+      "word": "arm",
+      "level": "A1",
+      "source_definition": "One of the two long parts of your body between your shoulders and hands.",
+      "collocations": [
+        {
+          "en": "left arm",
+          "ar": "الذراع اليسرى"
+        },
+        {
+          "en": "arm in arm",
+          "ar": "ذراعًا بذراع"
+        }
+      ],
+      "additional_example": {
+        "en": "He carried the box under his right arm.",
+        "ar": "حمل الصندوق تحت ذراعه اليمنى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which body part is the arm?",
+        "answer": "the part between the shoulder and hand",
+        "options": [
+          "the part between the shoulder and hand",
+          "the part between the knee and foot",
+          "the front of the neck",
+          "the middle of the back"
+        ],
+        "explanation_en": "The arm extends from the shoulder to the hand."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "armed",
+      "word": "armed",
+      "level": "B2",
+      "source_definition": "Carrying a weapon, such as a gun.",
+      "collocations": [
+        {
+          "en": "armed forces",
+          "ar": "القوات المسلحة"
+        },
+        {
+          "en": "armed security guard",
+          "ar": "حارس أمن مسلح"
+        }
+      ],
+      "additional_example": {
+        "en": "The report said that the area was guarded by armed security personnel.",
+        "ar": "ذكر التقرير أن المنطقة كانت تحرسها عناصر أمن مسلحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a person is armed, the person is…",
+        "answer": "carrying a weapon",
+        "options": [
+          "carrying a weapon",
+          "wearing a uniform only",
+          "driving a vehicle",
+          "working in a hospital"
+        ],
+        "explanation_en": "“Armed” means carrying a weapon; the word does not specify a particular type."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "arms",
+      "word": "arms",
+      "level": "B2",
+      "source_definition": "Weapons used in fighting or war, such as guns and missiles.",
+      "collocations": [
+        {
+          "en": "arms control",
+          "ar": "الحد من التسلح"
+        },
+        {
+          "en": "lay down arms",
+          "ar": "يلقي السلاح"
+        }
+      ],
+      "additional_example": {
+        "en": "The international agreement focused on reducing the spread of arms.",
+        "ar": "ركز الاتفاق الدولي على الحد من انتشار الأسلحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “arms” mean in “arms control”?",
+        "answer": "weapons",
+        "options": [
+          "human limbs",
+          "weapons",
+          "tools for gardening",
+          "sports equipment"
+        ],
+        "explanation_en": "In this context, “arms” is a formal word for weapons."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "army",
+      "word": "army",
+      "level": "A2",
+      "source_definition": "A large organized group of soldiers trained to fight on land.",
+      "collocations": [
+        {
+          "en": "join the army",
+          "ar": "ينضم إلى الجيش"
+        },
+        {
+          "en": "army base",
+          "ar": "قاعدة عسكرية"
+        }
+      ],
+      "additional_example": {
+        "en": "Her grandfather served in the army for many years.",
+        "ar": "خدم جدها في الجيش لسنوات عديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an army?",
+        "answer": "an organized group of soldiers",
+        "options": [
+          "an organized group of soldiers",
+          "a group of doctors",
+          "a school department",
+          "a sports club"
+        ],
+        "explanation_en": "An army is an organized military force, especially one that operates on land."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "around",
+      "word": "around",
+      "level": "A1",
+      "source_definition": "On all sides of something, moving in different directions in a place, or close to a number or time.",
+      "collocations": [
+        {
+          "en": "around the corner",
+          "ar": "قريب جدًا / عند ناصية الشارع"
+        },
+        {
+          "en": "look around",
+          "ar": "ينظر حوله"
+        }
+      ],
+      "additional_example": {
+        "en": "There are several grocery stores around the neighborhood.",
+        "ar": "توجد عدة متاجر بقالة في أنحاء الحي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “around five o'clock,” what does “around” mean?",
+        "answer": "approximately",
+        "options": [
+          "behind",
+          "approximately",
+          "inside",
+          "exactly"
+        ],
+        "explanation_en": "“Around” can mean surrounding, in different places, or approximately."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "arrange",
+      "word": "arrange",
+      "level": "A2",
+      "source_definition": "To plan and organize an event or meeting, or to put things in a neat order.",
+      "collocations": [
+        {
+          "en": "arrange a meeting",
+          "ar": "يرتب اجتماعًا"
+        },
+        {
+          "en": "arrange the chairs",
+          "ar": "يرتب الكراسي"
+        }
+      ],
+      "additional_example": {
+        "en": "I'll arrange a meeting with the design team.",
+        "ar": "سأرتب اجتماعًا مع فريق التصميم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “arrange a meeting” mean?",
+        "answer": "plan a time and place for it",
+        "options": [
+          "cancel it without telling anyone",
+          "plan a time and place for it",
+          "write a meeting report afterward",
+          "attend it by accident"
+        ],
+        "explanation_en": "“Arrange” means organize or put things in a particular order."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "arrangement",
+      "word": "arrangement",
+      "level": "A2",
+      "source_definition": "A plan or preparation made so that something can happen, or the way things are placed.",
+      "collocations": [
+        {
+          "en": "travel arrangements",
+          "ar": "ترتيبات السفر"
+        },
+        {
+          "en": "make arrangements",
+          "ar": "يقوم بالترتيبات"
+        }
+      ],
+      "additional_example": {
+        "en": "We made travel arrangements several weeks before the trip.",
+        "ar": "أجرينا ترتيبات السفر قبل الرحلة بعدة أسابيع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What are “travel arrangements”?",
+        "answer": "plans and preparations for a trip",
+        "options": [
+          "plans and preparations for a trip",
+          "a list of old photographs",
+          "a type of ticket machine",
+          "a travel advertisement only"
+        ],
+        "explanation_en": "“Arrangement” is the noun for a plan, preparation, or organized placement."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "arrest",
+      "word": "arrest",
+      "level": "B1",
+      "source_definition": "When the police catch someone and take them to a police station because they may have broken the law.",
+      "collocations": [
+        {
+          "en": "arrest someone",
+          "ar": "يقبض على شخص"
+        },
+        {
+          "en": "under arrest",
+          "ar": "قيد الاعتقال"
+        }
+      ],
+      "additional_example": {
+        "en": "Police arrested the suspect after speaking to witnesses.",
+        "ar": "ألقت الشرطة القبض على المشتبه به بعد التحدث إلى الشهود."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “arrest” mean in this context?",
+        "answer": "take someone into police custody",
+        "options": [
+          "invite someone to a party",
+          "take someone into police custody",
+          "give someone a job",
+          "ask someone for directions"
+        ],
+        "explanation_en": "“Arrest” means the police legally take someone into custody."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "arrival",
+      "word": "arrival",
+      "level": "B1",
+      "source_definition": "The act of coming to a place after a journey.",
+      "collocations": [
+        {
+          "en": "arrival time",
+          "ar": "وقت الوصول"
+        },
+        {
+          "en": "on arrival",
+          "ar": "عند الوصول"
+        }
+      ],
+      "additional_example": {
+        "en": "Please call us on your arrival at the hotel.",
+        "ar": "يُرجى الاتصال بنا عند وصولك إلى الفندق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “arrival” refer to?",
+        "answer": "coming to a place",
+        "options": [
+          "leaving a place",
+          "coming to a place",
+          "booking a ticket",
+          "changing a route"
+        ],
+        "explanation_en": "“Arrival” is the noun describing the act of reaching a destination."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
