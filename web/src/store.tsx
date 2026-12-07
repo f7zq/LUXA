@@ -146,7 +146,9 @@ const EMPTY: State = {
   storySeen: [],
   feedback: {},
   claps: {},
-  themeChoice: 'auto',
+  /* The brand identity is black and gold, so a new visitor starts there and stays until they pick
+     another mode in settings. `auto` is still offered as a choice; it is no longer the default. */
+  themeChoice: 'dark',
   stress: false,
   pointLog: [],
   reports: [],
