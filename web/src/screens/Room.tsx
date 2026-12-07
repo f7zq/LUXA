@@ -6,6 +6,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { handleOf } from '../content/members';
+import { useFocusTrap } from '../ui/FocusTrap';
 
 type Line = { id: string; from: string; text: string; time: string };
 
@@ -51,6 +52,8 @@ export function Room() {
   const [invite, setInvite] = useState(false);
   const [mic, setMic] = useState(true);
   const [people, setPeople] = useState(false);
+  /* The listeners list opens over the room, so the keyboard stays in it until it closes. */
+  const trap = useFocusTrap(people, () => setPeople(false));
   const box = useRef<HTMLDivElement | null>(null);
   const eye = useRef<HTMLSpanElement | null>(null);
 
@@ -145,6 +148,7 @@ export function Room() {
                   </span>
                   {people ? (
                       <div
+                        ref={trap}
                         data-viewers
                         role="dialog"
                         aria-label={r.listenersTitle}
