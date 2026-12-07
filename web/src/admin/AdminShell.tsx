@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useAdminCopy, type AdminCopy } from './copy';
 
 /* The frame every admin screen sits in: a sidebar on the right, one small top bar, and the screen's own header
@@ -23,10 +23,11 @@ const PATH: Record<Section, string> = {
   settings: '/admin/settings',
 };
 
-const READY: Section[] = ['home'];
+const READY: Section[] = ['home', 'users'];
 
 export function AdminShell({ section, title, children }: { section: Section; title: string; children: ReactNode }) {
   const c = useAdminCopy();
+  const [open, setOpen] = useState(false);
 
   const nav = (
     <ul className="m-0 flex list-none gap-1 overflow-x-auto p-0 lg:flex-col lg:gap-0.5 lg:overflow-visible">
@@ -78,7 +79,19 @@ export function AdminShell({ section, title, children }: { section: Section; tit
               className="h-9 min-w-0 flex-1 bg-transparent text-[11.5px] text-ink outline-none placeholder:text-ink3"
             />
           </label>
-          <span className="ms-auto flex items-center gap-2 md:ms-0">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={c.menu}
+            className="ms-auto grid h-8 w-8 place-items-center rounded-full border border-line bg-surface2 text-ink2 lg:hidden"
+          >
+            <span className="flex flex-col gap-[3px]">
+              <span className="h-[1.5px] w-3.5 rounded bg-current" />
+              <span className="h-[1.5px] w-3.5 rounded bg-current" />
+              <span className="h-[1.5px] w-3.5 rounded bg-current" />
+            </span>
+          </button>
+          <span className="flex items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-ink2">
               م
             </span>
@@ -103,6 +116,44 @@ export function AdminShell({ section, title, children }: { section: Section; tit
       </div>
 
       <p className="mx-auto m-0 max-w-[1280px] px-3 pb-6 text-[10px] leading-[1.8] text-ink3 lg:px-5">{c.mockNote}</p>
+
+      {/* The small-screen drawer: the same nine sections, opened from the top bar. */}
+      {open ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            aria-label={c.back}
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 bg-bg/70 backdrop-blur-sm"
+          />
+          <div className="absolute inset-y-0 start-0 flex w-[76%] max-w-[300px] flex-col gap-1 border-e border-line bg-surface p-3">
+            <span className="mb-1 px-1 text-[11px] font-bold text-goldBright">{c.brand}</span>
+            {ORDER.map((key) => {
+              const ready = READY.includes(key);
+              const label = c.nav[key];
+              const active = key === section;
+              return ready ? (
+                <NavLink
+                  key={key}
+                  to={PATH[key]}
+                  end
+                  onClick={() => setOpen(false)}
+                  className={
+                    'flex min-h-10 items-center rounded-[8px] px-3 text-[12px] no-underline ' +
+                    (active ? 'bg-gold/[0.1] font-bold text-goldBright' : 'text-ink2')
+                  }
+                >
+                  {label}
+                </NavLink>
+              ) : (
+                <span key={key} className="flex min-h-10 items-center rounded-[8px] px-3 text-[12px] text-ink3/70">
+                  {label}
+                </span>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

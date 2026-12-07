@@ -178,6 +178,9 @@ const later = <T>(value: T, ms = 140): Promise<T> => new Promise((resolve) => se
 export const adminApi = {
   stats: () => later(STATS),
   users: () => later(USERS),
+  user: (id: string) => later(USERS.find((u) => u.id === id) ?? null),
+  subscriberOf: (name: string) => later(SUBSCRIBERS.find((x) => x.name === name) ?? null),
+  reportsBy: (name: string) => later(QUEUE.filter((q) => q.author === name)),
   lessons: () => later(LESSONS),
   subscribers: () => later(SUBSCRIBERS),
   transactions: () => later(TRANSACTIONS),

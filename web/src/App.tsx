@@ -89,6 +89,8 @@ const ProfileAchievements = screen(() => import('./screens/ProfileAchievements')
 const ProfileSettings = screen(() => import('./screens/ProfileSettings'), 'ProfileSettings');
 const Notifications = screen(() => import('./screens/Notifications'), 'Notifications');
 const AdminHome = screen(() => import('./admin/AdminHome'), 'AdminHome');
+const AdminUsers = screen(() => import('./admin/AdminUsers'), 'AdminUsers');
+const AdminUser = screen(() => import('./admin/AdminUser'), 'AdminUser');
 const Admin = screen(() => import('./screens/Admin'), 'Admin');
 const AdminReports = screen(() => import('./screens/Admin'), 'AdminReports');
 const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
@@ -159,6 +161,7 @@ const BUILT: Record<string, ComponentType> = {
   '/profile/settings': () => <Navigate to="/settings" replace />,
   '/notifications': Notifications,
   '/admin': AdminHome,
+  '/admin/users': AdminUsers,
   '/admin/hub': Admin,
   '/admin/reports': AdminReports,
   '/messages': Messages,
@@ -222,6 +225,7 @@ export function App() {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/rooms/:id" element={<Room />} />
           <Route path="/u/:handle" element={<MemberProfile />} />
+          <Route path="/admin/users/:id" element={<AdminUser />} />
           {routes.map((r) => {
             const Screen = BUILT[r];
             return <Route key={r} path={r} element={Screen ? <Screen /> : <Pending route={r} />} />;

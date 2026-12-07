@@ -1,0 +1,288 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AdminShell } from './AdminShell';
+import { useAdminCopy } from './copy';
+import { adminApi, type AccountState, type AdminUser, type Role } from './api';
+
+/* الشاشة 2 — المستخدمون. قائمة واحدة موحدة الشكل: بحث، مرشحان، إجراءات جماعية، وتصدير.
+   كل صف يفتح ملف المستخدم. التعليق والتفعيل هنا يغيّران الصف على الشاشة فقط، والشاشة تقول ذلك. */
+
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+const csv = (rows: string[][]) =>
+  rows.map((r) => r.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\n');
+
+const save = (name: string, rows: string[][]) => {
+  const url = URL.createObjectURL(new Blob([csv(rows)], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+const ROLES: Role[] = ['owner', 'admin', 'editor', 'moderator'];
+const STATES: AccountState[] = ['active', 'suspended', 'blocked', 'pending'];
+
+export function AdminUsers() {
+  const c = useAdminCopy();
+  const u = c.users;
+  const [rows, setRows] = useState<AdminUser[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [q, setQ] = useState('');
+  const [role, setRole] = useState<Role | 'all'>('all');
+  const [state, setState] = useState<AccountState | 'all'>('all');
+  const [picked, setPicked] = useState<string[]>([]);
+
+  const load = useCallback(() => {
+    setFailed(false);
+    setRows(null);
+    adminApi
+      .users()
+      .then((list) => setRows(list))
+      .catch(() => setFailed(true));
+  }, []);
+
+  useEffect(load, [load]);
+
+  const list = useMemo(() => {
+    if (!rows) return [];
+    const term = q.trim().toLowerCase();
+    return rows.filter(
+      (r) =>
+        (term === '' || r.name.toLowerCase().includes(term) || r.email.toLowerCase().includes(term)) &&
+        (role === 'all' || r.role === role) &&
+        (state === 'all' || r.state === state),
+    );
+  }, [rows, q, role, state]);
+
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
+  const setStateFor = (ids: string[], next: AccountState) =>
+    setRows((rs) => (rs ? rs.map((r) => (ids.includes(r.id) ? { ...r, state: next } : r)) : rs));
+
+  const head = (
+    <div className="card flex flex-col gap-2 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={u.search}
+          aria-label={u.search}
+          className="h-9 min-w-[180px] max-w-[340px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+        />
+        <button
+          type="button"
+          onClick={() =>
+            save('luxa-users.csv', [
+              ['name', 'email', 'role', 'plan', 'state', 'joined', 'lastSeen', 'lessons'],
+              ...list.map((r) => [r.name, r.email, r.role, r.plan, r.state, r.joinedAt, r.lastSeenAt, String(r.lessonsDone)]),
+            ])
+          }
+          className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+        >
+          {u.export}
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1">
+        <span className="me-1 text-[10px] text-ink3">{u.roleLabel}</span>
+        {(['all', ...ROLES] as (Role | 'all')[]).map((r) => (
+          <button
+            key={r}
+            type="button"
+            onClick={() => setRole(r)}
+            aria-pressed={role === r}
+            className={
+              'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+              (role === r ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
+            }
+          >
+            {r === 'all' ? u.all : u.roles[r]}
+          </button>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-1">
+        <span className="me-1 text-[10px] text-ink3">{u.stateLabel}</span>
+        {(['all', ...STATES] as (AccountState | 'all')[]).map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setState(s)}
+            aria-pressed={state === s}
+            className={
+              'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+              (state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
+            }
+          >
+            {s === 'all' ? u.all : u.states[s]}
+          </button>
+        ))}
+      </div>
+
+      {picked.length === 0 ? null : (
+        <div className="flex flex-wrap items-center gap-2 rounded-[8px] border border-gold/40 bg-gold/[0.07] px-2.5 py-2">
+          <span className="text-[11px] font-semibold text-goldBright">{fill(u.selected, { n: picked.length })}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setStateFor(picked, 'suspended');
+              setPicked([]);
+            }}
+            className="ms-auto h-7 rounded-[7px] border border-line bg-surface px-2.5 text-[10.5px] font-semibold text-ink2"
+          >
+            {u.suspend}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setStateFor(picked, 'active');
+              setPicked([]);
+            }}
+            className="h-7 rounded-[7px] border border-line bg-surface px-2.5 text-[10.5px] font-semibold text-ink2"
+          >
+            {u.activate}
+          </button>
+          <button
+            type="button"
+            onClick={() => setPicked([])}
+            className="h-7 rounded-[7px] px-2 text-[10.5px] font-semibold text-ink3"
+          >
+            {u.clear}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+
+  const statePill = (s: AccountState) => {
+    const tone =
+      s === 'active'
+        ? 'border-gold/45 text-goldBright'
+        : s === 'blocked'
+          ? 'border-[#c05a4a]/50 text-[#d98374]'
+          : 'border-line text-ink3';
+    return <span className={'rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ' + tone}>{u.states[s]}</span>;
+  };
+
+  return (
+    <AdminShell section="users" title={u.title}>
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{u.lead}</p>
+        {head}
+
+        {failed ? (
+          <div className="card flex flex-col items-center gap-2 p-6">
+            <span className="text-[11.5px] text-ink2">{u.error}</span>
+            <button
+              type="button"
+              onClick={load}
+              className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+            >
+              {u.retry}
+            </button>
+          </div>
+        ) : rows === null ? (
+          <div className="card flex flex-col gap-2 p-3">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-9 animate-pulse rounded-[7px] bg-surface2" aria-hidden="true" />
+            ))}
+          </div>
+        ) : list.length === 0 ? (
+          <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{u.empty}</p>
+        ) : (
+          <>
+            <div className="card hidden overflow-hidden p-0 lg:block">
+              <table className="w-full border-collapse text-start">
+                <thead>
+                  <tr className="border-b border-line text-[10px] text-ink3">
+                    <th className="w-8 p-2" />
+                    <th className="p-2 text-start font-semibold">{u.cols.name}</th>
+                    <th className="p-2 text-start font-semibold">{u.cols.role}</th>
+                    <th className="p-2 text-start font-semibold">{u.cols.plan}</th>
+                    <th className="p-2 text-start font-semibold">{u.cols.state}</th>
+                    <th className="p-2 text-start font-semibold">{u.cols.joined}</th>
+                    <th className="p-2 text-start font-semibold">{u.cols.lastSeen}</th>
+                    <th className="w-20 p-2" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {list.map((r) => (
+                    <tr key={r.id} className="border-b border-line last:border-0">
+                      <td className="p-2">
+                        <input
+                          type="checkbox"
+                          checked={picked.includes(r.id)}
+                          onChange={() => toggle(r.id)}
+                          aria-label={r.name}
+                          className="h-3.5 w-3.5 accent-[#c9a227]"
+                        />
+                      </td>
+                      <td className="max-w-[190px] p-2">
+                        <b className="block truncate text-[11.5px] font-bold text-ink">{r.name}</b>
+                        <span dir="ltr" className="block truncate text-[9.5px] text-ink3">
+                          {r.email}
+                        </span>
+                      </td>
+                      <td className="p-2 text-[10.5px] text-ink2">{u.roles[r.role]}</td>
+                      <td className="p-2 text-[10.5px] text-ink2">{u.plans[r.plan]}</td>
+                      <td className="p-2">{statePill(r.state)}</td>
+                      <td dir="ltr" className="p-2 font-en text-[10px] text-ink3">
+                        {r.joinedAt}
+                      </td>
+                      <td dir="ltr" className="p-2 font-en text-[10px] text-ink3">
+                        {r.lastSeenAt}
+                      </td>
+                      <td className="p-2 text-end">
+                        <Link to={'/admin/users/' + r.id} className="whitespace-nowrap text-[10.5px] font-semibold text-goldBright no-underline">
+                          {u.open}
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:hidden">
+              {list.map((r) => (
+                <li key={r.id} className="card flex flex-col gap-1.5 p-3">
+                  <div className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={picked.includes(r.id)}
+                      onChange={() => toggle(r.id)}
+                      aria-label={r.name}
+                      className="mt-1 h-3.5 w-3.5 flex-none accent-[#c9a227]"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <b className="block truncate text-[12px] font-bold text-ink">{r.name}</b>
+                      <span dir="ltr" className="block truncate text-[9.5px] text-ink3">
+                        {r.email}
+                      </span>
+                    </div>
+                    {statePill(r.state)}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-ink3">
+                    <span>{u.roles[r.role]}</span>
+                    <span>·</span>
+                    <span>{u.plans[r.plan]}</span>
+                    <span>·</span>
+                    <span dir="ltr" className="font-en">
+                      {r.lastSeenAt}
+                    </span>
+                  </div>
+                  <Link to={'/admin/users/' + r.id} className="text-[10.5px] font-semibold text-goldBright no-underline">
+                    {u.open}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{u.localNote}</p>
+      </div>
+    </AdminShell>
+  );
+}

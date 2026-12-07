@@ -1,0 +1,181 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { AdminShell } from './AdminShell';
+import { useAdminCopy } from './copy';
+import { adminApi, type AdminUser as User, type Lesson, type QueueItem, type Subscriber } from './api';
+
+/* ملف المستخدم — خمسة تبويبات: نظرة عامة، التقدّم، الاشتراك، النشاط في المجتمع، وملاحظات داخلية.
+   كل ما على الشاشة يصل من طبقة الخدمات، والملاحظات لا تُحفظ لأن الحفظ يحتاج خادمًا. */
+
+type Tab = 'overview' | 'learning' | 'subscription' | 'community' | 'notes';
+const TABS: Tab[] = ['overview', 'learning', 'subscription', 'community', 'notes'];
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+export function AdminUser() {
+  const c = useAdminCopy();
+  const d = c.user;
+  const { id = '' } = useParams();
+  const [user, setUser] = useState<User | null | 'missing'>(null);
+  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [sub, setSub] = useState<Subscriber | null>(null);
+  const [reports, setReports] = useState<QueueItem[]>([]);
+  const [tab, setTab] = useState<Tab>('overview');
+  const [note, setNote] = useState('');
+
+  useEffect(() => {
+    let alive = true;
+    void adminApi.user(id).then(async (u) => {
+      if (!alive) return;
+      if (!u) {
+        setUser('missing');
+        return;
+      }
+      setUser(u);
+      const [ls, sb, rp] = await Promise.all([adminApi.lessons(), adminApi.subscriberOf(u.name), adminApi.reportsBy(u.name)]);
+      if (!alive) return;
+      setLessons(ls);
+      setSub(sb);
+      setReports(rp);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [id]);
+
+  const title = user && user !== 'missing' ? user.name : d.backList;
+
+  const rows = (items: { k: string; v: string }[]) => (
+    <ul className="m-0 flex list-none flex-col p-0">
+      {items.map((row) => (
+        <li key={row.k} className="flex items-center gap-3 border-b border-line py-2.5 last:border-0">
+          <span className="text-[10.5px] text-ink3">{row.k}</span>
+          <b className="ms-auto min-w-0 truncate text-[11.5px] font-bold text-ink">{row.v}</b>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <AdminShell section="users" title={title}>
+      <div className="flex flex-col gap-3">
+        <Link to="/admin/users" className="text-[10.5px] font-semibold text-goldBright no-underline">
+          {d.backList}
+        </Link>
+
+        {user === null ? (
+          <div className="card h-[180px] animate-pulse" aria-hidden="true" />
+        ) : user === 'missing' ? (
+          <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.missing}</p>
+        ) : (
+          <>
+            <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
+              {TABS.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTab(t)}
+                  aria-pressed={tab === t}
+                  className={
+                    'min-h-8 flex-none rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                    (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
+                  }
+                >
+                  {d.tabs[t]}
+                </button>
+              ))}
+            </div>
+
+            {tab === 'overview' ? (
+              <section className="card p-3.5">
+                {rows([
+                  { k: d.fields.email, v: user.email },
+                  { k: d.fields.role, v: c.users.roles[user.role] },
+                  { k: d.fields.plan, v: c.users.plans[user.plan] },
+                  { k: d.fields.state, v: c.users.states[user.state] },
+                  { k: d.fields.joined, v: user.joinedAt },
+                  { k: d.fields.lastSeen, v: user.lastSeenAt },
+                  { k: d.fields.lessons, v: String(user.lessonsDone) },
+                ])}
+              </section>
+            ) : null}
+
+            {tab === 'learning' ? (
+              <section className="card flex flex-col gap-2.5 p-3.5">
+                <b className="text-[11.5px] font-bold text-ink">
+                  {fill(d.lessonsOf, { done: user.lessonsDone, total: 36 })}
+                </b>
+                <span className="h-2 overflow-hidden rounded-full bg-surface2">
+                  <span
+                    className="block h-full rounded-full bg-goldgrad"
+                    style={{ width: Math.min(100, Math.round((user.lessonsDone / 36) * 100)) + '%' }}
+                  />
+                </span>
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {lessons.map((l) => (
+                    <li key={l.id} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+                      <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{l.title}</span>
+                      <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink3">
+                        {d.lessonStates[l.state]}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <span className="text-[10px] leading-[1.8] text-ink3">{d.lessonsNote}</span>
+              </section>
+            ) : null}
+
+            {tab === 'subscription' ? (
+              <section className="card p-3.5">
+                {sub === null ? (
+                  <p className="m-0 text-[11.5px] text-ink3">{d.noSub}</p>
+                ) : (
+                  rows([
+                    { k: d.subRows.plan, v: c.users.plans[sub.plan] },
+                    { k: d.subRows.state, v: d.subStates[sub.state] },
+                    { k: d.subRows.renews, v: sub.renewsAt },
+                    { k: d.subRows.method, v: sub.method },
+                  ])
+                )}
+              </section>
+            ) : null}
+
+            {tab === 'community' ? (
+              <section className="card flex flex-col gap-2 p-3.5">
+                <b className="text-[11.5px] font-bold text-ink">{d.reportsTitle}</b>
+                {reports.length === 0 ? (
+                  <p className="m-0 text-[11px] text-ink3">{d.noReports}</p>
+                ) : (
+                  <ul className="m-0 flex list-none flex-col p-0">
+                    {reports.map((r) => (
+                      <li key={r.id} className="flex flex-col gap-0.5 border-b border-line py-2 last:border-0">
+                        <span className="text-[11.5px] text-ink2">{r.body}</span>
+                        <span className="text-[10px] text-ink3">
+                          {r.reason} · {r.reports}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ) : null}
+
+            {tab === 'notes' ? (
+              <section className="card flex flex-col gap-2 p-3.5">
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-[10.5px] text-ink3">{d.noteLabel}</span>
+                  <textarea
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    rows={4}
+                    className="w-full resize-y rounded-[9px] border border-line bg-surface2 p-2.5 text-[11.5px] leading-[1.8] text-ink outline-none focus:border-gold/60"
+                  />
+                </label>
+                <span className="text-[10px] leading-[1.8] text-ink3">{d.noteSave}</span>
+              </section>
+            ) : null}
+          </>
+        )}
+      </div>
+    </AdminShell>
+  );
+}
