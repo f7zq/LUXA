@@ -11,6 +11,7 @@ import { useStore } from '../store';
 import { isAdmin } from '../lib/roles';
 import { members } from '../content/members';
 import { SEARCH_ROWS } from '../lib/searchIndex';
+import { useFocusTrap } from './FocusTrap';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -335,6 +336,8 @@ export function TabBar({ path }: { path: string }) {
   const { t } = useI18n();
   const { s } = useStore();
   const [open, setOpen] = useState(false);
+  /* The "more" sheet covers the screen, so the keyboard stays inside it until it closes. */
+  const trap = useFocusTrap(open, () => setOpen(false));
   /* The five tabs are the first five items of the same list the sidebar draws, so both bars carry the same
      icons in the same order; everything else sits behind More with those same icons. */
   const rest = t.nav.groups.flatMap((g) => g.items).filter((it) => !t.nav.tabs.some((tab) => target(tab.to) === target(it.to)));
@@ -342,7 +345,7 @@ export function TabBar({ path }: { path: string }) {
   return (
     <>
       {open ? (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={t.nav.more}>
+        <div ref={trap} className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={t.nav.more}>
           <button type="button" aria-label={t.nav.more} onClick={() => setOpen(false)} className="absolute inset-0 bg-scrim/60" />
           <div className="absolute inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] rounded-t-2xl border-t border-line bg-bg p-2 pb-3">
             {rest.map((it) => {
