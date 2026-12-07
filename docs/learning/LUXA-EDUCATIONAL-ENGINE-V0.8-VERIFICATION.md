@@ -63,3 +63,17 @@ File: content/skill_coverage_90_day_v0.8.json
 - Catch-up days introduce no new vocabulary: PASS.
 
 This overlay is planning data only. It does not replace or rewrite the existing 90-day daily map or publish any activity.
+
+
+## v0.8.1 continuation verification (latest comparison)
+
+Compared with work/luxa-educational-engine-v07:
+- Branch status: ahead by 29 commits, behind by 0.
+- Changed files: 18.
+- All changed paths are under docs/ or content/; no application, SQL, migration, or database files changed.
+
+Additional patch checks:
+- Vocabulary batch: 20/20 source IDs and levels match; each has two collocations, a bilingual extra example, and one MCQ with exactly one correct option. The canonical source still has its original single example, empty collocations, and no new questions.
+- Story question patch: 5/5 target stories still have exactly three canonical questions; all five proposed answers match exactly one option. The patch remains unapplied.
+
+The full-file update attempt for content/learn_content.json failed before a write; a subsequent fetch confirmed the canonical file was unchanged. Do not treat either patch as merged.
