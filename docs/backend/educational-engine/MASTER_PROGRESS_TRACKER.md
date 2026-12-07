@@ -1,7 +1,7 @@
 # LUXA Educational Engine — Progress Tracker
 
-**Current package:** v0.7  
-**Branch:** work/luxa-educational-engine-v06  
+**Current package:** v0.8  
+**Branch:** work/luxa-educational-engine-v08  
 **Scope:** documentation/specification additions only. No application/runtime or database changes.
 
 ## Algorithm documents
@@ -10,6 +10,7 @@
 |---|---|---|
 | 24–32 | Feed, discovery, messaging, notifications, games, UGC, moderation, analytics, search | Draft created |
 | 33–47 | Identity, social graph, posts, comments, reactions/polls, stories, reels, media, communities, live events, rewards, preferences, localization, accessibility, integrity | Draft created |
+| 48–50 | Skill evidence/mastery, adaptive pacing/composite planner, Mouth Coach viseme synchronization | Draft created |
 
 ## Shared artifacts
 
@@ -20,6 +21,9 @@
 | System dependency matrix | Draft created |
 | Architecture decision records | Proposed |
 | Specification quality standard | Draft created |
+| Integrated skills activity bank (25 drafts) | Structurally validated; editorial review pending |
+| Content production pipeline | Draft created |
+| Composite pack requirements | Draft created |
 
 ## Not claimed as complete
 - No runtime implementation.
@@ -39,5 +43,6 @@
 6. Implement in small vertical slices, with separate approval for schema, RLS, Storage, production, and deployment changes.
 
 ## Version history
+- **v0.8:** Algorithms 48–50, 25 integrated skill activity drafts, skills curriculum specification, content production pipeline, and composite-pack requirements.
 - **v0.6:** Algorithms 24–32, social/learning event contracts, release readiness checklist.
 - **v0.7:** Algorithms 33–47, system dependency matrix, architecture decision records, specification quality standard.
