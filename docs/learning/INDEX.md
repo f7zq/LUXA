@@ -133,3 +133,7 @@
 - [تقرير تصميم الحزم المركبة](LUXA-COMPOSITE-LEARNING-PACK-ENGINE-REPORT.md)
 - [سياسة تقسيم الحزم وحفظ الهوية والترتيب](../../content/composite_learning_pack_policy.json)
 - [19 حالة اختبار مرجعية للحزم المركبة](../../content/composite_learning_pack_test_vectors.json)
+
+### 4.3 Offline Composite Pack Validator
+- [أداة التحقق وبناء Manifest دون اتصال](../../content/tools/validate-composite-learning-packs.mjs)
+- [10 اختبارات وحدات مرجعية للأداة](../../content/tools/validate-composite-learning-packs.test.mjs)
