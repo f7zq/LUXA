@@ -607,7 +607,7 @@ export function Shell({
         }
       >
         {bare ? null : <SideNav path={p} flush={panes} />}
-        <main className={'px-page pb-[calc(96px+env(safe-area-inset-bottom))] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '') + (panes && head ? ' lg:flex lg:flex-col' : '')}>
+        <main className={'px-page pt-3 pb-[calc(96px+env(safe-area-inset-bottom))] lg:px-0 lg:pt-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '') + (panes && head ? ' lg:flex lg:flex-col' : '')}>
           {head ? (
             <div className={'flex items-center gap-3 pb-3' + (panes ? ' lg:flex-none' : '')}>
               {showBack ? (

@@ -215,26 +215,16 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
 export function Messages() {
   const { t } = useI18n();
   const m = t.messages;
-  const [composeSignal, setComposeSignal] = useState(0);
+  const [composeSignal] = useState(0);
   return (
     <Shell path="/messages" panes head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{m.title}</h1>}>
       <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
         <Conversations composeSignal={composeSignal} />
-        <section className="card hidden flex-col items-center justify-center gap-2 p-6 text-center lg:flex lg:h-full lg:min-h-0">
-          <span className="grid h-12 w-12 place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright">
-            <Icon name="message" size={20} />
-          </span>
-          <b className="text-base2">{m.pick}</b>
-          <p className="m-0 max-w-[34ch] text-meta leading-[1.9] text-ink3">{m.pickSub}</p>
-          <button
-            type="button"
-            onClick={() => setComposeSignal((n) => n + 1)}
-            className="mt-1 inline-flex h-10 items-center gap-2 rounded-[10px] bg-goldgrad px-4 text-sm2 font-bold text-goldInk shadow-goldBtn"
-          >
-            <Icon name="plus" size={15} />
-            {m.startChat}
-          </button>
-        </section>
+        {/* the second panel shows the open conversation from 1024 up, so the desktop screen is never a large
+            empty card beside the list; below that the list is the whole screen */}
+        <div className="hidden lg:block lg:h-full lg:min-h-0">
+          <Thread embedded />
+        </div>
       </div>
     </Shell>
   );
@@ -252,7 +242,7 @@ type Bubble = {
   reactions: { emoji: string; count: number }[];
 };
 
-export function Thread({ mode = 'base' }: { mode?: Mode }) {
+export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embedded?: boolean }) {
   const { t, lang } = useI18n();
   /* A quoted line names the member who wrote it, so that name opens their page too. */
   const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
@@ -407,13 +397,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
 
   const target = reply === null ? null : list[reply];
 
-  return (
-    <Shell path="/messages" panes>
-      <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
-        <div className="hidden lg:block lg:h-full lg:min-h-0">
-          <Conversations />
-        </div>
-
+  const pane = (
         <section className="card relative flex h-[calc(100dvh-176px)] flex-col overflow-hidden p-0 lg:h-full lg:min-h-0">
           <header className="relative flex items-center gap-2.5 border-b border-line px-3 py-2.5">
             <span className="relative flex-none">
@@ -479,11 +463,15 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
               </h1>
               <span className="truncate text-[11px] text-ink3">{th.pinned}</span>
             </div>
-            <Link to="/messages" aria-label={th.back} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
-              <span className="rotate-180">
-                <Icon name="chevron" size={16} />
-              </span>
-            </Link>
+            {/* inside the messages list the conversation is already the second panel, so there is nowhere to go
+                back to; the standalone thread screen keeps its way out */}
+            {embedded ? null : (
+              <Link to="/messages" aria-label={th.back} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
+                <span className="rotate-180">
+                  <Icon name="chevron" size={16} />
+                </span>
+              </Link>
+            )}
           </header>
 
           <div ref={scroller} onScroll={onScroll} className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 pb-6 pt-3">
@@ -657,6 +645,27 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
             </div>
           </div>
         </section>
+  );
+
+  /* The messages list can show the open conversation in its second panel, so the desktop screen is never
+     a large empty card next to the list. Same pane, same state; the standalone thread screen adds the shell. */
+  if (embedded) {
+    return (
+      <>
+        {pane}
+        {toast ? <Toast text={toast} icon={toastIcon} /> : null}
+      </>
+    );
+  }
+
+  return (
+    <Shell path="/messages" panes>
+      <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
+        <div className="hidden lg:block lg:h-full lg:min-h-0">
+          <Conversations />
+        </div>
+
+        {pane}
       </div>
       {toast ? <Toast text={toast} icon={toastIcon} /> : null}
     </Shell>
