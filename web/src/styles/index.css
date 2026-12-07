@@ -687,3 +687,37 @@
     font-size: 27px;
   }
 }
+
+/* A short window has less room for the side column than the column has links. Below 840px of height the groups
+   lose their titles and the rows tighten, so every link still reaches the screen instead of scrolling inside a
+   second scrollbar. */
+@media (min-width: 1024px) and (max-height: 940px) {
+  .side-nav {
+    gap: 12px;
+  }
+  .side-nav nav {
+    gap: 12px;
+  }
+  .side-nav nav a {
+    height: 38px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 840px) {
+  .side-nav {
+    gap: 10px;
+  }
+  .side-nav nav {
+    gap: 10px;
+  }
+  .side-nav nav > div {
+    gap: 0;
+  }
+  .side-nav nav > div > span {
+    display: none;
+  }
+  .side-nav nav a {
+    height: 34px;
+    font-size: 13px;
+  }
+}

@@ -250,7 +250,7 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
   return (
     <aside
       className={
-        'hidden flex-col gap-[18px] lg:flex ' +
+        'side-nav hidden flex-col gap-[18px] lg:flex ' +
         (flush
           ? 'relative h-full min-h-0 overflow-y-auto pe-1'
           : 'sticky top-[92px] h-[calc(100dvh-116px)] overflow-y-auto pb-2')
