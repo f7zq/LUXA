@@ -59,8 +59,10 @@ export function validateMouthCoachPromptBank({inventory,promptBank}){
         if(!item.id||!item.text||!item.target_word)findings.push({code:"PROMPT_REQUIRED_FIELD_MISSING",ipa:record.ipa,kind});
         const sourceWords=inventoryByPhoneme.get(record.ipa)?.example_words??[];
         if(item.target_word&&!sourceWords.includes(item.target_word))findings.push({code:"PROMPT_TARGET_WORD_NOT_IN_INVENTORY",ipa:record.ipa,target_word:item.target_word});
-        if(item.target_word&&typeof item.text==="string"&&!new RegExp("\\b"+item.target_word.replace(/[.*+?^${}()|[\\]\\]/g,"\\        if(item.target_word&&!record.example_words?.includes(item.target_word))findings.push({code:"PROMPT_TARGET_WORD_NOT_IN_INVENTORY",ipa:record.ipa,target_word:item.target_word});
-        const key=kind+":"+item.id;")+"\\b","iu").test(item.text))findings.push({code:"PROMPT_TARGET_WORD_NOT_PRESENT_IN_TEXT",ipa:record.ipa,kind,target_word:item.target_word});
+        if(item.target_word&&typeof item.text==="string"){
+          const tokens=item.text.normalize("NFC").toLocaleLowerCase("en-US").match(/[\\p{L}\\p{M}\\p{N}]+(?:['-][\\p{L}\\p{M}\\p{N}]+)*/gu)??[];
+          if(!tokens.includes(item.target_word.normalize("NFC").toLocaleLowerCase("en-US")))findings.push({code:"PROMPT_TARGET_WORD_NOT_PRESENT_IN_TEXT",ipa:record.ipa,kind,target_word:item.target_word});
+        }
         const key=kind+":"+item.id;
         if(seen.has(key))findings.push({code:"PROMPT_ID_DUPLICATE",id:item.id});
         seen.add(key);
