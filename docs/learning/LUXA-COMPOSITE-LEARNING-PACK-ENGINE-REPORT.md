@@ -23,18 +23,22 @@
 - Mastery, spaced-retrieval scheduling, and assessment scoring remain under their existing engine authorities.
 - Composite support is not considered ready until the eventual consumer contract acknowledges and validates the manifest checksum.
 
+## CI execution
+
+A GitHub Actions workflow now runs the 12 Node.js unit tests, builds a manifest from the exact triggering commit, fails on structural findings, and uploads the derived manifest as a short-lived artifact. The first run is pending verification.
+
 ## Current readiness
 
 | Area | Result |
 |---|---|
 | Algorithm specification | Defined |
 | Policy JSON | Added |
-| Golden test vectors | 18 defined; not executed as runtime |
+| Golden test vectors | 19 defined; not executed as runtime |
 | Existing 90-day source data | Read only |
-| Runtime implementation | Not started |
+| Offline validator | Implemented; CI execution pending |
 | Frontend/backend/database | Not touched |
 | Import/publish | Blocked pending consumer support and human review |
 
 ## Next work
 
-Run the offline validator and its unit tests against the pinned repository snapshot, review all emitted findings, and verify checkpoint/project handling. Do not treat a generated manifest as import or publication approval.
+Run the GitHub Actions validation workflow on the pinned branch snapshot, review all emitted findings and the generated manifest artifact, then design consumer-side checksum acknowledgement. Do not treat a generated manifest as import or publication approval.
