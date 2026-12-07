@@ -80,3 +80,6 @@
 
 - [خريطة تغطية المهارات على مدار 90 يومًا](LUXA-SKILL-COVERAGE-90D.md)
 - [بيانات توزيع المهارات اليومية (90 يومًا)](../../content/skill_coverage_90_day_v0.8.json)
+
+- [تدقيق بنك القصص الـ45 وإصلاحات الأسئلة](LUXA-STORY-BANK-AUDIT-V0.8.1.md)
+- [حزمة إصلاح الأسئلة الخمسة (لم تُدمج بعد)](../../content/story_question_repairs_v0.8.1.json)
