@@ -130,3 +130,12 @@ test("output is deterministic and exposes deferred work", () => {
   assert.deepEqual(plan(tasks), plan(tasks));
   assert.ok(Array.isArray(plan(tasks).deferred));
 });
+
+test("priority wins duplicate-target conflicts regardless of input order", () => {
+  const result = plan([
+    task("new", "mandatory-new-learning", 5, { target_id: "same", path_rank: 1 }),
+    task("review", "overdue-review", 5, { target_id: "same", due_date: "2026-12-06" }),
+  ]);
+  assert.equal(result.selected[0].task_id, "review");
+  assert.ok(result.excluded.some((item) => item.task_id === "new" && item.reason === "duplicate-task-or-target"));
+});

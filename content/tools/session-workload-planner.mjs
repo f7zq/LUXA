@@ -83,8 +83,6 @@ export function buildStudySession(input) {
 
   const capacity = Math.min(input.available_minutes, target, DEFAULTS.maximumSessionMinutes);
   const catchupDay = input.is_catchup_day === true;
-  const seenIds = new Set();
-  const seenTargets = new Set();
   const valid = [];
   const excluded = [];
   for (const task of input.tasks) {
@@ -102,16 +100,25 @@ export function buildStudySession(input) {
       excluded.push({ task_id: task.task_id, reason: "new-learning-disabled-on-catchup-day" });
       continue;
     }
+    valid.push(task);
+  }
+
+  // Deduplicate after priority sorting so a due review cannot lose to a
+  // lower-priority candidate for the same target merely due to input order.
+  valid.sort(compareTasks);
+  const seenIds = new Set();
+  const seenTargets = new Set();
+  const deduplicated = [];
+  for (const task of valid) {
     if (seenIds.has(task.task_id) || seenTargets.has(task.target_id)) {
       excluded.push({ task_id: task.task_id, reason: "duplicate-task-or-target" });
       continue;
     }
     seenIds.add(task.task_id);
     seenTargets.add(task.target_id);
-    valid.push(task);
+    deduplicated.push(task);
   }
-
-  valid.sort(compareTasks);
+  valid.splice(0, valid.length, ...deduplicated);
   const backlogMinutes = valid
     .filter((task) => task.role !== "mandatory-new-learning")
     .reduce((sum, task) => sum + task.estimated_minutes, 0);

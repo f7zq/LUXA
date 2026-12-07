@@ -21,4 +21,4 @@ No frontend, backend, database, migration, learner data, content item, mastery s
 
 ## Verification
 
-15 Node.js built-in tests are included and wired into the Phase 0 GitHub Actions workflow. The workflow result must be checked before claiming CI verification.
+16 Node.js built-in tests are included and wired into the Phase 0 GitHub Actions workflow. The workflow result must be checked before claiming CI verification.
