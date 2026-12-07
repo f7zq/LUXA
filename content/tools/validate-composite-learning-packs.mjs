@@ -16,6 +16,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const DEFAULTS = {
   packs: "content/learning_90_day_packs.json",
@@ -80,31 +81,85 @@ function collectCanonicalIds(contentRows, storyRows) {
 
 function orderedChildren(pack) {
   const children = [];
-  for (const [group, field] of GROUPS) {
+  const appendSingles = (group, field) => {
     const ids = pack[field] ?? [];
     if (!Array.isArray(ids)) throw new Error(`${pack.pack_id}.${field} must be an array`);
-    ids.forEach((id, groupIndex) => children.push({ id, group, groupIndex }));
+    ids.forEach((id, groupIndex) => children.push({ id, group, groupIndex, atomic_group_id: null }));
+  };
+  appendSingles("foundation", "foundation_item_ids");
+
+  const vocabulary = pack.vocabulary_item_ids ?? [];
+  if (!Array.isArray(vocabulary)) throw new Error(`${pack.pack_id}.vocabulary_item_ids must be an array`);
+  const checkpoints = pack.vocabulary_checkpoints ?? [];
+  if (!Array.isArray(checkpoints)) throw new Error(`${pack.pack_id}.vocabulary_checkpoints must be an array`);
+  const flattenedCheckpoints = checkpoints.flat();
+  const checkpointsMatch = checkpoints.length > 0
+    && canonicalJson(flattenedCheckpoints) === canonicalJson(vocabulary);
+  if (checkpointsMatch) {
+    checkpoints.forEach((checkpoint, checkpointIndex) => {
+      if (!Array.isArray(checkpoint)) throw new Error(`${pack.pack_id}.vocabulary_checkpoints[${checkpointIndex}] must be an array`);
+      checkpoint.forEach((id, groupIndex) => children.push({
+        id, group: "vocabulary", groupIndex,
+        atomic_group_id: `${pack.pack_id}:VOCAB-CHECKPOINT-${String(checkpointIndex + 1).padStart(2, "0")}`,
+      }));
+    });
+  } else {
+    vocabulary.forEach((id, groupIndex) => children.push({ id, group: "vocabulary", groupIndex, atomic_group_id: null }));
   }
-  return children;
+
+  appendSingles("grammar", "grammar_item_ids");
+  appendSingles("story", "story_item_ids");
+  return { children, checkpointsMatch: vocabulary.length === 0 || checkpointsMatch };
 }
 
 function segmentChildren(packId, children, maxChildren) {
+  const units = [];
+  for (let i = 0; i < children.length;) {
+    const child = children[i];
+    if (child.atomic_group_id) {
+      const unit = [];
+      while (i < children.length && children[i].atomic_group_id === child.atomic_group_id) {
+        unit.push(children[i]);
+        i += 1;
+      }
+      units.push(unit);
+    } else {
+      units.push([child]);
+      i += 1;
+    }
+  }
+
   const segments = [];
-  for (let start = 0; start < children.length; start += maxChildren) {
-    const slice = children.slice(start, start + maxChildren);
+  let current = [];
+  const flush = () => {
+    if (!current.length) return;
     const number = segments.length + 1;
+    const start = segments.length ? segments[segments.length - 1].end_index + 1 : 0;
     segments.push({
       segment_id: `${packId}:S${String(number).padStart(2, "0")}`,
       segment_index: number - 1,
       start_index: start,
-      end_index: start + slice.length - 1,
-      child_count: slice.length,
-      child_ids: slice.map((child) => child.id),
-      groups: slice.map((child) => child.group),
-      checksum: sha256(canonicalJson(slice)),
+      end_index: start + current.length - 1,
+      child_count: current.length,
+      child_ids: current.map((entry) => entry.id),
+      groups: current.map((entry) => entry.group),
+      atomic_group_ids: [...new Set(current.map((entry) => entry.atomic_group_id).filter(Boolean))],
+      checksum: sha256(canonicalJson(current)),
     });
+    current = [];
+  };
+
+  const oversizedAtomicGroups = [];
+  for (const unit of units) {
+    if (unit.length > maxChildren) {
+      oversizedAtomicGroups.push({ group_id: unit[0].atomic_group_id, child_count: unit.length });
+      continue;
+    }
+    if (current.length && current.length + unit.length > maxChildren) flush();
+    current.push(...unit);
   }
-  return segments;
+  flush();
+  return { segments, oversizedAtomicGroups };
 }
 
 export function buildPackManifest(pack, knownIds, { maxChildren = 20, sourceCommit, sourceHashes }) {
@@ -113,8 +168,9 @@ export function buildPackManifest(pack, knownIds, { maxChildren = 20, sourceComm
   if (!Number.isInteger(pack?.day) || pack.day < 1 || pack.day > 90) findings.push({ code: "PACK_DAY_OUT_OF_RANGE" });
   if (!sourceCommit) findings.push({ code: "SOURCE_SNAPSHOT_UNPINNED" });
 
-  const children = orderedChildren(pack);
+  const { children, checkpointsMatch } = orderedChildren(pack);
   const ids = children.map((child) => child.id);
+  if (!checkpointsMatch) findings.push({ code: "VOCABULARY_CHECKPOINT_MISMATCH" });
   if (ids.some((id) => typeof id !== "string" || !id.trim())) findings.push({ code: "CHILD_ID_EMPTY" });
   if (new Set(ids).size !== ids.length) findings.push({ code: "CHILD_ID_DUPLICATE" });
 
@@ -129,7 +185,8 @@ export function buildPackManifest(pack, knownIds, { maxChildren = 20, sourceComm
     findings.push({ code: "NEW_CONTENT_ON_CATCHUP_DAY", actual: ids.length });
   }
 
-  const segments = segmentChildren(pack.pack_id ?? "INVALID-PACK", children, maxChildren);
+  const { segments, oversizedAtomicGroups } = segmentChildren(pack.pack_id ?? "INVALID-PACK", children, maxChildren);
+  if (oversizedAtomicGroups.length) findings.push({ code: "ATOMIC_GROUP_EXCEEDS_LIMIT", groups: oversizedAtomicGroups });
   const reconstructed = segments.flatMap((segment) => segment.child_ids);
   if (canonicalJson(reconstructed) !== canonicalJson(ids)) findings.push({ code: "SEGMENT_SEQUENCE_GAP" });
 
