@@ -32,12 +32,9 @@ export function Unit3() {
   };
 
   return (
-    <Shell path="/unit/3">
+    <Shell path="/unit/3" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{u.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="flex flex-col gap-1 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{u.title}</h1>
-          <Eyebrow ar="" en={u.kicker} />
-        </header>
+        <Eyebrow ar="" en={u.kicker} />
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">
         <ul className="m-0 flex list-none flex-col gap-2 p-0">

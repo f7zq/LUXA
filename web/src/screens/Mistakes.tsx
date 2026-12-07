@@ -36,11 +36,10 @@ export function Mistakes() {
   };
 
   return (
-    <Shell path="/mistakes">
+    <Shell path="/mistakes" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{m.title}</h1>}>
       <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1fr_260px] lg:items-start lg:gap-5">
         <div className="flex flex-col gap-3">
           <header className="flex flex-col gap-1 pt-1">
-            <h1 className="m-0 text-title font-bold text-ink">{m.title}</h1>
             <Eyebrow ar="" en={m.kicker} />
             <p className="m-0 mt-1 text-[10.5px] leading-[1.85] text-ink3">{m.lead}</p>
           </header>

@@ -43,9 +43,9 @@ export function Flashcards() {
   };
 
   return (
-    <Shell path="/flashcards">
+    <Shell path="/flashcards" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{f.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <TrainHead title={f.title} kicker={f.kicker} index={i + 1} total={cards.length} />
+        <TrainHead kicker={f.kicker} index={i + 1} total={cards.length} />
 
         <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={() => speak(card.word)} playLabel={f.title} />
 
@@ -69,7 +69,7 @@ export function Flashcards() {
           ) : null}
         </section>
 
-        <RowsCard title={f.collection} kicker={lang === 'ar' ? 'ادوات الربط · 20 بطاقة' : 'Linking words · 20 cards'} rows={f.rows} />
+        <RowsCard title={f.collection} kicker={lang === 'ar' ? 'أدوات الربط · 20 بطاقة' : 'Linking words · 20 cards'} rows={f.rows} />
 
         <TrainActions
           left={{ label: f.unsure, onClick: () => { say(f.unsureToast); setI((v) => v + 1); } }}

@@ -1598,13 +1598,13 @@ export const games = {
   duels: [
     {
       id: 'd1',
-      name: 'طارق منصور',
+      name: 'كريم فؤاد',
       score: '2 – 1',
       state: 'turn',
     },
     {
       id: 'd2',
-      name: 'سامي عبد الرحمن',
+      name: 'نور حسن',
       score: '1 – 1',
       state: 'waiting',
     },
@@ -2142,7 +2142,7 @@ export const notifications = {
     },
     { id: 'n2', name: 'يوسف كامل', initials: 'ي', text: 'بدأ يتتابعك', sub: '', time: 'قبل ساعة', unread: true },
     { id: 'n3', name: 'مجتمع القراءة', initials: 'ق', text: 'ذكرك في منشور', sub: '', time: 'قبل ساعتين', unread: true },
-    { id: 'n4', name: 'كريم فتحي', initials: 'ك', text: 'رد على تعليقك', sub: 'نفس المنشور', time: 'أمس', unread: false },
+    { id: 'n4', name: 'كريم فؤاد', initials: 'ك', text: 'رد على تعليقك', sub: 'نفس المنشور', time: 'أمس', unread: false },
     {
       id: 'n5',
       name: 'سلسلة الأيام',
@@ -2228,25 +2228,25 @@ export const unit = {
 
 export const review = {
   title: 'مراجعة اليوم',
-  kicker: 'REVIEW',
+  kicker: 'المراجعة',
   kickerAr: 'المراجعة',
-  question: 'ليه ظهرت النهاردة؟',
+  question: 'لماذا ظهرت اليوم؟',
   rows: [
     { id: 'r1', label: 'آخر مرة راجعتها', value: 'قبل 4 أيام' },
     { id: 'r2', label: 'اختلاف فيها', value: 'مرتين' },
     { id: 'r3', label: 'موعدها', value: 'النهاردة' },
   ],
   forgot: 'نسيتها',
-  keep: 'أنتظرها',
+  keep: 'أتذكرها',
   note: 'إن نسيتها فستعود إليك غدًا، وإن عرفتها فستتباعد 4 أيام.',
   forgotToast: 'ستعود إليك غدًا',
   keepToast: 'ستتباعد 4 أيام',
-  done: 'خلصت مراجعة النهاردة',
+  done: 'أنهيت مراجعة اليوم',
 };
 
 export const flashcards = {
   title: 'البطاقات',
-  kicker: 'أدوات الربط · FLASHCARDS',
+  kicker: 'أدوات الربط · بطاقات',
   meaningLabel: 'المعنى',
   collection: 'المجموعة',
   rows: [

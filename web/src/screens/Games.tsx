@@ -177,11 +177,27 @@ export function Games() {
                 (d.state === 'turn' || allDuels ? 'flex' : 'hidden lg:flex')
               }
             >
-              <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-goldBright">
-                {d.name.slice(0, 1)}
-              </span>
+              {hrefFor(d.name, d.id) ? (
+                <Link
+                  to={hrefFor(d.name, d.id)}
+                  aria-label={d.name}
+                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-goldBright"
+                >
+                  {d.name.slice(0, 1)}
+                </Link>
+              ) : (
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-goldBright">
+                  {d.name.slice(0, 1)}
+                </span>
+              )}
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <b className="block truncate text-[12px] font-bold text-ink">{d.name}</b>
+                {hrefFor(d.name, d.id) ? (
+                  <Link to={hrefFor(d.name, d.id)} className="block truncate text-[12px] font-bold text-ink hover:underline">
+                    {d.name}
+                  </Link>
+                ) : (
+                  <b className="block truncate text-[12px] font-bold text-ink">{d.name}</b>
+                )}
                 <span className="flex items-center gap-1.5">
                   <span className="text-[10px] text-ink3">{d.score}</span>
                   {d.state === 'turn' ? (

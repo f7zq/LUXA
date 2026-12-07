@@ -7,6 +7,7 @@ import { useStore } from '../store';
 import { Icon } from '../ui/icons';
 import { useStored } from '../lib/useStored';
 import type { IconName } from '../ui/icons';
+import { members } from '../content/members';
 
 /* 10 · 23 — الإشعارات. كل حاجة شغالة: الضغط على إشعار بيعلّمه مقروء، «علّم الكل مقروء» بيصفّر
    العداد، تاب التفضيلات بيعرض بطاقات التفضيل، وساعات الهدوء ووقت التذكير بيتغيّروا فعلاً. */
@@ -72,6 +73,8 @@ export function Notifications() {
       return !key || prefs[key] !== false;
     });
   const [tab, setTab] = useState<'activity' | 'prefs'>('activity');
+  /* The notices that name a member point at that member, so the name and the mark above it open the member's page. */
+  const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
   const quiet = s.quiet;
   const reminder = s.reminder;
   const [toast, setToast] = useState('');
@@ -190,37 +193,58 @@ export function Notifications() {
               </p>
             ) : null}
             <section className={'card divide-y divide-line overflow-hidden p-0' + (items.length === 0 ? ' hidden' : '')}>
-              {items.map((item) => (
-                <Link
-                  key={item.id}
-                  to={DEST[item.id] ?? '/notifications'}
-                  onClick={() => {
-                    if (!item.unread) return;
-                    readNotifs([item.id]);
-                  }}
-                  className="flex w-full items-start gap-2.5 px-3.5 py-3 text-start"
-                >
-                  <span className="mt-2 flex w-2 flex-none justify-center">
-                    {item.unread ? <span className="h-1.5 w-1.5 rounded-full bg-gold" /> : null}
-                  </span>
-                  <span
-                    className={
-                      'grid h-9 w-9 flex-none place-items-center rounded-full border ' +
-                      (LOOK[KIND[item.id]] ?? LOOK.system).tone
-                    }
-                  >
-                    <Icon name={(LOOK[KIND[item.id]] ?? LOOK.system).icon} size={16} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className={'block truncate text-[12px] font-bold ' + (item.unread ? 'text-goldBright' : 'text-ink')}>
-                      {item.name}
+              {items.map((item) => {
+                const to = handleByName[item.name] ? '/u/' + handleByName[item.name] : '';
+                const mark = () => {
+                  if (!item.unread) return;
+                  readNotifs([item.id]);
+                };
+                const dest = DEST[item.id] ?? '/notifications';
+                const tone = (LOOK[KIND[item.id]] ?? LOOK.system).tone;
+                const glyph = (LOOK[KIND[item.id]] ?? LOOK.system).icon;
+                return (
+                  <div key={item.id} className="flex w-full items-start gap-2.5 px-3.5 py-3">
+                    <span className="mt-2 flex w-2 flex-none justify-center">
+                      {item.unread ? <span className="h-1.5 w-1.5 rounded-full bg-gold" /> : null}
                     </span>
-                    <span className="block text-[11.5px] leading-[1.8] text-ink2">{item.text}</span>
-                    {item.sub ? <span className="block text-[10px] text-ink3">{item.sub}</span> : null}
-                    <span className="mt-0.5 block text-[10px] text-ink3">{item.time}</span>
-                  </span>
-                </Link>
-              ))}
+                    {to ? (
+                      <Link
+                        to={to}
+                        aria-label={item.name}
+                        className={'grid h-9 w-9 flex-none place-items-center rounded-full border ' + tone}
+                      >
+                        <Icon name={glyph} size={16} />
+                      </Link>
+                    ) : (
+                      <span className={'grid h-9 w-9 flex-none place-items-center rounded-full border ' + tone}>
+                        <Icon name={glyph} size={16} />
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1">
+                      {to ? (
+                        <Link
+                          to={to}
+                          className={
+                            'block truncate text-[12px] font-bold hover:underline ' +
+                            (item.unread ? 'text-goldBright' : 'text-ink')
+                          }
+                        >
+                          {item.name}
+                        </Link>
+                      ) : (
+                        <span className={'block truncate text-[12px] font-bold ' + (item.unread ? 'text-goldBright' : 'text-ink')}>
+                          {item.name}
+                        </span>
+                      )}
+                      <Link to={dest} onClick={mark} className="mt-0.5 block">
+                        <span className="block text-[11.5px] leading-[1.8] text-ink2">{item.text}</span>
+                        {item.sub ? <span className="block text-[10px] text-ink3">{item.sub}</span> : null}
+                        <span className="mt-0.5 block text-[10px] text-ink3">{item.time}</span>
+                      </Link>
+                    </span>
+                  </div>
+                );
+              })}
             </section>
 
             <div className="grid gap-3 lg:grid-cols-2">

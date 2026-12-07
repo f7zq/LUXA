@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { MentionField, MentionText } from '../ui/Mention';
@@ -12,7 +13,10 @@ import { useStore } from '../store';
    in this browser. */
 
 type Bi = { ar: string; en: string };
-type Sample = { id: string; author: Bi; initials: Bi; when: Bi; body: string; note: Bi };
+type Sample = { id: string; author: Bi; initials: Bi; when: Bi; body: string; note: Bi; member?: string };
+/** One post as the screen draws it, whoever wrote it. A member's post carries the member key so the name and the
+    initials above it open that member's page; what the reader posts locally has no member behind it. */
+type StoryRow = { id: string; author: string; initials: string; body: string; note: string; at: string; when: string; member?: string };
 type SampleNote = { id: string; author: Bi; initials: Bi; text: Bi; at: string; member?: string };
 /** One answer as the screen draws it, whether a member wrote it or the reader did. */
 type FeedRow = { id: string; author: string; initials: string; text: string; at: string; member?: string };
@@ -20,6 +24,7 @@ type FeedRow = { id: string; author: string; initials: string; text: string; at:
 const SAMPLES: Sample[] = [
   {
     id: 'story-1',
+    member: 'yousef',
     author: { ar: 'يوسف كامل', en: 'Yousef Kamel' },
     initials: { ar: 'ي', en: 'YK' },
     when: { ar: 'قبل ساعتين', en: '2 hours ago' },
@@ -28,6 +33,7 @@ const SAMPLES: Sample[] = [
   },
   {
     id: 'story-2',
+    member: 'nourhan',
     author: { ar: 'نورهان سعيد', en: 'Nourhan Saeed' },
     initials: { ar: 'ن', en: 'NS' },
     when: { ar: 'قبل ٥ ساعات', en: '5 hours ago' },
@@ -69,7 +75,7 @@ export function StoryFeed() {
      English names and English notes instead of Arabic text sitting inside it. */
   const L = (v: Bi) => (lang === 'ar' ? v.ar : v.en);
 
-  const stories = [
+  const stories: StoryRow[] = [
     ...s.stories.map((x) => ({
       ...x,
       when: new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).format(new Date(x.at)),
@@ -150,11 +156,30 @@ export function StoryFeed() {
         return (
           <article key={story.id} className="flex flex-col gap-2.5 rounded-[10px] border border-line bg-surface2 p-3">
             <div className="flex items-center gap-2">
-              <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[10.5px] font-bold text-goldBright">
-                {story.initials}
-              </span>
+              {story.member ? (
+                <Link
+                  to={'/u/' + handleOf(story.member)}
+                  aria-label={story.author}
+                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[10.5px] font-bold text-goldBright"
+                >
+                  {story.initials}
+                </Link>
+              ) : (
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[10.5px] font-bold text-goldBright">
+                  {story.initials}
+                </span>
+              )}
               <span className="min-w-0 flex-1 text-end">
-                <b className="block truncate text-[11.5px] font-bold text-ink">{story.author}</b>
+                {story.member ? (
+                  <Link
+                    to={'/u/' + handleOf(story.member)}
+                    className="block truncate text-[11.5px] font-bold text-ink hover:underline"
+                  >
+                    {story.author}
+                  </Link>
+                ) : (
+                  <b className="block truncate text-[11.5px] font-bold text-ink">{story.author}</b>
+                )}
                 <span className="block text-[9.5px] text-ink3">{story.when}</span>
               </span>
             </div>
@@ -215,7 +240,16 @@ export function StoryFeed() {
                               {f.initials}
                             </span>
                             <span className="min-w-0 flex-1 text-end">
-                              <b className="block text-[9.5px] font-semibold text-ink2">{f.author}</b>
+                              {f.member ? (
+                                <Link
+                                  to={'/u/' + handleOf(f.member)}
+                                  className="block text-[9.5px] font-semibold text-ink2 hover:underline"
+                                >
+                                  {f.author}
+                                </Link>
+                              ) : (
+                                <b className="block text-[9.5px] font-semibold text-ink2">{f.author}</b>
+                              )}
                               <MentionText text={f.text} className="block text-[10.5px] leading-[1.8] text-ink" />
                               {f.member ? (
                                 <button

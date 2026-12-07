@@ -1688,13 +1688,13 @@ export const en: Dict = {
     duels: [
       {
         id: 'd1',
-        name: 'Tarek Mansour',
+        name: 'Karim Fouad',
         score: '2 – 1',
         state: 'turn',
       },
       {
         id: 'd2',
-        name: 'Sami Abdelrahman',
+        name: 'Nour Hassan',
         score: '1 – 1',
         state: 'waiting',
       },
@@ -2228,7 +2228,7 @@ export const en: Dict = {
       },
       { id: 'n2', name: 'Youssef Kamel', initials: 'Y', text: 'started following you', sub: '', time: 'an hour ago', unread: true },
       { id: 'n3', name: 'Reading Community', initials: 'R', text: 'mentioned you in a post', sub: '', time: 'two hours ago', unread: true },
-      { id: 'n4', name: 'Karim Fathy', initials: 'K', text: 'replied to your comment', sub: 'same post', time: 'yesterday', unread: false },
+      { id: 'n4', name: 'Karim Fouad', initials: 'K', text: 'replied to your comment', sub: 'same post', time: 'yesterday', unread: false },
       {
         id: 'n5',
         name: 'Day streak',

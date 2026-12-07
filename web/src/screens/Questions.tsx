@@ -50,12 +50,9 @@ export function Questions() {
   };
 
   return (
-    <Shell path="/questions">
+    <Shell path="/questions" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{q.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="flex flex-col gap-1 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{q.title}</h1>
-          <Eyebrow ar="" en={q.kicker} />
-        </header>
+        <Eyebrow ar="" en={q.kicker} />
 
         {composing ? (
           <section className="rounded-[12px] border border-line bg-surface p-3.5">

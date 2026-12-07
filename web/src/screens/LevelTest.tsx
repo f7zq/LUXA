@@ -43,12 +43,9 @@ export function LevelTest() {
   ];
 
   return (
-    <Shell path="/level-test">
+    <Shell path="/level-test" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{l.title}</h1>}>
       <div className="flex flex-col gap-3 lg:gap-4">
-        <header className="flex flex-col items-end gap-1 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{l.title}</h1>
-          <Eyebrow ar="" en={l.kicker} />
-        </header>
+        <Eyebrow ar="" en={l.kicker} />
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">

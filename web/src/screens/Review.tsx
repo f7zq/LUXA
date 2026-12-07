@@ -48,9 +48,9 @@ export function Review() {
   };
 
   return (
-    <Shell path="/review">
+    <Shell path="/review" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{r.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <TrainHead title={r.title} kicker={r.kicker} index={i + 1} total={cards.length} />
+        <TrainHead kicker={r.kicker} index={i + 1} total={cards.length} />
 
         <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={speak} playLabel={r.title} />
         <p className="m-0 text-center text-[11.5px] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>

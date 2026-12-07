@@ -7,6 +7,7 @@ import { Toast } from '../ui/Toast';
 import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { members } from '../content/members';
 
 /* 03 · الرسائل (390) and 16 · الرسائل (1440), 13 · المحادثة (390), 28 · المحادثة · رد (1440),
    29 · المحادثة · منتقي الإيموجي (1440).
@@ -257,6 +258,8 @@ type Bubble = {
 
 export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const { t, lang } = useI18n();
+  /* A quoted line names the member who wrote it, so that name opens their page too. */
+  const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
   const th = t.messages.thread;
   const loc = useLocation();
   const convId = (loc.state as { conv?: string } | null)?.conv ?? 'c0';
@@ -266,6 +269,9 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const convo = s.convos.find((c) => c.id === convId);
   const sample = convId.startsWith('c') ? t.messages.conversations[Number(convId.slice(1))] : undefined;
   const name = convo?.name ?? sample?.name ?? th.name;
+  /* A sample conversation belongs to a member, so the name and the initials in the header open that member's page.
+     A chat the reader started locally has nobody behind it and the header stays plain text. */
+  const handle = convId.startsWith('c') ? (CONVO_HANDLE[Number(convId.slice(1))] ?? '') : '';
   const initials = convo?.initials ?? sample?.initials ?? th.initials;
   const base = (convId === 'c0' ? th.messages : []) as unknown as Bubble[];
   const mine: Bubble[] = s.sent
@@ -442,13 +448,32 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                 </div>
               ) : null}
             </span>
-            <span className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright">
-              {initials}
-              <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
+            <span className="relative flex-none">
+              {handle ? (
+                <Link
+                  to={'/u/' + handle}
+                  aria-label={name}
+                  className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright"
+                >
+                  {initials}
+                  <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
+                </Link>
+              ) : (
+                <span className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-gold/50 bg-surface3 text-sm2 font-bold text-goldBright">
+                  {initials}
+                  <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
+                </span>
+              )}
             </span>
             <div className="flex min-w-0 flex-1 flex-col items-start">
               <span className="flex items-center gap-1.5">
-                <b className="truncate text-sm2 font-bold text-ink">{name}</b>
+                {handle ? (
+                  <Link to={'/u/' + handle} className="truncate text-sm2 font-bold text-ink hover:underline">
+                    {name}
+                  </Link>
+                ) : (
+                  <b className="truncate text-sm2 font-bold text-ink">{name}</b>
+                )}
                 {muted ? (
                   <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[9px] font-semibold text-ink2">{th.badgeMuted}</span>
                 ) : null}
@@ -491,7 +516,18 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                       ) : null}
                       {m.quote ? (
                         <span className={'mb-1.5 block min-w-0 overflow-hidden border-s-2 ps-2 ' + (m.mine ? 'border-goldInk/50' : 'border-gold/60')}>
-                          <span className={'block text-[10.5px] font-bold ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}>{m.quote.name}</span>
+                          {handleByName[m.quote.name] ? (
+                            <Link
+                              to={'/u/' + handleByName[m.quote.name]}
+                              className={'block text-[10.5px] font-bold hover:underline ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}
+                            >
+                              {m.quote.name}
+                            </Link>
+                          ) : (
+                            <span className={'block text-[10.5px] font-bold ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}>
+                              {m.quote.name}
+                            </span>
+                          )}
                           <span className={'block line-clamp-1 text-[11px] ' + (m.mine ? 'text-goldInk/75' : 'text-ink2')}>{m.quote.text}</span>
                         </span>
                       ) : null}

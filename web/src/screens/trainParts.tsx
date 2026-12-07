@@ -3,17 +3,21 @@ import { Icon } from '../ui/icons';
 /* Shared pieces for the training screens: head with a counter and progress, the media card that holds the
    word, the rows card for the numbers, and the two answer buttons. */
 
-export function TrainHead({ title, kicker, index, total }: { title: string; kicker: string; index: number; total: number }) {
+/* The title of a training screen rides in the shell's one-row header, so the head here carries the counter, the
+   term and the progress bar only. */
+export function TrainHead({ kicker, index, total }: { kicker: string; index: number; total: number }) {
   const pct = Math.round((index / Math.max(total, 1)) * 100);
+  /* The letter-spaced caps treatment is for a Latin label. Arabic joins its letters, so spacing them pulls the
+     word apart, and the Arabic label carries no case at all. */
+  const latin = /[A-Za-z]/.test(kicker);
   return (
     <header className="flex flex-col gap-1.5 pt-1">
-      <div className="flex items-end justify-between gap-3">
-        <h1 className="m-0 text-title font-bold text-ink">{title}</h1>
+      <div className="flex items-end justify-end gap-3">
         <span className="text-[11px] font-semibold text-ink2" dir="ltr">
           {index} / {total}
         </span>
       </div>
-      <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{kicker}</span>
+      <span className={'text-[9px] font-semibold text-goldBright ' + (latin ? 'uppercase tracking-[0.18em]' : '')}>{kicker}</span>
       <div className="mt-0.5 h-1 w-full overflow-hidden rounded-full bg-surface2">
         <div className="h-full rounded-full bg-goldgrad" style={{ width: pct + '%' }} />
       </div>
