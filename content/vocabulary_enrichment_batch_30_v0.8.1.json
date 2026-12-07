@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Thirtieth controlled batch enriching the next 20 uncovered vocabulary sense IDs after contemporary in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "content",
+      "word": "content",
+      "level": "B1",
+      "source_definition": "The ideas, information, or material inside a book, website, or message, or the things held inside something.",
+      "source_ar": "محتوى",
+      "collocations": [
+        {
+          "en": "website content",
+          "ar": "محتوى الموقع"
+        },
+        {
+          "en": "educational content",
+          "ar": "محتوى تعليمي"
+        }
+      ],
+      "additional_example": {
+        "en": "The website publishes new educational content every week.",
+        "ar": "ينشر الموقع محتوى تعليميًا جديدًا كل أسبوع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is website content?",
+        "answer": "the information and material published on a website",
+        "options": [
+          "the information and material published on a website",
+          "the computer used to visit a website",
+          "the internet cable in an office",
+          "the person who repairs a screen"
+        ],
+        "explanation_en": "Content is the information, ideas, or material included in something such as a website, book, or message."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contest",
+      "word": "contest",
+      "level": "B2",
+      "source_definition": "A competition or game to see who is best; to argue against a decision or result, or to compete for something.",
+      "source_ar": "مسابقة",
+      "collocations": [
+        {
+          "en": "enter a contest",
+          "ar": "يشارك في مسابقة"
+        },
+        {
+          "en": "beauty contest",
+          "ar": "مسابقة جمال"
+        }
+      ],
+      "additional_example": {
+        "en": "She entered a writing contest and won first prize.",
+        "ar": "شاركت في مسابقة للكتابة وفازت بالجائزة الأولى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a writing contest?",
+        "answer": "a competition in which people submit written work",
+        "options": [
+          "a meeting about office rules",
+          "a competition in which people submit written work",
+          "a class where everyone reads silently",
+          "a list of books in a library"
+        ],
+        "explanation_en": "A contest is a competition; as a verb, contest can mean formally challenge a decision or result."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "context",
+      "word": "context",
+      "level": "A2",
+      "source_definition": "The words around a word that help explain its meaning, or the situation in which an event happens.",
+      "source_ar": "سياق",
+      "collocations": [
+        {
+          "en": "in context",
+          "ar": "في السياق"
+        },
+        {
+          "en": "historical context",
+          "ar": "السياق التاريخي"
+        }
+      ],
+      "additional_example": {
+        "en": "You can often understand a new word by reading it in context.",
+        "ar": "يمكنك غالبًا فهم كلمة جديدة من خلال قراءتها في سياقها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does context help you understand?",
+        "answer": "the meaning of something within its surrounding situation",
+        "options": [
+          "the color of a printed page",
+          "the meaning of something within its surrounding situation",
+          "the price of every book",
+          "the number of letters in a word"
+        ],
+        "explanation_en": "Context is the surrounding words or situation that help explain the meaning of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "continent",
+      "word": "continent",
+      "level": "A2",
+      "source_definition": "One of the seven huge main areas of land on Earth, such as Africa, Asia, or Europe.",
+      "source_ar": "قارة",
+      "collocations": [
+        {
+          "en": "African continent",
+          "ar": "القارة الأفريقية"
+        },
+        {
+          "en": "seven continents",
+          "ar": "القارات السبع"
+        }
+      ],
+      "additional_example": {
+        "en": "Africa is the second-largest continent in the world.",
+        "ar": "أفريقيا هي ثاني أكبر قارة في العالم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which of these is a continent?",
+        "answer": "Asia",
+        "options": [
+          "Asia",
+          "The Atlantic Ocean",
+          "The Mediterranean Sea",
+          "The Nile River"
+        ],
+        "explanation_en": "A continent is one of Earth's major land areas, such as Africa, Asia, Europe, or North America."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "continue",
+      "word": "continue",
+      "level": "A2",
+      "source_definition": "To keep doing something without stopping, or to start again after a pause.",
+      "source_ar": "يستمر",
+      "collocations": [
+        {
+          "en": "continue working",
+          "ar": "يواصل العمل"
+        },
+        {
+          "en": "continue the lesson",
+          "ar": "يواصل الدرس"
+        }
+      ],
+      "additional_example": {
+        "en": "After a short break, we will continue the lesson.",
+        "ar": "بعد استراحة قصيرة، سنواصل الدرس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “continue reading” mean?",
+        "answer": "keep reading",
+        "options": [
+          "stop reading forever",
+          "keep reading",
+          "throw the book away",
+          "read the first page again only"
+        ],
+        "explanation_en": "Continue means keep doing something or begin doing it again after a pause."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "continuous",
+      "word": "continuous",
+      "level": "B1",
+      "source_definition": "Happening or going on without stopping or breaking.",
+      "source_ar": "مستمر",
+      "collocations": [
+        {
+          "en": "continuous improvement",
+          "ar": "تحسين مستمر"
+        },
+        {
+          "en": "continuous noise",
+          "ar": "ضوضاء متواصلة"
+        }
+      ],
+      "additional_example": {
+        "en": "Continuous practice can gradually improve your pronunciation.",
+        "ar": "يمكن أن يؤدي التدريب المستمر إلى تحسين نطقك تدريجيًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a sound is continuous, it…",
+        "answer": "keeps going without a break",
+        "options": [
+          "keeps going without a break",
+          "happens for one second only",
+          "never starts",
+          "changes into silence immediately"
+        ],
+        "explanation_en": "Continuous describes something that carries on without interruption."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contract",
+      "word": "contract",
+      "level": "B2",
+      "source_definition": "A formal written legal agreement between two or more sides; to become smaller, catch a disease, or make a formal agreement.",
+      "source_ar": "عقد",
+      "collocations": [
+        {
+          "en": "sign a contract",
+          "ar": "يوقع عقدًا"
+        },
+        {
+          "en": "employment contract",
+          "ar": "عقد عمل"
+        }
+      ],
+      "additional_example": {
+        "en": "Read the contract carefully before you sign it.",
+        "ar": "اقرأ العقد بعناية قبل أن توقعه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an employment contract?",
+        "answer": "a formal agreement between an employer and a worker",
+        "options": [
+          "a list of weekend activities",
+          "a formal agreement between an employer and a worker",
+          "a personal shopping receipt",
+          "a school timetable"
+        ],
+        "explanation_en": "Contract is a legal agreement; as a verb, it can also mean become smaller or catch an illness."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contrast",
+      "word": "contrast",
+      "level": "B1",
+      "source_definition": "A clear difference between two or more things when compared; to compare things to show how different they are.",
+      "source_ar": "تباين",
+      "collocations": [
+        {
+          "en": "in contrast",
+          "ar": "على النقيض"
+        },
+        {
+          "en": "sharp contrast",
+          "ar": "تباين واضح"
+        }
+      ],
+      "additional_example": {
+        "en": "In contrast to last year, this summer has been unusually cool.",
+        "ar": "على النقيض من العام الماضي، كان هذا الصيف باردًا بشكل غير معتاد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “in contrast” introduce?",
+        "answer": "a difference between two things",
+        "options": [
+          "a difference between two things",
+          "a reason to repeat the same idea",
+          "a list of instructions",
+          "a statement that two things are identical"
+        ],
+        "explanation_en": "Contrast highlights a difference between people, things, or situations."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contribute",
+      "word": "contribute",
+      "level": "B2",
+      "source_definition": "To give money, ideas, time, or help to achieve something together with others, or to be one reason something happens.",
+      "source_ar": "يساهم في",
+      "collocations": [
+        {
+          "en": "contribute to a project",
+          "ar": "يساهم في مشروع"
+        },
+        {
+          "en": "contribute money",
+          "ar": "يساهم بالمال"
+        }
+      ],
+      "additional_example": {
+        "en": "Every team member can contribute ideas to improve the product.",
+        "ar": "يمكن لكل عضو في الفريق المساهمة بأفكار لتحسين المنتج."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you contribute to a project, you…",
+        "answer": "give something to help it succeed",
+        "options": [
+          "prevent anyone from working",
+          "give something to help it succeed",
+          "leave before it begins",
+          "remove all its resources"
+        ],
+        "explanation_en": "Contribute means give something such as time, money, ideas, or effort to a shared activity or result."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contribution",
+      "word": "contribution",
+      "level": "B2",
+      "source_definition": "Something you give or do to help make something successful.",
+      "source_ar": "مساهمة",
+      "collocations": [
+        {
+          "en": "make a contribution",
+          "ar": "يقدم مساهمة"
+        },
+        {
+          "en": "valuable contribution",
+          "ar": "مساهمة قيّمة"
+        }
+      ],
+      "additional_example": {
+        "en": "Her contribution helped the team finish the project on time.",
+        "ar": "ساعدت مساهمتها الفريق على إنهاء المشروع في الموعد المحدد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a valuable contribution to a team?",
+        "answer": "something useful that helps the team",
+        "options": [
+          "something useful that helps the team",
+          "a task that delays everyone",
+          "a reason to stop communicating",
+          "an unrelated personal complaint"
+        ],
+        "explanation_en": "A contribution is something given or done to support a group, activity, or result."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "control",
+      "word": "control",
+      "level": "A2",
+      "source_definition": "The power to direct or manage someone or something; to make someone or something do what you want.",
+      "source_ar": "سيطرة",
+      "collocations": [
+        {
+          "en": "take control",
+          "ar": "يتولى السيطرة"
+        },
+        {
+          "en": "control the situation",
+          "ar": "يسيطر على الموقف"
+        }
+      ],
+      "additional_example": {
+        "en": "The driver kept control of the car on the wet road.",
+        "ar": "حافظ السائق على السيطرة على السيارة على الطريق المبتل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “take control of a situation” mean?",
+        "answer": "start directing or managing what happens",
+        "options": [
+          "start directing or managing what happens",
+          "leave without making a decision",
+          "make the situation more confusing",
+          "pretend the situation does not exist"
+        ],
+        "explanation_en": "Control can mean power over something or the act of directing and managing it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "convenient",
+      "word": "convenient",
+      "level": "B1",
+      "source_definition": "Easy to use, reach, or do, or fitting well with your plans and schedule.",
+      "source_ar": "مناسب",
+      "collocations": [
+        {
+          "en": "convenient location",
+          "ar": "موقع مناسب"
+        },
+        {
+          "en": "convenient time",
+          "ar": "وقت مناسب"
+        }
+      ],
+      "additional_example": {
+        "en": "Online lessons are convenient because I can study at home.",
+        "ar": "الدروس عبر الإنترنت مناسبة لأنني أستطيع الدراسة في المنزل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a meeting time is convenient, it…",
+        "answer": "fits your schedule well",
+        "options": [
+          "is impossible to attend",
+          "fits your schedule well",
+          "is always very early",
+          "has no date"
+        ],
+        "explanation_en": "Convenient describes something easy or suitable for your needs, location, or schedule."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conversation",
+      "word": "conversation",
+      "level": "A1",
+      "source_definition": "An informal talk between two or more people about thoughts, news, or ideas.",
+      "source_ar": "محادثة",
+      "collocations": [
+        {
+          "en": "have a conversation",
+          "ar": "يجري محادثة"
+        },
+        {
+          "en": "casual conversation",
+          "ar": "محادثة عادية"
+        }
+      ],
+      "additional_example": {
+        "en": "We had a short conversation about our weekend plans.",
+        "ar": "أجرينا محادثة قصيرة حول خطط عطلة نهاية الأسبوع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a conversation?",
+        "answer": "a talk between two or more people",
+        "options": [
+          "a talk between two or more people",
+          "a written shopping list",
+          "a type of computer game",
+          "a speech with no listeners"
+        ],
+        "explanation_en": "A conversation is a spoken exchange of ideas or information between people."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "convert",
+      "word": "convert",
+      "level": "B2",
+      "source_definition": "To change something from one form, use, or system into another.",
+      "source_ar": "يحول",
+      "collocations": [
+        {
+          "en": "convert a file",
+          "ar": "يحول ملفًا"
+        },
+        {
+          "en": "convert into energy",
+          "ar": "يحول إلى طاقة"
+        }
+      ],
+      "additional_example": {
+        "en": "This tool can convert a document from Word format to PDF.",
+        "ar": "يمكن لهذه الأداة تحويل مستند من تنسيق وورد إلى PDF."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to convert a file?",
+        "answer": "change it into a different format",
+        "options": [
+          "delete it permanently",
+          "change it into a different format",
+          "print it without opening it",
+          "move the computer to another room"
+        ],
+        "explanation_en": "Convert means change something into a different form, format, or system."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "convince",
+      "word": "convince",
+      "level": "B1",
+      "source_definition": "To make someone believe that something is true, or persuade them to do something.",
+      "source_ar": "يقنع",
+      "collocations": [
+        {
+          "en": "convince someone",
+          "ar": "يقنع شخصًا"
+        },
+        {
+          "en": "convince someone to try",
+          "ar": "يقنع شخصًا بالتجربة"
+        }
+      ],
+      "additional_example": {
+        "en": "The evidence convinced the team that the new approach was better.",
+        "ar": "أقنعت الأدلة الفريق بأن النهج الجديد أفضل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you convince someone, you…",
+        "answer": "make them believe or agree with something",
+        "options": [
+          "make them believe or agree with something",
+          "stop them from hearing you",
+          "hide all the information",
+          "ask them to forget your name"
+        ],
+        "explanation_en": "Convince means cause someone to believe something or persuade them to take an action."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "convinced",
+      "word": "convinced",
+      "level": "B2",
+      "source_definition": "Completely sure and believing that something is true.",
+      "source_ar": "مقتنع تمامًا",
+      "collocations": [
+        {
+          "en": "be convinced that",
+          "ar": "يكون مقتنعًا بأن"
+        },
+        {
+          "en": "fully convinced",
+          "ar": "مقتنع تمامًا"
+        }
+      ],
+      "additional_example": {
+        "en": "After seeing the results, I was convinced that the method worked.",
+        "ar": "بعد رؤية النتائج، كنت مقتنعًا بأن الطريقة نجحت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are convinced that something is true, you…",
+        "answer": "strongly believe that it is true",
+        "options": [
+          "strongly believe that it is true",
+          "have no opinion about it",
+          "know nothing about it",
+          "are trying to hide it"
+        ],
+        "explanation_en": "Convinced describes someone who is sure that an idea or statement is true."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cook",
+      "word": "cook",
+      "level": "A1",
+      "source_definition": "To prepare food by heating it; a person who prepares and cooks food.",
+      "source_ar": "يطبخ",
+      "collocations": [
+        {
+          "en": "cook dinner",
+          "ar": "يطبخ العشاء"
+        },
+        {
+          "en": "cook a meal",
+          "ar": "يعد وجبة"
+        }
+      ],
+      "additional_example": {
+        "en": "I usually cook dinner for my family on Fridays.",
+        "ar": "عادةً ما أطبخ العشاء لعائلتي أيام الجمعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “cook dinner” mean?",
+        "answer": "prepare the evening meal",
+        "options": [
+          "prepare the evening meal",
+          "wash the dinner plates only",
+          "buy a table for dinner",
+          "invite people without food"
+        ],
+        "explanation_en": "Cook can mean prepare food using heat or refer to a person whose job is preparing food."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cookie",
+      "word": "cookie",
+      "level": "A2",
+      "source_definition": "A small, flat, sweet baked treat, or a small file saved on your browser by a website.",
+      "source_ar": "بسكويت / ملف تعريف ارتباط",
+      "collocations": [
+        {
+          "en": "chocolate chip cookie",
+          "ar": "بسكويت برقائق الشوكولاتة"
+        },
+        {
+          "en": "browser cookie",
+          "ar": "ملف تعريف ارتباط المتصفح"
+        }
+      ],
+      "additional_example": {
+        "en": "The website uses a cookie to remember your language preference.",
+        "ar": "يستخدم الموقع ملف تعريف ارتباط لتذكر تفضيلك للغة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In a website privacy notice, what is a cookie?",
+        "answer": "a small piece of data saved by the browser",
+        "options": [
+          "a sweet baked snack",
+          "a small piece of data saved by the browser",
+          "a computer screen setting",
+          "a type of internet cable"
+        ],
+        "explanation_en": "Cookie can mean a small sweet baked food or, in computing, a small data file stored by a website in a browser."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cooking",
+      "word": "cooking",
+      "level": "A1",
+      "source_definition": "The activity of preparing food, or food made in a particular style.",
+      "source_ar": "الطبخ",
+      "collocations": [
+        {
+          "en": "home cooking",
+          "ar": "الطبخ المنزلي"
+        },
+        {
+          "en": "cooking skills",
+          "ar": "مهارات الطبخ"
+        }
+      ],
+      "additional_example": {
+        "en": "Cooking at home can help you learn new skills.",
+        "ar": "يمكن أن يساعدك الطبخ في المنزل على تعلم مهارات جديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does cooking involve?",
+        "answer": "preparing food",
+        "options": [
+          "preparing food",
+          "repairing a computer",
+          "writing a newspaper",
+          "building a road"
+        ],
+        "explanation_en": "Cooking is the activity or skill of preparing food."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cool",
+      "word": "cool",
+      "level": "A1",
+      "source_definition": "Slightly cold in a pleasant way, calm, or very good and fashionable; to become or make slightly colder.",
+      "source_ar": "بارد قليلًا",
+      "collocations": [
+        {
+          "en": "cool weather",
+          "ar": "طقس معتدل البرودة"
+        },
+        {
+          "en": "cool down",
+          "ar": "يهدأ / يبرد"
+        }
+      ],
+      "additional_example": {
+        "en": "Let's sit outside while the evening air is cool.",
+        "ar": "دعنا نجلس في الخارج بينما يكون هواء المساء لطيف البرودة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “The water is cool,” what does “cool” mean?",
+        "answer": "slightly cold in a pleasant way",
+        "options": [
+          "boiling hot",
+          "slightly cold in a pleasant way",
+          "completely frozen",
+          "very dry"
+        ],
+        "explanation_en": "Cool can describe a pleasantly low temperature, a calm manner, or something fashionable in informal English."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
