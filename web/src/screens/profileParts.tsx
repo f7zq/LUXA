@@ -110,7 +110,25 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
               <Icon name="dots" size={15} />
             </button>
             {menu ? (
-              <div className="absolute end-0 top-11 z-30 w-44 rounded-[10px] border border-line bg-surface2 p-1 shadow-pop">
+              <div className="absolute bottom-11 end-0 z-30 w-44 rounded-[10px] border border-line bg-surface2 p-1 shadow-pop">
+                {[
+                  { to: '/orders', label: t.orders.title },
+                  { to: '/subscription', label: t.subscription.title },
+                  { to: '/messages', label: t.messages.title },
+                ].map((r) => (
+                  <button
+                    key={r.to}
+                    type="button"
+                    onClick={() => {
+                      setMenu(false);
+                      nav(r.to);
+                    }}
+                    className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink2"
+                  >
+                    {r.label}
+                  </button>
+                ))}
+                <div className="my-1 h-px bg-line" />
                 <button type="button" onClick={copyLink} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink">
                   {p.menu.copy}
                 </button>
