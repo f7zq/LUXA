@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Batch 21: second 20 of the next 50 uncovered vocabulary sense IDs after cannot.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "cat",
+      "word": "cat",
+      "level": "A1",
+      "source_definition": "A small furry animal with four legs and a tail, often kept as a pet.",
+      "source_ar": "قطة",
+      "collocations": [
+        {
+          "en": "pet cat",
+          "ar": "قطة أليفة"
+        },
+        {
+          "en": "cat food",
+          "ar": "طعام القطط"
+        }
+      ],
+      "additional_example": {
+        "en": "Our cat sleeps on the sofa every afternoon.",
+        "ar": "تنام قطتنا على الأريكة كل بعد ظهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What kind of animal is a cat?",
+        "answer": "A small furry animal often kept as a pet.",
+        "options": [
+          "A small furry animal often kept as a pet.",
+          "A large farm machine.",
+          "A kind of bird.",
+          "A sea animal."
+        ],
+        "explanation_en": "A cat is a small furry animal that people often keep as a pet."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "catch",
+      "word": "catch",
+      "level": "A2",
+      "source_definition": "To grab something moving, get on a bus or train in time, or get an illness; the act of catching something, or a hidden problem in a deal.",
+      "source_ar": "يمسك",
+      "collocations": [
+        {
+          "en": "catch a ball",
+          "ar": "يمسك كرة"
+        },
+        {
+          "en": "catch a bus",
+          "ar": "يلحق بالحافلة"
+        }
+      ],
+      "additional_example": {
+        "en": "Run, or you'll miss the chance to catch the bus.",
+        "ar": "أسرع، وإلا ستفوتك فرصة اللحاق بالحافلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “catch the bus” mean?",
+        "answer": "Get on the bus before it leaves.",
+        "options": [
+          "Get on the bus before it leaves.",
+          "Drive the bus yourself.",
+          "Wait for the next bus all day.",
+          "Repair the bus engine."
+        ],
+        "explanation_en": "“Catch” can mean grab, reach transport in time, or become ill."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "category",
+      "word": "category",
+      "level": "B1",
+      "source_definition": "A group of people or things that share similar qualities.",
+      "source_ar": "فئة",
+      "collocations": [
+        {
+          "en": "category of books",
+          "ar": "فئة من الكتب"
+        },
+        {
+          "en": "different categories",
+          "ar": "فئات مختلفة"
+        }
+      ],
+      "additional_example": {
+        "en": "Please put each file in the correct category.",
+        "ar": "من فضلك ضع كل ملف في الفئة الصحيحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a category?",
+        "answer": "A group of things with similar features.",
+        "options": [
+          "A group of things with similar features.",
+          "A single item with no connection to others.",
+          "A place where people sleep.",
+          "A tool used to open doors."
+        ],
+        "explanation_en": "A category is a group whose members share similar qualities."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cause",
+      "word": "cause",
+      "level": "A2",
+      "source_definition": "The reason something happens, or an idea or goal people support; to make something happen, especially something bad.",
+      "source_ar": "سبب",
+      "collocations": [
+        {
+          "en": "main cause",
+          "ar": "السبب الرئيسي"
+        },
+        {
+          "en": "cause a problem",
+          "ar": "يسبب مشكلة"
+        }
+      ],
+      "additional_example": {
+        "en": "Heavy rain was the main cause of the delay.",
+        "ar": "كان المطر الغزير السبب الرئيسي للتأخير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the cause of an event?",
+        "answer": "The reason it happens.",
+        "options": [
+          "The reason it happens.",
+          "The place where it ends.",
+          "The person who watches it.",
+          "The time it is remembered."
+        ],
+        "explanation_en": "“Cause” can mean a reason, a supported goal, or to make something happen."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ceiling",
+      "word": "ceiling",
+      "level": "B1",
+      "source_definition": "The inside top surface of a room, or an upper limit.",
+      "source_ar": "سقف الغرفة",
+      "collocations": [
+        {
+          "en": "high ceiling",
+          "ar": "سقف مرتفع"
+        },
+        {
+          "en": "ceiling fan",
+          "ar": "مروحة سقف"
+        }
+      ],
+      "additional_example": {
+        "en": "A small lamp hangs from the ceiling.",
+        "ar": "يتدلى مصباح صغير من سقف الغرفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is a ceiling?",
+        "answer": "At the top inside surface of a room.",
+        "options": [
+          "At the top inside surface of a room.",
+          "Under the floor.",
+          "Outside the front door.",
+          "Along the bottom of a wall."
+        ],
+        "explanation_en": "A ceiling is the inside upper surface of a room."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "celebrate",
+      "word": "celebrate",
+      "level": "A2",
+      "source_definition": "To do something fun and special for an important event or happy day.",
+      "source_ar": "يحتفل",
+      "collocations": [
+        {
+          "en": "celebrate a birthday",
+          "ar": "يحتفل بعيد ميلاد"
+        },
+        {
+          "en": "celebrate a success",
+          "ar": "يحتفل بنجاح"
+        }
+      ],
+      "additional_example": {
+        "en": "We're going out to celebrate her graduation.",
+        "ar": "سنخرج للاحتفال بتخرجها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why might people celebrate?",
+        "answer": "To mark a special or happy event.",
+        "options": [
+          "To mark a special or happy event.",
+          "To hide an important announcement.",
+          "To cancel every planned activity.",
+          "To practice for an ordinary workday."
+        ],
+        "explanation_en": "“Celebrate” means do something special for an important or happy occasion."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "celebration",
+      "word": "celebration",
+      "level": "B1",
+      "source_definition": "A happy event or party held for a special occasion.",
+      "source_ar": "احتفال",
+      "collocations": [
+        {
+          "en": "birthday celebration",
+          "ar": "احتفال بعيد ميلاد"
+        },
+        {
+          "en": "family celebration",
+          "ar": "احتفال عائلي"
+        }
+      ],
+      "additional_example": {
+        "en": "The family planned a celebration for their grandparents' anniversary.",
+        "ar": "خططت العائلة لاحتفال بمناسبة ذكرى زواج الجدين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a celebration?",
+        "answer": "A happy event for a special occasion.",
+        "options": [
+          "A happy event for a special occasion.",
+          "A formal complaint about a service.",
+          "A regular work meeting.",
+          "A private medical examination."
+        ],
+        "explanation_en": "A celebration is an event or party marking a special occasion."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "celebrity",
+      "word": "celebrity",
+      "level": "A2",
+      "source_definition": "A famous person, especially in entertainment or sports.",
+      "source_ar": "شخص مشهور",
+      "collocations": [
+        {
+          "en": "TV celebrity",
+          "ar": "شخصية تلفزيونية مشهورة"
+        },
+        {
+          "en": "celebrity news",
+          "ar": "أخبار المشاهير"
+        }
+      ],
+      "additional_example": {
+        "en": "The celebrity spoke to reporters outside the theater.",
+        "ar": "تحدث الشخص المشهور إلى الصحفيين خارج المسرح."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a celebrity?",
+        "answer": "A well-known person.",
+        "options": [
+          "A well-known person.",
+          "Someone whose name nobody knows.",
+          "A person who repairs roads.",
+          "A student taking a first lesson."
+        ],
+        "explanation_en": "A celebrity is someone famous, often in entertainment or sports."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cell",
+      "word": "cell",
+      "level": "A2",
+      "source_definition": "The smallest living unit of a plant or animal, a small locked room in a prison, or a short word for cell phone.",
+      "source_ar": "خلية",
+      "collocations": [
+        {
+          "en": "human cell",
+          "ar": "خلية بشرية"
+        },
+        {
+          "en": "cell phone",
+          "ar": "هاتف محمول"
+        }
+      ],
+      "additional_example": {
+        "en": "Scientists studied how the cell responds to heat.",
+        "ar": "درس العلماء كيفية استجابة الخلية للحرارة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In biology, what is a cell?",
+        "answer": "The smallest basic unit of a living thing.",
+        "options": [
+          "The smallest basic unit of a living thing.",
+          "A complete planet.",
+          "A large type of animal.",
+          "A piece of office furniture."
+        ],
+        "explanation_en": "In biology, a cell is the basic structural unit of living organisms."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cent",
+      "word": "cent",
+      "level": "A1",
+      "source_definition": "A small coin worth one hundredth of a dollar or euro.",
+      "source_ar": "سنت",
+      "collocations": [
+        {
+          "en": "one cent",
+          "ar": "سنت واحد"
+        },
+        {
+          "en": "fifty cents",
+          "ar": "خمسون سنتًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The sticker costs only fifty cents.",
+        "ar": "لا يتجاوز سعر الملصق خمسين سنتًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How much is one cent in a dollar?",
+        "answer": "One hundredth of a dollar.",
+        "options": [
+          "One hundredth of a dollar.",
+          "One tenth of a dollar.",
+          "Half a dollar.",
+          "One whole dollar."
+        ],
+        "explanation_en": "One cent is 1/100 of a dollar; some other currencies also use cents."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "center",
+      "word": "center",
+      "level": "A1",
+      "source_definition": "The middle point or main area of something, or a building for a special activity; to put in the middle or focus on.",
+      "source_ar": "مركز",
+      "collocations": [
+        {
+          "en": "city center",
+          "ar": "وسط المدينة"
+        },
+        {
+          "en": "shopping center",
+          "ar": "مركز تسوق"
+        }
+      ],
+      "additional_example": {
+        "en": "The hotel is in the center of the city.",
+        "ar": "يقع الفندق في وسط المدينة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is the center of something?",
+        "answer": "In its middle or main area.",
+        "options": [
+          "In its middle or main area.",
+          "At the farthest outside edge.",
+          "Only below the ground.",
+          "At the end of a long road."
+        ],
+        "explanation_en": "“Center” means the middle or main area; it can also name a facility."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "central",
+      "word": "central",
+      "level": "B1",
+      "source_definition": "In the middle of a place, or very important to something.",
+      "source_ar": "مركزي",
+      "collocations": [
+        {
+          "en": "central location",
+          "ar": "موقع مركزي"
+        },
+        {
+          "en": "central idea",
+          "ar": "الفكرة الرئيسية"
+        }
+      ],
+      "additional_example": {
+        "en": "Trust is central to a good friendship.",
+        "ar": "الثقة عنصر أساسي في الصداقة الجيدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If an idea is central to a plan, what does that mean?",
+        "answer": "It is very important to the plan.",
+        "options": [
+          "It is very important to the plan.",
+          "It is unrelated to the plan.",
+          "It is the last thing to be considered.",
+          "It is a small decoration."
+        ],
+        "explanation_en": "“Central” can mean located in the middle or especially important."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "century",
+      "word": "century",
+      "level": "A2",
+      "source_definition": "A period of 100 years.",
+      "source_ar": "قرن",
+      "collocations": [
+        {
+          "en": "21st century",
+          "ar": "القرن الحادي والعشرون"
+        },
+        {
+          "en": "over a century",
+          "ar": "أكثر من قرن"
+        }
+      ],
+      "additional_example": {
+        "en": "The old bridge has stood here for more than a century.",
+        "ar": "ظل الجسر القديم قائمًا هنا لأكثر من قرن."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How many years are in a century?",
+        "answer": "One hundred years.",
+        "options": [
+          "One hundred years.",
+          "Ten years.",
+          "Fifty years.",
+          "One thousand years."
+        ],
+        "explanation_en": "A century is a period of one hundred years."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ceremony",
+      "word": "ceremony",
+      "level": "B1",
+      "source_definition": "A formal public or traditional event held on a special occasion.",
+      "source_ar": "مراسم",
+      "collocations": [
+        {
+          "en": "opening ceremony",
+          "ar": "حفل الافتتاح"
+        },
+        {
+          "en": "wedding ceremony",
+          "ar": "مراسم الزواج"
+        }
+      ],
+      "additional_example": {
+        "en": "The award ceremony begins at seven tonight.",
+        "ar": "يبدأ حفل توزيع الجوائز في السابعة مساء اليوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a ceremony?",
+        "answer": "A formal event for a special occasion.",
+        "options": [
+          "A formal event for a special occasion.",
+          "A casual conversation on the phone.",
+          "A routine shopping list.",
+          "A private daily exercise."
+        ],
+        "explanation_en": "A ceremony is a formal event that marks a special occasion."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "certain",
+      "word": "certain",
+      "level": "A2",
+      "source_definition": "Completely sure without doubt, or referring to a particular thing without naming it.",
+      "source_ar": "متأكد؛ معين",
+      "collocations": [
+        {
+          "en": "certain about",
+          "ar": "متأكد من"
+        },
+        {
+          "en": "a certain person",
+          "ar": "شخص معين"
+        }
+      ],
+      "additional_example": {
+        "en": "I'm certain that I locked the front door.",
+        "ar": "أنا متأكد من أنني أغلقت الباب الأمامي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are certain, how do you feel?",
+        "answer": "Sure and without doubt.",
+        "options": [
+          "Sure and without doubt.",
+          "Confused about every detail.",
+          "Uninterested in the result.",
+          "Angry with everyone."
+        ],
+        "explanation_en": "“Certain” can mean sure, or refer to a particular but unnamed thing."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "certainly",
+      "word": "certainly",
+      "level": "A2",
+      "source_definition": "Without any doubt; also used politely to say \"yes.\"",
+      "source_ar": "بالتأكيد / حتمًا",
+      "collocations": [
+        {
+          "en": "certainly true",
+          "ar": "صحيح بالتأكيد"
+        },
+        {
+          "en": "certainly possible",
+          "ar": "ممكن بالتأكيد"
+        }
+      ],
+      "additional_example": {
+        "en": "“Could you help me?” “Certainly!”",
+        "ar": "«هل يمكنك مساعدتي؟» «بالتأكيد!»"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “certainly” often express?",
+        "answer": "Agreement or strong confidence.",
+        "options": [
+          "Agreement or strong confidence.",
+          "A refusal to answer.",
+          "A question about location.",
+          "A feeling of physical pain."
+        ],
+        "explanation_en": "“Certainly” means without doubt and is also a polite way to say yes."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chain",
+      "word": "chain",
+      "level": "B1",
+      "source_definition": "A line of metal rings joined together, a group of connected stores or events; to fasten something with a chain.",
+      "source_ar": "سلسلة",
+      "collocations": [
+        {
+          "en": "chain reaction",
+          "ar": "تفاعل متسلسل"
+        },
+        {
+          "en": "bicycle chain",
+          "ar": "سلسلة دراجة"
+        }
+      ],
+      "additional_example": {
+        "en": "The bicycle chain needs to be cleaned.",
+        "ar": "تحتاج سلسلة الدراجة إلى التنظيف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a metal chain made of?",
+        "answer": "Connected metal rings.",
+        "options": [
+          "Connected metal rings.",
+          "Pieces of folded paper.",
+          "A row of wooden chairs.",
+          "A set of glass bottles."
+        ],
+        "explanation_en": "A chain is a series of connected links; the word also describes connected groups or events."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chair",
+      "word": "chair",
+      "level": "A1",
+      "source_definition": "A seat for one person with a back and usually four legs, or the person leading a committee or meeting; to lead a meeting or committee.",
+      "source_ar": "كرسي",
+      "collocations": [
+        {
+          "en": "office chair",
+          "ar": "كرسي مكتب"
+        },
+        {
+          "en": "chair a meeting",
+          "ar": "يرأس اجتماعًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Please pull up a chair and join us.",
+        "ar": "من فضلك أحضر كرسيًا وانضم إلينا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a chair in a room?",
+        "answer": "A seat for one person.",
+        "options": [
+          "A seat for one person.",
+          "A table for six people.",
+          "A wall decoration.",
+          "A type of floor covering."
+        ],
+        "explanation_en": "A chair is a seat; “chair” can also refer to the leader of a meeting."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "challenge",
+      "word": "challenge",
+      "level": "B1",
+      "source_definition": "A difficult task that tests your skill or strength; to invite someone to compete, or to question if something is true or fair.",
+      "source_ar": "تحدٍ",
+      "collocations": [
+        {
+          "en": "face a challenge",
+          "ar": "يواجه تحديًا"
+        },
+        {
+          "en": "big challenge",
+          "ar": "تحدٍ كبير"
+        }
+      ],
+      "additional_example": {
+        "en": "Learning a new language can be a fun challenge.",
+        "ar": "قد يكون تعلم لغة جديدة تحديًا ممتعًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a challenge?",
+        "answer": "A difficult task that tests your abilities.",
+        "options": [
+          "A difficult task that tests your abilities.",
+          "A task that requires no effort at all.",
+          "A reward given after shopping.",
+          "A place to store old books."
+        ],
+        "explanation_en": "A challenge tests someone's ability, effort, or determination."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "champion",
+      "word": "champion",
+      "level": "B1",
+      "source_definition": "A person or team that wins first place in a competition, or someone who strongly supports a cause.",
+      "source_ar": "بطل",
+      "collocations": [
+        {
+          "en": "world champion",
+          "ar": "بطل العالم"
+        },
+        {
+          "en": "defending champion",
+          "ar": "حامل اللقب"
+        }
+      ],
+      "additional_example": {
+        "en": "The team became national champions last year.",
+        "ar": "أصبح الفريق أبطالًا وطنيين العام الماضي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a champion in a competition?",
+        "answer": "The person or team that wins.",
+        "options": [
+          "The person or team that wins.",
+          "The person who sells tickets.",
+          "The referee who starts the game.",
+          "A spectator who leaves early."
+        ],
+        "explanation_en": "A champion wins a competition or strongly supports a cause."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
