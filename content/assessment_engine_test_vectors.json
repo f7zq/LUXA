@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-assessment-golden-vectors-not-connected",
+  "generated_on": "2026-12-07",
+  "policy_ref": "content/assessment_selection_policy.json",
+  "cases": [
+    {
+      "id": "draft-item-excluded",
+      "candidate": {
+        "status": "draft",
+        "key_valid": true,
+        "assets_ready": true
+      },
+      "expected": {
+        "eligible": false,
+        "reason": "not-approved"
+      }
+    },
+    {
+      "id": "missing-answer-key-excluded",
+      "candidate": {
+        "status": "approved",
+        "key_valid": false,
+        "assets_ready": true
+      },
+      "expected": {
+        "eligible": false,
+        "reason": "invalid-answer-key"
+      }
+    },
+    {
+      "id": "missing-required-audio-excluded",
+      "candidate": {
+        "status": "approved",
+        "key_valid": true,
+        "assets_ready": false,
+        "required_asset": "audio"
+      },
+      "expected": {
+        "eligible": false,
+        "reason": "required-asset-unavailable"
+      }
+    },
+    {
+      "id": "wrong-dimension-excluded",
+      "candidate": {
+        "status": "approved",
+        "key_valid": true,
+        "assets_ready": true,
+        "dimension": "reading"
+      },
+      "request": {
+        "required_dimensions": [
+          "listening"
+        ]
+      },
+      "expected": {
+        "eligible": false,
+        "reason": "dimension-mismatch"
+      }
+    },
+    {
+      "id": "same-assessment-duplicate-excluded",
+      "candidate": {
+        "status": "approved",
+        "key_valid": true,
+        "assets_ready": true
+      },
+      "request": {
+        "already_selected": true
+      },
+      "expected": {
+        "eligible": false,
+        "reason": "duplicate-in-assessment"
+      }
+    },
+    {
+      "id": "exposure-cooldown-excluded",
+      "candidate": {
+        "status": "approved",
+        "key_valid": true,
+        "assets_ready": true,
+        "exposure_blocked": true
+      },
+      "expected": {
+        "eligible": false,
+        "reason": "exposure-cooldown"
+      }
+    },
+    {
+      "id": "same-seed-stable-order",
+      "request": {
+        "seed": "a-123|policy-1",
+        "candidate_ids": [
+          "q3",
+          "q1",
+          "q2"
+        ]
+      },
+      "expected": {
+        "same_frozen_inputs_same_order": true
+      }
+    },
+    {
+      "id": "insufficient-listening-pool",
+      "request": {
+        "mode": "vocabulary-checkpoint",
+        "required_dimensions": [
+          "recognition",
+          "recall",
+          "listening_recognition",
+          "sentence_use"
+        ],
+        "available_dimensions": [
+          "recognition",
+          "recall",
+          "sentence_use"
+        ]
+      },
+      "expected": {
+        "status": "insufficient-item-pool",
+        "missing": [
+          "listening_recognition"
+        ]
+      }
+    },
+    {
+      "id": "recall-without-options-required",
+      "request": {
+        "mode": "vocabulary-checkpoint",
+        "recall_has_options": true
+      },
+      "expected": {
+        "status": "insufficient-item-pool",
+        "reason": "no-options-recall-missing"
+      }
+    },
+    {
+      "id": "partial-credit-not-defined",
+      "response": {
+        "earned_parts": 1,
+        "possible_parts": 2,
+        "partial_credit_rule": null
+      },
+      "expected": {
+        "score_status": "unscorable"
+      }
+    },
+    {
+      "id": "technical-failure-not-wrong",
+      "response": {
+        "result": "audio_playback_failed"
+      },
+      "expected": {
+        "result": "unscorable",
+        "counts_as_incorrect": false
+      }
+    },
+    {
+      "id": "threshold-no-premature-rounding",
+      "response": {
+        "earned": 799,
+        "possible": 1000,
+        "threshold": 80
+      },
+      "expected": {
+        "score_percent": 79.9,
+        "passed": false
+      }
+    },
+    {
+      "id": "core-floor-blocks-overall-pass",
+      "response": {
+        "overall": 84,
+        "skills": {
+          "reading": 90,
+          "listening": 90,
+          "writing": 90,
+          "speaking": 66
+        },
+        "minimum_core": 65
+      },
+      "expected": {
+        "passed": true
+      }
+    },
+    {
+      "id": "core-floor-failure-blocks-pass",
+      "response": {
+        "overall": 91,
+        "skills": {
+          "reading": 90,
+          "listening": 90,
+          "writing": 90,
+          "speaking": 64
+        },
+        "minimum_core": 65
+      },
+      "expected": {
+        "passed": false,
+        "reason": "core-skill-floor-failed"
+      }
+    },
+    {
+      "id": "missing-core-skill-incomplete",
+      "response": {
+        "overall": 90,
+        "skills": {
+          "reading": 90,
+          "listening": 90,
+          "writing": 90
+        },
+        "required_skills": [
+          "reading",
+          "listening",
+          "writing",
+          "speaking"
+        ]
+      },
+      "expected": {
+        "status": "incomplete",
+        "missing": [
+          "speaking"
+        ]
+      }
+    },
+    {
+      "id": "low-confidence-production-human-review",
+      "response": {
+        "task_type": "writing",
+        "automated_confidence": "low",
+        "rubric_valid": true
+      },
+      "expected": {
+        "status": "needs-human-review"
+      }
+    },
+    {
+      "id": "duplicate-submission-idempotent",
+      "submission": {
+        "submission_id": "sub-001",
+        "already_processed": true
+      },
+      "expected": {
+        "create_second_score_event": false,
+        "return_prior_result": true
+      }
+    },
+    {
+      "id": "retest-fresh-context-same-construct",
+      "request": {
+        "retest": true,
+        "prior_item": "q1",
+        "alternate_item": "q2",
+        "same_target": true,
+        "same_dimension": true,
+        "new_context": true
+      },
+      "expected": {
+        "alternate_eligible": true
+      }
+    },
+    {
+      "id": "different-skill-not-valid-substitute",
+      "request": {
+        "required_dimension": "listening",
+        "candidate_dimension": "reading"
+      },
+      "expected": {
+        "eligible": false,
+        "reason": "dimension-mismatch"
+      }
+    },
+    {
+      "id": "invalidated-item-breaks-coverage",
+      "assessment": {
+        "required_dimensions": [
+          "reading",
+          "listening"
+        ],
+        "selected_dimensions": [
+          "reading",
+          "listening"
+        ],
+        "invalidated_dimension": "listening"
+      },
+      "expected": {
+        "status": "invalidated",
+        "passed": false
+      }
+    }
+  ],
+  "invariants": [
+    "Hard filters are never relaxed to reach requested item count.",
+    "Unscorable technical events do not count as incorrect.",
+    "Assessment results do not directly set mastery or due dates.",
+    "Required skill dimensions remain independently visible.",
+    "Answer keys are not included in learner-facing payloads."
+  ]
+}
