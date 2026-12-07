@@ -3,7 +3,7 @@ import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
-import { useStore } from '../store';
+import { REWARD, useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
@@ -20,7 +20,7 @@ export function Review() {
   const r = t.review;
   const [i, setI] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
-  const { s, missWord } = useStore();
+  const { s, missWord, addPoints } = useStore();
   /* The reader's own words come first: what they skipped or finished in the lesson is what today's review
      is made of. The sample cards stay behind them so the queue is never empty. */
   const own = [...s.wordsSkipped, ...s.wordsLearned].map((w) => ({ word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en }));
@@ -32,7 +32,11 @@ export function Review() {
     window.setTimeout(() => setToast(null), 2000);
   };
 
+  /* A review session is the whole queue. Answering the last card finishes it and records one review; when the
+     plan's day is full the queue stops on that card and the bar says why. */
   const next = (msg: string) => {
+    const last = i + 1 >= cards.length;
+    if (last && !addPoints(REWARD.practice, 'practice')) return;
     say(msg);
     setI((v) => (v + 1) % cards.length);
   };

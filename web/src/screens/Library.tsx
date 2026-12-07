@@ -44,7 +44,11 @@ export function Library() {
   const L = t.library;
   const nav = useNavigate();
   const [filter, setFilter] = useState<'all' | Kind>('all');
-  const { s, toggleSavedWord } = useStore();
+  const { s, toggleSavedWord, openLibraryItem } = useStore();
+  /* The day's library number comes from the plan; the piece opens only while there is room left today. */
+  const open = (id: string) => {
+    if (openLibraryItem(id)) nav('/library/story');
+  };
 
   const shown = filter === 'all' ? ITEMS : ITEMS.filter((i) => i.kind === filter);
   const kindName = (k: Kind) => (k === 'story' ? L.stories : k === 'dialog' ? L.dialogues : L.articles);
@@ -89,7 +93,7 @@ export function Library() {
           </div>
           <button
             type="button"
-            onClick={() => nav('/library/story')}
+            onClick={() => open(current.id)}
             className="h-10 flex-none rounded-[10px] border border-lineWarm bg-surface px-4 text-[11.5px] font-bold text-ink"
           >
             {L.continueCta}
@@ -125,7 +129,7 @@ export function Library() {
                 <button
                   key={i.id}
                   type="button"
-                  onClick={() => nav('/library/story')}
+                  onClick={() => open(i.id)}
                   className="card flex items-center gap-2.5 p-3 text-start"
                 >
                   <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
@@ -153,7 +157,7 @@ export function Library() {
                 <button
                   key={i.id}
                   type="button"
-                  onClick={() => nav('/library/story')}
+                  onClick={() => open(i.id)}
                   className="card overflow-hidden p-0 text-start"
                 >
                   <span className="relative grid h-[74px] place-items-center bg-gradient-to-br from-surface2 via-surface to-surface3">

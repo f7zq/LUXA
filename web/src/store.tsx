@@ -51,6 +51,8 @@ export type State = {
   /** Words the reader got wrong in review; «أتقنتها» takes one back out. */
   mistakes: Word[];
   lessonsDone: string[];
+  /** Library pieces opened, one row each, so the plan's daily library limit has something to count. */
+  libraryOpens?: { id: string; at: string }[];
   posts: OwnPost[];
   liked: Record<string, boolean>;
   saved: Record<string, boolean>;
@@ -109,6 +111,7 @@ const EMPTY: State = {
   wordsSaved: [],
   mistakes: [],
   lessonsDone: [],
+  libraryOpens: [],
   posts: [],
   liked: {},
   saved: {},
@@ -194,7 +197,7 @@ export type Store = {
   /** true when the browser refused to keep the last change */
   saveError: boolean;
   /** the activity whose daily limit the plan has reached, if one has */
-  limitNotice: '' | 'reviews' | 'games';
+  limitNotice: '' | 'reviews' | 'games' | 'library';
   dismissLimit: () => void;
   /** offers the refused write again */
   retrySave: () => void;
@@ -202,6 +205,8 @@ export type Store = {
   touch: () => void;
   /** Records points; false when a daily limit stopped the activity, so the screen can leave it unplayed. */
   addPoints: (n: number, label?: PointEntry['label']) => boolean;
+  /** Counts a library piece against the day's limit; false when the plan has no room left today. */
+  openLibraryItem: (id: string) => boolean;
   /** Sends an object to the panel's moderation queue. */
   report: (kind: Report['kind'], target: string, name: string) => void;
   /** Hides an object for the reader only; the same call brings it back. */
@@ -297,7 +302,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* A refused write is the one failure this build can really have: the session keeps working, but nothing new is
      kept on the device. The flag puts that on screen, with the same write offered again. */
   const [saveError, setSaveError] = useState(false);
-  const [limitNotice, setLimitNotice] = useState<'' | 'reviews' | 'games'>('');
+  const [limitNotice, setLimitNotice] = useState<'' | 'reviews' | 'games' | 'library'>('');
   /* The actions are built once, so the limit guard reads the state through a ref rather than closing over it. */
   const sRef = useRef(s);
   sRef.current = s;
@@ -332,11 +337,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     /* The daily limits the owner set in the admin panel, applied where the activity is recorded: a review or a
        game that would go past the number for this plan is not counted, and the bar says why. The free row and the
        paid rows come from the same two places the admin editor writes and the subscription page reads. */
-    const blockedByLimit = (p: State, key: 'reviews' | 'games'): boolean => {
+    const limitFor = (p: State, key: 'reviews' | 'games' | 'library'): number | null => {
       const row = kidsMode(p) ? 'kids' : p.plan === 'plus' ? (p.planTerm === 'perMonth' ? 'm1' : p.planTerm === 'perTwoMonths' ? 'm2' : 'y1') : null;
-      const limit = row ? readLimits()[row][key === 'games' ? 'games' : 'reviews'] : (FREE_LIMITS[key === 'games' ? 'games' : 'reviews'] as number);
-      if (limit === null || typeof limit !== 'number') return false;
-      return usedToday(p.pointLog, key === 'games' ? 'game' : 'practice') >= limit;
+      const v = row ? readLimits()[row][key] : FREE_LIMITS[key];
+      return typeof v === 'number' ? v : null;
+    };
+    const usedTodayFor = (p: State, key: 'reviews' | 'games' | 'library'): number => {
+      if (key === 'library') {
+        const today = new Date().toISOString().slice(0, 10);
+        return (p.libraryOpens ?? []).filter((e) => e.at.slice(0, 10) === today).length;
+      }
+      return usedToday(p.pointLog, key === 'games' ? 'game' : 'practice');
+    };
+    const blockedByLimit = (p: State, key: 'reviews' | 'games' | 'library'): boolean => {
+      const limit = limitFor(p, key);
+      return limit !== null && usedTodayFor(p, key) >= limit;
     };
 
     const addPoints = (n: number, label?: PointEntry['label']) => {
@@ -357,8 +372,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return true;
     };
 
+    /* Opening a library piece is what the plan's daily library number counts; past it the piece does not open and
+       the bar says why. */
+    const openLibraryItem = (id: string): boolean => {
+      if (blockedByLimit(sRef.current, 'library')) {
+        setLimitNotice('library');
+        return false;
+      }
+      patch((p) => ({ ...p, libraryOpens: [{ id, at: new Date().toISOString() }, ...(p.libraryOpens ?? [])].slice(0, 200) }));
+      return true;
+    };
+
     return {
       touch,
+      openLibraryItem,
       addPoints,
       report: (kind, target, name) =>
         patch((p) => ({
