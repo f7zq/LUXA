@@ -52,6 +52,7 @@ export const nav = {
 
 export const side = {
   learningKicker: 'YOUR NEXT LEARNING STEP',
+  learningKickerAr: 'خطوتك التعليمية الجاية',
   learningTitle: 'مسارك التعليمي',
   learningText: 'أنت في اليوم 12 من 90. درس اليوم 15 دقيقة على الشاشة والعمل، ولديك 18 كلمة مستحقة للمراجعة.',
   learningCta: '⟦افتح|افتحي⟧ مسارك',
@@ -67,6 +68,7 @@ export const side = {
 export const home = {
   title: 'الرئيسية',
   eyebrow: 'SOCIAL FIRST · LEARNING EVERYWHERE',
+  eyebrowAr: 'مجتمع أولًا · تعلّم في كل مكان',
   stories: [
     { label: 'سلوى · قراءة', name: 'سلوى', topic: 'قراءة', time: 'قبل ساعتين', flag: '' },
     { label: 'يوسف · كلمة', name: 'يوسف', topic: 'كلمة', time: 'قبل ٣ ساعات', flag: '' },
@@ -437,6 +439,7 @@ export const landing = {
     signIn: '⟦سجّل الدخول|سجّلي الدخول|تسجيل الدخول⟧',
     proof: '⟦تعلّم، شارك، ونافس مجتمعك|تعلّمي، شاركي، ونافسي مجتمعك|تعلّم ومشاركة ومنافسة في مجتمعك⟧',
     orbit: 'LEARN · PLAY · CONNECT',
+    orbitAr: 'تعلّم · العب · تواصل',
     cards: [
       { title: 'مجتمع', sub: 'أصدقاء وأفكار' },
       { title: 'تحديات', sub: 'اللعب والتقدّم' },
@@ -461,6 +464,7 @@ export const landing = {
    server and nothing real is sent, the thread just shows how a conversation looks. */
 export const messages = {
   eyebrow: 'MESSAGES',
+  eyebrowAr: 'الرسايل',
   title: 'الرسائل',
   newMessage: 'محادثة جديدة',
   search: '⟦ابحث|ابحثي⟧ في المحادثات...',
@@ -630,6 +634,7 @@ export const communities = {
 export const admin = {
   title: 'لوحة التحكم',
   eyebrow: 'CONTROL PANEL',
+  eyebrowAr: 'لوحة التحكم',
   sub: 'كل حاجة بتحصل هنا: المراجعة، البلاغات، الدعم، البوت، النقاط، وإعدادات الموقع.',
   stats: [
     { value: '24', label: 'متصلين الآن', note: '٣+ من أمس' },
@@ -677,6 +682,7 @@ export const admin = {
 export const adminReports = {
   title: 'البلاغات',
   eyebrow: 'ADMIN · MODERATION',
+  eyebrowAr: 'الإدارة · المراجعة',
   filters: { open: 'جديد', review: 'قيد المراجعة', closed: 'مغلق' },
   actions: { hide: 'أخف المنشور', ignore: 'تجاهل البلاغ', log: 'السجل' },
   hidden: 'تم إخفاء المحتوى',
@@ -1309,6 +1315,7 @@ export const adminHub = {
 export const games = {
   title: 'الألعاب والتحديات',
   eyebrow: 'PLAY & COMPETE',
+  eyebrowAr: 'العب ونافس',
   level: {
     title: 'المستوى 7 · لاعب نشط',
     sub: '450 من 600 نقطة للمستوى التالي',
@@ -1316,6 +1323,7 @@ export const games = {
   },
   daily: {
     kicker: 'DAILY CHALLENGE',
+    kickerAr: 'تحدي اليوم',
     title: 'تحدي اليوم: سباق الكلمات',
     meta: '10 أسئلة · 3 دقائق · +50 نقطة',
     start: '⟦ابدأ|ابدئي⟧',
@@ -1340,6 +1348,7 @@ export const games = {
     {
       id: 'spelling',
       tag: 'SPELLING',
+      tagAr: 'التهجئة',
       title: 'تحدي التهجئة',
       sub: '⟦اسمع|اسمعي⟧ الكلمة واكتبها صحيحة',
       best: '280',
@@ -1349,6 +1358,7 @@ export const games = {
     {
       id: 'race',
       tag: 'WORD RACE',
+      tagAr: 'سباق الكلمات',
       title: 'سباق الكلمات',
       sub: '⟦اختر|اختاري⟧ المترادف قبل ما ينتهي الوقت',
       best: '320',
@@ -1358,6 +1368,7 @@ export const games = {
     {
       id: 'sentence',
       tag: 'SENTENCE',
+      tagAr: 'الجملة',
       title: 'رتب الجملة',
       sub: '⟦رتّب|رتّبي⟧ الكلمات لجملة صحيحة',
       best: '190',
@@ -1367,6 +1378,7 @@ export const games = {
     {
       id: 'guess',
       tag: 'WORD GUESS',
+      tagAr: 'تخمين الكلمة',
       title: 'خمن الكلمة',
       sub: 'خمّن من تعريفها في 6 محاولات',
       best: '240',
@@ -1376,6 +1388,7 @@ export const games = {
     {
       id: 'duel',
       tag: 'VOCAB DUEL',
+      tagAr: 'مبارزة المفردات',
       title: 'المبارزة',
       sub: 'بارز لاعبًا على كلمات درسك',
       best: '90',
@@ -1385,6 +1398,7 @@ export const games = {
     {
       id: 'listening',
       tag: 'LISTENING',
+      tagAr: 'الاستماع',
       title: 'تحدي الاستماع',
       sub: '⟦اسمع|اسمعي⟧ المقطع وحدد الكلمة',
       best: '150',
@@ -1460,6 +1474,7 @@ export const games = {
 export const learn = {
   title: 'تعلّم',
   eyebrow: 'YOUR 90-DAY PATH',
+  eyebrowAr: 'مسارك في ٩٠ يوم',
   streak: {
     label: '5 أيام متتالية',
     week: 'الأسبوع الحالي',
@@ -1501,6 +1516,7 @@ export const learn = {
   ],
   lesson: {
     day: 'DAY 12 / 90',
+    dayAr: 'اليوم ١٢ من ٩٠',
     title: 'درس اليوم: التسوق والشراء',
     meta: '15 دقيقة · مفردات + استماع',
     start: '⟦ابدأ|ابدئي⟧ الدرس',
@@ -1570,6 +1586,7 @@ export const learn = {
   ],
   word: {
     kicker: 'WORD OF THE DAY',
+    kickerAr: 'كلمة اليوم',
     word: 'bargain',
     phonetic: '/ˈbɑː.ɡɪn/',
     meaning: 'صفقة رابحة · شيء بسعر أقل من قيمته',
@@ -1661,6 +1678,7 @@ export const learn = {
 export const profile = {
   title: 'ملفي الشخصي',
   eyebrow: 'PROFILE',
+  eyebrowAr: 'الملف الشخصي',
   avatar: 'P',
   plus: 'LUXA Plus',
   name: 'مصطفى الجوهري',
@@ -1966,6 +1984,7 @@ export const lesson = {
   title: 'رحلتك التعليمية',
   hero: {
     kicker: 'CONTINUE WHERE YOU LEFT OFF',
+    kickerAr: 'كمّل من حيث وقفت',
     unit: 'الوحدة 3 · التسوق والشراء',
     sub: 'درس النهاردة 15 دقيقة عن التسوق والشراء، وعندك 18 كلمة مستحقة للمراجعة.',
     step: 'درس 6 من 12',
@@ -1997,6 +2016,7 @@ export const lesson = {
 
 export const unit = {
   kicker: 'UNIT 3 · A2',
+  kickerAr: 'الوحدة ٣ · A2',
   title: 'الوحدة ٣ · الحياة اليومية',
   lessons: [
     { id: 'l1', title: 'الشرح · أدوات الربط', meta: 'أساسي · شرح', state: 'done', chip: 'مكتمل' },
@@ -2018,6 +2038,7 @@ export const unit = {
 export const review = {
   title: 'مراجعة اليوم',
   kicker: 'REVIEW',
+  kickerAr: 'المراجعة',
   question: 'ليه ظهرت النهاردة؟',
   rows: [
     { id: 'r1', label: 'آخر مرة راجعتها', value: 'قبل 4 أيام' },
@@ -2053,6 +2074,7 @@ export const flashcards = {
 export const speed = {
   title: 'تحدي السرعة',
   kicker: 'SPEED CHALLENGE',
+  kickerAr: 'تحدي السرعة',
   sub: '20 كلمة في 60 ثانية. اختار المعنى قبل ما ينتهي الوقت.',
   seconds: 'ثانية',
   series: 'السلسلة',
@@ -2068,6 +2090,7 @@ export const speed = {
 export const practice = {
   title: 'مركز التدريب',
   kicker: 'PRACTICE CENTER',
+  kickerAr: 'مركز التدريب',
   tabs: [
     { id: 'smart', label: 'المراجعة الذكية', to: '/review' },
     { id: 'fast', label: 'تدريب سريع', to: '/speed' },
@@ -2091,6 +2114,7 @@ export const practice = {
 export const questions = {
   title: 'أسئلة المتعلمين',
   kicker: 'STUDENT QUESTIONS',
+  kickerAr: 'أسئلة الطلاب',
   cta: '⟦اطرح|اطرحي⟧ سؤالًا',
   solved: 'تم الحل',
   meta: '{a} إجابات · مفيد {h}',
@@ -2154,6 +2178,7 @@ export const questions = {
 export const mistakes = {
   title: 'أخطائي',
   kicker: 'MY MISTAKES',
+  kickerAr: 'أخطائي',
   lead: 'كل كلمة غلطت فيها، مع معناها وصوتها وإجابتها الصحيحة.',
   count: '{n} كلمات تحتاج مراجعة',
   range: 'آخر 7 أيام',
@@ -2189,6 +2214,7 @@ export const mistakes = {
 export const placement = {
   title: 'اختبار تحديد المستوى',
   kicker: 'PLACEMENT TEST',
+  kickerAr: 'اختبار تحديد المستوى',
   subtitle: '⟦حدد|حددي⟧ مستواك أولًا',
   roundChip: 'الجولة 3',
   progress: '{n} / 15',
@@ -2210,6 +2236,7 @@ export const placement = {
 export const levelTest = {
   title: 'اختيار المستوى',
   kicker: 'LEVEL EXAM',
+  kickerAr: 'اختبار المستوى',
   level: 'المستوى',
   unit: 'الوحدة',
   done: 'مكتمل',

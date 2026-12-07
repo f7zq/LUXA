@@ -5,6 +5,7 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { SettingsTabs } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 48 · 49 — /your-data. تنزيل نسخة من البيانات، وحذف الحساب بتأكيدين:
    كلمة السر + كلمة DELETE مكتوبة بالإيد. الزرار الأحمر مش بيتفعّل غير لما الاتنين يتحققوا. */
@@ -49,7 +50,7 @@ export function YourData() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
+          <Eyebrow ar={d.kicker} en="" />
         </header>
 
         <SettingsTabs path="/your-data" />

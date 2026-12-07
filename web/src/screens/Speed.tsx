@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 60 · 61 — /speed. تحدي السرعة: مؤقت، كلمة، أربع اختيارات، وإحصاءات الجلسة.
    الكلمات والاختيارات والأرقام بيانات في الملف، مش في القاموس. */
@@ -68,7 +69,7 @@ export function Speed() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{s.title}</h1>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{s.kicker}</span>
+          <Eyebrow ar={s.kickerAr} en={s.kicker} />
           <p className="m-0 mt-1 text-[10.5px] leading-[1.8] text-ink3">{s.sub}</p>
         </header>
 

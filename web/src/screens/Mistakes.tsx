@@ -6,6 +6,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 66 · 67 — /mistakes. أخطائي: كل كلمة غلطت فيها بصوتها وصورتها ومعناها وبديلها،
    وملخص الأخطاء وتصدير البطاقات على الشاشة الكبيرة. الأعداد في الملف مش في القاموس. */
@@ -40,7 +41,7 @@ export function Mistakes() {
         <div className="flex flex-col gap-3">
           <header className="flex flex-col gap-1 pt-1">
             <h1 className="m-0 text-title font-bold text-ink">{m.title}</h1>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{m.kicker}</span>
+            <Eyebrow ar={m.kickerAr} en={m.kicker} />
             <p className="m-0 mt-1 text-[10.5px] leading-[1.85] text-ink3">{m.lead}</p>
           </header>
 

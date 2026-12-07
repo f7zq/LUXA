@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { Toast } from '../ui/Toast';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
    المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
@@ -74,7 +75,7 @@ export function Games() {
           <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0">
               <b className="block text-[13px] font-bold text-ink">{g.daily.title}</b>
-              <span className="block text-[8.5px] font-semibold uppercase tracking-[0.18em] text-goldBright">{g.daily.kicker}</span>
+              <Eyebrow ar={g.daily.kickerAr} en={g.daily.kicker} />
               <span className="text-[10.5px] text-ink3">{g.daily.meta}</span>
             </div>
             <button
@@ -112,7 +113,7 @@ export function Games() {
                   className="flex flex-col items-start gap-1 text-start"
                 >
                   <span className="flex w-full items-center justify-between">
-                    <span className="text-[8.5px] font-semibold uppercase tracking-[0.14em] text-ink3">{c.tag}</span>
+                    <Eyebrow ar={c.tagAr} en={c.tag} />
                     <Icon name={GAME_ICON[c.id] ?? 'star'} size={15} />
                   </span>
                   <b className="text-[12.5px] font-bold text-ink">{c.title}</b>

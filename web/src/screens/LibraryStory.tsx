@@ -6,6 +6,7 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 80 · 81 — /library/story. صفحة القراءة: الغلاف بصوته، نص القصة، كلمات القصة بمعانيها،
    وجملة نموذجية تتقرأ. «شارك» بينسخ الرابط، و«احفظ PDF» بيفتح نافذة الطباعة للحفظ كـ PDF.
@@ -127,7 +128,7 @@ export function LibraryStory() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{title}</h1>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{S.kicker}</span>
+          <Eyebrow ar={S.kicker} en="" />
         </header>
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1.9fr_1fr] lg:items-start lg:gap-5">

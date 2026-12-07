@@ -4,6 +4,7 @@ import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { StoryFeed } from './StoryFeed';
 import { BackLink, NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 24 — /community/hub. سؤال اليوم، النقاش الأسبوعي، النوادي، وصندوق الاقتراحات،
    والشرائح فوق بتوديك للقسم بتاعها وبتفضل معلّمة عليه. */
@@ -53,7 +54,7 @@ export function CommunityHub() {
         <header className="flex flex-col gap-1">
           <div className="flex flex-col items-end gap-1 md:flex-row-reverse md:items-baseline md:justify-between">
             <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{d.kicker}</span>
+            <Eyebrow ar={d.kicker} en="" />
           </div>
           <span className="text-end text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
         </header>

@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 70 · 71 — /level-test. قائمة وحدات المستوى الحالي بحالة كل وحدة، وكارت يفتح اختبار المستوى،
    وتفاصيل الاختبار على الديسكتوب. أسماء الوحدات والمستويات بيانات في الملف، مش في القاموس. */
@@ -46,7 +47,7 @@ export function LevelTest() {
       <div className="flex flex-col gap-3 lg:gap-4">
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{l.title}</h1>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{l.kicker}</span>
+          <Eyebrow ar={l.kickerAr} en={l.kicker} />
         </header>
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">

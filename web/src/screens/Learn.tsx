@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
    كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
@@ -67,7 +68,7 @@ function WordCard({ say }: { say: (s: string) => void }) {
   return (
     <section className="card flex flex-col gap-1.5 p-3.5">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{w.kicker}</span>
+        <Eyebrow ar={w.kickerAr} en={w.kicker} />
         <button
           type="button"
           onClick={speak}
@@ -272,7 +273,7 @@ export function Learn() {
 
         <section className="card border-gold/45 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{l.lesson.day}</span>
+            <Eyebrow ar={l.lesson.dayAr} en={l.lesson.day} />
             <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink2">{l.lesson.meta}</span>
           </div>
           <b className="mt-1.5 block text-[14px] font-bold text-ink">{l.lesson.title}</b>

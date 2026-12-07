@@ -7,6 +7,7 @@ import { MentionField, MentionText } from '../ui/Mention';
 import { startWithMention } from '../lib/mentions';
 import { handleOf } from '../content/members';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 64 · 65 — /questions. أسئلة المتعلمين: زر «اطرح سؤالًا» بيفتح كتابة سؤال، وكل سؤال بيفتح إجاباته في نفس المكان.
    الأسئلة والإجابات بيانات في القاموس لأنها نص مقروء، والأعداد والبادئات بتيجي من المصفوفة نفسها. */
@@ -53,7 +54,7 @@ export function Questions() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{q.title}</h1>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{q.kicker}</span>
+          <Eyebrow ar={q.kickerAr} en={q.kicker} />
         </header>
 
         {composing ? (

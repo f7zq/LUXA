@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 68 · 69 — /placement. اختبار تحديد المستوى: سؤال اختيار من متعدد بعدّاد جولة وشريط تقدم،
    وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
@@ -52,7 +53,7 @@ export function Placement() {
         <div className="flex flex-col gap-3">
           <header className="flex flex-col items-end gap-1 pt-1">
             <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{p.kicker}</span>
+            <Eyebrow ar={p.kickerAr} en={p.kicker} />
             <span className="mt-0.5 text-[10.5px] text-ink3">{p.subtitle}</span>
           </header>
 

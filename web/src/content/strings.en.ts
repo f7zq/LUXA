@@ -160,6 +160,7 @@ export const en: Dict = {
   },
   side: {
     learningKicker: 'YOUR NEXT LEARNING STEP',
+    learningKickerAr: '',
     learningTitle: 'Your learning path',
     learningText: 'You are on day 12 of 90. Today takes 15 minutes on screen and off, and 18 words are due for review.',
     learningCta: 'Open your path',
@@ -174,6 +175,7 @@ export const en: Dict = {
   home: {
     title: 'Home',
     eyebrow: 'SOCIAL FIRST · LEARNING EVERYWHERE',
+    eyebrowAr: '',
     stories: [
       { label: 'Salma · reading', name: 'Salma', topic: 'Reading', time: '2 hours ago', flag: '' },
       { label: 'Yousef · word', name: 'Yousef', topic: 'Word', time: '3 hours ago', flag: '' },
@@ -539,6 +541,7 @@ export const en: Dict = {
       signIn: 'Sign in',
       proof: 'Learn, share and compete with your circle',
       orbit: 'LEARN · PLAY · CONNECT',
+      orbitAr: '',
       cards: [
         { title: 'Community', sub: 'Friends and ideas' },
         { title: 'Challenges', sub: 'Play and improve' },
@@ -562,6 +565,7 @@ export const en: Dict = {
   admin: {
     title: 'Control panel',
     eyebrow: 'CONTROL PANEL',
+    eyebrowAr: '',
     sub: 'Everything that happens here: review, reports, support, the bot, points and site settings.',
     stats: [
       { value: '24', label: 'online now', note: '3+ since yesterday' },
@@ -609,6 +613,7 @@ export const en: Dict = {
   adminReports: {
     title: 'Reports',
     eyebrow: 'ADMIN · MODERATION',
+    eyebrowAr: '',
     filters: { open: 'New', review: 'In review', closed: 'Closed' },
     actions: { hide: 'Hide the post', ignore: 'Ignore the report', log: 'History' },
     hidden: 'Content hidden',
@@ -680,6 +685,7 @@ export const en: Dict = {
 
   messages: {
     eyebrow: 'MESSAGES',
+    eyebrowAr: '',
     title: 'Messages',
     newMessage: 'New conversation',
     search: 'Search conversations...',
@@ -1405,6 +1411,7 @@ export const en: Dict = {
   games: {
     title: 'Games and challenges',
     eyebrow: 'PLAY & COMPETE',
+    eyebrowAr: '',
     level: {
       title: 'Level 7 · active player',
       sub: '450 of 600 points to the next level',
@@ -1412,6 +1419,7 @@ export const en: Dict = {
     },
     daily: {
       kicker: 'DAILY CHALLENGE',
+      kickerAr: '',
       title: 'Today: word race',
       meta: '10 questions · 3 minutes · +50 points',
       start: 'Start',
@@ -1436,6 +1444,7 @@ export const en: Dict = {
       {
         id: 'spelling',
         tag: 'SPELLING',
+        tagAr: '',
         title: 'Spelling challenge',
         sub: 'Hear the word and spell it right',
         best: '280',
@@ -1445,6 +1454,7 @@ export const en: Dict = {
       {
         id: 'race',
         tag: 'WORD RACE',
+        tagAr: '',
         title: 'Word race',
         sub: 'Pick the synonym before time runs out',
         best: '320',
@@ -1454,6 +1464,7 @@ export const en: Dict = {
       {
         id: 'sentence',
         tag: 'SENTENCE',
+        tagAr: '',
         title: 'Order the sentence',
         sub: 'Put the words in the right order',
         best: '190',
@@ -1463,6 +1474,7 @@ export const en: Dict = {
       {
         id: 'guess',
         tag: 'WORD GUESS',
+        tagAr: '',
         title: 'Word guess',
         sub: 'Guess from the definition in 6 tries',
         best: '240',
@@ -1472,6 +1484,7 @@ export const en: Dict = {
       {
         id: 'duel',
         tag: 'VOCAB DUEL',
+        tagAr: '',
         title: 'Vocab duel',
         sub: 'Duel a player on your lesson words',
         best: '90',
@@ -1481,6 +1494,7 @@ export const en: Dict = {
       {
         id: 'listening',
         tag: 'LISTENING',
+        tagAr: '',
         title: 'Listening challenge',
         sub: 'Hear the clip and pick the word',
         best: '150',
@@ -1554,6 +1568,7 @@ export const en: Dict = {
   learn: {
     title: 'Learn',
     eyebrow: 'YOUR 90-DAY PATH',
+    eyebrowAr: '',
     streak: {
       label: '5 days in a row',
       week: 'This week',
@@ -1595,6 +1610,7 @@ export const en: Dict = {
     ],
     lesson: {
       day: 'DAY 12 / 90',
+      dayAr: '',
       title: 'Today: shopping and buying',
       meta: '15 minutes · vocabulary + listening',
       start: 'Start the lesson',
@@ -1664,6 +1680,7 @@ export const en: Dict = {
     ],
     word: {
       kicker: 'WORD OF THE DAY',
+      kickerAr: '',
       word: 'bargain',
       phonetic: '/ˈbɑː.ɡɪn/',
       meaning: 'A good deal · something below its value',
@@ -1754,6 +1771,7 @@ export const en: Dict = {
   profile: {
     title: 'My profile',
     eyebrow: 'PROFILE',
+    eyebrowAr: '',
     avatar: 'P',
     plus: 'LUXA Plus',
     name: 'Mostafa Elgohary',
@@ -2057,6 +2075,7 @@ export const en: Dict = {
       title: 'Your learning path',
       hero: {
         kicker: 'CONTINUE WHERE YOU LEFT OFF',
+        kickerAr: '',
         unit: 'Unit 3 · Shopping and buying',
         sub: 'Today’s lesson is 15 minutes on shopping and buying, and you have 18 words due for review.',
         step: 'Lesson 6 of 12',
@@ -2087,6 +2106,7 @@ export const en: Dict = {
     },
     unit: {
       kicker: 'UNIT 3 · A2',
+      kickerAr: '',
       title: 'Unit 3 · Everyday life',
       lessons: [
         { id: 'l1', title: 'Explanation · Linking words', meta: 'Core · explanation', state: 'done', chip: 'Complete' },
@@ -2107,6 +2127,7 @@ export const en: Dict = {
     review: {
       title: 'Today\u2019s review',
       kicker: 'REVIEW',
+      kickerAr: '',
       question: 'Why did it show up today?',
       rows: [
         { id: 'r1', label: 'Last reviewed', value: '4 days ago' },
@@ -2140,6 +2161,7 @@ export const en: Dict = {
     speed: {
       title: 'Speed challenge',
       kicker: 'SPEED CHALLENGE',
+      kickerAr: '',
       sub: '20 words in 60 seconds. Pick the meaning before the time runs out.',
       seconds: 'seconds',
       series: 'Streak',
@@ -2154,6 +2176,7 @@ export const en: Dict = {
     practice: {
       title: 'Practice centre',
       kicker: 'PRACTICE CENTER',
+      kickerAr: '',
       tabs: [
         { id: 'smart', label: 'Smart review', to: '/review' },
         { id: 'fast', label: 'Quick drill', to: '/speed' },
@@ -2176,6 +2199,7 @@ export const en: Dict = {
     questions: {
       title: 'Student questions',
       kicker: 'STUDENT QUESTIONS',
+      kickerAr: '',
       cta: 'Ask a question',
       solved: 'Solved',
       meta: '{a} answers \u00b7 {h} helpful',
@@ -2238,6 +2262,7 @@ export const en: Dict = {
     mistakes: {
       title: 'My mistakes',
       kicker: 'MY MISTAKES',
+      kickerAr: '',
       lead: 'Every word you got wrong, with its meaning, its sound and the right answer.',
       count: '{n} words need review',
       range: 'Last 7 days',
@@ -2272,6 +2297,7 @@ export const en: Dict = {
     placement: {
       title: 'Placement test',
       kicker: 'PLACEMENT TEST',
+      kickerAr: '',
       subtitle: 'Set your level first',
       roundChip: 'Round 3',
       progress: '{n} / 15',
@@ -2292,6 +2318,7 @@ export const en: Dict = {
     levelTest: {
       title: 'Level exam',
       kicker: 'LEVEL EXAM',
+      kickerAr: '',
       level: 'Level',
       unit: 'Unit',
       done: 'Complete',
