@@ -24,6 +24,7 @@ export function AdminContent() {
   const [q, setQ] = useState('');
   const [state, setState] = useState<LessonState | 'all'>('all');
   const [draft, setDraft] = useState<Lesson | null>(null);
+  const [drag, setDrag] = useState<{ unit: string; index: number } | null>(null);
 
   const load = useCallback(() => {
     setFailed(false);
@@ -72,6 +73,29 @@ export function AdminContent() {
       next[b] = current;
       return next;
     });
+
+  /* Dropping a lesson on another row of the same unit puts it where it was dropped; the buttons stay for anyone
+     who cannot drag. */
+  const drop = (unit: string, to: number) => {
+    if (!drag || drag.unit !== unit || drag.index === to) {
+      setDrag(null);
+      return;
+    }
+    setRows((rs) => {
+      if (!rs) return rs;
+      const inUnit = rs.filter((l) => l.unit === unit);
+      const moving = inUnit[drag.index];
+      const target = inUnit[to];
+      if (!moving || !target) return rs;
+      const a = rs.indexOf(moving);
+      const b = rs.indexOf(target);
+      const next = [...rs];
+      next.splice(a, 1);
+      next.splice(b, 0, moving);
+      return next;
+    });
+    setDrag(null);
+  };
 
   const save = () => {
     if (!draft) return;
@@ -239,7 +263,20 @@ export function AdminContent() {
                     <b className="text-[11.5px] font-bold text-ink">{unit}</b>
                     <ul className="m-0 flex list-none flex-col p-0">
                       {items.map((l, i) => (
-                        <li key={l.id} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+                        <li
+                          key={l.id}
+                          draggable
+                          onDragStart={() => setDrag({ unit, index: i })}
+                          onDragOver={(e) => e.preventDefault()}
+                          onDrop={() => drop(unit, i)}
+                          className={
+                            'flex items-center gap-2 border-b border-line py-2 last:border-0 ' +
+                            (drag && drag.unit === unit && drag.index === i ? 'opacity-50' : '')
+                          }
+                        >
+                          <span className="cursor-grab select-none text-ink3" aria-hidden="true">
+                            ⠿
+                          </span>
                           <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{l.title}</span>
                           {statePill(l.state)}
                           <button

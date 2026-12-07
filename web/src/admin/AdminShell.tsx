@@ -1,6 +1,8 @@
 import { Link, NavLink } from 'react-router-dom';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useAdminCopy, type AdminCopy } from './copy';
+import { adminApi } from './api';
+import { useNavigate } from 'react-router-dom';
 
 /* The frame every admin screen sits in: a sidebar on the right, one small top bar, and the screen's own header
    row with the back link at one end and the title on the same baseline. No action button lives in that row.
@@ -28,6 +30,30 @@ const READY: Section[] = ['home', 'users', 'content', 'billing', 'community', 'r
 export function AdminShell({ section, title, children }: { section: Section; title: string; children: ReactNode }) {
   const c = useAdminCopy();
   const [open, setOpen] = useState(false);
+  const go = useNavigate();
+  /* The global search: one index built from the services layer the first time the box is used, then filtered as
+     the admin types. Picking a row goes to the page that owns it. */
+  const [q, setQ] = useState('');
+  const [index, setIndex] = useState<{ label: string; kind: 'user' | 'lesson' | 'ticket' | 'section'; to: string }[] | null>(null);
+
+  useEffect(() => {
+    if (index === null && q.trim().length > 0) {
+      void Promise.all([adminApi.users(), adminApi.lessons(), adminApi.tickets(), adminApi.sections()]).then(([us, ls, ts, ss]) =>
+        setIndex([
+          ...us.map((u) => ({ label: u.name, kind: 'user' as const, to: '/admin/users/' + u.id })),
+          ...ls.map((l) => ({ label: l.title, kind: 'lesson' as const, to: '/admin/content' })),
+          ...ts.map((t) => ({ label: t.subject, kind: 'ticket' as const, to: '/admin/support' })),
+          ...ss.map((s2) => ({ label: s2.name, kind: 'section' as const, to: '/admin/community' })),
+        ]),
+      );
+    }
+  }, [q, index]);
+
+  const hits = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    if (term === '' || index === null) return [];
+    return index.filter((row) => row.label.toLowerCase().includes(term)).slice(0, 8);
+  }, [q, index]);
 
   const nav = (
     <ul className="m-0 grid list-none grid-cols-2 gap-1 p-0 lg:flex lg:flex-col lg:gap-0.5">
@@ -71,14 +97,43 @@ export function AdminShell({ section, title, children }: { section: Section; tit
               {c.brand}
             </span>
           </Link>
-          <label className="ms-auto hidden max-w-[320px] flex-1 items-center gap-2 rounded-[9px] border border-line bg-surface2 px-2.5 md:flex">
+          <div className="relative ms-auto hidden max-w-[320px] flex-1 md:block">
             <input
               type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
               placeholder={c.top.search}
               aria-label={c.top.search}
-              className="h-9 min-w-0 flex-1 bg-transparent text-[11.5px] text-ink outline-none placeholder:text-ink3"
+              className="h-9 w-full min-w-0 rounded-[9px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
             />
-          </label>
+            {q.trim() === '' ? null : (
+              <div className="absolute inset-x-0 top-10 z-40 overflow-hidden rounded-[10px] border border-line bg-surface shadow-pop">
+                {hits.length === 0 ? (
+                  <p className="m-0 px-3 py-2.5 text-[11px] text-ink3">{index === null ? c.loading : c.top.noHits}</p>
+                ) : (
+                  <ul className="m-0 flex list-none flex-col p-0">
+                    {hits.map((row) => (
+                      <li key={row.kind + row.to + row.label}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setQ('');
+                            go(row.to);
+                          }}
+                          className="flex w-full items-center gap-2 px-3 py-2 text-start hover:bg-surface2"
+                        >
+                          <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{row.label}</span>
+                          <span className="flex-none rounded-full border border-line px-1.5 py-0.5 text-[9px] text-ink3">
+                            {c.top.kinds[row.kind]}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => setOpen(true)}
