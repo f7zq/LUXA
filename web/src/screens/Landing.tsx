@@ -68,8 +68,8 @@ function Orbit() {
 
 function Face() {
   return (
-    <span className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface2 text-ink3 [&_svg]:h-3.5 [&_svg]:w-3.5">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <span className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface2 text-ink2 [&_svg]:h-3.5 [&_svg]:w-3.5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="8.6" r="3.4" />
         <path d="M5.2 20c1.1-3.2 3.6-4.9 6.8-4.9s5.7 1.7 6.8 4.9" />
       </svg>
