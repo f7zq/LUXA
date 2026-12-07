@@ -21,4 +21,4 @@ No UI, backend, database, migration, learner record, lesson content, mastery sco
 
 ## Verification
 
-15 Node.js built-in tests are included and wired into the Phase 0 GitHub Actions workflow. A successful CI run is required before describing this addition as CI-verified.
+16 Node.js built-in tests are included and wired into the Phase 0 GitHub Actions workflow. A successful CI run is required before describing this addition as CI-verified.

@@ -155,11 +155,15 @@ export function buildLearningRecoveryPlan(input) {
       });
       spent += duration;
     }
-    for (const day of missed.slice(selectedRecoveryPacks.length)) {
-      deferredRecoveryDays.push({ day: day.day, pack_id: day.pack_id, reason: "gradual-recovery-one-pack-per-session" });
-    }
-    if (missed.length > 0 && selectedRecoveryPacks.length === 0) {
-      deferredRecoveryDays.unshift({ day: missed[0].day, pack_id: missed[0].pack_id, reason: "insufficient-session-time" });
+    const deferredStart = selectedRecoveryPacks.length;
+    for (const [index, day] of missed.slice(deferredStart).entries()) {
+      deferredRecoveryDays.push({
+        day: day.day,
+        pack_id: day.pack_id,
+        reason: deferredStart === 0 && index === 0
+          ? "insufficient-session-time"
+          : "gradual-recovery-one-pack-per-session",
+      });
     }
   }
 

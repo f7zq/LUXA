@@ -47,7 +47,7 @@ test("one recovery pack maximum per session even with a large backlog", () => {
     current_plan_day: 10,
   }));
   assert.equal(result.recovery.selected_recovery_packs.length, 1);
-  assert.equal(result.recovery.deferred_recovery_days.length, 7);
+  assert.equal(result.recovery.deferred_recovery_days.length, 6);
 });
 
 test("catch-up review days do not count as missed required learning", () => {
@@ -145,4 +145,16 @@ test("invalid date, plan size, day index, and capacity are rejected", () => {
 
 test("identical input produces identical output", () => {
   assert.deepEqual(buildLearningRecoveryPlan(input()), buildLearningRecoveryPlan(input()));
+});
+
+test("insufficient capacity defers oldest day once without duplicate backlog entries", () => {
+  const result = buildLearningRecoveryPlan(input({
+    current_plan_day: 10,
+    day_records: [{ day: 1, status: "completed" }],
+    available_minutes: 20,
+  }));
+  const ids = result.recovery.deferred_recovery_days.map((item) => item.day);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(ids[0], 2);
+  assert.equal(result.recovery.deferred_recovery_days[0].reason, "insufficient-session-time");
 });
