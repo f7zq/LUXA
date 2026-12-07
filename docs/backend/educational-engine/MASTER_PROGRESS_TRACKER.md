@@ -22,6 +22,7 @@
 | Architecture decision records | Proposed |
 | Specification quality standard | Draft created |
 | Integrated skills activity bank (25 drafts) | Structurally validated; editorial review pending |
+| 90-day integrated skill coverage overlay | Structurally validated (90 days); content/CEFR review pending |
 | Content production pipeline | Draft created |
 | Composite pack requirements | Draft created |
 
