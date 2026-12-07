@@ -136,3 +136,7 @@ This specification does not implement API endpoints, React components, database 
 - Vocabulary checkpoints in `vocabulary_checkpoints` are atomic pedagogical groups. The packer must preserve each checkpoint as one unit and must not split it across segments. The flattened checkpoint IDs must exactly equal `vocabulary_item_ids` in order; otherwise emit `VOCABULARY_CHECKPOINT_MISMATCH`.
 - The inline `b2_project` object is retained as logical-pack metadata and included in the manifest checksum. It is not falsely resolved as a canonical `learn_content.item_id`; a later consumer must preserve its project ID, title, and output contract. The existing day-90 capstone does not define a `skill` field, so `skill` is optional metadata and must not be invented or required by structural validation.
 - Canonical references and inline project definitions remain distinct source types.
+
+## 6.2 Machine-readable manifest contract
+
+The machine-readable output contract is defined in `content/schemas/composite-learning-pack-manifest.schema.json` using JSON Schema 2020-12. The schema describes the derived manifest, per-segment checksums, source snapshot hashes, inline B2 project metadata, and validation findings. Schema validity does not imply pedagogical approval, consumer compatibility, learner completion, or permission to import/publish.
