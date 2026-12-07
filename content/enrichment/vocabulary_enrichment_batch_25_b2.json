@@ -47,14 +47,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "The festival celebrates regional music and food.",
+        "prompt": "The festival celebrates the ___ food of the area.",
         "options": [
           "regional",
-          "remove",
-          "refuse"
+          "regular",
+          "religious"
         ],
         "correct_index": 0,
-        "explanation_en": "Regional is the correct form and meaning in this sentence."
+        "explanation_en": "Regional means connected with a particular area or region."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -87,14 +87,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "You need to ___ for the course before Monday.",
+        "prompt": "You must ___ for the exam before the deadline.",
         "options": [
           "register",
-          "remove",
-          "registration"
+          "regular",
+          "regret"
         ],
         "correct_index": 0,
-        "explanation_en": "Register is the correct form and meaning in this sentence."
+        "explanation_en": "Register is the verb meaning to put your name on an official list."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -127,14 +127,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "He began to ___ his decision to sell the car.",
+        "prompt": "I ___ buying the phone because it stopped working.",
         "options": [
           "regret",
-          "remove",
-          "refuse"
+          "register",
+          "request"
         ],
         "correct_index": 0,
-        "explanation_en": "Regret is the correct form and meaning in this sentence."
+        "explanation_en": "Regret means feel sorry about a past decision or action."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -167,14 +167,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Every business must follow the safety ___.",
+        "prompt": "The new safety ___ apply to every restaurant.",
         "options": [
           "regulations",
-          "remove",
-          "refuse"
+          "relations",
+          "reactions"
         ],
         "correct_index": 0,
-        "explanation_en": "Regulation is the correct form and meaning in this sentence."
+        "explanation_en": "Regulations are official rules that control how something is done."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -207,14 +207,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "The second task was ___ simple.",
+        "prompt": "The journey was ___ short compared with our last trip.",
         "options": [
           "relatively",
-          "remove",
-          "refuse"
+          "relative",
+          "relation"
         ],
         "correct_index": 0,
-        "explanation_en": "Relatively is the correct form and meaning in this sentence."
+        "explanation_en": "Relatively means fairly or to a certain degree when compared with something else."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -247,14 +247,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Please provide information that is ___ to the question.",
+        "prompt": "Please include only experience that is ___ to the job.",
         "options": [
           "relevant",
-          "remove",
-          "refuse"
+          "reliable",
+          "relative"
         ],
         "correct_index": 0,
-        "explanation_en": "Relevant is the correct form and meaning in this sentence."
+        "explanation_en": "Relevant means directly connected with the topic or situation."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -287,14 +287,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "She felt a sense of ___ after the exam ended.",
+        "prompt": "Everyone felt a sense of ___ when the storm ended.",
         "options": [
           "relief",
-          "remove",
-          "refuse"
+          "belief",
+          "brief"
         ],
         "correct_index": 0,
-        "explanation_en": "Relief is the correct form and meaning in this sentence."
+        "explanation_en": "Relief is the positive feeling when worry, pain, or danger ends."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -330,11 +330,11 @@
         "prompt": "You can ___ on this map to find the station.",
         "options": [
           "rely",
-          "remove",
-          "refuse"
+          "reply",
+          "relax"
         ],
         "correct_index": 0,
-        "explanation_en": "Rely is the correct form and meaning in this sentence."
+        "explanation_en": "Rely on means depend on or trust someone or something."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -367,14 +367,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "His brief ___ made the audience laugh.",
+        "prompt": "The manager made a short ___ about the new schedule.",
         "options": [
           "remark",
-          "remove",
-          "refuse"
+          "request",
+          "reward"
         ],
         "correct_index": 0,
-        "explanation_en": "Remark is the correct form and meaning in this sentence."
+        "explanation_en": "A remark is something said as a comment."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -407,14 +407,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "A sales ___ explained the different plans.",
+        "prompt": "A customer service ___ answered the phone.",
         "options": [
           "representative",
-          "remove",
-          "refuse"
+          "reputation",
+          "requirement"
         ],
         "correct_index": 0,
-        "explanation_en": "Representative is the correct form and meaning in this sentence."
+        "explanation_en": "A representative is someone who speaks or acts for a person or group."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -447,14 +447,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "The restaurant has a strong ___ for friendly service.",
+        "prompt": "The restaurant has a good ___ for friendly service.",
         "options": [
           "reputation",
-          "remove",
-          "refuse"
+          "regulation",
+          "reduction"
         ],
         "correct_index": 0,
-        "explanation_en": "Reputation is the correct form and meaning in this sentence."
+        "explanation_en": "Reputation is the general opinion people have about someone or something."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -487,14 +487,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "A valid passport is an important travel ___.",
+        "prompt": "A valid passport is a basic travel ___.",
         "options": [
           "requirement",
-          "remove",
-          "refuse"
+          "representative",
+          "reputation"
         ],
         "correct_index": 0,
-        "explanation_en": "Requirement is the correct form and meaning in this sentence."
+        "explanation_en": "A requirement is something necessary to do or have."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -530,11 +530,11 @@
         "prompt": "The lifeguard jumped into the water to ___ the swimmer.",
         "options": [
           "rescue",
-          "remove",
-          "refuse"
+          "reserve",
+          "resist"
         ],
         "correct_index": 0,
-        "explanation_en": "Rescue is the correct form and meaning in this sentence."
+        "explanation_en": "Rescue means save someone from danger."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -570,11 +570,11 @@
         "prompt": "We should ___ a table before the restaurant gets busy.",
         "options": [
           "reserve",
-          "remove",
-          "refuse"
+          "resist",
+          "resolve"
         ],
         "correct_index": 0,
-        "explanation_en": "Reserve is the correct form and meaning in this sentence."
+        "explanation_en": "Reserve means book something in advance or keep it for later."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -607,14 +607,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Only ___ of the building can use this entrance.",
+        "prompt": "Every ___ received a letter about the building repairs.",
         "options": [
-          "residents",
-          "remove",
-          "refuse"
+          "resident",
+          "recent",
+          "resistant"
         ],
         "correct_index": 0,
-        "explanation_en": "Resident is the correct form and meaning in this sentence."
+        "explanation_en": "A resident is a person who lives in a particular place."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -650,11 +650,11 @@
         "prompt": "She tried to ___ the temptation to check her phone.",
         "options": [
           "resist",
-          "remove",
-          "refuse"
+          "rescue",
+          "retain"
         ],
         "correct_index": 0,
-        "explanation_en": "Resist is the correct form and meaning in this sentence."
+        "explanation_en": "Resist means fight against something or stop yourself from doing it."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -690,11 +690,11 @@
         "prompt": "We need to ___ this issue before the meeting.",
         "options": [
           "resolve",
-          "remove",
-          "refuse"
+          "reserve",
+          "reveal"
         ],
         "correct_index": 0,
-        "explanation_en": "Resolve is the correct form and meaning in this sentence."
+        "explanation_en": "Resolve means find a solution to a problem."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -727,14 +727,14 @@
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "The family booked a seaside ___ for their holiday.",
+        "prompt": "The family booked a beach ___ for their holiday.",
         "options": [
           "resort",
-          "remove",
-          "refuse"
+          "result",
+          "resource"
         ],
         "correct_index": 0,
-        "explanation_en": "Resort is the correct form and meaning in this sentence."
+        "explanation_en": "A resort is a place where people stay for a holiday."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -770,11 +770,11 @@
         "prompt": "Taking notes can help you ___ important information.",
         "options": [
           "retain",
-          "remove",
-          "refuse"
+          "return",
+          "remove"
         ],
         "correct_index": 0,
-        "explanation_en": "Retain is the correct form and meaning in this sentence."
+        "explanation_en": "Retain means keep or continue to have something."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -810,11 +810,11 @@
         "prompt": "The investigation may ___ the cause of the problem.",
         "options": [
           "reveal",
-          "remove",
-          "refuse"
+          "review",
+          "remove"
         ],
         "correct_index": 0,
-        "explanation_en": "Reveal is the correct form and meaning in this sentence."
+        "explanation_en": "Reveal means make something previously hidden or unknown become known."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
