@@ -3187,15 +3187,18 @@ export const tr = {
     "chat": [
       {
         "from": "Meryem",
-        "text": "Hoş geldiniz, bir dakika içinde başlıyoruz."
+        "text": "Hoş geldiniz, bir dakika içinde başlıyoruz.",
+        "time": "21:00"
       },
       {
         "from": "Yusuf",
-        "text": "Bugün incelemem gereken 18 kelime var."
+        "text": "Bugün incelemem gereken 18 kelime var.",
+        "time": "21:01"
       },
       {
         "from": "salma",
-        "text": "Benim için işe yarayan şey: yatmadan önce on dakikalık inceleme."
+        "text": "Benim için işe yarayan şey: yatmadan önce on dakikalık inceleme.",
+        "time": "21:02"
       }
     ],
     "missing": "O oda mevcut değil.",

@@ -590,9 +590,9 @@ export const en: Dict = {
     cameraOff: 'Camera off',
     missing: 'That room does not exist.',
     chat: [
-      { id: 'm1', from: 'mariam', text: 'Welcome in, we start in a minute.' },
-      { id: 'm2', from: 'yousef', text: 'I have 18 words due for review today.' },
-      { id: 'm3', from: 'salma', text: 'What worked for me: ten minutes of review before bed.' },
+      { id: 'm1', from: 'mariam', text: 'Welcome in, we start in a minute.', time: '9:00 PM' },
+      { id: 'm2', from: 'yousef', text: 'I have 18 words due for review today.', time: '9:01 PM' },
+      { id: 'm3', from: 'salma', text: 'What worked for me: ten minutes of review before bed.', time: '9:02 PM' },
     ],
   },
 

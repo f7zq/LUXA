@@ -2,14 +2,52 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { InviteDialog } from '../ui/InviteDialog';
+import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 
-type Line = { id: string; from: string; text: string };
+type Line = { id: string; from: string; text: string; time: string };
+
+/* Small inline glyphs: the shared icon set has no mic, camera, phone or send shape, and the room controls need
+   exactly those four. */
+function Glyph({ name, size = 20 }: { name: 'mic' | 'micOff' | 'camera' | 'cameraOff' | 'phoneOff' | 'send'; size?: number }) {
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  if (name === 'mic' || name === 'micOff') {
+    return (
+      <svg {...common} aria-hidden="true">
+        <rect x="9" y="3" width="6" height="11" rx="3" />
+        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+        {name === 'micOff' ? <path d="M4 4l16 16" /> : null}
+      </svg>
+    );
+  }
+  if (name === 'camera' || name === 'cameraOff') {
+    return (
+      <svg {...common} aria-hidden="true">
+        <rect x="3" y="6.5" width="12" height="11" rx="3" />
+        <path d="M15 11l6-3.5v9L15 13" />
+        {name === 'cameraOff' ? <path d="M4 4l16 16" /> : null}
+      </svg>
+    );
+  }
+  if (name === 'phoneOff') {
+    return (
+      <svg {...common} aria-hidden="true">
+        <path d="M6.5 3.5l3 3-1.6 2.4a12 12 0 0 0 5.2 5.2l2.4-1.6 3 3-1.4 2.2c-.6 1-1.9 1.4-3 1A16.5 16.5 0 0 1 3.3 8.1c-.4-1.1 0-2.4 1-3l2.2-1.6z" />
+        <path d="M3 3l18 18" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common} aria-hidden="true">
+      <path d="M4 12l16-8-6 16-3.2-6.2L4 12z" />
+    </svg>
+  );
+}
 
 /* One voice room. The chat opens on the newest line and follows anything new; sending adds the line to the
    conversation on this device, which is all a build without a server can honestly do. */
 export function Room() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const r = t.room;
   const { id } = useParams();
   const room = t.rooms.list.find((x) => x.id === id);
@@ -19,10 +57,12 @@ export function Room() {
   const [invite, setInvite] = useState(false);
   const [mic, setMic] = useState(true);
   const [camera, setCamera] = useState(false);
-  const end = useRef<HTMLDivElement | null>(null);
+  const box = useRef<HTMLDivElement | null>(null);
 
+  /* only the chat scrolls to the newest line; scrolling the window would push the room header off screen */
   useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end' });
+    const el = box.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [lines.length]);
 
   if (!room) {
@@ -40,138 +80,195 @@ export function Room() {
 
   const name = (key: string) => t.members[key as keyof typeof t.members]?.name ?? key;
   const initials = (key: string) => t.members[key as keyof typeof t.members]?.initials ?? '';
+  const clock = () => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date());
+
+  const send = () => {
+    const text = draft.trim();
+    if (!text) return;
+    setLines((s) => [...s, { id: 'me' + s.length, from: 'you', text, time: clock() }]);
+    setDraft('');
+  };
 
   return (
     <Shell path="/rooms" panes>
-      <div className="flex min-h-0 flex-col gap-2.5">
-        <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-col gap-3">
+        {/* the room header: name, topic, live chip with the real head count, and the two actions */}
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <Link to="/rooms" className="text-[10px] text-ink3 underline-offset-4 hover:underline">
+            <h1 className="m-0 text-title font-bold text-ink">{room.name}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] text-ink3">{room.topic}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.08] px-2.5 py-1 text-[10px] font-semibold text-goldBright">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-goldBright opacity-70" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-goldBright" />
+                </span>
+                {t.rooms.live} · {room.speakers.length + room.listeners.length}
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-none items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setInvite(true)}
+              className="h-9 rounded-full border border-gold/45 bg-gold/[0.08] px-4 text-[11px] font-semibold text-goldBright"
+            >
+              {t.invite.title}
+            </button>
+            <Link
+              to="/rooms"
+              className="grid h-9 place-items-center rounded-full border border-line px-4 text-[11px] font-semibold text-ink2"
+            >
               {r.back}
             </Link>
-            <h1 className="m-0 mt-1 text-title font-bold text-ink">{room.name}</h1>
-            <span className="text-[10.5px] text-ink3">{room.topic}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => setInvite(true)}
-            className="h-9 flex-none rounded-full border border-gold/45 bg-gold/[0.08] px-4 text-[11px] font-semibold text-goldBright"
-          >
-            {t.invite.title}
-          </button>
         </div>
 
-        <div className="grid min-h-0 flex-1 gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:items-stretch">
-          <div className="flex min-h-0 flex-col gap-2.5">
-            <section className="card p-3">
-              <h2 className="m-0 text-[11px] font-bold text-ink">{r.speakersTitle}</h2>
-              <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0 lg:grid lg:grid-cols-3 lg:gap-2.5">
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-stretch">
+          <div className="flex min-w-0 flex-col gap-3">
+            {/* the stage: the speakers, each with a mic badge on the edge of the circle */}
+            <section className="card relative overflow-hidden p-4">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
+              <div className="relative flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
                 {room.speakers.map((key) => (
-                  <li
-                    key={key}
-                    className="flex items-center gap-2 rounded-[10px] border border-gold/35 bg-gold/[0.06] px-2.5 py-1.5 lg:flex-col lg:justify-center lg:gap-2 lg:px-5 lg:py-4"
-                  >
-                    <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/40 text-[10px] font-bold text-goldBright lg:h-14 lg:w-14 lg:text-[15px]">
+                  <div key={key} className="flex w-[100px] flex-col items-center gap-2">
+                    <span className="relative grid h-[76px] w-[76px] place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] text-[19px] font-bold text-goldBright shadow-[0_0_0_6px_rgba(212,175,55,0.06)]">
                       {initials(key)}
+                      <span className="absolute -bottom-1 end-0 grid h-6 w-6 place-items-center rounded-full border border-gold/50 bg-[#12100e] text-goldBright">
+                        <Glyph name="mic" size={12} />
+                      </span>
                     </span>
-                    <span className="text-[11px] font-semibold text-ink lg:text-[13.5px]">{name(key)}</span>
-                  </li>
+                    <span className="text-center text-[11.5px] font-semibold leading-tight text-ink">{name(key)}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
 
-            <section className="card p-3">
-              <h2 className="m-0 text-[11px] font-bold text-ink">{r.listenersTitle}</h2>
-              <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0 lg:mx-auto lg:max-w-[330px]">
+            {/* the listeners: small circles with a first name under each, no box around them */}
+            <section className="card p-4">
+              <h2 className="m-0 text-[11px] font-bold text-ink">
+                {r.listenersTitle} · {room.listeners.length}
+              </h2>
+              <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-4 gap-y-3 p-0">
                 {room.listeners.map((key) => (
-                  <li
-                    key={key}
-                    className="flex items-center gap-1.5 rounded-full border border-line bg-surface2 px-2 py-1"
-                  >
-                    <span className="grid h-5 w-5 place-items-center rounded-full border border-line text-[8.5px] font-bold text-ink3">
+                  <li key={key} className="flex w-[54px] flex-col items-center gap-1.5">
+                    <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-ink2">
                       {initials(key)}
                     </span>
-                    <span className="text-[10px] text-ink2">{name(key)}</span>
+                    <span className="text-center text-[9.5px] leading-tight text-ink3">{name(key).split(' ')[0]}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <div className="flex items-center gap-1.5">
+            {/* one row of round controls */}
+            <div className="flex items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setMic((v) => !v)}
                 aria-pressed={mic}
+                aria-label={mic ? r.micOn : r.micOff}
+                title={mic ? r.micOn : r.micOff}
                 className={
-                  'h-9 flex-1 rounded-[9px] border text-[10.5px] font-semibold ' +
-                  (mic ? 'border-gold/45 bg-gold/[0.08] text-goldBright' : 'border-line text-ink3')
+                  'grid h-12 w-12 place-items-center rounded-full border ' +
+                  (mic ? 'border-gold/45 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink3')
                 }
               >
-                {mic ? r.micOn : r.micOff}
+                <Glyph name={mic ? 'mic' : 'micOff'} />
               </button>
               <button
                 type="button"
                 onClick={() => setCamera((v) => !v)}
                 aria-pressed={camera}
+                aria-label={camera ? r.cameraOn : r.cameraOff}
+                title={camera ? r.cameraOn : r.cameraOff}
                 className={
-                  'h-9 flex-1 rounded-[9px] border text-[10.5px] font-semibold ' +
-                  (camera ? 'border-gold/45 bg-gold/[0.08] text-goldBright' : 'border-line text-ink3')
+                  'grid h-12 w-12 place-items-center rounded-full border ' +
+                  (camera ? 'border-gold/45 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink3')
                 }
               >
-                {camera ? r.cameraOn : r.cameraOff}
+                <Glyph name={camera ? 'camera' : 'cameraOff'} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setInvite(true)}
+                aria-label={t.invite.title}
+                title={t.invite.title}
+                className="grid h-12 w-12 place-items-center rounded-full border border-line bg-surface2 text-ink2"
+              >
+                <Icon name="plus" size={18} />
               </button>
               <Link
                 to="/rooms"
-                className="flex h-9 flex-1 items-center justify-center rounded-[9px] border border-line text-[10.5px] font-semibold text-ink2"
+                aria-label={r.leave}
+                title={r.leave}
+                className="grid h-12 w-12 place-items-center rounded-full border border-[#e05a4e]/50 bg-[#e05a4e]/10 text-[#f08a80]"
               >
-                {r.leave}
+                <Glyph name="phoneOff" />
               </Link>
             </div>
           </div>
 
-          <section className="card flex min-h-0 flex-col overflow-hidden p-0 lg:min-h-[320px]">
-            <h2 className="m-0 border-b border-line px-3 py-2 text-[11px] font-bold text-ink">{r.chatTitle}</h2>
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2.5">
-              {/* the stack is pushed to the bottom so the chat reads as open on the newest line */}
-              <div className="mt-auto flex flex-col gap-2">
-              {lines.length === 0 ? <p className="m-0 text-[10.5px] text-ink3">{r.chatEmpty}</p> : null}
-              {lines.map((l) => (
-                <div key={l.id} className="flex items-start gap-2">
-                  <span className="grid h-6 w-6 flex-none place-items-center rounded-full border border-line bg-surface2 text-[9px] font-bold text-goldBright">
-                    {l.from === 'you' ? r.you.slice(0, 1) : initials(l.from)}
-                  </span>
-                  <div className="min-w-0">
-                    <b className="block text-[10px] font-bold text-ink2">{l.from === 'you' ? r.you : name(l.from)}</b>
-                    <span className="block text-[10.5px] leading-[1.8] text-ink3">{l.text}</span>
-                  </div>
+          {/* the written chat: opens on the newest line, follows new ones, and sends from the box below */}
+          <section className="card flex min-h-0 flex-col overflow-hidden p-0 lg:min-h-[420px]">
+            <header className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5">
+              <h2 className="m-0 text-[11px] font-bold text-ink">{r.chatTitle}</h2>
+              <span className="rounded-full border border-line bg-surface2 px-2 py-0.5 text-[9.5px] font-semibold text-ink3">
+                {lines.length}
+              </span>
+            </header>
+            <div ref={box} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-3">
+              {lines.length === 0 ? (
+                <div className="grid flex-1 place-items-center px-4 text-center">
+                  <p className="m-0 text-[11px] leading-[1.9] text-ink3">{r.chatEmpty}</p>
                 </div>
-              ))}
-              </div>
-              <div ref={end} />
+              ) : (
+                <div className="mt-auto flex flex-col gap-2.5">
+                  {lines.map((l) => (
+                    <div key={l.id} className={l.from === 'you' ? 'flex justify-end' : 'flex justify-start'}>
+                      <div
+                        className={
+                          'max-w-[85%] rounded-2xl border px-3 py-2 ' +
+                          (l.from === 'you' ? 'border-gold/35 bg-gold/[0.08]' : 'border-line bg-surface2')
+                        }
+                      >
+                        <div className="flex items-baseline justify-between gap-3">
+                          <b className={'text-[10px] font-bold ' + (l.from === 'you' ? 'text-goldBright' : 'text-ink2')}>
+                            {l.from === 'you' ? r.you : name(l.from)}
+                          </b>
+                          <span className="text-[9px] text-ink3">{l.time}</span>
+                        </div>
+                        <p className="m-0 mt-1 text-[11px] leading-[1.85] text-ink3">{l.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const text = draft.trim();
-                if (!text) return;
-                setLines((s) => [...s, { id: 'me' + s.length, from: 'you', text }]);
-                setDraft('');
+                send();
               }}
-              className="flex items-center gap-1.5 border-t border-line p-2"
+              className="border-t border-line p-2.5"
             >
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                placeholder={r.sendPlaceholder}
-                aria-label={r.sendPlaceholder}
-                className="h-9 min-w-0 flex-1 rounded-[9px] border border-line bg-surface2 px-2.5 text-[11px] text-ink"
-              />
-              <button
-                type="submit"
-                className="h-9 flex-none rounded-[9px] border border-gold/45 bg-gold/[0.08] px-3 text-[10.5px] font-semibold text-goldBright"
-              >
-                {r.send}
-              </button>
+              <div className="flex items-center gap-2 rounded-full border border-line bg-surface2 ps-3 pe-1.5 py-1.5">
+                <input
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  placeholder={r.sendPlaceholder}
+                  aria-label={r.sendPlaceholder}
+                  className="h-8 min-w-0 flex-1 border-0 bg-transparent text-[11.5px] text-ink outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label={r.send}
+                  title={r.send}
+                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-gold/[0.1] text-goldBright"
+                >
+                  <Glyph name="send" size={16} />
+                </button>
+              </div>
             </form>
           </section>
         </div>

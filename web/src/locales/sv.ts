@@ -3189,15 +3189,18 @@ export const sv = {
     "chat": [
       {
         "from": "mariam",
-        "text": "Välkommen in, vi börjar om en minut."
+        "text": "Välkommen in, vi börjar om en minut.",
+        "time": "21:00"
       },
       {
         "from": "yousef",
-        "text": "Jag har 18 ord som ska granskas idag."
+        "text": "Jag har 18 ord som ska granskas idag.",
+        "time": "21:01"
       },
       {
         "from": "salma",
-        "text": "Det som fungerade för mig: tio minuters genomgång före sänggåendet."
+        "text": "Det som fungerade för mig: tio minuters genomgång före sänggåendet.",
+        "time": "21:02"
       }
     ],
     "cameraOff": "Kameran avstängd",

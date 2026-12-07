@@ -3187,15 +3187,18 @@ export const id = {
     "chat": [
       {
         "from": "mariam",
-        "text": "Selamat datang, kita mulai sebentar lagi."
+        "text": "Selamat datang, kita mulai sebentar lagi.",
+        "time": "21:00"
       },
       {
         "from": "kamusef",
-        "text": "Saya memiliki 18 kata yang harus ditinjau hari ini."
+        "text": "Saya memiliki 18 kata yang harus ditinjau hari ini.",
+        "time": "21:01"
       },
       {
         "from": "salma",
-        "text": "Apa yang berhasil bagi saya: ulasan sepuluh menit sebelum tidur."
+        "text": "Apa yang berhasil bagi saya: ulasan sepuluh menit sebelum tidur.",
+        "time": "21:02"
       }
     ],
     "sendPlaceholder": "Tulis pesan",

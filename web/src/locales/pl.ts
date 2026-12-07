@@ -3187,15 +3187,18 @@ export const pl = {
     "chat": [
       {
         "from": "Mariam",
-        "text": "Witamy, zaczynamy za chwilę."
+        "text": "Witamy, zaczynamy za chwilę.",
+        "time": "21:00"
       },
       {
         "from": "ty",
-        "text": "Mam dzisiaj do recenzji 18 słów."
+        "text": "Mam dzisiaj do recenzji 18 słów.",
+        "time": "21:01"
       },
       {
         "from": "salma",
-        "text": "Co zadziałało w moim przypadku: dziesięć minut recenzji przed snem."
+        "text": "Co zadziałało w moim przypadku: dziesięć minut recenzji przed snem.",
+        "time": "21:02"
       }
     ],
     "missing": "Ten pokój nie istnieje.",

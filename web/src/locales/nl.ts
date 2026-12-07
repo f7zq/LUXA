@@ -3187,15 +3187,18 @@ export const nl = {
     "chat": [
       {
         "from": "Mariam",
-        "text": "Welkom binnen, we beginnen zo."
+        "text": "Welkom binnen, we beginnen zo.",
+        "time": "21:00 uur"
       },
       {
         "from": "jijzelf",
-        "text": "Ik heb vandaag 18 woorden die moeten worden beoordeeld."
+        "text": "Ik heb vandaag 18 woorden die moeten worden beoordeeld.",
+        "time": "21:01 uur"
       },
       {
         "from": "salma",
-        "text": "Wat voor mij werkte: tien minuten terugkijken voordat ik naar bed ging."
+        "text": "Wat voor mij werkte: tien minuten terugkijken voordat ik naar bed ging.",
+        "time": "21:02 uur"
       }
     ],
     "micOn": "Microfoon aan",

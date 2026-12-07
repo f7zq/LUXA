@@ -3187,15 +3187,18 @@ export const fr = {
     "chat": [
       {
         "from": "mariam",
-        "text": "Bienvenue, nous commençons dans une minute."
+        "text": "Bienvenue, nous commençons dans une minute.",
+        "time": "21h00"
       },
       {
         "from": "Yousef",
-        "text": "J'ai 18 mots à réviser aujourd'hui."
+        "text": "J'ai 18 mots à réviser aujourd'hui.",
+        "time": "21h01"
       },
       {
         "from": "Salma",
-        "text": "Ce qui a fonctionné pour moi : dix minutes de révision avant de me coucher."
+        "text": "Ce qui a fonctionné pour moi : dix minutes de révision avant de me coucher.",
+        "time": "21h02"
       }
     ],
     "micOn": "Micro activé",

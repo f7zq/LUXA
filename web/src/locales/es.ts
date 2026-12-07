@@ -3188,15 +3188,18 @@ export const es = {
     "chat": [
       {
         "from": "maria",
-        "text": "Bienvenidos, comenzamos en un minuto."
+        "text": "Bienvenidos, comenzamos en un minuto.",
+        "time": "21:00"
       },
       {
         "from": "yousef",
-        "text": "Tengo 18 palabras que deben revisarse hoy."
+        "text": "Tengo 18 palabras que deben revisarse hoy.",
+        "time": "21:01"
       },
       {
         "from": "salma",
-        "text": "Lo que funcionó para mí: diez minutos de repaso antes de acostarme."
+        "text": "Lo que funcionó para mí: diez minutos de repaso antes de acostarme.",
+        "time": "21:02"
       }
     ],
     "cameraOn": "Cámara encendida",
