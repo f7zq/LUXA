@@ -47,3 +47,6 @@ See [v0.8 verification report](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md). Th
 
 
 - Added vocabulary enrichment batch 31: 20 next uncovered sense IDs after `cool` (batches 01–31 now contain 620 draft enrichment records). The patch includes two bilingual collocations, a second bilingual example, and one four-option retrieval question per entry. It remains separate from canonical `learn_content.json` pending editorial review.
+
+
+- Added vocabulary enrichment batch 32: 20 next uncovered sense IDs after `court` (batches 01–32 now contain 640 draft enrichment records). Each entry has two bilingual collocations, a second bilingual example, and one four-option retrieval question. The patch remains separate from canonical `learn_content.json` pending editorial review.
