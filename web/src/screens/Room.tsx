@@ -61,7 +61,7 @@ export function Room() {
           </button>
         </div>
 
-        <div className="grid min-h-0 flex-1 gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
+        <div className="grid min-h-0 flex-1 gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:items-stretch">
           <div className="flex min-h-0 flex-col gap-2.5">
             <section className="card p-3">
               <h2 className="m-0 text-[11px] font-bold text-ink">{r.speakersTitle}</h2>
@@ -129,7 +129,7 @@ export function Room() {
             </div>
           </div>
 
-          <section className="card flex min-h-0 flex-col overflow-hidden p-0 lg:h-[540px]">
+          <section className="card flex min-h-0 flex-col overflow-hidden p-0 lg:min-h-[320px]">
             <h2 className="m-0 border-b border-line px-3 py-2 text-[11px] font-bold text-ink">{r.chatTitle}</h2>
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2.5">
               {/* the stack is pushed to the bottom so the chat reads as open on the newest line */}
