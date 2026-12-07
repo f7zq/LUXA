@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Third controlled batch adding collocations, a second bilingual example, and one retrieval question to 20 existing vocabulary sense IDs.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "afford",
+      "word": "afford",
+      "level": "B1",
+      "source_definition": "To have enough money or time to buy or do something.",
+      "collocations": [
+        {
+          "en": "afford to buy",
+          "ar": "يستطيع تحمل تكلفة شراء"
+        },
+        {
+          "en": "can't afford",
+          "ar": "لا يستطيع تحمل تكلفة"
+        }
+      ],
+      "additional_example": {
+        "en": "We can't afford to move to a bigger apartment this year.",
+        "ar": "لا نستطيع تحمل تكلفة الانتقال إلى شقة أكبر هذا العام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “can't afford” mean?",
+        "answer": "does not have enough money or resources",
+        "options": [
+          "does not have enough money or resources",
+          "does not want to buy anything",
+          "has already paid for it",
+          "can borrow it for free"
+        ],
+        "explanation_en": "The correct answer is “does not have enough money or resources.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "afraid",
+      "word": "afraid",
+      "level": "A1",
+      "source_definition": "Feeling fear or worry; also used politely to give bad news.",
+      "collocations": [
+        {
+          "en": "be afraid of",
+          "ar": "يخاف من"
+        },
+        {
+          "en": "afraid to ask",
+          "ar": "يخشى أن يسأل"
+        }
+      ],
+      "additional_example": {
+        "en": "The child was afraid of the dark, so he left the light on.",
+        "ar": "كان الطفل يخاف من الظلام، لذلك ترك الضوء مضاءً."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the natural phrase.",
+        "answer": "afraid of dogs",
+        "options": [
+          "afraid from dogs",
+          "afraid of dogs",
+          "afraid at dogs",
+          "afraid by dogs"
+        ],
+        "explanation_en": "The correct answer is “afraid of dogs.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "after",
+      "word": "after",
+      "level": "A1",
+      "source_definition": "Later in time than something else, or following behind something.",
+      "collocations": [
+        {
+          "en": "after lunch",
+          "ar": "بعد الغداء"
+        },
+        {
+          "en": "soon after",
+          "ar": "بعد فترة قصيرة"
+        }
+      ],
+      "additional_example": {
+        "en": "Please call me after you finish your class.",
+        "ar": "من فضلك اتصل بي بعد أن تنتهي من حصتك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When should you call if someone says “Call me after class”?",
+        "answer": "when the class has finished",
+        "options": [
+          "before the class starts",
+          "while the class is happening",
+          "when the class has finished",
+          "only the next morning"
+        ],
+        "explanation_en": "The correct answer is “when the class has finished.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "afternoon",
+      "word": "afternoon",
+      "level": "A1",
+      "source_definition": "The part of the day between noon (12:00 p.m.) and evening.",
+      "collocations": [
+        {
+          "en": "this afternoon",
+          "ar": "بعد ظهر اليوم"
+        },
+        {
+          "en": "in the afternoon",
+          "ar": "في فترة بعد الظهر"
+        }
+      ],
+      "additional_example": {
+        "en": "The library is usually quiet in the afternoon.",
+        "ar": "عادةً ما تكون المكتبة هادئة في فترة بعد الظهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which time is usually described as the afternoon?",
+        "answer": "the time after noon and before evening",
+        "options": [
+          "the time before sunrise",
+          "the time after midnight",
+          "the time after noon and before evening",
+          "the time just before noon"
+        ],
+        "explanation_en": "The correct answer is “the time after noon and before evening.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "afterward",
+      "word": "afterward",
+      "level": "B2",
+      "source_definition": "At a later time; after an event has happened.",
+      "collocations": [
+        {
+          "en": "shortly afterward",
+          "ar": "بعد ذلك بوقت قصير"
+        },
+        {
+          "en": "soon afterward",
+          "ar": "بعد ذلك بفترة وجيزة"
+        }
+      ],
+      "additional_example": {
+        "en": "We finished the meeting and went out for lunch afterward.",
+        "ar": "أنهينا الاجتماع وخرجنا لتناول الغداء بعد ذلك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “afterward” tell you?",
+        "answer": "something happens later than an earlier event",
+        "options": [
+          "something happens before an event",
+          "something happens at the same time",
+          "something happens later than an earlier event",
+          "something happens every day"
+        ],
+        "explanation_en": "The correct answer is “something happens later than an earlier event.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "again",
+      "word": "again",
+      "level": "A1",
+      "source_definition": "One more time; happening another time.",
+      "collocations": [
+        {
+          "en": "try again",
+          "ar": "حاول مرة أخرى"
+        },
+        {
+          "en": "once again",
+          "ar": "مرة أخرى"
+        }
+      ],
+      "additional_example": {
+        "en": "I made a mistake, so I checked the instructions again.",
+        "ar": "ارتكبت خطأً، لذلك راجعت التعليمات مرة أخرى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to make another attempt?",
+        "answer": "try again",
+        "options": [
+          "try away",
+          "try again",
+          "try after",
+          "try over it"
+        ],
+        "explanation_en": "The correct answer is “try again.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "against",
+      "word": "against",
+      "level": "A2",
+      "source_definition": "Disagreeing with or opposing someone or something, or touching something for support.",
+      "collocations": [
+        {
+          "en": "play against",
+          "ar": "يلعب ضد"
+        },
+        {
+          "en": "be against an idea",
+          "ar": "يعارض فكرة"
+        }
+      ],
+      "additional_example": {
+        "en": "Our class voted against changing the exam date.",
+        "ar": "صوّت فصلنا ضد تغيير موعد الامتحان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are against a proposal, you…",
+        "answer": "oppose it",
+        "options": [
+          "support it",
+          "oppose it",
+          "forget it",
+          "announce it"
+        ],
+        "explanation_en": "The correct answer is “oppose it.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "age",
+      "word": "age",
+      "level": "A1",
+      "source_definition": "How long someone or something has lived or existed; to grow older.",
+      "collocations": [
+        {
+          "en": "at the age of",
+          "ar": "في سن"
+        },
+        {
+          "en": "legal age",
+          "ar": "السن القانوني"
+        }
+      ],
+      "additional_example": {
+        "en": "She started learning English at the age of ten.",
+        "ar": "بدأت تعلم الإنجليزية في سن العاشرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Complete the phrase: He moved abroad ___ the age of 18.",
+        "answer": "at",
+        "options": [
+          "in",
+          "on",
+          "at",
+          "by"
+        ],
+        "explanation_en": "The correct answer is “at.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "agency",
+      "word": "agency",
+      "level": "B2",
+      "source_definition": "A business or government organization that provides a special service.",
+      "collocations": [
+        {
+          "en": "travel agency",
+          "ar": "وكالة سفر"
+        },
+        {
+          "en": "government agency",
+          "ar": "وكالة حكومية"
+        }
+      ],
+      "additional_example": {
+        "en": "A local agency helped the family find temporary housing.",
+        "ar": "ساعدت وكالة محلية الأسرة في العثور على سكن مؤقت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which organization would most likely arrange a vacation package?",
+        "answer": "a travel agency",
+        "options": [
+          "a travel agency",
+          "a sports team",
+          "a repair shop",
+          "a classroom"
+        ],
+        "explanation_en": "The correct answer is “a travel agency.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "agenda",
+      "word": "agenda",
+      "level": "B2",
+      "source_definition": "A list of topics to discuss at a meeting, or a plan of goals.",
+      "collocations": [
+        {
+          "en": "meeting agenda",
+          "ar": "جدول أعمال الاجتماع"
+        },
+        {
+          "en": "set the agenda",
+          "ar": "يحدد جدول الأعمال"
+        }
+      ],
+      "additional_example": {
+        "en": "The manager sent the meeting agenda to everyone the day before.",
+        "ar": "أرسل المدير جدول أعمال الاجتماع إلى الجميع في اليوم السابق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a meeting agenda?",
+        "answer": "a list of topics to discuss",
+        "options": [
+          "a list of topics to discuss",
+          "a record of holidays",
+          "a list of employee salaries",
+          "a summary of last year's sales only"
+        ],
+        "explanation_en": "The correct answer is “a list of topics to discuss.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "agent",
+      "word": "agent",
+      "level": "B1",
+      "source_definition": "A person whose job is to act for or represent another person or company.",
+      "collocations": [
+        {
+          "en": "real estate agent",
+          "ar": "وكيل عقارات"
+        },
+        {
+          "en": "travel agent",
+          "ar": "وكيل سفر"
+        }
+      ],
+      "additional_example": {
+        "en": "The travel agent found us a flight with one short stop.",
+        "ar": "وجد لنا وكيل السفر رحلة طيران تتضمن توقفًا قصيرًا واحدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who helps people buy or sell houses as a job?",
+        "answer": "a real estate agent",
+        "options": [
+          "a flight attendant",
+          "a real estate agent",
+          "a tour guide",
+          "a bank customer"
+        ],
+        "explanation_en": "The correct answer is “a real estate agent.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "aggressive",
+      "word": "aggressive",
+      "level": "B2",
+      "source_definition": "Behaving in an angry, violent, or overly forceful way.",
+      "collocations": [
+        {
+          "en": "aggressive behavior",
+          "ar": "سلوك عدواني"
+        },
+        {
+          "en": "aggressive approach",
+          "ar": "نهج هجومي / حاد"
+        }
+      ],
+      "additional_example": {
+        "en": "The company chose a less aggressive approach to competing with smaller businesses.",
+        "ar": "اختارت الشركة نهجًا أقل حدة في منافسة الشركات الصغيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which description best matches an aggressive person?",
+        "answer": "someone who behaves in an overly forceful or hostile way",
+        "options": [
+          "someone who avoids every decision",
+          "someone who behaves in an overly forceful or hostile way",
+          "someone who speaks very quietly",
+          "someone who agrees with everyone"
+        ],
+        "explanation_en": "The correct answer is “someone who behaves in an overly forceful or hostile way.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ago",
+      "word": "ago",
+      "level": "A1",
+      "source_definition": "In the past; before the present time.",
+      "collocations": [
+        {
+          "en": "a long time ago",
+          "ar": "منذ وقت طويل"
+        },
+        {
+          "en": "two years ago",
+          "ar": "منذ عامين"
+        }
+      ],
+      "additional_example": {
+        "en": "I first visited that museum many years ago.",
+        "ar": "زرت ذلك المتحف لأول مرة منذ سنوات عديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where does “ago” usually appear in a time expression?",
+        "answer": "after the period of time",
+        "options": [
+          "before the period of time",
+          "after the period of time",
+          "between the subject and verb",
+          "at the beginning of every sentence"
+        ],
+        "explanation_en": "The correct answer is “after the period of time.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "agree",
+      "word": "agree",
+      "level": "A1",
+      "source_definition": "To have the same opinion as someone, or to say yes to a plan.",
+      "collocations": [
+        {
+          "en": "agree with someone",
+          "ar": "يتفق مع شخص"
+        },
+        {
+          "en": "agree on a plan",
+          "ar": "يتفق على خطة"
+        }
+      ],
+      "additional_example": {
+        "en": "We agree on the main goal, even though we have different ideas about how to reach it.",
+        "ar": "نتفق على الهدف الرئيسي، رغم أن لدينا أفكارًا مختلفة حول كيفية تحقيقه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct phrase.",
+        "answer": "agree with your suggestion",
+        "options": [
+          "agree your suggestion",
+          "agree at your suggestion",
+          "agree with your suggestion",
+          "agree to your suggestion with"
+        ],
+        "explanation_en": "The correct answer is “agree with your suggestion.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "agreement",
+      "word": "agreement",
+      "level": "B1",
+      "source_definition": "A promise or contract between two or more people, or having the same opinion.",
+      "collocations": [
+        {
+          "en": "reach an agreement",
+          "ar": "يتوصل إلى اتفاق"
+        },
+        {
+          "en": "sign an agreement",
+          "ar": "يوقّع اتفاقية"
+        }
+      ],
+      "additional_example": {
+        "en": "The two sides reached an agreement after several hours of discussion.",
+        "ar": "توصل الطرفان إلى اتفاق بعد عدة ساعات من المناقشة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to successfully make a deal?",
+        "answer": "reach an agreement",
+        "options": [
+          "break an agreement",
+          "reach an agreement",
+          "avoid an agreement",
+          "delay an agreement forever"
+        ],
+        "explanation_en": "The correct answer is “reach an agreement.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ah",
+      "word": "ah",
+      "level": "A2",
+      "source_definition": "A sound you make when you understand something, feel surprised, or feel relaxed.",
+      "collocations": [
+        {
+          "en": "ah, I see",
+          "ar": "آه، فهمت"
+        },
+        {
+          "en": "ah, yes",
+          "ar": "آه، نعم"
+        }
+      ],
+      "additional_example": {
+        "en": "Ah, now I see why the instructions were confusing.",
+        "ar": "آه، الآن فهمت لماذا كانت التعليمات مربكة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When might someone say “Ah, I see”?",
+        "answer": "when they have just understood something",
+        "options": [
+          "when they have just understood something",
+          "when they are asking for directions",
+          "when they are saying goodbye",
+          "when they are refusing an invitation"
+        ],
+        "explanation_en": "The correct answer is “when they have just understood something.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ahead",
+      "word": "ahead",
+      "level": "B1",
+      "source_definition": "In front of someone or something, or in the future.",
+      "collocations": [
+        {
+          "en": "straight ahead",
+          "ar": "إلى الأمام مباشرة"
+        },
+        {
+          "en": "plan ahead",
+          "ar": "يخطط مسبقًا"
+        }
+      ],
+      "additional_example": {
+        "en": "We need to plan ahead if we want to finish the project on time.",
+        "ar": "نحتاج إلى التخطيط مسبقًا إذا أردنا إنهاء المشروع في الموعد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “plan ahead” mean?",
+        "answer": "prepare for something before it happens",
+        "options": [
+          "walk backward",
+          "prepare for something before it happens",
+          "change a plan every hour",
+          "wait until the last moment"
+        ],
+        "explanation_en": "The correct answer is “prepare for something before it happens.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "aid",
+      "word": "aid",
+      "level": "B2",
+      "source_definition": "Help or support given to someone who needs it; to help someone.",
+      "collocations": [
+        {
+          "en": "first aid",
+          "ar": "الإسعافات الأولية"
+        },
+        {
+          "en": "financial aid",
+          "ar": "مساعدة مالية"
+        }
+      ],
+      "additional_example": {
+        "en": "The university offers financial aid to students who need support.",
+        "ar": "تقدم الجامعة مساعدة مالية للطلاب الذين يحتاجون إلى الدعم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is first aid?",
+        "answer": "immediate basic help for someone who is injured or ill",
+        "options": [
+          "a long-term fitness plan",
+          "immediate basic help for someone who is injured or ill",
+          "a type of school exam",
+          "a payment made every month"
+        ],
+        "explanation_en": "The correct answer is “immediate basic help for someone who is injured or ill.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "aim",
+      "word": "aim",
+      "level": "B1",
+      "source_definition": "To plan or try to achieve something, or to point at a target; a goal you want to reach.",
+      "collocations": [
+        {
+          "en": "aim to do something",
+          "ar": "يهدف إلى فعل شيء"
+        },
+        {
+          "en": "main aim",
+          "ar": "الهدف الرئيسي"
+        }
+      ],
+      "additional_example": {
+        "en": "The team aims to reduce waiting times for customers.",
+        "ar": "يهدف الفريق إلى تقليل أوقات انتظار العملاء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you aim to improve your English, you…",
+        "answer": "intend or try to improve it",
+        "options": [
+          "intend or try to improve it",
+          "decide never to study it",
+          "teach it without preparation",
+          "avoid practicing it"
+        ],
+        "explanation_en": "The correct answer is “intend or try to improve it.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "air",
+      "word": "air",
+      "level": "A1",
+      "source_definition": "The invisible gas around the Earth that we breathe.",
+      "collocations": [
+        {
+          "en": "fresh air",
+          "ar": "هواء نقي"
+        },
+        {
+          "en": "air pollution",
+          "ar": "تلوث الهواء"
+        }
+      ],
+      "additional_example": {
+        "en": "We opened the windows to let fresh air into the room.",
+        "ar": "فتحنا النوافذ للسماح بدخول الهواء النقي إلى الغرفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase refers to clean air outdoors?",
+        "answer": "fresh air",
+        "options": [
+          "heavy air",
+          "fresh air",
+          "closed air",
+          "used air"
+        ],
+        "explanation_en": "The correct answer is “fresh air.” Review the word and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
