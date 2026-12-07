@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-mastery-golden-vectors-not-connected",
+  "generated_on": "2026-12-07",
+  "spec_ref": "docs/learning/LUXA-MASTERY-EVIDENCE-ENGINE-SPEC.md",
+  "cases": [
+    {
+      "id": "vocab-recognition-only",
+      "target": "vocabulary-sense",
+      "passed": [
+        "recognition"
+      ],
+      "delayed": 0,
+      "delayed_success": 0,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "recall",
+        "listening_recognition",
+        "sentence_use"
+      ]
+    },
+    {
+      "id": "vocab-missing-listening",
+      "target": "vocabulary-sense",
+      "passed": [
+        "recognition",
+        "recall",
+        "sentence_use"
+      ],
+      "delayed": 2,
+      "delayed_success": 2,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "listening_recognition"
+      ]
+    },
+    {
+      "id": "vocab-complete-one-delay",
+      "target": "vocabulary-sense",
+      "passed": [
+        "recognition",
+        "recall",
+        "listening_recognition",
+        "sentence_use"
+      ],
+      "delayed": 1,
+      "delayed_success": 1,
+      "expected": "awaiting-delayed-evidence"
+    },
+    {
+      "id": "vocab-complete-two-delays-one-success",
+      "target": "vocabulary-sense",
+      "passed": [
+        "recognition",
+        "recall",
+        "listening_recognition",
+        "sentence_use"
+      ],
+      "delayed": 2,
+      "delayed_success": 1,
+      "expected": "mastered"
+    },
+    {
+      "id": "vocab-two-delays-no-success",
+      "target": "vocabulary-sense",
+      "passed": [
+        "recognition",
+        "recall",
+        "listening_recognition",
+        "sentence_use"
+      ],
+      "delayed": 2,
+      "delayed_success": 0,
+      "expected": "awaiting-delayed-evidence"
+    },
+    {
+      "id": "duplicate-attempt-counted-once",
+      "target": "vocabulary-sense",
+      "passed": [
+        "recognition",
+        "recall",
+        "listening_recognition",
+        "sentence_use"
+      ],
+      "delayed": 2,
+      "delayed_success": 1,
+      "duplicate_attempt_ids": true,
+      "expected": "awaiting-delayed-evidence"
+    },
+    {
+      "id": "wrong-target-version-excluded",
+      "target": "vocabulary-sense",
+      "passed": [
+        "recognition",
+        "recall",
+        "listening_recognition"
+      ],
+      "sentence_use_version": "old",
+      "delayed": 2,
+      "delayed_success": 2,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "sentence_use"
+      ]
+    },
+    {
+      "id": "reading-does-not-pass-listening",
+      "target": "listening-skill",
+      "passed": [
+        "reading_main_idea",
+        "reading_detail"
+      ],
+      "delayed": 2,
+      "delayed_success": 2,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "main_idea",
+        "detail",
+        "speaker_intent",
+        "inference"
+      ]
+    },
+    {
+      "id": "production-score-two-fails-gate",
+      "target": "writing-skill",
+      "passed": [
+        "task_completion",
+        "range"
+      ],
+      "production_scores": {
+        "organization": 2,
+        "language_control": 3
+      },
+      "delayed": 2,
+      "delayed_success": 1,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "organization"
+      ]
+    },
+    {
+      "id": "missing-audio-unscorable",
+      "target": "listening-skill",
+      "passed": [
+        "main_idea",
+        "detail",
+        "inference"
+      ],
+      "unscorable": [
+        "speaker_intent"
+      ],
+      "delayed": 2,
+      "delayed_success": 2,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "speaker_intent"
+      ]
+    },
+    {
+      "id": "unknown-target-needs-rubric",
+      "target": "unknown-skill",
+      "passed": [
+        "generic_score"
+      ],
+      "delayed": 2,
+      "delayed_success": 2,
+      "expected": "needs-rubric"
+    },
+    {
+      "id": "all-grammar-dimensions-and-delays",
+      "target": "grammar-concept",
+      "passed": [
+        "recognition",
+        "form_selection",
+        "sentence_generation",
+        "transfer"
+      ],
+      "delayed": 2,
+      "delayed_success": 1,
+      "expected": "mastered"
+    },
+    {
+      "id": "pronunciation-without-connected-speech",
+      "target": "pronunciation-target",
+      "passed": [
+        "sound_discrimination",
+        "isolated_production",
+        "word_production"
+      ],
+      "delayed": 2,
+      "delayed_success": 2,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "connected_speech"
+      ]
+    },
+    {
+      "id": "failed-playback-is-not-learner-failure",
+      "target": "listening-skill",
+      "passed": [
+        "main_idea",
+        "detail",
+        "speaker_intent"
+      ],
+      "unscorable": [
+        "inference"
+      ],
+      "delayed": 2,
+      "delayed_success": 2,
+      "expected": "not-yet-mastered",
+      "missing": [
+        "inference"
+      ],
+      "reason": "technical failure remains pending"
+    },
+    {
+      "id": "all-speaking-dimensions-and-delays",
+      "target": "speaking-skill",
+      "passed": [
+        "task_completion",
+        "intelligibility",
+        "fluency",
+        "language_control",
+        "interaction"
+      ],
+      "delayed": 2,
+      "delayed_success": 1,
+      "expected": "mastered"
+    }
+  ],
+  "invariants": [
+    "Mastery is scoped to exact target version.",
+    "Recognition alone cannot master a vocabulary sense.",
+    "At least two unique delayed reviews and one delayed success are required.",
+    "Different skill families cannot substitute for each other.",
+    "Mastery evaluation never computes due dates or certifies CEFR."
+  ]
+}
