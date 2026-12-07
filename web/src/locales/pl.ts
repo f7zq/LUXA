@@ -3300,5 +3300,16 @@ export const pl = {
     "signout": "Wyloguj się",
     "planName": "Dzieci planują",
     "deleteWarning": "Jeśli konto nie zostanie aktywowane w ciągu 72 godzin od rejestracji, zostanie trwale usunięte."
+  },
+  "birthday": {
+    "title": "Wszystkiego najlepszego z okazji urodzin",
+    "kicker": "URODZINY",
+    "cta": "Kontynuować",
+    "gift": "Do Twojego salda dodano {n} punktów.",
+    "marker": "Urodziny dzisiaj",
+    "giftTitle": "Dzisiejszy prezent",
+    "feedTitle": "Dziś urodziny",
+    "line": "Dziś jest Twój dzień i żadne słowa nie wystarczą. Życzymy roku pełnego nauki i zachwytów.",
+    "feedBody": "Dziś świętujemy członka, który spędził z nami kolejny rok."
   }
 };

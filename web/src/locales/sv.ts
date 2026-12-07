@@ -3300,5 +3300,16 @@ export const sv = {
     ],
     "consent": "Vårdnadshavarens samtycke som registreras vid registreringen är det som räknas, och överföringen bekräftas för hand.",
     "deleteWarning": "Om kontot inte aktiveras inom 72 timmar efter registrering raderas det permanent."
+  },
+  "birthday": {
+    "title": "Grattis på födelsedagen",
+    "cta": "Fortsätta",
+    "kicker": "FÖDELSEDAG",
+    "feedTitle": "Födelsedag idag",
+    "giftTitle": "Dagens present",
+    "feedBody": "Idag firar vi en medlem som tillbringat ytterligare ett år hos oss.",
+    "marker": "Födelsedag idag",
+    "gift": "{n} poäng läggs till ditt saldo.",
+    "line": "Idag är din dag, och inga ord räcker till. Vi önskar dig ett år fullt av lärande och förundran."
   }
 };

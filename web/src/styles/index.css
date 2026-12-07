@@ -799,3 +799,22 @@
   .seg { width: 100%; }
   .seg > button { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 10.5px; white-space: nowrap; }
 }
+
+/* Birthday: gold flecks falling slowly from the top edge. Motion is decoration only, so it stops entirely when
+   the reader asked for less movement. */
+@keyframes birthday-fall {
+  0% { transform: translateY(-8vh); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(108vh); opacity: 0; }
+}
+
+.birthday-fleck {
+  animation-name: birthday-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-fleck { animation: none; opacity: 0.35; }
+}

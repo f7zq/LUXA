@@ -615,6 +615,17 @@ export const en: Dict = {
     voiceHeading: 'Send a voice room invite. The link opens the discussion room.',
   },
 
+  birthday: {
+    title: 'Happy birthday',
+    kicker: 'BIRTHDAY',
+    line: 'Today is your day, and no words are quite enough. We wish you a year full of learning and wonder.',
+    giftTitle: "Today's gift",
+    gift: '{n} points are added to your balance.',
+    cta: 'Continue',
+    marker: 'Birthday today',
+    feedTitle: 'A birthday today',
+    feedBody: 'Today we celebrate a member who has spent another year with us.',
+  },
   kidsLock: {
     title: 'This account is not active yet',
     lead: 'The recorded birth date shows the account holder is under 18, so the account stays inactive until the kids plan is subscribed and confirmed. The rest of the site stays closed until then.',
@@ -700,13 +711,13 @@ export const en: Dict = {
   },
 
   landing: {
-    nav: { login: 'Sign in', signIn: 'Sign in', start: 'Start for free' },
+    nav: { login: 'Sign in', signIn: 'Sign in', start: 'Start your journey' },
     hero: {
       eyebrow: 'Community · Games · Learning',
       titleA: 'Learn with people,',
       titleB: 'and play to get ahead.',
       body: 'LUXA is a social learning company: friends, posts, games and challenges in one experience that is actually fun.',
-      cta: 'Start for free',
+      cta: 'Start your journey',
       haveAccount: 'Already have an account?',
       signIn: 'Sign in',
       proof: 'Learn, share and compete with your circle',
@@ -728,7 +739,7 @@ export const en: Dict = {
         { title: 'Progress at your pace', body: 'Lessons, skills and levels that follow how you are doing.' },
       ],
     },
-    band: { eyebrow: 'Ready to start?', title: 'Your place is waiting at LUXA.', cta: 'Join for free', arrow: '\u2192' },
+    band: { eyebrow: 'Ready to start?', title: 'Your place is waiting at LUXA.', cta: 'Join LUXA', arrow: '\u2192' },
     footer: { rights: '© LUXA 2026', terms: 'Terms', privacy: 'Privacy', pricing: 'Pricing', contact: 'Contact', sitemap: 'Sitemap' },
   },
 

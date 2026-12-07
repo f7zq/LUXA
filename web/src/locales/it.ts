@@ -3300,5 +3300,16 @@ export const it = {
     "consent": "Quello che conta è il consenso del tutore registrato al momento dell'iscrizione e il trasferimento viene confermato manualmente.",
     "lead": "La data di nascita su questo account indica minore di 18 anni, quindi l'account rimane inattivo finché il piano per bambini non viene sottoscritto e confermato. Il resto del sito rimarrà chiuso fino ad allora.",
     "deleteWarning": "Se l'account non viene attivato entro 72 ore dalla registrazione, verrà eliminato definitivamente."
+  },
+  "birthday": {
+    "kicker": "COMPLEANNO",
+    "cta": "Continuare",
+    "title": "Buon compleanno",
+    "feedBody": "Oggi festeggiamo un socio che ha trascorso un altro anno con noi.",
+    "giftTitle": "Il regalo di oggi",
+    "marker": "Compleanno oggi",
+    "feedTitle": "Un compleanno oggi",
+    "gift": "{n} punti vengono aggiunti al tuo saldo.",
+    "line": "Oggi è il tuo giorno e nessuna parola è abbastanza. Vi auguriamo un anno pieno di apprendimento e di meraviglie."
   }
 };

@@ -3300,5 +3300,16 @@ export const id = {
     "planName": "Rencana anak-anak",
     "review": "Permintaan paket anak-anak dicatat dan sedang ditinjau. Akun diaktifkan setelah transfer dikonfirmasi.",
     "deleteWarning": "Jika akun tidak diaktifkan dalam waktu 72 jam setelah pendaftaran, akun tersebut akan dihapus secara permanen."
+  },
+  "birthday": {
+    "kicker": "HARI ULANG TAHUN",
+    "title": "Selamat ulang tahun",
+    "cta": "Melanjutkan",
+    "feedTitle": "Ulang tahun hari ini",
+    "marker": "Ulang tahun hari ini",
+    "giftTitle": "Hadiah hari ini",
+    "gift": "{n} poin ditambahkan ke saldo Anda.",
+    "line": "Hari ini adalah harimu, dan tidak ada kata-kata yang cukup. Semoga Anda mendapatkan tahun yang penuh pembelajaran dan keajaiban.",
+    "feedBody": "Hari ini kami merayakan seorang anggota yang telah menghabiskan satu tahun lagi bersama kami."
   }
 };

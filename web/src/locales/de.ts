@@ -3300,5 +3300,16 @@ export const de = {
     "review": "Die Anfrage zum Kinderplan wird aufgezeichnet und überprüft. Das Konto wird aktiviert, sobald die Übertragung bestätigt wurde.",
     "lead": "Das Geburtsdatum dieses Kontos lautet „unter 18“, daher bleibt das Konto inaktiv, bis der Kinderplan abonniert und bestätigt wird. Der Rest der Seite bleibt bis dahin geschlossen.",
     "deleteWarning": "Wenn das Konto nicht innerhalb von 72 Stunden nach der Anmeldung aktiviert wird, wird es dauerhaft gelöscht."
+  },
+  "birthday": {
+    "cta": "Weitermachen",
+    "kicker": "GEBURTSTAG",
+    "title": "Alles Gute zum Geburtstag",
+    "gift": "{n} Punkte werden Ihrem Guthaben hinzugefügt.",
+    "marker": "Heute Geburtstag",
+    "feedTitle": "Heute ein Geburtstag",
+    "giftTitle": "Das heutige Geschenk",
+    "line": "Heute ist Ihr Tag und keine Worte reichen aus. Wir wünschen Ihnen ein Jahr voller Lernen und Staunen.",
+    "feedBody": "Heute feiern wir ein Mitglied, das ein weiteres Jahr bei uns verbracht hat."
   }
 };

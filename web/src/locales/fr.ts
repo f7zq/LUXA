@@ -3300,5 +3300,16 @@ export const fr = {
     ],
     "lead": "La date de naissance sur ce compte indique moins de 18 ans, le compte reste donc inactif jusqu'à ce que le forfait enfants soit souscrit et confirmé. Le reste du site reste fermé d'ici là.",
     "deleteWarning": "Si le compte n'est pas activé dans les 72 heures suivant l'inscription, il est définitivement supprimé."
+  },
+  "birthday": {
+    "title": "Joyeux anniversaire",
+    "cta": "Continuer",
+    "kicker": "ANNIVERSAIRE",
+    "gift": "{n} points sont ajoutés à votre solde.",
+    "feedTitle": "Un anniversaire aujourd'hui",
+    "marker": "Anniversaire aujourd'hui",
+    "giftTitle": "Le cadeau d'aujourd'hui",
+    "line": "Aujourd’hui est votre jour et aucun mot ne suffit. Nous vous souhaitons une année pleine d’apprentissage et d’émerveillement.",
+    "feedBody": "Aujourd'hui, nous célébrons un membre qui a passé une autre année avec nous."
   }
 };

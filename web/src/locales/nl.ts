@@ -3300,5 +3300,16 @@ export const nl = {
     "cta": "Neem een ​​abonnement op het kinderabonnement",
     "planName": "Kinderen plannen",
     "deleteWarning": "Als het account niet binnen 72 uur na aanmelding wordt geactiveerd, wordt het permanent verwijderd."
+  },
+  "birthday": {
+    "cta": "Doorgaan",
+    "title": "Gefeliciteerd",
+    "kicker": "VERJAARDAG",
+    "feedBody": "Vandaag vieren wij een lid dat weer een jaar bij ons heeft doorgebracht.",
+    "feedTitle": "Een verjaardag vandaag",
+    "line": "Vandaag is jouw dag, en geen woorden zijn genoeg. Wij wensen je een jaar vol leren en verwonderen.",
+    "giftTitle": "Het cadeau van vandaag",
+    "gift": "Er worden {n} punten aan uw saldo toegevoegd.",
+    "marker": "Verjaardag vandaag"
   }
 };

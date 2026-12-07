@@ -3300,5 +3300,16 @@ export const tr = {
     ],
     "lead": "Bu hesaptaki doğum tarihi 18'in altında olduğu için çocuk planına abone olunup onaylanana kadar hesap pasif kalır. Sitenin geri kalanı o zamana kadar kapalı kalacak.",
     "deleteWarning": "Hesap, kaydolduktan sonraki 72 saat içinde etkinleştirilmezse kalıcı olarak silinir."
+  },
+  "birthday": {
+    "title": "Doğum günün kutlu olsun",
+    "kicker": "DOĞUM GÜNÜ",
+    "cta": "Devam etmek",
+    "feedTitle": "Bugün doğum günü",
+    "giftTitle": "Bugünün hediyesi",
+    "marker": "Bugün doğum günü",
+    "feedBody": "Bugün bizimle bir yıl daha geçiren bir üyemizi kutluyoruz.",
+    "line": "Bugün senin günün ve hiçbir kelime yeterli değil. Öğrenmeyle ve merakla dolu bir yıl dileriz.",
+    "gift": "Bakiyenize {n} puan eklendi."
   }
 };

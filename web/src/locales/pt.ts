@@ -3300,5 +3300,16 @@ export const pt = {
     "cta": "Assine o plano infantil",
     "title": "Esta conta ainda não está ativa",
     "deleteWarning": "Se a conta não for ativada dentro de 72 horas após a inscrição, ela será excluída permanentemente."
+  },
+  "birthday": {
+    "cta": "Continuar",
+    "kicker": "ANIVERSÁRIO",
+    "title": "Feliz aniversário",
+    "gift": "{n} pontos são adicionados ao seu saldo.",
+    "marker": "Aniversário hoje",
+    "giftTitle": "Presente de hoje",
+    "feedTitle": "Um aniversário hoje",
+    "line": "Hoje é o seu dia e nenhuma palavra é suficiente. Desejamos a você um ano cheio de aprendizado e admiração.",
+    "feedBody": "Hoje celebramos um membro que passou mais um ano conosco."
   }
 };

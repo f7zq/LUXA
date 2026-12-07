@@ -5,6 +5,7 @@ import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { PageSkeleton } from './ui/Skeleton';
 import { SaveErrorBar } from './ui/SaveErrorBar';
+import { Birthday } from './ui/Birthday';
 import { useI18n } from './i18n';
 import { useStore } from './store';
 
@@ -210,6 +211,7 @@ export function App() {
   return (
     <RequireAuth>
       <SaveErrorBar />
+      <Birthday />
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/terms" element={<Terms />} />

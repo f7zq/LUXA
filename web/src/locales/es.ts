@@ -3300,5 +3300,16 @@ export const es = {
     "review": "La solicitud del plan para niños queda registrada y bajo revisión. La cuenta se activa una vez confirmada la transferencia.",
     "consent": "El consentimiento del tutor registrado al registrarse es el que cuenta y la transferencia se confirma manualmente.",
     "deleteWarning": "Si la cuenta no se activa dentro de las 72 horas posteriores al registro, se elimina permanentemente."
+  },
+  "birthday": {
+    "cta": "Continuar",
+    "title": "Feliz cumpleaños",
+    "kicker": "CUMPLEAÑOS",
+    "feedBody": "Hoy celebramos a un miembro que ha pasado un año más con nosotros.",
+    "gift": "Se añaden {n} puntos a tu saldo.",
+    "line": "Hoy es tu día y no hay palabras suficientes. Les deseamos un año lleno de aprendizaje y asombro.",
+    "feedTitle": "un cumpleaños hoy",
+    "giftTitle": "el regalo de hoy",
+    "marker": "cumpleaños hoy"
   }
 };
