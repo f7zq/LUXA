@@ -53,8 +53,6 @@ export function AccountMenu() {
   }, [open]);
 
   const name = s.profile.name || s.profile.firstName || t.app.account;
-  /* the bar carries the first name, which fits beside the mark at every width; the card carries the full one */
-  const short = s.profile.firstName || name;
   const handle = s.profile.username ? HANDLE_PREFIX + s.profile.username : '';
   const level = 1 + Math.floor(s.points / 100);
   /* the followers figure is the same one the profile page shows, so the two never disagree */
@@ -78,11 +76,10 @@ export function AccountMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={t.app.account}
-        className="flex h-9 items-center gap-2 rounded-full ps-0.5 pe-1.5 transition-colors hover:bg-surface2"
+        aria-label={name}
+        className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-surface2"
       >
         {face('h-9 w-9')}
-        <span className="hidden max-w-[104px] truncate text-[11.5px] font-semibold text-ink min-[360px]:block">{short}</span>
       </button>
 
       {open ? (

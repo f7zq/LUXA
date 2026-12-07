@@ -837,7 +837,7 @@ export const en: Dict = {
       filters: { all: 'All', posts: 'Posts', comments: 'Comments' },
       items: [
         {
-          name: 'Mariam Elgendy',
+          name: 'Mariam El Gendy',
           place: 'in Reading club',
           time: '35 minutes ago',
           text: 'I kept five notes from today article, and every word I stopped at went into my notebook. Should we try a group review tomorrow?',
@@ -876,16 +876,16 @@ export const en: Dict = {
     pickSub: 'The conversation you open shows up here.',
     startChat: 'Start a chat',
     conversations: [
-      { initials: 'S', name: 'Salwa Abdelrahman', preview: 'The listening club link I sent you', time: '2:40 PM', unread: 2, online: false, active: true },
-      { initials: 'Y', name: 'Youssef Kamel', preview: 'Typing...', time: '2:36 PM', unread: 0, online: true, active: false },
+      { initials: 'S', name: 'Salwa Abdel Rahman', preview: 'The listening club link I sent you', time: '2:40 PM', unread: 2, online: false, active: true },
+      { initials: 'Y', name: 'Yousef Kamel', preview: 'Typing...', time: '2:36 PM', unread: 0, online: true, active: false },
       { initials: 'M', name: 'Daily reading community', preview: 'Mariam: shall we start at 9 tonight?', time: '1:58 PM', unread: 5, online: false, active: false },
       { initials: 'N', name: 'Nourhan Saeed', preview: 'Thanks for the note, I fixed the pronunciation', time: 'Yesterday', unread: 0, online: false, active: false },
       { initials: 'K', name: 'Karim Fouad', preview: "I'm ready for tomorrow's challenge", time: 'Yesterday', unread: 0, online: false, active: false },
-      { initials: 'M', name: 'Mariam Elgendy', preview: 'That article was really useful', time: 'Thursday', unread: 0, online: false, active: false },
+      { initials: 'M', name: 'Mariam El Gendy', preview: 'That article was really useful', time: 'Thursday', unread: 0, online: false, active: false },
     ],
     thread: {
       initials: 'S',
-      name: 'Salwa Abdelrahman',
+      name: 'Salwa Abdel Rahman',
       pinned: 'Pinned',
       newMessages: 'New messages',
       back: 'Back',
@@ -919,7 +919,7 @@ export const en: Dict = {
       messages: [
         {
           mine: false,
-          name: 'Salwa Abdelrahman',
+          name: 'Salwa Abdel Rahman',
           initials: 'S',
           text: 'How do you remember the new words after you finish a lesson?',
           time: '2:28 PM',
@@ -941,7 +941,7 @@ export const en: Dict = {
         },
         {
           mine: false,
-          name: 'Salwa Abdelrahman',
+          name: 'Salwa Abdel Rahman',
           initials: 'S',
           text: 'Nice idea, I will try it from today.',
           time: '2:33 PM',
@@ -952,7 +952,7 @@ export const en: Dict = {
         },
         {
           mine: false,
-          name: 'Salwa Abdelrahman',
+          name: 'Salwa Abdel Rahman',
           initials: 'S',
           text: 'You also have the listening club link, there is a pronunciation workshop every Thursday.',
           time: '2:40 PM',
@@ -967,7 +967,7 @@ export const en: Dict = {
           initials: 'Y',
           text: 'I will look at it and get back to you.',
           time: '2:41 PM',
-          quote: { name: 'Salwa Abdelrahman', text: 'You also have the listening club link, there is a pronunciation workshop every Thursday.' },
+          quote: { name: 'Salwa Abdel Rahman', text: 'You also have the listening club link, there is a pronunciation workshop every Thursday.' },
           replies: 0,
           admin: false,
           reactions: [{ emoji: '\u{1F44C}', count: 1 }],
@@ -1075,7 +1075,7 @@ export const en: Dict = {
       rows: [
         {
           id: 'u1',
-          name: 'Salwa Abdelrahman',
+          name: 'Salwa Abdel Rahman',
           email: 'salwa@luxa.app',
           role: 'member',
           status: 'active',
@@ -1093,7 +1093,7 @@ export const en: Dict = {
         },
         {
           id: 'u3',
-          name: 'Mariam Elgendy',
+          name: 'Mariam El Gendy',
           email: 'mariam@luxa.app',
           role: 'moderator',
           status: 'active',
@@ -1322,7 +1322,7 @@ export const en: Dict = {
         },
         {
           id: '#4820',
-          user: 'Mariam Elgendy',
+          user: 'Mariam El Gendy',
           plan: 'Yearly',
           amount: '4,500 EGP',
           method: 'Bank transfer',
@@ -1331,7 +1331,7 @@ export const en: Dict = {
         },
         {
           id: '#4819',
-          user: 'Salwa Abdelrahman',
+          user: 'Salwa Abdel Rahman',
           plan: 'Monthly',
           amount: '450 EGP',
           method: 'InstaPay',
@@ -1408,7 +1408,7 @@ export const en: Dict = {
           when: '1:58 PM',
         },
         {
-          actor: 'Mariam Elgendy',
+          actor: 'Mariam El Gendy',
           action: 'Hid a comment in the learners community',
           when: '1:47 PM',
         },
@@ -1423,7 +1423,7 @@ export const en: Dict = {
           when: '3:00 AM',
         },
         {
-          actor: 'Mariam Elgendy',
+          actor: 'Mariam El Gendy',
           action: 'Published the present tense lesson',
           when: 'Yesterday',
         },
@@ -1521,7 +1521,7 @@ export const en: Dict = {
         {
           id: '#1181',
           subject: 'Lessons will not open on my iPhone',
-          user: 'Salwa Abdelrahman',
+          user: 'Salwa Abdel Rahman',
           priority: 'Medium',
           status: 'open',
           age: '40 minutes ago',
@@ -1529,7 +1529,7 @@ export const en: Dict = {
         {
           id: '#1180',
           subject: 'Invoice request for the yearly plan',
-          user: 'Mariam Elgendy',
+          user: 'Mariam El Gendy',
           priority: 'Low',
           status: 'replied',
           age: '2 hours ago',
@@ -1700,7 +1700,7 @@ export const en: Dict = {
       },
       {
         id: 'd3',
-        name: 'Youssef Kamel',
+        name: 'Yousef Kamel',
         score: '0 – 2',
         state: 'waiting',
       },
@@ -1720,14 +1720,14 @@ export const en: Dict = {
       {
         id: 'b2',
         rank: '2',
-        name: 'Youssef Kamel',
+        name: 'Yousef Kamel',
         points: '1,180',
         detail: '88% accuracy · 19 duels',
       },
       {
         id: 'b3',
         rank: '3',
-        name: 'Mariam Elgendy',
+        name: 'Mariam El Gendy',
         points: '1,050',
         detail: '85% accuracy · 21 duels',
       },
@@ -2218,7 +2218,7 @@ export const en: Dict = {
         time: '12 minutes ago',
         unread: true,
       },
-      { id: 'n2', name: 'Youssef Kamel', initials: 'Y', text: 'started following you', sub: '', time: 'an hour ago', unread: true },
+      { id: 'n2', name: 'Yousef Kamel', initials: 'Y', text: 'started following you', sub: '', time: 'an hour ago', unread: true },
       { id: 'n3', name: 'Reading Community', initials: 'R', text: 'mentioned you in a post', sub: '', time: 'two hours ago', unread: true },
       { id: 'n4', name: 'Karim Fouad', initials: 'K', text: 'replied to your comment', sub: 'same post', time: 'yesterday', unread: false },
       {
