@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-connected",
+  "generated_on": "2026-12-07",
+  "source_files": [
+    "content/learn_path.json",
+    "content/learning_90_day_packs.json",
+    "content/lexicon_learning_stage_map.json"
+  ],
+  "stage_order": [
+    "Foundation",
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "learner_states": [
+    "locked",
+    "available",
+    "in-progress",
+    "completed",
+    "mastered",
+    "review-due",
+    "deferred",
+    "invalidated"
+  ],
+  "prerequisite_rules": {
+    "reference_by": "stable-activity-id",
+    "all_declared_prerequisites_must_resolve": true,
+    "cycles_allowed": false,
+    "completion_equals_mastery": false,
+    "mastery_authority": "mastery-engine",
+    "due_date_authority": "spaced-retrieval-scheduler",
+    "diagnostic_bypass_requires_exact_target_version_mastery": true,
+    "path_order_scope": "unit-local-only"
+  },
+  "stage_exit": {
+    "required_independent_skills": [
+      "reading",
+      "listening",
+      "writing",
+      "speaking"
+    ],
+    "overall_threshold_percent": 80,
+    "minimum_core_skill_percent": 65,
+    "thresholds_provisional": true,
+    "official_cefr_certificate": false
+  },
+  "schedule": {
+    "days": 90,
+    "catchup_days": [
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      49,
+      56,
+      63,
+      70,
+      77,
+      84
+    ],
+    "final_assessment_day": 90,
+    "new_content_on_catchup_days": false,
+    "b2_new_vocabulary_count": 0,
+    "retain_existing_3000_word_bank": true
+  },
+  "composite_pack": {
+    "direct_activity_id_limit": 20,
+    "import_allowed_only_if_composite_consumer_supported": true,
+    "never_truncate_or_drop_children": true,
+    "require_unique_child_ids": true,
+    "require_all_child_refs_resolve": true,
+    "verify_expected_child_count": true,
+    "verify_content_checksum": true
+  },
+  "authority_boundaries": {
+    "path_engine_selects_next_target": true,
+    "mastery_engine_sets_mastery": true,
+    "scheduler_sets_due_dates": true,
+    "assessment_engine_scores_assessments": true
+  }
+}
