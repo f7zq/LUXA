@@ -53,3 +53,6 @@ See [v0.8 verification report](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md). Th
 
 
 - Added vocabulary enrichment batch 33: 20 next uncovered sense IDs after `criticism` (batches 01–33 now contain 660 draft enrichment records). Each entry has two bilingual collocations, a distinct additional bilingual example, and one four-option retrieval question. The patch remains separate from canonical `learn_content.json` pending editorial review.
+
+
+- Added vocabulary enrichment batch 34: the next 20 uncovered canonical sense IDs after `curved`. Batches 01–34 now contain 680 draft enrichment records. Each entry has two bilingual collocations, a distinct bilingual example, and a four-option retrieval question. The patch remains separate from canonical `learn_content.json` pending editorial review.
