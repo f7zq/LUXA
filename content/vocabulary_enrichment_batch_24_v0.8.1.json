@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twenty-fourth controlled batch enriching the next 20 uncovered vocabulary sense IDs after circle in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "circumstance",
+      "word": "circumstance",
+      "level": "B2",
+      "source_definition": "A fact or condition connected with an event or situation.",
+      "source_ar": "ظرف",
+      "collocations": [
+        {
+          "en": "under the circumstances",
+          "ar": "في ظل هذه الظروف"
+        },
+        {
+          "en": "personal circumstances",
+          "ar": "الظروف الشخصية"
+        }
+      ],
+      "additional_example": {
+        "en": "Under the circumstances, delaying the meeting was the safest decision.",
+        "ar": "في ظل هذه الظروف، كان تأجيل الاجتماع القرار الأكثر أمانًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “circumstances” mean?",
+        "answer": "the facts or conditions affecting a situation",
+        "options": [
+          "the facts or conditions affecting a situation",
+          "the people invited to a party",
+          "the exact words in a message",
+          "the tools used for a task"
+        ],
+        "explanation_en": "A circumstance is a fact or condition that affects an event or situation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cite",
+      "word": "cite",
+      "level": "B2",
+      "source_definition": "To mention something as an example, reason, or proof, especially from a book or expert.",
+      "source_ar": "يستشهد",
+      "collocations": [
+        {
+          "en": "cite a source",
+          "ar": "يستشهد بمصدر"
+        },
+        {
+          "en": "cite an example",
+          "ar": "يذكر مثالًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Please cite a reliable source to support your argument.",
+        "ar": "يُرجى الاستشهاد بمصدر موثوق لدعم حجتك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to cite a source?",
+        "answer": "mention it as evidence or support",
+        "options": [
+          "delete it from a document",
+          "mention it as evidence or support",
+          "translate it into another language",
+          "keep it secret"
+        ],
+        "explanation_en": "To cite a source is to identify it as the source of information, evidence, or an idea."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "citizen",
+      "word": "citizen",
+      "level": "B2",
+      "source_definition": "A person who legally belongs to a country and has citizenship rights and responsibilities.",
+      "source_ar": "مواطن",
+      "collocations": [
+        {
+          "en": "citizen of a country",
+          "ar": "مواطن في دولة"
+        },
+        {
+          "en": "senior citizen",
+          "ar": "مواطن مسن"
+        }
+      ],
+      "additional_example": {
+        "en": "Every citizen has rights and responsibilities under the law.",
+        "ar": "لكل مواطن حقوق ومسؤوليات بموجب القانون."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a citizen?",
+        "answer": "a person who legally belongs to a country",
+        "options": [
+          "a person visiting a country for one day",
+          "a person who legally belongs to a country",
+          "a person who owns a company abroad",
+          "a person who works at an airport"
+        ],
+        "explanation_en": "A citizen is a legal member of a country, with rights and responsibilities."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "city",
+      "word": "city",
+      "level": "A1",
+      "source_definition": "A large, important town where many people live and work.",
+      "source_ar": "مدينة",
+      "collocations": [
+        {
+          "en": "city center",
+          "ar": "وسط المدينة"
+        },
+        {
+          "en": "big city",
+          "ar": "مدينة كبيرة"
+        }
+      ],
+      "additional_example": {
+        "en": "My cousin works in a city near the coast.",
+        "ar": "يعمل ابن عمي في مدينة بالقرب من الساحل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a city?",
+        "answer": "a large town where many people live and work",
+        "options": [
+          "a small room in a house",
+          "a large town where many people live and work",
+          "a kind of vehicle",
+          "a place only for animals"
+        ],
+        "explanation_en": "A city is a large and important urban area where many people live and work."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "civil",
+      "word": "civil",
+      "level": "B2",
+      "source_definition": "Related to ordinary citizens rather than the military or religion, or polite in behavior.",
+      "source_ar": "مدني",
+      "collocations": [
+        {
+          "en": "civil rights",
+          "ar": "الحقوق المدنية"
+        },
+        {
+          "en": "civil society",
+          "ar": "المجتمع المدني"
+        }
+      ],
+      "additional_example": {
+        "en": "The organization works to protect civil rights.",
+        "ar": "تعمل المنظمة على حماية الحقوق المدنية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “civil rights,” what does “civil” mean?",
+        "answer": "related to the rights of ordinary citizens",
+        "options": [
+          "related to the rights of ordinary citizens",
+          "connected only with the military",
+          "used only in religious ceremonies",
+          "describing a type of weather"
+        ],
+        "explanation_en": "Civil often refers to ordinary citizens, their rights, or public life rather than military matters."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "claim",
+      "word": "claim",
+      "level": "B1",
+      "source_definition": "To say something is true, sometimes without proving it, or to ask for something you believe is yours; a statement or official request.",
+      "source_ar": "يدعي",
+      "collocations": [
+        {
+          "en": "make a claim",
+          "ar": "يقدم ادعاءً"
+        },
+        {
+          "en": "claim responsibility",
+          "ar": "يعلن تحمّل المسؤولية"
+        }
+      ],
+      "additional_example": {
+        "en": "The company claims that its new service is faster.",
+        "ar": "تدعي الشركة أن خدمتها الجديدة أسرع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone claims that a story is true, they…",
+        "answer": "say that it is true",
+        "options": [
+          "say that it is true",
+          "prove that it is false",
+          "refuse to discuss it",
+          "forget that it happened"
+        ],
+        "explanation_en": "Claim can mean state that something is true, or formally ask for something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "class",
+      "word": "class",
+      "level": "A1",
+      "source_definition": "A group of students taught together, a single lesson, or a group sharing a level or quality.",
+      "source_ar": "فصل دراسي",
+      "collocations": [
+        {
+          "en": "English class",
+          "ar": "حصة اللغة الإنجليزية"
+        },
+        {
+          "en": "class teacher",
+          "ar": "معلم الفصل"
+        }
+      ],
+      "additional_example": {
+        "en": "Our English class starts at nine o'clock.",
+        "ar": "تبدأ حصة اللغة الإنجليزية لدينا في الساعة التاسعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “I have an English class today,” what does “class” mean?",
+        "answer": "a lesson or teaching session",
+        "options": [
+          "a lesson or teaching session",
+          "a type of building",
+          "a family celebration",
+          "a shopping list"
+        ],
+        "explanation_en": "Class can mean a lesson, the students in a group, or a category of things."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "classic",
+      "word": "classic",
+      "level": "B2",
+      "source_definition": "Recognized as high quality and lasting for a long time, or very typical; a famous older book, movie, or song.",
+      "source_ar": "كلاسيكي",
+      "collocations": [
+        {
+          "en": "classic movie",
+          "ar": "فيلم كلاسيكي"
+        },
+        {
+          "en": "classic example",
+          "ar": "مثال نموذجي"
+        }
+      ],
+      "additional_example": {
+        "en": "The novel is considered a classic of American literature.",
+        "ar": "تُعد الرواية عملًا كلاسيكيًا في الأدب الأمريكي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A classic book is often…",
+        "answer": "widely respected and valued over time",
+        "options": [
+          "widely respected and valued over time",
+          "published only yesterday",
+          "difficult because it has no ending",
+          "a book with no readers"
+        ],
+        "explanation_en": "Classic can describe something of lasting quality or something that is a typical example."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "classical",
+      "word": "classical",
+      "level": "A2",
+      "source_definition": "Belonging to a traditional style of serious music, or related to ancient Greek and Roman literature, art, and culture.",
+      "source_ar": "كلاسيكي",
+      "collocations": [
+        {
+          "en": "classical music",
+          "ar": "الموسيقى الكلاسيكية"
+        },
+        {
+          "en": "classical literature",
+          "ar": "الأدب الكلاسيكي"
+        }
+      ],
+      "additional_example": {
+        "en": "My grandfather enjoys listening to classical music.",
+        "ar": "يستمتع جدي بالاستماع إلى الموسيقى الكلاسيكية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase is commonly used for traditional serious music?",
+        "answer": "classical music",
+        "options": [
+          "plastic music",
+          "classical music",
+          "electric music",
+          "silent music"
+        ],
+        "explanation_en": "Classical is used for a traditional style of music and for aspects of ancient Greek and Roman culture."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "classroom",
+      "word": "classroom",
+      "level": "A1",
+      "source_definition": "A room in a school or college where students have lessons.",
+      "source_ar": "غرفة الصف",
+      "collocations": [
+        {
+          "en": "classroom door",
+          "ar": "باب الفصل"
+        },
+        {
+          "en": "classroom activity",
+          "ar": "نشاط صفي"
+        }
+      ],
+      "additional_example": {
+        "en": "Please leave your bags at the back of the classroom.",
+        "ar": "يُرجى ترك حقائبكم في الجزء الخلفي من الفصل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where do students usually have a lesson?",
+        "answer": "in a classroom",
+        "options": [
+          "in a kitchen",
+          "in a classroom",
+          "in a parking lot",
+          "in a supermarket"
+        ],
+        "explanation_en": "A classroom is a room in a school or college where lessons take place."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clause",
+      "word": "clause",
+      "level": "B1",
+      "source_definition": "A group of words containing a subject and verb, or a numbered rule or section in a legal document.",
+      "source_ar": "جملة",
+      "collocations": [
+        {
+          "en": "main clause",
+          "ar": "جملة رئيسية"
+        },
+        {
+          "en": "contract clause",
+          "ar": "بند في العقد"
+        }
+      ],
+      "additional_example": {
+        "en": "The sentence has a main clause and a dependent clause.",
+        "ar": "تحتوي الجملة على جملة رئيسية وجملة تابعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In grammar, what is a clause?",
+        "answer": "a group of words with a subject and a verb",
+        "options": [
+          "a single punctuation mark",
+          "a group of words with a subject and a verb",
+          "a list of unrelated letters",
+          "a word with no meaning"
+        ],
+        "explanation_en": "A grammatical clause contains a subject and a verb; in legal writing, a clause can be a section of a document."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clean",
+      "word": "clean",
+      "level": "A1",
+      "source_definition": "Free from dirt or marks; to remove dirt from something.",
+      "source_ar": "نظيف",
+      "collocations": [
+        {
+          "en": "clean room",
+          "ar": "غرفة نظيفة"
+        },
+        {
+          "en": "clean the kitchen",
+          "ar": "ينظف المطبخ"
+        }
+      ],
+      "additional_example": {
+        "en": "I clean my desk before I start working.",
+        "ar": "أنظف مكتبي قبل أن أبدأ العمل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “clean” as a verb?",
+        "answer": "I clean my room every Saturday",
+        "options": [
+          "My room is clean",
+          "I clean my room every Saturday",
+          "The clean water is cold",
+          "This is a clean shirt"
+        ],
+        "explanation_en": "Clean can be an adjective meaning free from dirt or a verb meaning remove dirt."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clear",
+      "word": "clear",
+      "level": "A2",
+      "source_definition": "Easy to see, hear, or understand, free from doubt or confusion, or having nothing blocking the way; to remove things from a surface or area.",
+      "source_ar": "واضح",
+      "collocations": [
+        {
+          "en": "clear instructions",
+          "ar": "تعليمات واضحة"
+        },
+        {
+          "en": "clear the table",
+          "ar": "يرفع الأشياء عن الطاولة"
+        }
+      ],
+      "additional_example": {
+        "en": "The teacher gave clear instructions for the activity.",
+        "ar": "قدم المعلم تعليمات واضحة للنشاط."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If an explanation is clear, it is…",
+        "answer": "easy to understand",
+        "options": [
+          "impossible to hear",
+          "easy to understand",
+          "full of unrelated details",
+          "written in invisible ink"
+        ],
+        "explanation_en": "Clear can mean easy to understand, easy to see, or free from obstacles."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clearly",
+      "word": "clearly",
+      "level": "A2",
+      "source_definition": "In a way that is easy to see, hear, or understand, or obviously.",
+      "source_ar": "بوضوح",
+      "collocations": [
+        {
+          "en": "speak clearly",
+          "ar": "يتحدث بوضوح"
+        },
+        {
+          "en": "clearly explain",
+          "ar": "يشرح بوضوح"
+        }
+      ],
+      "additional_example": {
+        "en": "Could you speak more clearly, please?",
+        "ar": "هل يمكنك التحدث بوضوح أكثر، من فضلك؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “speak clearly” mean?",
+        "answer": "speak in a way that is easy to understand",
+        "options": [
+          "speak in a way that is easy to understand",
+          "speak without making any sound",
+          "speak as quickly as possible",
+          "speak using only numbers"
+        ],
+        "explanation_en": "Clearly is an adverb describing something done in an easy-to-see, hear, or understand way."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clerk",
+      "word": "clerk",
+      "level": "A2",
+      "source_definition": "A person whose job is to keep records in an office, work at a hotel front desk, or help customers in a store.",
+      "source_ar": "موظف مكتب",
+      "collocations": [
+        {
+          "en": "office clerk",
+          "ar": "موظف مكتب"
+        },
+        {
+          "en": "hotel clerk",
+          "ar": "موظف استقبال فندق"
+        }
+      ],
+      "additional_example": {
+        "en": "The clerk helped me find the right form.",
+        "ar": "ساعدني الموظف في العثور على النموذج المناسب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What might an office clerk do?",
+        "answer": "organize records and help with office tasks",
+        "options": [
+          "repair airplane engines",
+          "organize records and help with office tasks",
+          "teach people to swim",
+          "grow vegetables on a farm"
+        ],
+        "explanation_en": "A clerk often performs administrative tasks, keeps records, or helps customers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clever",
+      "word": "clever",
+      "level": "B1",
+      "source_definition": "Quick to learn and understand things, or smart in solving problems.",
+      "source_ar": "ذكي",
+      "collocations": [
+        {
+          "en": "clever idea",
+          "ar": "فكرة ذكية"
+        },
+        {
+          "en": "clever solution",
+          "ar": "حل ذكي"
+        }
+      ],
+      "additional_example": {
+        "en": "That was a clever way to solve the problem.",
+        "ar": "كانت تلك طريقة ذكية لحل المشكلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A clever solution is one that is…",
+        "answer": "smart and effective",
+        "options": [
+          "smart and effective",
+          "expensive but useless",
+          "very slow and confusing",
+          "impossible to explain"
+        ],
+        "explanation_en": "Clever describes someone or something showing intelligence or skill in solving a problem."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "click",
+      "word": "click",
+      "level": "B1",
+      "source_definition": "To press a button on a computer mouse or touch a link, or to make a short sharp sound; the act or sound of clicking.",
+      "source_ar": "ينقر",
+      "collocations": [
+        {
+          "en": "click a link",
+          "ar": "ينقر على رابط"
+        },
+        {
+          "en": "mouse click",
+          "ar": "نقرة بالماوس"
+        }
+      ],
+      "additional_example": {
+        "en": "Click the blue button to open your profile.",
+        "ar": "انقر على الزر الأزرق لفتح ملفك الشخصي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “click a link” mean?",
+        "answer": "select the link with a mouse or screen",
+        "options": [
+          "select the link with a mouse or screen",
+          "write the link on paper",
+          "turn off the computer",
+          "delete the internet connection"
+        ],
+        "explanation_en": "Click commonly means press a mouse button or select something on a screen."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "client",
+      "word": "client",
+      "level": "B1",
+      "source_definition": "A person or company that pays for a professional service from a lawyer, designer, bank, or business.",
+      "source_ar": "عميل",
+      "collocations": [
+        {
+          "en": "client meeting",
+          "ar": "اجتماع مع عميل"
+        },
+        {
+          "en": "new client",
+          "ar": "عميل جديد"
+        }
+      ],
+      "additional_example": {
+        "en": "The designer sent the finished website to the client.",
+        "ar": "أرسل المصمم الموقع المكتمل إلى العميل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a client?",
+        "answer": "a person or company that receives a professional service",
+        "options": [
+          "a person or company that receives a professional service",
+          "someone who teaches a school class",
+          "a person who repairs public roads",
+          "a company that makes laws"
+        ],
+        "explanation_en": "A client is a person or organization that uses and usually pays for a professional service."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "climate",
+      "word": "climate",
+      "level": "A2",
+      "source_definition": "The typical weather conditions in an area over many years.",
+      "source_ar": "مناخ",
+      "collocations": [
+        {
+          "en": "climate change",
+          "ar": "تغير المناخ"
+        },
+        {
+          "en": "warm climate",
+          "ar": "مناخ دافئ"
+        }
+      ],
+      "additional_example": {
+        "en": "The region has a dry climate with very little rain.",
+        "ar": "تتمتع المنطقة بمناخ جاف مع أمطار قليلة جدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does climate describe?",
+        "answer": "the usual weather in a place over many years",
+        "options": [
+          "the weather at one exact moment",
+          "the usual weather in a place over many years",
+          "the temperature inside one room",
+          "the direction of a single storm"
+        ],
+        "explanation_en": "Climate describes long-term weather patterns, while weather describes conditions over shorter periods."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "climb",
+      "word": "climb",
+      "level": "A1",
+      "source_definition": "To move up or down something, often using your hands and feet, or to rise; an act of climbing.",
+      "source_ar": "يتسلق",
+      "collocations": [
+        {
+          "en": "climb a mountain",
+          "ar": "يتسلق جبلًا"
+        },
+        {
+          "en": "climb the stairs",
+          "ar": "يصعد الدرج"
+        }
+      ],
+      "additional_example": {
+        "en": "The children climbed the steps to the top of the hill.",
+        "ar": "صعد الأطفال الدرجات إلى قمة التل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “climb a mountain” mean?",
+        "answer": "move up the mountain",
+        "options": [
+          "move up the mountain",
+          "walk around the mountain only",
+          "dig a hole under the mountain",
+          "draw a picture of the mountain"
+        ],
+        "explanation_en": "Climb means move upward or downward, often using your hands and feet."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
