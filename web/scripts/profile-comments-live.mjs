@@ -1,0 +1,30 @@
+import puppeteer from 'puppeteer-core';
+import { readFileSync } from 'node:fs';
+const store = readFileSync('/tmp/seeds/male.json', 'utf8');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox','--disable-dev-shm-usage','--lang=ar','--hide-scrollbars'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 900 });
+await page.evaluateOnNewDocument((v) => { localStorage.setItem('luxa.store.v1', v); localStorage.setItem('luxa-lang','ar'); localStorage.setItem('luxa-theme','dark'); }, store);
+await page.goto('https://luxa-d8f786ba04.surge.sh/profile', { waitUntil: 'networkidle2' });
+await wait(1100);
+const before = await page.evaluate(() => !!document.querySelector('[role="dialog"]'));
+const btn = await page.evaluate(() => {
+  const art = document.querySelector('article.card');
+  const b = [...art.querySelectorAll('button')].find((el) => el.getAttribute('aria-label') && el.querySelector('svg'));
+  const labels = [...art.querySelectorAll('button[aria-label]')].map((el) => el.getAttribute('aria-label'));
+  const target = [...art.querySelectorAll('button[aria-label]')].find((el) => el.getAttribute('aria-label') === labels[1]);
+  const r = target.getBoundingClientRect();
+  return { x: r.x + r.width / 2, y: r.y + r.height / 2, labels };
+});
+await page.mouse.click(btn.x, btn.y);
+await wait(600);
+const after = await page.evaluate(() => {
+  const d = document.querySelector('[role="dialog"]');
+  if (!d) return null;
+  const r = d.getBoundingClientRect();
+  return { fixed: getComputedStyle(d).position, w: Math.round(r.width), h: Math.round(r.height), inCard: !!d.closest('article'), text: d.textContent.slice(0, 40) };
+});
+console.log(JSON.stringify({ before, labels: btn.labels, after }));
+await page.screenshot({ path: '/downloads/luxa-cols2/profile-comments-1280.png' });
+await browser.close();

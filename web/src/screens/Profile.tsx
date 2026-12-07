@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
@@ -134,7 +134,8 @@ export function Profile() {
               ];
               const commentCount = Number(post.comments) + (s.comments[post.id] ?? 0);
               return (
-                <article key={post.id} className="card flex flex-col gap-2 p-3.5">
+                <Fragment key={post.id}>
+                <article className="card flex flex-col gap-2 p-3.5">
                   <div className="flex items-center gap-2">
                     <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface2 text-[11px] font-bold text-goldBright">
                       {p.avatar}
@@ -164,49 +165,6 @@ export function Profile() {
                   ) : null}
 
                   {post.image ? <img src={post.image} alt="" className="h-36 w-full rounded-[9px] object-cover" /> : null}
-
-                  <CommentThread
-                    rows={list}
-                    selfHandle={selfHandle}
-                    onReply={(handle) => {
-                      setDraft((d) => startWithMention(d, handle));
-                      setCommentOn(post.id);
-                    }}
-                    replyLabel={t.mentions.reply}
-                    replyToLabel={t.mentions.replyTo}
-                    pinnedId={(s.pinnedComment ?? {})[post.id] ?? ''}
-                    onPin={(commentId) => pinComment(post.id, (s.pinnedComment ?? {})[post.id] === commentId ? null : commentId)}
-                    pinLabel={t.pins.pin}
-                    unpinLabel={t.pins.unpin}
-                    pinnedLabel={t.pins.badge}
-                    className="border-t border-line pt-2"
-                  />
-
-                  {commentOn === post.id ? (
-                    <div className="flex items-center gap-1.5">
-                      <MentionField
-                        autoFocus
-                        value={draft}
-                        onChange={setDraft}
-                        placeholder={p.commentPh}
-                        className="min-w-0 flex-1"
-                        fieldClassName="h-8 w-full rounded-[8px] border border-gold/45 bg-surface2 px-2 text-[11.5px] text-ink outline-none placeholder:text-ink3"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const body = draft.trim();
-                          if (!body) return;
-                          addComment(post.id, body, mentionedHandles(body));
-                          setDraft('');
-                          setCommentOn(null);
-                        }}
-                        className="h-8 flex-none rounded-[8px] bg-goldgrad px-2.5 text-[10.5px] font-bold text-goldInk"
-                      >
-                        {p.send}
-                      </button>
-                    </div>
-                  ) : null}
 
                   <div className="flex items-center justify-between border-t border-line pt-2 text-[10.5px] text-ink3">
                     <button
@@ -246,6 +204,65 @@ export function Profile() {
                     </button>
                   </div>
                 </article>
+                {/* the thread opens over the page the way the feed draws it: an overlay with a header, the list
+                    and the writing box, instead of stretching the post card downwards */}
+                {commentOn === post.id ? (
+                  <div
+                    className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={t.home.postActions.commentsTitle}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setCommentOn(null);
+                    }}
+                  >
+                    <div className="flex max-h-[86vh] w-full max-w-[520px] flex-col overflow-hidden rounded-[14px] border border-line bg-surface shadow-pop">
+                      <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+                        <h2 className="m-0 text-base2 font-bold text-ink">
+                          {t.home.postActions.commentsTitle} · <span className="font-en text-ink3">{commentCount + list.length}</span>
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={() => setCommentOn(null)}
+                          aria-label={t.home.postActions.close}
+                          className="text-[10.5px] font-semibold text-goldBright"
+                        >
+                          {t.home.postActions.close}
+                        </button>
+                      </div>
+                      <div className="flex-1 overflow-y-auto px-3.5 py-2">
+                        <CommentThread
+                          rows={list}
+                          selfHandle={selfHandle}
+                          onReply={(handle) => setDraft((d) => startWithMention(d, handle))}
+                          replyLabel={t.mentions.reply}
+                          replyToLabel={t.mentions.replyTo}
+                          pinnedId={(s.pinnedComment ?? {})[post.id] ?? ''}
+                          onPin={(commentId) => pinComment(post.id, (s.pinnedComment ?? {})[post.id] === commentId ? null : commentId)}
+                          pinLabel={t.pins.pin}
+                          unpinLabel={t.pins.unpin}
+                          pinnedLabel={t.pins.badge}
+                        />
+                      </div>
+                      <div className="border-t border-line px-3.5 py-2.5">
+                        <MentionField
+                          autoFocus
+                          value={draft}
+                          onChange={setDraft}
+                          onSubmit={() => {
+                            const body = draft.trim();
+                            if (!body) return;
+                            addComment(post.id, body, mentionedHandles(body));
+                            setDraft('');
+                          }}
+                          placeholder={p.commentPh}
+                          fieldClassName="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+                </Fragment>
               );
             })}
           </div>
