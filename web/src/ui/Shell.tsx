@@ -306,10 +306,11 @@ export function SideColumn() {
   return (
     <aside className="sticky top-[92px] hidden h-[calc(100dvh-116px)] flex-col gap-4 overflow-y-auto pb-2 lg:flex">
       <section className="card-warm p-3.5">
-        <span dir="ltr" className="font-en text-[9px] font-bold uppercase tracking-[0.16em] text-gold">
+        {/* the Arabic name leads and the English label rides under it: the interface reads in Arabic first */}
+        <h2 className="m-0 text-base2 font-bold">{t.side.learningTitle}</h2>
+        <span dir="ltr" className="mb-1.5 mt-1 block font-en text-[8.5px] font-bold uppercase tracking-[0.16em] text-gold">
           {t.side.learningKicker}
         </span>
-        <h2 className="mb-1.5 mt-2 text-base2 font-bold">{t.side.learningTitle}</h2>
         <p className="mb-3 text-meta leading-[1.8] text-ink3">{t.side.learningText}</p>
         <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-surface2">
           <i className="block h-full w-[62%] rounded-full bg-goldgrad" />

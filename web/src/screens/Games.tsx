@@ -73,8 +73,8 @@ export function Games() {
         <section className="card p-3.5">
           <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0">
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{g.daily.kicker}</span>
-              <b className="mt-0.5 block text-[13px] font-bold text-ink">{g.daily.title}</b>
+              <b className="block text-[13px] font-bold text-ink">{g.daily.title}</b>
+              <span className="block text-[8.5px] font-semibold uppercase tracking-[0.18em] text-goldBright">{g.daily.kicker}</span>
               <span className="text-[10.5px] text-ink3">{g.daily.meta}</span>
             </div>
             <button
