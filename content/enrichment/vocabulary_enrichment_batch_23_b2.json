@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-23",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-22",
+    "source_order_start": 400,
+    "source_order_end": 419
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Next 20 uncovered B2 source records in canonical alphabetical item_id order after batch 22.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged in the source.",
+    "Each entry adds four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "Arabic supplemental content and examples require editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-401",
+      "source_item_id": "philosophy",
+      "word": "philosophy",
+      "level": "B2",
+      "meaning_ar": "فلسفة؛ معتقدات توجه طريقة الحياة",
+      "definition_en": "The study of big questions about life, knowledge, and values, or a person's guiding beliefs about how to live.",
+      "ipa": "/fəˈlɑːsəfi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "study philosophy",
+        "political philosophy",
+        "personal philosophy",
+        "philosophy of life"
+      ],
+      "examples": [
+        {
+          "en": "Her personal philosophy is to keep learning from every experience.",
+          "ar": "فلسفتها الشخصية هي مواصلة التعلم من كل تجربة."
+        },
+        {
+          "en": "The course introduces the basic philosophy of science.",
+          "ar": "تقدم الدورة الفلسفة الأساسية للعلم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "What does a personal philosophy describe?",
+        "options": [
+          "a person's guiding beliefs",
+          "a daily timetable",
+          "a legal contract"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A personal philosophy is a set of beliefs or principles that guides how someone lives."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-402",
+      "source_item_id": "pile",
+      "word": "pile",
+      "level": "B2",
+      "meaning_ar": "كومة؛ يضع الأشياء فوق بعضها",
+      "definition_en": "A number of things lying neatly or untidily one on top of another; to put things into a heap or stack.",
+      "ipa": "/paɪl/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "a pile of books",
+        "a pile of papers",
+        "pile up",
+        "a pile of work"
+      ],
+      "examples": [
+        {
+          "en": "There was a pile of books beside the desk.",
+          "ar": "كانت هناك كومة من الكتب بجوار المكتب."
+        },
+        {
+          "en": "Dirty dishes began to pile up in the kitchen.",
+          "ar": "بدأت الأطباق المتسخة تتراكم في المطبخ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The documents formed a ___ on the table.",
+        "options": [
+          "pile",
+          "pair",
+          "piece"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A pile is a group of things placed one on top of another; pile up means accumulate."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-403",
+      "source_item_id": "pitch",
+      "word": "pitch",
+      "level": "B2",
+      "meaning_ar": "درجة ارتفاع الصوت؛ عرض إقناعي",
+      "definition_en": "How high or low a musical sound or voice is, a throw in baseball, or a persuasive talk to sell an idea.",
+      "ipa": "/pɪtʃ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "high pitch",
+        "pitch of the voice",
+        "sales pitch",
+        "make a pitch"
+      ],
+      "examples": [
+        {
+          "en": "The singer changed the pitch of her voice during the song.",
+          "ar": "غيّرت المغنية درجة صوتها أثناء الأغنية."
+        },
+        {
+          "en": "He prepared a short sales pitch for the new service.",
+          "ar": "أعد عرضًا ترويجيًا قصيرًا للخدمة الجديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A short presentation designed to persuade a customer is a sales ___.",
+        "options": [
+          "pitch",
+          "pitcher",
+          "patch"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Pitch can mean sound level or a persuasive presentation, depending on context."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-404",
+      "source_item_id": "plain",
+      "word": "plain",
+      "level": "B2",
+      "meaning_ar": "بسيط بلا زينة؛ واضح ومباشر",
+      "definition_en": "Simple and without decoration or extra flavor, or very clear and easy to understand.",
+      "ipa": "/pleɪn/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "plain language",
+        "plain clothes",
+        "plain yogurt",
+        "make it plain"
+      ],
+      "examples": [
+        {
+          "en": "Please explain the rules in plain language.",
+          "ar": "من فضلك اشرح القواعد بلغة بسيطة وواضحة."
+        },
+        {
+          "en": "She prefers plain yogurt with fresh fruit.",
+          "ar": "تفضل الزبادي السادة مع الفاكهة الطازجة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The instructions should be written in ___ language.",
+        "options": [
+          "plain",
+          "plane",
+          "plan"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Plain language is simple and easy to understand; plain can also mean without decoration."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-405",
+      "source_item_id": "pointed",
+      "word": "pointed",
+      "level": "B2",
+      "meaning_ar": "مدبب؛ مباشر وقد يحمل نقدًا",
+      "definition_en": "Having a sharp narrow end or tip, or clearly directed at someone in a critical way.",
+      "ipa": "/ˈpɔɪntɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "pointed end",
+        "pointed question",
+        "pointed criticism",
+        "pointed remark"
+      ],
+      "examples": [
+        {
+          "en": "The tool has a pointed end for making small holes.",
+          "ar": "للأداة طرف مدبب لعمل ثقوب صغيرة."
+        },
+        {
+          "en": "She asked a pointed question about the missing information.",
+          "ar": "طرحت سؤالًا مباشرًا وحادًا بشأن المعلومات الناقصة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The reporter asked a ___ question that required a clear answer.",
+        "options": [
+          "pointed",
+          "pointing",
+          "points"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A pointed question or remark is direct and often critical; a pointed object has a sharp tip."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-406",
+      "source_item_id": "popularity",
+      "word": "popularity",
+      "level": "B2",
+      "meaning_ar": "الشعبية؛ حالة كون الشيء محبوبًا",
+      "definition_en": "The state of being liked, supported, or used by many people.",
+      "ipa": "/ˌpɑːpjəˈlærəti/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "growing popularity",
+        "gain popularity",
+        "rise in popularity",
+        "lasting popularity"
+      ],
+      "examples": [
+        {
+          "en": "The app gained popularity because it was easy to use.",
+          "ar": "اكتسب التطبيق شعبية لأنه كان سهل الاستخدام."
+        },
+        {
+          "en": "The singer's popularity continued to grow after the tour.",
+          "ar": "استمرت شعبية المغني في الازدياد بعد الجولة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The sudden ___ of the app attracted many new users.",
+        "options": [
+          "popularity",
+          "popular",
+          "popularize"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Popularity is the noun describing how widely something is liked or supported."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-407",
+      "source_item_id": "pose",
+      "word": "pose",
+      "level": "B2",
+      "meaning_ar": "يتخذ وضعية؛ يشكل خطرًا أو يطرح سؤالًا",
+      "definition_en": "To sit or stand in a special position for a photo or painting, or to create a problem, risk, or question.",
+      "ipa": "/poʊz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "pose for a photo",
+        "pose a threat",
+        "pose a question",
+        "pose a challenge"
+      ],
+      "examples": [
+        {
+          "en": "The children posed for a photo in front of the museum.",
+          "ar": "اتخذ الأطفال وضعية لالتقاط صورة أمام المتحف."
+        },
+        {
+          "en": "The damaged bridge may pose a serious risk to drivers.",
+          "ar": "قد يشكل الجسر المتضرر خطرًا كبيرًا على السائقين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new road conditions may ___ a danger to drivers.",
+        "options": [
+          "pose",
+          "place",
+          "pause"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Pose can mean take a position for a picture or create a risk, question, or challenge."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-408",
+      "source_item_id": "possess",
+      "word": "possess",
+      "level": "B2",
+      "meaning_ar": "يمتلك؛ لديه صفة أو قدرة",
+      "definition_en": "To own or have something, or to have a particular quality or ability.",
+      "ipa": "/pəˈzes/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "possess a skill",
+        "possess valuable information",
+        "possess the ability",
+        "legally possess"
+      ],
+      "examples": [
+        {
+          "en": "Applicants must possess strong communication skills.",
+          "ar": "يجب أن يمتلك المتقدمون مهارات تواصل قوية."
+        },
+        {
+          "en": "The museum possesses a rare collection of maps.",
+          "ar": "يمتلك المتحف مجموعة نادرة من الخرائط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A successful candidate should ___ the skills required for the job.",
+        "options": [
+          "possess",
+          "process",
+          "protect"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Possess means own or have something, including a quality, skill, or ability."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-409",
+      "source_item_id": "potential",
+      "word": "potential",
+      "level": "B2",
+      "meaning_ar": "محتمل؛ إمكانات أو قدرة كامنة",
+      "definition_en": "Possible in the future, or able to develop; someone's or something's natural ability to succeed or grow.",
+      "ipa": "/pəˈtenʃəl/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "potential customer",
+        "reach your potential",
+        "potential risk",
+        "growth potential"
+      ],
+      "examples": [
+        {
+          "en": "The project has the potential to create new jobs.",
+          "ar": "يمتلك المشروع القدرة على توفير فرص عمل جديدة."
+        },
+        {
+          "en": "She has the potential to become an excellent designer.",
+          "ar": "لديها إمكانات تؤهلها لتصبح مصممة ممتازة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new technology has the ___ to improve public transport.",
+        "options": [
+          "potential",
+          "possibility",
+          "potentially"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Potential describes what may develop or happen; as a noun it can mean capacity for future success."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-410",
+      "source_item_id": "praise",
+      "word": "praise",
+      "level": "B2",
+      "meaning_ar": "مدح أو إشادة؛ يمدح",
+      "definition_en": "Words showing admiration and approval for something good; to say you admire someone or something.",
+      "ipa": "/preɪz/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "high praise",
+        "praise someone for",
+        "deserve praise",
+        "words of praise"
+      ],
+      "examples": [
+        {
+          "en": "The teacher praised the students for their careful work.",
+          "ar": "مدح المعلم الطلاب بسبب عملهم المتقن."
+        },
+        {
+          "en": "The report received praise for its clear explanations.",
+          "ar": "حظي التقرير بإشادة بسبب شروحاته الواضحة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager offered ___ for the team's excellent work.",
+        "options": [
+          "praise",
+          "prize",
+          "price"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Praise expresses approval or admiration; prize is an award and price is the cost."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-411",
+      "source_item_id": "pregnant",
+      "word": "pregnant",
+      "level": "B2",
+      "meaning_ar": "حامل؛ تنتظر مولودًا",
+      "definition_en": "Having a baby or babies developing inside the body.",
+      "ipa": "/ˈpreɡnənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "become pregnant",
+        "pregnant woman",
+        "pregnant with",
+        "pregnancy test"
+      ],
+      "examples": [
+        {
+          "en": "She learned that she was pregnant during the spring.",
+          "ar": "علمت أنها حامل خلال فصل الربيع."
+        },
+        {
+          "en": "The clinic provides information and support for pregnant women.",
+          "ar": "توفر العيادة المعلومات والدعم للنساء الحوامل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A woman who is expecting a baby is ___.",
+        "options": [
+          "pregnant",
+          "parent",
+          "present"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Pregnant is an adjective describing someone who is expecting a baby."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-412",
+      "source_item_id": "preparation",
+      "word": "preparation",
+      "level": "B2",
+      "meaning_ar": "الاستعداد أو التحضير لحدث أو اختبار",
+      "definition_en": "The work of getting ready for an event, trip, or test.",
+      "ipa": "/ˌprepəˈreɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "careful preparation",
+        "exam preparation",
+        "in preparation for",
+        "make preparations"
+      ],
+      "examples": [
+        {
+          "en": "Good preparation helped the team finish the project on time.",
+          "ar": "ساعد الاستعداد الجيد الفريق على إنهاء المشروع في الموعد المحدد."
+        },
+        {
+          "en": "The school is making preparations for the annual event.",
+          "ar": "تجري المدرسة الاستعدادات للحدث السنوي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Careful ___ is essential before an important interview.",
+        "options": [
+          "preparation",
+          "presentation",
+          "permission"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Preparation is the process of getting ready for something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-413",
+      "source_item_id": "presence",
+      "word": "presence",
+      "level": "B2",
+      "meaning_ar": "وجود أو حضور شخص في مكان",
+      "definition_en": "The state of being in a place or with someone (opposite of absence).",
+      "ipa": "/ˈprezəns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "physical presence",
+        "in the presence of",
+        "strong presence",
+        "online presence"
+      ],
+      "examples": [
+        {
+          "en": "Your presence at the meeting is important.",
+          "ar": "وجودك في الاجتماع مهم."
+        },
+        {
+          "en": "The company has a strong online presence.",
+          "ar": "للشركة حضور قوي على الإنترنت."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The meeting cannot begin without the ___ of the director.",
+        "options": [
+          "presence",
+          "present",
+          "presentation"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Presence means being in a place or having visibility, including online."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-414",
+      "source_item_id": "preserve",
+      "word": "preserve",
+      "level": "B2",
+      "meaning_ar": "يحافظ على شيء ويحميه من التلف",
+      "definition_en": "To keep something safe from harm, change, or decay so it stays in good condition.",
+      "ipa": "/prɪˈzɝv/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "preserve nature",
+        "preserve food",
+        "preserve traditions",
+        "preserve evidence"
+      ],
+      "examples": [
+        {
+          "en": "The museum works to preserve important historical documents.",
+          "ar": "يعمل المتحف على الحفاظ على الوثائق التاريخية المهمة."
+        },
+        {
+          "en": "Refrigeration helps preserve fresh food for longer.",
+          "ar": "يساعد التبريد على حفظ الطعام الطازج مدة أطول."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We should protect the forest to ___ its wildlife.",
+        "options": [
+          "preserve",
+          "prevent",
+          "provide"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Preserve means keep something safe and in good condition over time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-415",
+      "source_item_id": "prime",
+      "word": "prime",
+      "level": "B2",
+      "meaning_ar": "رئيسي أو أساسي؛ في أفضل حالاته",
+      "definition_en": "Main or most important, of the very best quality, or (of a number) divisible only by 1 and itself.",
+      "ipa": "/praɪm/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "prime example",
+        "prime location",
+        "prime suspect",
+        "in your prime"
+      ],
+      "examples": [
+        {
+          "en": "The hotel is in a prime location near the station.",
+          "ar": "يقع الفندق في موقع مميز بالقرب من المحطة."
+        },
+        {
+          "en": "This is a prime example of how teamwork can solve a problem.",
+          "ar": "هذا مثال بارز على كيفية حل المشكلات بالعمل الجماعي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The store is located in a ___ position in the city center.",
+        "options": [
+          "prime",
+          "primary",
+          "private"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Prime can mean most important, excellent, or at the best stage of life."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-416",
+      "source_item_id": "principle",
+      "word": "principle",
+      "level": "B2",
+      "meaning_ar": "مبدأ أو قاعدة أساسية",
+      "definition_en": "A basic moral rule that guides your behavior, or a fundamental scientific law or truth.",
+      "ipa": "/ˈprɪnsəpəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "basic principle",
+        "guiding principle",
+        "in principle",
+        "principle of equality"
+      ],
+      "examples": [
+        {
+          "en": "Honesty is an important principle in every profession.",
+          "ar": "الصدق مبدأ مهم في كل مهنة."
+        },
+        {
+          "en": "The design follows the basic principles of safety.",
+          "ar": "يتبع التصميم المبادئ الأساسية للسلامة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Respect for others is a fundamental ___.",
+        "options": [
+          "principle",
+          "principal",
+          "principality"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Principle means a rule or belief; principal usually means a school leader or the most important."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-417",
+      "source_item_id": "priority",
+      "word": "priority",
+      "level": "B2",
+      "meaning_ar": "أولوية؛ شيء يجب التعامل معه أولًا",
+      "definition_en": "Something that is more important than other things and must be dealt with first.",
+      "ipa": "/praɪˈɔːrəti/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "top priority",
+        "set priorities",
+        "give priority to",
+        "priority access"
+      ],
+      "examples": [
+        {
+          "en": "Safety must remain our top priority.",
+          "ar": "يجب أن تظل السلامة أولويتنا القصوى."
+        },
+        {
+          "en": "The manager gave priority to urgent customer requests.",
+          "ar": "أعطى المدير الأولوية لطلبات العملاء العاجلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Finishing the urgent report is my main ___.",
+        "options": [
+          "priority",
+          "property",
+          "majority"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A priority is something that is considered more important and should be handled first."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-418",
+      "source_item_id": "privacy",
+      "word": "privacy",
+      "level": "B2",
+      "meaning_ar": "خصوصية؛ حماية الحياة والمعلومات الشخصية",
+      "definition_en": "The state of being alone and free from other people watching or disturbing you, or keeping personal information secret.",
+      "ipa": "/ˈpraɪvəsi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "protect your privacy",
+        "privacy settings",
+        "right to privacy",
+        "privacy policy"
+      ],
+      "examples": [
+        {
+          "en": "Check your privacy settings before sharing personal information.",
+          "ar": "تحقق من إعدادات الخصوصية قبل مشاركة معلوماتك الشخصية."
+        },
+        {
+          "en": "The company updated its privacy policy last month.",
+          "ar": "حدّثت الشركة سياسة الخصوصية الشهر الماضي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Use strong passwords to protect your online ___.",
+        "options": [
+          "privacy",
+          "private",
+          "privately"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Privacy is the right or condition of keeping personal life and information protected."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-419",
+      "source_item_id": "procedure",
+      "word": "procedure",
+      "level": "B2",
+      "meaning_ar": "إجراء أو طريقة رسمية بخطوات محددة",
+      "definition_en": "The official or usual step-by-step way of doing something, especially in business, law, or medicine.",
+      "ipa": "/prəˈsiːdʒɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "standard procedure",
+        "safety procedure",
+        "follow a procedure",
+        "medical procedure"
+      ],
+      "examples": [
+        {
+          "en": "Please follow the safety procedure when using the equipment.",
+          "ar": "يُرجى اتباع إجراءات السلامة عند استخدام المعدات."
+        },
+        {
+          "en": "The doctor explained the procedure before the examination.",
+          "ar": "شرح الطبيب الإجراء قبل الفحص."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Every employee must follow the correct safety ___.",
+        "options": [
+          "procedure",
+          "procession",
+          "progress"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A procedure is an established series of steps for completing a task."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-420",
+      "source_item_id": "proof",
+      "word": "proof",
+      "level": "B2",
+      "meaning_ar": "دليل أو معلومات تثبت صحة شيء",
+      "definition_en": "Facts, information, or documents that show something is definitely true.",
+      "ipa": "/pruːf/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "clear proof",
+        "proof of identity",
+        "provide proof",
+        "proof of payment"
+      ],
+      "examples": [
+        {
+          "en": "The researcher found proof to support the theory.",
+          "ar": "وجد الباحث دليلًا يدعم النظرية."
+        },
+        {
+          "en": "You must provide proof of payment to receive a refund.",
+          "ar": "يجب تقديم إثبات الدفع للحصول على استرداد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The police need more ___ before they can confirm the claim.",
+        "options": [
+          "proof",
+          "prove",
+          "proofread"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Proof is evidence that shows something is true; prove is the verb."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
