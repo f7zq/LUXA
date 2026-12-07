@@ -9,6 +9,15 @@ import { ThemeProvider } from './theme';
 import { StoreProvider } from './store';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 
+/* The offline shell only exists in a production build; the dev server keeps no cache. */
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      /* No worker means the app still runs, it just needs the network. */
+    });
+  });
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>
