@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { useI18n } from '../i18n';
+import { useFocusTrap } from './FocusTrap';
 import { markTermsSeen, saveConsent } from '../consent';
 
 /* The terms open over the sign-up form, so agreeing never leaves the page and never hides the box behind a trip
@@ -10,13 +10,8 @@ export function TermsDialog({ onClose, onAccept }: { onClose: () => void; onAcce
   const doc = t.legal.terms;
   const copy = t.legal.consent;
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  /* The keyboard stays inside the sheet, and Escape closes it. */
+  const trap = useFocusTrap(true, onClose);
 
   const accept = () => {
     markTermsSeen();
@@ -26,6 +21,7 @@ export function TermsDialog({ onClose, onAccept }: { onClose: () => void; onAcce
 
   return (
     <div
+      ref={trap}
       className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
       role="dialog"
       aria-modal="true"

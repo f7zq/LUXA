@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
+import { useFocusTrap } from './FocusTrap';
 import { members } from '../content/members';
 
 /* The invite sheet: a copyable link plus the members the app already shows, each with one button. Nothing here
@@ -20,23 +21,21 @@ export function InviteDialog({
   const [copied, setCopied] = useState(false);
   const [sent, setSent] = useState<string[]>([]);
 
+  /* The keyboard stays inside the sheet while it is open, and Escape closes it. */
+  const trap = useFocusTrap(open, onClose);
+
   useEffect(() => {
     if (!open) {
       setCopied(false);
       setSent([]);
-      return;
     }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
   return (
     <div
+      ref={trap}
       className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
       role="dialog"
       aria-modal="true"
