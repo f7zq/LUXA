@@ -1,0 +1,687 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Batch 20: first 20 of the next 50 uncovered vocabulary sense IDs after cannot.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "cap",
+      "word": "cap",
+      "level": "B1",
+      "source_definition": "A soft flat hat, often with a curved front piece, or a small cover for a bottle or pen.",
+      "source_ar": "قبعة",
+      "collocations": [
+        {
+          "en": "baseball cap",
+          "ar": "قبعة بيسبول"
+        },
+        {
+          "en": "bottle cap",
+          "ar": "غطاء زجاجة"
+        }
+      ],
+      "additional_example": {
+        "en": "He wore a blue cap to keep the sun off his face.",
+        "ar": "ارتدى قبعة زرقاء ليحمي وجهه من الشمس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a baseball cap?",
+        "answer": "A type of hat.",
+        "options": [
+          "A type of hat.",
+          "A kind of shoe.",
+          "A kitchen tool.",
+          "A small bag."
+        ],
+        "explanation_en": "A cap can be a hat or a small protective cover."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "capable",
+      "word": "capable",
+      "level": "B2",
+      "source_definition": "Having the skill, strength, or ability needed to do something well.",
+      "source_ar": "قادر على",
+      "collocations": [
+        {
+          "en": "capable of doing",
+          "ar": "قادر على فعل"
+        },
+        {
+          "en": "highly capable",
+          "ar": "ذو كفاءة عالية"
+        }
+      ],
+      "additional_example": {
+        "en": "She's capable of managing the project on her own.",
+        "ar": "هي قادرة على إدارة المشروع بمفردها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone is capable of a task, what does that mean?",
+        "answer": "They have the ability to do it.",
+        "options": [
+          "They have the ability to do it.",
+          "They have never heard of it.",
+          "They refuse to discuss it.",
+          "They have already forgotten it."
+        ],
+        "explanation_en": "“Capable” describes having the ability or skill to do something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "capacity",
+      "word": "capacity",
+      "level": "B2",
+      "source_definition": "The maximum amount that something can hold or produce, or a person's ability to learn or do something.",
+      "source_ar": "سعة",
+      "collocations": [
+        {
+          "en": "maximum capacity",
+          "ar": "السعة القصوى"
+        },
+        {
+          "en": "storage capacity",
+          "ar": "سعة التخزين"
+        }
+      ],
+      "additional_example": {
+        "en": "The hall has a capacity of 500 people.",
+        "ar": "تتسع القاعة لـ500 شخص."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a room's capacity tell you?",
+        "answer": "The maximum number of people it can hold.",
+        "options": [
+          "The maximum number of people it can hold.",
+          "How old the building is.",
+          "Who designed the room.",
+          "How much the tickets cost."
+        ],
+        "explanation_en": "Capacity can mean the maximum amount something holds or someone's ability."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "capital",
+      "word": "capital",
+      "level": "A1",
+      "source_definition": "As a noun: the main city of a country or state, money used in business, or an uppercase letter. As an adjective: uppercase (for letters), or main and most important.",
+      "source_ar": "عاصمة",
+      "collocations": [
+        {
+          "en": "capital city",
+          "ar": "مدينة العاصمة"
+        },
+        {
+          "en": "capital letter",
+          "ar": "حرف كبير"
+        }
+      ],
+      "additional_example": {
+        "en": "Cairo is the capital of Egypt.",
+        "ar": "القاهرة هي عاصمة مصر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the capital of a country?",
+        "answer": "Its main city where the government is based.",
+        "options": [
+          "Its main city where the government is based.",
+          "The country's largest farm.",
+          "A small village near the sea.",
+          "The name of its national language."
+        ],
+        "explanation_en": "“Capital” has several meanings, including a country's main city and an uppercase letter."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "captain",
+      "word": "captain",
+      "level": "B1",
+      "source_definition": "The leader of a sports team, the person in charge of a ship or airplane, or a military officer.",
+      "source_ar": "قائد فريق رياضي / قبطان سفينة / قائد طائرة / نقيب",
+      "collocations": [
+        {
+          "en": "team captain",
+          "ar": "قائد الفريق"
+        },
+        {
+          "en": "ship's captain",
+          "ar": "قبطان السفينة"
+        }
+      ],
+      "additional_example": {
+        "en": "The captain spoke to the passengers before the flight.",
+        "ar": "تحدث قائد الطائرة إلى الركاب قبل الرحلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is the captain of a team?",
+        "answer": "The person who leads the team.",
+        "options": [
+          "The person who leads the team.",
+          "The newest person in the audience.",
+          "The person who sells tickets.",
+          "The person who cleans the stadium."
+        ],
+        "explanation_en": "A captain is a leader, especially of a team, ship, or aircraft."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "capture",
+      "word": "capture",
+      "level": "B2",
+      "source_definition": "To catch a person or animal and keep them prisoner, or to record a moment in a photo or video; the act of catching someone or something.",
+      "source_ar": "يأسر",
+      "collocations": [
+        {
+          "en": "capture a photo",
+          "ar": "يلتقط صورة"
+        },
+        {
+          "en": "capture the moment",
+          "ar": "يوثق اللحظة"
+        }
+      ],
+      "additional_example": {
+        "en": "I used my phone to capture the sunset.",
+        "ar": "استخدمت هاتفي لالتقاط صورة لغروب الشمس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “capture a photo” mean?",
+        "answer": "Take and record a picture.",
+        "options": [
+          "Take and record a picture.",
+          "Delete an old picture.",
+          "Print a written report.",
+          "Change the phone's password."
+        ],
+        "explanation_en": "“Capture” can mean catch or record an image, sound, or moment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "car",
+      "word": "car",
+      "level": "A1",
+      "source_definition": "A road vehicle with four wheels and an engine that carries a small number of people.",
+      "source_ar": "سيارة",
+      "collocations": [
+        {
+          "en": "drive a car",
+          "ar": "يقود سيارة"
+        },
+        {
+          "en": "car keys",
+          "ar": "مفاتيح السيارة"
+        }
+      ],
+      "additional_example": {
+        "en": "My father drives his car to work every morning.",
+        "ar": "يقود أبي سيارته إلى العمل كل صباح."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a car mainly used for?",
+        "answer": "Transporting people on roads.",
+        "options": [
+          "Transporting people on roads.",
+          "Flying between countries.",
+          "Storing frozen food.",
+          "Cleaning the floor."
+        ],
+        "explanation_en": "A car is a motor vehicle used for road transport."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "card",
+      "word": "card",
+      "level": "A1",
+      "source_definition": "A small flat piece of stiff paper or plastic with information on it, a folded paper with a greeting, or a playing card.",
+      "source_ar": "بطاقة",
+      "collocations": [
+        {
+          "en": "credit card",
+          "ar": "بطاقة ائتمان"
+        },
+        {
+          "en": "birthday card",
+          "ar": "بطاقة عيد ميلاد"
+        }
+      ],
+      "additional_example": {
+        "en": "She sent her friend a birthday card.",
+        "ar": "أرسلت لصديقتها بطاقة عيد ميلاد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which card is commonly used to pay for things?",
+        "answer": "A credit card.",
+        "options": [
+          "A credit card.",
+          "A birthday card.",
+          "A playing card.",
+          "A greeting card."
+        ],
+        "explanation_en": "A card can be used for payment, greetings, identification, or games."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "care",
+      "word": "care",
+      "level": "A2",
+      "source_definition": "Attention and protection given to someone or something; to feel interested, worried, or love for someone, or to look after them.",
+      "source_ar": "رعاية",
+      "collocations": [
+        {
+          "en": "take care of",
+          "ar": "يعتني بـ"
+        },
+        {
+          "en": "medical care",
+          "ar": "رعاية طبية"
+        }
+      ],
+      "additional_example": {
+        "en": "Good parents take care of their children.",
+        "ar": "يعتني الآباء الجيدون بأطفالهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “take care of someone” mean?",
+        "answer": "Look after and protect them.",
+        "options": [
+          "Look after and protect them.",
+          "Ask them to leave immediately.",
+          "Ignore their needs.",
+          "Sell their belongings."
+        ],
+        "explanation_en": "“Care” can mean attention and protection, or feeling concern for someone."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "career",
+      "word": "career",
+      "level": "A1",
+      "source_definition": "The job or series of related jobs that someone does for a large part of their life.",
+      "source_ar": "مسيرة مهنية",
+      "collocations": [
+        {
+          "en": "career goals",
+          "ar": "أهداف مهنية"
+        },
+        {
+          "en": "career change",
+          "ar": "تغيير المسار المهني"
+        }
+      ],
+      "additional_example": {
+        "en": "She hopes to build a career in software development.",
+        "ar": "تأمل أن تبني مسيرة مهنية في تطوير البرمجيات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a career usually refer to?",
+        "answer": "A person's long-term working life.",
+        "options": [
+          "A person's long-term working life.",
+          "A short weekend trip.",
+          "A single school lesson.",
+          "A person's favorite hobby only."
+        ],
+        "explanation_en": "A career is the work or series of jobs someone has over many years."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "careful",
+      "word": "careful",
+      "level": "A2",
+      "source_definition": "Thinking about what you are doing so you avoid mistakes, accidents, or damage.",
+      "source_ar": "حذر",
+      "collocations": [
+        {
+          "en": "be careful",
+          "ar": "كن حذرًا"
+        },
+        {
+          "en": "careful driver",
+          "ar": "سائق حذر"
+        }
+      ],
+      "additional_example": {
+        "en": "Be careful when you cross the busy street.",
+        "ar": "كن حذرًا عندما تعبر الشارع المزدحم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A careful person tries to do what?",
+        "answer": "Avoid mistakes and danger.",
+        "options": [
+          "Avoid mistakes and danger.",
+          "Finish every task without reading.",
+          "Ignore warning signs.",
+          "Make decisions as quickly as possible."
+        ],
+        "explanation_en": "“Careful” describes paying attention to avoid harm or mistakes."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "carefully",
+      "word": "carefully",
+      "level": "A2",
+      "source_definition": "In a careful way, paying close attention so nothing goes wrong.",
+      "source_ar": "بحذر",
+      "collocations": [
+        {
+          "en": "listen carefully",
+          "ar": "يستمع بانتباه"
+        },
+        {
+          "en": "read carefully",
+          "ar": "يقرأ بعناية"
+        }
+      ],
+      "additional_example": {
+        "en": "Please read the instructions carefully before you begin.",
+        "ar": "من فضلك اقرأ التعليمات بعناية قبل أن تبدأ."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you do something carefully, how do you do it?",
+        "answer": "With attention to avoid mistakes.",
+        "options": [
+          "With attention to avoid mistakes.",
+          "Without looking at what you are doing.",
+          "As loudly as possible.",
+          "Only when someone else does it."
+        ],
+        "explanation_en": "“Carefully” is an adverb meaning with attention and caution."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "careless",
+      "word": "careless",
+      "level": "B1",
+      "source_definition": "Not paying enough attention to what you are doing, so mistakes or accidents happen.",
+      "source_ar": "مهمل",
+      "collocations": [
+        {
+          "en": "careless mistake",
+          "ar": "خطأ ناتج عن الإهمال"
+        },
+        {
+          "en": "careless driving",
+          "ar": "قيادة متهورة"
+        }
+      ],
+      "additional_example": {
+        "en": "A careless mistake caused the team to lose a point.",
+        "ar": "تسبب خطأ ناتج عن الإهمال في خسارة الفريق نقطة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What may happen if someone is careless?",
+        "answer": "They may make avoidable mistakes.",
+        "options": [
+          "They may make avoidable mistakes.",
+          "They always become more accurate.",
+          "They never need instructions.",
+          "They automatically finish faster."
+        ],
+        "explanation_en": "“Careless” describes not paying enough attention."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "carpet",
+      "word": "carpet",
+      "level": "A2",
+      "source_definition": "Thick soft material made from wool or fibers used for covering floors.",
+      "source_ar": "سجادة",
+      "collocations": [
+        {
+          "en": "clean the carpet",
+          "ar": "ينظف السجادة"
+        },
+        {
+          "en": "carpet floor",
+          "ar": "أرضية مغطاة بالسجاد"
+        }
+      ],
+      "additional_example": {
+        "en": "We put a soft carpet in the living room.",
+        "ar": "وضعنا سجادة ناعمة في غرفة المعيشة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where do people usually put a carpet?",
+        "answer": "On the floor.",
+        "options": [
+          "On the floor.",
+          "Inside a refrigerator.",
+          "On a roof antenna.",
+          "In a cooking pot."
+        ],
+        "explanation_en": "A carpet is thick material used to cover a floor."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "carrot",
+      "word": "carrot",
+      "level": "A1",
+      "source_definition": "A long, thin, orange root vegetable that grows underground.",
+      "source_ar": "جزرة",
+      "collocations": [
+        {
+          "en": "carrot juice",
+          "ar": "عصير الجزر"
+        },
+        {
+          "en": "chopped carrots",
+          "ar": "جزر مقطع"
+        }
+      ],
+      "additional_example": {
+        "en": "He added chopped carrots to the soup.",
+        "ar": "أضاف الجزر المقطع إلى الحساء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which description matches a carrot?",
+        "answer": "An orange root vegetable.",
+        "options": [
+          "An orange root vegetable.",
+          "A green leafy herb.",
+          "A red tropical fruit.",
+          "A type of grain."
+        ],
+        "explanation_en": "A carrot is an orange root vegetable."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "carry",
+      "word": "carry",
+      "level": "A1",
+      "source_definition": "To hold something in your hands or arms and take it from one place to another, or for a store to have a product available to sell.",
+      "source_ar": "يحمل",
+      "collocations": [
+        {
+          "en": "carry a bag",
+          "ar": "يحمل حقيبة"
+        },
+        {
+          "en": "carry groceries",
+          "ar": "يحمل مشتريات البقالة"
+        }
+      ],
+      "additional_example": {
+        "en": "Can you carry these boxes upstairs?",
+        "ar": "هل يمكنك حمل هذه الصناديق إلى الطابق العلوي؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “carry these boxes” mean?",
+        "answer": "Hold and take them somewhere.",
+        "options": [
+          "Hold and take them somewhere.",
+          "Open them and read them.",
+          "Buy them online.",
+          "Leave them where they are."
+        ],
+        "explanation_en": "“Carry” commonly means hold and transport something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cartoon",
+      "word": "cartoon",
+      "level": "A funny drawing in a newspaper or magazine, or a TV show or movie made with animated drawings.",
+      "source_definition": "فيلم كرتون",
+      "source_ar": "watch a cartoon|يشاهد فيلم كرتون",
+      "collocations": [
+        {
+          "en": "cartoon character",
+          "ar": "شخصية كرتونية"
+        },
+        {
+          "en": "My little brother watches a cartoon after breakfast."
+        }
+      ],
+      "additional_example": {
+        "en": "يشاهد أخي الصغير فيلم كرتون بعد الإفطار.",
+        "ar": "What is an animated cartoon?"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A show or movie made with moving drawings or images.",
+        "answer": [
+          "A show or movie made with moving drawings or images.",
+          "A live weather report.",
+          "A printed bank statement.",
+          "A documentary with no images."
+        ],
+        "options": "A cartoon can be a humorous drawing or an animated show or film."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "case",
+      "word": "case",
+      "level": "A2",
+      "source_definition": "A particular situation or event, a legal matter in court, or a protective cover or container.",
+      "source_ar": "حالة",
+      "collocations": [
+        {
+          "en": "in this case",
+          "ar": "في هذه الحالة"
+        },
+        {
+          "en": "phone case",
+          "ar": "جراب هاتف"
+        }
+      ],
+      "additional_example": {
+        "en": "In this case, it's better to wait for more information.",
+        "ar": "في هذه الحالة، من الأفضل انتظار مزيد من المعلومات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “in this case” mean?",
+        "answer": "In this particular situation.",
+        "options": [
+          "In this particular situation.",
+          "At the end of every year.",
+          "Inside a phone cover.",
+          "Before the first meeting."
+        ],
+        "explanation_en": "“Case” has several meanings; “in this case” refers to a particular situation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cash",
+      "word": "cash",
+      "level": "A2",
+      "source_definition": "Money in the form of bills and coins, rather than checks or credit cards.",
+      "source_ar": "نقود ورقية ومعدنية",
+      "collocations": [
+        {
+          "en": "pay in cash",
+          "ar": "يدفع نقدًا"
+        },
+        {
+          "en": "cash payment",
+          "ar": "دفع نقدي"
+        }
+      ],
+      "additional_example": {
+        "en": "The small shop only accepts cash.",
+        "ar": "لا يقبل المتجر الصغير سوى الدفع النقدي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is cash?",
+        "answer": "Physical money such as bills and coins.",
+        "options": [
+          "Physical money such as bills and coins.",
+          "A password for a bank account.",
+          "A receipt sent by email.",
+          "A plastic shopping basket."
+        ],
+        "explanation_en": "Cash means physical notes and coins, rather than electronic or card payment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cast",
+      "word": "cast",
+      "level": "B2",
+      "source_definition": "As a noun: a group of actors in a movie or play, or a hard medical covering placed on a broken bone. As a verb: to choose an actor for a role or actors for a movie, to vote, to produce a shadow, or to look briefly at something.",
+      "source_ar": "طاقم الممثلين",
+      "collocations": [
+        {
+          "en": "cast members",
+          "ar": "أعضاء طاقم التمثيل"
+        },
+        {
+          "en": "cast a vote",
+          "ar": "يدلي بصوته"
+        }
+      ],
+      "additional_example": {
+        "en": "The cast thanked the audience after the final performance.",
+        "ar": "شكر طاقم الممثلين الجمهور بعد العرض الأخير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In a movie, what does “the cast” mean?",
+        "answer": "The group of actors.",
+        "options": [
+          "The group of actors.",
+          "The people who buy tickets.",
+          "The cameras and lights only.",
+          "The movie's written reviews."
+        ],
+        "explanation_en": "“Cast” can mean the actors in a production; the word also has other noun and verb meanings."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
