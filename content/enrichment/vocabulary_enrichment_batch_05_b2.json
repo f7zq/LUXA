@@ -55,7 +55,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Aside means to or on one side, away from the main area."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-42",
@@ -92,7 +95,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "An aspect is one part or feature of a larger subject."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-43",
@@ -129,7 +135,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Assess means to examine something carefully and judge its quality or level."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-44",
@@ -166,7 +175,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "An assessment is the process or test used to judge quality, ability, or level."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-45",
@@ -203,7 +215,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Associate A with B means to connect two things in your mind."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-46",
@@ -240,7 +255,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Associated with means connected with or related to something."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-47",
@@ -277,7 +295,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "An association can be an organized group formed around a shared profession or interest."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-48",
@@ -314,7 +335,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Assume can mean to accept something as true without checking, or to take responsibility or control."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-49",
@@ -351,7 +375,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "An attempt is an effort to do something; as a verb, attempt means try."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-50",
@@ -388,7 +415,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "An attorney is a lawyer who gives legal advice or represents clients."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-51",
@@ -425,7 +455,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Bacteria are microscopic living organisms; some are helpful and others can cause disease."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-52",
@@ -462,7 +495,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "A barrier is something physical or abstract that blocks movement or progress."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-53",
@@ -499,7 +535,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Basically is used to give the main point or a simple summary."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-54",
@@ -536,7 +575,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Bear can mean tolerate or endure; its past form in this meaning is bore."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-55",
@@ -573,7 +615,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Beg means to ask very strongly or desperately for something."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-56",
@@ -587,7 +632,7 @@
       "collocations": [
         "human being",
         "living being",
-        "a being of light",
+        "intelligent being",
         "come into being"
       ],
       "examples": [
@@ -610,7 +655,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "A being is a living creature or person; human being means a person."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-57",
@@ -647,7 +695,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Bent describes something that is no longer straight; it is also the past form of bend."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-58",
@@ -684,7 +735,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Bet can mean to risk money or, informally, to say you are quite sure something is true."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-59",
@@ -721,7 +775,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Beyond can mean farther than a point or more than a limit."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     },
     {
       "id": "enrich-b2-60",
@@ -758,7 +815,10 @@
         ],
         "correct_index": 0,
         "explanation_en": "Bitter describes a sharp, not-sweet taste, and can also describe hurt or angry feelings."
-      }
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     }
   ]
 }
