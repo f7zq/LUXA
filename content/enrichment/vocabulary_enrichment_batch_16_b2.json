@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-16",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-15",
+    "source_order_start": 260,
+    "source_order_end": 279
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-261",
+      "source_item_id": "guarantee",
+      "word": "guarantee",
+      "level": "B2",
+      "meaning_ar": "يضمن حدوث شيء أو يقدّم ضمانًا لإصلاح منتج",
+      "definition_en": "To promise with certainty that something is true, will happen, or will be fixed; a written promise to repair or replace a product.",
+      "ipa": "/ˌɡærənˈtiː/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "guarantee success",
+        "money-back guarantee",
+        "guarantee that",
+        "under guarantee"
+      ],
+      "examples": [
+        {
+          "en": "The company guarantees that the product is safe.",
+          "ar": "تضمن الشركة أن المنتج آمن."
+        },
+        {
+          "en": "The phone comes with a two-year guarantee.",
+          "ar": "يأتي الهاتف مع ضمان لمدة عامين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Nothing can ___ that the plan will succeed.",
+        "options": [
+          "guarantee",
+          "handle",
+          "harm"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Guarantee means promise with certainty; as a noun, it can be a written product promise."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-262",
+      "source_item_id": "handle",
+      "word": "handle",
+      "level": "B2",
+      "meaning_ar": "يتعامل مع موقف أو مشكلة؛ يمسك شيئًا؛ مقبض",
+      "definition_en": "To deal with a situation, problem, or person, or hold something; the part of an object made for holding or opening it.",
+      "ipa": "/ˈhændəl/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "handle a problem",
+        "handle pressure",
+        "handle with care",
+        "door handle"
+      ],
+      "examples": [
+        {
+          "en": "She knows how to handle difficult customers.",
+          "ar": "تعرف كيف تتعامل مع العملاء صعبي المراس."
+        },
+        {
+          "en": "Please handle the glass carefully.",
+          "ar": "من فضلك تعامل مع الزجاج بحذر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Can you ___ this situation without help?",
+        "options": [
+          "handle",
+          "harm",
+          "hesitate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Handle means deal with something or hold it; a handle is the part used for holding."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-263",
+      "source_item_id": "harm",
+      "word": "harm",
+      "level": "B2",
+      "meaning_ar": "ضرر أو إصابة؛ يسبب الأذى أو التلف",
+      "definition_en": "Physical injury or damage; to hurt or damage someone or something.",
+      "ipa": "/hɑːrm/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "cause harm",
+        "do more harm than good",
+        "harm the environment",
+        "physical harm"
+      ],
+      "examples": [
+        {
+          "en": "Too much noise can cause harm to your hearing.",
+          "ar": "قد تسبب الضوضاء الشديدة ضررًا لحاسة السمع."
+        },
+        {
+          "en": "The new policy should not harm small businesses.",
+          "ar": "ينبغي ألا تضر السياسة الجديدة بالشركات الصغيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The chemicals may ___ plants and animals.",
+        "options": [
+          "harm",
+          "handle",
+          "honor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Harm is injury or damage; as a verb, it means hurt or damage."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-264",
+      "source_item_id": "harmful",
+      "word": "harmful",
+      "level": "B2",
+      "meaning_ar": "ضار أو قد يسبب إصابة أو مرضًا أو تلفًا",
+      "definition_en": "Causing or likely to cause damage, injury, or illness.",
+      "ipa": "/ˈhɑːrmfəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "harmful effects",
+        "harmful chemicals",
+        "potentially harmful",
+        "harmful behavior"
+      ],
+      "examples": [
+        {
+          "en": "Smoking has harmful effects on health.",
+          "ar": "للتدخين آثار ضارة على الصحة."
+        },
+        {
+          "en": "Some online content can be harmful to children.",
+          "ar": "قد يكون بعض المحتوى عبر الإنترنت ضارًا بالأطفال."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Avoid using products that contain ___ substances.",
+        "options": [
+          "harmful",
+          "hollow",
+          "holy"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Harmful describes something that can cause damage, injury, or illness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-265",
+      "source_item_id": "hearing",
+      "word": "hearing",
+      "level": "B2",
+      "meaning_ar": "حاسة السمع؛ جلسة رسمية للاستماع إلى الأدلة",
+      "definition_en": "The ability to hear sounds, or an official meeting in a court or committee to listen to facts.",
+      "ipa": "/ˈhɪrɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "hearing loss",
+        "hearing aid",
+        "public hearing",
+        "court hearing"
+      ],
+      "examples": [
+        {
+          "en": "Regular hearing tests can identify problems early.",
+          "ar": "يمكن لاختبارات السمع المنتظمة اكتشاف المشكلات مبكرًا."
+        },
+        {
+          "en": "The committee held a public hearing about the proposal.",
+          "ar": "عقدت اللجنة جلسة استماع عامة بشأن المقترح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The court scheduled a ___ for next Monday.",
+        "options": [
+          "hearing",
+          "honor",
+          "humor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Hearing means the ability to hear or an official meeting to listen to evidence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-266",
+      "source_item_id": "heaven",
+      "word": "heaven",
+      "level": "B2",
+      "meaning_ar": "الجنة في المعتقدات الدينية؛ مكان أو شعور بالسعادة التامة",
+      "definition_en": "In religion, the place where God lives and good people go after death, or a place or feeling of total happiness.",
+      "ipa": "/ˈhevən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "heaven and earth",
+        "heavenly peace",
+        "feel like heaven",
+        "heavenly place"
+      ],
+      "examples": [
+        {
+          "en": "In the story, the character dreams of reaching heaven.",
+          "ar": "في القصة، تحلم الشخصية بالوصول إلى الجنة."
+        },
+        {
+          "en": "After a long day, the quiet garden felt like heaven.",
+          "ar": "بعد يوم طويل، بدت الحديقة الهادئة كأنها جنة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The peaceful island seemed like ___ to the travelers.",
+        "options": [
+          "heaven",
+          "hell",
+          "holy"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Heaven has a religious meaning and can also describe a place of complete happiness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-267",
+      "source_item_id": "heel",
+      "word": "heel",
+      "level": "B2",
+      "meaning_ar": "كعب القدم أو الجزء الخلفي المرتفع من الحذاء",
+      "definition_en": "The rounded back part of your foot, or the raised back part under a shoe.",
+      "ipa": "/hiːl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "heel of the foot",
+        "high heels",
+        "heel pain",
+        "shoe heel"
+      ],
+      "examples": [
+        {
+          "en": "He injured his heel while running.",
+          "ar": "أصاب كعب قدمه أثناء الجري."
+        },
+        {
+          "en": "These shoes have a low heel.",
+          "ar": "لهذا الحذاء كعب منخفض."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The back part of your foot is called the ___.",
+        "options": [
+          "heel",
+          "hell",
+          "hollow"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Heel is the rounded back part of the foot or the raised back part of a shoe."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-268",
+      "source_item_id": "hell",
+      "word": "hell",
+      "level": "B2",
+      "meaning_ar": "الجحيم في المعتقدات الدينية؛ موقف شديد السوء",
+      "definition_en": "In religion, the place of punishment after death, or a very unpleasant and painful situation.",
+      "ipa": "/hel/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "go through hell",
+        "raise hell",
+        "hell on earth",
+        "a living hell"
+      ],
+      "examples": [
+        {
+          "en": "The character believed he would be punished in hell.",
+          "ar": "اعتقدت الشخصية أنها ستُعاقب في الجحيم."
+        },
+        {
+          "en": "Working in extreme heat all day was like hell.",
+          "ar": "كان العمل في حرارة شديدة طوال اليوم أشبه بالجحيم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The long delay turned the journey into ___.",
+        "options": [
+          "hell",
+          "heaven",
+          "heel"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Hell has a religious meaning and is also used informally for a very unpleasant situation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-269",
+      "source_item_id": "hesitate",
+      "word": "hesitate",
+      "level": "B2",
+      "meaning_ar": "يتردد أو يتوقف قليلًا بسبب الشك أو التوتر",
+      "definition_en": "To pause slightly before doing or saying something because you are nervous or unsure.",
+      "ipa": "/ˈhezəteɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "hesitate to ask",
+        "hesitate before acting",
+        "without hesitation",
+        "don't hesitate"
+      ],
+      "examples": [
+        {
+          "en": "Do not hesitate to ask if you need help.",
+          "ar": "لا تتردد في السؤال إذا احتجت إلى مساعدة."
+        },
+        {
+          "en": "He hesitated before answering the difficult question.",
+          "ar": "تردد قبل الإجابة عن السؤال الصعب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She did not ___ to accept the opportunity.",
+        "options": [
+          "hesitate",
+          "handle",
+          "illustrate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Hesitate means pause because you are nervous or unsure."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-270",
+      "source_item_id": "hollow",
+      "word": "hollow",
+      "level": "B2",
+      "meaning_ar": "مجوف أو يحتوي على فراغ داخلي",
+      "definition_en": "Having an empty space inside, not solid.",
+      "ipa": "/ˈhɑːloʊ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "hollow tree",
+        "hollow tube",
+        "hollow space",
+        "hollow sound"
+      ],
+      "examples": [
+        {
+          "en": "The old tree had a hollow trunk.",
+          "ar": "كانت للشجرة القديمة جذع أجوف."
+        },
+        {
+          "en": "The metal pipe is hollow inside.",
+          "ar": "الأنبوب المعدني مجوف من الداخل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ball is light because it is ___.",
+        "options": [
+          "hollow",
+          "holy",
+          "humorous"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Hollow describes something with an empty space inside rather than being solid."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-271",
+      "source_item_id": "holy",
+      "word": "holy",
+      "level": "B2",
+      "meaning_ar": "مقدس أو مرتبط بالدين ويُعامل باحترام عميق",
+      "definition_en": "Connected with God or religion and treated with deep respect.",
+      "ipa": "/ˈhoʊli/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "holy place",
+        "holy book",
+        "holy day",
+        "holy water"
+      ],
+      "examples": [
+        {
+          "en": "Many visitors consider the site a holy place.",
+          "ar": "يعتبر كثير من الزوار الموقع مكانًا مقدسًا."
+        },
+        {
+          "en": "The festival is an important holy day for the community.",
+          "ar": "يُعد المهرجان يومًا مقدسًا مهمًا للمجتمع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The museum displays objects from a ___ site.",
+        "options": [
+          "holy",
+          "hollow",
+          "honest"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Holy describes something connected with religion and treated with deep respect."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-272",
+      "source_item_id": "honor",
+      "word": "honor",
+      "level": "B2",
+      "meaning_ar": "شرف أو احترام كبير؛ يكرّم شخصًا أو يفي بوعد",
+      "definition_en": "Great respect or a proud privilege, or strong moral principles; to show great respect for someone or keep a promise.",
+      "ipa": "/ˈɑːnɚ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "great honor",
+        "in honor of",
+        "honor a promise",
+        "honor someone"
+      ],
+      "examples": [
+        {
+          "en": "It was a great honor to receive the award.",
+          "ar": "كان الحصول على الجائزة شرفًا عظيمًا."
+        },
+        {
+          "en": "The school held a ceremony to honor its volunteers.",
+          "ar": "أقامت المدرسة حفلًا لتكريم متطوعيها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They named the library in ___ of the former teacher.",
+        "options": [
+          "honor",
+          "humor",
+          "hearing"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Honor means great respect or a privilege; as a verb, it means show respect or keep a promise."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-273",
+      "source_item_id": "household",
+      "word": "household",
+      "level": "B2",
+      "meaning_ar": "جميع الأشخاص الذين يعيشون معًا في منزل واحد",
+      "definition_en": "All the people living together in one house or apartment.",
+      "ipa": "/ˈhaʊshoʊld/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "household income",
+        "household chores",
+        "household members",
+        "household goods"
+      ],
+      "examples": [
+        {
+          "en": "Everyone in the household shares the cleaning tasks.",
+          "ar": "يتشارك جميع أفراد الأسرة مهام التنظيف."
+        },
+        {
+          "en": "The survey collected information about household income.",
+          "ar": "جمع الاستطلاع معلومات عن دخل الأسرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The average ___ has two or three members.",
+        "options": [
+          "household",
+          "housing",
+          "honor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A household includes all the people living together in one home."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-274",
+      "source_item_id": "housing",
+      "word": "housing",
+      "level": "B2",
+      "meaning_ar": "مساكن ومبانٍ يعيش فيها الناس؛ قطاع الإسكان",
+      "definition_en": "Houses, apartments, and buildings for people to live in.",
+      "ipa": "/ˈhaʊzɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "affordable housing",
+        "housing market",
+        "housing costs",
+        "public housing"
+      ],
+      "examples": [
+        {
+          "en": "The city is trying to provide affordable housing.",
+          "ar": "تحاول المدينة توفير مساكن بأسعار معقولة."
+        },
+        {
+          "en": "Housing costs have increased in many areas.",
+          "ar": "ارتفعت تكاليف الإسكان في مناطق كثيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The government announced a new ___ program.",
+        "options": [
+          "housing",
+          "household",
+          "hunting"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Housing refers to houses, apartments, and other places where people live."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-275",
+      "source_item_id": "humor",
+      "word": "humor",
+      "level": "B2",
+      "meaning_ar": "الفكاهة والقدرة على إضحاك الآخرين",
+      "definition_en": "The quality of being funny and making people laugh, or the ability to understand funny things.",
+      "ipa": "/ˈhjuːmɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "sense of humor",
+        "good humor",
+        "dry humor",
+        "lack of humor"
+      ],
+      "examples": [
+        {
+          "en": "A good sense of humor can make difficult days easier.",
+          "ar": "يمكن لحس الفكاهة الجيد أن يجعل الأيام الصعبة أسهل."
+        },
+        {
+          "en": "His humor helped everyone relax during the meeting.",
+          "ar": "ساعدت فكاهته الجميع على الاسترخاء أثناء الاجتماع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She has a great sense of ___.",
+        "options": [
+          "humor",
+          "honor",
+          "hearing"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Humor is the quality of being funny or understanding what is funny."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-276",
+      "source_item_id": "humorous",
+      "word": "humorous",
+      "level": "B2",
+      "meaning_ar": "فكاهي أو مضحك ومسلي",
+      "definition_en": "Funny and entertaining; showing humor.",
+      "ipa": "/ˈhjuːmɚəs/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "humorous story",
+        "humorous comment",
+        "highly humorous",
+        "humorous character"
+      ],
+      "examples": [
+        {
+          "en": "He wrote a humorous article about office life.",
+          "ar": "كتب مقالًا فكاهيًا عن الحياة المكتبية."
+        },
+        {
+          "en": "The speaker made a humorous comment that made everyone laugh.",
+          "ar": "أدلى المتحدث بتعليق فكاهي جعل الجميع يضحكون."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The book is serious in places but often ___.",
+        "options": [
+          "humorous",
+          "harmful",
+          "hollow"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Humorous describes something funny or entertaining."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-277",
+      "source_item_id": "hunting",
+      "word": "hunting",
+      "level": "B2",
+      "meaning_ar": "الصيد أو البحث عن شيء مثل وظيفة أو منزل",
+      "definition_en": "The activity of chasing and killing wild animals, or searching for something like a job or house.",
+      "ipa": "/ˈhʌntɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "go hunting",
+        "hunting season",
+        "job hunting",
+        "house hunting"
+      ],
+      "examples": [
+        {
+          "en": "They went hunting in the forest early in the morning.",
+          "ar": "ذهبوا للصيد في الغابة في الصباح الباكر."
+        },
+        {
+          "en": "She spent the summer job hunting after graduation.",
+          "ar": "قضت الصيف في البحث عن وظيفة بعد التخرج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He is currently ___ for a new apartment.",
+        "options": [
+          "hunting",
+          "hearing",
+          "housing"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Hunting can mean chasing wild animals or searching for something such as a job."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-278",
+      "source_item_id": "illustrate",
+      "word": "illustrate",
+      "level": "B2",
+      "meaning_ar": "يوضح فكرة بالأمثلة أو الصور؛ يضيف رسومات لكتاب",
+      "definition_en": "To explain something clearly using examples or pictures, or to add drawings to a book.",
+      "ipa": "/ˈɪləstreɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "illustrate a point",
+        "illustrate with examples",
+        "illustrate a book",
+        "clearly illustrate"
+      ],
+      "examples": [
+        {
+          "en": "The teacher used a diagram to illustrate the process.",
+          "ar": "استخدم المعلم رسمًا توضيحيًا لشرح العملية."
+        },
+        {
+          "en": "This example illustrates why careful planning matters.",
+          "ar": "يوضح هذا المثال أهمية التخطيط الدقيق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The author asked an artist to ___ the children's book.",
+        "options": [
+          "illustrate",
+          "explain",
+          "exhibit"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Illustrate means explain clearly with examples or pictures, or add drawings."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-279",
+      "source_item_id": "illustration",
+      "word": "illustration",
+      "level": "B2",
+      "meaning_ar": "رسم أو صورة توضيحية؛ مثال يشرح فكرة",
+      "definition_en": "A picture or drawing in a book or article, or an example that makes an idea clear.",
+      "ipa": "/ˌɪləˈstreɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "color illustration",
+        "book illustration",
+        "illustration of a concept",
+        "detailed illustration"
+      ],
+      "examples": [
+        {
+          "en": "The article includes an illustration of the human heart.",
+          "ar": "يتضمن المقال رسمًا توضيحيًا لقلب الإنسان."
+        },
+        {
+          "en": "The teacher gave a simple illustration of the rule.",
+          "ar": "قدم المعلم مثالًا بسيطًا لتوضيح القاعدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The children's book contains a colorful ___.",
+        "options": [
+          "illustration",
+          "imagination",
+          "examination"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An illustration is a picture or an example that makes an idea clearer."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-280",
+      "source_item_id": "imagination",
+      "word": "imagination",
+      "level": "B2",
+      "meaning_ar": "القدرة على تكوين صور وأفكار ذهنية لأشياء غير موجودة",
+      "definition_en": "The ability of the mind to form pictures and ideas of things that are not present or not real.",
+      "ipa": "/ɪˌmædʒəˈneɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "use your imagination",
+        "powerful imagination",
+        "spark imagination",
+        "creative imagination"
+      ],
+      "examples": [
+        {
+          "en": "Children often use their imagination when they play.",
+          "ar": "غالبًا ما يستخدم الأطفال خيالهم أثناء اللعب."
+        },
+        {
+          "en": "The writer's imagination created a completely new world.",
+          "ar": "ابتكر خيال الكاتب عالمًا جديدًا تمامًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Creative work often begins with ___.",
+        "options": [
+          "imagination",
+          "illustration",
+          "expectation"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Imagination is the ability to form mental pictures and ideas that are not present or real."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
