@@ -31,12 +31,22 @@ test("rejects completion that skips an earlier canonical target", () => {
 });
 
 test("enforces all prerequisites, not just immediate previous day", () => {
-  const altered = [{ ...targets[2], prerequisites: ["foundation-01", "foundation-02"] }];
+  const altered = [{ ...targets[2], prerequisites: ["foundation-01"] }];
   const result = validateLearningProgressBatch(input([
     event("one", "activity_completed", "foundation-01", 1),
     event("three", "assessment_submitted", "a1-01", 2, { passed: true }),
   ], { canonical_targets: [targets[0], altered[0], targets[1]] }));
   assert.equal(result.quarantined_events[0].reason, "canonical-path-order-not-satisfied");
+});
+
+test("enforces every declared prerequisite before accepting a completion", () => {
+  const altered = { ...targets[2], prerequisites: ["foundation-01", "foundation-02"] };
+  const result = validateLearningProgressBatch(input([
+    event("one", "activity_completed", "foundation-01", 1),
+    event("three", "assessment_submitted", "a1-01", 2, { passed: true }),
+  ], { canonical_targets: [targets[0], targets[1], altered] }));
+  assert.equal(result.quarantined_events[0].reason, "prerequisites-incomplete");
+  assert.deepEqual(result.quarantined_events[0].missing_prerequisites, ["foundation-02"]);
 });
 
 test("same event ID and same payload is ignored as replay", () => {

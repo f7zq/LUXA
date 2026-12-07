@@ -36,11 +36,12 @@ function analyzeCoverage({ learningRows, learningPath = [], packs = [], stories 
     else if (sourceIds.has(id)) addFinding(findings, "critical", "DUPLICATE_CONTENT_ID", "Canonical content ID occurs more than once.", { id, firstIndex: sourceIds.get(id), duplicateIndex: sourceIds.size });
     else sourceIds.set(id, sourceIds.size);
 
-    if (LEVELS.includes(level)) {
-      levelTotals[level]++;
-      if (KNOWN_TYPES.includes(type)) levelType[level][type]++;
-      else unknownTypes[type || "(missing)"] = (unknownTypes[type || "(missing)"] || 0) + 1;
-    } else unknownLevels[level || "(missing)"] = (unknownLevels[level || "(missing)"] || 0) + 1;
+    if (LEVELS.includes(level)) levelTotals[level]++;
+    else unknownLevels[level || "(missing)"] = (unknownLevels[level || "(missing)"] || 0) + 1;
+
+    if (KNOWN_TYPES.includes(type)) {
+      if (LEVELS.includes(level)) levelType[level][type]++;
+    } else unknownTypes[type || "(missing)"] = (unknownTypes[type || "(missing)"] || 0) + 1;
 
     const skills = [...new Set([...(Array.isArray(row?.skills) ? row.skills : []), ...(Array.isArray(p.skills) ? p.skills : []), norm(row?.skill), norm(p.skill)].filter(Boolean))];
     if (!skills.length) missingSkill++;
