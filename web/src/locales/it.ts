@@ -3298,6 +3298,7 @@ export const it = {
     ],
     "review": "La richiesta del piano per bambini viene registrata ed è in fase di revisione. L'account si attiva una volta confermato il trasferimento.",
     "consent": "Quello che conta è il consenso del tutore registrato al momento dell'iscrizione e il trasferimento viene confermato manualmente.",
-    "lead": "La data di nascita su questo account indica minore di 18 anni, quindi l'account rimane inattivo finché il piano per bambini non viene sottoscritto e confermato. Il resto del sito rimarrà chiuso fino ad allora."
+    "lead": "La data di nascita su questo account indica minore di 18 anni, quindi l'account rimane inattivo finché il piano per bambini non viene sottoscritto e confermato. Il resto del sito rimarrà chiuso fino ad allora.",
+    "deleteWarning": "Se l'account non viene attivato entro 72 ore dalla registrazione, verrà eliminato definitivamente."
   }
 };

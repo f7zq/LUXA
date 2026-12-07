@@ -3298,6 +3298,7 @@ export const de = {
     ],
     "consent": "Maßgeblich ist die bei der Anmeldung erfasste Einwilligung des Erziehungsberechtigten, die Übertragung wird handschriftlich bestätigt.",
     "review": "Die Anfrage zum Kinderplan wird aufgezeichnet und überprüft. Das Konto wird aktiviert, sobald die Übertragung bestätigt wurde.",
-    "lead": "Das Geburtsdatum dieses Kontos lautet „unter 18“, daher bleibt das Konto inaktiv, bis der Kinderplan abonniert und bestätigt wird. Der Rest der Seite bleibt bis dahin geschlossen."
+    "lead": "Das Geburtsdatum dieses Kontos lautet „unter 18“, daher bleibt das Konto inaktiv, bis der Kinderplan abonniert und bestätigt wird. Der Rest der Seite bleibt bis dahin geschlossen.",
+    "deleteWarning": "Wenn das Konto nicht innerhalb von 72 Stunden nach der Anmeldung aktiviert wird, wird es dauerhaft gelöscht."
   }
 };

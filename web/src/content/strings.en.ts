@@ -627,6 +627,7 @@ export const en: Dict = {
     ],
     cta: 'Subscribe to the kids plan',
     review: 'The kids plan request is recorded and under review. The account activates once the transfer is confirmed.',
+    deleteWarning: 'If the account is not activated within 72 hours of sign-up, it is deleted permanently.',
     consent: 'The guardian consent recorded at sign-up is the one that counts, and the transfer is confirmed by hand.',
     terms: 'Terms',
     help: 'Contact us',

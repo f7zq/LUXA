@@ -3298,6 +3298,7 @@ export const pl = {
     "cta": "Zapisz się na plan dla dzieci",
     "title": "To konto nie jest jeszcze aktywne",
     "signout": "Wyloguj się",
-    "planName": "Dzieci planują"
+    "planName": "Dzieci planują",
+    "deleteWarning": "Jeśli konto nie zostanie aktywowane w ciągu 72 godzin od rejestracji, zostanie trwale usunięte."
   }
 };

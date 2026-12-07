@@ -3298,6 +3298,7 @@ export const fr = {
       "Le compte s'active une fois l'abonnement confirmé.",
       "L'abonnement est pris avec l'accord d'un tuteur."
     ],
-    "lead": "La date de naissance sur ce compte indique moins de 18 ans, le compte reste donc inactif jusqu'à ce que le forfait enfants soit souscrit et confirmé. Le reste du site reste fermé d'ici là."
+    "lead": "La date de naissance sur ce compte indique moins de 18 ans, le compte reste donc inactif jusqu'à ce que le forfait enfants soit souscrit et confirmé. Le reste du site reste fermé d'ici là.",
+    "deleteWarning": "Si le compte n'est pas activé dans les 72 heures suivant l'inscription, il est définitivement supprimé."
   }
 };

@@ -3298,6 +3298,7 @@ export const es = {
       "La suscripción se realiza con el consentimiento de un tutor."
     ],
     "review": "La solicitud del plan para niños queda registrada y bajo revisión. La cuenta se activa una vez confirmada la transferencia.",
-    "consent": "El consentimiento del tutor registrado al registrarse es el que cuenta y la transferencia se confirma manualmente."
+    "consent": "El consentimiento del tutor registrado al registrarse es el que cuenta y la transferencia se confirma manualmente.",
+    "deleteWarning": "Si la cuenta no se activa dentro de las 72 horas posteriores al registro, se elimina permanentemente."
   }
 };

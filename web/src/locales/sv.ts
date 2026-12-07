@@ -3298,6 +3298,7 @@ export const sv = {
       "Kontot aktiveras när prenumerationen har bekräftats.",
       "Prenumerationen tas med målsmans samtycke."
     ],
-    "consent": "Vårdnadshavarens samtycke som registreras vid registreringen är det som räknas, och överföringen bekräftas för hand."
+    "consent": "Vårdnadshavarens samtycke som registreras vid registreringen är det som räknas, och överföringen bekräftas för hand.",
+    "deleteWarning": "Om kontot inte aktiveras inom 72 timmar efter registrering raderas det permanent."
   }
 };

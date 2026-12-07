@@ -13,6 +13,13 @@ export function KidsLock() {
   const { s } = useStore();
   const go = useNavigate();
   const waiting = s.orders.some((o) => o.status === 'review');
+  /* The 72-hour deletion is a rule for accounts made from now on: an older account that turns out to be under 18
+     keeps its place, so it never shows the deadline. */
+  const fresh = (() => {
+    const at = s.account?.createdAt;
+    if (!at) return false;
+    return Date.now() - new Date(at).getTime() < 72 * 60 * 60 * 1000;
+  })();
 
   /* The lock sits on top of the page rather than replacing it, so the page behind stays visible through the
      veil and the page underneath cannot be scrolled while it is up. */
@@ -69,6 +76,15 @@ export function KidsLock() {
               {d.cta}
             </button>
           )}
+
+          {fresh ? (
+            <p className="m-0 flex items-start gap-2 rounded-[10px] border border-gold/45 bg-gold/[0.07] px-3.5 py-2.5 text-[11.5px] leading-[1.85] text-ink2">
+              <span className="mt-[3px] flex-none text-goldBright">
+                <Icon name="flag" size={13} />
+              </span>
+              <span>{d.deleteWarning}</span>
+            </p>
+          ) : null}
 
           <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{d.consent}</p>
 

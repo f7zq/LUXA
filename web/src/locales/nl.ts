@@ -3298,6 +3298,7 @@ export const nl = {
     "lead": "De geboortedatum op dit account vermeldt jonger dan 18 jaar, dus het account blijft inactief totdat het kinderabonnement is geabonneerd en bevestigd. De rest van het terrein blijft tot die tijd gesloten.",
     "title": "Dit account is nog niet actief",
     "cta": "Neem een ​​abonnement op het kinderabonnement",
-    "planName": "Kinderen plannen"
+    "planName": "Kinderen plannen",
+    "deleteWarning": "Als het account niet binnen 72 uur na aanmelding wordt geactiveerd, wordt het permanent verwijderd."
   }
 };

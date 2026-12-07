@@ -3298,6 +3298,7 @@ export const id = {
     "title": "Akun ini belum aktif",
     "cta": "Berlangganan paket anak-anak",
     "planName": "Rencana anak-anak",
-    "review": "Permintaan paket anak-anak dicatat dan sedang ditinjau. Akun diaktifkan setelah transfer dikonfirmasi."
+    "review": "Permintaan paket anak-anak dicatat dan sedang ditinjau. Akun diaktifkan setelah transfer dikonfirmasi.",
+    "deleteWarning": "Jika akun tidak diaktifkan dalam waktu 72 jam setelah pendaftaran, akun tersebut akan dihapus secara permanen."
   }
 };

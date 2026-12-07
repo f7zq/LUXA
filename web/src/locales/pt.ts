@@ -3298,6 +3298,7 @@ export const pt = {
     "planName": "Plano infantil",
     "lead": "A data de nascimento desta conta é menor de 18 anos, portanto a conta permanece inativa até que o plano infantil seja assinado e confirmado. O resto do site permanece fechado até então.",
     "cta": "Assine o plano infantil",
-    "title": "Esta conta ainda não está ativa"
+    "title": "Esta conta ainda não está ativa",
+    "deleteWarning": "Se a conta não for ativada dentro de 72 horas após a inscrição, ela será excluída permanentemente."
   }
 };

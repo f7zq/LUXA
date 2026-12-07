@@ -10,7 +10,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 const KEY = 'luxa.store.v1';
 
 export type VerificationStatus = 'unverified' | 'pending' | 'verified';
-export type Account = { contact: string; kind: 'email' | 'phone'; salt: string; hash: string; code: string; expiresAt: number; contactConfirmed: boolean; profileComplete: boolean; guardianConsentAt: string | null };
+export type Account = { contact: string; kind: 'email' | 'phone'; salt: string; hash: string; code: string; expiresAt: number; contactConfirmed: boolean; profileComplete: boolean; guardianConsentAt: string | null; createdAt: string | null };
 
 export type Plan = 'free' | 'plus';
 
@@ -393,7 +393,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const code = makeCode();
     const value = normalizeContact(contact, kind);
     patch((p) => ({ ...p, signedIn: false,
-      account: { contact: value, kind, ...credential, code, expiresAt: Date.now() + 600000, contactConfirmed: false, profileComplete: false, guardianConsentAt: extra.guardianConsent ? new Date().toISOString() : null },
+      account: { contact: value, kind, ...credential, code, expiresAt: Date.now() + 600000, contactConfirmed: false, profileComplete: false, guardianConsentAt: extra.guardianConsent ? new Date().toISOString() : null, createdAt: new Date().toISOString() },
       profile: { ...p.profile, username: extra.username, gender: extra.gender, firstName: extra.firstName, familyName: extra.familyName, name: `${extra.firstName} ${extra.familyName}`.trim(), birthDate: extra.birthDate, country: extra.country, governorate: extra.governorate, [kind === 'email' ? 'email' : 'phone']: value },
     }));
   }, [s.account, patch]);

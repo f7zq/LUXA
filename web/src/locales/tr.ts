@@ -3298,6 +3298,7 @@ export const tr = {
       "Hesap, abonelik onaylandıktan sonra etkinleştirilir.",
       "Abonelik vasinin izniyle alınır."
     ],
-    "lead": "Bu hesaptaki doğum tarihi 18'in altında olduğu için çocuk planına abone olunup onaylanana kadar hesap pasif kalır. Sitenin geri kalanı o zamana kadar kapalı kalacak."
+    "lead": "Bu hesaptaki doğum tarihi 18'in altında olduğu için çocuk planına abone olunup onaylanana kadar hesap pasif kalır. Sitenin geri kalanı o zamana kadar kapalı kalacak.",
+    "deleteWarning": "Hesap, kaydolduktan sonraki 72 saat içinde etkinleştirilmezse kalıcı olarak silinir."
   }
 };
