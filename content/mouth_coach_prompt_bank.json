@@ -1,0 +1,917 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "accent": "en-US-General-American",
+  "editorial_review_required": true,
+  "phoneme_count": 41,
+  "warning": "All prompts are original draft teaching text. They are not approved, do not imply audio exists, and must be checked for phoneme placement, dialect variation, CEFR level, naturalness, and answerability before approval.",
+  "records": [
+    {
+      "ipa": "p",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "example_words": [
+        "pen",
+        "happy",
+        "map"
+      ],
+      "phrases": [
+        {
+          "id": "mc-01-phrase-01",
+          "text": "a pink pen",
+          "target_word": "pen"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-01-sentence-01",
+          "text": "Please put the pen on the desk.",
+          "target_word": "pen"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "b",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-02-phrase-01",
+          "text": "a blue book",
+          "target_word": "book"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-02-sentence-01",
+          "text": "Ben brought a big book.",
+          "target_word": "book"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "t",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-03-phrase-01",
+          "text": "ten tiny turtles",
+          "target_word": "ten"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-03-sentence-01",
+          "text": "Tom takes the train at ten.",
+          "target_word": "ten"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "d",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-04-phrase-01",
+          "text": "a dark door",
+          "target_word": "day"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-04-sentence-01",
+          "text": "Dana doesn't need a ride.",
+          "target_word": "day"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "k",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-05-phrase-01",
+          "text": "a clean kitchen",
+          "target_word": "key"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-05-sentence-01",
+          "text": "Kim keeps the key in her pocket.",
+          "target_word": "key"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "g",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-06-phrase-01",
+          "text": "a green garden",
+          "target_word": "go"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-06-sentence-01",
+          "text": "Greg gave the dog a game.",
+          "target_word": "go"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "tʃ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-07-phrase-01",
+          "text": "a cheap chair",
+          "target_word": "chair"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-07-sentence-01",
+          "text": "Charlie chose a chocolate chip.",
+          "target_word": "chair"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "dʒ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-08-phrase-01",
+          "text": "a giant orange",
+          "target_word": "job"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-08-sentence-01",
+          "text": "Jill enjoys the jazz show.",
+          "target_word": "job"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "f",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-09-phrase-01",
+          "text": "fresh fish",
+          "target_word": "fine"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-09-sentence-01",
+          "text": "Frank found four fresh flowers.",
+          "target_word": "fine"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "v",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-10-phrase-01",
+          "text": "very vivid colors",
+          "target_word": "very"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-10-sentence-01",
+          "text": "Victor visited his cousin.",
+          "target_word": "very"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "θ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-11-phrase-01",
+          "text": "three thin threads",
+          "target_word": "think"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-11-sentence-01",
+          "text": "Think about three things.",
+          "target_word": "think"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ð",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-12-phrase-01",
+          "text": "those other things",
+          "target_word": "this"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-12-sentence-01",
+          "text": "They put their clothes there.",
+          "target_word": "this"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "s",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-13-phrase-01",
+          "text": "six small socks",
+          "target_word": "see"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-13-sentence-01",
+          "text": "Sam sees the stars.",
+          "target_word": "see"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "z",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-14-phrase-01",
+          "text": "a noisy zoo",
+          "target_word": "zoo"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-14-sentence-01",
+          "text": "Zoe's cousin loves music.",
+          "target_word": "zoo"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ʃ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-15-phrase-01",
+          "text": "shiny shoes",
+          "target_word": "she"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-15-sentence-01",
+          "text": "She washed the dishes.",
+          "target_word": "she"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ʒ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-16-phrase-01",
+          "text": "the usual measure",
+          "target_word": "usual"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-16-sentence-01",
+          "text": "The television shows a treasure.",
+          "target_word": "usual"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "h",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-17-phrase-01",
+          "text": "a happy horse",
+          "target_word": "hat"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-17-sentence-01",
+          "text": "Harry has a huge hat.",
+          "target_word": "hat"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "m",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-18-phrase-01",
+          "text": "my mom's music",
+          "target_word": "man"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-18-sentence-01",
+          "text": "Mia made muffins on Monday.",
+          "target_word": "man"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "n",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-19-phrase-01",
+          "text": "nine new notebooks",
+          "target_word": "no"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-19-sentence-01",
+          "text": "Nina needs a new notebook.",
+          "target_word": "no"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ŋ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-20-phrase-01",
+          "text": "a long song",
+          "target_word": "sing"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-20-sentence-01",
+          "text": "The singer is singing a long song.",
+          "target_word": "sing"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "l",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-21-phrase-01",
+          "text": "a little yellow lamp",
+          "target_word": "light"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-21-sentence-01",
+          "text": "Lily likes lemon lollipops.",
+          "target_word": "light"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɹ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-22-phrase-01",
+          "text": "a red rose",
+          "target_word": "red"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-22-sentence-01",
+          "text": "Rita reads a story every morning.",
+          "target_word": "red"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "j",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-23-phrase-01",
+          "text": "yellow yogurt",
+          "target_word": "yes"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-23-sentence-01",
+          "text": "Yesterday you used your yellow umbrella.",
+          "target_word": "yes"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "w",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-24-phrase-01",
+          "text": "a white window",
+          "target_word": "we"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-24-sentence-01",
+          "text": "We will wait by the window.",
+          "target_word": "we"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "i",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-25-phrase-01",
+          "text": "a green leaf",
+          "target_word": "see"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-25-sentence-01",
+          "text": "Please leave these keys near me.",
+          "target_word": "see"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɪ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-26-phrase-01",
+          "text": "a big fish",
+          "target_word": "ship"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-26-sentence-01",
+          "text": "The little kitten is sitting in the kitchen.",
+          "target_word": "ship"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɛ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-27-phrase-01",
+          "text": "a red dress",
+          "target_word": "bed"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-27-sentence-01",
+          "text": "Ben left his red pen on the desk.",
+          "target_word": "bed"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "æ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-28-phrase-01",
+          "text": "a black cat",
+          "target_word": "cat"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-28-sentence-01",
+          "text": "The cat sat on a black bag.",
+          "target_word": "cat"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɑ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-29-phrase-01",
+          "text": "a hot pot",
+          "target_word": "hot"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-29-sentence-01",
+          "text": "Tom got a job at the shop.",
+          "target_word": "hot"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɔ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-30-phrase-01",
+          "text": "a small ball",
+          "target_word": "thought"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-30-sentence-01",
+          "text": "Paul saw a tall dog.",
+          "target_word": "thought"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ʊ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-31-phrase-01",
+          "text": "a good book",
+          "target_word": "book"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-31-sentence-01",
+          "text": "Put the good book by the footstool.",
+          "target_word": "book"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "u",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-32-phrase-01",
+          "text": "a blue moon",
+          "target_word": "food"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-32-sentence-01",
+          "text": "Lucy moved the blue shoes.",
+          "target_word": "food"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ʌ",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-33-phrase-01",
+          "text": "a sunny Sunday",
+          "target_word": "cup"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-33-sentence-01",
+          "text": "The bus was stuck in the mud.",
+          "target_word": "cup"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ə",
+      "level": "A1",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-34-phrase-01",
+          "text": "about a banana",
+          "target_word": "about"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-34-sentence-01",
+          "text": "A woman can support another person.",
+          "target_word": "about"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɝ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-35-phrase-01",
+          "text": "a purple bird",
+          "target_word": "bird"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-35-sentence-01",
+          "text": "The early bird turned toward the first tree.",
+          "target_word": "bird"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɚ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-36-phrase-01",
+          "text": "a better teacher",
+          "target_word": "teacher"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-36-sentence-01",
+          "text": "Her brother is a teacher.",
+          "target_word": "teacher"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "eɪ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-37-phrase-01",
+          "text": "a late train",
+          "target_word": "day"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-37-sentence-01",
+          "text": "They came to the game on Tuesday.",
+          "target_word": "day"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "aɪ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-38-phrase-01",
+          "text": "a bright light",
+          "target_word": "my"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-38-sentence-01",
+          "text": "I might ride my bike tonight.",
+          "target_word": "my"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "ɔɪ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-39-phrase-01",
+          "text": "a noisy toy",
+          "target_word": "boy"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-39-sentence-01",
+          "text": "The boy enjoyed the choice of toys.",
+          "target_word": "boy"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "aʊ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-40-phrase-01",
+          "text": "a brown house",
+          "target_word": "now"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-40-sentence-01",
+          "text": "The mouse found a loud sound outside.",
+          "target_word": "now"
+        }
+      ],
+      "connected_speech": []
+    },
+    {
+      "ipa": "oʊ",
+      "level": "A2",
+      "status": "draft",
+      "reviewed_by": null,
+      "license_status": "pending-review",
+      "phrases": [
+        {
+          "id": "mc-41-phrase-01",
+          "text": "a yellow boat",
+          "target_word": "go"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "mc-41-sentence-01",
+          "text": "Joe rode home on the road.",
+          "target_word": "go"
+        }
+      ],
+      "connected_speech": []
+    }
+  ]
+}

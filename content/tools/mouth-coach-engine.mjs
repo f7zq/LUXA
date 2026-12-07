@@ -29,6 +29,44 @@ export function validateMouthCoachInventory(inventory){
   if(!Array.isArray(stages)||STAGES.some(x=>!stages.includes(x)))findings.push({code:"TRAINING_STAGE_COVERAGE_INCOMPLETE"});
   return {valid:findings.length===0,summary:{phoneme_count:records.length,consonant_count:inventory.consonants.length,vowel_count:inventory.vowels.length,minimal_pair_count:pairs.length,required_stage_count:STAGES.length,finding_count:findings.length},findings};
 }
+function promptReady(entry){
+  return !!entry&&typeof entry==="object"&&entry.status==="approved"&&typeof entry.reviewed_by==="string"&&entry.reviewed_by.trim().length>0&&entry.license_status==="cleared"&&Array.isArray(entry.prompts)&&entry.prompts.length>0;
+}
+export function toMouthCoachAssets(promptBank){
+  if(!promptBank||typeof promptBank!=="object"||!Array.isArray(promptBank.records))throw new TypeError("promptBank.records must be an array");
+  const output={phrases:{},sentences:{},connected_speech:{}};
+  for(const record of promptBank.records){
+    if(record.status!=="approved"||!record.reviewed_by||record.license_status!=="cleared")continue;
+    if(Array.isArray(record.phrases)&&record.phrases.length)output.phrases[record.ipa]={status:record.status,reviewed_by:record.reviewed_by,license_status:record.license_status,prompts:record.phrases};
+    if(Array.isArray(record.sentences)&&record.sentences.length)output.sentences[record.ipa]={status:record.status,reviewed_by:record.reviewed_by,license_status:record.license_status,prompts:record.sentences};
+    if(Array.isArray(record.connected_speech)&&record.connected_speech.length)output.connected_speech[record.ipa]={status:record.status,reviewed_by:record.reviewed_by,license_status:record.license_status,prompts:record.connected_speech};
+  }
+  return output;
+}
+export function validateMouthCoachPromptBank({inventory,promptBank}){
+  const validPhonemes=new Set(getInventoryRecords(inventory).map(x=>x.ipa));
+  if(!promptBank||!Array.isArray(promptBank.records))throw new TypeError("promptBank.records must be an array");
+  const seen=new Set(),findings=[];
+  for(const record of promptBank.records){
+    if(!validPhonemes.has(record.ipa))findings.push({code:"PROMPT_UNKNOWN_PHONEME",ipa:record.ipa??null});
+    if(seen.has(record.ipa))findings.push({code:"PROMPT_DUPLICATE_PHONEME",ipa:record.ipa});
+    seen.add(record.ipa);
+    if(!Array.isArray(record.phrases)||record.phrases.length===0)findings.push({code:"PHRASE_PROMPT_MISSING",ipa:record.ipa});
+    if(!Array.isArray(record.sentences)||record.sentences.length===0)findings.push({code:"SENTENCE_PROMPT_MISSING",ipa:record.ipa});
+    for(const [kind,items] of [["phrases",record.phrases??[]],["sentences",record.sentences??[]],["connected_speech",record.connected_speech??[]]]){
+      for(const item of items){
+        if(!item.id||!item.text||!item.target_word)findings.push({code:"PROMPT_REQUIRED_FIELD_MISSING",ipa:record.ipa,kind});
+        if(item.target_word&&!record.example_words?.includes(item.target_word))findings.push({code:"PROMPT_TARGET_WORD_NOT_IN_INVENTORY",ipa:record.ipa,target_word:item.target_word});
+        const key=kind+":"+item.id;
+        if(seen.has(key))findings.push({code:"PROMPT_ID_DUPLICATE",id:item.id});
+        seen.add(key);
+        if(record.status==="approved"&&(!record.reviewed_by||record.license_status!=="cleared"))findings.push({code:"PROMPT_APPROVAL_METADATA_MISSING",ipa:record.ipa,kind});
+      }
+    }
+  }
+  for(const ipa of validPhonemes)if(!seen.has(ipa))findings.push({code:"PROMPT_PHONEME_RECORD_MISSING",ipa});
+  return {valid:findings.length===0,summary:{phoneme_records:promptBank.records.length,prompt_count:promptBank.records.reduce((n,r)=>n+(r.phrases?.length??0)+(r.sentences?.length??0)+(r.connected_speech?.length??0),0),finding_count:findings.length},findings};
+}
 function stageAvailability(stage,record,pairs,assets){
   const audio=assets.audio?.[record.ipa],slow=assets.slow_audio?.[record.ipa],diagram=assets.diagrams?.[record.ipa];
   const pair=pairs.find(x=>x.phoneme_a===record.ipa||x.phoneme_b===record.ipa);
@@ -38,9 +76,9 @@ function stageAvailability(stage,record,pairs,assets){
     isolate:{ready:assetReady(audio)&&assetReady(slow),requires:["approved-audio","approved-slow-audio"],reason:"Normal and slow reference recordings are required."},
     discriminate:{ready:!!pair&&assetReady(assets.minimal_pairs?.[pair.a+"|"+pair.b]),requires:["curated-minimal-pair","approved-pair-audio"],reason:pair?"The pair exists, but approved pair audio is not attached.":"No curated minimal pair is available for this sound."},
     word:{ready:Array.isArray(record.example_words)&&record.example_words.length>=2,requires:["reviewed-example-words"],reason:"Reviewed example words are available."},
-    phrase:{ready:Array.isArray(assets.phrases?.[record.ipa])&&assets.phrases[record.ipa].length>0,requires:["reviewed-phrase-prompts"],reason:"Reviewed phrase prompts are not attached."},
-    sentence:{ready:Array.isArray(assets.sentences?.[record.ipa])&&assets.sentences[record.ipa].length>0,requires:["reviewed-sentence-prompts"],reason:"Reviewed sentence prompts are not attached."},
-    connected_speech:{ready:Array.isArray(assets.connected_speech?.[record.ipa])&&assets.connected_speech[record.ipa].length>0,requires:["reviewed-connected-speech-prompts"],reason:"A sound-specific connected-speech prompt is not attached."},
+    phrase:{ready:promptReady(assets.phrases?.[record.ipa]),requires:["reviewed-phrase-prompts"],reason:"Reviewed phrase prompts are not attached."},
+    sentence:{ready:promptReady(assets.sentences?.[record.ipa]),requires:["reviewed-sentence-prompts"],reason:"Reviewed sentence prompts are not attached."},
+    connected_speech:{ready:promptReady(assets.connected_speech?.[record.ipa]),requires:["reviewed-connected-speech-prompts"],reason:"A sound-specific connected-speech prompt is not attached."},
     self_check:{ready:true,requires:["learner-reflection"],reason:"A self-reflection checklist can be completed without recording audio."},
     transfer:{ready:true,requires:["new-context-practice"],reason:"The learner can attempt the sound in a new word or context; this is not an objective pronunciation score."}
   };
@@ -68,9 +106,9 @@ export function buildMouthCoachSession({inventory,phoneme,learner_level="A1",ass
     if(stage==="observe")content={tongue:record.tongue,lips:record.lips??record.lips_and_jaw,jaw:record.jaw??null,airflow:record.airflow??null,voicing:typeof record.voiced==="boolean"?(record.voiced?"voiced":"voiceless"):null,training_note:record.training_note??null};
     if(stage==="discriminate")content={minimal_pairs:pairs};
     if(stage==="word")content={example_words:record.example_words};
-    if(stage==="phrase")content={prompts:assets.phrases?.[phoneme]??[]};
-    if(stage==="sentence")content={prompts:assets.sentences?.[phoneme]??[]};
-    if(stage==="connected_speech")content={prompts:assets.connected_speech?.[phoneme]??[]};
+    if(stage==="phrase")content={prompts:assets.phrases?.[phoneme]?.prompts??[]};
+    if(stage==="sentence")content={prompts:assets.sentences?.[phoneme]?.prompts??[]};
+    if(stage==="connected_speech")content={prompts:assets.connected_speech?.[phoneme]?.prompts??[]};
     if(stage==="self_check")content={questions:["Could I hear the target sound clearly?","Did I attempt it slowly before using normal speed?","Could I tell it apart from the contrast sound, when a pair was available?","Which word still feels difficult?"]};
     if(stage==="transfer")content={instruction:"Choose a new, familiar word containing the target sound and try it in a new sentence. Ask for human feedback if unsure."};
     return {step_id:session_id+"-"+String(index+1).padStart(2,"0"),order:index+1,stage,...gate,content};

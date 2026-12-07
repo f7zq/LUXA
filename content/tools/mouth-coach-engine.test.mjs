@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildMouthCoachSession, evaluateMouthCoachReflection, validateMouthCoachInventory } from "./mouth-coach-engine.mjs";
+import { buildMouthCoachSession, evaluateMouthCoachReflection, toMouthCoachAssets, validateMouthCoachInventory, validateMouthCoachPromptBank } from "./mouth-coach-engine.mjs";
 const inventory=JSON.parse(await readFile(new URL("../mouth_coach_phonemes.json",import.meta.url),"utf8"));
 const audio=(id)=>({asset_id:id,status:"approved",reviewed_by:"phonetics-reviewer",license_status:"cleared"});
 test("validates the complete 24-consonant and 17-vowel inventory",()=>{const r=validateMouthCoachInventory(inventory);assert.equal(r.valid,true);assert.equal(r.summary.phoneme_count,41);assert.equal(r.summary.minimal_pair_count,9);});
@@ -19,4 +19,11 @@ test("self reflection is not objective pronunciation scoring or mastery",()=>{co
 test("requires every reflection answer to be boolean",()=>{assert.throws(()=>evaluateMouthCoachReflection({session_id:"s1",phoneme:"p",reflection:{heard_target:true}}),/must be boolean/);});
 test("does not award mastery even for a perfect reflection",()=>{const r=evaluateMouthCoachReflection({session_id:"s1",phoneme:"p",reflection:{heard_target:true,attempted_slowly:true,attempted_normal_speed:true,noticed_contrast:true,used_in_new_context:true}});assert.equal(r.score.percent,100);assert.equal(r.authority.mastery_awarded,false);});
 test("session remains a draft and never claims complete while evidence is missing",()=>{const r=buildMouthCoachSession({inventory,phoneme:"ɪ",learner_level:"A1"});assert.equal(r.status,"draft");assert.equal(r.summary.can_claim_complete,false);assert.equal(r.authority.speech_recognition_performed,false);});
+
+test("validates the draft prompt bank for every phoneme",async()=>{const bank=JSON.parse(await readFile(new URL("../mouth_coach_prompt_bank.json",import.meta.url),"utf8"));const r=validateMouthCoachPromptBank({inventory,promptBank:bank});assert.equal(r.valid,true);assert.equal(r.summary.phoneme_records,41);assert.equal(r.summary.prompt_count,82);});
+test("draft phrase and sentence prompts never unlock learner steps",async()=>{const bank=JSON.parse(await readFile(new URL("../mouth_coach_prompt_bank.json",import.meta.url),"utf8"));const assets=toMouthCoachAssets(bank);const r=buildMouthCoachSession({inventory,phoneme:"p",learner_level:"A1",assets});assert.equal(r.steps[5].status,"blocked_missing_evidence");assert.equal(r.steps[6].status,"blocked_missing_evidence");assert.deepEqual(r.steps[5].content.prompts,[]);});
+test("only reviewed and rights-cleared prompt records are exported",()=>{const bank={records:[{ipa:"p",status:"approved",reviewed_by:"reviewer",license_status:"cleared",phrases:[{id:"p-phrase-1",text:"a pink pen",target_word:"pen"}],sentences:[{id:"p-sentence-1",text:"Please put the pen here.",target_word:"pen"}]}]};const assets=toMouthCoachAssets(bank);assert.equal(assets.phrases.p.prompts.length,1);assert.equal(assets.sentences.p.prompts.length,1);});
+test("approved prompt without reviewer or rights clearance remains excluded",()=>{const bank={records:[{ipa:"p",status:"approved",reviewed_by:"",license_status:"pending",phrases:[{id:"x",text:"a pink pen",target_word:"pen"}]}]};assert.deepEqual(toMouthCoachAssets(bank).phrases,{});});
+test("rejects prompt target words outside the phoneme example inventory",()=>{const bank={records:[{ipa:"p",status:"draft",example_words:["pen"],phrases:[{id:"x",text:"a blue book",target_word:"book"}],sentences:[{id:"y",text:"Please put the pen here.",target_word:"pen"}]}]};const r=validateMouthCoachPromptBank({inventory,promptBank:bank});assert.equal(r.findings.some(x=>x.code==="PROMPT_TARGET_WORD_NOT_IN_INVENTORY"),true);});
+
 test("requires valid inventory before session planning",()=>{assert.throws(()=>buildMouthCoachSession({inventory:{},phoneme:"p"}),/inventory must include/);});
