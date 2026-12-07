@@ -13,6 +13,8 @@
 5. Separated transport segment completion from logical pack completion and learner mastery.
 6. Added explicit legacy-consumer compatibility gating and fail-closed reason codes.
 7. Added 19 golden reference vectors, including the largest observed 62-child pack, duplicate/missing references, count mismatch, order preservation, checksum acknowledgement, and idempotent retries.
+8. Added an offline Node.js manifest builder and 10 unit-test cases. The tool reads the 90-day packs, canonical learning content, and 23 additional story records; it writes only to an explicitly requested output path and refuses to overwrite source inputs.
+9. Preserved vocabulary checkpoint boundaries and embedded B2 project metadata in the generated manifest.
 
 ## Design constraints retained
 
@@ -35,4 +37,4 @@
 
 ## Next work
 
-Build a deterministic, offline content-package validator that consumes pinned JSON snapshots and emits manifests plus structured findings without changing source files. Before that implementation, validate its schema against all 90 existing packs and classify any atomic-group boundaries that require curriculum review.
+Run the offline validator and its unit tests against the pinned repository snapshot, review all emitted findings, and verify checkpoint/project handling. Do not treat a generated manifest as import or publication approval.
