@@ -432,7 +432,7 @@ export const legal = {
 
 export const rooms = {
   title: 'غرف الصوت',
-  sub: 'غرف محادثة صوتية: ناس بتتكلم، والباقي بيسمع وبيشارك في الشات.',
+  sub: 'غرف محادثة صوتية: يتحدث بعض الأعضاء ويستمع الآخرون ويشاركون في الدردشة.',
   live: 'مباشر الآن',
   scheduled: 'مجدول',
   speakers: 'متحدثون',
@@ -477,7 +477,7 @@ export const room = {
   back: 'كل الغرف',
   speakersTitle: 'المتحدثون',
   listenersTitle: 'المستمعون',
-  chatTitle: 'الشات',
+  chatTitle: 'الدردشة',
   chatEmpty: 'لا توجد رسائل بعد. ⟦ابدأ|ابدئي⟧ النقاش.',
   sendPlaceholder: 'اكتب رسالة',
   send: 'ابعت',
@@ -2513,7 +2513,7 @@ export const story = {
   readInEnglish: '⟦اقرأ|اقرئي⟧ بالانجليزي',
   share: '⟦شارك|شاركي⟧ القصة',
   save: '⟦احفظ|احفظي⟧ PDF',
-  finish: 'خلصت القراءة',
+  finish: 'أنهيت القراءة',
   finishedToast: 'تم، القصة بقت مقروءة',
   listen: '⟦اسمع|اسمعي⟧ القصة',
   copied: 'تم نسخ رابط القصة',

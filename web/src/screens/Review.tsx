@@ -11,8 +11,8 @@ import { NextSteps } from '../ui/ScreenLinks';
 
 const CARDS = [
   { word: 'harvest', phonetic: '/ˈhɑː.vɪst/', ar: 'يحصد · يجمع المحصول من الأرض', en: 'to gather a crop from the ground' },
-  { word: 'bargain', phonetic: '/ˈbɑː.ɡɪn/', ar: 'صفقة رخيصة · حاجة بسعر أقل من قيمتها', en: 'something bought for less than it is worth' },
-  { word: 'fluent', phonetic: '/ˈfluː.ənt/', ar: 'بيتكلم بطلاقة', en: 'able to speak easily and smoothly' },
+  { word: 'bargain', phonetic: '/ˈbɑː.ɡɪn/', ar: 'صفقة رخيصة · شيء بسعر أقل من قيمته', en: 'something bought for less than it is worth' },
+  { word: 'fluent', phonetic: '/ˈfluː.ənt/', ar: 'يتحدث بطلاقة', en: 'able to speak easily and smoothly' },
 ];
 
 export function Review() {
