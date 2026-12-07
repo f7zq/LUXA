@@ -82,6 +82,8 @@ export type State = {
   /** How far into each library piece the reader got, and when they were last in it. */
   reading: Record<string, { pct: number; at: string }>;
   stories: Story[];
+  /** Story rings the reader has opened, by ring key, so seen and unseen stay apart after a reload. */
+  storySeen?: string[];
   feedback: Record<string, { good: Feedback[]; fix: Feedback[] }>;
   claps: Record<string, boolean>;
   /** The display mode the account keeps; `auto` follows the device. */
@@ -137,6 +139,7 @@ const EMPTY: State = {
   recentSearches: [],
   reading: {},
   stories: [],
+  storySeen: [],
   feedback: {},
   claps: {},
   themeChoice: 'auto',
@@ -205,6 +208,8 @@ export type Store = {
   touch: () => void;
   /** Records points; false when a daily limit stopped the activity, so the screen can leave it unplayed. */
   addPoints: (n: number, label?: PointEntry['label']) => boolean;
+  /** Marks a story ring as opened. */
+  markStorySeen: (key: string) => void;
   /** Counts a library piece against the day's limit; false when the plan has no room left today. */
   openLibraryItem: (id: string) => boolean;
   /** Sends an object to the panel's moderation queue. */
@@ -383,9 +388,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return true;
     };
 
+    const markStorySeen = (key: string) =>
+      patch((p) => ({ ...p, storySeen: [key, ...(p.storySeen ?? []).filter((k) => k !== key)].slice(0, 200) }));
+
     return {
       touch,
       openLibraryItem,
+      markStorySeen,
       addPoints,
       report: (kind, target, name) =>
         patch((p) => ({

@@ -32,7 +32,10 @@ const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
   const { t } = useI18n();
-  const total = mine ? 1 : t.home.stories.length;
+  const { s: store } = useStore();
+  /* «قصتك» steps through the stories the reader has posted, so the bars count his own and not one fixed frame. */
+  const own = store.stories ?? [];
+  const total = mine ? Math.max(1, own.length) : t.home.stories.length;
   const [i, setI] = useState(mine ? 0 : index);
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -42,10 +45,12 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
   const [draft, setDraft] = useState('');
   const [note, setNote] = useState('');
   const [reacted, setReacted] = useState('');
-  const story = t.home.stories[i];
+  const story = t.home.stories[i % t.home.stories.length];
   const name = mine ? t.home.storyMine : story.name;
   const when = mine ? t.home.storyNow : story.time;
-  const caption = mine ? t.home.storyMine : story.topic;
+  /* On his own story the line at the foot is what he wrote, so stepping through his stories shows each one. */
+  const ownStory = mine ? own[i] : undefined;
+  const caption = mine ? ownStory?.body ?? t.home.storyMine : story.topic;
 
   useEffect(() => {
     if (!note) return;
@@ -257,7 +262,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               <span className="text-[10.5px] text-[#f7f2e7]/75">{when}</span>
             </span>
           </span>
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-base2 font-semibold text-[#f7f2e7]">{caption}</span>
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-3 p-4 text-base2 font-semibold text-[#f7f2e7] [overflow-wrap:anywhere]">{caption}</span>
           {paused ? (
             <span className="pointer-events-none absolute inset-0 grid place-items-center">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-black/45 text-[#f7f2e7] backdrop-blur-sm">
@@ -361,21 +366,12 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
 
 function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void }) {
   const { t } = useI18n();
+  const { s, markStorySeen } = useStore();
+  const seen = s.storySeen ?? [];
   return (
     <div className="flex gap-2.5 overflow-x-auto pb-0.5 [scrollbar-width:none] lg:gap-3 [&::-webkit-scrollbar]:hidden">
-      {t.home.stories.map((s, i) => (
-        <button
-          key={s.label}
-          type="button"
-          onClick={() => onOpen(i, false)}
-          className="relative flex h-[118px] w-[78px] flex-none items-end justify-center overflow-hidden rounded-md border border-lineWarm bg-story p-2 lg:h-[138px] lg:w-[92px]"
-        >
-          <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          <span className="absolute inset-0 bg-storyFoot" />
-          {s.flag ? <span className="absolute start-2 top-2 rounded-full bg-bg/60 px-1.5 py-px text-[8.5px] text-ink2">{s.flag}</span> : null}
-          <span className="relative text-center text-[10.5px] leading-[1.35] text-ink">{s.label}</span>
-        </button>
-      ))}
+      {/* «قصتك» is the first thing in the row, so in Arabic it sits at the right-hand head of it whatever the
+          number of stories beside it. */}
       <button
         type="button"
         onClick={() => onOpen(0, true)}
@@ -386,6 +382,31 @@ function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void })
         </span>
         <span className="text-[10.5px] text-ink2">{t.home.storyMine}</span>
       </button>
+      {t.home.stories.map((s2, i) => {
+        const key = 'm' + i;
+        const wasSeen = seen.includes(key);
+        return (
+          <button
+            key={s2.label}
+            type="button"
+            onClick={() => {
+              markStorySeen(key);
+              onOpen(i, false);
+            }}
+            className={
+              'relative flex h-[118px] w-[78px] flex-none items-end justify-center overflow-hidden rounded-md border bg-story p-2 lg:h-[138px] lg:w-[92px] ' +
+              (wasSeen ? 'border-lineWarm/60 opacity-80' : 'border-gold/60')
+            }
+          >
+            <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <span className="absolute inset-0 bg-storyFoot" />
+            {s2.flag ? <span className="absolute start-2 top-2 rounded-full bg-bg/60 px-1.5 py-px text-[8.5px] text-ink2">{s2.flag}</span> : null}
+            <span className="relative line-clamp-2 w-full text-center text-[10.5px] leading-[1.35] text-ink [overflow-wrap:anywhere]">
+              {s2.label}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }
