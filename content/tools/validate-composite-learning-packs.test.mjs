@@ -85,3 +85,25 @@ test("retains an oversized atomic group in an explicitly invalid manifest", () =
   assert.deepEqual(result.segments.flatMap((segment) => segment.child_ids), ids);
   assert.ok(result.validation.findings.some((f) => f.code === "ATOMIC_GROUP_EXCEEDS_LIMIT"));
 });
+
+test("validates inline B2 projects without treating them as canonical lesson IDs", () => {
+  const input = {
+    ...pack(["a", "b"]),
+    b2_project: {
+      id: "B2-PROJECT-01",
+      title: "Portfolio presentation",
+      output: "A short recorded presentation",
+      skill: "speaking",
+    },
+  };
+  const result = buildPackManifest(input, known, source);
+  assert.equal(result.validation.valid, true);
+  assert.deepEqual(result.inline_projects, [input.b2_project]);
+  assert.ok(result.ordered_child_ids.includes("B2-PROJECT-01"));
+});
+
+test("rejects incomplete inline B2 project contracts", () => {
+  const input = { ...pack(["a"]), b2_project: { id: "B2-PROJECT-02", title: "Project" } };
+  const result = buildPackManifest(input, known, source);
+  assert.ok(result.validation.findings.some((f) => f.code === "B2_PROJECT_REQUIRED_FIELD_MISSING" && f.field === "output"));
+});
