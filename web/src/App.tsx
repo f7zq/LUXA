@@ -187,6 +187,38 @@ const BUILT: Record<string, ComponentType> = {
   '/messages/emoji': () => <Thread mode="emoji" />,
 };
 
+/* A cold visit to an admin address used to paint the member frame first and then replace it with the panel, which
+   moved what was already on screen: the two bands do not share a shell. The chunk for the address is fetched
+   before the first render instead, so the member frame is never shown for a band that looks nothing like it. */
+const ADMIN_CHUNKS: [string, () => Promise<unknown>][] = [
+  ['/admin/users/', () => import('./admin/AdminUser')],
+  ['/admin/users', () => import('./admin/AdminUsers')],
+  ['/admin/content', () => import('./admin/AdminContent')],
+  ['/admin/billing', () => import('./admin/AdminBilling')],
+  ['/admin/community', () => import('./admin/AdminCommunity')],
+  ['/admin/messages', () => import('./admin/AdminMessages')],
+  ['/admin/support', () => import('./admin/AdminSupport')],
+  ['/admin/settings', () => import('./admin/AdminSettings')],
+  ['/admin/reports', () => import('./admin/AdminReports')],
+  ['/admin/hub', () => import('./admin/AdminHome')],
+  ['/admin', () => import('./admin/AdminHome')],
+];
+
+/* Addresses that only forward. The move happens before the first render, so a bookmarked address lands on its
+   screen in one step instead of drawing a frame and then replacing it. */
+export const ROUTE_REDIRECTS: Record<string, string> = {
+  '/admin/hub': '/admin',
+  '/admin/hub/reports': '/admin/reports',
+  '/profile/settings': '/settings',
+};
+
+export const resolveRoute = (path: string) => ROUTE_REDIRECTS[path] ?? path;
+
+export function preloadRoute(path: string): Promise<unknown> {
+  const hit = ADMIN_CHUNKS.find(([prefix]) => path === prefix || path.startsWith(prefix + '/') || path.startsWith(prefix));
+  return hit ? hit[1]() : Promise.resolve();
+}
+
 function Pending({ route }: { route: string }) {
   const { t } = useI18n();
   const shots = MOCKUPS.filter((m) => m.route === route);

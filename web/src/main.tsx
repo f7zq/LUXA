@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import './styles/index.css';
 
-import { App } from './App';
+import { App, preloadRoute, resolveRoute } from './App';
 import { I18nProvider } from './i18n';
 import { ThemeProvider } from './theme';
 import { StoreProvider } from './store';
@@ -35,7 +35,9 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('touchstart', onPointer, { capture: true, passive: true });
 }
 
-createRoot(document.getElementById('root')!).render(
+/* The boot shell stays up until the screen the address asks for is in hand, so the app draws once, complete. */
+const draw = () =>
+  createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>
       <ThemeProvider>
@@ -49,4 +51,11 @@ createRoot(document.getElementById('root')!).render(
       </ThemeProvider>
     </StoreProvider>
   </StrictMode>,
-);
+  );
+
+const target = resolveRoute(window.location.pathname);
+if (target !== window.location.pathname) {
+  window.history.replaceState(null, '', target + window.location.search + window.location.hash);
+}
+
+void Promise.race([preloadRoute(target), new Promise((r) => setTimeout(r, 1200))]).finally(draw);
