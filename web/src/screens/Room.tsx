@@ -62,27 +62,27 @@ export function Room() {
         </div>
 
         <div className="grid min-h-0 flex-1 gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
-          <div className="flex min-h-0 flex-col gap-2.5">
-            <section className="card p-3">
+          <div className="flex min-h-0 flex-col gap-2.5 lg:h-full">
+            <section className="card p-3 lg:flex lg:min-h-0 lg:flex-[1.15] lg:flex-col">
               <h2 className="m-0 text-[11px] font-bold text-ink">{r.speakersTitle}</h2>
-              <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">
+              <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-3 lg:content-center lg:gap-2.5">
                 {room.speakers.map((key) => (
                   <li
                     key={key}
-                    className="flex items-center gap-2 rounded-[10px] border border-gold/35 bg-gold/[0.06] px-2.5 py-1.5"
+                    className="flex items-center gap-2 rounded-[10px] border border-gold/35 bg-gold/[0.06] px-2.5 py-1.5 lg:flex-col lg:justify-center lg:gap-2 lg:px-3 lg:py-6"
                   >
-                    <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/40 text-[10px] font-bold text-goldBright">
+                    <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/40 text-[10px] font-bold text-goldBright lg:h-14 lg:w-14 lg:text-[15px]">
                       {initials(key)}
                     </span>
-                    <span className="text-[11px] font-semibold text-ink">{name(key)}</span>
+                    <span className="text-[11px] font-semibold text-ink lg:text-[13.5px]">{name(key)}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="card p-3">
+            <section className="card p-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
               <h2 className="m-0 text-[11px] font-bold text-ink">{r.listenersTitle}</h2>
-              <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0">
+              <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0 lg:content-center">
                 {room.listeners.map((key) => (
                   <li
                     key={key}
@@ -97,7 +97,7 @@ export function Room() {
               </ul>
             </section>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 lg:mt-auto">
               <button
                 type="button"
                 onClick={() => setMic((v) => !v)}
