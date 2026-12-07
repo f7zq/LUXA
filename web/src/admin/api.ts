@@ -114,6 +114,12 @@ const SUBSCRIBERS: Subscriber[] = [
   { id: 's-05', name: 'يوسف كامل', plan: 'single', state: 'ended', renewsAt: '2026-11-28', method: 'فودافون كاش' },
 ];
 
+/* The paying members, read off the same seeded rows the admin panel shows, so a mark on a name can never
+   disagree with the subscribers table. A trial, an ended plan and a cancelled one are not paying. */
+export const PLUS_MEMBER_NAMES: string[] = SUBSCRIBERS.filter(
+  (s) => s.plan !== 'none' && (s.state === 'active' || s.state === 'late'),
+).map((s) => s.name);
+
 const TRANSACTIONS: Transaction[] = [
   { id: 't-4821', user: 'محمد عادل', amount: null, method: 'فودافون كاش', state: 'paid', at: '2026-12-04' },
   { id: 't-4820', user: 'مريم الجندي', amount: null, method: 'إنستاباي', state: 'paid', at: '2026-12-03' },

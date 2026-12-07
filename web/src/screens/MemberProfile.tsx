@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { Shell } from '../ui/Shell';
+import { PlusBadge } from '../ui/PlusBadge';
 import { memberByHandle } from '../content/members';
 import { NextSteps } from '../ui/ScreenLinks';
 
@@ -32,7 +33,10 @@ export function MemberProfile() {
               <span className="grid h-16 w-16 place-items-center rounded-full bg-goldgrad text-[20px] font-bold text-goldInk">
                 {info.initials}
               </span>
-              <h2 className="m-0 text-[16px] font-bold text-ink">{info.name}</h2>
+              <h2 className="m-0 flex items-center justify-center gap-1.5 text-[16px] font-bold text-ink">
+                {info.name}
+                <PlusBadge name={info.name} />
+              </h2>
               <bdi
                 dir="ltr"
                 className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-en text-[11px] font-semibold text-goldBright"

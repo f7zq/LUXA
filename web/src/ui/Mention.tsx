@@ -1,3 +1,4 @@
+import { PlusBadge } from './PlusBadge';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
@@ -453,6 +454,7 @@ export function CommentThread({
                     </span>
                   ) : null}
                   <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
+                  <PlusBadge name={row.name} />
                 </>
               );
               return row.handle ? (
