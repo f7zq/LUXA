@@ -2989,7 +2989,10 @@ export const id = {
     "title": "Halaman tidak ditemukan",
     "home": "Kembali ke rumah",
     "mascotAlt": "Maskot LUXA",
-    "body": "Tautan ini tidak ada, atau alamatnya telah berubah."
+    "body": "Tautan ini tidak ada, atau alamatnya telah berubah.",
+    "searchGo": "Mencari",
+    "linksTitle": "Atau mulai dari sini",
+    "searchPh": "Cari pelajaran, kata atau topik"
   },
   "errorPage": {
     "mascotAlt": "Maskot LUXA",

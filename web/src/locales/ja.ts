@@ -2989,7 +2989,10 @@ export const ja = {
     "title": "ページが見つかりません",
     "home": "家に戻る",
     "body": "このリンクは存在しないか、アドレスが変更されています。",
-    "mascotAlt": "LUXAのマスコット"
+    "mascotAlt": "LUXAのマスコット",
+    "searchGo": "検索",
+    "linksTitle": "またはここから始めてください",
+    "searchPh": "レッスン、単語、トピックを検索する"
   },
   "errorPage": {
     "title": "何か問題が発生しました",

@@ -2989,7 +2989,10 @@ export const pl = {
     "title": "Nie znaleziono strony",
     "home": "Powrót do domu",
     "mascotAlt": "Maskotka LUXA",
-    "body": "Ten link nie istnieje lub jego adres uległ zmianie."
+    "body": "Ten link nie istnieje lub jego adres uległ zmianie.",
+    "searchGo": "Szukaj",
+    "searchPh": "Wyszukaj lekcję, słowo lub temat",
+    "linksTitle": "Lub zacznij od tego miejsca"
   },
   "errorPage": {
     "home": "Powrót do domu",

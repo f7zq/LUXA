@@ -2989,7 +2989,10 @@ export const de = {
     "title": "Seite nicht gefunden",
     "home": "Zurück nach Hause",
     "body": "Dieser Link existiert nicht oder seine Adresse hat sich geändert.",
-    "mascotAlt": "Das LUXA-Maskottchen"
+    "mascotAlt": "Das LUXA-Maskottchen",
+    "searchGo": "Suchen",
+    "linksTitle": "Oder beginnen Sie hier",
+    "searchPh": "Suchen Sie nach einer Lektion, einem Wort oder einem Thema"
   },
   "errorPage": {
     "title": "Etwas ist schief gelaufen",

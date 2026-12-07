@@ -2989,7 +2989,10 @@ export const fr = {
     "title": "Page introuvable",
     "home": "Retour à la maison",
     "mascotAlt": "La mascotte LUXA",
-    "body": "Ce lien n'existe pas, ou son adresse a changé."
+    "body": "Ce lien n'existe pas, ou son adresse a changé.",
+    "searchGo": "Recherche",
+    "searchPh": "Rechercher une leçon, un mot ou un sujet",
+    "linksTitle": "Ou commencez à partir d'ici"
   },
   "errorPage": {
     "retry": "Essayer à nouveau",

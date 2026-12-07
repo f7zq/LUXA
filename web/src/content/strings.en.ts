@@ -2874,6 +2874,9 @@ export const en: Dict = {
     title: 'Page not found',
     body: 'This link does not exist, or its address has changed.',
     home: 'Back to home',
+    searchPh: 'Search a lesson, a word or a topic',
+    searchGo: 'Search',
+    linksTitle: 'Or start from here',
     mascotAlt: 'The LUXA mascot',
   },
   errorPage: {

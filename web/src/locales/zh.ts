@@ -2989,7 +2989,10 @@ export const zh = {
     "title": "找不到页面",
     "home": "回到家",
     "body": "该链接不存在，或者其地址已更改。",
-    "mascotAlt": "LUXA 吉祥物"
+    "mascotAlt": "LUXA 吉祥物",
+    "searchGo": "搜索",
+    "linksTitle": "或者从这里开始",
+    "searchPh": "搜索课程、单词或主题"
   },
   "errorPage": {
     "title": "出了点问题",

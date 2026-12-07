@@ -2989,7 +2989,10 @@ export const tr = {
     "title": "Sayfa bulunamadı",
     "home": "Eve dön",
     "mascotAlt": "LUXA maskotu",
-    "body": "Bu bağlantı mevcut değil veya adresi değişmiş."
+    "body": "Bu bağlantı mevcut değil veya adresi değişmiş.",
+    "searchGo": "Aramak",
+    "linksTitle": "Veya buradan başlayın",
+    "searchPh": "Bir ders, kelime veya konu arayın"
   },
   "errorPage": {
     "retry": "Tekrar deneyin",

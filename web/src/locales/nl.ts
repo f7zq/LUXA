@@ -2989,7 +2989,10 @@ export const nl = {
     "title": "Pagina niet gevonden",
     "home": "Terug naar huis",
     "mascotAlt": "De LUXA-mascotte",
-    "body": "Deze link bestaat niet of het adres is gewijzigd."
+    "body": "Deze link bestaat niet of het adres is gewijzigd.",
+    "searchGo": "Zoekopdracht",
+    "linksTitle": "Of begin vanaf hier",
+    "searchPh": "Zoek een les, een woord of een onderwerp"
   },
   "errorPage": {
     "title": "Er is iets misgegaan",

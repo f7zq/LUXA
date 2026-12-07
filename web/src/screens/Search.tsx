@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
@@ -35,7 +36,10 @@ export function Search() {
   const { t, lang } = useI18n();
   const d = t.searchPage;
   const { s, rememberSearch, forgetSearches } = useStore();
-  const [q, setQ] = useState('context');
+  /* a search that arrives from another screen carries its term in the address, so the field opens on it
+     instead of on the sample word */
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get('q') ?? 'context');
   const [kind, setKind] = useState<Kind | 'all'>('all');
   const field = useRef<HTMLInputElement>(null);
   const submit = () => {

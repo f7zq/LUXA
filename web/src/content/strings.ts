@@ -2929,6 +2929,9 @@ export const notFound = {
   title: 'الصفحة غير موجودة',
   body: 'هذا الرابط غير موجود أو تغيّر عنوانه.',
   home: 'العودة للرئيسية',
+  searchPh: 'ابحث عن درس أو كلمة أو موضوع',
+  searchGo: 'ابحث',
+  linksTitle: 'أو ابدأ من هنا',
   mascotAlt: 'شخصية LUXA',
 };
 

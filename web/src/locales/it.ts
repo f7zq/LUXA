@@ -2989,7 +2989,10 @@ export const it = {
     "title": "Pagina non trovata",
     "home": "Ritorno a casa",
     "body": "Questo collegamento non esiste o il suo indirizzo è cambiato.",
-    "mascotAlt": "La mascotte LUXA"
+    "mascotAlt": "La mascotte LUXA",
+    "searchGo": "Ricerca",
+    "linksTitle": "Oppure iniziare da qui",
+    "searchPh": "Cerca una lezione, una parola o un argomento"
   },
   "errorPage": {
     "retry": "Riprova",

@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+import { readFileSync } from 'node:fs';
+const seed = JSON.parse(readFileSync('/tmp/seeds/male.json','utf8'));
+const inn = JSON.stringify({...seed, signedIn:true});
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const browser = await puppeteer.launch({ executablePath:'/usr/bin/google-chrome', headless:true, args:['--no-sandbox','--disable-dev-shm-usage','--lang=ar','--hide-scrollbars','--force-device-scale-factor=1','--window-size=1920,1080'] });
+const p = await browser.newPage();
+await p.setViewport({ width:1920, height:1080, deviceScaleFactor:1 });
+await p.evaluateOnNewDocument((v)=>{localStorage.setItem('luxa.store.v1',v);localStorage.setItem('luxa-lang','ar');localStorage.setItem('luxa-theme','dark');}, inn);
+await p.goto('https://luxa-d8f786ba04.surge.sh/',{waitUntil:'networkidle2'});
+await wait(900);
+const info = await p.evaluate(()=>{const m=document.querySelector('main').getBoundingClientRect();return {innerWidth, dpr:devicePixelRatio, mainW:Math.round(m.width), left:Math.round(m.left), right:Math.round(innerWidth-m.right), overflowX:document.documentElement.scrollWidth-innerWidth};});
+console.log(JSON.stringify(info));
+await p.screenshot({ path:'/tmp/rev25/home-1920-live.png' });
+await browser.close();

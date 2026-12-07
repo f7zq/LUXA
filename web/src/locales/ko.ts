@@ -2989,7 +2989,10 @@ export const ko = {
     "title": "페이지를 찾을 수 없습니다",
     "home": "집으로 돌아가기",
     "body": "해당 링크가 존재하지 않거나 주소가 변경되었습니다.",
-    "mascotAlt": "LUXA 마스코트"
+    "mascotAlt": "LUXA 마스코트",
+    "searchGo": "찾다",
+    "linksTitle": "아니면 여기서부터 시작하세요",
+    "searchPh": "강의, 단어 또는 주제 검색"
   },
   "errorPage": {
     "title": "문제가 발생했습니다.",

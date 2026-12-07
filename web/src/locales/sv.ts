@@ -2989,7 +2989,10 @@ export const sv = {
     "title": "Sidan hittades inte",
     "body": "Den här länken finns inte, eller så har adressen ändrats.",
     "home": "Tillbaka till hemmet",
-    "mascotAlt": "LUXA-maskoten"
+    "mascotAlt": "LUXA-maskoten",
+    "searchGo": "Söka",
+    "searchPh": "Sök efter en lektion, ett ord eller ett ämne",
+    "linksTitle": "Eller börja härifrån"
   },
   "errorPage": {
     "title": "Något gick fel",

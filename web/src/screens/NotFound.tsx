@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Brand } from '../ui/Brand';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
 import { Shell } from '../ui/Shell';
@@ -13,6 +14,14 @@ export function NotFound() {
   const d = t.notFound;
   const nav = useNavigate();
   const { s } = useStore();
+  const [term, setTerm] = useState('');
+  const links = [
+    { to: '/dictionary', label: t.dictionary.title },
+    { to: '/library', label: t.library.title },
+    { to: '/games', label: t.games.title },
+    { to: '/community/hub', label: t.communityHub.title },
+    { to: '/practice', label: t.practice.title },
+  ];
 
   const card = (
     <section className="mx-auto flex w-full max-w-[400px] flex-col items-center gap-2.5 text-center">
@@ -22,13 +31,51 @@ export function NotFound() {
       </span>
       <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
       <p className="m-0 max-w-[300px] text-[12px] leading-[1.9] text-ink2">{d.body}</p>
+      {/* a wrong address is a dead end unless the reader can search from it: the field hands the term to the
+          search screen, and the chips below are the five places a reader actually lands on */}
+      <form
+        className="mt-2 flex w-full items-center gap-1.5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const value = term.trim();
+          if (value) nav('/search?q=' + encodeURIComponent(value));
+        }}
+      >
+        <input
+          value={term}
+          onChange={(e) => setTerm(e.target.value)}
+          placeholder={d.searchPh}
+          aria-label={d.searchPh}
+          className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-[12px] text-ink outline-none placeholder:text-ink3/70 focus-visible:border-gold/60"
+        />
+        <button
+          type="submit"
+          className="h-10 flex-none rounded-[10px] border border-gold/45 bg-gold/[0.09] px-4 text-[12px] font-bold text-goldBright"
+        >
+          {d.searchGo}
+        </button>
+      </form>
       <button
         type="button"
         onClick={() => nav('/')}
-        className="mt-2.5 h-11 rounded-[10px] bg-goldgrad px-6 text-[12.5px] font-bold text-goldInk shadow-goldBtn"
+        className="mt-1.5 h-11 w-full rounded-[10px] bg-goldgrad px-6 text-[12.5px] font-bold text-goldInk shadow-goldBtn"
       >
         {d.home}
       </button>
+      <div className="mt-2 flex w-full flex-col items-center gap-1.5">
+        <span className="text-[10px] text-ink3">{d.linksTitle}</span>
+        <div className="flex flex-wrap justify-center gap-1.5">
+          {links.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="rounded-full border border-line bg-surface2 px-3 py-1.5 text-[11px] font-semibold text-ink2"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 
