@@ -486,7 +486,7 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
 export function SideColumn() {
   const { t } = useI18n();
   return (
-    <aside className="sticky top-[92px] hidden h-[calc(100dvh-116px)] flex-col gap-4 overflow-y-auto pb-2 lg:flex">
+    <aside className="sticky top-[92px] hidden h-[calc(100dvh-116px)] flex-col gap-4 overflow-y-auto pb-2 xl:flex">
       <section className="card-warm p-3.5">
         {/* the Arabic name leads and the English label rides under it: the interface reads in Arabic first */}
         <h2 className="m-0 text-base2 font-bold">{t.side.learningTitle}</h2>
@@ -603,13 +603,13 @@ export function Shell({
             ? 'block'
             : panes
               ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full min-[1440px]:grid-cols-[260px_minmax(0,1fr)] '
-              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[240px_704px_240px] lg:justify-between lg:w-full min-[1440px]:grid-cols-[260px_704px_260px] ')
+              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:justify-between lg:w-full xl:grid-cols-[240px_704px_240px] min-[1440px]:grid-cols-[260px_704px_260px] ')
         }
       >
         {bare ? null : <SideNav path={p} flush={panes} />}
-        <main className={'px-page pb-[calc(96px+env(safe-area-inset-bottom))] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
+        <main className={'px-page pb-[calc(96px+env(safe-area-inset-bottom))] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '') + (panes && head ? ' lg:flex lg:flex-col' : '')}>
           {head ? (
-            <div className="flex items-center gap-3 pb-3">
+            <div className={'flex items-center gap-3 pb-3' + (panes ? ' lg:flex-none' : '')}>
               {showBack ? (
                 <button
                   type="button"
@@ -638,7 +638,7 @@ export function Shell({
               </button>
             </div>
           ) : null}
-          {children}
+          {panes && head ? <div className="flex min-h-0 flex-1 flex-col">{children}</div> : children}
           {moreSlot ? createPortal(<MoreRows compact />, moreSlot) : null}
         </main>
         {bare || panes ? null : <SideColumn />}

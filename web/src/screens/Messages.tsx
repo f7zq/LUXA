@@ -89,32 +89,28 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
 
   return (
     <section className="card flex flex-col gap-3 p-3 lg:h-full lg:min-h-0">
-      <div className="flex items-center justify-between gap-2">
-        <div>
-          <h1 className="m-0 text-title font-bold">{m.title}</h1>
+      <div className="flex items-center gap-2">
+        <div className="relative min-w-0 flex-1">
+          <input
+            aria-label={m.search}
+            placeholder={m.search}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            className="h-11 w-full rounded-full border border-line bg-surface3 px-4 pe-10 text-sm2 text-ink placeholder:text-ink3"
+          />
+          <span className="absolute inset-y-0 end-3.5 my-auto grid h-5 w-5 place-items-center text-ink3">
+            <Icon name="search" size={16} />
+          </span>
         </div>
         <button
           type="button"
           aria-label={m.newMessage}
           aria-expanded={compose}
           onClick={() => setCompose((v) => !v)}
-          className="grid h-9 w-9 place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright"
+          className="grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright"
         >
           <Icon name={compose ? 'close' : 'plus'} size={16} />
         </button>
-      </div>
-
-      <div className="relative">
-        <input
-          aria-label={m.search}
-          placeholder={m.search}
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          className="h-11 w-full rounded-full border border-line bg-surface3 px-4 pe-10 text-sm2 text-ink placeholder:text-ink3"
-        />
-        <span className="absolute inset-y-0 end-3.5 my-auto grid h-5 w-5 place-items-center text-ink3">
-          <Icon name="search" size={16} />
-        </span>
       </div>
 
       <div className="flex items-center gap-1 rounded-[10px] border border-line bg-surface2 p-1">
@@ -221,7 +217,7 @@ export function Messages() {
   const m = t.messages;
   const [composeSignal, setComposeSignal] = useState(0);
   return (
-    <Shell path="/messages" panes>
+    <Shell path="/messages" panes head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{m.title}</h1>}>
       <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
         <Conversations composeSignal={composeSignal} />
         <section className="card hidden flex-col items-center justify-center gap-2 p-6 text-center lg:flex lg:h-full lg:min-h-0">
@@ -466,7 +462,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
               )}
             </span>
             <div className="flex min-w-0 flex-1 flex-col items-start">
-              <span className="flex items-center gap-1.5">
+              <h1 className="m-0 flex items-center gap-1.5">
                 {handle ? (
                   <Link to={'/u/' + handle} className="truncate text-sm2 font-bold text-ink hover:underline">
                     {name}
@@ -480,7 +476,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
                 {blocked ? (
                   <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[9px] font-semibold text-ink2">{th.badgeBlocked}</span>
                 ) : null}
-              </span>
+              </h1>
               <span className="truncate text-[11px] text-ink3">{th.pinned}</span>
             </div>
             <Link to="/messages" aria-label={th.back} className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2">
