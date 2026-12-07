@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Eighteenth controlled batch enriching the next 20 uncovered vocabulary sense IDs after broken in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "brother",
+      "word": "brother",
+      "level": "A1",
+      "source_definition": "A boy or man who has the same parents as you.",
+      "source_ar": "أخ",
+      "collocations": [
+        {
+          "en": "older brother",
+          "ar": "أخ أكبر"
+        },
+        {
+          "en": "younger brother",
+          "ar": "أخ أصغر"
+        }
+      ],
+      "additional_example": {
+        "en": "My brother and I share a room.",
+        "ar": "أتشارك الغرفة مع أخي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is your brother?",
+        "answer": "A boy or man who has the same parents as you.",
+        "options": [
+          "A boy or man who has the same parents as you.",
+          "Your mother's brother.",
+          "Your father's friend.",
+          "A person who lives next door."
+        ],
+        "explanation_en": "A “brother” is a male sibling."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "brown",
+      "word": "brown",
+      "level": "A1",
+      "source_definition": "Having the color of wood, soil, or chocolate; the color brown.",
+      "source_ar": "بني",
+      "collocations": [
+        {
+          "en": "brown eyes",
+          "ar": "عيون بنية"
+        },
+        {
+          "en": "light brown",
+          "ar": "بني فاتح"
+        }
+      ],
+      "additional_example": {
+        "en": "The dog has soft brown fur.",
+        "ar": "لدى الكلب فراء بني ناعم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which color is often associated with chocolate?",
+        "answer": "Brown.",
+        "options": [
+          "Brown.",
+          "Purple.",
+          "Pink.",
+          "Silver."
+        ],
+        "explanation_en": "“Brown” is a color often seen in wood, soil, and chocolate."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "brush",
+      "word": "brush",
+      "level": "A2",
+      "source_definition": "To clean, smooth, or paint something using a brush; a tool with stiff hairs or bristles fixed to a handle.",
+      "source_ar": "يفرش؛ ينظف بالفرشاة؛ فرشاة",
+      "collocations": [
+        {
+          "en": "brush your teeth",
+          "ar": "ينظف أسنانه"
+        },
+        {
+          "en": "hair brush",
+          "ar": "فرشاة شعر"
+        }
+      ],
+      "additional_example": {
+        "en": "Remember to brush your teeth twice a day.",
+        "ar": "تذكر أن تنظف أسنانك بالفرشاة مرتين يوميًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What do you use to brush your teeth?",
+        "answer": "A toothbrush.",
+        "options": [
+          "A toothbrush.",
+          "A spoon.",
+          "A towel.",
+          "A key."
+        ],
+        "explanation_en": "“Brush” can be a tool with bristles or the action of using it to clean or smooth something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bubble",
+      "word": "bubble",
+      "level": "B1",
+      "source_definition": "A small round ball of air or gas inside a liquid, or a thin floating ball made with soap and water.",
+      "source_ar": "فقاعة",
+      "collocations": [
+        {
+          "en": "soap bubble",
+          "ar": "فقاعة صابون"
+        },
+        {
+          "en": "air bubbles",
+          "ar": "فقاعات هواء"
+        }
+      ],
+      "additional_example": {
+        "en": "The children watched bubbles float through the air.",
+        "ar": "شاهد الأطفال فقاعات تطفو في الهواء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a soap bubble?",
+        "answer": "A thin ball of air surrounded by a soap film.",
+        "options": [
+          "A thin ball of air surrounded by a soap film.",
+          "A solid piece of ice.",
+          "A small stone from a river.",
+          "A drop of cooking oil on a plate."
+        ],
+        "explanation_en": "A “bubble” is a small pocket of gas in a liquid or a thin film filled with air."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "budget",
+      "word": "budget",
+      "level": "B2",
+      "source_definition": "A plan for how much money you have and how you will spend it.",
+      "source_ar": "ميزانية",
+      "collocations": [
+        {
+          "en": "monthly budget",
+          "ar": "ميزانية شهرية"
+        },
+        {
+          "en": "stay within budget",
+          "ar": "يلتزم بالميزانية"
+        }
+      ],
+      "additional_example": {
+        "en": "We made a budget before planning our holiday.",
+        "ar": "وضعنا ميزانية قبل التخطيط لعطلتنا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a personal budget help you plan?",
+        "answer": "How to use and spend your money.",
+        "options": [
+          "How to use and spend your money.",
+          "Which language to learn first.",
+          "How to repair a computer.",
+          "Where to find a bus stop."
+        ],
+        "explanation_en": "A “budget” is a financial plan for income and spending."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "build",
+      "word": "build",
+      "level": "A1",
+      "source_definition": "To make something by putting parts or materials together, such as a house or road.",
+      "source_ar": "يبني؛ يشيد",
+      "collocations": [
+        {
+          "en": "build a house",
+          "ar": "يبني منزلًا"
+        },
+        {
+          "en": "build confidence",
+          "ar": "يبني الثقة"
+        }
+      ],
+      "additional_example": {
+        "en": "They plan to build a new school in the village.",
+        "ar": "يخططون لبناء مدرسة جديدة في القرية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to build a house?",
+        "answer": "To make it by putting materials together.",
+        "options": [
+          "To make it by putting materials together.",
+          "To paint an existing house only.",
+          "To rent a house for one week.",
+          "To move a house to another country."
+        ],
+        "explanation_en": "“Build” means construct something or develop something gradually, such as confidence."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "building",
+      "word": "building",
+      "level": "A1",
+      "source_definition": "A structure with a roof and walls, such as a house, school, or office block.",
+      "source_ar": "مبنى؛ بناء",
+      "collocations": [
+        {
+          "en": "office building",
+          "ar": "مبنى مكاتب"
+        },
+        {
+          "en": "tall building",
+          "ar": "مبنى مرتفع"
+        }
+      ],
+      "additional_example": {
+        "en": "The library is the oldest building on this street.",
+        "ar": "المكتبة أقدم مبنى في هذا الشارع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which of these is a building?",
+        "answer": "A school with walls and a roof.",
+        "options": [
+          "A school with walls and a roof.",
+          "A moving car.",
+          "A river.",
+          "A cloud."
+        ],
+        "explanation_en": "A “building” is a structure with walls and a roof."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bullet",
+      "word": "bullet",
+      "level": "B2",
+      "source_definition": "A small metal object fired from a gun, or a small round dot used before items in a written list.",
+      "source_ar": "رصاصة؛ نقطة تعداد",
+      "collocations": [
+        {
+          "en": "bullet point",
+          "ar": "نقطة تعداد"
+        },
+        {
+          "en": "bullet list",
+          "ar": "قائمة نقطية"
+        }
+      ],
+      "additional_example": {
+        "en": "Use a bullet point for each item in your list.",
+        "ar": "استخدم نقطة تعداد لكل عنصر في قائمتك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In a document, what is a bullet point?",
+        "answer": "A small mark placed before an item in a list.",
+        "options": [
+          "A small mark placed before an item in a list.",
+          "A full stop at the end of a paragraph.",
+          "A heading written in capital letters.",
+          "A number used to calculate a total."
+        ],
+        "explanation_en": "“Bullet” can mean a small projectile; in writing, a “bullet point” is a mark introducing a list item."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bunch",
+      "word": "bunch",
+      "level": "B2",
+      "source_definition": "A number of things of the same kind held or growing together, or an informal word for a group of people or things.",
+      "source_ar": "مجموعة؛ حزمة؛ عنقود",
+      "collocations": [
+        {
+          "en": "a bunch of flowers",
+          "ar": "باقة زهور"
+        },
+        {
+          "en": "a bunch of keys",
+          "ar": "مجموعة مفاتيح"
+        }
+      ],
+      "additional_example": {
+        "en": "She brought a bunch of flowers to the party.",
+        "ar": "أحضرت باقة من الزهور إلى الحفلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a bunch of grapes?",
+        "answer": "A group of grapes growing or held together.",
+        "options": [
+          "A group of grapes growing or held together.",
+          "One single grape.",
+          "A glass used for juice.",
+          "A type of garden tool."
+        ],
+        "explanation_en": "“Bunch” means a group of similar things gathered or growing together."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "burn",
+      "word": "burn",
+      "level": "A2",
+      "source_definition": "To be on fire, to damage or destroy something with fire or heat, or to hurt skin with heat; an injury caused by heat or fire.",
+      "source_ar": "يحترق؛ يحرق؛ حرق",
+      "collocations": [
+        {
+          "en": "burn your hand",
+          "ar": "يحرق يده"
+        },
+        {
+          "en": "sunburn",
+          "ar": "حروق الشمس"
+        }
+      ],
+      "additional_example": {
+        "en": "Be careful not to burn your hand on the hot pan.",
+        "ar": "احذر من حرق يدك بالمقلاة الساخنة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What can cause a burn on your skin?",
+        "answer": "Heat or fire.",
+        "options": [
+          "Heat or fire.",
+          "A quiet conversation.",
+          "A soft pillow.",
+          "A cold glass of water."
+        ],
+        "explanation_en": "“Burn” can describe something being on fire, causing heat damage, or an injury caused by heat."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bury",
+      "word": "bury",
+      "level": "B1",
+      "source_definition": "To put a dead body into the ground, or to put something under the ground or under a pile of things.",
+      "source_ar": "يدفن؛ يطمر",
+      "collocations": [
+        {
+          "en": "bury a treasure",
+          "ar": "يدفن كنزًا"
+        },
+        {
+          "en": "bury your face",
+          "ar": "يخفي وجهه"
+        }
+      ],
+      "additional_example": {
+        "en": "The children buried a small box in the sand.",
+        "ar": "دفن الأطفال صندوقًا صغيرًا في الرمال."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you bury something in the garden, where do you put it?",
+        "answer": "Under the ground.",
+        "options": [
+          "Under the ground.",
+          "On top of a tall tree.",
+          "Inside a glass of water.",
+          "On a roof."
+        ],
+        "explanation_en": "“Bury” means put something under the ground or cover it with something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bus",
+      "word": "bus",
+      "level": "A1",
+      "source_definition": "A large road vehicle that carries many passengers along a regular route.",
+      "source_ar": "حافلة؛ أتوبيس",
+      "collocations": [
+        {
+          "en": "bus stop",
+          "ar": "موقف حافلات"
+        },
+        {
+          "en": "catch the bus",
+          "ar": "يلحق بالحافلة"
+        }
+      ],
+      "additional_example": {
+        "en": "I take the bus to work every morning.",
+        "ar": "أستقل الحافلة إلى العمل كل صباح."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where do passengers usually wait for a bus?",
+        "answer": "At a bus stop.",
+        "options": [
+          "At a bus stop.",
+          "At an airport runway.",
+          "On a railway platform only.",
+          "Inside a supermarket."
+        ],
+        "explanation_en": "A “bus” is a road vehicle that carries many passengers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bush",
+      "word": "bush",
+      "level": "B2",
+      "source_definition": "A plant that is smaller than a tree and has many wooden branches growing close to the ground.",
+      "source_ar": "شجيرة",
+      "collocations": [
+        {
+          "en": "rose bush",
+          "ar": "شجيرة ورد"
+        },
+        {
+          "en": "green bush",
+          "ar": "شجيرة خضراء"
+        }
+      ],
+      "additional_example": {
+        "en": "A small bird was hiding in the bush.",
+        "ar": "كان طائر صغير يختبئ في الشجيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How is a bush usually different from a tree?",
+        "answer": "It is smaller and has branches closer to the ground.",
+        "options": [
+          "It is smaller and has branches closer to the ground.",
+          "It always grows underwater.",
+          "It has no leaves or branches.",
+          "It is made of metal."
+        ],
+        "explanation_en": "A “bush” is a woody plant that is usually smaller than a tree."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "business",
+      "word": "business",
+      "level": "A1",
+      "source_definition": "The activity of buying and selling goods or services, a company, or work you have to do.",
+      "source_ar": "عمل تجاري؛ شركة؛ شأن",
+      "collocations": [
+        {
+          "en": "start a business",
+          "ar": "يبدأ مشروعًا تجاريًا"
+        },
+        {
+          "en": "business meeting",
+          "ar": "اجتماع عمل"
+        }
+      ],
+      "additional_example": {
+        "en": "She wants to start her own business one day.",
+        "ar": "تريد أن تبدأ مشروعها التجاري الخاص يومًا ما."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a business?",
+        "answer": "An activity or company that provides goods or services.",
+        "options": [
+          "An activity or company that provides goods or services.",
+          "A place used only for sleeping.",
+          "A type of school subject about art.",
+          "A vehicle used to carry passengers."
+        ],
+        "explanation_en": "“Business” can mean commercial activity, a company, or a matter that needs attention."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "businessman",
+      "word": "businessman",
+      "level": "A2",
+      "source_definition": "A man who works in business, especially someone involved in running or managing a business.",
+      "source_ar": "رجل أعمال",
+      "collocations": [
+        {
+          "en": "successful businessman",
+          "ar": "رجل أعمال ناجح"
+        },
+        {
+          "en": "businessman meeting",
+          "ar": "اجتماع رجل أعمال"
+        }
+      ],
+      "additional_example": {
+        "en": "The businessman opened a second store in the city.",
+        "ar": "افتتح رجل الأعمال متجرًا ثانيًا في المدينة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a businessman?",
+        "answer": "A man who works in or manages a business.",
+        "options": [
+          "A man who works in or manages a business.",
+          "A person who repairs roads for the city.",
+          "A student who studies music only.",
+          "A person who drives a school bus."
+        ],
+        "explanation_en": "A “businessman” is a man involved in business; “businessperson” is a gender-neutral alternative."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "busy",
+      "word": "busy",
+      "level": "A1",
+      "source_definition": "Having a lot of things to do, or full of people and activity.",
+      "source_ar": "مشغول؛ مزدحم",
+      "collocations": [
+        {
+          "en": "busy day",
+          "ar": "يوم مزدحم"
+        },
+        {
+          "en": "busy street",
+          "ar": "شارع مزدحم"
+        }
+      ],
+      "additional_example": {
+        "en": "I'm busy this afternoon, but I'm free tomorrow.",
+        "ar": "أنا مشغول بعد ظهر اليوم، لكنني متفرغ غدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone is busy at work, what does that mean?",
+        "answer": "They have many things to do.",
+        "options": [
+          "They have many things to do.",
+          "They have nothing to do.",
+          "They are on holiday.",
+          "They have finished every task."
+        ],
+        "explanation_en": "“Busy” describes a person with a lot to do or a place full of activity."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "but",
+      "word": "but",
+      "level": "A1",
+      "source_definition": "Used to introduce a contrasting idea; also used to mean \"except.\"",
+      "source_ar": "لكن؛ باستثناء",
+      "collocations": [
+        {
+          "en": "small but strong",
+          "ar": "صغير لكنه قوي"
+        },
+        {
+          "en": "nothing but",
+          "ar": "لا شيء سوى"
+        }
+      ],
+      "additional_example": {
+        "en": "I wanted to go for a walk, but it started raining.",
+        "ar": "أردت الذهاب في نزهة، لكن المطر بدأ يهطل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word introduces a contrast in “I am tired, but happy”?",
+        "answer": "But.",
+        "options": [
+          "But.",
+          "Because.",
+          "Before.",
+          "During."
+        ],
+        "explanation_en": "“But” connects contrasting ideas; it can also mean “except” in some sentences."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "butter",
+      "word": "butter",
+      "level": "A1",
+      "source_definition": "A soft, yellow food made from milk fat, used for spreading on bread or cooking.",
+      "source_ar": "زبدة",
+      "collocations": [
+        {
+          "en": "butter and bread",
+          "ar": "زبدة وخبز"
+        },
+        {
+          "en": "a little butter",
+          "ar": "قليل من الزبدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Spread a little butter on the warm toast.",
+        "ar": "ادهن قليلًا من الزبدة على الخبز المحمص الدافئ."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is butter commonly made from?",
+        "answer": "Milk fat.",
+        "options": [
+          "Milk fat.",
+          "Ground coffee beans.",
+          "Fresh orange juice.",
+          "Wheat flour and water only."
+        ],
+        "explanation_en": "Butter is a dairy food made mainly from the fat in milk or cream."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "button",
+      "word": "button",
+      "level": "A2",
+      "source_definition": "A small round object used to fasten clothes, or a small part you press on a machine or screen to make it work.",
+      "source_ar": "زر؛ عروة",
+      "collocations": [
+        {
+          "en": "press the button",
+          "ar": "يضغط على الزر"
+        },
+        {
+          "en": "button on a shirt",
+          "ar": "زر القميص"
+        }
+      ],
+      "additional_example": {
+        "en": "Click the blue button to continue.",
+        "ar": "اضغط على الزر الأزرق للمتابعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a button on a screen usually do?",
+        "answer": "It performs an action when you select it.",
+        "options": [
+          "It performs an action when you select it.",
+          "It makes the screen heavier.",
+          "It changes the device into paper.",
+          "It cleans the screen automatically."
+        ],
+        "explanation_en": "A “button” can fasten clothing or be a control you press or click."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "buy",
+      "word": "buy",
+      "level": "A1",
+      "source_definition": "To get something by paying money for it.",
+      "source_ar": "يشتري",
+      "collocations": [
+        {
+          "en": "buy a ticket",
+          "ar": "يشتري تذكرة"
+        },
+        {
+          "en": "buy groceries",
+          "ar": "يشتري البقالة"
+        }
+      ],
+      "additional_example": {
+        "en": "I need to buy a new notebook for class.",
+        "ar": "أحتاج إلى شراء دفتر جديد للفصل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you buy something, what do you usually give in return?",
+        "answer": "Money.",
+        "options": [
+          "Money.",
+          "A homework assignment.",
+          "A bus route.",
+          "A library card in every case."
+        ],
+        "explanation_en": "“Buy” means get something by paying for it; its past form is “bought.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
