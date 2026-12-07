@@ -247,11 +247,13 @@ export function Learn() {
           </div>
           <div className="mt-2.5 flex items-center justify-between gap-1">
             {l.streak.days.map((d, i) => (
+              /* A day lights only when the streak actually covers it, so a zero streak never shows a lit day
+                 under a "0 days" line. */
               <span
                 key={d}
                 className={
                   'grid h-9 flex-1 place-items-center rounded-[9px] border text-[11px] font-semibold ' +
-                  (i === todayIdx
+                  ((todayIdx - i + 7) % 7 < s.streak
                     ? 'border-transparent bg-goldgrad text-goldInk'
                     : 'border-line bg-surface2 text-ink3')
                 }
