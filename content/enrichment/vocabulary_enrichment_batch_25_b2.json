@@ -819,46 +819,6 @@
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
       "image_status": "not_created"
-    },
-    {
-      "id": "enrich-b2-461",
-      "source_item_id": "review",
-      "word": "review",
-      "level": "B2",
-      "meaning_ar": "يراجع؛ مراجعة؛ تقييم",
-      "definition_en": "To examine something again or write an assessment of it; a report giving an opinion about a product, service, or performance.",
-      "ipa": "/rɪˈvjuː/",
-      "part_of_speech": "Verb, Noun",
-      "collocations": [
-        "review a document",
-        "annual review",
-        "customer review",
-        "review for an exam"
-      ],
-      "examples": [
-        {
-          "en": "I review new vocabulary every evening to remember it better.",
-          "ar": "أراجع المفردات الجديدة كل مساء حتى أتذكرها بشكل أفضل."
-        },
-        {
-          "en": "The manager will review the results at the end of the month.",
-          "ar": "سيراجع المدير النتائج في نهاية الشهر."
-        }
-      ],
-      "practice": {
-        "type": "multiple_choice",
-        "prompt": "Let's ___ the main points before the test.",
-        "options": [
-          "review",
-          "revise",
-          "refuse"
-        ],
-        "correct_index": 0,
-        "explanation_en": "Review is the correct form and meaning in this sentence."
-      },
-      "review_status": "draft_editorial_review_required",
-      "audio_status": "not_recorded",
-      "image_status": "not_created"
     }
   ]
 }
