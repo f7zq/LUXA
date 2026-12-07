@@ -27,7 +27,7 @@ function ProfileMore() {
         <button
           type="button"
           aria-label={t.nav.more}
-          className="grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2"
+          className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2"
         >
           <Icon name="dots" size={18} />
         </button>
@@ -110,7 +110,7 @@ export function Profile() {
   return (
     <Shell path="/profile">
       <div className="flex flex-col gap-3">
-        <header className="flex items-start justify-between gap-2 pt-1">
+        <header className="flex items-center gap-2 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
           <ProfileMore />
         </header>
