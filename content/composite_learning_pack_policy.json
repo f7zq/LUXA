@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "luxa-composite-learning-pack-v1",
+  "status": "proposed-not-runtime-not-importable",
+  "generated_on": "2026-12-07",
+  "source_files": [
+    "content/learning_90_day_packs.json",
+    "content/learn_content.json",
+    "content/learn_path.json"
+  ],
+  "segmentation": {
+    "max_children_per_segment": 20,
+    "partition": "contiguous-ordered-windows",
+    "preserve_source_order": true,
+    "preserve_group_boundaries": true,
+    "split_atomic_groups": false,
+    "allow_empty_segments": false
+  },
+  "identity": {
+    "logical_pack_id_is_canonical": true,
+    "segment_id_is_transport_only": true,
+    "child_activity_ids_remain_canonical": true,
+    "mastery_target": "canonical-child-activity-id"
+  },
+  "validation": {
+    "require_pinned_source_snapshot": true,
+    "require_unique_child_ids": true,
+    "require_all_child_refs_resolve": true,
+    "require_declared_count_match": true,
+    "require_segment_sequence_contiguous": true,
+    "require_reconstructed_stream_exact_match": true,
+    "require_manifest_checksum": true
+  },
+  "completion": {
+    "segment_completion_is_not_pack_completion": true,
+    "pack_completion_requires_all_required_child_evidence": true,
+    "completion_aggregation": "logical-pack",
+    "idempotent_retries": true,
+    "mastery_authority": "mastery-evidence-engine",
+    "review_due_authority": "spaced-retrieval-engine",
+    "assessment_score_authority": "assessment-engine"
+  },
+  "compatibility": {
+    "legacy_flat_list_limit": 20,
+    "legacy_consumer_allowed_only_when_child_count_lte_limit": true,
+    "composite_consumer_must_ack_manifest_checksum": true,
+    "import_allowed_only_after_consumer_contract_and_tests": true
+  },
+  "failure_policy": {
+    "fail_closed": true,
+    "auto_truncate": false,
+    "auto_reorder": false,
+    "auto_deduplicate": false,
+    "auto_skip_missing_children": false,
+    "auto_split_atomic_groups": false,
+    "auto_publish": false
+  },
+  "reason_codes": [
+    "PACK_ID_MISSING",
+    "PACK_DAY_OUT_OF_RANGE",
+    "CHILD_ID_EMPTY",
+    "CHILD_ID_DUPLICATE",
+    "CHILD_REFERENCE_MISSING",
+    "EXPECTED_COUNT_MISMATCH",
+    "SOURCE_SNAPSHOT_UNPINNED",
+    "ATOMIC_GROUP_EXCEEDS_LIMIT",
+    "MANIFEST_CHECKSUM_MISMATCH",
+    "SEGMENT_SEQUENCE_GAP",
+    "LEGACY_CONSUMER_LIMIT_EXCEEDED"
+  ]
+}
