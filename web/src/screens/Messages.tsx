@@ -7,6 +7,7 @@ import { Toast } from '../ui/Toast';
 import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { AutoText } from '../ui/AutoText';
 import { CAPS } from '../lib/caps';
 import { members } from '../content/members';
 
@@ -516,7 +517,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                           <span className={'block line-clamp-1 text-[11px] ' + (m.mine ? 'text-goldInk/75' : 'text-ink2')}>{m.quote.text}</span>
                         </span>
                       ) : null}
-                      <span className="block">{m.text}</span>
+                      <AutoText text={m.text} />
                       <span className={'mt-1 block text-[10px] ' + (m.mine ? 'text-goldInk/70' : 'text-ink3')}>{m.time}</span>
                     </div>
 

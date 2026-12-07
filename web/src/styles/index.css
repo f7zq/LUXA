@@ -834,3 +834,9 @@
 @media (prefers-reduced-motion: reduce) {
   .birthday-fleck { animation: none; opacity: 0.35; }
 }
+
+/* An unbroken run of characters - a long link, a name with no spaces - wraps inside its own box instead of pushing
+   the box wider. Ordinary text keeps breaking at its spaces first, so nothing else moves. */
+body {
+  overflow-wrap: anywhere;
+}

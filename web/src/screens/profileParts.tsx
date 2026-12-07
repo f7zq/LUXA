@@ -75,7 +75,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
         <div className="flex items-start justify-between gap-2">
           <div className="flex w-full items-center gap-3">
             <span className="flex min-w-0 items-center gap-1.5">
-              <b className="min-w-0 text-[15px] font-bold text-ink">{name}</b>
+              <b className="min-w-0 truncate text-[15px] font-bold text-ink">{name}</b>
             {isBirthdayToday(s.profile.birthDate) ? (
               <span className="inline-flex flex-none items-center gap-1 rounded-full border border-gold/50 bg-gold/[0.10] px-2 py-0.5 text-[9.5px] font-bold text-goldBright">
                 <Icon name="flame" size={10} />
