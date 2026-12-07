@@ -1,7 +1,7 @@
 # LUXA Mouth Coach Engine — Delivery Report
 
 **Date:** 2026-12-07  
-**Status:** Draft engine, tests, policy, and 82 text prompts authored; CI execution pending.
+**Status:** Draft engine, tests, policy, and 87 text prompts authored; CI execution pending.
 
 ## Files
 - \`content/tools/mouth-coach-engine.mjs\`
@@ -12,7 +12,7 @@
 ## Implemented
 - Inventory validation for all 41 phonemes and nine minimal pairs.
 - Ten-stage practice planner with per-stage evidence gates.
-- 41 draft phrase/sentence prompt records (82 text prompts), excluded from learner delivery until editorial approval.
+- 41 draft phoneme records, 82 phrase/sentence prompts, and five connected-speech prompts, excluded from learner delivery until editorial approval.
 - Level-aware progression from Foundation through B2.
 - Approved/reviewed/licensed media checks.
 - Separate normal and slow audio requirements.

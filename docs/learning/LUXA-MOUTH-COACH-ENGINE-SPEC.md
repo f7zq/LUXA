@@ -33,7 +33,7 @@ Scores five learner self-reflection answers. This is a practice reflection onlyâ
 
 ## Asset contract
 
-Audio/slow audio records use \`{asset_id, status, reviewed_by, license_status}\`. Phrase, sentence, connected-speech, and pair assets must be curated and approved before release. The draft bank contains 41 phoneme records and 82 original phrase/sentence prompts; `toMouthCoachAssets` exports only records carrying approved status, reviewer identity, and cleared rights. Missing media remains blocked; no fake playback control or generated placeholder asset is allowed.
+Audio/slow audio records use \`{asset_id, status, reviewed_by, license_status}\`. Phrase, sentence, connected-speech, and pair assets must be curated and approved before release. The draft bank contains 41 phoneme records, 82 original phrase/sentence prompts, and five connected-speech prompts; `toMouthCoachAssets` exports only records carrying approved status, reviewer identity, and cleared rights. Missing media remains blocked; no fake playback control or generated placeholder asset is allowed.
 
 ## Safety and pedagogical boundaries
 

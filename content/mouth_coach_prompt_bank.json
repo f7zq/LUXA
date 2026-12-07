@@ -75,7 +75,14 @@
           "target_word": "ten"
         }
       ],
-      "connected_speech": []
+      "connected_speech": [
+        {
+          "id": "mc-t-connected-01",
+          "text": "I need a bottle of water.",
+          "target_word": "water",
+          "focus": "American flap in an unstressed intervocalic context."
+        }
+      ]
     },
     {
       "ipa": "d",
@@ -86,18 +93,25 @@
       "phrases": [
         {
           "id": "mc-04-phrase-01",
-          "text": "a dark door",
+          "text": "a sunny day",
           "target_word": "day"
         }
       ],
       "sentences": [
         {
           "id": "mc-04-sentence-01",
-          "text": "Dana doesn't need a ride.",
+          "text": "Dana enjoys a sunny day outdoors.",
           "target_word": "day"
         }
       ],
-      "connected_speech": []
+      "connected_speech": [
+        {
+          "id": "mc-d-connected-01",
+          "text": "The ladder is beside the window.",
+          "target_word": "ladder",
+          "focus": "Common American flap realization in an unstressed intervocalic context."
+        }
+      ]
     },
     {
       "ipa": "k",
@@ -108,7 +122,7 @@
       "phrases": [
         {
           "id": "mc-05-phrase-01",
-          "text": "a clean kitchen",
+          "text": "a clean key",
           "target_word": "key"
         }
       ],
@@ -130,14 +144,14 @@
       "phrases": [
         {
           "id": "mc-06-phrase-01",
-          "text": "a green garden",
+          "text": "go get a bag",
           "target_word": "go"
         }
       ],
       "sentences": [
         {
           "id": "mc-06-sentence-01",
-          "text": "Greg gave the dog a game.",
+          "text": "Greg said, 'Go get the bag.'",
           "target_word": "go"
         }
       ],
@@ -159,7 +173,7 @@
       "sentences": [
         {
           "id": "mc-07-sentence-01",
-          "text": "Charlie chose a chocolate chip.",
+          "text": "Charlie chose a chair by the window.",
           "target_word": "chair"
         }
       ],
@@ -174,14 +188,14 @@
       "phrases": [
         {
           "id": "mc-08-phrase-01",
-          "text": "a giant orange",
+          "text": "a new job",
           "target_word": "job"
         }
       ],
       "sentences": [
         {
           "id": "mc-08-sentence-01",
-          "text": "Jill enjoys the jazz show.",
+          "text": "Jill got a job at the gym.",
           "target_word": "job"
         }
       ],
@@ -196,14 +210,14 @@
       "phrases": [
         {
           "id": "mc-09-phrase-01",
-          "text": "fresh fish",
+          "text": "a fine cup of coffee",
           "target_word": "fine"
         }
       ],
       "sentences": [
         {
           "id": "mc-09-sentence-01",
-          "text": "Frank found four fresh flowers.",
+          "text": "Frank feels fine after coffee.",
           "target_word": "fine"
         }
       ],
@@ -225,7 +239,7 @@
       "sentences": [
         {
           "id": "mc-10-sentence-01",
-          "text": "Victor visited his cousin.",
+          "text": "Victor is very happy to visit.",
           "target_word": "very"
         }
       ],
@@ -240,14 +254,14 @@
       "phrases": [
         {
           "id": "mc-11-phrase-01",
-          "text": "three thin threads",
+          "text": "think three times",
           "target_word": "think"
         }
       ],
       "sentences": [
         {
           "id": "mc-11-sentence-01",
-          "text": "Think about three things.",
+          "text": "Think about three things before Thursday.",
           "target_word": "think"
         }
       ],
@@ -262,14 +276,14 @@
       "phrases": [
         {
           "id": "mc-12-phrase-01",
-          "text": "those other things",
+          "text": "this and that",
           "target_word": "this"
         }
       ],
       "sentences": [
         {
           "id": "mc-12-sentence-01",
-          "text": "They put their clothes there.",
+          "text": "This mother is there for them.",
           "target_word": "this"
         }
       ],
@@ -284,14 +298,14 @@
       "phrases": [
         {
           "id": "mc-13-phrase-01",
-          "text": "six small socks",
+          "text": "see six stars",
           "target_word": "see"
         }
       ],
       "sentences": [
         {
           "id": "mc-13-sentence-01",
-          "text": "Sam sees the stars.",
+          "text": "Sam can see six stars.",
           "target_word": "see"
         }
       ],
@@ -313,7 +327,7 @@
       "sentences": [
         {
           "id": "mc-14-sentence-01",
-          "text": "Zoe's cousin loves music.",
+          "text": "Zoe visits the zoo on Tuesday.",
           "target_word": "zoo"
         }
       ],
@@ -328,7 +342,7 @@
       "phrases": [
         {
           "id": "mc-15-phrase-01",
-          "text": "shiny shoes",
+          "text": "she shops",
           "target_word": "she"
         }
       ],
@@ -357,7 +371,7 @@
       "sentences": [
         {
           "id": "mc-16-sentence-01",
-          "text": "The television shows a treasure.",
+          "text": "The usual television show was a pleasure.",
           "target_word": "usual"
         }
       ],
@@ -372,7 +386,7 @@
       "phrases": [
         {
           "id": "mc-17-phrase-01",
-          "text": "a happy horse",
+          "text": "a huge hat",
           "target_word": "hat"
         }
       ],
@@ -394,14 +408,14 @@
       "phrases": [
         {
           "id": "mc-18-phrase-01",
-          "text": "my mom's music",
+          "text": "a man with music",
           "target_word": "man"
         }
       ],
       "sentences": [
         {
           "id": "mc-18-sentence-01",
-          "text": "Mia made muffins on Monday.",
+          "text": "The man makes music on Monday.",
           "target_word": "man"
         }
       ],
@@ -416,14 +430,14 @@
       "phrases": [
         {
           "id": "mc-19-phrase-01",
-          "text": "nine new notebooks",
+          "text": "no new notebooks",
           "target_word": "no"
         }
       ],
       "sentences": [
         {
           "id": "mc-19-sentence-01",
-          "text": "Nina needs a new notebook.",
+          "text": "Nina said no to nine new notebooks.",
           "target_word": "no"
         }
       ],
@@ -439,14 +453,14 @@
         {
           "id": "mc-20-phrase-01",
           "text": "a long song",
-          "target_word": "sing"
+          "target_word": "long"
         }
       ],
       "sentences": [
         {
           "id": "mc-20-sentence-01",
-          "text": "The singer is singing a long song.",
-          "target_word": "sing"
+          "text": "They sing a long song together.",
+          "target_word": "long"
         }
       ],
       "connected_speech": []
@@ -460,14 +474,14 @@
       "phrases": [
         {
           "id": "mc-21-phrase-01",
-          "text": "a little yellow lamp",
+          "text": "a little light",
           "target_word": "light"
         }
       ],
       "sentences": [
         {
           "id": "mc-21-sentence-01",
-          "text": "Lily likes lemon lollipops.",
+          "text": "Lily likes the little light.",
           "target_word": "light"
         }
       ],
@@ -489,7 +503,7 @@
       "sentences": [
         {
           "id": "mc-22-sentence-01",
-          "text": "Rita reads a story every morning.",
+          "text": "Rita reads a red storybook.",
           "target_word": "red"
         }
       ],
@@ -505,14 +519,14 @@
         {
           "id": "mc-23-phrase-01",
           "text": "yellow yogurt",
-          "target_word": "yes"
+          "target_word": "yellow"
         }
       ],
       "sentences": [
         {
           "id": "mc-23-sentence-01",
-          "text": "Yesterday you used your yellow umbrella.",
-          "target_word": "yes"
+          "text": "Yesterday you ate yellow yogurt.",
+          "target_word": "yellow"
         }
       ],
       "connected_speech": []
@@ -526,7 +540,7 @@
       "phrases": [
         {
           "id": "mc-24-phrase-01",
-          "text": "a white window",
+          "text": "we wait",
           "target_word": "we"
         }
       ],
@@ -548,14 +562,14 @@
       "phrases": [
         {
           "id": "mc-25-phrase-01",
-          "text": "a green leaf",
+          "text": "see green trees",
           "target_word": "see"
         }
       ],
       "sentences": [
         {
           "id": "mc-25-sentence-01",
-          "text": "Please leave these keys near me.",
+          "text": "I see three green trees.",
           "target_word": "see"
         }
       ],
@@ -570,14 +584,14 @@
       "phrases": [
         {
           "id": "mc-26-phrase-01",
-          "text": "a big fish",
+          "text": "a little ship",
           "target_word": "ship"
         }
       ],
       "sentences": [
         {
           "id": "mc-26-sentence-01",
-          "text": "The little kitten is sitting in the kitchen.",
+          "text": "The little ship is sitting near the island.",
           "target_word": "ship"
         }
       ],
@@ -592,14 +606,14 @@
       "phrases": [
         {
           "id": "mc-27-phrase-01",
-          "text": "a red dress",
+          "text": "a red bed",
           "target_word": "bed"
         }
       ],
       "sentences": [
         {
           "id": "mc-27-sentence-01",
-          "text": "Ben left his red pen on the desk.",
+          "text": "The bed is ready.",
           "target_word": "bed"
         }
       ],
@@ -643,7 +657,7 @@
       "sentences": [
         {
           "id": "mc-29-sentence-01",
-          "text": "Tom got a job at the shop.",
+          "text": "The hot pot stopped on the hot stove.",
           "target_word": "hot"
         }
       ],
@@ -658,14 +672,14 @@
       "phrases": [
         {
           "id": "mc-30-phrase-01",
-          "text": "a small ball",
+          "text": "I thought so",
           "target_word": "thought"
         }
       ],
       "sentences": [
         {
           "id": "mc-30-sentence-01",
-          "text": "Paul saw a tall dog.",
+          "text": "I thought about the ball.",
           "target_word": "thought"
         }
       ],
@@ -702,14 +716,14 @@
       "phrases": [
         {
           "id": "mc-32-phrase-01",
-          "text": "a blue moon",
+          "text": "good food",
           "target_word": "food"
         }
       ],
       "sentences": [
         {
           "id": "mc-32-sentence-01",
-          "text": "Lucy moved the blue shoes.",
+          "text": "We moved the food to the blue bowl.",
           "target_word": "food"
         }
       ],
@@ -724,15 +738,15 @@
       "phrases": [
         {
           "id": "mc-33-phrase-01",
-          "text": "a sunny Sunday",
-          "target_word": "cup"
+          "text": "the sun is up",
+          "target_word": "sun"
         }
       ],
       "sentences": [
         {
           "id": "mc-33-sentence-01",
-          "text": "The bus was stuck in the mud.",
-          "target_word": "cup"
+          "text": "The sun is up on Sunday.",
+          "target_word": "sun"
         }
       ],
       "connected_speech": []
@@ -753,11 +767,18 @@
       "sentences": [
         {
           "id": "mc-34-sentence-01",
-          "text": "A woman can support another person.",
+          "text": "It is about a banana.",
           "target_word": "about"
         }
       ],
-      "connected_speech": []
+      "connected_speech": [
+        {
+          "id": "mc-schwa-connected-01",
+          "text": "A woman can support another person.",
+          "target_word": "about",
+          "focus": "Unstressed vowel reduction; compare stressed and unstressed syllables."
+        }
+      ]
     },
     {
       "ipa": "ɝ",
@@ -779,7 +800,14 @@
           "target_word": "bird"
         }
       ],
-      "connected_speech": []
+      "connected_speech": [
+        {
+          "id": "mc-rhotic-connected-01",
+          "text": "The early bird turned toward the first tree.",
+          "target_word": "bird",
+          "focus": "Maintain rhoticity in stressed r-colored vowels."
+        }
+      ]
     },
     {
       "ipa": "ɚ",
@@ -801,7 +829,14 @@
           "target_word": "teacher"
         }
       ],
-      "connected_speech": []
+      "connected_speech": [
+        {
+          "id": "mc-schwa-r-connected-01",
+          "text": "Her brother is a teacher.",
+          "target_word": "teacher",
+          "focus": "Notice the unstressed r-colored ending."
+        }
+      ]
     },
     {
       "ipa": "eɪ",
@@ -813,14 +848,14 @@
         {
           "id": "mc-37-phrase-01",
           "text": "a late train",
-          "target_word": "day"
+          "target_word": "late"
         }
       ],
       "sentences": [
         {
           "id": "mc-37-sentence-01",
-          "text": "They came to the game on Tuesday.",
-          "target_word": "day"
+          "text": "They came late to the game on Tuesday.",
+          "target_word": "late"
         }
       ],
       "connected_speech": []
@@ -834,7 +869,7 @@
       "phrases": [
         {
           "id": "mc-38-phrase-01",
-          "text": "a bright light",
+          "text": "my bright light",
           "target_word": "my"
         }
       ],
@@ -856,7 +891,7 @@
       "phrases": [
         {
           "id": "mc-39-phrase-01",
-          "text": "a noisy toy",
+          "text": "a noisy boy",
           "target_word": "boy"
         }
       ],
@@ -879,14 +914,14 @@
         {
           "id": "mc-40-phrase-01",
           "text": "a brown house",
-          "target_word": "now"
+          "target_word": "house"
         }
       ],
       "sentences": [
         {
           "id": "mc-40-sentence-01",
-          "text": "The mouse found a loud sound outside.",
-          "target_word": "now"
+          "text": "The mouse found a house downtown.",
+          "target_word": "house"
         }
       ],
       "connected_speech": []
@@ -900,15 +935,15 @@
       "phrases": [
         {
           "id": "mc-41-phrase-01",
-          "text": "a yellow boat",
-          "target_word": "go"
+          "text": "go home",
+          "target_word": "home"
         }
       ],
       "sentences": [
         {
           "id": "mc-41-sentence-01",
           "text": "Joe rode home on the road.",
-          "target_word": "go"
+          "target_word": "home"
         }
       ],
       "connected_speech": []

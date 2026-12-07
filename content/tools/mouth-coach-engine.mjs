@@ -44,7 +44,8 @@ export function toMouthCoachAssets(promptBank){
   return output;
 }
 export function validateMouthCoachPromptBank({inventory,promptBank}){
-  const validPhonemes=new Set(getInventoryRecords(inventory).map(x=>x.ipa));
+  const inventoryByPhoneme=new Map(getInventoryRecords(inventory).map(x=>[x.ipa,x]));
+  const validPhonemes=new Set(inventoryByPhoneme.keys());
   if(!promptBank||!Array.isArray(promptBank.records))throw new TypeError("promptBank.records must be an array");
   const seen=new Set(),findings=[];
   for(const record of promptBank.records){
@@ -56,7 +57,10 @@ export function validateMouthCoachPromptBank({inventory,promptBank}){
     for(const [kind,items] of [["phrases",record.phrases??[]],["sentences",record.sentences??[]],["connected_speech",record.connected_speech??[]]]){
       for(const item of items){
         if(!item.id||!item.text||!item.target_word)findings.push({code:"PROMPT_REQUIRED_FIELD_MISSING",ipa:record.ipa,kind});
-        if(item.target_word&&!record.example_words?.includes(item.target_word))findings.push({code:"PROMPT_TARGET_WORD_NOT_IN_INVENTORY",ipa:record.ipa,target_word:item.target_word});
+        const sourceWords=inventoryByPhoneme.get(record.ipa)?.example_words??[];
+        if(item.target_word&&!sourceWords.includes(item.target_word))findings.push({code:"PROMPT_TARGET_WORD_NOT_IN_INVENTORY",ipa:record.ipa,target_word:item.target_word});
+        if(item.target_word&&typeof item.text==="string"&&!new RegExp("\\b"+item.target_word.replace(/[.*+?^${}()|[\\]\\]/g,"\\        if(item.target_word&&!record.example_words?.includes(item.target_word))findings.push({code:"PROMPT_TARGET_WORD_NOT_IN_INVENTORY",ipa:record.ipa,target_word:item.target_word});
+        const key=kind+":"+item.id;")+"\\b","iu").test(item.text))findings.push({code:"PROMPT_TARGET_WORD_NOT_PRESENT_IN_TEXT",ipa:record.ipa,kind,target_word:item.target_word});
         const key=kind+":"+item.id;
         if(seen.has(key))findings.push({code:"PROMPT_ID_DUPLICATE",id:item.id});
         seen.add(key);
