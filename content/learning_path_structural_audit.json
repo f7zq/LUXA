@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "status": "read-only-structural-audit",
+  "generated_on": "2026-12-07",
+  "source_commit": "acd91dba4c620d630232314c1fed28a0605340e3",
+  "path": {
+    "rows": 3111,
+    "unique_activity_ids": 3111,
+    "missing_prerequisite_references": 0,
+    "dependency_cycles": 0,
+    "same_unit_order_violations": 0,
+    "levels": [
+      "Foundation",
+      "A1",
+      "A2",
+      "B1",
+      "B2"
+    ],
+    "path_order_scope": "unit-local; repeated ranks across units are expected"
+  },
+  "cross_stage_prerequisites": [
+    {
+      "activity_id": "name",
+      "level": "A1",
+      "requires": "f11",
+      "prerequisite_level": "Foundation",
+      "note": "valid earlier-stage dependency; do not compare local path_order values"
+    },
+    {
+      "activity_id": "allow",
+      "level": "A2",
+      "requires": "g-terms-a2",
+      "prerequisite_level": "A1",
+      "note": "valid earlier-stage dependency; do not compare local path_order values"
+    },
+    {
+      "activity_id": "hang",
+      "level": "B1",
+      "requires": "g-terms-b1",
+      "prerequisite_level": "A2",
+      "note": "valid earlier-stage dependency; do not compare local path_order values"
+    },
+    {
+      "activity_id": "shall",
+      "level": "B2",
+      "requires": "g-terms-b2",
+      "prerequisite_level": "B1",
+      "note": "valid earlier-stage dependency; do not compare local path_order values"
+    }
+  ],
+  "composite_packs": {
+    "daily_packs": 90,
+    "days_over_20_direct_ids": 56,
+    "maximum_child_ids_in_one_day": 62,
+    "direct_api_limit": 20,
+    "import_ready": false
+  },
+  "limitations": [
+    "Structural validation does not prove pedagogical quality of every prerequisite.",
+    "Composite packs require a composite-aware consumer before import.",
+    "No content or runtime records were modified."
+  ]
+}
