@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-golden-vectors-not-connected",
+  "generated_on": "2026-12-07",
+  "policy_ref": "content/learning_review_policy.json",
+  "algorithm_ref": "docs/learning/LUXA-SPACED-RETRIEVAL-ENGINE-SPEC.md",
+  "intervals_days": [
+    1,
+    3,
+    7,
+    14,
+    30,
+    60,
+    120
+  ],
+  "time_basis": "UTC",
+  "note": "Expected scheduling outputs for a pure reference function. These vectors do not assert that the current production scheduler behaves this way.",
+  "cases": [
+    {
+      "id": "first-again",
+      "current_index": -1,
+      "successful_reviews": 0,
+      "grade": "again",
+      "response_result": "incorrect",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 0,
+      "due_at": "2026-12-07T10:05:00Z",
+      "lapses_delta": 1,
+      "successful_reviews_delta": 0
+    },
+    {
+      "id": "first-hard",
+      "current_index": -1,
+      "successful_reviews": 0,
+      "grade": "hard",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 0,
+      "due_at": "2026-12-07T22:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "first-good",
+      "current_index": -1,
+      "successful_reviews": 0,
+      "grade": "good",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 0,
+      "due_at": "2026-12-08T10:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "first-easy",
+      "current_index": -1,
+      "successful_reviews": 0,
+      "grade": "easy",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 1,
+      "due_at": "2026-12-10T10:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "good-from-one-day",
+      "current_index": 0,
+      "successful_reviews": 1,
+      "grade": "good",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 1,
+      "due_at": "2026-12-10T10:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "hard-keeps-three-day-step",
+      "current_index": 1,
+      "successful_reviews": 2,
+      "grade": "hard",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 1,
+      "due_at": "2026-12-10T10:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "good-from-seven-day-step",
+      "current_index": 2,
+      "successful_reviews": 3,
+      "grade": "good",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 3,
+      "due_at": "2026-12-21T10:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "easy-caps-at-120-days",
+      "current_index": 5,
+      "successful_reviews": 5,
+      "grade": "easy",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 6,
+      "due_at": "2027-04-06T10:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "good-stays-at-120-days",
+      "current_index": 6,
+      "successful_reviews": 6,
+      "grade": "good",
+      "response_result": "correct",
+      "now": "2026-12-07T10:00:00Z",
+      "expected_index": 6,
+      "due_at": "2027-04-06T10:00:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    },
+    {
+      "id": "easy-but-wrong-answer-normalizes-to-again",
+      "current_index": 3,
+      "successful_reviews": 3,
+      "grade": "easy",
+      "response_result": "incorrect",
+      "now": "2026-12-07T10:00:00Z",
+      "effective_grade": "again",
+      "expected_index": 0,
+      "due_at": "2026-12-07T10:05:00Z",
+      "lapses_delta": 1,
+      "successful_reviews_delta": 0
+    },
+    {
+      "id": "hard-but-unscorable-normalizes-to-again",
+      "current_index": 1,
+      "successful_reviews": 2,
+      "grade": "hard",
+      "response_result": "not-auto-scorable",
+      "now": "2026-12-07T10:00:00Z",
+      "effective_grade": "again",
+      "expected_index": 0,
+      "due_at": "2026-12-07T10:05:00Z",
+      "lapses_delta": 1,
+      "successful_reviews_delta": 0
+    },
+    {
+      "id": "utc-date-rollover",
+      "current_index": 0,
+      "successful_reviews": 1,
+      "grade": "good",
+      "response_result": "correct",
+      "now": "2026-12-31T23:30:00Z",
+      "expected_index": 1,
+      "due_at": "2027-01-03T23:30:00Z",
+      "lapses_delta": 0,
+      "successful_reviews_delta": 1
+    }
+  ],
+  "mastery_cases": [
+    {
+      "id": "vocab-recognition-only",
+      "target_type": "vocabulary-sense",
+      "evidence": [
+        "recognition"
+      ],
+      "delayed_reviews": 0,
+      "delayed_successes": 0,
+      "expected_mastered": false
+    },
+    {
+      "id": "vocab-four-dimensions-no-delayed",
+      "target_type": "vocabulary-sense",
+      "evidence": [
+        "recognition",
+        "recall",
+        "listening_recognition",
+        "sentence_use"
+      ],
+      "delayed_reviews": 0,
+      "delayed_successes": 0,
+      "expected_mastered": false
+    },
+    {
+      "id": "vocab-two-delayed-one-success",
+      "target_type": "vocabulary-sense",
+      "evidence": [
+        "recognition",
+        "recall",
+        "listening_recognition",
+        "sentence_use"
+      ],
+      "delayed_reviews": 2,
+      "delayed_successes": 1,
+      "expected_mastered": true
+    },
+    {
+      "id": "vocab-missing-audio",
+      "target_type": "vocabulary-sense",
+      "evidence": [
+        "recognition",
+        "recall",
+        "sentence_use"
+      ],
+      "delayed_reviews": 3,
+      "delayed_successes": 2,
+      "expected_mastered": false
+    },
+    {
+      "id": "reading-does-not-master-listening",
+      "target_type": "listening-skill",
+      "evidence": [
+        "reading_main_idea",
+        "reading_detail"
+      ],
+      "delayed_reviews": 2,
+      "delayed_successes": 2,
+      "expected_mastered": false
+    }
+  ]
+}
