@@ -2257,6 +2257,7 @@ export const levelTest = {
 export const daily = {
   title: 'اختبار اليوم',
   kicker: 'DAILY ASSESSMENT',
+  kickerAr: 'تقييم اليوم',
   subtitle: 'تحتاج إلى 80% على الأقل لاجتياز اليوم. إذا لم تنجح، يمكنك إعادة الاختبار.',
   passChip: '80% للاجتياز',
   prompt: 'اكمل الجملة',
@@ -2274,6 +2275,7 @@ export const daily = {
 export const dictionary = {
   title: 'القاموس',
   kicker: 'DICTIONARY',
+  kickerAr: 'القاموس',
   subtitle: 'كل كلمة في الدروس، مع صورتها وصوتها ومثال عليها. ⟦اكتب|اكتبي⟧ أي حرفين وابحث.',
   search: '⟦ابحث|ابحثي⟧',
   weekWord: 'كلمة الأسبوع',
@@ -2291,6 +2293,7 @@ export const dictionary = {
 export const library = {
   title: 'المكتبة',
   kicker: 'LIBRARY',
+  kickerAr: 'المكتبة',
   subtitle: 'قصص وحوارات ومقالات بالانجليزي، مقسمة على المستوى والوقت.',
   all: 'الكل',
   stories: 'قصص',
@@ -2300,6 +2303,7 @@ export const library = {
   levelValue: 'مستوى {l}',
   minutes: '{n} دقيقة',
   continueKicker: 'CONTINUE READING',
+  continueKickerAr: 'كمّل القراءة',
   stoppedAt: 'وقفت عند {n}%',
   continueCta: '⟦كمل|كملي⟧ القراءة',
   typeLabel: 'نوع المادة',
@@ -2311,6 +2315,7 @@ export const library = {
 
 export const story = {
   kicker: 'LIBRARY · STORY',
+  kickerAr: 'المكتبة · قصة',
   readTime: 'مستوى {l} · {n} دقائق قراءة',
   wordsTitle: 'كلمات في القصة',
   wordsCount: '{n} كلمات',
@@ -2327,6 +2332,7 @@ export const story = {
 export const sessions = {
   title: 'الأجهزة المسجّل دخولها',
   kicker: 'SESSIONS',
+  kickerAr: 'الجلسات',
   thisDevice: 'الجهاز ده',
   lastActive: 'آخر نشاط: {when}',
   endSession: 'إنهاء الجلسة',
@@ -2338,6 +2344,7 @@ export const sessions = {
 export const security = {
   title: 'التحقق بخطوتين',
   kicker: 'SECURITY',
+  kickerAr: 'الأمان',
   twoStepSub: 'يحمي حسابك بخطوة إضافية: رمز من تطبيق المصادقة أو رسالة على بريدك.',
   on: 'مفعل',
   off: 'متوقف',
@@ -2355,6 +2362,7 @@ export const security = {
 export const yourData = {
   title: 'بياناتك',
   kicker: 'YOUR DATA',
+  kickerAr: 'بياناتك',
   downloadTitle: 'بياناتك',
   downloadSub: 'نزّل نسخة من بياناتك في أي وقت',
   downloadBtn: 'نزّل نسخة من بياناتك',
@@ -2372,6 +2380,7 @@ export const yourData = {
 export const subscription = {
   title: 'الاشتراك',
   kicker: 'SUBSCRIPTION',
+  kickerAr: 'الاشتراك',
   sub: 'ادفع بمحفظة فودافون كاش — التفعيل بمراجعة يدوية',
   step1: 'اختار الباقة',
   tierAdult: 'البروميوم',
@@ -2420,6 +2429,7 @@ export const subscriptionDone = {
 export const orders = {
   title: 'طلباتي',
   kicker: 'MY ORDERS',
+  kickerAr: 'طلباتي',
   sub: '⟦تابع|تابعي⟧ حالة اشتراكك برقم الطلب',
   searchBtn: '⟦ابحث|ابحثي⟧',
   searchPlaceholder: '⟦ابحث|ابحثي⟧ بالرقم',
@@ -2456,6 +2466,7 @@ export const welcome = {
 export const searchPage = {
   title: 'البحث',
   kicker: 'ONE SEARCH ACROSS ALL THE CONTENT',
+  kickerAr: 'بحث واحد في كل المحتوى',
   sub: 'بحث واحد على كل المحتوى.',
   searchBtn: 'بحث',
   placeholder: '⟦ابحث|ابحثي⟧ في المحتوى',
@@ -2484,6 +2495,7 @@ export const searchPage = {
 export const communityHub = {
   title: 'مركز المجتمع',
   kicker: 'COMMUNITY HUB',
+  kickerAr: 'مركز المجتمع',
   sub: 'سؤال كل يوم، نقاش أسبوعي، نوادي على مزاجك، وصندوق اقتراحات بيسمعك.',
   tab_daily: 'السؤال اليومي',
   tab_discuss: 'النقاشات',
@@ -2549,6 +2561,7 @@ export const communityHub = {
 export const lessonWord = {
   title: 'الدرس',
   kicker: 'LESSON · STEP',
+  kickerAr: 'الدرس · خطوة',
   stepsTitle: 'خطوات الدرس',
   stepsCount: '3 من 6',
   step_word: 'الكلمة',

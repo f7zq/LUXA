@@ -7,6 +7,7 @@ import { MediaCard } from './trainParts';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
    والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
@@ -140,9 +141,7 @@ export function LessonWord() {
               3 / 6
             </span>
           </div>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">
-            {l.kicker} 3 OF 6
-          </span>
+          <Eyebrow ar={l.kickerAr} en={l.kicker} />
           <div className="mt-0.5 flex gap-1">
             {STEPS.map((s, k) => (
               <span

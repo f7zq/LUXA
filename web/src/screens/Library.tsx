@@ -77,15 +77,13 @@ export function Library() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{L.title}</h1>
-          <Eyebrow ar={L.kicker} en="" />
+          <Eyebrow ar={L.kickerAr} en={L.kicker} />
           <span className="mt-0.5 text-end text-[10.5px] leading-[1.9] text-ink3">{L.subtitle}</span>
         </header>
 
         <section className="card-warm hidden items-center gap-4 px-4 py-3.5 lg:flex">
           <div className="min-w-0 flex-1">
-            <span className="block text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">
-              {L.continueKicker}
-            </span>
+            <Eyebrow ar={L.continueKickerAr} en={L.continueKicker} />
             <b className="mt-0.5 block text-[14px] font-bold text-ink">{title(current)}</b>
             <div className="mt-1">{meta(current)}</div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">

@@ -2338,6 +2338,7 @@ export const en: Dict = {
     daily: {
       title: 'Daily assessment',
       kicker: 'DAILY ASSESSMENT',
+      kickerAr: '',
       subtitle: 'You need at least 80% to pass today. If you do not pass, you can retake the test.',
       passChip: '80% to pass',
       prompt: 'Complete the sentence',
@@ -2354,6 +2355,7 @@ export const en: Dict = {
     dictionary: {
       title: 'Dictionary',
       kicker: 'DICTIONARY',
+      kickerAr: '',
       subtitle: 'Every word from the lessons, with its picture, its sound and an example. Type any two letters to search.',
       search: 'Search',
       weekWord: 'Word of the week',
@@ -2370,6 +2372,7 @@ export const en: Dict = {
     library: {
       title: 'Library',
       kicker: 'LIBRARY',
+      kickerAr: '',
       subtitle: 'Stories, dialogues and articles in English, sorted by level and by time.',
       all: 'All',
       stories: 'Stories',
@@ -2379,6 +2382,7 @@ export const en: Dict = {
       levelValue: 'Level {l}',
       minutes: '{n} min',
       continueKicker: 'CONTINUE READING',
+      continueKickerAr: '',
       stoppedAt: 'Stopped at {n}%',
       continueCta: 'Keep reading',
       typeLabel: 'Kind of text',
@@ -2389,6 +2393,7 @@ export const en: Dict = {
     },
     story: {
       kicker: 'LIBRARY · STORY',
+      kickerAr: '',
       readTime: 'Level {l} · {n} min read',
       wordsTitle: 'Words in the story',
       wordsCount: '{n} words',
@@ -2404,6 +2409,7 @@ export const en: Dict = {
     sessions: {
       title: 'Signed-in devices',
       kicker: 'SESSIONS',
+      kickerAr: '',
       thisDevice: 'This device',
       lastActive: 'Last active: {when}',
       endSession: 'End session',
@@ -2414,6 +2420,7 @@ export const en: Dict = {
     security: {
       title: 'Two-step verification',
       kicker: 'SECURITY',
+      kickerAr: '',
       twoStepSub: 'Adds one more step to your sign-in: a code from your authenticator app or a message to your email.',
       on: 'On',
       off: 'Off',
@@ -2430,6 +2437,7 @@ export const en: Dict = {
     yourData: {
       title: 'Your data',
       kicker: 'YOUR DATA',
+      kickerAr: '',
       downloadTitle: 'Your data',
       downloadSub: 'Download a copy of your data at any time',
       downloadBtn: 'Download a copy of your data',
@@ -2446,6 +2454,7 @@ export const en: Dict = {
     subscription: {
       title: 'Subscription',
       kicker: 'SUBSCRIPTION',
+      kickerAr: '',
       sub: 'Pay with a Vodafone Cash wallet. Activation is reviewed by hand.',
       step1: 'Choose a plan',
       tierAdult: 'Premium',
@@ -2492,6 +2501,7 @@ export const en: Dict = {
     orders: {
       title: 'My requests',
       kicker: 'MY ORDERS',
+      kickerAr: '',
       sub: 'Track your subscription by request number',
       searchBtn: 'Search',
       searchPlaceholder: 'Search by number',
@@ -2526,6 +2536,7 @@ export const en: Dict = {
     searchPage: {
       title: 'Search',
       kicker: 'ONE SEARCH ACROSS ALL THE CONTENT',
+      kickerAr: '',
       sub: 'One search across all the content.',
       searchBtn: 'Search',
       placeholder: 'Search the content',
@@ -2553,6 +2564,7 @@ export const en: Dict = {
     communityHub: {
       title: 'Community hub',
       kicker: 'COMMUNITY HUB',
+      kickerAr: '',
       sub: 'A question every day, a weekly discussion, clubs that suit you, and a suggestion box that listens.',
       tab_daily: 'Daily question',
       tab_discuss: 'Discussions',
@@ -2617,6 +2629,7 @@ export const en: Dict = {
     lessonWord: {
       title: 'Lesson',
       kicker: 'LESSON · STEP',
+      kickerAr: '',
       stepsTitle: 'Lesson steps',
       stepsCount: '3 of 6',
       step_word: 'Word',

@@ -128,7 +128,7 @@ export function LibraryStory() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{title}</h1>
-          <Eyebrow ar={S.kicker} en="" />
+          <Eyebrow ar={S.kickerAr} en={S.kicker} />
         </header>
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1.9fr_1fr] lg:items-start lg:gap-5">

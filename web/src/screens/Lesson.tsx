@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
+import { Eyebrow } from '../ui/Eyebrow';
 
 /* 11 · 25 — /lesson. رحلتك التعليمية: هيرو «تابع من حيث وقفت»، المستويات، والوحدات بخطوات الدروس
    (عيب 18: الأرقام بترتيبها الصح، وعيب 32: كل وحدة بتفتح خطواتها). */
@@ -22,7 +23,7 @@ export function Lesson() {
         </header>
         <section className="card overflow-hidden p-0">
           <div className="flex flex-col gap-2 p-3.5">
-            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-goldBright">{l.hero.kicker}</span>
+            <Eyebrow ar={l.hero.kickerAr} en={l.hero.kicker} />
             <h2 className="m-0 text-[15px] font-bold leading-snug text-ink">{l.hero.unit}</h2>
             <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{l.hero.sub}</p>
             <div className="mt-1 flex items-center gap-2">
