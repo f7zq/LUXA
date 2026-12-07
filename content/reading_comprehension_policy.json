@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "source_of_truth": "content/stories_additional_23.json",
+  "supported_levels": [
+    "Foundation",
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "question_types": [
+    "multiple_choice"
+  ],
+  "answer_normalization": [
+    "Unicode NFC",
+    "case-insensitive English comparison",
+    "ignore basic punctuation",
+    "collapse whitespace"
+  ],
+  "assessment": {
+    "pass_score_source": "story.pass_score",
+    "unanswered": "incorrect",
+    "feedback_after_submission_only": true,
+    "automatic_mastery": false,
+    "progression_authorized": false
+  },
+  "publication": {
+    "all_content_requires_editorial_review": true,
+    "learner_delivery_enabled": false,
+    "translation_preview_enabled": false,
+    "audio_dependency": false
+  },
+  "privacy": {
+    "persistence": false,
+    "learner_response_storage": false
+  }
+}
