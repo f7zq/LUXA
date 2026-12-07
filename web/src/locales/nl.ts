@@ -100,7 +100,7 @@ export const nl = {
     ],
     "learningText": "Je bent op dag 12 van 90. Vandaag duurt 15 minuten op het scherm en daarbuiten, en 18 woorden moeten worden beoordeeld.",
     "learningCta": "Open je pad",
-    "discover": "Ontdek LUXA",
+    "discover": "Ontdek Kalimira",
     "note": "Leer in je eigen tempo, geniet van het proces en blijf dicht bij je gemeenschap."
   },
   "home": {
@@ -350,7 +350,7 @@ export const nl = {
             null,
             "Sommige functies zijn mogelijk experimenteel of niet beschikbaar in uw land; waar dat van toepassing is, zullen we dat zeggen."
           ],
-          "title": "Wat LUXA is"
+          "title": "Wat Kalimira is"
         },
         {
           "title": "Uw rekening",
@@ -377,7 +377,7 @@ export const nl = {
           "title": "Inhoud en eigendom",
           "body": [
             "Uw inhoud blijft van u. Door het te plaatsen, geeft u ons een niet-exclusieve licentie om het op het platform te tonen en te verspreiden zoals leden het zien.",
-            "Het platformontwerp, de lessen, het materiaal en de merken zijn eigendom van LUXA of haar licentiegevers en mogen niet worden gekopieerd of doorverkocht."
+            "Het platformontwerp, de lessen, het materiaal en de merken zijn eigendom van Kalimira of haar licentiegevers en mogen niet worden gekopieerd of doorverkocht."
           ]
         },
         {
@@ -411,12 +411,12 @@ export const nl = {
         {
           "title": "Contact",
           "body": [
-            "Als u vragen heeft over deze voorwaarden, schrijf dan naar support@luxa.example en wij zullen zo snel mogelijk antwoorden."
+            "Als u vragen heeft over deze voorwaarden, schrijf dan naar support@kalimira.example en wij zullen zo snel mogelijk antwoorden."
           ]
         }
       ],
       "updated": "Laatst bijgewerkt: december 2026",
-      "intro": "Welkom bij LUXA. Deze voorwaarden hebben betrekking op uw gebruik van het platform: de lessen, de community, de games en de berichten. Door het platform te gebruiken, gaat u ermee akkoord. Lees ze in uw eigen tempo en schrijf ons als er iets uitgelegd moet worden."
+      "intro": "Welkom bij Kalimira. Deze voorwaarden hebben betrekking op uw gebruik van het platform: de lessen, de community, de games en de berichten. Door het platform te gebruiken, gaat u ermee akkoord. Lees ze in uw eigen tempo en schrijf ons als er iets uitgelegd moet worden."
     },
     "privacy": {
       "updated": "Laatst bijgewerkt: december 2026",
@@ -453,7 +453,7 @@ export const nl = {
         {
           "title": "Contact",
           "body": [
-            "Voor elke privacyvraag kunt u schrijven naar support@luxa.example."
+            "Voor elke privacyvraag kunt u schrijven naar support@kalimira.example."
           ]
         }
       ]
@@ -539,11 +539,11 @@ export const nl = {
       "terms": "Voorwaarden",
       "pricing": "Prijzen",
       "contact": "Contact",
-      "rights": "© LUXA 2026",
+      "rights": "© Kalimira 2026",
       "sitemap": "Sitemap"
     },
     "band": {
-      "title": "Jouw plaats wacht bij LUXA.",
+      "title": "Jouw plaats wacht bij Kalimira.",
       "cta": "Word gratis lid",
       "eyebrow": "Klaar om te beginnen?"
     }
@@ -949,12 +949,12 @@ export const nl = {
           "name": "Salwa Abdelrahman",
           "role": "lid",
           "status": "actief",
-          "email": "salwa@luxa.app",
+          "email": "salwa@kalimira.app",
           "last": "4 minuten geleden",
           "joined": "12 maart"
         },
         {
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "name": "Mohammed Adel",
           "role": "lid",
           "status": "actief",
@@ -965,7 +965,7 @@ export const nl = {
           "role": "moderator",
           "name": "Mariam Elgendy",
           "status": "actief",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "joined": "28 januari",
           "last": "Een uur geleden"
         },
@@ -973,7 +973,7 @@ export const nl = {
           "role": "lid",
           "status": "geblokkeerd",
           "name": "Youssef Elsharif",
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "last": "Gisteren",
           "joined": "9 april"
         },
@@ -982,7 +982,7 @@ export const nl = {
           "role": "beheerder",
           "last": "Nu",
           "joined": "15 december",
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "name": "Nour Hassan"
         },
         {
@@ -990,7 +990,7 @@ export const nl = {
           "status": "actief",
           "last": "3 dagen geleden",
           "joined": "20 mei",
-          "email": "ahmed@luxa.app",
+          "email": "ahmed@kalimira.app",
           "name": "Achmed Samy"
         }
       ],
@@ -1320,7 +1320,7 @@ export const nl = {
       },
       "defaults": {
         "lang": "Arabisch",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "sub": "Naam, e-mailadres, standaardtaal en punten.",
       "maintenanceNote": "In de onderhoudsmodus zien bezoekers een bericht in plaats van de site.",
@@ -2993,7 +2993,7 @@ export const nl = {
   "notFound": {
     "title": "Pagina niet gevonden",
     "home": "Terug naar huis",
-    "mascotAlt": "De LUXA-mascotte",
+    "mascotAlt": "De Kalimira-mascotte",
     "body": "Deze link bestaat niet of het adres is gewijzigd.",
     "searchGo": "Zoekopdracht",
     "linksTitle": "Of begin vanaf hier",
@@ -3003,7 +3003,7 @@ export const nl = {
     "title": "Er is iets misgegaan",
     "home": "Terug naar huis",
     "retry": "Probeer het opnieuw",
-    "mascotAlt": "De LUXA-mascotte",
+    "mascotAlt": "De Kalimira-mascotte",
     "body": "Deze pagina kon niet worden weergegeven. Probeer het opnieuw. Als het probleem zich blijft voordoen, moet de pagina opnieuw worden geladen."
   },
   "pins": {
@@ -3120,7 +3120,7 @@ export const nl = {
       }
     ],
     "title": "Sitemap",
-    "intro": "Elke pagina in LUXA op één plek. Tik op een naam om er rechtstreeks naartoe te gaan."
+    "intro": "Elke pagina in Kalimira op één plek. Tik op een naam om er rechtstreeks naartoe te gaan."
   },
   "invite": {
     "copied": "Gekopieerd",

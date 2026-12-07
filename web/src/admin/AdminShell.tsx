@@ -94,7 +94,7 @@ export function AdminShell({ section, title, children }: { section: Section; tit
       <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-3 lg:px-5">
           <Link to="/" className="flex items-center gap-2 text-ink no-underline">
-            <span className="font-en text-[13px] font-black tracking-[0.14em]">LUXA</span>
+            <span className="font-en text-[13px] font-black tracking-[0.14em]">Kalimira</span>
             <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-semibold text-goldBright">
               {c.brand}
             </span>

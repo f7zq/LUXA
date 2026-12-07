@@ -4,7 +4,7 @@
 
 export const app = {
   back: 'رجوع',
-  name: 'LUXA',
+  name: 'Kalimira',
   search: '⟦ابحث عن أشخاص أو ألعاب أو مواضيع...|ابحثي عن أشخاص أو ألعاب أو مواضيع...|البحث عن أشخاص أو ألعاب أو مواضيع...⟧',
   account: 'حسابك',
   notifications: 'الإشعارات',
@@ -49,7 +49,7 @@ export const nav = {
   ],
   aria: 'التنقّل',
   more: 'المزيد',
-  plus: { title: 'LUXA Plus', sub: 'مميزات إضافية للمشتركين' },
+  plus: { title: 'Kalimira Plus', sub: 'مميزات إضافية للمشتركين' },
 } as const;
 
 export const side = {
@@ -58,7 +58,7 @@ export const side = {
   learningTitle: 'مسارك التعليمي',
   learningText: 'أنت في اليوم 12 من 90. درس اليوم 15 دقيقة على الشاشة والعمل، ولديك 18 كلمة مستحقة للمراجعة.',
   learningCta: '⟦افتح|افتحي⟧ مسارك',
-  discover: 'اكتشف LUXA',
+  discover: 'اكتشف Kalimira',
   discoverRows: [
     { title: 'الألعاب', sub: '⟦تعلّم|تعلّمي⟧ بالمنافسة', to: '/games' },
     { title: 'المجتمعات', sub: 'اهتمامات تجمعكم', to: '/communities' },
@@ -191,7 +191,7 @@ export const pending = {
 
 export const auth = {
   quote: 'كل يوم خطوة صغيرة، وبعد سنة تجد نفسك في مكان آخر.',
-  quoteSource: 'مجتمع LUXA · من لقاء القراءة الشهري',
+  quoteSource: 'مجتمع Kalimira · من لقاء القراءة الشهري',
   login: {
     title: 'تسجيل الدخول',
     sub: '⟦أكمل من حيث توقفت — دروسك ومجتمعاتك في انتظارك.|أكملي من حيث توقفت — دروسك ومجتمعاتك في انتظارك.|المتابعة من حيث توقفت — دروسك ومجتمعاتك في انتظارك.⟧',
@@ -296,12 +296,12 @@ export const legal = {
     title: 'شروط الاستخدام',
     updated: 'آخر تحديث: ديسمبر ٢٠٢٦',
     intro:
-      'مرحبًا بك في LUXA. هذه الشروط تنظم استخدامك للمنصة: الدروس، والمجتمع، والألعاب، والرسائل. باستخدامك المنصة فإنك توافق عليها. ⟦اقرأها بهدوء، وإن احتجت توضيحًا راسلنا.|اقرئيها بهدوء، وإن احتجت توضيحًا راسلينا.|يُستحسن قراءتها بهدوء، ولأي توضيح راسلنا.⟧',
+      'مرحبًا بك في Kalimira. هذه الشروط تنظم استخدامك للمنصة: الدروس، والمجتمع، والألعاب، والرسائل. باستخدامك المنصة فإنك توافق عليها. ⟦اقرأها بهدوء، وإن احتجت توضيحًا راسلنا.|اقرئيها بهدوء، وإن احتجت توضيحًا راسلينا.|يُستحسن قراءتها بهدوء، ولأي توضيح راسلنا.⟧',
     sections: [
       {
         title: 'نطاق الخدمة',
         body: [
-          'LUXA منصة لتعلّم اللغات تجمع الدروس والمجتمع في مكان واحد. نطوّر الخدمة باستمرار، وقد نضيف ميزات أو نعدّل أخرى بما لا يضر بحقوقك.',
+          'Kalimira منصة لتعلّم اللغات تجمع الدروس والمجتمع في مكان واحد. نطوّر الخدمة باستمرار، وقد نضيف ميزات أو نعدّل أخرى بما لا يضر بحقوقك.',
           'بعض الميزات قد تكون تجريبية أو غير متاحة في بلدك، وسنوضّح ذلك عند ظهوره.',
         ],
       },
@@ -322,7 +322,7 @@ export const legal = {
       {
         title: 'قواعد المجتمع',
         body: [
-          'المجتمع في LUXA مكان للتعلّم معًا. احترم من يختلف معك، وتجنّب خطاب الكراهية والتنمّر والتحريض.',
+          'المجتمع في Kalimira مكان للتعلّم معًا. احترم من يختلف معك، وتجنّب خطاب الكراهية والتنمّر والتحريض.',
           'يمكنك الإبلاغ عن أي محتوى مخالف، ونراجع البلاغات ونعمل عليها. لنا الحق في إزالة المحتوى أو تقييد الحساب عند تكرار المخالفة.',
         ],
       },
@@ -330,7 +330,7 @@ export const legal = {
         title: 'المحتوى والملكية',
         body: [
           'يظل محتواك ملكًا لك، ونشرك له يمنحنا ترخيصًا غير حصري لعرضه وتوزيعه داخل المنصة بالشكل الذي يظهر به للمستخدمين.',
-          'تصميم المنصة ودروسها وموادها وشعاراتها ملك لـ LUXA أو لمن رخّص لها، ولا يجوز نسخها أو إعادة بيعها.',
+          'تصميم المنصة ودروسها وموادها وشعاراتها ملك لـ Kalimira أو لمن رخّص لها، ولا يجوز نسخها أو إعادة بيعها.',
         ],
       },
       {
@@ -363,7 +363,7 @@ export const legal = {
       },
       {
         title: 'التواصل',
-        body: ['لأي سؤال عن هذه الشروط راسلنا على support@luxa.example، وسنرد في أقرب وقت.'],
+        body: ['لأي سؤال عن هذه الشروط راسلنا على support@kalimira.example، وسنرد في أقرب وقت.'],
       },
     ],
   },
@@ -402,7 +402,7 @@ export const legal = {
       },
       {
         title: 'التواصل',
-        body: ['لأي سؤال عن الخصوصية راسلنا على support@luxa.example.'],
+        body: ['لأي سؤال عن الخصوصية راسلنا على support@kalimira.example.'],
       },
     ],
   },
@@ -414,7 +414,7 @@ export const legal = {
     sections: [
       {
         title: 'البريد',
-        body: ['support@luxa.example', 'إذا كان الموضوع متعلقًا بحسابك، فاذكر اسم المستخدم الخاص بك في الرسالة لنصل إليك أسرع.'],
+        body: ['support@kalimira.example', 'إذا كان الموضوع متعلقًا بحسابك، فاذكر اسم المستخدم الخاص بك في الرسالة لنصل إليك أسرع.'],
       },
       {
         title: 'قبل أن تكتب',
@@ -518,7 +518,7 @@ export const invite = {
 export const sitemap = {
 
     title: 'خريطة الموقع',
-    intro: 'كل صفحة في LUXA في مكان واحد. اضغط على أي اسم تروح له مباشرة.',
+    intro: 'كل صفحة في Kalimira في مكان واحد. اضغط على أي اسم تروح له مباشرة.',
     groups: [
       {
         label: 'التعلّم',
@@ -638,7 +638,7 @@ export const landing = {
     eyebrow: 'مجتمع · ألعاب · تعلّم',
     titleA: '⟦تعلّم مع الناس،|تعلّمي مع الناس،|التعلّم مع الناس،⟧',
     titleB: '⟦والعب لتتقدّم.|والعبي لتتقدّم.|واللعب للتقدّم.⟧',
-    body: 'LUXA شركة تعليمية اجتماعية تجمع الأصدقاء والمنشورات والألعاب والتحديات في تجربة واحدة ممتعة.',
+    body: 'Kalimira شركة تعليمية اجتماعية تجمع الأصدقاء والمنشورات والألعاب والتحديات في تجربة واحدة ممتعة.',
     cta: '⟦ابدأ رحلتك|ابدئي رحلتك|بدء الرحلة⟧',
     haveAccount: 'لديك حساب؟',
     signIn: '⟦سجّل الدخول|سجّلي الدخول|تسجيل الدخول⟧',
@@ -661,8 +661,8 @@ export const landing = {
       { title: 'تقدّم بالوتيرة التي تناسبك', body: 'دروس ومهارات ومستويات لمتابعة التطوّر.' },
     ],
   },
-  band: { eyebrow: 'البدء الآن؟', title: 'مكانك ينتظرك في LUXA.', cta: '⟦انضم إلى LUXA|انضمي إلى LUXA|الانضمام إلى LUXA⟧', arrow: '\u2190' },
-  footer: { rights: '© LUXA 2026', terms: 'الشروط', privacy: 'الخصوصية', pricing: 'الأسعار', contact: 'تواصل معنا', sitemap: 'خريطة الموقع' },
+  band: { eyebrow: 'البدء الآن؟', title: 'مكانك ينتظرك في Kalimira.', cta: '⟦انضم إلى Kalimira|انضمي إلى Kalimira|الانضمام إلى Kalimira⟧', arrow: '\u2190' },
+  footer: { rights: '© Kalimira 2026', terms: 'الشروط', privacy: 'الخصوصية', pricing: 'الأسعار', contact: 'تواصل معنا', sitemap: 'خريطة الموقع' },
 } as const;
 
 /* 03 · 13 · 16 · 28 · 29 — the messages screens. The people and the messages are short samples: there is no
@@ -1008,7 +1008,7 @@ export const adminHub = {
       {
         id: 'u1',
         name: 'سلوى عبد الرحمن',
-        email: 'salwa@luxa.app',
+        email: 'salwa@kalimira.app',
         role: 'member',
         status: 'active',
         last: 'قبل ٤ دقائق',
@@ -1017,7 +1017,7 @@ export const adminHub = {
       {
         id: 'u2',
         name: 'محمد عادل',
-        email: 'm.adel@luxa.app',
+        email: 'm.adel@kalimira.app',
         role: 'member',
         status: 'active',
         last: 'قبل ١٨ دقيقة',
@@ -1026,7 +1026,7 @@ export const adminHub = {
       {
         id: 'u3',
         name: 'مريم الجندي',
-        email: 'mariam@luxa.app',
+        email: 'mariam@kalimira.app',
         role: 'moderator',
         status: 'active',
         last: 'قبل ساعة',
@@ -1035,7 +1035,7 @@ export const adminHub = {
       {
         id: 'u4',
         name: 'يوسف الشريف',
-        email: 'youssef@luxa.app',
+        email: 'youssef@kalimira.app',
         role: 'member',
         status: 'blocked',
         last: 'أمس',
@@ -1044,7 +1044,7 @@ export const adminHub = {
       {
         id: 'u5',
         name: 'نور حسن',
-        email: 'nour@luxa.app',
+        email: 'nour@kalimira.app',
         role: 'admin',
         status: 'active',
         last: 'الآن',
@@ -1053,7 +1053,7 @@ export const adminHub = {
       {
         id: 'u6',
         name: 'أحمد سامي',
-        email: 'ahmed@luxa.app',
+        email: 'ahmed@kalimira.app',
         role: 'member',
         status: 'active',
         last: 'قبل ٣ أيام',
@@ -1422,8 +1422,8 @@ export const adminHub = {
     },
     maintenanceNote: 'في وضع الصيانة المستخدمين بيشوفوا رسالة بدل الموقع.',
     defaults: {
-      site: 'LUXA',
-      email: 'support@luxa.app',
+      site: 'Kalimira',
+      email: 'support@kalimira.app',
       lang: 'العربية',
       points: '١٠',
     },
@@ -1895,7 +1895,7 @@ export const profile = {
   eyebrow: 'PROFILE',
   eyebrowAr: 'الملف الشخصي',
   avatar: 'P',
-  plus: 'LUXA Plus',
+  plus: 'Kalimira Plus',
   name: 'مصطفى الجوهري',
   handle: 'UR_mostafa · انضم في 2025',
   bio: 'أتعلم الإنجليزية كل يوم وأشارك ما أتعلمه. مهتم بالتصميم والمجتمعات، وأحب خوض تحدّي المفردات قبل النوم.',
@@ -2114,7 +2114,7 @@ export const profile = {
       unsupported: 'هذا المتصفح لا يدعم إشعارات النظام.',
       enable: 'تفعيل',
       test: '⟦جرّب|جرّبي⟧ إشعارًا',
-      testTitle: 'LUXA',
+      testTitle: 'Kalimira',
       testBody: 'إشعار تجريبي من إعداداتك.',
       granted: 'فُعِّلت إشعارات المتصفح',
       deniedToast: 'المتصفح رفض صلاحية الإشعارات',
@@ -3028,7 +3028,7 @@ export const notFound = {
   searchPh: 'ابحث عن درس أو كلمة أو موضوع',
   searchGo: 'ابحث',
   linksTitle: 'أو ابدأ من هنا',
-  mascotAlt: 'شخصية LUXA',
+  mascotAlt: 'شخصية Kalimira',
 };
 
 export const errorPage = {
@@ -3037,7 +3037,7 @@ export const errorPage = {
   body: 'تعذّر عرض هذه الصفحة. يمكن إعادة المحاولة، وإن تكرر الخطأ يلزم إعادة فتح الصفحة.',
   retry: 'إعادة المحاولة',
   home: 'العودة للرئيسية',
-  mascotAlt: 'شخصية LUXA',
+  mascotAlt: 'شخصية Kalimira',
 };
 
 /* The three choices the member makes once, right after the account steps: interface language, what they

@@ -129,7 +129,7 @@ const TRANSACTIONS: Transaction[] = [
 ];
 
 const COUPONS: Coupon[] = [
-  { code: 'LUXA10', off: 10, used: 42, cap: 100, expiresAt: '2026-12-31' },
+  { code: 'KALIMIRA10', off: 10, used: 42, cap: 100, expiresAt: '2026-12-31' },
   { code: 'WELCOME', off: 25, used: 118, cap: 200, expiresAt: '2027-01-15' },
   { code: 'RAMADAN', off: 15, used: 200, cap: 200, expiresAt: '2026-04-10' },
 ];

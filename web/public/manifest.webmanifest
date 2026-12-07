@@ -1,7 +1,7 @@
 {
-  "name": "LUXA",
-  "short_name": "LUXA",
-  "description": "LUXA — مجتمع الكلمة الحرة. تحدث في غرف صوتية، اكتب، وتابع من يقرأ.",
+  "name": "Kalimira",
+  "short_name": "Kalimira",
+  "description": "Kalimira — مجتمع الكلمة الحرة. تحدث في غرف صوتية، اكتب، وتابع من يقرأ.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",

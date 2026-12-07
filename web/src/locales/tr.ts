@@ -100,7 +100,7 @@ export const tr = {
     ],
     "learningText": "90'ın 12. günündesiniz. Bugün ekranda ve kapalı olarak 15 dakika sürüyor ve 18 kelimenin gözden geçirilmesi gerekiyor.",
     "learningCta": "Yolunu aç",
-    "discover": "LUXA'yı keşfedin",
+    "discover": "Kalimira'yı keşfedin",
     "note": "Kendi hızınızda öğrenin, sürecin tadını çıkarın ve topluluğunuza yakın kalın."
   },
   "home": {
@@ -344,10 +344,10 @@ export const tr = {
     },
     "terms": {
       "updated": "Son güncelleme: Aralık 2026",
-      "intro": "LUXA'ya hoş geldiniz. Bu şartlar platformu kullanımınızı kapsar: dersler, topluluk, oyunlar ve mesajlar. Platformu kullanarak bunları kabul etmiş olursunuz. Bunları kendi hızınızda okuyun ve açıklanması gereken bir şey olursa bize yazın.",
+      "intro": "Kalimira'ya hoş geldiniz. Bu şartlar platformu kullanımınızı kapsar: dersler, topluluk, oyunlar ve mesajlar. Platformu kullanarak bunları kabul etmiş olursunuz. Bunları kendi hızınızda okuyun ve açıklanması gereken bir şey olursa bize yazın.",
       "sections": [
         {
-          "title": "LUXA nedir?",
+          "title": "Kalimira nedir?",
           "body": [
             null,
             "Bazı özellikler ülkenizde deneysel veya kullanılamıyor olabilir; bunun geçerli olduğu yerde öyle söyleyeceğiz."
@@ -378,7 +378,7 @@ export const tr = {
           "title": "İçerik ve sahiplik",
           "body": [
             "İçeriğiniz size ait kalır. Bunu yayınlayarak bize, bunu üyelerin göreceği şekilde platformda göstermemiz ve dağıtmamız için münhasır olmayan bir lisans vermiş olursunuz.",
-            "Platform tasarımı, dersler, materyaller ve markalar LUXA'ya veya lisans verenlerine aittir ve kopyalanamaz veya yeniden satılamaz."
+            "Platform tasarımı, dersler, materyaller ve markalar Kalimira'ya veya lisans verenlerine aittir ve kopyalanamaz veya yeniden satılamaz."
           ]
         },
         {
@@ -412,7 +412,7 @@ export const tr = {
         {
           "title": "Temas etmek",
           "body": [
-            "Bu şartlarla ilgili sorularınız için support@luxa.example adresine yazın; mümkün olan en kısa sürede yanıt vereceğiz."
+            "Bu şartlarla ilgili sorularınız için support@kalimira.example adresine yazın; mümkün olan en kısa sürede yanıt vereceğiz."
           ]
         }
       ],
@@ -452,7 +452,7 @@ export const tr = {
         {
           "title": "Temas etmek",
           "body": [
-            "Gizlilikle ilgili herhangi bir soru için support@luxa.example adresine yazın."
+            "Gizlilikle ilgili herhangi bir soru için support@kalimira.example adresine yazın."
           ]
         }
       ],
@@ -538,13 +538,13 @@ export const tr = {
       "privacy": "Mahremiyet",
       "pricing": "Fiyatlandırma",
       "contact": "Temas etmek",
-      "rights": "© LUXA 2026",
+      "rights": "© Kalimira 2026",
       "terms": "Şartlar",
       "sitemap": "Site haritası"
     },
     "band": {
       "eyebrow": "Başlamaya hazır mısınız?",
-      "title": "LUXA'da yeriniz sizi bekliyor.",
+      "title": "Kalimira'da yeriniz sizi bekliyor.",
       "cta": "Ücretsiz katılın"
     }
   },
@@ -951,7 +951,7 @@ export const tr = {
           "name": "Salva Abdelrahman",
           "role": "üye",
           "status": "aktif",
-          "email": "salwa@luxa.app",
+          "email": "salwa@kalimira.app",
           "last": "4 dakika önce",
           "joined": "12 Mart"
         },
@@ -959,13 +959,13 @@ export const tr = {
           "role": "üye",
           "status": "aktif",
           "last": "18 dakika önce",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "name": "Muhammed Adel",
           "joined": "3 Şubat"
         },
         {
           "name": "Meryem Elgendy",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "role": "moderatör",
           "status": "aktif",
           "last": "Bir saat önce",
@@ -975,7 +975,7 @@ export const tr = {
           "status": "engellendi",
           "role": "üye",
           "last": "Dün",
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "name": "Yusuf El Şerif",
           "joined": "9 Nisan"
         },
@@ -985,12 +985,12 @@ export const tr = {
           "status": "aktif",
           "role": "yönetici",
           "joined": "15 Aralık",
-          "email": "nour@luxa.app"
+          "email": "nour@kalimira.app"
         },
         {
           "role": "üye",
           "status": "aktif",
-          "email": "ahmed@luxa.app",
+          "email": "ahmed@kalimira.app",
           "name": "Ahmed Sami",
           "joined": "20 Mayıs",
           "last": "3 gün önce"
@@ -1326,7 +1326,7 @@ export const tr = {
       },
       "defaults": {
         "lang": "Arapça",
-        "email": "destek@luxa.app"
+        "email": "destek@kalimira.app"
       },
       "save": "Ayarları kaydet",
       "sub": "Ad, e-posta, varsayılan dil ve puanlar.",
@@ -2993,7 +2993,7 @@ export const tr = {
   "notFound": {
     "title": "Sayfa bulunamadı",
     "home": "Eve dön",
-    "mascotAlt": "LUXA maskotu",
+    "mascotAlt": "Kalimira maskotu",
     "body": "Bu bağlantı mevcut değil veya adresi değişmiş.",
     "searchGo": "Aramak",
     "linksTitle": "Veya buradan başlayın",
@@ -3003,7 +3003,7 @@ export const tr = {
     "retry": "Tekrar deneyin",
     "home": "Eve dön",
     "title": "Bir şeyler ters gitti",
-    "mascotAlt": "LUXA maskotu",
+    "mascotAlt": "Kalimira maskotu",
     "body": "Bu sayfa gösterilemedi. Tekrar deneyin; bu durum devam ederse sayfanın yeniden yüklenmesi gerekir."
   },
   "pins": {
@@ -3120,7 +3120,7 @@ export const tr = {
       }
     ],
     "title": "Site haritası",
-    "intro": "LUXA'daki her sayfa tek bir yerde. Doğrudan oraya gitmek için herhangi bir isme dokunun."
+    "intro": "Kalimira'daki her sayfa tek bir yerde. Doğrudan oraya gitmek için herhangi bir isme dokunun."
   },
   "invite": {
     "send": "Davet etmek",

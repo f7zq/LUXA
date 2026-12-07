@@ -369,7 +369,7 @@ export const ja = {
         {
           "body": [
             "あなたのコンテンツはあなたのもののままです。投稿することで、メンバーが閲覧できるプラットフォーム内で表示および配布するための非独占的ライセンスを当社に付与することになります。",
-            "プラットフォームのデザイン、レッスン、マテリアル、およびマークは LUXA またはそのライセンサーに帰属し、コピーまたは再販することはできません。"
+            "プラットフォームのデザイン、レッスン、マテリアル、およびマークは Kalimira またはそのライセンサーに帰属し、コピーまたは再販することはできません。"
           ],
           "title": "コンテンツと所有権"
         },
@@ -404,7 +404,7 @@ export const ja = {
         {
           "title": "接触",
           "body": [
-            "これらの規約に関する質問がある場合は、support@luxa.example までご連絡ください。できるだけ早く返信させていただきます。"
+            "これらの規約に関する質問がある場合は、support@kalimira.example までご連絡ください。できるだけ早く返信させていただきます。"
           ]
         }
       ],
@@ -452,7 +452,7 @@ export const ja = {
         {
           "title": "接触",
           "body": [
-            "プライバシーに関する質問がある場合は、support@luxa.example までお問い合わせください。"
+            "プライバシーに関する質問がある場合は、support@kalimira.example までお問い合わせください。"
           ]
         }
       ],
@@ -464,7 +464,7 @@ export const ja = {
         {
           "title": "電子メール",
           "body": [
-            "support@luxa.example",
+            "support@kalimira.example",
             "自分のアカウントに関するものである場合は、より早く見つけられるようにユーザー名を含めてください。"
           ]
         },
@@ -545,7 +545,7 @@ export const ja = {
     "band": {
       "cta": "無料で参加",
       "eyebrow": "始める準備はできていますか?",
-      "title": "あなたの場所はLUXAで待っています。"
+      "title": "あなたの場所はKalimiraで待っています。"
     }
   },
   "admin": {
@@ -954,14 +954,14 @@ export const ja = {
           "status": "アクティブ",
           "role": "メンバー",
           "last": "4分前",
-          "email": "salwa@luxa.app",
+          "email": "salwa@kalimira.app",
           "joined": "3月12日"
         },
         {
           "role": "メンバー",
           "status": "アクティブ",
           "joined": "2月3日",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "last": "18分前",
           "name": "モハメド・アデル"
         },
@@ -969,7 +969,7 @@ export const ja = {
           "name": "マリアム・エルゲンディ",
           "role": "モデレータ",
           "status": "アクティブ",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "joined": "1月28日",
           "last": "1時間前"
         },
@@ -977,12 +977,12 @@ export const ja = {
           "role": "メンバー",
           "last": "昨日",
           "status": "ブロックされました",
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "name": "ユセフ・エルシャリフ",
           "joined": "4月9日"
         },
         {
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "name": "ヌール・ハッサン",
           "status": "アクティブ",
           "last": "今",
@@ -992,7 +992,7 @@ export const ja = {
         {
           "role": "メンバー",
           "status": "アクティブ",
-          "email": "ahmed@luxa.app",
+          "email": "ahmed@kalimira.app",
           "name": "アーメド・サミー",
           "joined": "5月20日",
           "last": "3日前"
@@ -1329,7 +1329,7 @@ export const ja = {
       "saved": "設定が保存されました",
       "defaults": {
         "lang": "アラビア語",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "maintenanceNote": "メンテナンス モードでは、訪問者にはサイトではなくメッセージが表示されます。"
     },
@@ -2994,7 +2994,7 @@ export const ja = {
     "title": "ページが見つかりません",
     "home": "家に戻る",
     "body": "このリンクは存在しないか、アドレスが変更されています。",
-    "mascotAlt": "LUXAのマスコット",
+    "mascotAlt": "Kalimiraのマスコット",
     "searchGo": "検索",
     "linksTitle": "またはここから始めてください",
     "searchPh": "レッスン、単語、トピックを検索する"
@@ -3003,7 +3003,7 @@ export const ja = {
     "title": "何か問題が発生しました",
     "home": "家に戻る",
     "retry": "もう一度やり直してください",
-    "mascotAlt": "LUXAのマスコット",
+    "mascotAlt": "Kalimiraのマスコット",
     "body": "このページは表示できませんでした。もう一度試してください。この問題が引き続き発生する場合は、ページを再読み込みする必要があります。"
   },
   "pins": {
@@ -3120,7 +3120,7 @@ export const ja = {
       }
     ],
     "title": "サイトマップ",
-    "intro": "LUXA のすべてのページを 1 か所にまとめました。任意の名前をタップすると、そこに直接移動します。"
+    "intro": "Kalimira のすべてのページを 1 か所にまとめました。任意の名前をタップすると、そこに直接移動します。"
   },
   "invite": {
     "copied": "コピーされました",

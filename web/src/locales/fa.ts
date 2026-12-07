@@ -340,7 +340,7 @@ export const fa = {
       "updated": "آخرین به روز رسانی: دسامبر 2026",
       "sections": [
         {
-          "title": "LUXA چیست",
+          "title": "Kalimira چیست",
           "body": [
             null,
             "برخی از ویژگی‌ها ممکن است در کشور شما آزمایشی یا در دسترس نباشند. در جایی که صدق می کند، خواهیم گفت."
@@ -371,7 +371,7 @@ export const fa = {
           "title": "محتوا و مالکیت",
           "body": [
             "محتوای شما مال شما می ماند. با ارسال آن به ما مجوزی غیر انحصاری می دهید تا آن را همانطور که اعضا می بینند در داخل پلتفرم نمایش و توزیع کنیم.",
-            "طراحی پلت فرم، درس ها، مواد و علائم متعلق به LUXA یا مجوز دهندگان آن است و قابل کپی یا فروش مجدد نیست."
+            "طراحی پلت فرم، درس ها، مواد و علائم متعلق به Kalimira یا مجوز دهندگان آن است و قابل کپی یا فروش مجدد نیست."
           ]
         },
         {
@@ -405,7 +405,7 @@ export const fa = {
         {
           "title": "تماس بگیرید",
           "body": [
-            "برای هرگونه سوال در مورد این شرایط به support@luxa.example بنویسید و ما در اسرع وقت پاسخ خواهیم داد."
+            "برای هرگونه سوال در مورد این شرایط به support@kalimira.example بنویسید و ما در اسرع وقت پاسخ خواهیم داد."
           ]
         }
       ],
@@ -452,7 +452,7 @@ export const fa = {
         {
           "title": "تماس بگیرید",
           "body": [
-            "برای هرگونه سوال در مورد حریم خصوصی، به support@luxa.example بنویسید."
+            "برای هرگونه سوال در مورد حریم خصوصی، به support@kalimira.example بنویسید."
           ]
         }
       ],
@@ -464,7 +464,7 @@ export const fa = {
         {
           "title": "ایمیل",
           "body": [
-            "support@luxa.example",
+            "support@kalimira.example",
             "اگر مربوط به حساب شما است، نام کاربری خود را وارد کنید تا بتوانیم سریعتر آن را پیدا کنیم."
           ]
         },
@@ -544,7 +544,7 @@ export const fa = {
       "privacy": "حریم خصوصی",
       "pricing": "قیمت گذاری",
       "contact": "تماس بگیرید",
-      "rights": "© LUXA 2026",
+      "rights": "© Kalimira 2026",
       "sitemap": "نقشه سایت"
     }
   },
@@ -949,12 +949,12 @@ export const fa = {
           "status": "فعال",
           "last": "4 دقیقه پیش",
           "joined": "12 مارس",
-          "email": "salwa@luxa.app",
+          "email": "salwa@kalimira.app",
           "role": "عضو"
         },
         {
           "name": "محمد عادل",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "status": "فعال",
           "joined": "3 فوریه",
           "last": "18 دقیقه پیش",
@@ -966,14 +966,14 @@ export const fa = {
           "role": "ناظم",
           "last": "یک ساعت پیش",
           "joined": "28 ژانویه",
-          "email": "mariam@luxa.app"
+          "email": "mariam@kalimira.app"
         },
         {
           "role": "عضو",
           "last": "دیروز",
           "status": "مسدود شده است",
           "joined": "9 آوریل",
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "name": "یوسف الشریف"
         },
         {
@@ -982,7 +982,7 @@ export const fa = {
           "last": "در حال حاضر",
           "joined": "15 دسامبر",
           "name": "نور حسن",
-          "email": "nour@luxa.app"
+          "email": "nour@kalimira.app"
         },
         {
           "role": "عضو",
@@ -990,7 +990,7 @@ export const fa = {
           "last": "3 روز پیش",
           "joined": "20 می",
           "name": "احمد سامی",
-          "email": "ahmed@luxa.app"
+          "email": "ahmed@kalimira.app"
         }
       ],
       "passwordNote": "تنظیم مجدد رمز عبور یک مکان نگهدار است: به یک صندوق پستی کارآمد نیاز دارد.",
@@ -1327,7 +1327,7 @@ export const fa = {
       "sub": "نام، ایمیل، زبان پیش فرض و امتیاز.",
       "defaults": {
         "lang": "عربی",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "saved": "تنظیمات ذخیره شد",
       "save": "تنظیمات را ذخیره کنید",
@@ -2994,7 +2994,7 @@ export const fa = {
     "title": "صفحه پیدا نشد",
     "home": "بازگشت به خانه",
     "body": "این لینک وجود ندارد یا آدرس آن تغییر کرده است.",
-    "mascotAlt": "طلسم LUXA",
+    "mascotAlt": "طلسم Kalimira",
     "searchGo": "جستجو کنید",
     "linksTitle": "یا از اینجا شروع کنید",
     "searchPh": "یک درس، یک کلمه یا یک موضوع را جستجو کنید"
@@ -3004,7 +3004,7 @@ export const fa = {
     "retry": "دوباره امتحان کنید",
     "home": "بازگشت به خانه",
     "body": "این صفحه نمایش داده نشد. دوباره امتحان کنید، و اگر این اتفاق افتاد، صفحه نیاز به بارگیری مجدد دارد.",
-    "mascotAlt": "طلسم LUXA"
+    "mascotAlt": "طلسم Kalimira"
   },
   "pins": {
     "badge": "پین شده",
@@ -3120,7 +3120,7 @@ export const fa = {
         "label": "حساب و کمک"
       }
     ],
-    "intro": "هر صفحه در LUXA در یک مکان. روی هر نامی ضربه بزنید تا مستقیماً به آنجا بروید."
+    "intro": "هر صفحه در Kalimira در یک مکان. روی هر نامی ضربه بزنید تا مستقیماً به آنجا بروید."
   },
   "invite": {
     "copy": "لینک را کپی کنید",

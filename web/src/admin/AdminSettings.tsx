@@ -97,10 +97,10 @@ export function AdminSettings() {
         {tab === 'general' && (
           <section className="card p-3.5">
             {rows([
-              { k: d.generalRows.name, v: 'LUXA' },
+              { k: d.generalRows.name, v: 'Kalimira' },
               { k: d.generalRows.lang, v: 'العربية' },
               { k: d.generalRows.tz, v: visitorTz },
-              { k: d.generalRows.contact, v: 'support@luxa.example' },
+              { k: d.generalRows.contact, v: 'support@kalimira.example' },
             ])}
           </section>
         )}
@@ -127,7 +127,7 @@ export function AdminSettings() {
         {tab === 'seo' && (
           <section className="card p-3.5">
             {rows([
-              { k: d.seoRows.title, v: 'LUXA' },
+              { k: d.seoRows.title, v: 'Kalimira' },
               { k: d.seoRows.desc, v: '—' },
               { k: d.seoRows.share, v: '—' },
             ])}

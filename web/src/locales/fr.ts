@@ -99,7 +99,7 @@ export const fr = {
     ],
     "learningText": "Vous êtes au jour 12 sur 90. Aujourd'hui, cela prend 15 minutes à l'écran et hors tension, et 18 mots doivent être révisés.",
     "note": "Apprenez à votre rythme, appréciez le processus et restez proche de votre communauté.",
-    "discover": "Découvrez LUXA",
+    "discover": "Découvrez Kalimira",
     "learningTitle": "Votre parcours d'apprentissage",
     "learningCta": "Ouvrez votre chemin"
   },
@@ -347,7 +347,7 @@ export const fr = {
       "updated": "Dernière mise à jour : décembre 2026",
       "sections": [
         {
-          "title": "Qu'est-ce que LUXA",
+          "title": "Qu'est-ce que Kalimira",
           "body": [
             null,
             "Certaines fonctionnalités peuvent être expérimentales ou indisponibles dans votre pays ; nous le dirons lorsque cela s’applique."
@@ -377,7 +377,7 @@ export const fr = {
         {
           "body": [
             "Votre contenu reste le vôtre. En le publiant, vous nous accordez une licence non exclusive pour l'afficher et le distribuer sur la plateforme tel que les membres le voient.",
-            "La conception de la plateforme, les leçons, le matériel et les marques appartiennent à LUXA ou à ses concédants de licence et ne peuvent être copiés ou revendus."
+            "La conception de la plateforme, les leçons, le matériel et les marques appartiennent à Kalimira ou à ses concédants de licence et ne peuvent être copiés ou revendus."
           ],
           "title": "Contenu et propriété"
         },
@@ -412,11 +412,11 @@ export const fr = {
         {
           "title": "Contact",
           "body": [
-            "Pour toute question concernant ces conditions, écrivez à support@luxa.example et nous vous répondrons dans les plus brefs délais."
+            "Pour toute question concernant ces conditions, écrivez à support@kalimira.example et nous vous répondrons dans les plus brefs délais."
           ]
         }
       ],
-      "intro": "Bienvenue chez LUXA. Ces conditions couvrent votre utilisation de la plateforme : les cours, la communauté, les jeux et les messages. En utilisant la plateforme, vous les acceptez. Lisez-les à votre rythme et écrivez-nous si quelque chose nécessite des explications."
+      "intro": "Bienvenue chez Kalimira. Ces conditions couvrent votre utilisation de la plateforme : les cours, la communauté, les jeux et les messages. En utilisant la plateforme, vous les acceptez. Lisez-les à votre rythme et écrivez-nous si quelque chose nécessite des explications."
     },
     "privacy": {
       "title": "Politique de confidentialité",
@@ -452,7 +452,7 @@ export const fr = {
         {
           "title": "Contact",
           "body": [
-            "Pour toute question relative à la confidentialité, écrivez à support@luxa.example."
+            "Pour toute question relative à la confidentialité, écrivez à support@kalimira.example."
           ]
         }
       ],
@@ -538,12 +538,12 @@ export const fr = {
       "privacy": "Confidentialité",
       "pricing": "Tarifs",
       "contact": "Contact",
-      "rights": "© LUXA 2026",
+      "rights": "© Kalimira 2026",
       "terms": "Termes",
       "sitemap": "Plan du site"
     },
     "band": {
-      "title": "Votre place vous attend chez LUXA.",
+      "title": "Votre place vous attend chez Kalimira.",
       "cta": "Inscrivez-vous gratuitement",
       "eyebrow": "Prêt à commencer ?"
     }
@@ -949,12 +949,12 @@ export const fr = {
           "role": "membre",
           "last": "il y a 4 minutes",
           "joined": "12 mars",
-          "email": "salwa@luxa.app"
+          "email": "salwa@kalimira.app"
         },
         {
           "status": "actif",
           "role": "membre",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "joined": "3 février",
           "last": "il y a 18 minutes",
           "name": "Mohamed Adel"
@@ -963,7 +963,7 @@ export const fr = {
           "name": "Mariam Elgendy",
           "role": "modérateur",
           "status": "actif",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "joined": "28 janvier",
           "last": "Il y a une heure"
         },
@@ -973,13 +973,13 @@ export const fr = {
           "last": "Hier",
           "name": "Youssef Elcharif",
           "joined": "9 avril",
-          "email": "youssef@luxa.app"
+          "email": "youssef@kalimira.app"
         },
         {
           "status": "actif",
           "role": "administrateur",
           "last": "Maintenant",
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "name": "Nour Hassan",
           "joined": "15 décembre"
         },
@@ -989,7 +989,7 @@ export const fr = {
           "joined": "20 mai",
           "name": "Ahmed Samy",
           "last": "il y a 3 jours",
-          "email": "ahmed@luxa.app"
+          "email": "ahmed@kalimira.app"
         }
       ],
       "unblocked": "Compte débloqué",
@@ -1327,7 +1327,7 @@ export const fr = {
       },
       "defaults": {
         "lang": "arabe",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "maintenanceNote": "En mode maintenance, les visiteurs voient un message à la place du site.",
       "saved": "Paramètres enregistrés",
@@ -2993,7 +2993,7 @@ export const fr = {
   "notFound": {
     "title": "Page introuvable",
     "home": "Retour à la maison",
-    "mascotAlt": "La mascotte LUXA",
+    "mascotAlt": "La mascotte Kalimira",
     "body": "Ce lien n'existe pas, ou son adresse a changé.",
     "searchGo": "Recherche",
     "searchPh": "Rechercher une leçon, un mot ou un sujet",
@@ -3003,7 +3003,7 @@ export const fr = {
     "retry": "Essayer à nouveau",
     "home": "Retour à la maison",
     "title": "Quelque chose s'est mal passé",
-    "mascotAlt": "La mascotte LUXA",
+    "mascotAlt": "La mascotte Kalimira",
     "body": "Cette page n'a pas pu être affichée. Réessayez, et si cela continue, la page doit être rechargée."
   },
   "pins": {
@@ -3120,7 +3120,7 @@ export const fr = {
       }
     ],
     "title": "Plan du site",
-    "intro": "Chaque page de LUXA en un seul endroit. Appuyez sur n’importe quel nom pour y accéder directement."
+    "intro": "Chaque page de Kalimira en un seul endroit. Appuyez sur n’importe quel nom pour y accéder directement."
   },
   "invite": {
     "close": "Fermer",

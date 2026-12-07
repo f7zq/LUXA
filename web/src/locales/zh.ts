@@ -352,7 +352,7 @@ export const zh = {
             null,
             "某些功能可能在您所在的国家/地区处于实验阶段或不可用；在适用的情况下我们会这样说。"
           ],
-          "title": "LUXA 是什么"
+          "title": "Kalimira 是什么"
         },
         {
           "body": [
@@ -378,7 +378,7 @@ export const zh = {
         {
           "body": [
             "您的内容归您所有。通过发布它，您向我们提供了非独家许可，可以在平台内以会员看到的方式展示和分发它。",
-            "平台设计、课程、材料和标志属于LUXA或其许可方，不得复制或转售。"
+            "平台设计、课程、材料和标志属于Kalimira或其许可方，不得复制或转售。"
           ],
           "title": "内容和所有权"
         },
@@ -413,7 +413,7 @@ export const zh = {
         {
           "title": "接触",
           "body": [
-            "如果对这些条款有任何疑问，请写信至 support@luxa.example，我们将尽快回复。"
+            "如果对这些条款有任何疑问，请写信至 support@kalimira.example，我们将尽快回复。"
           ]
         }
       ]
@@ -450,7 +450,7 @@ export const zh = {
         {
           "title": "接触",
           "body": [
-            "如有任何隐私问题，请写信至 support@luxa.example。"
+            "如有任何隐私问题，请写信至 support@kalimira.example。"
           ]
         }
       ],
@@ -464,7 +464,7 @@ export const zh = {
         {
           "title": "电子邮件",
           "body": [
-            "支持@luxa.example",
+            "支持@kalimira.example",
             "如果与您的帐户有关，请提供您的用户名，以便我们更快地找到它。"
           ]
         },
@@ -537,7 +537,7 @@ export const zh = {
     "band": {
       "cta": "免费加入",
       "eyebrow": "准备好开始了吗？",
-      "title": "LUXA 正在等待您的位置。"
+      "title": "Kalimira 正在等待您的位置。"
     },
     "footer": {
       "privacy": "隐私",
@@ -953,14 +953,14 @@ export const zh = {
           "role": "成员",
           "last": "4 分钟前",
           "joined": "3月12日",
-          "email": "salwa@luxa.app"
+          "email": "salwa@kalimira.app"
         },
         {
           "name": "穆罕默德·阿德尔",
           "role": "成员",
           "status": "积极的",
           "last": "18 分钟前",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "joined": "2月3日"
         },
         {
@@ -968,11 +968,11 @@ export const zh = {
           "role": "主持人",
           "status": "积极的",
           "joined": "1月28日",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "last": "一小时前"
         },
         {
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "name": "优素福·埃尔沙里夫",
           "joined": "4 月 9 日",
           "status": "被阻止",
@@ -985,7 +985,7 @@ export const zh = {
           "joined": "12月15日",
           "status": "积极的",
           "name": "努尔·哈桑",
-          "email": "nour@luxa.app"
+          "email": "nour@kalimira.app"
         },
         {
           "role": "成员",
@@ -993,7 +993,7 @@ export const zh = {
           "last": "3天前",
           "joined": "5月20日",
           "name": "艾哈迈德·萨米",
-          "email": "ahmed@luxa.app"
+          "email": "ahmed@kalimira.app"
         }
       ],
       "roleChanged": "角色改变",
@@ -1326,7 +1326,7 @@ export const zh = {
       },
       "defaults": {
         "lang": "阿拉伯",
-        "email": "支持@luxa.app"
+        "email": "支持@kalimira.app"
       },
       "save": "保存设置",
       "sub": "姓名、电子邮件、默认语言和积分。",
@@ -2994,7 +2994,7 @@ export const zh = {
     "title": "找不到页面",
     "home": "回到家",
     "body": "该链接不存在，或者其地址已更改。",
-    "mascotAlt": "LUXA 吉祥物",
+    "mascotAlt": "Kalimira 吉祥物",
     "searchGo": "搜索",
     "linksTitle": "或者从这里开始",
     "searchPh": "搜索课程、单词或主题"
@@ -3004,7 +3004,7 @@ export const zh = {
     "home": "回到家",
     "retry": "再试一次",
     "body": "无法显示该页面。再试一次，如果这种情况持续发生，则需要重新加载页面。",
-    "mascotAlt": "LUXA 吉祥物"
+    "mascotAlt": "Kalimira 吉祥物"
   },
   "pins": {
     "pin": "别针",
@@ -3120,7 +3120,7 @@ export const zh = {
       }
     ],
     "title": "网站地图",
-    "intro": "LUXA 中的每一页都位于一个位置。点击任何名称即可直接前往那里。"
+    "intro": "Kalimira 中的每一页都位于一个位置。点击任何名称即可直接前往那里。"
   },
   "invite": {
     "linkLabel": "邀请链接",

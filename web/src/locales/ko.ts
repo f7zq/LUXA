@@ -101,7 +101,7 @@ export const ko = {
     "learningCta": "당신의 길을 열어주세요",
     "learningText": "귀하는 90일 중 12일째입니다. 오늘은 화면을 켜고 끄는 데 15분이 소요되며 18단어를 검토해야 합니다.",
     "note": "자신의 속도에 맞춰 학습하고, 과정을 즐기며, 커뮤니티와 긴밀하게 소통하세요.",
-    "discover": "LUXA를 만나보세요"
+    "discover": "Kalimira를 만나보세요"
   },
   "home": {
     "title": "집",
@@ -340,7 +340,7 @@ export const ko = {
       "updated": "최종 업데이트 날짜: 2026년 12월",
       "sections": [
         {
-          "title": "LUXA가 무엇인가요?",
+          "title": "Kalimira가 무엇인가요?",
           "body": [
             null,
             "일부 기능은 해당 국가에서 실험적이거나 사용하지 못할 수 있습니다. 그것이 적용되는 경우에는 그렇게 말할 것입니다."
@@ -371,7 +371,7 @@ export const ko = {
           "title": "콘텐츠 및 소유권",
           "body": [
             "귀하의 콘텐츠는 귀하의 것입니다. 게시함으로써 귀하는 회원이 볼 수 있는 플랫폼 내에서 이를 표시하고 배포할 수 있는 비독점적 라이센스를 당사에 부여하게 됩니다.",
-            "플랫폼 디자인, 강의, 자료 및 마크는 LUXA 또는 해당 라이센스 제공자의 소유이며 복사하거나 재판매할 수 없습니다."
+            "플랫폼 디자인, 강의, 자료 및 마크는 Kalimira 또는 해당 라이센스 제공자의 소유이며 복사하거나 재판매할 수 없습니다."
           ]
         },
         {
@@ -405,11 +405,11 @@ export const ko = {
         {
           "title": "연락하다",
           "body": [
-            "본 약관에 대한 질문이 있는 경우 support@luxa.example로 메일을 보내주시면 최대한 빨리 답변해 드리겠습니다."
+            "본 약관에 대한 질문이 있는 경우 support@kalimira.example로 메일을 보내주시면 최대한 빨리 답변해 드리겠습니다."
           ]
         }
       ],
-      "intro": "LUXA에 오신 것을 환영합니다. 본 약관은 강의, 커뮤니티, 게임, 메시지 등 플랫폼 사용에 적용됩니다. 플랫폼을 사용함으로써 귀하는 이에 동의하게 됩니다. 자신의 속도에 맞춰 읽어보시고, 설명이 필요하면 저희에게 편지를 보내주세요."
+      "intro": "Kalimira에 오신 것을 환영합니다. 본 약관은 강의, 커뮤니티, 게임, 메시지 등 플랫폼 사용에 적용됩니다. 플랫폼을 사용함으로써 귀하는 이에 동의하게 됩니다. 자신의 속도에 맞춰 읽어보시고, 설명이 필요하면 저희에게 편지를 보내주세요."
     },
     "consent": {
       "hint": "약관 끝으로 스크롤하여 동의 버튼을 활성화하세요.",
@@ -450,7 +450,7 @@ export const ko = {
         {
           "title": "연락하다",
           "body": [
-            "개인 정보 보호 관련 질문이 있는 경우 support@luxa.example로 문의하세요."
+            "개인 정보 보호 관련 질문이 있는 경우 support@kalimira.example로 문의하세요."
           ]
         }
       ],
@@ -464,7 +464,7 @@ export const ko = {
         {
           "title": "이메일",
           "body": [
-            "support@luxa.example",
+            "support@kalimira.example",
             "귀하의 계정에 관한 것이라면 귀하의 사용자 이름을 포함시켜 주십시오. 그러면 저희가 더 빨리 찾을 수 있습니다."
           ]
         },
@@ -545,7 +545,7 @@ export const ko = {
     "band": {
       "eyebrow": "시작할 준비가 되셨나요?",
       "cta": "무료로 가입하세요",
-      "title": "당신의 자리는 LUXA에서 기다리고 있습니다."
+      "title": "당신의 자리는 Kalimira에서 기다리고 있습니다."
     }
   },
   "admin": {
@@ -946,7 +946,7 @@ export const ko = {
       "rows": [
         {
           "name": "살와 압델라흐만",
-          "email": "salwa@luxa.app",
+          "email": "salwa@kalimira.app",
           "status": "활동적인",
           "last": "4분 전",
           "role": "회원",
@@ -957,14 +957,14 @@ export const ko = {
           "status": "활동적인",
           "name": "모하메드 아델",
           "last": "18분 전",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "joined": "2월 3일"
         },
         {
           "name": "마리암 엘젠디",
           "role": "중재자",
           "status": "활동적인",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "last": "한 시간 전",
           "joined": "1월 28일"
         },
@@ -974,12 +974,12 @@ export const ko = {
           "last": "어제",
           "joined": "4월 9일",
           "name": "유세프 엘샤리프",
-          "email": "youssef@luxa.app"
+          "email": "youssef@kalimira.app"
         },
         {
           "status": "활동적인",
           "last": "지금",
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "name": "누르 하산",
           "joined": "12월 15일",
           "role": "관리자"
@@ -990,7 +990,7 @@ export const ko = {
           "status": "활동적인",
           "role": "회원",
           "joined": "5월 20일",
-          "email": "ahmed@luxa.app"
+          "email": "ahmed@kalimira.app"
         }
       ],
       "roleChanged": "역할이 변경됨",
@@ -1326,7 +1326,7 @@ export const ko = {
       },
       "defaults": {
         "lang": "아라비아 말",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "save": "설정 저장",
       "saved": "설정이 저장되었습니다.",
@@ -2994,14 +2994,14 @@ export const ko = {
     "title": "페이지를 찾을 수 없습니다",
     "home": "집으로 돌아가기",
     "body": "해당 링크가 존재하지 않거나 주소가 변경되었습니다.",
-    "mascotAlt": "LUXA 마스코트",
+    "mascotAlt": "Kalimira 마스코트",
     "searchGo": "찾다",
     "linksTitle": "아니면 여기서부터 시작하세요",
     "searchPh": "강의, 단어 또는 주제 검색"
   },
   "errorPage": {
     "title": "문제가 발생했습니다.",
-    "mascotAlt": "LUXA 마스코트",
+    "mascotAlt": "Kalimira 마스코트",
     "home": "집으로 돌아가기",
     "retry": "다시 시도해 보세요",
     "body": "이 페이지를 표시할 수 없습니다. 다시 시도해 보세요. 문제가 계속 발생하면 페이지를 다시 로드해야 합니다."
@@ -3120,7 +3120,7 @@ export const ko = {
         "label": "계정 및 도움말"
       }
     ],
-    "intro": "LUXA의 모든 페이지가 한 곳에 있습니다. 아무 이름이나 탭하면 바로 이동합니다."
+    "intro": "Kalimira의 모든 페이지가 한 곳에 있습니다. 아무 이름이나 탭하면 바로 이동합니다."
   },
   "invite": {
     "close": "닫다",

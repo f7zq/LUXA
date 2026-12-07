@@ -98,7 +98,7 @@ export const he = {
     ],
     "learningText": "אתה ביום 12 מתוך 90. היום לוקח 15 דקות על המסך וכבוי, ו-18 מילים אמורות לבדיקה.",
     "learningCta": "פתח את הדרך שלך",
-    "discover": "גלה את LUXA",
+    "discover": "גלה את Kalimira",
     "learningTitle": "דרך הלמידה שלך",
     "learningKicker": "שלב הלמידה הבא שלך",
     "note": "למד בקצב שלך, תהנה מהתהליך והישאר קרוב לקהילה שלך."
@@ -351,7 +351,7 @@ export const he = {
             null,
             "תכונות מסוימות עשויות להיות ניסיוניות או לא זמינות במדינה שלך; נאמר זאת היכן שזה חל."
           ],
-          "title": "מה זה LUXA"
+          "title": "מה זה Kalimira"
         },
         {
           "title": "החשבון שלך",
@@ -377,7 +377,7 @@ export const he = {
         {
           "body": [
             "התוכן שלך נשאר שלך. על ידי פרסום זה אתה נותן לנו רישיון לא בלעדי להראות ולהפיץ אותו בתוך הפלטפורמה כפי שהחברים רואים אותה.",
-            "עיצוב הפלטפורמה, השיעורים, החומרים והסימנים שייכים ל-LUXA או לבעלי הרישיונות שלה, ואין להעתיקם או למכור אותם מחדש."
+            "עיצוב הפלטפורמה, השיעורים, החומרים והסימנים שייכים ל-Kalimira או לבעלי הרישיונות שלה, ואין להעתיקם או למכור אותם מחדש."
           ],
           "title": "תוכן ובעלות"
         },
@@ -412,11 +412,11 @@ export const he = {
         {
           "title": "מַגָע",
           "body": [
-            "לכל שאלה לגבי תנאים אלה כתוב ל-support@luxa.example ואנו נשיב בהקדם האפשרי."
+            "לכל שאלה לגבי תנאים אלה כתוב ל-support@kalimira.example ואנו נשיב בהקדם האפשרי."
           ]
         }
       ],
-      "intro": "ברוכים הבאים ל-LUXA. תנאים אלה מכסים את השימוש שלך בפלטפורמה: השיעורים, הקהילה, המשחקים וההודעות. בשימוש בפלטפורמה אתה מסכים להם. קרא אותם בקצב שלך, וכתוב לנו אם משהו צריך הסבר."
+      "intro": "ברוכים הבאים ל-Kalimira. תנאים אלה מכסים את השימוש שלך בפלטפורמה: השיעורים, הקהילה, המשחקים וההודעות. בשימוש בפלטפורמה אתה מסכים להם. קרא אותם בקצב שלך, וכתוב לנו אם משהו צריך הסבר."
     },
     "privacy": {
       "title": "מדיניות הפרטיות",
@@ -452,7 +452,7 @@ export const he = {
         {
           "title": "מַגָע",
           "body": [
-            "לכל שאלת פרטיות, כתוב ל-support@luxa.example."
+            "לכל שאלת פרטיות, כתוב ל-support@kalimira.example."
           ]
         }
       ],
@@ -464,7 +464,7 @@ export const he = {
         {
           "title": "אֶלֶקטרוֹנִי",
           "body": [
-            "support@luxa.example",
+            "support@kalimira.example",
             "אם זה קשור לחשבון שלך, כלול את שם המשתמש שלך כדי שנוכל למצוא אותו מהר יותר."
           ]
         },
@@ -539,11 +539,11 @@ export const he = {
       "privacy": "פְּרָטִיוּת",
       "pricing": "תמחור",
       "contact": "מַגָע",
-      "rights": "© LUXA 2026",
+      "rights": "© Kalimira 2026",
       "sitemap": "מפת אתר"
     },
     "band": {
-      "title": "המקום שלך ממתין ב-LUXA.",
+      "title": "המקום שלך ממתין ב-Kalimira.",
       "cta": "הצטרפו בחינם",
       "eyebrow": "מוכנים להתחיל?"
     }
@@ -951,7 +951,7 @@ export const he = {
           "status": "פָּעִיל",
           "name": "סלווה עבדלרחמן",
           "role": "חָבֵר",
-          "email": "salwa@luxa.app",
+          "email": "salwa@kalimira.app",
           "joined": "12 במרץ",
           "last": "לפני 4 דקות"
         },
@@ -960,7 +960,7 @@ export const he = {
           "status": "פָּעִיל",
           "last": "לפני 18 דקות",
           "name": "מוחמד אדל",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "joined": "3 בפברואר"
         },
         {
@@ -969,13 +969,13 @@ export const he = {
           "role": "מַנחֶה",
           "last": "לפני שעה",
           "joined": "28 בינואר",
-          "email": "mariam@luxa.app"
+          "email": "mariam@kalimira.app"
         },
         {
           "role": "חָבֵר",
           "status": "חָסוּם",
           "last": "אֶתמוֹל",
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "name": "יוסף אלשריף",
           "joined": "9 באפריל"
         },
@@ -983,14 +983,14 @@ export const he = {
           "last": "עַכשָׁיו",
           "role": "מנהל",
           "status": "פָּעִיל",
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "joined": "15 בדצמבר",
           "name": "נור חסן"
         },
         {
           "status": "פָּעִיל",
           "role": "חָבֵר",
-          "email": "ahmed@luxa.app",
+          "email": "ahmed@kalimira.app",
           "joined": "20 במאי",
           "name": "אחמד סמי",
           "last": "לפני 3 ימים"
@@ -1327,7 +1327,7 @@ export const he = {
       },
       "defaults": {
         "lang": "עֲרָבִית",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "saved": "ההגדרות נשמרו",
       "maintenanceNote": "במצב תחזוקה מבקרים רואים הודעה במקום האתר.",
@@ -2993,7 +2993,7 @@ export const he = {
   "notFound": {
     "title": "הדף לא נמצא",
     "home": "חזרה הביתה",
-    "mascotAlt": "הקמע של LUXA",
+    "mascotAlt": "הקמע של Kalimira",
     "body": "קישור זה אינו קיים, או שהכתובת שלו השתנתה.",
     "searchGo": "לְחַפֵּשׂ",
     "searchPh": "חפש שיעור, מילה או נושא",
@@ -3003,7 +3003,7 @@ export const he = {
     "title": "משהו השתבש",
     "retry": "נסה שוב",
     "home": "חזרה הביתה",
-    "mascotAlt": "הקמע של LUXA",
+    "mascotAlt": "הקמע של Kalimira",
     "body": "לא ניתן היה להציג את הדף הזה. נסה שוב, ואם זה ממשיך לקרות, הדף זקוק לטעינה מחדש."
   },
   "pins": {
@@ -3120,7 +3120,7 @@ export const he = {
       }
     ],
     "title": "מפת אתר",
-    "intro": "כל עמוד ב-LUXA במקום אחד. הקש על שם כלשהו כדי לעבור ישר לשם."
+    "intro": "כל עמוד ב-Kalimira במקום אחד. הקש על שם כלשהו כדי לעבור ישר לשם."
   },
   "invite": {
     "copy": "העתק קישור",

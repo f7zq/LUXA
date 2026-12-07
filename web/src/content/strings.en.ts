@@ -113,7 +113,7 @@ export const en: Dict = {
   },
   app: {
     back: 'Back',
-    name: 'LUXA',
+    name: 'Kalimira',
     search: 'Search people, games or topics...',
     account: 'Your account',
     notifications: 'Notifications',
@@ -157,7 +157,7 @@ export const en: Dict = {
     ],
     aria: 'Navigation',
     more: 'More',
-    plus: { title: 'LUXA Plus', sub: 'Extra features for members' },
+    plus: { title: 'Kalimira Plus', sub: 'Extra features for members' },
   },
   side: {
     learningKicker: 'YOUR NEXT LEARNING STEP',
@@ -165,7 +165,7 @@ export const en: Dict = {
     learningTitle: 'Your learning path',
     learningText: 'You are on day 12 of 90. Today takes 15 minutes on screen and off, and 18 words are due for review.',
     learningCta: 'Open your path',
-    discover: 'Discover LUXA',
+    discover: 'Discover Kalimira',
     discoverRows: [
       { title: 'Games', sub: 'Learn by competing', to: '/games' },
       { title: 'Communities', sub: 'Interests that gather you', to: '/communities' },
@@ -300,7 +300,7 @@ export const en: Dict = {
   },
   auth: {
     quote: 'One small step a day, and a year from now you find yourself somewhere else.',
-    quoteSource: 'LUXA community · from the monthly reading meetup',
+    quoteSource: 'Kalimira community · from the monthly reading meetup',
     login: {
       title: 'Sign in',
       sub: 'Pick up where you left off — your lessons and communities are waiting.',
@@ -397,12 +397,12 @@ export const en: Dict = {
       title: 'Terms of Use',
       updated: 'Last updated: December 2026',
       intro:
-        'Welcome to LUXA. These terms cover your use of the platform: the lessons, the community, the games and the messages. By using the platform you agree to them. Read them at your own pace, and write to us if anything needs explaining.',
+        'Welcome to Kalimira. These terms cover your use of the platform: the lessons, the community, the games and the messages. By using the platform you agree to them. Read them at your own pace, and write to us if anything needs explaining.',
       sections: [
         {
-          title: 'What LUXA is',
+          title: 'What Kalimira is',
           body: [
-            'LUXA is a language learning platform that keeps lessons and community in one place. We keep developing it, and we may add or change features without harming your rights.',
+            'Kalimira is a language learning platform that keeps lessons and community in one place. We keep developing it, and we may add or change features without harming your rights.',
             'Some features may be experimental or unavailable in your country; we will say so where that applies.',
           ],
         },
@@ -423,7 +423,7 @@ export const en: Dict = {
         {
           title: 'Community rules',
           body: [
-            'LUXA is a place to learn together. Respect people who disagree with you, and stay away from hate speech, bullying and incitement.',
+            'Kalimira is a place to learn together. Respect people who disagree with you, and stay away from hate speech, bullying and incitement.',
             'You can report content that breaks these rules, and we review reports and act on them. We may remove content or restrict an account when a violation repeats.',
           ],
         },
@@ -431,7 +431,7 @@ export const en: Dict = {
           title: 'Content and ownership',
           body: [
             'Your content stays yours. By posting it you give us a non-exclusive licence to show and distribute it inside the platform as members see it.',
-            'The platform design, lessons, materials and marks belong to LUXA or its licensors, and may not be copied or resold.',
+            'The platform design, lessons, materials and marks belong to Kalimira or its licensors, and may not be copied or resold.',
           ],
         },
         {
@@ -464,7 +464,7 @@ export const en: Dict = {
         },
         {
           title: 'Contact',
-          body: ['For any question about these terms write to support@luxa.example and we will reply as soon as we can.'],
+          body: ['For any question about these terms write to support@kalimira.example and we will reply as soon as we can.'],
         },
       ],
     },
@@ -503,7 +503,7 @@ export const en: Dict = {
       },
       {
         title: 'Contact',
-        body: ['For any privacy question, write to support@luxa.example.'],
+        body: ['For any privacy question, write to support@kalimira.example.'],
       },
     ],
   },
@@ -515,7 +515,7 @@ export const en: Dict = {
     sections: [
       {
         title: 'Email',
-        body: ['support@luxa.example', 'If it is about your account, include your username so we can find it faster.'],
+        body: ['support@kalimira.example', 'If it is about your account, include your username so we can find it faster.'],
       },
       {
         title: 'Before you write',
@@ -660,7 +660,7 @@ export const en: Dict = {
   },
   sitemap: {
     title: 'Sitemap',
-    intro: 'Every page in LUXA in one place. Tap any name to go straight there.',
+    intro: 'Every page in Kalimira in one place. Tap any name to go straight there.',
     groups: [
       {
         label: 'Learning',
@@ -716,7 +716,7 @@ export const en: Dict = {
       eyebrow: 'Community · Games · Learning',
       titleA: 'Learn with people,',
       titleB: 'and play to get ahead.',
-      body: 'LUXA is a social learning company: friends, posts, games and challenges in one experience that is actually fun.',
+      body: 'Kalimira is a social learning company: friends, posts, games and challenges in one experience that is actually fun.',
       cta: 'Start your journey',
       haveAccount: 'Already have an account?',
       signIn: 'Sign in',
@@ -739,8 +739,8 @@ export const en: Dict = {
         { title: 'Progress at your pace', body: 'Lessons, skills and levels that follow how you are doing.' },
       ],
     },
-    band: { eyebrow: 'Ready to start?', title: 'Your place is waiting at LUXA.', cta: 'Join LUXA', arrow: '\u2192' },
-    footer: { rights: '© LUXA 2026', terms: 'Terms', privacy: 'Privacy', pricing: 'Pricing', contact: 'Contact', sitemap: 'Sitemap' },
+    band: { eyebrow: 'Ready to start?', title: 'Your place is waiting at Kalimira.', cta: 'Join Kalimira', arrow: '\u2192' },
+    footer: { rights: '© Kalimira 2026', terms: 'Terms', privacy: 'Privacy', pricing: 'Pricing', contact: 'Contact', sitemap: 'Sitemap' },
   },
 
   admin: {
@@ -1081,7 +1081,7 @@ export const en: Dict = {
         {
           id: 'u1',
           name: 'Salwa Abdel Rahman',
-          email: 'salwa@luxa.app',
+          email: 'salwa@kalimira.app',
           role: 'member',
           status: 'active',
           last: '4 minutes ago',
@@ -1090,7 +1090,7 @@ export const en: Dict = {
         {
           id: 'u2',
           name: 'Mohamed Adel',
-          email: 'm.adel@luxa.app',
+          email: 'm.adel@kalimira.app',
           role: 'member',
           status: 'active',
           last: '18 minutes ago',
@@ -1099,7 +1099,7 @@ export const en: Dict = {
         {
           id: 'u3',
           name: 'Mariam El Gendy',
-          email: 'mariam@luxa.app',
+          email: 'mariam@kalimira.app',
           role: 'moderator',
           status: 'active',
           last: 'An hour ago',
@@ -1108,7 +1108,7 @@ export const en: Dict = {
         {
           id: 'u4',
           name: 'Youssef Elsharif',
-          email: 'youssef@luxa.app',
+          email: 'youssef@kalimira.app',
           role: 'member',
           status: 'blocked',
           last: 'Yesterday',
@@ -1117,7 +1117,7 @@ export const en: Dict = {
         {
           id: 'u5',
           name: 'Nour Hassan',
-          email: 'nour@luxa.app',
+          email: 'nour@kalimira.app',
           role: 'admin',
           status: 'active',
           last: 'Now',
@@ -1126,7 +1126,7 @@ export const en: Dict = {
         {
           id: 'u6',
           name: 'Ahmed Samy',
-          email: 'ahmed@luxa.app',
+          email: 'ahmed@kalimira.app',
           role: 'member',
           status: 'active',
           last: '3 days ago',
@@ -1495,8 +1495,8 @@ export const en: Dict = {
       },
       maintenanceNote: 'In maintenance mode visitors see a message instead of the site.',
       defaults: {
-        site: 'LUXA',
-        email: 'support@luxa.app',
+        site: 'Kalimira',
+        email: 'support@kalimira.app',
         lang: 'Arabic',
         points: '10',
       },
@@ -1956,7 +1956,7 @@ export const en: Dict = {
     eyebrow: 'PROFILE',
     eyebrowAr: '',
     avatar: 'P',
-    plus: 'LUXA Plus',
+    plus: 'Kalimira Plus',
     name: 'Mostafa Elgohary',
     handle: 'UR_mostafa · joined 2025',
     bio: 'I learn English every day and share what I learn. I care about design and communities, and I like a vocabulary challenge before I sleep.',
@@ -2175,7 +2175,7 @@ export const en: Dict = {
         unsupported: 'This browser does not support system notifications.',
         enable: 'Enable',
         test: 'Send a test',
-        testTitle: 'LUXA',
+        testTitle: 'Kalimira',
         testBody: 'A test notification from your settings.',
         granted: 'Browser notifications are on',
         deniedToast: 'The browser refused notification permission',
@@ -2944,7 +2944,7 @@ export const en: Dict = {
     searchPh: 'Search a lesson, a word or a topic',
     searchGo: 'Search',
     linksTitle: 'Or start from here',
-    mascotAlt: 'The LUXA mascot',
+    mascotAlt: 'The Kalimira mascot',
   },
   onboarding: {
     title: 'Let us set up your experience',
@@ -2983,7 +2983,7 @@ export const en: Dict = {
     body: 'This page could not be shown. Try again, and if it keeps happening the page needs reloading.',
     retry: 'Try again',
     home: 'Back to home',
-    mascotAlt: 'The LUXA mascot',
+    mascotAlt: 'The Kalimira mascot',
   },
   objectActions: {
     "menu": "Options",

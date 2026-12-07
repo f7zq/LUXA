@@ -26,7 +26,7 @@ export function LegalLayout({ children, bar = false }: { children: React.ReactNo
             <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-goldgrad text-goldMarkInk [&_svg]:h-[13px] [&_svg]:w-[13px] [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[2.2] [&_svg]:[stroke-linecap:round]">
               <LogoMark />
             </span>
-            <span className="font-en text-[11px] font-bold tracking-[0.16em] text-ink2">LUXA</span>
+            <span className="font-en text-[11px] font-bold tracking-[0.16em] text-ink2">Kalimira</span>
           </span>
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label={t.nav.aria}>
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">

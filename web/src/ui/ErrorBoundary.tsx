@@ -73,7 +73,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     /* Kept in the console only: this build has no server to report to. */
-    console.error('LUXA render error', error, info.componentStack);
+    console.error('Kalimira render error', error, info.componentStack);
   }
 
   render() {

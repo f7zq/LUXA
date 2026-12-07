@@ -100,7 +100,7 @@ export const sv = {
       }
     ],
     "learningText": "Du är på dag 12 av 90. Idag tar det 15 minuter på skärmen och av, och 18 ord ska granskas.",
-    "discover": "Upptäck LUXA",
+    "discover": "Upptäck Kalimira",
     "note": "Lär dig i din egen takt, njut av processen och håll dig nära ditt samhälle."
   },
   "home": {
@@ -350,7 +350,7 @@ export const sv = {
             null,
             "Vissa funktioner kan vara experimentella eller otillgängliga i ditt land. vi kommer att säga så där det gäller."
           ],
-          "title": "Vad LUXA är"
+          "title": "Vad Kalimira är"
         },
         {
           "title": "Ditt konto",
@@ -377,7 +377,7 @@ export const sv = {
           "title": "Innehåll och ägande",
           "body": [
             "Ditt innehåll förblir ditt. Genom att publicera det ger du oss en icke-exklusiv licens att visa och distribuera den inuti plattformen som medlemmarna ser den.",
-            "Plattformsdesignen, lektionerna, materialen och märkena tillhör LUXA eller dess licensgivare och får inte kopieras eller säljas vidare."
+            "Plattformsdesignen, lektionerna, materialen och märkena tillhör Kalimira eller dess licensgivare och får inte kopieras eller säljas vidare."
           ]
         },
         {
@@ -411,12 +411,12 @@ export const sv = {
         {
           "title": "Kontakta",
           "body": [
-            "För alla frågor om dessa villkor skriv till support@luxa.example så svarar vi så snart vi kan."
+            "För alla frågor om dessa villkor skriv till support@kalimira.example så svarar vi så snart vi kan."
           ]
         }
       ],
       "updated": "Senast uppdaterad: december 2026",
-      "intro": "Välkommen till LUXA. Dessa villkor täcker din användning av plattformen: lektionerna, gemenskapen, spelen och meddelandena. Genom att använda plattformen godkänner du dem. Läs dem i din egen takt och skriv till oss om något behöver förklaras."
+      "intro": "Välkommen till Kalimira. Dessa villkor täcker din användning av plattformen: lektionerna, gemenskapen, spelen och meddelandena. Genom att använda plattformen godkänner du dem. Läs dem i din egen takt och skriv till oss om något behöver förklaras."
     },
     "privacy": {
       "updated": "Senast uppdaterad: december 2026",
@@ -452,7 +452,7 @@ export const sv = {
         {
           "title": "Kontakta",
           "body": [
-            "För alla sekretessfrågor, skriv till support@luxa.example."
+            "För alla sekretessfrågor, skriv till support@kalimira.example."
           ]
         }
       ],
@@ -535,7 +535,7 @@ export const sv = {
       "title": "Inte bara en läroplats"
     },
     "band": {
-      "title": "Din plats väntar på LUXA.",
+      "title": "Din plats väntar på Kalimira.",
       "cta": "Gå med gratis",
       "eyebrow": "Redo att börja?"
     },
@@ -543,7 +543,7 @@ export const sv = {
       "terms": "Villkor",
       "privacy": "Privatliv",
       "pricing": "Prissättning",
-      "rights": "© LUXA 2026",
+      "rights": "© Kalimira 2026",
       "contact": "Kontakta",
       "sitemap": "Webbplatskarta"
     }
@@ -954,19 +954,19 @@ export const sv = {
           "role": "medlem",
           "joined": "12 mars",
           "last": "4 minuter sedan",
-          "email": "salwa@luxa.app"
+          "email": "salwa@kalimira.app"
         },
         {
           "status": "aktiv",
           "role": "medlem",
           "last": "18 minuter sedan",
           "name": "Mohamed Adel",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "joined": "3 februari"
         },
         {
           "name": "Mariam Elgendy",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "status": "aktiv",
           "last": "För en timme sedan",
           "joined": "28 januari",
@@ -978,10 +978,10 @@ export const sv = {
           "last": "I går",
           "name": "Youssef Elsharif",
           "joined": "9 april",
-          "email": "youssef@luxa.app"
+          "email": "youssef@kalimira.app"
         },
         {
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "name": "Nour Hassan",
           "status": "aktiv",
           "role": "administration",
@@ -994,7 +994,7 @@ export const sv = {
           "name": "Ahmed Samy",
           "last": "3 dagar sedan",
           "joined": "20 maj",
-          "email": "ahmed@luxa.app"
+          "email": "ahmed@kalimira.app"
         }
       ],
       "unblocked": "Kontot avblockerat",
@@ -1327,7 +1327,7 @@ export const sv = {
       },
       "defaults": {
         "lang": "arabiska",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "saved": "Inställningar sparade",
       "maintenanceNote": "I underhållsläge ser besökare ett meddelande istället för webbplatsen.",
@@ -2994,7 +2994,7 @@ export const sv = {
     "title": "Sidan hittades inte",
     "body": "Den här länken finns inte, eller så har adressen ändrats.",
     "home": "Tillbaka till hemmet",
-    "mascotAlt": "LUXA-maskoten",
+    "mascotAlt": "Kalimira-maskoten",
     "searchGo": "Söka",
     "searchPh": "Sök efter en lektion, ett ord eller ett ämne",
     "linksTitle": "Eller börja härifrån"
@@ -3002,7 +3002,7 @@ export const sv = {
   "errorPage": {
     "title": "Något gick fel",
     "retry": "Försök igen",
-    "mascotAlt": "LUXA-maskoten",
+    "mascotAlt": "Kalimira-maskoten",
     "home": "Tillbaka till hemmet",
     "body": "Den här sidan kunde inte visas. Försök igen, och om det fortsätter att hända måste sidan laddas om."
   },
@@ -3120,7 +3120,7 @@ export const sv = {
       }
     ],
     "title": "Webbplatskarta",
-    "intro": "Varje sida i LUXA på ett ställe. Tryck på valfritt namn för att gå direkt dit."
+    "intro": "Varje sida i Kalimira på ett ställe. Tryck på valfritt namn för att gå direkt dit."
   },
   "invite": {
     "close": "Nära",

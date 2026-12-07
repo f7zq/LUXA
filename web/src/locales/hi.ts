@@ -378,7 +378,7 @@ export const hi = {
           "title": "सामग्री और स्वामित्व",
           "body": [
             "आपकी सामग्री आपकी ही रहती है. इसे पोस्ट करके आप हमें इसे प्लेटफ़ॉर्म के अंदर दिखाने और वितरित करने के लिए एक गैर-विशिष्ट लाइसेंस देते हैं, जैसा कि सदस्य इसे देखते हैं।",
-            "प्लेटफ़ॉर्म डिज़ाइन, पाठ, सामग्री और चिह्न LUXA या उसके लाइसेंसदाताओं के हैं, और इन्हें कॉपी या दोबारा बेचा नहीं जा सकता है।"
+            "प्लेटफ़ॉर्म डिज़ाइन, पाठ, सामग्री और चिह्न Kalimira या उसके लाइसेंसदाताओं के हैं, और इन्हें कॉपी या दोबारा बेचा नहीं जा सकता है।"
           ]
         },
         {
@@ -412,7 +412,7 @@ export const hi = {
         {
           "title": "संपर्क",
           "body": [
-            "इन शर्तों के बारे में किसी भी प्रश्न के लिए support@luxa.example पर लिखें और हम यथाशीघ्र उत्तर देंगे।"
+            "इन शर्तों के बारे में किसी भी प्रश्न के लिए support@kalimira.example पर लिखें और हम यथाशीघ्र उत्तर देंगे।"
           ]
         }
       ],
@@ -452,7 +452,7 @@ export const hi = {
         {
           "title": "संपर्क",
           "body": [
-            "किसी भी गोपनीयता प्रश्न के लिए, support@luxa.example पर लिखें।"
+            "किसी भी गोपनीयता प्रश्न के लिए, support@kalimira.example पर लिखें।"
           ]
         }
       ],
@@ -464,7 +464,7 @@ export const hi = {
         {
           "title": "ईमेल",
           "body": [
-            "support@luxa.example",
+            "support@kalimira.example",
             "यदि यह आपके खाते के बारे में है, तो अपना उपयोगकर्ता नाम शामिल करें ताकि हम इसे तेज़ी से ढूंढ सकें।"
           ]
         },
@@ -951,7 +951,7 @@ export const hi = {
           "role": "सदस्य",
           "last": "4 मिनट पहले",
           "joined": "12 मार्च",
-          "email": "salwa@luxa.app"
+          "email": "salwa@kalimira.app"
         },
         {
           "role": "सदस्य",
@@ -959,21 +959,21 @@ export const hi = {
           "joined": "3 फरवरी",
           "last": "18 मिनट पहले",
           "name": "मोहम्मद अदेल",
-          "email": "m.adel@luxa.app"
+          "email": "m.adel@kalimira.app"
         },
         {
           "name": "मरियम एलगेंडी",
           "last": "एक घंटे पहले",
           "status": "सक्रिय",
           "role": "मध्यस्थ",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "joined": "28 जनवरी"
         },
         {
           "role": "सदस्य",
           "status": "अवरोधित",
           "last": "कल",
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "name": "युसुफ़ एलशरीफ़",
           "joined": "9 अप्रैल"
         },
@@ -982,7 +982,7 @@ export const hi = {
           "last": "अब",
           "joined": "15 दिसंबर",
           "name": "नूर हसन",
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "role": "व्यवस्थापक"
         },
         {
@@ -991,7 +991,7 @@ export const hi = {
           "joined": "20 मई",
           "last": "3 दिन पहले",
           "name": "अहमद सामी",
-          "email": "ahmed@luxa.app"
+          "email": "ahmed@kalimira.app"
         }
       ],
       "sub": "खोजें और फ़िल्टर करें, ब्लॉक करें और अनब्लॉक करें, भूमिका बदलें और प्रत्येक खाते पर अंतिम गतिविधि बदलें।",
@@ -1326,7 +1326,7 @@ export const hi = {
       },
       "defaults": {
         "lang": "अरबी",
-        "email": "support@luxa.app"
+        "email": "support@kalimira.app"
       },
       "saved": "सेटिंग्स को सहेजा गया",
       "save": "सेटिंग्स सेव करें",

@@ -99,7 +99,7 @@ export const id = {
     "learningText": "Anda berada di hari ke 12 dari 90. Hari ini membutuhkan waktu 15 menit di layar dan dimatikan, dan 18 kata harus ditinjau.",
     "learningTitle": "Jalur pembelajaran Anda",
     "learningKicker": "LANGKAH BELAJAR ANDA BERIKUTNYA",
-    "discover": "Temukan LUXA",
+    "discover": "Temukan Kalimira",
     "learningCta": "Buka jalanmu",
     "note": "Belajar sesuai kecepatan Anda sendiri, nikmati prosesnya, dan tetap dekat dengan komunitas Anda."
   },
@@ -339,7 +339,7 @@ export const id = {
       "title": "Ketentuan Penggunaan",
       "sections": [
         {
-          "title": "Apa itu LUXA",
+          "title": "Apa itu Kalimira",
           "body": [
             null,
             "Beberapa fitur mungkin bersifat eksperimental atau tidak tersedia di negara Anda; kami akan mengatakannya jika hal itu berlaku."
@@ -370,7 +370,7 @@ export const id = {
           "title": "Konten dan kepemilikan",
           "body": [
             "Konten Anda tetap menjadi milik Anda. Dengan mempostingnya, Anda memberi kami lisensi non-eksklusif untuk menampilkan dan mendistribusikannya di dalam platform seperti yang dilihat anggota.",
-            "Desain platform, pelajaran, materi, dan nilai adalah milik LUXA atau pemberi lisensinya, dan tidak boleh disalin atau dijual kembali."
+            "Desain platform, pelajaran, materi, dan nilai adalah milik Kalimira atau pemberi lisensinya, dan tidak boleh disalin atau dijual kembali."
           ]
         },
         {
@@ -404,12 +404,12 @@ export const id = {
         {
           "title": "Kontak",
           "body": [
-            "Untuk pertanyaan apa pun tentang ketentuan ini, tulislah ke support@luxa.example dan kami akan membalasnya sesegera mungkin."
+            "Untuk pertanyaan apa pun tentang ketentuan ini, tulislah ke support@kalimira.example dan kami akan membalasnya sesegera mungkin."
           ]
         }
       ],
       "updated": "Terakhir diperbarui: Desember 2026",
-      "intro": "Selamat datang diLUXA. Ketentuan ini mencakup penggunaan platform oleh Anda: pelajaran, komunitas, permainan, dan pesan. Dengan menggunakan platform, Anda menyetujuinya. Bacalah sesuai keinginan Anda, dan kirimkan surat kepada kami jika ada yang perlu dijelaskan."
+      "intro": "Selamat datang diKalimira. Ketentuan ini mencakup penggunaan platform oleh Anda: pelajaran, komunitas, permainan, dan pesan. Dengan menggunakan platform, Anda menyetujuinya. Bacalah sesuai keinginan Anda, dan kirimkan surat kepada kami jika ada yang perlu dijelaskan."
     },
     "consent": {
       "ready": "Anda telah mencapai akhir. Anda bisa setuju sekarang.",
@@ -452,7 +452,7 @@ export const id = {
         {
           "title": "Kontak",
           "body": [
-            "Untuk pertanyaan privasi apa pun, tulis ke support@luxa.example."
+            "Untuk pertanyaan privasi apa pun, tulis ke support@kalimira.example."
           ]
         }
       ],
@@ -539,13 +539,13 @@ export const id = {
       "privacy": "Pribadi",
       "pricing": "Harga",
       "contact": "Kontak",
-      "rights": "©LUXA 2026",
+      "rights": "©Kalimira 2026",
       "sitemap": "Peta Situs"
     },
     "band": {
       "eyebrow": "Siap untuk memulai?",
       "cta": "Bergabunglah secara gratis",
-      "title": "Tempat Anda menunggu di LUXA."
+      "title": "Tempat Anda menunggu di Kalimira."
     }
   },
   "admin": {
@@ -952,14 +952,14 @@ export const id = {
           "status": "aktif",
           "last": "4 menit yang lalu",
           "joined": "12 Maret",
-          "email": "salwa@luxa.app"
+          "email": "salwa@kalimira.app"
         },
         {
           "name": "Mohamed Adel",
           "role": "anggota",
           "status": "aktif",
           "joined": "3 Februari",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "last": "18 menit yang lalu"
         },
         {
@@ -967,14 +967,14 @@ export const id = {
           "status": "aktif",
           "last": "Satu jam yang lalu",
           "joined": "28 Januari",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "role": "moderator"
         },
         {
           "name": "Youssef Elsharif",
           "role": "anggota",
           "last": "Kemarin",
-          "email": "youssef@luxa.app",
+          "email": "youssef@kalimira.app",
           "status": "diblokir",
           "joined": "9 April"
         },
@@ -983,11 +983,11 @@ export const id = {
           "status": "aktif",
           "last": "Sekarang",
           "joined": "15 Desember",
-          "email": "nour@luxa.app",
+          "email": "nour@kalimira.app",
           "name": "Nour Hassan"
         },
         {
-          "email": "ahmed@luxa.app",
+          "email": "ahmed@kalimira.app",
           "name": "Ahmed Samy",
           "last": "3 hari yang lalu",
           "joined": "20 Mei",
@@ -1326,7 +1326,7 @@ export const id = {
       },
       "defaults": {
         "lang": "Arab",
-        "email": "dukungan@luxa.app"
+        "email": "dukungan@kalimira.app"
       },
       "save": "Simpan pengaturan",
       "sub": "Nama, email, bahasa default, dan poin.",
@@ -2993,14 +2993,14 @@ export const id = {
   "notFound": {
     "title": "Halaman tidak ditemukan",
     "home": "Kembali ke rumah",
-    "mascotAlt": "Maskot LUXA",
+    "mascotAlt": "Maskot Kalimira",
     "body": "Tautan ini tidak ada, atau alamatnya telah berubah.",
     "searchGo": "Mencari",
     "linksTitle": "Atau mulai dari sini",
     "searchPh": "Cari pelajaran, kata atau topik"
   },
   "errorPage": {
-    "mascotAlt": "Maskot LUXA",
+    "mascotAlt": "Maskot Kalimira",
     "retry": "Coba lagi",
     "home": "Kembali ke rumah",
     "body": "Halaman ini tidak dapat ditampilkan. Coba lagi, dan jika ini terus terjadi, halaman perlu dimuat ulang.",
@@ -3120,7 +3120,7 @@ export const id = {
       }
     ],
     "title": "Peta Situs",
-    "intro": "Setiap halaman di LUXA di satu tempat. Ketuk nama mana pun untuk langsung menuju ke sana."
+    "intro": "Setiap halaman di Kalimira di satu tempat. Ketuk nama mana pun untuk langsung menuju ke sana."
   },
   "invite": {
     "send": "Mengundang",

@@ -98,7 +98,7 @@ export const pt = {
     ],
     "learningKicker": "SUA PRÓXIMA ETAPA DE APRENDIZAGEM",
     "learningCta": "Abra seu caminho",
-    "discover": "Descubra LUXA",
+    "discover": "Descubra Kalimira",
     "learningTitle": "Seu caminho de aprendizagem",
     "learningText": "Você está no dia 12 de 90. Hoje leva 15 minutos na tela e fora dela, e 18 palavras devem ser revisadas.",
     "note": "Aprenda no seu próprio ritmo, aproveite o processo e fique próximo da sua comunidade."
@@ -350,7 +350,7 @@ export const pt = {
             null,
             "Alguns recursos podem ser experimentais ou indisponíveis em seu país; diremos isso quando isso se aplicar."
           ],
-          "title": "O que é LUXA"
+          "title": "O que é Kalimira"
         },
         {
           "title": "Sua conta",
@@ -376,7 +376,7 @@ export const pt = {
         {
           "body": [
             "Seu conteúdo permanece seu. Ao publicá-lo, você nos dá uma licença não exclusiva para exibi-lo e distribuí-lo dentro da plataforma conforme os membros o veem.",
-            "O design da plataforma, as lições, os materiais e as marcas pertencem à LUXA ou aos seus licenciantes e não podem ser copiados ou revendidos."
+            "O design da plataforma, as lições, os materiais e as marcas pertencem à Kalimira ou aos seus licenciantes e não podem ser copiados ou revendidos."
           ],
           "title": "Conteúdo e propriedade"
         },
@@ -411,12 +411,12 @@ export const pt = {
         {
           "title": "Contato",
           "body": [
-            "Para qualquer dúvida sobre estes termos, escreva para support@luxa.example e responderemos assim que possível."
+            "Para qualquer dúvida sobre estes termos, escreva para support@kalimira.example e responderemos assim que possível."
           ]
         }
       ],
       "updated": "Última atualização: dezembro de 2026",
-      "intro": "Bem-vindo à LUXA. Estes termos abrangem o uso da plataforma: as aulas, a comunidade, os jogos e as mensagens. Ao usar a plataforma você concorda com eles. Leia-os no seu próprio ritmo e escreva-nos se precisar de explicação."
+      "intro": "Bem-vindo à Kalimira. Estes termos abrangem o uso da plataforma: as aulas, a comunidade, os jogos e as mensagens. Ao usar a plataforma você concorda com eles. Leia-os no seu próprio ritmo e escreva-nos se precisar de explicação."
     },
     "privacy": {
       "title": "Política de Privacidade",
@@ -452,7 +452,7 @@ export const pt = {
         {
           "title": "Contato",
           "body": [
-            "Para qualquer questão de privacidade, escreva para support@luxa.example."
+            "Para qualquer questão de privacidade, escreva para support@kalimira.example."
           ]
         }
       ],
@@ -537,10 +537,10 @@ export const pt = {
     "band": {
       "cta": "Cadastre-se gratuitamente",
       "eyebrow": "Pronto para começar?",
-      "title": "O seu lugar está à sua espera na LUXA."
+      "title": "O seu lugar está à sua espera na Kalimira."
     },
     "footer": {
-      "rights": "©LUXA 2026",
+      "rights": "©Kalimira 2026",
       "contact": "Contato",
       "privacy": "Privacidade",
       "terms": "Termos",
@@ -954,14 +954,14 @@ export const pt = {
           "last": "4 minutos atrás",
           "status": "ativo",
           "joined": "12 de março",
-          "email": "salwa@luxa.app"
+          "email": "salwa@kalimira.app"
         },
         {
           "role": "membro",
           "status": "ativo",
           "joined": "3 de fevereiro",
           "last": "18 minutos atrás",
-          "email": "m.adel@luxa.app",
+          "email": "m.adel@kalimira.app",
           "name": "Mohamed Adel"
         },
         {
@@ -969,7 +969,7 @@ export const pt = {
           "status": "ativo",
           "role": "moderador",
           "last": "Uma hora atrás",
-          "email": "mariam@luxa.app",
+          "email": "mariam@kalimira.app",
           "joined": "28 de janeiro"
         },
         {
@@ -978,7 +978,7 @@ export const pt = {
           "last": "Ontem",
           "name": "Youssef Elsharif",
           "joined": "9 de abril",
-          "email": "youssef@luxa.app"
+          "email": "youssef@kalimira.app"
         },
         {
           "name": "Nour Hassan",
@@ -986,14 +986,14 @@ export const pt = {
           "role": "administrador",
           "status": "ativo",
           "joined": "15 de dezembro",
-          "email": "nour@luxa.app"
+          "email": "nour@kalimira.app"
         },
         {
           "status": "ativo",
           "role": "membro",
           "last": "3 dias atrás",
           "name": "Ahmed Samy",
-          "email": "ahmed@luxa.app",
+          "email": "ahmed@kalimira.app",
           "joined": "20 de maio"
         }
       ],
@@ -1326,7 +1326,7 @@ export const pt = {
         "Inglês"
       ],
       "defaults": {
-        "email": "suporte@luxa.app",
+        "email": "suporte@kalimira.app",
         "lang": "árabe"
       },
       "maintenanceNote": "No modo de manutenção, os visitantes veem uma mensagem em vez do site.",
@@ -2993,7 +2993,7 @@ export const pt = {
   "notFound": {
     "title": "Página não encontrada",
     "home": "De volta para casa",
-    "mascotAlt": "A mascote LUXA",
+    "mascotAlt": "A mascote Kalimira",
     "body": "Este link não existe ou seu endereço foi alterado.",
     "searchGo": "Procurar",
     "linksTitle": "Ou comece daqui",
@@ -3003,7 +3003,7 @@ export const pt = {
     "retry": "Tente novamente",
     "home": "De volta para casa",
     "title": "Algo deu errado",
-    "mascotAlt": "A mascote LUXA",
+    "mascotAlt": "A mascote Kalimira",
     "body": "Esta página não pôde ser exibida. Tente novamente e, se isso continuar acontecendo, a página precisará ser recarregada."
   },
   "pins": {
@@ -3120,7 +3120,7 @@ export const pt = {
         "label": "Conta e ajuda"
       }
     ],
-    "intro": "Todas as páginas do LUXA em um só lugar. Toque em qualquer nome para ir direto para lá."
+    "intro": "Todas as páginas do Kalimira em um só lugar. Toque em qualquer nome para ir direto para lá."
   },
   "invite": {
     "title": "Convidar",
