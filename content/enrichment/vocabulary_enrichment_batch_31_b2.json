@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-31",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-30",
+    "source_order_start": 560,
+    "source_order_end": 579
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Contains the next 20 canonical B2 entries after Batch 30, preserving source order.",
+    "Each entry includes four collocations, two bilingual examples, and one multiple-choice item with three distinct options.",
+    "Automated structural checks do not replace human editorial review of meaning, naturalness, collocation frequency, and distractor quality.",
+    "Audio recordings and image assets have not been created."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-561",
+      "source_item_id": "unexpected",
+      "word": "unexpected",
+      "level": "B2",
+      "meaning_ar": "غير متوقع",
+      "definition_en": "Happening suddenly in a way that surprises you.",
+      "ipa": "/ˌʌnɪkˈspektɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "unexpected news",
+        "unexpected result",
+        "unexpected visitor",
+        "completely unexpected"
+      ],
+      "examples": [
+        {
+          "en": "We had an unexpected visitor just as we were getting ready to leave.",
+          "ar": "كان لدينا زائر غير متوقع تمامًا بينما كنا نستعد للمغادرة."
+        },
+        {
+          "en": "The test results were unexpected, so the doctor ordered another test.",
+          "ar": "كانت نتائج الفحص غير متوقعة، لذلك طلب الطبيب فحصًا آخر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The team was surprised by the ___ change in the schedule.",
+        "options": [
+          "unexpected",
+          "unusual",
+          "unnecessary"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Unexpected means something happens that people did not anticipate."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-562",
+      "source_item_id": "unique",
+      "word": "unique",
+      "level": "B2",
+      "meaning_ar": "فريد من نوعه؛ مميز",
+      "definition_en": "Being the only one of its kind, or very different from others.",
+      "ipa": "/juːˈniːk/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "unique opportunity",
+        "unique experience",
+        "unique style",
+        "unique feature"
+      ],
+      "examples": [
+        {
+          "en": "Each student brings a unique perspective to the class.",
+          "ar": "يقدم كل طالب وجهة نظر فريدة إلى الفصل."
+        },
+        {
+          "en": "The small shop is known for its unique handmade designs.",
+          "ar": "يشتهر المتجر الصغير بتصميماته اليدوية المميزة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "This building has a ___ design that you won't see anywhere else.",
+        "options": [
+          "unique",
+          "usual",
+          "uniform"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Unique means one of a kind, not simply common or regular."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-563",
+      "source_item_id": "universe",
+      "word": "universe",
+      "level": "B2",
+      "meaning_ar": "الكون",
+      "definition_en": "All of space and everything that exists in it, including stars, planets, and galaxies.",
+      "ipa": "/ˈjuːnəvɝs/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "the universe",
+        "the entire universe",
+        "universe of possibilities",
+        "the origin of the universe"
+      ],
+      "examples": [
+        {
+          "en": "Scientists use powerful telescopes to study the universe.",
+          "ar": "يستخدم العلماء تلسكوبات قوية لدراسة الكون."
+        },
+        {
+          "en": "The documentary explains how the universe began.",
+          "ar": "يشرح الفيلم الوثائقي كيف بدأ الكون."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The sun is just one star in the vast ___.",
+        "options": [
+          "universe",
+          "university",
+          "universal"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Universe refers to all of space and everything that exists, not a school."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-564",
+      "source_item_id": "unknown",
+      "word": "unknown",
+      "level": "B2",
+      "meaning_ar": "مجهول",
+      "definition_en": "Not known, identified, or familiar.",
+      "ipa": "/ˌʌnˈnoʊn/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "unknown cause",
+        "unknown person",
+        "remain unknown",
+        "completely unknown"
+      ],
+      "examples": [
+        {
+          "en": "The cause of the problem is still unknown.",
+          "ar": "لا يزال سبب المشكلة مجهولًا."
+        },
+        {
+          "en": "An unknown number called me twice this morning.",
+          "ar": "اتصل بي رقم مجهول مرتين هذا الصباح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The identity of the caller remains ___.",
+        "options": [
+          "unknown",
+          "unusual",
+          "uncertainly"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Unknown means not identified or not known."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-565",
+      "source_item_id": "upon",
+      "word": "upon",
+      "level": "B2",
+      "meaning_ar": "على؛ بمجرد",
+      "definition_en": "A formal word meaning on; also used in expressions meaning immediately after.",
+      "ipa": "/əˈpɑːn/",
+      "part_of_speech": "Preposition",
+      "collocations": [
+        "once upon a time",
+        "upon arrival",
+        "depend upon",
+        "call upon"
+      ],
+      "examples": [
+        {
+          "en": "Please contact the front desk upon arrival.",
+          "ar": "يرجى التواصل مع مكتب الاستقبال عند الوصول."
+        },
+        {
+          "en": "The decision depends upon the information we receive.",
+          "ar": "يعتمد القرار على المعلومات التي نتلقاها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please turn off your phone ___ entering the theater.",
+        "options": [
+          "upon",
+          "within",
+          "across"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Upon can mean on or immediately after, as in upon entering."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-566",
+      "source_item_id": "upper",
+      "word": "upper",
+      "level": "B2",
+      "meaning_ar": "علوي؛ أعلى",
+      "definition_en": "Located above something else or toward the top of something.",
+      "ipa": "/ˈʌpɚ/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "upper floor",
+        "upper level",
+        "upper body",
+        "upper limit"
+      ],
+      "examples": [
+        {
+          "en": "Their office is on the upper floor of the building.",
+          "ar": "يقع مكتبهم في الطابق العلوي من المبنى."
+        },
+        {
+          "en": "The upper part of the window was left open.",
+          "ar": "تُرك الجزء العلوي من النافذة مفتوحًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The meeting room is on the ___ floor.",
+        "options": [
+          "upper",
+          "outer",
+          "under"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Upper describes a higher position or the top part."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-567",
+      "source_item_id": "upward",
+      "word": "upward",
+      "level": "B2",
+      "meaning_ar": "إلى أعلى؛ تصاعديًا",
+      "definition_en": "Toward a higher place, level, or position.",
+      "ipa": "/ˈʌpwɚd/",
+      "part_of_speech": "Adverb, Adjective",
+      "collocations": [
+        "upward movement",
+        "upward trend",
+        "look upward",
+        "move upward"
+      ],
+      "examples": [
+        {
+          "en": "The price of rent has been moving upward this year.",
+          "ar": "يتجه سعر الإيجار إلى الارتفاع هذا العام."
+        },
+        {
+          "en": "She looked upward and noticed a bird on the roof.",
+          "ar": "نظرت إلى أعلى ولاحظت طائرًا على السطح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The graph shows an ___ trend in sales.",
+        "options": [
+          "upward",
+          "downward",
+          "sideways"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An upward trend shows movement toward a higher level."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-568",
+      "source_item_id": "urban",
+      "word": "urban",
+      "level": "B2",
+      "meaning_ar": "حضري؛ متعلق بالمدن",
+      "definition_en": "Connected with towns and cities rather than the countryside.",
+      "ipa": "/ˈɝbən/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "urban area",
+        "urban development",
+        "urban planning",
+        "urban life"
+      ],
+      "examples": [
+        {
+          "en": "Urban areas often have more public transportation options.",
+          "ar": "غالبًا ما تتوفر في المناطق الحضرية خيارات أكثر للمواصلات العامة."
+        },
+        {
+          "en": "The city introduced a new plan for urban development.",
+          "ar": "قدمت المدينة خطة جديدة للتنمية الحضرية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The study compares rural communities with ___ areas.",
+        "options": [
+          "urban",
+          "agricultural",
+          "coastal"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Urban refers to cities and towns, in contrast with rural areas."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-569",
+      "source_item_id": "urge",
+      "word": "urge",
+      "level": "B2",
+      "meaning_ar": "يحث بشدة؛ يحث على",
+      "definition_en": "To strongly encourage or advise someone to do something.",
+      "ipa": "/ɝdʒ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "urge someone to act",
+        "strongly urge",
+        "urgent request",
+        "feel the urge"
+      ],
+      "examples": [
+        {
+          "en": "Doctors urge people to get enough sleep each night.",
+          "ar": "يحث الأطباء الناس على الحصول على قسط كافٍ من النوم كل ليلة."
+        },
+        {
+          "en": "I strongly urge you to read the instructions before starting.",
+          "ar": "أنصحك بشدة بقراءة التعليمات قبل البدء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager will ___ the team to finish the safety training.",
+        "options": [
+          "urge",
+          "avoid",
+          "prevent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Urge means strongly encourage someone to take an action."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-570",
+      "source_item_id": "vaccine",
+      "word": "vaccine",
+      "level": "B2",
+      "meaning_ar": "لقاح",
+      "definition_en": "A substance given to help protect a person or animal against a particular disease.",
+      "ipa": "/vækˈsiːn/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "vaccine dose",
+        "vaccine development",
+        "receive a vaccine",
+        "vaccine research"
+      ],
+      "examples": [
+        {
+          "en": "The clinic offers a vaccine to help protect against the disease.",
+          "ar": "تقدم العيادة لقاحًا للمساعدة في الوقاية من المرض."
+        },
+        {
+          "en": "Researchers are studying a new vaccine.",
+          "ar": "يدرس الباحثون لقاحًا جديدًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The nurse explained when the next ___ dose was due.",
+        "options": [
+          "vaccine",
+          "vitamin",
+          "treatment"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A vaccine helps the body's immune system prepare to fight a specific disease."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-571",
+      "source_item_id": "van",
+      "word": "van",
+      "level": "B2",
+      "meaning_ar": "شاحنة صغيرة؛ سيارة نقل ركاب",
+      "definition_en": "A vehicle larger than a car, used to carry goods or several passengers.",
+      "ipa": "/væn/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "delivery van",
+        "company van",
+        "van driver",
+        "passenger van"
+      ],
+      "examples": [
+        {
+          "en": "A delivery van brought the packages to our office.",
+          "ar": "أحضرت شاحنة توصيل الطرود إلى مكتبنا."
+        },
+        {
+          "en": "They rented a passenger van for the family trip.",
+          "ar": "استأجروا سيارة نقل ركاب لرحلة العائلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The bakery uses a ___ to deliver bread to local stores.",
+        "options": [
+          "van",
+          "motorcycle",
+          "tractor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A van is a vehicle commonly used to carry goods or groups of passengers."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-572",
+      "source_item_id": "vary",
+      "word": "vary",
+      "level": "B2",
+      "meaning_ar": "يختلف؛ يتفاوت",
+      "definition_en": "To be different in size, amount, or type, or to change over time.",
+      "ipa": "/ˈveri/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "vary greatly",
+        "prices vary",
+        "vary from person to person",
+        "vary depending on"
+      ],
+      "examples": [
+        {
+          "en": "Prices vary depending on the season.",
+          "ar": "تختلف الأسعار حسب الموسم."
+        },
+        {
+          "en": "The length of the meetings can vary from week to week.",
+          "ar": "قد تختلف مدة الاجتماعات من أسبوع إلى آخر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The results may ___ from one person to another.",
+        "options": [
+          "vary",
+          "remain",
+          "repeat"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Vary means to differ or change rather than stay the same."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-573",
+      "source_item_id": "vast",
+      "word": "vast",
+      "level": "B2",
+      "meaning_ar": "شاسع؛ هائل",
+      "definition_en": "Extremely large in size, area, amount, or number.",
+      "ipa": "/væst/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "vast majority",
+        "vast area",
+        "vast amount",
+        "vast experience"
+      ],
+      "examples": [
+        {
+          "en": "The country has vast areas of open desert.",
+          "ar": "تضم الدولة مساحات شاسعة من الصحراء المفتوحة."
+        },
+        {
+          "en": "The library contains a vast collection of historical documents.",
+          "ar": "تضم المكتبة مجموعة هائلة من الوثائق التاريخية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The project required a ___ amount of information.",
+        "options": [
+          "vast",
+          "tiny",
+          "limited"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Vast describes something extremely large or extensive."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-574",
+      "source_item_id": "venue",
+      "word": "venue",
+      "level": "B2",
+      "meaning_ar": "مكان إقامة فعالية؛ مقر الحدث",
+      "definition_en": "A place where an organized event takes place.",
+      "ipa": "/ˈvenjuː/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "event venue",
+        "wedding venue",
+        "conference venue",
+        "choose a venue"
+      ],
+      "examples": [
+        {
+          "en": "The organizers chose a larger venue for the annual conference.",
+          "ar": "اختار المنظمون مكانًا أكبر للمؤتمر السنوي."
+        },
+        {
+          "en": "We need to book a venue for the graduation party.",
+          "ar": "نحتاج إلى حجز مكان لحفل التخرج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The concert ___ can hold more than two thousand people.",
+        "options": [
+          "venue",
+          "audience",
+          "schedule"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A venue is the place where an event is held."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-575",
+      "source_item_id": "via",
+      "word": "via",
+      "level": "B2",
+      "meaning_ar": "عبر؛ عن طريق",
+      "definition_en": "Through a place or by using a particular method, route, or system.",
+      "ipa": "/ˈvaɪə/",
+      "part_of_speech": "Preposition",
+      "collocations": [
+        "via email",
+        "travel via Cairo",
+        "send via an app",
+        "connect via Wi-Fi"
+      ],
+      "examples": [
+        {
+          "en": "You can send the documents via email.",
+          "ar": "يمكنك إرسال المستندات عبر البريد الإلكتروني."
+        },
+        {
+          "en": "We traveled to the coast via a small mountain town.",
+          "ar": "سافرنا إلى الساحل مرورًا ببلدة جبلية صغيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please submit your application ___ the official website.",
+        "options": [
+          "via",
+          "despite",
+          "beneath"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Via means by way of or using a particular route or method."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-576",
+      "source_item_id": "victory",
+      "word": "victory",
+      "level": "B2",
+      "meaning_ar": "نصر؛ فوز",
+      "definition_en": "Success in a competition, game, election, or conflict.",
+      "ipa": "/ˈvɪktɚi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "major victory",
+        "victory over",
+        "claim victory",
+        "victory celebration"
+      ],
+      "examples": [
+        {
+          "en": "The team celebrated its victory after the final match.",
+          "ar": "احتفل الفريق بفوزه بعد المباراة النهائية."
+        },
+        {
+          "en": "Winning the award was a major victory for the young designer.",
+          "ar": "كان الفوز بالجائزة انتصارًا كبيرًا للمصمم الشاب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The players thanked their fans after the important ___.",
+        "options": [
+          "victory",
+          "defeat",
+          "practice"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Victory means winning or achieving success in a contest."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-577",
+      "source_item_id": "violence",
+      "word": "violence",
+      "level": "B2",
+      "meaning_ar": "عنف",
+      "definition_en": "Behavior involving physical force intended to hurt, damage, or kill.",
+      "ipa": "/ˈvaɪələns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "prevent violence",
+        "domestic violence",
+        "acts of violence",
+        "violence against"
+      ],
+      "examples": [
+        {
+          "en": "The program teaches students how to resolve conflicts without violence.",
+          "ar": "يعلم البرنامج الطلاب كيفية حل النزاعات دون عنف."
+        },
+        {
+          "en": "Community leaders spoke out against violence.",
+          "ar": "تحدث قادة المجتمع علنًا ضد العنف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The campaign aims to reduce ___ in the community.",
+        "options": [
+          "violence",
+          "patience",
+          "privacy"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Violence refers to the use of physical force to cause harm."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-578",
+      "source_item_id": "virtual",
+      "word": "virtual",
+      "level": "B2",
+      "meaning_ar": "افتراضي؛ عبر الإنترنت",
+      "definition_en": "Created or experienced through computer technology rather than in the physical world.",
+      "ipa": "/ˈvɝtʃuəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "virtual meeting",
+        "virtual reality",
+        "virtual classroom",
+        "virtual tour"
+      ],
+      "examples": [
+        {
+          "en": "Our team holds a virtual meeting every Monday.",
+          "ar": "يعقد فريقنا اجتماعًا افتراضيًا كل يوم اثنين."
+        },
+        {
+          "en": "Students can take a virtual tour of the museum online.",
+          "ar": "يمكن للطلاب القيام بجولة افتراضية في المتحف عبر الإنترنت."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Because the employees live in different cities, the company arranged a ___ meeting.",
+        "options": [
+          "virtual",
+          "visual",
+          "personal"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Virtual describes something created or conducted using digital technology."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-579",
+      "source_item_id": "vision",
+      "word": "vision",
+      "level": "B2",
+      "meaning_ar": "حاسة البصر؛ رؤية مستقبلية",
+      "definition_en": "The ability to see, or a clear idea of what may happen or be achieved in the future.",
+      "ipa": "/ˈvɪʒən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "clear vision",
+        "vision for the future",
+        "vision problems",
+        "shared vision"
+      ],
+      "examples": [
+        {
+          "en": "The organization has a clear vision for improving education.",
+          "ar": "لدى المؤسسة رؤية واضحة لتحسين التعليم."
+        },
+        {
+          "en": "Regular eye exams can help identify vision problems.",
+          "ar": "يمكن أن تساعد فحوصات العين المنتظمة في اكتشاف مشكلات البصر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new director shared her ___ for the company's future.",
+        "options": [
+          "vision",
+          "version",
+          "volume"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Vision can mean eyesight or a clear plan for the future."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-580",
+      "source_item_id": "visual",
+      "word": "visual",
+      "level": "B2",
+      "meaning_ar": "بصري؛ مرئي",
+      "definition_en": "Related to seeing or to things that can be seen.",
+      "ipa": "/ˈvɪʒuəl/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "visual information",
+        "visual effect",
+        "visual design",
+        "visual aid"
+      ],
+      "examples": [
+        {
+          "en": "The teacher used a visual aid to explain the process.",
+          "ar": "استخدم المعلم وسيلة إيضاح بصرية لشرح العملية."
+        },
+        {
+          "en": "Good visual design makes the instructions easier to follow.",
+          "ar": "يجعل التصميم البصري الجيد التعليمات أسهل في المتابعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report includes a ___ summary of the survey results.",
+        "options": [
+          "visual",
+          "verbal",
+          "musical"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Visual means related to sight or something that can be seen."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
