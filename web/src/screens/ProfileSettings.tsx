@@ -355,8 +355,12 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                     say(af.genderSaved);
                   }}
                   className={
+                    /* both options read as controls, and the chosen one carries the gold edge and fill: a plain
+                       option used to sit on the card with no surface behind it and looked like loose text */
                     'h-9 flex-1 rounded-[10px] border text-[11.5px] font-semibold ' +
-                    (store.profile.gender === g ? 'border-gold bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                    (store.profile.gender === g
+                      ? 'border-gold bg-gold/10 font-bold text-goldBright'
+                      : 'border-line bg-surface2 text-ink2')
                   }
                 >
                   {af[g]}
