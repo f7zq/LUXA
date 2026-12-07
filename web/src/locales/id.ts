@@ -3206,6 +3206,9 @@ export const id = {
     "micOn": "Mikrofon aktif",
     "micOff": "Mikrofon mati",
     "missing": "Ruangan itu tidak ada.",
-    "noListeners": "Belum ada pendengar di ruangan itu."
+    "noListeners": "Belum ada pendengar di ruangan itu.",
+    "host": "Tuan rumah",
+    "started": "Dimulai",
+    "topicLabel": "Topik"
   }
 };

@@ -3206,6 +3206,9 @@ export const pl = {
     "chatEmpty": "Nie ma jeszcze żadnych wiadomości. Zacznij to.",
     "back": "Wszystkie pokoje",
     "micOn": "Mikrofon włączony",
-    "noListeners": "Nie ma jeszcze słuchaczy w pokoju."
+    "noListeners": "Nie ma jeszcze słuchaczy w pokoju.",
+    "topicLabel": "Temat",
+    "host": "Gospodarz",
+    "started": "Rozpoczęło się"
   }
 };

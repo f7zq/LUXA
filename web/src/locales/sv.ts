@@ -3206,6 +3206,9 @@ export const sv = {
     "cameraOff": "Kameran avstängd",
     "cameraOn": "Kamera på",
     "missing": "Det rummet finns inte.",
-    "noListeners": "Inga lyssnare i rummet ännu."
+    "noListeners": "Inga lyssnare i rummet ännu.",
+    "host": "Värd",
+    "topicLabel": "Ämne",
+    "started": "Startade"
   }
 };

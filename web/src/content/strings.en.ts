@@ -589,6 +589,9 @@ export const en: Dict = {
     cameraOn: 'Camera on',
     cameraOff: 'Camera off',
     missing: 'That room does not exist.',
+    host: 'Host',
+    started: 'Started',
+    topicLabel: 'Topic',
     noListeners: 'No listeners in the room yet.',
     chat: [
       { id: 'm1', from: 'mariam', text: 'Welcome in, we start in a minute.', time: '9:00 PM' },

@@ -3206,6 +3206,9 @@ export const es = {
     "cameraOff": "cámara apagada",
     "chatEmpty": "Aún no hay mensajes. Empiece por ello.",
     "missing": "Esa habitación no existe.",
-    "noListeners": "Aún no hay oyentes en la sala."
+    "noListeners": "Aún no hay oyentes en la sala.",
+    "host": "Anfitrión",
+    "topicLabel": "Tema",
+    "started": "Comenzó"
   }
 };

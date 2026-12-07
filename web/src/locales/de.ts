@@ -3206,6 +3206,9 @@ export const de = {
     "cameraOff": "Kamera aus",
     "cameraOn": "Kamera an",
     "micOff": "Mikrofon aus",
-    "noListeners": "Noch sind keine Zuhörer im Raum."
+    "noListeners": "Noch sind keine Zuhörer im Raum.",
+    "host": "Gastgeber",
+    "started": "Begonnen",
+    "topicLabel": "Thema"
   }
 };

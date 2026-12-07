@@ -3206,6 +3206,9 @@ export const tr = {
     "micOn": "Mikrofon açık",
     "sendPlaceholder": "Bir mesaj yaz",
     "chatEmpty": "Henüz mesaj yok. Başlayın.",
-    "noListeners": "Henüz odada dinleyici yok."
+    "noListeners": "Henüz odada dinleyici yok.",
+    "topicLabel": "Başlık",
+    "host": "Ev sahibi",
+    "started": "Başlatıldı"
   }
 };

@@ -3206,6 +3206,9 @@ export const nl = {
     "chatEmpty": "Nog geen berichten. Begin ermee.",
     "sendPlaceholder": "Schrijf een bericht",
     "missing": "Die kamer bestaat niet.",
-    "noListeners": "Er zijn nog geen luisteraars in de kamer."
+    "noListeners": "Er zijn nog geen luisteraars in de kamer.",
+    "topicLabel": "Onderwerp",
+    "started": "Gestart",
+    "host": "Gastheer"
   }
 };

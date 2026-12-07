@@ -148,10 +148,10 @@ export function Room() {
                     data-viewers
                     role="dialog"
                     aria-label={r.listenersTitle}
-                    className="absolute start-0 top-full z-30 mt-2 w-[248px] rounded-[14px] border border-line bg-surface2 p-3 shadow-pop"
+                    className="absolute start-0 top-full z-30 mt-2 w-[340px] rounded-[14px] border border-line bg-surface2 p-4 shadow-pop"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <b className="text-[11px] font-bold text-ink">
+                      <b className="text-[12px] font-bold text-ink">
                         {r.listenersTitle} · {listeners.length}
                       </b>
                       <button
@@ -166,13 +166,13 @@ export function Room() {
                     {listeners.length === 0 ? (
                       <p className="m-0 mt-2 text-[10.5px] leading-[1.8] text-ink3">{r.noListeners}</p>
                     ) : (
-                      <ul className="m-0 mt-3 grid list-none grid-cols-4 gap-y-3 p-0">
+                      <ul className="m-0 mt-3.5 grid list-none grid-cols-4 gap-x-2 gap-y-4 p-0">
                         {listeners.map((key) => (
                           <li key={key} className="flex flex-col items-center gap-1">
-                            <span className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-[10px] font-bold text-ink2">
+                            <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-[11.5px] font-bold text-ink2">
                               {initials(key)}
                             </span>
-                            <span className="w-full break-words text-center text-[9px] leading-tight text-ink3">
+                            <span className="w-full break-words text-center text-[10.5px] leading-[1.5] text-ink3">
                               {name(key).split(' ')[0]}
                             </span>
                           </li>
@@ -204,9 +204,9 @@ export function Room() {
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-stretch">
           <div className="flex min-w-0 flex-col gap-3 lg:h-full">
             {/* the stage: the speakers, each with a mic badge on the edge of the circle */}
-            <section className="card relative overflow-hidden p-4 lg:flex lg:flex-1 lg:items-center">
+            <section className="card relative overflow-hidden p-4 lg:flex lg:flex-1 lg:flex-col">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
-              <div className="relative flex w-full flex-wrap items-start justify-center gap-x-6 gap-y-4">
+              <div className="relative flex w-full flex-wrap items-start justify-center gap-x-6 gap-y-4 lg:flex-1 lg:content-center lg:items-center">
                 {room.speakers.map((key) => (
                   <div key={key} className="flex w-[112px] flex-col items-center gap-2">
                     <span className="relative grid h-[76px] w-[76px] place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] text-[19px] font-bold text-goldBright shadow-[0_0_0_6px_rgba(212,175,55,0.06)]">
@@ -218,6 +218,22 @@ export function Room() {
                     <span className="w-full break-words text-center text-[11.5px] font-semibold leading-[1.6] text-ink">{name(key)}</span>
                   </div>
                 ))}
+              </div>
+              <div className="relative mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-3 text-[10.5px] text-ink3">
+                <span>
+                  <span className="text-ink2">{r.host}: </span>
+                  {name(room.speakers[0])}
+                </span>
+                {room.when ? (
+                  <span>
+                    <span className="text-ink2">{r.started}: </span>
+                    {room.when}
+                  </span>
+                ) : null}
+                <span>
+                  <span className="text-ink2">{r.topicLabel}: </span>
+                  {room.topic}
+                </span>
               </div>
             </section>
 

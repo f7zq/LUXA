@@ -3206,6 +3206,9 @@ export const it = {
     "micOn": "Microfono acceso",
     "chatEmpty": "Nessun messaggio ancora. Inizialo.",
     "missing": "Quella stanza non esiste.",
-    "noListeners": "Nessun ascoltatore nella stanza ancora."
+    "noListeners": "Nessun ascoltatore nella stanza ancora.",
+    "started": "Iniziato",
+    "host": "Ospite",
+    "topicLabel": "Argomento"
   }
 };

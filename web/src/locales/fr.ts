@@ -3206,6 +3206,9 @@ export const fr = {
     "cameraOn": "Caméra allumée",
     "cameraOff": "Caméra éteinte",
     "missing": "Cette pièce n'existe pas.",
-    "noListeners": "Aucun auditeur dans la salle pour l'instant."
+    "noListeners": "Aucun auditeur dans la salle pour l'instant.",
+    "topicLabel": "Sujet",
+    "started": "Commencé",
+    "host": "Hôte"
   }
 };

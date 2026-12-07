@@ -488,6 +488,9 @@ export const room = {
   cameraOn: 'الكاميرا مفتوحة',
   cameraOff: 'الكاميرا مقفولة',
   missing: 'الغرفة دي مش موجودة.',
+  host: 'المضيف',
+  started: 'بدأت',
+  topicLabel: 'الموضوع',
   noListeners: 'مفيش مستمعين في الغرفة دلوقتي.',
   chat: [
     { id: 'm1', from: 'mariam', text: 'أهلاً بيكم، هنبدأ بعد دقيقة.', time: '٩:٠٠ م' },

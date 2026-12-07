@@ -3206,6 +3206,9 @@ export const ja = {
       }
     ],
     "missing": "その部屋は存在しません。",
-    "noListeners": "ルームにはまだリスナーがいません。"
+    "noListeners": "ルームにはまだリスナーがいません。",
+    "host": "ホスト",
+    "topicLabel": "トピック",
+    "started": "開始しました"
   }
 };

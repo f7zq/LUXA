@@ -3206,6 +3206,9 @@ export const ko = {
     "cameraOn": "카메라 켜짐",
     "chatEmpty": "아직 메시지가 없습니다. 시작해 보세요.",
     "micOn": "마이크 켜짐",
-    "noListeners": "아직 방에 청취자가 없습니다."
+    "noListeners": "아직 방에 청취자가 없습니다.",
+    "topicLabel": "주제",
+    "host": "주인",
+    "started": "시작됨"
   }
 };

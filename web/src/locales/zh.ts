@@ -3206,6 +3206,9 @@ export const zh = {
     "chatEmpty": "还没有消息。开始吧。",
     "cameraOn": "相机开启",
     "missing": "那个房间不存在。",
-    "noListeners": "房间里还没有听众。"
+    "noListeners": "房间里还没有听众。",
+    "started": "开始",
+    "host": "主持人",
+    "topicLabel": "话题"
   }
 };

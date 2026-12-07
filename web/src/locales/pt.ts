@@ -3206,6 +3206,9 @@ export const pt = {
     "micOff": "Microfone desligado",
     "chatEmpty": "Nenhuma mensagem ainda. Comece.",
     "missing": "Essa sala não existe.",
-    "noListeners": "Ainda não há ouvintes na sala."
+    "noListeners": "Ainda não há ouvintes na sala.",
+    "started": "Iniciado",
+    "host": "Hospedar",
+    "topicLabel": "Tópico"
   }
 };
