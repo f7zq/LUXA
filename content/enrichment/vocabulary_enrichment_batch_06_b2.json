@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-06",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-05",
+    "source_order_start": 60,
+    "source_order_end": 79
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer; does not modify existing learning content, dictionary, learning path, database, or website.",
+  "quality_notes": [
+    "Covers the next 20 B2 vocabulary records in the source array order after batch 05.",
+    "Original Oxford CEFR, learning_stage, source definitions, and IPA are preserved and are not rewritten.",
+    "Each item adds four collocations, two bilingual examples, and one answer-keyed multiple-choice practice question.",
+    "Arabic meanings and examples are supplemental editorial content and require human review before publication.",
+    "Audio and image assets are not claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-61",
+      "source_item_id": "blame",
+      "word": "blame",
+      "level": "B2",
+      "meaning_ar": "يلوم / يلقي اللوم؛ اللوم أو المسؤولية",
+      "definition_en": "To say or think someone is responsible for something bad; responsibility for a mistake or problem.",
+      "ipa": "/bleɪm/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "blame someone for something",
+        "take the blame",
+        "put the blame on",
+        "be to blame for"
+      ],
+      "examples": [
+        {
+          "en": "Don't blame yourself for the mistake; anyone could make it.",
+          "ar": "لا تلم نفسك على الخطأ؛ فأي شخص قد يرتكبه."
+        },
+        {
+          "en": "The report puts the blame on poor planning.",
+          "ar": "يلقي التقرير اللوم على سوء التخطيط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Who should take the ___ for the mistake?",
+        "options": [
+          "blame",
+          "breath",
+          "budget"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Take the blame means to accept responsibility for something bad."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-62",
+      "source_item_id": "blind",
+      "word": "blind",
+      "level": "B2",
+      "meaning_ar": "أعمى / كفيف؛ غير مدرك لحقيقة واضحة",
+      "definition_en": "Not able to see; also used to describe someone who does not notice or refuses to accept an obvious fact or truth.",
+      "ipa": "/blaɪnd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "blind people",
+        "blind spot",
+        "blind to the truth",
+        "turn a blind eye"
+      ],
+      "examples": [
+        {
+          "en": "Guide dogs help blind people walk safely in the city.",
+          "ar": "تساعد كلاب الإرشاد المكفوفين على السير بأمان في المدينة."
+        },
+        {
+          "en": "He was blind to the risks of the decision.",
+          "ar": "لم يكن مدركًا لمخاطر القرار."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A driver should check the ___ spot before changing lanes.",
+        "options": [
+          "blind",
+          "broad",
+          "brief"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A blind spot is an area that cannot be seen clearly, especially from a vehicle."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-63",
+      "source_item_id": "bond",
+      "word": "bond",
+      "level": "B2",
+      "meaning_ar": "رابطة قوية / علاقة؛ سند مالي",
+      "definition_en": "A strong connection or feeling between people, or an official financial agreement.",
+      "ipa": "/bɑːnd/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "close bond",
+        "family bond",
+        "form a bond",
+        "government bond"
+      ],
+      "examples": [
+        {
+          "en": "There is a close bond between the two sisters.",
+          "ar": "توجد رابطة وثيقة بين الأختين."
+        },
+        {
+          "en": "Shared experiences helped the team form a strong bond.",
+          "ar": "ساعدت التجارب المشتركة الفريق على تكوين رابطة قوية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Shared experiences can help people form a strong ___.",
+        "options": [
+          "bond",
+          "bush",
+          "bullet"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A bond can be a strong connection between people or a financial agreement."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-64",
+      "source_item_id": "breast",
+      "word": "breast",
+      "level": "B2",
+      "meaning_ar": "ثدي؛ صدر (مثل صدر الدجاج)",
+      "definition_en": "Either of the two soft parts on the front of a woman's chest that produce milk, or the front chest part of a bird such as a chicken.",
+      "ipa": "/brest/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "breast cancer",
+        "chicken breast",
+        "breast milk",
+        "breast surgery"
+      ],
+      "examples": [
+        {
+          "en": "We grilled chicken breast with olive oil and herbs.",
+          "ar": "شوينا صدر دجاج بزيت الزيتون والأعشاب."
+        },
+        {
+          "en": "The doctor explained the importance of regular breast screening.",
+          "ar": "شرح الطبيب أهمية فحوصات الثدي المنتظمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Which phrase refers to a common cut of chicken?",
+        "options": [
+          "chicken breast",
+          "broad breast",
+          "breast bond"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Chicken breast is the meat from the chest of a chicken."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-65",
+      "source_item_id": "breath",
+      "word": "breath",
+      "level": "B2",
+      "meaning_ar": "نَفَس / هواء الشهيق والزفير",
+      "definition_en": "The air that goes into and out of your lungs when you breathe.",
+      "ipa": "/breθ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "take a deep breath",
+        "hold your breath",
+        "out of breath",
+        "catch your breath"
+      ],
+      "examples": [
+        {
+          "en": "Take a deep breath and try to relax before your turn.",
+          "ar": "خذ نفسًا عميقًا وحاول الاسترخاء قبل دورك."
+        },
+        {
+          "en": "I was out of breath after running up the stairs.",
+          "ar": "كنت ألهث بعد صعود السلالم جريًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "After running, she stopped to catch her ___.",
+        "options": [
+          "breath",
+          "breathe",
+          "brief"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Breath is the noun; breathe is the verb."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-66",
+      "source_item_id": "brief",
+      "word": "brief",
+      "level": "B2",
+      "meaning_ar": "موجز / مختصر / قصير المدة",
+      "definition_en": "Lasting only a short time, or using only a few words.",
+      "ipa": "/briːf/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "brief meeting",
+        "brief explanation",
+        "brief summary",
+        "in brief"
+      ],
+      "examples": [
+        {
+          "en": "The manager held a brief meeting before the store opened.",
+          "ar": "عقد المدير اجتماعًا موجزًا قبل افتتاح المتجر."
+        },
+        {
+          "en": "Let me give you a brief summary of the report.",
+          "ar": "دعني أقدم لك ملخصًا موجزًا للتقرير."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The speaker gave a ___ explanation and then answered questions.",
+        "options": [
+          "brief",
+          "broad",
+          "blind"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Brief means short in time or using few words."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-67",
+      "source_item_id": "broad",
+      "word": "broad",
+      "level": "B2",
+      "meaning_ar": "واسع / عريض؛ شامل أو متنوع",
+      "definition_en": "Wide from one side to the other, or covering a large variety of things.",
+      "ipa": "/brɔːd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "broad range",
+        "broad shoulders",
+        "broad smile",
+        "broad agreement"
+      ],
+      "examples": [
+        {
+          "en": "The store offers a broad range of fresh vegetables.",
+          "ar": "يقدم المتجر مجموعة واسعة من الخضراوات الطازجة."
+        },
+        {
+          "en": "The two sides reached broad agreement on the main points.",
+          "ar": "توصل الطرفان إلى اتفاق عام بشأن النقاط الرئيسية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The course covers a ___ range of subjects.",
+        "options": [
+          "broad",
+          "brief",
+          "blind"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A broad range means a wide variety."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-68",
+      "source_item_id": "broadcast",
+      "word": "broadcast",
+      "level": "B2",
+      "meaning_ar": "يبث / يذيع؛ بث إذاعي أو تلفزيوني",
+      "definition_en": "To send out radio or television programs for people to watch or listen to; a program sent out on radio, TV, or online.",
+      "ipa": "/ˈbrɔːdkæst/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "broadcast live",
+        "broadcast a message",
+        "news broadcast",
+        "broadcast on television"
+      ],
+      "examples": [
+        {
+          "en": "The final match will be broadcast live tonight.",
+          "ar": "سيُبث النهائي على الهواء مباشرة الليلة."
+        },
+        {
+          "en": "The station broadcasts local news every morning.",
+          "ar": "تبث المحطة الأخبار المحلية كل صباح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The interview will be ___ live on the radio.",
+        "options": [
+          "broadcast",
+          "budget",
+          "bunch"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Broadcast means to send a program or message to an audience."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-69",
+      "source_item_id": "budget",
+      "word": "budget",
+      "level": "B2",
+      "meaning_ar": "ميزانية / خطة إنفاق",
+      "definition_en": "A plan for how much money you have and how you will spend it.",
+      "ipa": "/ˈbʌdʒɪt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "tight budget",
+        "set a budget",
+        "monthly budget",
+        "within budget"
+      ],
+      "examples": [
+        {
+          "en": "We made a monthly budget to control our spending.",
+          "ar": "وضعنا ميزانية شهرية للتحكم في إنفاقنا."
+        },
+        {
+          "en": "The project stayed within budget despite the delay.",
+          "ar": "ظل المشروع في حدود الميزانية رغم التأخير."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need to set a ___ before planning the trip.",
+        "options": [
+          "budget",
+          "bond",
+          "bullet"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A budget is a plan for income and spending."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-70",
+      "source_item_id": "bullet",
+      "word": "bullet",
+      "level": "B2",
+      "meaning_ar": "رصاصة؛ نقطة تعداد في قائمة",
+      "definition_en": "A small metal object fired from a gun, or a small round dot used before items in a written list.",
+      "ipa": "/ˈbʊlɪt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "bullet point",
+        "bullet list",
+        "silver bullet",
+        "bullet wound"
+      ],
+      "examples": [
+        {
+          "en": "Use bullet points to make your presentation easier to read.",
+          "ar": "استخدم النقاط التعدادية لتسهيل قراءة عرضك التقديمي."
+        },
+        {
+          "en": "Please summarize the main ideas in a short bullet list.",
+          "ar": "من فضلك لخّص الأفكار الرئيسية في قائمة نقطية قصيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A small dot used to introduce an item in a list is a ___.",
+        "options": [
+          "bullet point",
+          "budget plan",
+          "broad range"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Bullet point is the writing-related meaning of bullet."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-71",
+      "source_item_id": "bunch",
+      "word": "bunch",
+      "level": "B2",
+      "meaning_ar": "حزمة / باقة / عنقود؛ مجموعة (غير رسمي)",
+      "definition_en": "A number of things of the same kind held or growing together, or an informal word for a group of people or things.",
+      "ipa": "/bʌntʃ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "a bunch of flowers",
+        "a bunch of grapes",
+        "a bunch of keys",
+        "a bunch of people"
+      ],
+      "examples": [
+        {
+          "en": "He bought a bunch of fresh bananas at the market.",
+          "ar": "اشترى حزمة من الموز الطازج من السوق."
+        },
+        {
+          "en": "A bunch of friends came over to watch the game.",
+          "ar": "جاءت مجموعة من الأصدقاء لمشاهدة المباراة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She gave her mother a ___ of flowers.",
+        "options": [
+          "bunch",
+          "budget",
+          "bond"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A bunch is a group of things held or growing together."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-72",
+      "source_item_id": "bush",
+      "word": "bush",
+      "level": "B2",
+      "meaning_ar": "شجيرة / نبات خشبي كثيف",
+      "definition_en": "A plant that is smaller than a tree and has many wooden branches growing close to the ground.",
+      "ipa": "/bʊʃ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "rose bush",
+        "berry bush",
+        "dense bush",
+        "bush fire"
+      ],
+      "examples": [
+        {
+          "en": "We planted a rose bush near the front door.",
+          "ar": "زرعنا شجيرة ورد بالقرب من الباب الأمامي."
+        },
+        {
+          "en": "A small bird was hiding in the thick bush.",
+          "ar": "كان طائر صغير يختبئ في الشجيرة الكثيفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A rose ___ is smaller than a tree and has several branches.",
+        "options": [
+          "bush",
+          "bunch",
+          "bullet"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A bush is a woody plant smaller than a tree."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-73",
+      "source_item_id": "calculate",
+      "word": "calculate",
+      "level": "B2",
+      "meaning_ar": "يحسب / يقدّر بعناية",
+      "definition_en": "To find a number or answer using mathematics, or to estimate something carefully.",
+      "ipa": "/ˈkælkjuleɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "calculate the cost",
+        "calculate the distance",
+        "carefully calculate",
+        "calculate the average"
+      ],
+      "examples": [
+        {
+          "en": "We need to calculate the total cost of the trip.",
+          "ar": "نحتاج إلى حساب التكلفة الإجمالية للرحلة."
+        },
+        {
+          "en": "The engineer calculated how much material was needed.",
+          "ar": "حسب المهندس كمية المواد المطلوبة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Can you ___ the average of these numbers?",
+        "options": [
+          "calculate",
+          "cancel",
+          "capture"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Calculate means to find an answer using mathematics or careful estimation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-74",
+      "source_item_id": "cancel",
+      "word": "cancel",
+      "level": "B2",
+      "meaning_ar": "يلغي موعدًا أو حجزًا أو خدمة",
+      "definition_en": "To decide that a planned event will not happen, or to stop an order or service.",
+      "ipa": "/ˈkænsəl/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "cancel a meeting",
+        "cancel a reservation",
+        "cancel an order",
+        "cancel a subscription"
+      ],
+      "examples": [
+        {
+          "en": "They had to cancel the flight because of the storm.",
+          "ar": "اضطروا إلى إلغاء الرحلة الجوية بسبب العاصفة."
+        },
+        {
+          "en": "Please cancel my appointment for Friday.",
+          "ar": "من فضلك ألغِ موعدي يوم الجمعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We may need to ___ the meeting if the manager is unavailable.",
+        "options": [
+          "cancel",
+          "calculate",
+          "capture"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Cancel means to decide that a planned event or service will not happen. US spelling: canceled, canceling."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-75",
+      "source_item_id": "cancer",
+      "word": "cancer",
+      "level": "B2",
+      "meaning_ar": "مرض السرطان",
+      "definition_en": "A serious disease in which abnormal cells grow uncontrollably in the body.",
+      "ipa": "/ˈkænsɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "breast cancer",
+        "lung cancer",
+        "cancer treatment",
+        "cancer research"
+      ],
+      "examples": [
+        {
+          "en": "Healthy habits and regular checkups can lower some health risks.",
+          "ar": "يمكن للعادات الصحية والفحوصات المنتظمة أن تقلل بعض المخاطر الصحية."
+        },
+        {
+          "en": "The hospital supports research into new cancer treatments.",
+          "ar": "يدعم المستشفى الأبحاث المتعلقة بعلاجات جديدة للسرطان."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Research into new ___ treatments continues worldwide.",
+        "options": [
+          "cancer",
+          "capacity",
+          "capture"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Cancer is a disease involving uncontrolled growth of abnormal cells."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-76",
+      "source_item_id": "capable",
+      "word": "capable",
+      "level": "B2",
+      "meaning_ar": "قادر على / كفء / متمكن",
+      "definition_en": "Having the skill, strength, or ability needed to do something well.",
+      "ipa": "/ˈkeɪpəbəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "capable of doing",
+        "highly capable",
+        "capable team",
+        "perfectly capable"
+      ],
+      "examples": [
+        {
+          "en": "She is fully capable of leading the whole team.",
+          "ar": "هي قادرة تمامًا على قيادة الفريق بأكمله."
+        },
+        {
+          "en": "The device is capable of storing large amounts of data.",
+          "ar": "الجهاز قادر على تخزين كميات كبيرة من البيانات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He is capable ___ solving the problem alone.",
+        "options": [
+          "of",
+          "to",
+          "for"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Capable is followed by of + noun or -ing form."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-77",
+      "source_item_id": "capacity",
+      "word": "capacity",
+      "level": "B2",
+      "meaning_ar": "سعة / طاقة استيعابية؛ قدرة",
+      "definition_en": "The maximum amount that something can hold or produce, or a person's ability to learn or do something.",
+      "ipa": "/kəˈpæsəti/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "maximum capacity",
+        "seating capacity",
+        "storage capacity",
+        "capacity to learn"
+      ],
+      "examples": [
+        {
+          "en": "The stadium has a capacity of fifty thousand people.",
+          "ar": "تبلغ السعة الاستيعابية للملعب خمسين ألف شخص."
+        },
+        {
+          "en": "The new system increases the factory's production capacity.",
+          "ar": "يزيد النظام الجديد القدرة الإنتاجية للمصنع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The hall has a seating ___ of 300 people.",
+        "options": [
+          "capacity",
+          "capable",
+          "capture"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Capacity is the maximum amount something can hold or produce, or an ability."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-78",
+      "source_item_id": "capture",
+      "word": "capture",
+      "level": "B2",
+      "meaning_ar": "يأسر / يقبض على؛ يلتقط صورة أو لحظة",
+      "definition_en": "To catch a person or animal and keep them prisoner, or to record a moment in a photo or video; the act of catching someone or something.",
+      "ipa": "/ˈkæptʃɚ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "capture attention",
+        "capture a moment",
+        "capture an image",
+        "capture a suspect"
+      ],
+      "examples": [
+        {
+          "en": "This photograph captures the beauty of the mountains.",
+          "ar": "تلتقط هذه الصورة جمال الجبال."
+        },
+        {
+          "en": "The speaker quickly captured the audience's attention.",
+          "ar": "جذب المتحدث انتباه الجمهور بسرعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The documentary aims to ___ the daily life of the village.",
+        "options": [
+          "capture",
+          "calculate",
+          "cancel"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Capture can mean catch, record, or attract and hold attention."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-79",
+      "source_item_id": "cast",
+      "word": "cast",
+      "level": "B2",
+      "meaning_ar": "طاقم الممثلين / جبيرة؛ يختار ممثلين أو يلقي",
+      "definition_en": "As a noun: a group of actors in a movie or play, or a hard medical covering placed on a broken bone. As a verb: to choose an actor for a role or actors for a movie, to vote, to produce a shadow, or to look briefly at something.",
+      "ipa": "/kæst/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "cast of actors",
+        "cast a vote",
+        "cast a shadow",
+        "put in a cast"
+      ],
+      "examples": [
+        {
+          "en": "The movie has a great cast of young actors.",
+          "ar": "يضم الفيلم طاقمًا رائعًا من الممثلين الشباب."
+        },
+        {
+          "en": "The tall building casts a shadow over the park.",
+          "ar": "يلقي المبنى المرتفع بظله على الحديقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Every citizen should have the right to ___ a vote.",
+        "options": [
+          "cast",
+          "broadcast",
+          "cancel"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Cast is irregular: cast, cast, cast. It appears in several common expressions."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-80",
+      "source_item_id": "characteristic",
+      "word": "characteristic",
+      "level": "B2",
+      "meaning_ar": "سمة / خاصية مميزة؛ مميز أو نموذجي",
+      "definition_en": "A typical quality or feature that helps identify someone or something; typical of a particular person or thing.",
+      "ipa": "/ˌkærəktəˈrɪstɪk/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "key characteristic",
+        "common characteristic",
+        "characteristic feature",
+        "characteristic of"
+      ],
+      "examples": [
+        {
+          "en": "Patience is an important characteristic of a good teacher.",
+          "ar": "الصبر سمة مهمة للمعلم الجيد."
+        },
+        {
+          "en": "A sweet smell is characteristic of ripe strawberries.",
+          "ar": "الرائحة الحلوة من السمات المميزة للفراولة الناضجة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Which phrase means a feature that helps identify something?",
+        "options": [
+          "key characteristic",
+          "tight budget",
+          "brief meeting"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A characteristic is a typical quality or feature of a person or thing."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
