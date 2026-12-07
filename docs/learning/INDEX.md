@@ -76,6 +76,13 @@
 - [تقرير تسليم خوارزمية المراجعة المتباعدة](LUXA-SPACED-RETRIEVAL-ENGINE-REPORT.md)
 - [حالات الاختبار المرجعية لجدولة المراجعة](../../content/learning_scheduler_test_vectors.json)
 
+## 3.1 تنسيق التعلّم التكيفي
+
+- [مواصفة منسّق التعلّم التكيفي](LUXA-ADAPTIVE-LEARNING-ORCHESTRATOR-SPEC.md)
+- [تقرير تسليم منسّق التعلّم التكيفي](LUXA-ADAPTIVE-LEARNING-ORCHESTRATOR-REPORT.md)
+- [سياسة المنسّق](../../content/adaptive_learning_orchestrator_policy.json)
+- [التنفيذ المرجعي واختباراته](../../content/tools/adaptive-learning-orchestrator.mjs)
+
 ## 4. التقييم وضمان الجودة
 
 - [مواصفة محرك المسار التعليمي والمتطلبات السابقة](LUXA-LEARNING-PATH-ENGINE-SPEC.md)

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "luxa-adaptive-learning-orchestrator-v1",
+  "status": "proposed-reference-policy-not-connected",
+  "purpose": "Coordinate existing path, mastery, scheduler, and mentor decisions into a deterministic next-activity queue.",
+  "time_basis": "UTC",
+  "defaults": {
+    "max_recommendations": 3,
+    "max_due_reviews": 2,
+    "max_remediation_items": 1,
+    "unknown_duration_minutes": 10
+  },
+  "priority_order": [
+    "due-review",
+    "evidence-based-remediation",
+    "next-mandatory-path-target"
+  ],
+  "eligibility": {
+    "require_approved_content": true,
+    "require_prerequisites_met": true,
+    "exclude_states": ["locked", "deferred", "invalidated"],
+    "exclude_missing_required_assets": true,
+    "never_infer_mastery_from_completion": true
+  },
+  "path_order": {
+    "required_field": "path_rank",
+    "source": "learning-path-engine",
+    "rule": "Do not compare unit-local path_order values across units. The orchestrator accepts only a globally comparable path_rank supplied by the path engine."
+  },
+  "review": {
+    "due_at_field": "due_at",
+    "include_when_due_at_or_before_now": true,
+    "sort": ["most_overdue_first", "stable_activity_id"],
+    "max_items": 2,
+    "preserve_mastery_status": true
+  },
+  "remediation": {
+    "requires_evidence_backed_weak_dimensions": true,
+    "candidate_must_address_at_least_one_weak_dimension": true,
+    "maximum_items": 1,
+    "same_target_required": true,
+    "mentor_owns_route_selection": true
+  },
+  "safeguards": [
+    "No learner data is read or written by this pure reference function.",
+    "No answer key, rubric, mastery decision, due date, or CEFR level is changed.",
+    "A completed target is not treated as mastered.",
+    "Duplicate activity IDs and duplicate target recommendations are removed.",
+    "Missing or unapproved candidates are skipped, not silently substituted.",
+    "All tie breaks are stable and deterministic."
+  ]
+}
