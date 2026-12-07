@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-13",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-12",
+    "source_order_start": 200,
+    "source_order_end": 219
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-201",
+      "source_item_id": "entire",
+      "word": "entire",
+      "level": "B2",
+      "meaning_ar": "كامل أو شامل دون استثناء أي جزء",
+      "definition_en": "Whole or complete, with no part left out.",
+      "ipa": "/ɪnˈtaɪr/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "entire process",
+        "entire family",
+        "entire country",
+        "the entire day"
+      ],
+      "examples": [
+        {
+          "en": "The entire team worked together to finish the project.",
+          "ar": "عمل الفريق بأكمله معًا لإنهاء المشروع."
+        },
+        {
+          "en": "I spent the entire weekend preparing for the exam.",
+          "ar": "قضيت عطلة نهاية الأسبوع بأكملها في الاستعداد للامتحان."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ building was closed for repairs.",
+        "options": [
+          "entire",
+          "entirely",
+          "external"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Entire means whole or complete, with no part left out."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-202",
+      "source_item_id": "entirely",
+      "word": "entirely",
+      "level": "B2",
+      "meaning_ar": "تمامًا أو كليًا؛ من جميع النواحي",
+      "definition_en": "Completely; in every possible way.",
+      "ipa": "/ɪnˈtaɪrli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "entirely different",
+        "entirely possible",
+        "not entirely sure",
+        "depend entirely on"
+      ],
+      "examples": [
+        {
+          "en": "The two plans are entirely different.",
+          "ar": "الخُطتان مختلفتان تمامًا."
+        },
+        {
+          "en": "Success does not depend entirely on luck.",
+          "ar": "لا يعتمد النجاح كليًا على الحظ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I am not ___ sure what happened.",
+        "options": [
+          "entirely",
+          "entire",
+          "ethically"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Entirely is an adverb meaning completely or in every possible way."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-203",
+      "source_item_id": "establish",
+      "word": "establish",
+      "level": "B2",
+      "meaning_ar": "يؤسس شركة أو نظامًا؛ يثبت صحة أمر",
+      "definition_en": "To start a company, organization, or system that will last, or to prove something is true.",
+      "ipa": "/ɪˈstæblɪʃ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "establish a company",
+        "establish a relationship",
+        "establish a fact",
+        "well-established"
+      ],
+      "examples": [
+        {
+          "en": "They plan to establish a training center in the city.",
+          "ar": "يخططون لتأسيس مركز تدريب في المدينة."
+        },
+        {
+          "en": "The study helped establish a link between sleep and memory.",
+          "ar": "ساعدت الدراسة في إثبات وجود صلة بين النوم والذاكرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The organization hopes to ___ a new branch next year.",
+        "options": [
+          "establish",
+          "estimate",
+          "evaluate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Establish means set something up or prove that something is true."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-204",
+      "source_item_id": "estate",
+      "word": "estate",
+      "level": "B2",
+      "meaning_ar": "عقار أو أرض ومبانٍ؛ ممتلكات شخص بعد وفاته",
+      "definition_en": "A large area of land with a big house, everything someone owns when they die, or (real estate) land and buildings.",
+      "ipa": "/ɪˈsteɪt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "real estate",
+        "estate agent",
+        "country estate",
+        "estate planning"
+      ],
+      "examples": [
+        {
+          "en": "She works as an estate agent in London.",
+          "ar": "تعمل وكيلة عقارات في لندن."
+        },
+        {
+          "en": "The family sold the estate after their grandfather died.",
+          "ar": "باعت الأسرة العقار بعد وفاة جدهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He wants to invest in commercial ___.",
+        "options": [
+          "estate",
+          "expense",
+          "exhibit"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Estate can refer to land and buildings or everything someone owns."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-205",
+      "source_item_id": "estimate",
+      "word": "estimate",
+      "level": "B2",
+      "meaning_ar": "يقدّر كمية أو تكلفة تقريبية؛ تقدير",
+      "definition_en": "To guess or calculate the approximate size, cost, or number of something; an approximate calculation.",
+      "ipa": "/ˈestɪmeɪt/ (v.), /ˈestɪmət/ (n.)",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "rough estimate",
+        "estimate the cost",
+        "accurate estimate",
+        "estimate how long"
+      ],
+      "examples": [
+        {
+          "en": "Can you estimate how much the repairs will cost?",
+          "ar": "هل يمكنك تقدير تكلفة الإصلاحات؟"
+        },
+        {
+          "en": "The initial estimate was lower than the final price.",
+          "ar": "كان التقدير الأولي أقل من السعر النهائي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need to ___ the time required for the journey.",
+        "options": [
+          "estimate",
+          "establish",
+          "extend"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Estimate means calculate approximately; it can also mean the approximate calculation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-206",
+      "source_item_id": "ethical",
+      "word": "ethical",
+      "level": "B2",
+      "meaning_ar": "أخلاقي أو متعلق بالصواب والخطأ",
+      "definition_en": "Relating to beliefs about what is morally right and wrong; morally good and fair.",
+      "ipa": "/ˈeθɪkəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "ethical standards",
+        "ethical decision",
+        "ethical issues",
+        "ethical behavior"
+      ],
+      "examples": [
+        {
+          "en": "Doctors must follow strict ethical standards.",
+          "ar": "يجب على الأطباء اتباع معايير أخلاقية صارمة."
+        },
+        {
+          "en": "The company faced ethical questions about data privacy.",
+          "ar": "واجهت الشركة تساؤلات أخلاقية بشأن خصوصية البيانات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Researchers must consider the ___ effects of their work.",
+        "options": [
+          "ethical",
+          "external",
+          "entire"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Ethical relates to moral principles and what is right or wrong."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-207",
+      "source_item_id": "evaluate",
+      "word": "evaluate",
+      "level": "B2",
+      "meaning_ar": "يقيّم الجودة أو القيمة بعد فحص دقيق",
+      "definition_en": "To judge the quality, importance, amount, or value of something carefully.",
+      "ipa": "/ɪˈvæljueɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "evaluate performance",
+        "evaluate the results",
+        "carefully evaluate",
+        "evaluate options"
+      ],
+      "examples": [
+        {
+          "en": "The teacher will evaluate each student's progress.",
+          "ar": "سيقيّم المعلم تقدم كل طالب."
+        },
+        {
+          "en": "We need more information to evaluate the proposal.",
+          "ar": "نحتاج إلى معلومات إضافية لتقييم المقترح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The committee will ___ the applications next week.",
+        "options": [
+          "evaluate",
+          "establish",
+          "expose"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Evaluate means judge the quality, importance, or value of something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-208",
+      "source_item_id": "evil",
+      "word": "evil",
+      "level": "B2",
+      "meaning_ar": "شرير أو شديد الضرر؛ الشر",
+      "definition_en": "Very bad, cruel, and harmful; extreme wickedness or something very harmful.",
+      "ipa": "/ˈiːvəl/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "evil actions",
+        "fight against evil",
+        "pure evil",
+        "evil intentions"
+      ],
+      "examples": [
+        {
+          "en": "The story describes an evil ruler who harms his people.",
+          "ar": "تحكي القصة عن حاكم شرير يؤذي شعبه."
+        },
+        {
+          "en": "Many people believe that cruelty is an example of evil.",
+          "ar": "يعتقد كثيرون أن القسوة مثال على الشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The film's villain is presented as truly ___.",
+        "options": [
+          "evil",
+          "ethical",
+          "entire"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Evil describes extreme cruelty or harm; as a noun, it refers to wickedness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-209",
+      "source_item_id": "examination",
+      "word": "examination",
+      "level": "B2",
+      "meaning_ar": "فحص دقيق أو اختبار رسمي أو طبي",
+      "definition_en": "A careful look at something to check it, a medical checkup, or a formal test.",
+      "ipa": "/ɪɡˌzæməˈneɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "medical examination",
+        "physical examination",
+        "final examination",
+        "under examination"
+      ],
+      "examples": [
+        {
+          "en": "The doctor recommended a medical examination.",
+          "ar": "أوصى الطبيب بإجراء فحص طبي."
+        },
+        {
+          "en": "Students must bring identification to the examination.",
+          "ar": "يجب على الطلاب إحضار إثبات الهوية إلى الامتحان."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A full ___ is required before the operation.",
+        "options": [
+          "examination",
+          "expectation",
+          "exploration"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Examination can mean a careful inspection, medical check, or formal test."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-210",
+      "source_item_id": "excuse",
+      "word": "excuse",
+      "level": "B2",
+      "meaning_ar": "عذر أو سبب للتفسير؛ يعذر أو يسامح",
+      "definition_en": "A reason given to explain a mistake or absence; to forgive someone or allow them not to do something.",
+      "ipa": "/ɪkˈskjuːs/ (n.), /ɪkˈskjuːz/ (v.)",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "make an excuse",
+        "valid excuse",
+        "excuse someone for",
+        "excuse me"
+      ],
+      "examples": [
+        {
+          "en": "Being busy is not an excuse for being rude.",
+          "ar": "الانشغال ليس عذرًا للتصرف بوقاحة."
+        },
+        {
+          "en": "Please excuse my late reply.",
+          "ar": "من فضلك اعذر تأخري في الرد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He offered a weak ___ for missing the meeting.",
+        "options": [
+          "excuse",
+          "expense",
+          "examination"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Excuse is a reason given for something or a verb meaning forgive or allow."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-211",
+      "source_item_id": "executive",
+      "word": "executive",
+      "level": "B2",
+      "meaning_ar": "مدير تنفيذي؛ متعلق بالإدارة واتخاذ القرارات",
+      "definition_en": "A high-level manager in a company or organization; having the power to make important decisions and run things.",
+      "ipa": "/ɪɡˈzekjətɪv/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "chief executive",
+        "executive director",
+        "executive decision",
+        "executive team"
+      ],
+      "examples": [
+        {
+          "en": "The chief executive announced a new business strategy.",
+          "ar": "أعلن المدير التنفيذي استراتيجية تجارية جديدة."
+        },
+        {
+          "en": "The executive team meets every Monday.",
+          "ar": "يجتمع فريق الإدارة التنفيذية كل يوم اثنين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company appointed a new chief ___.",
+        "options": [
+          "executive",
+          "exhibition",
+          "external"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An executive is a senior manager; the adjective describes decision-making authority."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-212",
+      "source_item_id": "exhibit",
+      "word": "exhibit",
+      "level": "B2",
+      "meaning_ar": "يعرض شيئًا للجمهور؛ معروض في متحف أو معرض",
+      "definition_en": "To show objects or art in public, or display a quality; an object shown in a museum or public exhibition.",
+      "ipa": "/ɪɡˈzɪbɪt/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "exhibit artwork",
+        "exhibit evidence",
+        "museum exhibit",
+        "on exhibit"
+      ],
+      "examples": [
+        {
+          "en": "The gallery will exhibit photographs by local artists.",
+          "ar": "سيعرض المعرض صورًا لفنانين محليين."
+        },
+        {
+          "en": "The museum's most popular exhibit is an ancient map.",
+          "ar": "أشهر معروضات المتحف خريطة قديمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The museum plans to ___ rare historical objects.",
+        "options": [
+          "exhibit",
+          "existence",
+          "extend"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Exhibit means display publicly; an exhibit is an object shown to visitors."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-213",
+      "source_item_id": "existence",
+      "word": "existence",
+      "level": "B2",
+      "meaning_ar": "وجود أو حالة أن يكون الشيء حقيقيًا أو حيًا",
+      "definition_en": "The state of being real or alive.",
+      "ipa": "/ɪɡˈzɪstəns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "come into existence",
+        "human existence",
+        "prove the existence",
+        "existence of life"
+      ],
+      "examples": [
+        {
+          "en": "Scientists are searching for evidence of life beyond Earth.",
+          "ar": "يبحث العلماء عن دليل على وجود حياة خارج الأرض."
+        },
+        {
+          "en": "The existence of the problem was confirmed by the report.",
+          "ar": "أكد التقرير وجود المشكلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The discovery raised questions about the ___ of life elsewhere.",
+        "options": [
+          "existence",
+          "expectation",
+          "examination"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Existence is the state of being real or alive."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-214",
+      "source_item_id": "expectation",
+      "word": "expectation",
+      "level": "B2",
+      "meaning_ar": "توقع أو أمل بشأن ما سيحدث",
+      "definition_en": "A belief or hope about what will happen or how good something should be.",
+      "ipa": "/ˌekspekˈteɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "high expectations",
+        "meet expectations",
+        "expectation of success",
+        "beyond expectations"
+      ],
+      "examples": [
+        {
+          "en": "The service did not meet our expectations.",
+          "ar": "لم ترقَ الخدمة إلى مستوى توقعاتنا."
+        },
+        {
+          "en": "Parents often have high expectations for their children.",
+          "ar": "غالبًا ما تكون لدى الآباء توقعات عالية لأبنائهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The results were better than we had ___.",
+        "options": [
+          "expected",
+          "exposed",
+          "extended"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Expectation is a belief or hope about what will happen or what quality is likely."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-215",
+      "source_item_id": "expense",
+      "word": "expense",
+      "level": "B2",
+      "meaning_ar": "نفقة أو تكلفة مالية لشيء",
+      "definition_en": "The money spent on something, or a cost.",
+      "ipa": "/ɪkˈspens/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "living expenses",
+        "travel expenses",
+        "at great expense",
+        "cover expenses"
+      ],
+      "examples": [
+        {
+          "en": "Travel expenses will be paid by the company.",
+          "ar": "ستتحمل الشركة نفقات السفر."
+        },
+        {
+          "en": "We need to reduce our monthly expenses.",
+          "ar": "نحتاج إلى تقليل نفقاتنا الشهرية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The project was completed at considerable ___.",
+        "options": [
+          "expense",
+          "estate",
+          "existence"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Expense is money spent on something or a cost."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-216",
+      "source_item_id": "exploration",
+      "word": "exploration",
+      "level": "B2",
+      "meaning_ar": "استكشاف مكان أو دراسة موضوع بعمق",
+      "definition_en": "The activity of traveling through a new place to learn about it, or studying a subject carefully.",
+      "ipa": "/ˌekspləˈreɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "space exploration",
+        "exploration of an idea",
+        "exploration trip",
+        "further exploration"
+      ],
+      "examples": [
+        {
+          "en": "Space exploration has led to many scientific discoveries.",
+          "ar": "أدى استكشاف الفضاء إلى اكتشافات علمية كثيرة."
+        },
+        {
+          "en": "The book offers an exploration of modern family life.",
+          "ar": "يقدم الكتاب دراسة متعمقة للحياة الأسرية الحديثة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The museum organizes an ___ of ancient history.",
+        "options": [
+          "exploration",
+          "examination",
+          "expectation"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Exploration is travel or investigation to learn about something unfamiliar."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-217",
+      "source_item_id": "expose",
+      "word": "expose",
+      "level": "B2",
+      "meaning_ar": "يكشف شيئًا مخفيًا أو يعرّضه للخطر أو الطقس",
+      "definition_en": "To uncover or reveal something hidden, or to leave something without protection from harm or weather.",
+      "ipa": "/ɪkˈspoʊz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "expose the truth",
+        "expose someone to",
+        "expose a problem",
+        "be exposed to sunlight"
+      ],
+      "examples": [
+        {
+          "en": "The investigation exposed serious problems in the system.",
+          "ar": "كشف التحقيق مشكلات خطيرة في النظام."
+        },
+        {
+          "en": "Do not expose the device to water.",
+          "ar": "لا تعرّض الجهاز للماء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report may ___ weaknesses in the plan.",
+        "options": [
+          "expose",
+          "extend",
+          "exhibit"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Expose means reveal something hidden or leave something unprotected."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-218",
+      "source_item_id": "extend",
+      "word": "extend",
+      "level": "B2",
+      "meaning_ar": "يمد أو يوسّع شيئًا في المكان أو الوقت",
+      "definition_en": "To make something longer or larger in time or space, or to stretch out.",
+      "ipa": "/ɪkˈstend/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "extend a deadline",
+        "extend an invitation",
+        "extend a hand",
+        "extend the road"
+      ],
+      "examples": [
+        {
+          "en": "The teacher agreed to extend the deadline.",
+          "ar": "وافق المعلم على تمديد الموعد النهائي."
+        },
+        {
+          "en": "The company plans to extend its services to rural areas.",
+          "ar": "تخطط الشركة لتوسيع خدماتها لتشمل المناطق الريفية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They decided to ___ the contract for another year.",
+        "options": [
+          "extend",
+          "estimate",
+          "establish"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Extend means make something longer or larger in time or space."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-219",
+      "source_item_id": "extent",
+      "word": "extent",
+      "level": "B2",
+      "meaning_ar": "مدى أو درجة حجم شيء أو خطورته أو أهميته",
+      "definition_en": "How large, serious, or important something is; the degree to which something happens.",
+      "ipa": "/ɪkˈstent/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "to some extent",
+        "full extent",
+        "extent of damage",
+        "large extent"
+      ],
+      "examples": [
+        {
+          "en": "We do not yet know the full extent of the damage.",
+          "ar": "لا نعرف بعد المدى الكامل للأضرار."
+        },
+        {
+          "en": "To some extent, both sides are correct.",
+          "ar": "إلى حد ما، كلا الطرفين على صواب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The investigation revealed the ___ of the problem.",
+        "options": [
+          "extent",
+          "estate",
+          "emphasis"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Extent refers to how large, serious, or important something is."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-220",
+      "source_item_id": "external",
+      "word": "external",
+      "level": "B2",
+      "meaning_ar": "خارجي أو قادم من خارج مؤسسة أو بلد",
+      "definition_en": "On the outside of something, or coming from outside an organization or country.",
+      "ipa": "/ɪkˈstɝnəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "external factors",
+        "external appearance",
+        "external support",
+        "external hard drive"
+      ],
+      "examples": [
+        {
+          "en": "External factors can affect the results.",
+          "ar": "يمكن أن تؤثر العوامل الخارجية في النتائج."
+        },
+        {
+          "en": "The company hired an external consultant.",
+          "ar": "استعانت الشركة بمستشار من خارج الشركة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The building needs repairs to its ___ walls.",
+        "options": [
+          "external",
+          "entire",
+          "ethical"
+        ],
+        "correct_index": 0,
+        "explanation_en": "External means on the outside or coming from outside a group or organization."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
