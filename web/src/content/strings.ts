@@ -18,7 +18,7 @@ export const nav = {
       items: [
         { label: 'الرئيسية', to: '/' },
         { label: 'الدروس', to: '/learn' },
-        { label: 'التدريب', to: '/learn/train' },
+        { label: 'التدريب', to: '/practice' },
         { label: 'النقاط', to: '/points' },
       ],
     },

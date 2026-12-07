@@ -46,7 +46,6 @@ const SECTION: Record<string, string> = {
   '/review': '/learn',
   '/flashcards': '/learn',
   '/speed': '/learn',
-  '/practice': '/learn',
   '/questions': '/learn',
   '/mistakes': '/learn',
   '/placement': '/learn',

@@ -126,7 +126,7 @@ export const en: Dict = {
         items: [
           { label: 'Home', to: '/' },
           { label: 'Lessons', to: '/learn' },
-          { label: 'Practice', to: '/learn/train' },
+          { label: 'Practice', to: '/practice' },
           { label: 'Points', to: '/points' },
         ],
       },
