@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twenty-ninth controlled batch enriching the next 20 uncovered vocabulary sense IDs after congress in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "connect",
+      "word": "connect",
+      "level": "A2",
+      "source_definition": "To join two or more things together, or to link a device to a network or system.",
+      "source_ar": "يربط",
+      "collocations": [
+        {
+          "en": "connect to the internet",
+          "ar": "يتصل بالإنترنت"
+        },
+        {
+          "en": "connect two devices",
+          "ar": "يربط جهازين"
+        }
+      ],
+      "additional_example": {
+        "en": "You can connect your phone to the computer with a cable.",
+        "ar": "يمكنك توصيل هاتفك بالحاسوب باستخدام كابل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “connect to the internet” mean?",
+        "answer": "link a device to an online network",
+        "options": [
+          "turn the device off",
+          "link a device to an online network",
+          "delete all files",
+          "print a document"
+        ],
+        "explanation_en": "Connect means join things together or establish a link between a device and a network."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "connected",
+      "word": "connected",
+      "level": "A2",
+      "source_definition": "Joined together, linked to the internet or a system, or related to each other.",
+      "source_ar": "متصل",
+      "collocations": [
+        {
+          "en": "stay connected",
+          "ar": "يبقى على اتصال"
+        },
+        {
+          "en": "connected devices",
+          "ar": "أجهزة متصلة"
+        }
+      ],
+      "additional_example": {
+        "en": "Make sure your laptop is connected to the Wi-Fi network.",
+        "ar": "تأكد من أن حاسوبك المحمول متصل بشبكة الواي فاي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If your phone is connected to Wi-Fi, it…",
+        "answer": "has a link to the wireless network",
+        "options": [
+          "has a link to the wireless network",
+          "has no battery",
+          "is completely switched off",
+          "cannot receive information"
+        ],
+        "explanation_en": "Connected describes things that are joined, linked, or related."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "connection",
+      "word": "connection",
+      "level": "B1",
+      "source_definition": "A link or relationship between things or people, an internet or phone link, or a second flight or train you catch to continue a trip.",
+      "source_ar": "اتصال",
+      "collocations": [
+        {
+          "en": "internet connection",
+          "ar": "اتصال بالإنترنت"
+        },
+        {
+          "en": "strong connection",
+          "ar": "ارتباط قوي"
+        }
+      ],
+      "additional_example": {
+        "en": "The video call stopped because the internet connection was weak.",
+        "ar": "توقفت مكالمة الفيديو لأن اتصال الإنترنت كان ضعيفًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an internet connection?",
+        "answer": "a link that lets a device access the internet",
+        "options": [
+          "a link that lets a device access the internet",
+          "a printed computer manual",
+          "a type of computer keyboard",
+          "a password written on paper"
+        ],
+        "explanation_en": "Connection can mean a link between people or things, a communication link, or a transport link between journeys."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conscious",
+      "word": "conscious",
+      "level": "B2",
+      "source_definition": "Awake and able to see, hear, and think, or noticing and knowing about something.",
+      "source_ar": "واعٍ",
+      "collocations": [
+        {
+          "en": "remain conscious",
+          "ar": "يبقى واعيًا"
+        },
+        {
+          "en": "be conscious of",
+          "ar": "يكون مدركًا لـ"
+        }
+      ],
+      "additional_example": {
+        "en": "She was conscious of the noise but continued reading.",
+        "ar": "كانت مدركة للضوضاء لكنها واصلت القراءة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are conscious of a problem, you…",
+        "answer": "know that the problem exists",
+        "options": [
+          "know that the problem exists",
+          "have forgotten the problem",
+          "are asleep and dreaming",
+          "have solved every problem"
+        ],
+        "explanation_en": "Conscious can mean awake or aware of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "consequence",
+      "word": "consequence",
+      "level": "B1",
+      "source_definition": "A result or effect of an action or decision, often an unpleasant one.",
+      "source_ar": "نتيجة",
+      "collocations": [
+        {
+          "en": "face the consequences",
+          "ar": "يواجه العواقب"
+        },
+        {
+          "en": "serious consequences",
+          "ar": "عواقب خطيرة"
+        }
+      ],
+      "additional_example": {
+        "en": "Missing the deadline may have serious consequences for the project.",
+        "ar": "قد تترتب على تفويت الموعد النهائي عواقب خطيرة للمشروع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a consequence of an action?",
+        "answer": "a result or effect of that action",
+        "options": [
+          "a result or effect of that action",
+          "a plan made before the action",
+          "a person who gives advice",
+          "a tool used to do the action"
+        ],
+        "explanation_en": "A consequence is something that happens because of an action, event, or decision."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conservative",
+      "word": "conservative",
+      "level": "B2",
+      "source_definition": "Preferring traditional values and being cautious about big changes; a person with conservative views.",
+      "source_ar": "محافظ",
+      "collocations": [
+        {
+          "en": "conservative approach",
+          "ar": "نهج محافظ"
+        },
+        {
+          "en": "conservative estimate",
+          "ar": "تقدير متحفظ"
+        }
+      ],
+      "additional_example": {
+        "en": "The team chose a conservative estimate to avoid promising too much.",
+        "ar": "اختار الفريق تقديرًا متحفظًا لتجنب تقديم وعود مبالغ فيها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “a conservative estimate,” what does “conservative” mean?",
+        "answer": "careful and not likely to be too high",
+        "options": [
+          "careful and not likely to be too high",
+          "extremely imaginative and uncertain",
+          "much higher than the facts suggest",
+          "unrelated to the available information"
+        ],
+        "explanation_en": "Conservative can describe traditional views or a cautious approach that avoids unnecessary risk."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "consider",
+      "word": "consider",
+      "level": "A2",
+      "source_definition": "To think carefully about something before making a decision, or to have an opinion about someone or something.",
+      "source_ar": "يفكر في / يأخذ بعين الاعتبار",
+      "collocations": [
+        {
+          "en": "consider an option",
+          "ar": "يدرس خيارًا"
+        },
+        {
+          "en": "consider the facts",
+          "ar": "يأخذ الحقائق بعين الاعتبار"
+        }
+      ],
+      "additional_example": {
+        "en": "Please consider all the options before making your final decision.",
+        "ar": "يُرجى التفكير في جميع الخيارات قبل اتخاذ قرارك النهائي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to consider an option?",
+        "answer": "think about it carefully",
+        "options": [
+          "ignore it completely",
+          "think about it carefully",
+          "choose it without thinking",
+          "remove it from the list immediately"
+        ],
+        "explanation_en": "Consider means think carefully about something, especially before deciding."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "consideration",
+      "word": "consideration",
+      "level": "B2",
+      "source_definition": "Careful thought before deciding, a fact you think about, or kind attention to other people's feelings.",
+      "source_ar": "تفكير متأنٍ",
+      "collocations": [
+        {
+          "en": "take into consideration",
+          "ar": "يأخذ في الاعتبار"
+        },
+        {
+          "en": "careful consideration",
+          "ar": "دراسة متأنية"
+        }
+      ],
+      "additional_example": {
+        "en": "The final decision was made after careful consideration of the costs.",
+        "ar": "اتُخذ القرار النهائي بعد دراسة متأنية للتكاليف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “take the costs into consideration” mean?",
+        "answer": "think about the costs before deciding",
+        "options": [
+          "hide the costs from everyone",
+          "think about the costs before deciding",
+          "increase the costs without checking",
+          "forget that costs exist"
+        ],
+        "explanation_en": "Consideration is careful thought or attention given to a factor or another person's feelings."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "consist",
+      "word": "consist",
+      "level": "B1",
+      "source_definition": "To be made up of particular parts or things (used with “of”).",
+      "source_ar": "يتكون من",
+      "collocations": [
+        {
+          "en": "consist of three parts",
+          "ar": "يتكون من ثلاثة أجزاء"
+        },
+        {
+          "en": "mainly consist of",
+          "ar": "يتكون بشكل أساسي من"
+        }
+      ],
+      "additional_example": {
+        "en": "The course consists of short lessons and weekly tests.",
+        "ar": "تتكون الدورة من دروس قصيرة واختبارات أسبوعية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “The team consists of five people” mean?",
+        "answer": "the team is made up of five people",
+        "options": [
+          "the team is made up of five people",
+          "five people are missing from the team",
+          "the team will meet in five days",
+          "the team has five different names"
+        ],
+        "explanation_en": "Consist of means be made up of particular people or things."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "consistent",
+      "word": "consistent",
+      "level": "B2",
+      "source_definition": "Always behaving, performing, or happening in the same steady way, or agreeing with other facts.",
+      "source_ar": "ثابت",
+      "collocations": [
+        {
+          "en": "consistent performance",
+          "ar": "أداء ثابت"
+        },
+        {
+          "en": "remain consistent",
+          "ar": "يظل ثابتًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Consistent practice is more useful than studying for many hours once a month.",
+        "ar": "التدريب المنتظم أكثر فائدة من الدراسة لساعات طويلة مرة واحدة في الشهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A consistent study routine is one that…",
+        "answer": "continues in a regular and steady way",
+        "options": [
+          "changes completely every day",
+          "continues in a regular and steady way",
+          "happens only once",
+          "has no clear schedule"
+        ],
+        "explanation_en": "Consistent describes something steady, regular, or in agreement with other information."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "constant",
+      "word": "constant",
+      "level": "B2",
+      "source_definition": "Happening all the time without stopping, or staying at the same level.",
+      "source_ar": "مستمر",
+      "collocations": [
+        {
+          "en": "constant noise",
+          "ar": "ضوضاء مستمرة"
+        },
+        {
+          "en": "constant pressure",
+          "ar": "ضغط مستمر"
+        }
+      ],
+      "additional_example": {
+        "en": "The constant noise outside made it difficult to concentrate.",
+        "ar": "جعلت الضوضاء المستمرة في الخارج التركيز أمرًا صعبًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a noise is constant, it…",
+        "answer": "continues without stopping",
+        "options": [
+          "continues without stopping",
+          "happens only once",
+          "is always silent",
+          "becomes quieter every second"
+        ],
+        "explanation_en": "Constant describes something that continues without stopping or remains unchanged."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "constantly",
+      "word": "constantly",
+      "level": "B2",
+      "source_definition": "All the time, or very often.",
+      "source_ar": "باستمرار",
+      "collocations": [
+        {
+          "en": "constantly changing",
+          "ar": "يتغير باستمرار"
+        },
+        {
+          "en": "constantly checking",
+          "ar": "يتحقق باستمرار"
+        }
+      ],
+      "additional_example": {
+        "en": "He is constantly checking his phone during meetings.",
+        "ar": "يتحقق من هاتفه باستمرار أثناء الاجتماعات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone constantly asks questions, they ask questions…",
+        "answer": "very often or all the time",
+        "options": [
+          "only once a year",
+          "very often or all the time",
+          "only when nobody is there",
+          "without speaking"
+        ],
+        "explanation_en": "Constantly is an adverb meaning all the time or very frequently."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "construct",
+      "word": "construct",
+      "level": "B2",
+      "source_definition": "To build something large such as a building, bridge, or road, or to create a sentence or system.",
+      "source_ar": "يبني",
+      "collocations": [
+        {
+          "en": "construct a building",
+          "ar": "يبني مبنى"
+        },
+        {
+          "en": "construct a sentence",
+          "ar": "يصوغ جملة"
+        }
+      ],
+      "additional_example": {
+        "en": "Engineers plan to construct a new bridge across the river.",
+        "ar": "يخطط المهندسون لبناء جسر جديد فوق النهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to construct a bridge?",
+        "answer": "build a bridge",
+        "options": [
+          "paint a picture of a bridge",
+          "build a bridge",
+          "measure the river only",
+          "close the road permanently"
+        ],
+        "explanation_en": "Construct means build or create something, including physical structures and organized forms such as sentences."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "construction",
+      "word": "construction",
+      "level": "B2",
+      "source_definition": "The work or process of building houses, roads, and other structures.",
+      "source_ar": "بناء",
+      "collocations": [
+        {
+          "en": "construction site",
+          "ar": "موقع بناء"
+        },
+        {
+          "en": "road construction",
+          "ar": "إنشاء الطرق"
+        }
+      ],
+      "additional_example": {
+        "en": "Road construction caused traffic delays near the city center.",
+        "ar": "تسبب إنشاء الطرق في تأخيرات مرورية بالقرب من وسط المدينة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What happens at a construction site?",
+        "answer": "buildings or other structures are being built",
+        "options": [
+          "buildings or other structures are being built",
+          "people only watch movies",
+          "food is prepared for customers",
+          "books are borrowed from a library"
+        ],
+        "explanation_en": "Construction is the process or work of building structures such as homes, bridges, and roads."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "consume",
+      "word": "consume",
+      "level": "B1",
+      "source_definition": "To use up fuel, energy, or time, or to eat and drink something.",
+      "source_ar": "يستهلك",
+      "collocations": [
+        {
+          "en": "consume energy",
+          "ar": "يستهلك الطاقة"
+        },
+        {
+          "en": "consume food",
+          "ar": "يتناول الطعام"
+        }
+      ],
+      "additional_example": {
+        "en": "Older computers may consume more electricity than newer models.",
+        "ar": "قد تستهلك أجهزة الكمبيوتر القديمة كهرباء أكثر من الطرز الحديثة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “consume electricity” mean?",
+        "answer": "use electricity",
+        "options": [
+          "produce electricity",
+          "use electricity",
+          "store electricity forever",
+          "measure the price of electricity"
+        ],
+        "explanation_en": "Consume means use up a resource, such as energy or time, or eat or drink something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "consumer",
+      "word": "consumer",
+      "level": "B1",
+      "source_definition": "A person who buys goods or uses services for their own personal use.",
+      "source_ar": "مستهلك",
+      "collocations": [
+        {
+          "en": "consumer rights",
+          "ar": "حقوق المستهلك"
+        },
+        {
+          "en": "consumer behavior",
+          "ar": "سلوك المستهلك"
+        }
+      ],
+      "additional_example": {
+        "en": "Consumers can compare prices before choosing a product.",
+        "ar": "يمكن للمستهلكين مقارنة الأسعار قبل اختيار منتج."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a consumer?",
+        "answer": "a person who buys or uses products and services",
+        "options": [
+          "a person who buys or uses products and services",
+          "a machine that makes products",
+          "a company that only transports goods",
+          "someone who writes product advertisements"
+        ],
+        "explanation_en": "A consumer is the person who uses or buys a product or service."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contact",
+      "word": "contact",
+      "level": "B1",
+      "source_definition": "Communication or physical touch between people or things, or a person you know; to call, email, or write to someone.",
+      "source_ar": "اتصال",
+      "collocations": [
+        {
+          "en": "contact details",
+          "ar": "بيانات الاتصال"
+        },
+        {
+          "en": "contact customer support",
+          "ar": "يتواصل مع دعم العملاء"
+        }
+      ],
+      "additional_example": {
+        "en": "Please contact the support team if you have trouble signing in.",
+        "ar": "يُرجى التواصل مع فريق الدعم إذا واجهت مشكلة في تسجيل الدخول."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “contact the support team” mean?",
+        "answer": "communicate with the support team",
+        "options": [
+          "delete the support team",
+          "communicate with the support team",
+          "avoid all communication",
+          "change the team's name"
+        ],
+        "explanation_en": "Contact can mean communication or a person you know; as a verb, it means get in touch with someone."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contain",
+      "word": "contain",
+      "level": "A2",
+      "source_definition": "To have something inside, or to include something as a part.",
+      "source_ar": "يحتوي على",
+      "collocations": [
+        {
+          "en": "contain information",
+          "ar": "يحتوي على معلومات"
+        },
+        {
+          "en": "contain sugar",
+          "ar": "يحتوي على سكر"
+        }
+      ],
+      "additional_example": {
+        "en": "This bottle contains enough water for the whole trip.",
+        "ar": "تحتوي هذه الزجاجة على كمية كافية من الماء للرحلة بأكملها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a box contains books, the books are…",
+        "answer": "inside the box",
+        "options": [
+          "outside the box",
+          "inside the box",
+          "under the floor",
+          "being sold separately"
+        ],
+        "explanation_en": "Contain means have something inside or include it as part of a whole."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "container",
+      "word": "container",
+      "level": "B1",
+      "source_definition": "An object such as a box, bottle, or jar used to hold or store things.",
+      "source_ar": "وعاء",
+      "collocations": [
+        {
+          "en": "plastic container",
+          "ar": "وعاء بلاستيكي"
+        },
+        {
+          "en": "storage container",
+          "ar": "حاوية تخزين"
+        }
+      ],
+      "additional_example": {
+        "en": "Put the leftover food in a sealed container.",
+        "ar": "ضع الطعام المتبقي في وعاء محكم الإغلاق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a container used for?",
+        "answer": "holding or storing things",
+        "options": [
+          "holding or storing things",
+          "measuring the speed of sound",
+          "writing a computer program",
+          "opening a locked door"
+        ],
+        "explanation_en": "A container is an object designed to hold, carry, or store something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "contemporary",
+      "word": "contemporary",
+      "level": "B2",
+      "source_definition": "Belonging to the present time, or happening and existing at the same time in history.",
+      "source_ar": "معاصر",
+      "collocations": [
+        {
+          "en": "contemporary art",
+          "ar": "الفن المعاصر"
+        },
+        {
+          "en": "contemporary society",
+          "ar": "المجتمع المعاصر"
+        }
+      ],
+      "additional_example": {
+        "en": "The gallery displays contemporary art by young artists.",
+        "ar": "يعرض المعرض فنًا معاصرًا لفنانين شباب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does contemporary art mean?",
+        "answer": "art created in the present or recent period",
+        "options": [
+          "art created in the present or recent period",
+          "art made only in ancient times",
+          "art that has no artist",
+          "art used only for building design"
+        ],
+        "explanation_en": "Contemporary means belonging to the present time or existing during the same period as something else."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
