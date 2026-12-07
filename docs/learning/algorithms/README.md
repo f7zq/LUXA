@@ -41,9 +41,14 @@
 | 49 | [Adaptive Pacing & Composite Planner](49_adaptive_pacing_and_composite_planner.md) | Preserve atomic tasks while fitting workload and day gates |
 | 50 | [Mouth Coach Viseme Synchronization](50_mouth_coach_viseme_synchronization.md) | Align reviewed phoneme/viseme timeline with audio playback |
 
-## Catalogue audit
+## Catalogue audit and test vectors
 
 - [Algorithm catalogue audit, dependency hypotheses, runtime requirements and test matrix](ALGORITHM_CATALOGUE_AUDIT.md)
+- [Algorithm 48 — mastery evidence test cases](test-vectors/algorithm_48_mastery_evidence_cases.json) (5 cases)
+- [Algorithm 49 — composite planner test cases](test-vectors/algorithm_49_composite_planner_cases.json) (6 cases)
+- [Algorithm 50 — Mouth Coach synchronization test cases](test-vectors/algorithm_50_viseme_sync_cases.json) (6 cases)
+
+**Validation:** the three JSON files were fetched back from GitHub and parsed successfully; all 17 case IDs are unique and each case includes expected behavior. These are test vectors, not executable runtime tests.
 
 ## Shared design rules
 - Eligibility, authorization, privacy and safety gates run before ranking or optimization.
