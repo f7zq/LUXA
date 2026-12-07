@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-18",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-17",
+    "source_order_start": 300,
+    "source_order_end": 319
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-301",
+      "source_item_id": "install",
+      "word": "install",
+      "level": "B2",
+      "meaning_ar": "يثبت جهازًا أو برنامجًا ليصبح جاهزًا للاستخدام",
+      "definition_en": "To put equipment in place so it is ready to use, or put new software onto a computer or phone.",
+      "ipa": "/ɪnˈstɔːl/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "install software",
+        "install equipment",
+        "install an app",
+        "install a system"
+      ],
+      "examples": [
+        {
+          "en": "I need to install the latest version of the program.",
+          "ar": "أحتاج إلى تثبيت أحدث إصدار من البرنامج."
+        },
+        {
+          "en": "A technician will install the new air conditioner.",
+          "ar": "سيقوم فني بتركيب مكيف الهواء الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You must ___ the application before opening it.",
+        "options": [
+          "install",
+          "institute",
+          "interpret"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Install means put equipment in place or add software to a device."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-302",
+      "source_item_id": "instance",
+      "word": "instance",
+      "level": "B2",
+      "meaning_ar": "مثال محدد أو حالة واحدة لحدوث شيء",
+      "definition_en": "A particular example or single case of something happening.",
+      "ipa": "/ˈɪnstəns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "for instance",
+        "in this instance",
+        "a rare instance",
+        "instance of failure"
+      ],
+      "examples": [
+        {
+          "en": "Some animals, for instance dolphins, live in groups.",
+          "ar": "تعيش بعض الحيوانات، مثل الدلافين، في مجموعات."
+        },
+        {
+          "en": "This is one instance of how the system can fail.",
+          "ar": "هذا مثال واحد على كيفية تعطل النظام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Can you give me an ___ of good teamwork?",
+        "options": [
+          "instance",
+          "institution",
+          "install"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An instance is a particular example or single case."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-303",
+      "source_item_id": "institute",
+      "word": "institute",
+      "level": "B2",
+      "meaning_ar": "معهد أو منظمة متخصصة في البحث أو التعليم",
+      "definition_en": "An organization created for research, education, or professional work in science, art, or technology.",
+      "ipa": "/ˈɪnstɪtuːt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "research institute",
+        "language institute",
+        "institute director",
+        "institute for technology"
+      ],
+      "examples": [
+        {
+          "en": "She works at a research institute.",
+          "ar": "تعمل في معهد للأبحاث."
+        },
+        {
+          "en": "The institute offers courses in computer science.",
+          "ar": "يقدم المعهد دورات في علوم الحاسوب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ conducts studies on public health.",
+        "options": [
+          "institute",
+          "institution",
+          "instance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An institute is an organization for research, education, or professional work."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-304",
+      "source_item_id": "institution",
+      "word": "institution",
+      "level": "B2",
+      "meaning_ar": "مؤسسة كبيرة ومهمة مثل جامعة أو بنك أو مستشفى",
+      "definition_en": "A large, important organization such as a university, bank, or hospital, or an established social custom like marriage.",
+      "ipa": "/ˌɪnstəˈtuːʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "financial institution",
+        "educational institution",
+        "public institution",
+        "social institution"
+      ],
+      "examples": [
+        {
+          "en": "The university is a respected educational institution.",
+          "ar": "الجامعة مؤسسة تعليمية تحظى بالاحترام."
+        },
+        {
+          "en": "Banks are important financial institutions.",
+          "ar": "تُعد البنوك مؤسسات مالية مهمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The hospital is a major public ___.",
+        "options": [
+          "institution",
+          "institute",
+          "instance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An institution is a large organization or an established social custom."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-305",
+      "source_item_id": "insurance",
+      "word": "insurance",
+      "level": "B2",
+      "meaning_ar": "تأمين يحمي من تكاليف المرض أو الحوادث أو الأضرار",
+      "definition_en": "An arrangement with a company in which you pay regular amounts and they pay costs if you are sick, injured, or suffer damage.",
+      "ipa": "/ɪnˈʃʊrəns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "health insurance",
+        "car insurance",
+        "insurance policy",
+        "insurance company"
+      ],
+      "examples": [
+        {
+          "en": "Car insurance can cover the cost of repairs after an accident.",
+          "ar": "يمكن لتأمين السيارة تغطية تكلفة الإصلاحات بعد الحادث."
+        },
+        {
+          "en": "Check whether your health insurance covers the treatment.",
+          "ar": "تحقق مما إذا كان تأمينك الصحي يغطي العلاج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The bank requires travel ___ for this trip.",
+        "options": [
+          "insurance",
+          "investment",
+          "institution"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Insurance is an arrangement in which regular payments provide financial protection."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-306",
+      "source_item_id": "intended",
+      "word": "intended",
+      "level": "B2",
+      "meaning_ar": "مقصود أو مخطط له لشخص أو غرض معين",
+      "definition_en": "Planned or meant for a particular purpose or person.",
+      "ipa": "/ɪnˈtendɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "intended purpose",
+        "intended audience",
+        "originally intended",
+        "intended result"
+      ],
+      "examples": [
+        {
+          "en": "The course is intended for beginners.",
+          "ar": "الدورة مخصصة للمبتدئين."
+        },
+        {
+          "en": "The message was not intended to offend anyone.",
+          "ar": "لم تكن الرسالة مقصودة لإهانة أي شخص."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "This room is ___ for staff meetings.",
+        "options": [
+          "intended",
+          "intense",
+          "internal"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Intended means planned or meant for a particular purpose or person."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-307",
+      "source_item_id": "intense",
+      "word": "intense",
+      "level": "B2",
+      "meaning_ar": "شديد أو قوي جدًا من حيث الدرجة أو التأثير",
+      "definition_en": "Very strong, extreme, or serious in degree.",
+      "ipa": "/ɪnˈtens/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "intense pressure",
+        "intense competition",
+        "intense interest",
+        "intense pain"
+      ],
+      "examples": [
+        {
+          "en": "The team worked under intense pressure.",
+          "ar": "عمل الفريق تحت ضغط شديد."
+        },
+        {
+          "en": "There was intense competition for the position.",
+          "ar": "كانت هناك منافسة شديدة على الوظيفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The storm brought ___ rainfall to the region.",
+        "options": [
+          "intense",
+          "intended",
+          "internal"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Intense describes something very strong, extreme, or serious."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-308",
+      "source_item_id": "internal",
+      "word": "internal",
+      "level": "B2",
+      "meaning_ar": "داخلي أو موجود داخل جسم أو مبنى أو مؤسسة",
+      "definition_en": "Inside a body, object, building, or organization.",
+      "ipa": "/ɪnˈtɝnəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "internal organs",
+        "internal communication",
+        "internal problems",
+        "internal structure"
+      ],
+      "examples": [
+        {
+          "en": "The company is reviewing its internal procedures.",
+          "ar": "تراجع الشركة إجراءاتها الداخلية."
+        },
+        {
+          "en": "The device has an internal battery.",
+          "ar": "يحتوي الجهاز على بطارية داخلية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager shared the news through an ___ email.",
+        "options": [
+          "internal",
+          "intense",
+          "intended"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Internal means located inside something or within an organization."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-309",
+      "source_item_id": "interpret",
+      "word": "interpret",
+      "level": "B2",
+      "meaning_ar": "يفسر معنى شيء أو يترجم الكلام شفهيًا",
+      "definition_en": "To explain the meaning of something, or translate spoken words immediately from one language to another.",
+      "ipa": "/ɪnˈtɝprət/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "interpret data",
+        "interpret a poem",
+        "interpret the results",
+        "interpret for someone"
+      ],
+      "examples": [
+        {
+          "en": "It is difficult to interpret the results without more data.",
+          "ar": "من الصعب تفسير النتائج دون مزيد من البيانات."
+        },
+        {
+          "en": "She was asked to interpret for the visiting doctor.",
+          "ar": "طُلب منها الترجمة الشفهية للطبيب الزائر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The researcher will ___ the findings carefully.",
+        "options": [
+          "interpret",
+          "interrupt",
+          "investigate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Interpret means explain meaning or translate spoken language immediately."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-310",
+      "source_item_id": "interrupt",
+      "word": "interrupt",
+      "level": "B2",
+      "meaning_ar": "يقاطع شخصًا أثناء الكلام أو يوقف نشاطًا مؤقتًا",
+      "definition_en": "To stop someone while they are speaking or doing something, or stop an activity for a time.",
+      "ipa": "/ˌɪntəˈrʌpt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "interrupt a speaker",
+        "interrupt a conversation",
+        "constantly interrupt",
+        "interrupt the process"
+      ],
+      "examples": [
+        {
+          "en": "Please do not interrupt while someone else is speaking.",
+          "ar": "من فضلك لا تقاطع شخصًا آخر أثناء حديثه."
+        },
+        {
+          "en": "The phone call interrupted our meeting.",
+          "ar": "قاطعت المكالمة الهاتفية اجتماعنا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It is rude to ___ someone in the middle of a sentence.",
+        "options": [
+          "interrupt",
+          "interpret",
+          "install"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Interrupt means stop someone speaking or doing something, or pause an activity."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-311",
+      "source_item_id": "investigation",
+      "word": "investigation",
+      "level": "B2",
+      "meaning_ar": "تحقيق أو دراسة دقيقة لاكتشاف الحقائق",
+      "definition_en": "An official or careful study to discover the truth or facts about something.",
+      "ipa": "/ɪnˌvestɪˈɡeɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "criminal investigation",
+        "launch an investigation",
+        "under investigation",
+        "carry out an investigation"
+      ],
+      "examples": [
+        {
+          "en": "The police launched an investigation into the theft.",
+          "ar": "أطلقت الشرطة تحقيقًا في السرقة."
+        },
+        {
+          "en": "The investigation revealed several important facts.",
+          "ar": "كشف التحقيق عدة حقائق مهمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "An official ___ is underway to find the cause.",
+        "options": [
+          "investigation",
+          "investment",
+          "judgment"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An investigation is a careful or official study to discover facts."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-312",
+      "source_item_id": "investment",
+      "word": "investment",
+      "level": "B2",
+      "meaning_ar": "استثمار مال أو وقت أو جهد لتحقيق فائدة مستقبلية",
+      "definition_en": "Money, time, or effort put into something to earn a profit or achieve future benefits.",
+      "ipa": "/ɪnˈvestmənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "make an investment",
+        "foreign investment",
+        "long-term investment",
+        "investment opportunity"
+      ],
+      "examples": [
+        {
+          "en": "Education is an investment in your future.",
+          "ar": "التعليم استثمار في مستقبلك."
+        },
+        {
+          "en": "The company attracted investment from abroad.",
+          "ar": "جذبت الشركة استثمارات من الخارج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Buying new equipment was a major ___.",
+        "options": [
+          "investment",
+          "investigation",
+          "insurance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Investment is money, time, or effort put into something for future benefits."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-313",
+      "source_item_id": "joy",
+      "word": "joy",
+      "level": "B2",
+      "meaning_ar": "فرحة أو سعادة كبيرة",
+      "definition_en": "A feeling of great happiness and delight.",
+      "ipa": "/dʒɔɪ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "great joy",
+        "bring joy",
+        "tears of joy",
+        "pure joy"
+      ],
+      "examples": [
+        {
+          "en": "Seeing her family again filled her with joy.",
+          "ar": "ملأها لقاء أسرتها مرة أخرى بالفرح."
+        },
+        {
+          "en": "The children shouted with joy when the school trip was announced.",
+          "ar": "صرخ الأطفال فرحًا عندما أُعلن عن الرحلة المدرسية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Winning the competition brought him great ___.",
+        "options": [
+          "joy",
+          "justice",
+          "judgment"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Joy is a feeling of great happiness and delight."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-314",
+      "source_item_id": "judgment",
+      "word": "judgment",
+      "level": "B2",
+      "meaning_ar": "حكم قضائي أو رأي أو القدرة على اتخاذ قرارات سليمة",
+      "definition_en": "An official decision by a court, an opinion formed about someone, or the ability to make good decisions.",
+      "ipa": "/ˈdʒʌdʒmənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "good judgment",
+        "court judgment",
+        "exercise judgment",
+        "judgment call"
+      ],
+      "examples": [
+        {
+          "en": "The judge delivered the final judgment.",
+          "ar": "أصدر القاضي الحكم النهائي."
+        },
+        {
+          "en": "You should use good judgment when sharing personal information.",
+          "ar": "ينبغي أن تستخدم حكمًا سليمًا عند مشاركة المعلومات الشخصية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The decision requires careful ___.",
+        "options": [
+          "judgment",
+          "justice",
+          "junior"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Judgment can be a court decision, an opinion, or the ability to make good decisions."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-315",
+      "source_item_id": "junior",
+      "word": "junior",
+      "level": "B2",
+      "meaning_ar": "أقل رتبة أو خبرة؛ أصغر سنًا أو في السنة الثالثة دراسيًا بأمريكا",
+      "definition_en": "Lower in rank or having less experience, for younger people, or (in US schools) in the third year of high school or college.",
+      "ipa": "/ˈdʒuːnjɚ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "junior staff",
+        "junior position",
+        "junior colleague",
+        "junior year"
+      ],
+      "examples": [
+        {
+          "en": "She started as a junior designer at the company.",
+          "ar": "بدأت العمل كمصممة مبتدئة في الشركة."
+        },
+        {
+          "en": "The junior team members received extra training.",
+          "ar": "حصل أعضاء الفريق الأقل خبرة على تدريب إضافي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He is a ___ engineer with two years of experience.",
+        "options": [
+          "junior",
+          "senior",
+          "former"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Junior describes someone younger, lower in rank, or less experienced."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-316",
+      "source_item_id": "justice",
+      "word": "justice",
+      "level": "B2",
+      "meaning_ar": "العدالة والمعاملة المنصفة وفق القانون؛ النظام القضائي",
+      "definition_en": "Fair and equal treatment under the law, the legal system, or a judge in a high court.",
+      "ipa": "/ˈdʒʌstɪs/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "social justice",
+        "justice system",
+        "seek justice",
+        "justice for all"
+      ],
+      "examples": [
+        {
+          "en": "The organization works to promote social justice.",
+          "ar": "تعمل المنظمة على تعزيز العدالة الاجتماعية."
+        },
+        {
+          "en": "The family continued to seek justice through the courts.",
+          "ar": "واصلت الأسرة السعي لتحقيق العدالة عبر المحاكم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The judge is responsible for applying the law and ensuring ___.",
+        "options": [
+          "justice",
+          "judgment",
+          "joy"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Justice means fair treatment under the law or the legal system."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-317",
+      "source_item_id": "justify",
+      "word": "justify",
+      "level": "B2",
+      "meaning_ar": "يبرر فعلًا أو رأيًا بتقديم سبب مقبول",
+      "definition_en": "To give a good, acceptable reason for doing or believing something.",
+      "ipa": "/ˈdʒʌstəfaɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "justify a decision",
+        "justify the cost",
+        "fully justify",
+        "justify an action"
+      ],
+      "examples": [
+        {
+          "en": "Can you justify the extra expense?",
+          "ar": "هل يمكنك تبرير النفقات الإضافية؟"
+        },
+        {
+          "en": "The evidence does not justify such a strong conclusion.",
+          "ar": "لا تبرر الأدلة استنتاجًا بهذه القوة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Nothing can ___ treating people unfairly.",
+        "options": [
+          "justify",
+          "judge",
+          "grant"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Justify means give a good and acceptable reason for something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-318",
+      "source_item_id": "labor",
+      "word": "labor",
+      "level": "B2",
+      "meaning_ar": "عمل شاق أو عمال كجماعة؛ وقد تعني المخاض",
+      "definition_en": "Hard physical work, workers as a group, or the process of giving birth to a baby.",
+      "ipa": "/ˈleɪbɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "manual labor",
+        "labor force",
+        "labor costs",
+        "labor market"
+      ],
+      "examples": [
+        {
+          "en": "The job requires a lot of physical labor.",
+          "ar": "تتطلب الوظيفة الكثير من العمل البدني."
+        },
+        {
+          "en": "The company is facing a shortage of skilled labor.",
+          "ar": "تواجه الشركة نقصًا في العمالة الماهرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The factory depends on a large ___ force.",
+        "options": [
+          "labor",
+          "landscape",
+          "income"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Labor means hard work or workers as a group; it can also refer to childbirth."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-319",
+      "source_item_id": "landscape",
+      "word": "landscape",
+      "level": "B2",
+      "meaning_ar": "منظر طبيعي لمنطقة واسعة أو لوحة للطبيعة",
+      "definition_en": "Everything you can see when looking across a large area of land, or a painting of natural scenery.",
+      "ipa": "/ˈlændskeɪp/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "beautiful landscape",
+        "urban landscape",
+        "landscape painting",
+        "change the landscape"
+      ],
+      "examples": [
+        {
+          "en": "The hotel offers a view of the mountain landscape.",
+          "ar": "يوفر الفندق إطلالة على المنظر الطبيعي للجبال."
+        },
+        {
+          "en": "The artist painted a peaceful rural landscape.",
+          "ar": "رسم الفنان منظرًا طبيعيًا ريفيًا هادئًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new road changed the local ___.",
+        "options": [
+          "landscape",
+          "facility",
+          "external"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Landscape is the visible scenery across an area or a painting of it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-320",
+      "source_item_id": "largely",
+      "word": "largely",
+      "level": "B2",
+      "meaning_ar": "إلى حد كبير أو في معظمه",
+      "definition_en": "Mostly; mainly; to a great degree.",
+      "ipa": "/ˈlɑːrdʒli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "largely responsible",
+        "largely successful",
+        "largely unchanged",
+        "depend largely on"
+      ],
+      "examples": [
+        {
+          "en": "The success of the project was largely due to teamwork.",
+          "ar": "يرجع نجاح المشروع إلى حد كبير إلى العمل الجماعي."
+        },
+        {
+          "en": "The region is largely covered by forests.",
+          "ar": "تغطي الغابات معظم المنطقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The decision was ___ based on cost.",
+        "options": [
+          "largely",
+          "gradually",
+          "fully"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Largely means mostly, mainly, or to a great degree."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
