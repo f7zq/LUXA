@@ -1,0 +1,67 @@
+name: LUXA Composite Learning Pack Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - work/luxa-social-experience
+    paths:
+      - "content/learning_90_day_packs.json"
+      - "content/learn_content.json"
+      - "content/stories_additional_23.json"
+      - "content/tools/validate-composite-learning-packs.mjs"
+      - "content/tools/validate-composite-learning-packs.test.mjs"
+      - ".github/workflows/luxa-composite-pack-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-composite-packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run validator unit tests
+        run: node --test content/tools/validate-composite-learning-packs.test.mjs
+
+      - name: Build offline manifest
+        run: |
+          mkdir -p "${RUNNER_TEMP}/luxa-composite-validation"
+          node content/tools/validate-composite-learning-packs.mjs \
+            --source-commit "${GITHUB_SHA}" \
+            --out "${RUNNER_TEMP}/luxa-composite-validation/manifest.json"
+
+      - name: Enforce structural validation gate
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const report = JSON.parse(readFileSync(process.argv[1], "utf8"));
+            console.log(JSON.stringify(report.summary, null, 2));
+            if (report.summary.finding_count !== 0) {
+              console.error("Composite pack validation found structural issues.");
+              process.exit(1);
+            }
+            if (report.summary.pack_count !== 90) {
+              console.error("Expected exactly 90 daily packs.");
+              process.exit(1);
+            }
+          ' "${RUNNER_TEMP}/luxa-composite-validation/manifest.json"
+
+      - name: Upload derived validation manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: luxa-composite-learning-pack-manifest
+          path: ${{ runner.temp }}/luxa-composite-validation/manifest.json
+          if-no-files-found: ignore
+          retention-days: 14
