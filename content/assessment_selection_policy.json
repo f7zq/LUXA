@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-connected",
+  "generated_on": "2026-12-07",
+  "purpose": "Deterministic item eligibility, coverage, selection and exposure policy for assessment assembly.",
+  "default_threshold_percent": 80,
+  "minimum_core_skill_percent": 65,
+  "daily_check": {
+    "question_count": 10,
+    "required_dimensions": [
+      "blueprint-mapped"
+    ],
+    "pass_percent": 80
+  },
+  "vocabulary_checkpoint": {
+    "trigger_after_each_senses": 15,
+    "required_dimensions": [
+      "recognition",
+      "recall",
+      "listening_recognition",
+      "sentence_use"
+    ],
+    "must_include_no_options_recall": true,
+    "missing_listening_policy": "insufficient-item-pool"
+  },
+  "hard_filters": [
+    "approved-status",
+    "valid-item-version",
+    "level-and-target-match",
+    "requested-skill-dimension-match",
+    "required-assets-available",
+    "valid-answer-key-or-rubric",
+    "no-duplicate-in-assessment",
+    "exposure-cooldown",
+    "new-context-when-required",
+    "valid-distractors-and-single-key",
+    "supported-locale-and-accessibility"
+  ],
+  "ranking_order": [
+    "required-dimension-deficit-desc",
+    "due-or-weak-target-relevance-desc",
+    "least-recently-exposed-asc",
+    "recent-exposure-count-asc",
+    "context-novelty-desc",
+    "seeded-item-id-tiebreak"
+  ],
+  "deterministic_seed": "assessment_id|item_id|policy_version",
+  "exposure": {
+    "no_repeat_within_assessment": true,
+    "retest_exclude_exact_item_version": true,
+    "alternate_must_preserve_target_and_dimension": true,
+    "do_not_reuse_unseen_passage_or_audio_within_exit": true
+  },
+  "scoring": {
+    "objective_source": "approved-answer-key-only",
+    "partial_credit_requires_explicit_item_rule": true,
+    "unscorable_is_not_incorrect": true,
+    "round_before_threshold": false,
+    "invalid_item_recompute_requires_coverage_recheck": true
+  },
+  "production": {
+    "rubric_scale": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "require_dimension_specific_descriptors": true,
+    "automated_score_requires_uncertainty": true,
+    "low_confidence_status": "needs-human-review",
+    "final_b2_human_review_required": true
+  },
+  "aggregation": {
+    "order": [
+      "item",
+      "dimension",
+      "skill",
+      "overall"
+    ],
+    "core_skills": [
+      "reading",
+      "listening",
+      "writing",
+      "speaking"
+    ],
+    "missing_required_dimension_status": "incomplete",
+    "overall_pass_cannot_override_core_skill_floor": true
+  },
+  "statuses": [
+    "ready",
+    "insufficient-item-pool",
+    "incomplete",
+    "needs-human-review",
+    "scored",
+    "invalidated"
+  ],
+  "authority_boundaries": {
+    "assessment_does_not_set_mastery": true,
+    "assessment_does_not_set_review_due_date": true,
+    "assessment_does_not_issue_official_cefr_certificate": true
+  }
+}
