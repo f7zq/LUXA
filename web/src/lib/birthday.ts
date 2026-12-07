@@ -1,8 +1,6 @@
 /* Birthdays. The date lives on the profile as yyyy-mm-dd, and the celebration fires once per calendar day, so the
    day it was already seen is kept next to the gift it paid out. */
 
-export const BIRTHDAY_GIFT_POINTS = 100;
-
 const SEEN_KEY = 'luxa-birthday-seen';
 const GIFT_KEY = 'luxa-birthday-gift';
 

@@ -573,7 +573,7 @@ export const birthday = {
   kicker: 'عيد ميلاد',
   line: 'هذا اليوم يومك، وكل الكلمات الجميلة لا تكفي في حقك. نتمنى لك عامًا مليئًا بالتعلّم والدهشة.',
   giftTitle: 'هدية اليوم',
-  gift: 'تُضاف {n} نقطة إلى رصيدك.',
+  gift: 'شهر اشتراك كامل يُضاف إلى حسابك.',
   cta: 'متابعة',
   marker: '⟦عيد ميلاده اليوم|عيد ميلادها اليوم⟧',
   feedTitle: 'عيد ميلاد اليوم',
@@ -823,7 +823,7 @@ export const admin = {
   title: 'لوحة التحكم',
   eyebrow: 'CONTROL PANEL',
   eyebrowAr: 'لوحة التحكم',
-  sub: 'كل حاجة بتحصل هنا: المراجعة، البلاغات، الدعم، البوت، النقاط، وإعدادات الموقع.',
+  sub: 'كل ما يجري هنا: المراجعة، والبلاغات، والدعم، والبوت، والنقاط، وإعدادات الموقع.',
   stats: [
     { value: '24', label: 'متصلين الآن', note: '٣+ من أمس' },
     { value: '6', label: 'بلاغات مفتوحة', note: '٢ جديدة' },
@@ -864,7 +864,7 @@ export const admin = {
     { title: 'البوت', sub: 'الردود المقترحة والأسئلة', icon: 'sparkle' },
     { title: 'الدعم', sub: 'تأكد التحويلات والدفعات', icon: 'users' },
   ],
-  soon: 'الشاشة دي مش ضمن المجموعة المعتمدة لسه.',
+  soon: 'هذه الشاشة ليست ضمن المجموعة المعتمدة بعد.',
 };
 
 export const adminReports = {
@@ -876,7 +876,7 @@ export const adminReports = {
   hidden: 'تم إخفاء المحتوى',
   ignored: 'تم تجاهل البلاغ',
   logged: 'السجل مفتوح في الموكاب المعتمد بس.',
-  empty: 'مفيش بلاغات في الفلتر ده.',
+  empty: 'لا توجد بلاغات في هذا الفلتر.',
   items: [
     { id: 'post', state: 'open', title: 'بلاغ منشور', tag: 'إساءة', place: 'نادي القراءة', time: 'قبل 3 دقائق', body: 'المنشور فيه إساءة لطالب بالاسم.' },
     { id: 'comment', state: 'review', title: 'بلاغ تعليق', tag: 'تحديد', place: 'مجتمع المتعلمين', time: 'قبل 22 دقيقة', body: 'تعليق بيحدد عضو تاني في نفس الموضوع.' },
@@ -894,7 +894,7 @@ export const adminHub = {
   all: 'الكل',
   export: 'تصدير CSV',
   exported: 'تم تنزيل الملف',
-  empty: 'مفيش نتائج مطابقة.',
+  empty: 'لا توجد نتائج مطابقة.',
   me: 'أنت',
   now: 'الآن',
   system: 'النظام',
@@ -980,7 +980,7 @@ export const adminHub = {
     unblocked: 'تم فك الحظر',
     roleChanged: 'تم تغيير الدور',
     passwordNote: 'إعادة تعيين كلمة المرور معلّمة كـ placeholder: محتاجة بريد شغال.',
-    empty: 'مفيش مستخدمين مطابقين للبحث.',
+    empty: 'لا يوجد مستخدمون مطابقون للبحث.',
     rows: [
       {
         id: 'u1',
@@ -1071,7 +1071,7 @@ export const adminHub = {
     edited: 'تم حفظ التعديل',
     newTitle: 'عنصر جديد',
     editPh: 'اسم العنصر',
-    empty: 'مفيش عناصر في الفلتر ده.',
+    empty: 'لا توجد عناصر في هذا الفلتر.',
     updatedNow: 'الآن',
     items: [
       {
@@ -1194,8 +1194,8 @@ export const adminHub = {
     confirmed: 'تم تأكيد الدفع',
     refunded: 'تم الاسترداد',
     invoiced: 'تم تنزيل الفاتورة',
-    gateway: 'بوابة الدفع مش موصولة في النسخة دي، والتحويلات بتتأكد يدويًا.',
-    empty: 'مفيش مدفوعات في الفلتر ده.',
+    gateway: 'بوابة الدفع غير موصولة في هذه النسخة، ويتم تأكيد التحويلات يدويًا.',
+    empty: 'لا توجد مدفوعات في هذا الفلتر.',
     plans: [
       {
         id: 'p1',
@@ -1269,7 +1269,7 @@ export const adminHub = {
   },
   notify: {
     title: 'إشعارات جماعية',
-    sub: 'إنشاء إشعار لكل المستخدمين أو لشريحة، ومتابعة اللي اتبعت.',
+    sub: 'إنشاء إشعار لجميع المستخدمين أو لشريحة محددة، ومتابعة ما أُرسل.',
     audience: 'الشريحة',
     audiences: [
       {
@@ -1296,20 +1296,20 @@ export const adminHub = {
     emptyBody: '⟦اكتب|اكتبي⟧ عنوان ونص قبل الإرسال.',
     recipients: 'مستلم',
     history: 'آخر ما اتبعت',
-    nothing: 'مفيش إشعارات مبعوتة لسه.',
+    nothing: 'لا توجد إشعارات مُرسلة بعد.',
     schedule: 'جدولة',
-    scheduleNote: 'الجدولة مش متاحة في النسخة دي.',
+    scheduleNote: 'الجدولة غير متاحة في هذه النسخة.',
   },
   audit: {
     title: 'سجل التغييرات',
-    sub: 'مين عمل إيه وامتى، من كل وحدات اللوحة.',
+    sub: 'من فعل ماذا ومتى، من جميع وحدات اللوحة.',
     searchPh: '⟦ابحث|ابحثي⟧ في السجل',
     cols: {
       actor: 'المنفّذ',
       action: 'التغيير',
       when: 'الوقت',
     },
-    empty: 'مفيش أسطر مطابقة.',
+    empty: 'لا توجد أسطر مطابقة.',
     seed: [
       {
         actor: 'نور حسن',
@@ -1340,11 +1340,11 @@ export const adminHub = {
   },
   roles: {
     title: 'الصلاحيات والأدوار',
-    sub: 'كل دور وإيه اللي يقدر يعمله في اللوحة.',
+    sub: 'كل دور وما يستطيع فعله في اللوحة.',
     save: 'حفظ الصلاحيات',
     saved: 'تم حفظ الصلاحيات',
     locked: 'ثابت',
-    note: 'صلاحيات المدير ثابتة ومش بتتغير.',
+    note: 'صلاحيات المدير ثابتة ولا تتغير.',
     names: {
       admin: 'مدير',
       moderator: 'مشرف',
@@ -1417,11 +1417,11 @@ export const adminHub = {
     close: 'إغلاق التذكرة',
     replied: 'تم إرسال الرد',
     closed: 'تم إغلاق التذكرة',
-    empty: 'مفيش تذاكر في الفلتر ده.',
+    empty: 'لا توجد تذاكر في هذا الفلتر.',
     rows: [
       {
         id: '#1182',
-        subject: 'التحويل مش ظاهر في حسابي',
+        subject: 'التحويل لا يظهر في حسابي',
         user: 'محمد عادل',
         priority: 'عالية',
         status: 'open',
@@ -1429,7 +1429,7 @@ export const adminHub = {
       },
       {
         id: '#1181',
-        subject: 'الدروس مش بتفتح على الآيفون',
+        subject: 'الدروس لا تُفتح على الآيفون',
         user: 'سلوى عبد الرحمن',
         priority: 'متوسطة',
         status: 'open',
@@ -1495,7 +1495,7 @@ export const adminHub = {
       lastValue: 'اليوم ٣:٠٠ ص',
       run: 'نسخ احتياطي الآن',
       done: 'تم أخذ نسخة احتياطية',
-      auto: 'النسخ التلقائي المجدول مش متاح في النسخة دي.',
+      auto: 'النسخ التلقائي المجدول غير متاح في هذه النسخة.',
     },
   },
 };
@@ -1859,7 +1859,7 @@ export const learn = {
       },
     ],
   },
-  speakFail: 'المتصفح مش بيشغّل النطق.',
+  speakFail: 'المتصفح لا يشغّل النطق.',
   reviewNote: 'المراجعة نفسها في شاشة التدريب.',
 };
 
@@ -2127,7 +2127,7 @@ export const notifications = {
   unreadUnit: 'غير مقروء',
   markAll: 'علّم الكل مقروء',
   tabs: { activity: 'النشاط', prefs: 'التفضيلات' },
-  filtered: 'مفيش إشعارات من الأنواع اللي مفعّلة. تقدر تظبّطها من الإعدادات.',
+  filtered: 'لا توجد إشعارات من الأنواع المفعّلة. يمكن ضبطها من الإعدادات.',
   markedAll: 'تم تعليم كل الإشعارات كمقروءة',
   markedOne: 'تم تعليم الإشعار كمقروء',
   items: [
@@ -2166,7 +2166,7 @@ export const notifications = {
   },
   reminder: {
     title: 'تذكير المذاكرة',
-    sub: 'حدّد الوقت اللي تفضّل يوصلك فيه تذكير الدرس، مرة واحدة في اليوم.',
+    sub: 'حدّد الوقت الذي تفضّل أن يصلك فيه تذكير الدرس، مرة واحدة في اليوم.',
     saved: 'تم حفظ وقت التذكير',
   },
 };
@@ -2201,8 +2201,8 @@ export const lesson = {
   stepWord: 'درس',
   stepDone: 'تم',
   stepNow: 'دلوقتي',
-  stepNext: 'بعد كده',
-  lockedNote: 'الوحدة دي بتفتح بعد اختبار الوحدة اللي قبلها.',
+  stepNext: 'بعد ذلك',
+  lockedNote: 'تُفتح هذه الوحدة بعد اختبار الوحدة السابقة.',
 };
 
 export const unit = {
@@ -2223,7 +2223,7 @@ export const unit = {
   },
   words: { title: 'مفردات الوحدة', kicker: '8 كلمات · من الشرح' },
   open: 'الدرس فتح',
-  lockedToast: 'الدرس ده مقفول لحد ما تخلص اللي قبله.',
+  lockedToast: 'هذا الدرس مقفول حتى تكمل الذي قبله.',
 };
 
 export const review = {
@@ -2289,7 +2289,7 @@ export const practice = {
     { id: 'progress', label: 'التقدم والأخطاء', to: '/mistakes' },
   ],
   suggest: { title: 'اقتراح اليوم', note: '18 كلمة خلال موعد مراجعتها', cta: '⟦ابدأ|ابدئي⟧ المراجعة' },
-  words: { title: 'الكلمات اللي تحتاج إلى مراجعة', cta: 'تدرب عليها' },
+  words: { title: 'الكلمات اللي تحتاج إلى مراجعة', cta: '⟦تدرّب|تدرّبي⟧ عليها' },
   skill: { title: 'مهارة تحتاج إلى تطوير', chip: 'الاستماع', note: 'تدريب مفتوح على الدرس التالي.', cta: 'تمارين الاستماع' },
   extra: {
     title: 'تحديات إضافية',
@@ -2312,7 +2312,7 @@ export const questions = {
   noAnswers: 'لا توجد إجابات بعد',
   helpful: 'مفيد {h}',
   answersTitle: 'الإجابات',
-  emptyAnswer: 'لسه مفيش إجابات. أول رد بيفتح النقاش.',
+  emptyAnswer: 'لا توجد إجابات بعد. أول رد يفتح النقاش.',
   compose: {
     title: '⟦اسأل|اسألي⟧ المتعلمين',
     label: 'سؤالك',
@@ -2377,7 +2377,7 @@ export const mistakes = {
   insteadOf: 'بدل:',
   start: '⟦ابدأ|ابدئي⟧ مراجعة الأخطاء',
   mineTitle: 'من كلماتك',
-  mineEmpty: 'لسه مفيش كلمة غلطت فيها. أي كلمة تغلط فيها في المراجعة تظهر هنا.',
+  mineEmpty: 'لا توجد كلمة أخطأت فيها بعد. أي كلمة تخطئ فيها في المراجعة تظهر هنا.',
   mastered: 'أتقنتها',
   masteredToast: 'شيلناها من الأخطاء',
   summary: {
@@ -2472,7 +2472,7 @@ export const dictionary = {
   weekWord: 'كلمة الأسبوع',
   results: 'نتائج البحث',
   count: '{n} نتائج',
-  empty: 'لا توجد نتائج. ⟦جرّب|جرّبي⟧ حرفين تانيين.',
+  empty: 'لا توجد نتائج. ⟦جرّب|جرّبي⟧ حرفين آخرين.',
   needTwo: '⟦اكتب|اكتبي⟧ حرفين على الأقل',
   top: 'الأكثر بحثًا هذا الأسبوع',
   topKicker: '{n} كلمات',
@@ -2490,7 +2490,7 @@ export const library = {
   stories: 'قصص',
   dialogues: 'حوارات',
   articles: 'مقالات',
-  empty: 'مفيش محتوى في التصنيف ده لسه.',
+  empty: 'لا يوجد محتوى في هذا التصنيف بعد.',
   levelValue: 'مستوى {l}',
   minutes: '{n} دقيقة',
   continueKicker: 'CONTINUE READING',
@@ -2501,7 +2501,7 @@ export const library = {
   read: 'خلصتها',
   reading: 'قيد القراءة',
   savedTitle: 'كلمات حفظتها',
-  savedEmpty: 'لسه محفظتش كلمات. ⟦افتح|افتحي⟧ القاموس واحفظ كلمة وهتلاقيها هنا.',
+  savedEmpty: 'لم تحفظ كلمات بعد. ⟦افتح|افتحي⟧ القاموس واحفظ كلمة لتجدها هنا.',
 };
 
 export const story = {
@@ -2587,12 +2587,12 @@ export const subscription = {
   currency: 'جنيه',
   pricesNote: 'الأسعار النهائية من السيرفر، بالجنيه المصري.',
   step2: 'حوّل على المحفظة',
-  walletHint: 'الرقم بيتحوّل من السيرفر وقت الدفع، ومش متخزّن في التطبيق.',
+  walletHint: 'يُحوَّل الرقم من الخادم وقت الدفع، ولا يُخزَّن في التطبيق.',
   copy: '⟦انسخ|انسخي⟧ الرقم',
   copied: 'الرقم اتنسخ',
   step3: 'أثبت التحويل',
   pickImage: 'اختار صورة',
-  noImage: 'مفيش صورة مختارة',
+  noImage: 'لا توجد صورة مختارة',
   imageChosen: 'الصورة المختارة: {name}',
   uploadHint: 'webp / png / jpg — حد أقصى 5 ميجا. الصورة بتتشال بعد مراجعة الطلب.',
   refLabel: 'أو ⟦اكتب|اكتبي⟧ رقم العملية',
@@ -2634,14 +2634,14 @@ export const orders = {
   sentLabel: 'أرسل {date}',
   endsLabel: 'ينتهي في {date}',
   reasonLabel: 'سبب الرفض: {reason}',
-  reasonMismatch: 'رقم العملية مش مطابق.',
+  reasonMismatch: 'رقم العملية غير مطابق.',
   cancel: 'إلغاء الطلب',
   paidNoActivation: 'دفعت ولم يتفعّل',
   newOrder: 'طلب جديد',
   canceledToast: 'تم إلغاء الطلب',
   paidToast: 'وصلنا إبلاغك، والمراجعة هتتأكد من التحويل.',
-  empty: 'مفيش طلب بالرقم ده.',
-  footnote: 'الطلب المرفوض مش بيمنعك من إنك تجرب تاني.',
+  empty: 'لا يوجد طلب بهذا الرقم.',
+  footnote: 'الطلب المرفوض لا يمنعك من المحاولة مرة أخرى.',
 };
 
 export const welcome = {
@@ -2952,7 +2952,7 @@ export const memberProfile = {
    reply to one of these comments mentions its author, which is why the author is a real member and not a label. */
 export const sampleComments = {
   'post-1': [
-    { member: 'yousef', text: 'فكرة جيدة. جرّب أيضًا القراءة بصوت عالٍ مرة في الأسبوع.' },
+    { member: 'yousef', text: 'فكرة جيدة. ⟦جرّب|جرّبي⟧ أيضًا القراءة بصوت عالٍ مرة في الأسبوع.' },
     { member: 'mariam', text: 'القراءة بلا ترجمة صعبة في البداية، ثم تصبح أسهل بكثير.' },
   ],
   'post-2': [
@@ -3022,7 +3022,7 @@ export const accountCard = {
 /* The two failures that are real in a build with no server: a change the browser refused to keep, and a link it
    refused to copy. Each one says what happened, and the save one offers the write again. */
 export const failure = {
-  saveText: 'التغيير مش محفوظ على جهازك.',
+  saveText: 'التغيير غير محفوظ على جهازك.',
   saveRetry: 'حاول تاني',
   copyText: 'مقدرناش ننسخ الرابط. حاول تاني.',
 };

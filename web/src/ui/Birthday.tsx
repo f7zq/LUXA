@@ -1,20 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { useI18n } from '../i18n';
-import { BIRTHDAY_GIFT_POINTS, giftTaken, isBirthdayToday, markSeen, seenToday, takeGift } from '../lib/birthday';
+import { isBirthdayToday, markSeen, seenToday } from '../lib/birthday';
+import { kidsLocked } from '../lib/kidsPlan';
 
 /* The birthday moment: one full screen of gold on the first open of the day, then a quiet close. The date is the
    profile's, and ?birthday=1 shows it for review without touching anyone's real date. */
 export function Birthday() {
   const { t } = useI18n();
   const d = t.birthday;
-  const { s, addPoints } = useStore();
+  const { s, birthdayGift } = useStore();
   /* #birthday shows the celebration for review without touching anyone's real date. A hash rather than a query
      string, so the address a screen reads is exactly the one it was opened with. */
   const preview = typeof window !== 'undefined' && window.location.hash.includes('birthday');
   const today = useMemo(() => isBirthdayToday(s.profile.birthDate), [s.profile.birthDate]);
   const [open, setOpen] = useState(false);
-  const [paid, setPaid] = useState(false);
+
 
   useEffect(() => {
     if (!preview && (!today || seenToday())) return;
@@ -30,13 +31,12 @@ export function Birthday() {
     };
   }, [open]);
 
-  /* The gift is paid the first time the celebration is opened that day, and only for a real birthday. */
+  /* The month is granted the first time the celebration opens that day, and only for a real birthday. The store
+     remembers the day, so a reload or a second visit never grants it twice. */
   useEffect(() => {
-    if (!open || preview || paid || giftTaken()) return;
-    takeGift();
-    addPoints(BIRTHDAY_GIFT_POINTS);
-    setPaid(true);
-  }, [open, preview, paid, addPoints]);
+    if (!open || preview) return;
+    birthdayGift(!kidsLocked(s));
+  }, [open, preview, birthdayGift, s]);
 
   if (!open) return null;
 
@@ -71,7 +71,7 @@ export function Birthday() {
 
         <div className="mt-7 w-full max-w-[360px] rounded-[16px] border border-gold/50 bg-gold/[0.07] px-5 py-4">
           <span className="text-[10.5px] font-bold tracking-[0.16em] text-goldBright">{d.giftTitle}</span>
-          <p className="m-0 mt-1.5 text-[13px] font-semibold text-ink">{d.gift.replace('{n}', String(BIRTHDAY_GIFT_POINTS))}</p>
+          <p className="m-0 mt-1.5 text-[13px] font-semibold text-ink">{d.gift}</p>
         </div>
 
         <button

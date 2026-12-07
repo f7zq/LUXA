@@ -620,7 +620,7 @@ export const en: Dict = {
     kicker: 'BIRTHDAY',
     line: 'Today is your day, and no words are quite enough. We wish you a year full of learning and wonder.',
     giftTitle: "Today's gift",
-    gift: '{n} points are added to your balance.',
+    gift: 'A full month of subscription is added to your account.',
     cta: 'Continue',
     marker: 'Birthday today',
     feedTitle: 'A birthday today',

@@ -60,6 +60,8 @@ export type State = {
   plan: Plan;
   planTerm: string | null;
   planSince: string | null;
+  giftAt: string | null;
+  giftMonths: number;
   orders: Order[];
   joined: string[];
   clubs: string[];
@@ -103,6 +105,8 @@ const EMPTY: State = {
   plan: 'free',
   planTerm: null,
   planSince: null,
+  giftAt: null,
+  giftMonths: 0,
   orders: [],
   joined: [],
   clubs: [],
@@ -192,6 +196,7 @@ export type Store = {
   choosePlan: (term: string, total: string, amount: number) => Order;
   setOrderStatus: (id: string, status: Order['status']) => void;
   cancelPlus: () => void;
+  birthdayGift: (activate: boolean) => void;
   toggleJoin: (community: string) => void;
   toggleClub: (club: string) => void;
   setAnswer: (key: string, value: string) => void;
@@ -349,6 +354,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ...(status === 'paid' ? { plan: 'plus' as Plan, planTerm: p.orders.find((o) => o.id === id)?.term ?? null, planSince: new Date().toISOString() } : {}),
         })),
       cancelPlus: () => patch((p) => ({ ...p, plan: 'free', planTerm: null, planSince: null })),
+      /* The birthday gift is one month of the subscription, recorded with the day it was given, so a reload or a
+         second visit cannot take it twice. A locked (under-18) account keeps the month on the account without the
+         gift switching its plan on. */
+      birthdayGift: (activate) =>
+        patch((p) => {
+          const day = dayKey();
+          if (p.giftAt === day) return p;
+          const next = { ...p, giftAt: day, giftMonths: p.giftMonths + 1 };
+          if (!activate) return next;
+          if (p.plan === 'plus' && p.planSince) {
+            const since = new Date(p.planSince);
+            since.setMonth(since.getMonth() - 1);
+            return { ...next, planSince: since.toISOString() };
+          }
+          return { ...next, plan: 'plus' as Plan, planTerm: 'perMonth', planSince: new Date().toISOString() };
+        }),
       toggleJoin: (community) =>
         patch((p) => ({
           ...p,
