@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Brand } from '../ui/Brand';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
 import { Icon } from '../ui/icons';
@@ -14,7 +14,10 @@ export function Signin() {
   const d = t.accountFlow;
   const a = t.auth.login;
   const nav = useNavigate();
+  const loc = useLocation();
   const { s, signIn } = useStore();
+  /* the page the visitor asked for before signing in, if the guard sent them here */
+  const next = (loc.state as { from?: string } | null)?.from ?? '/';
 
   const [contact, setContact] = useState('');
   const [password, setPassword] = useState('');
@@ -32,7 +35,7 @@ export function Signin() {
     setBusy(true);
     try {
       const ok = await signIn(contact, password);
-      if (ok) nav('/');
+      if (ok) nav(next, { replace: true });
       else setError(d.mismatch);
     } finally {
       setBusy(false);

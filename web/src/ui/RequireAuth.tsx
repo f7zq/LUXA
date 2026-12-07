@@ -1,30 +1,14 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useStore } from '../store';
 
-/* The pages that hold someone's own account: their profile, their settings, their orders, their messages and
-   the staff console. A visitor who has not signed in is sent to sign in from these, and every other screen in
-   the build is open to them, so the site can be read before an account exists. */
-const MEMBER_ONLY = [
-  '/profile',
-  '/profile/achievements',
-  '/profile/settings',
-  '/settings',
-  '/security',
-  '/sessions',
-  '/your-data',
-  '/orders',
-  '/notifications',
-  '/messages',
-  '/messages/thread',
-  '/messages/reply',
-  '/messages/emoji',
-  '/admin',
-  '/admin/reports',
-];
+/* Everything sits behind the front door: without a session the only screens that open are the sign-in, the
+   sign-up, the confirmation step inside that sign-up and the two password-reset screens. Every other address
+   is remembered, and the visitor comes back to it once they have signed in. */
+const OPEN_WITHOUT_SESSION = ['/login', '/register', '/verify', '/reset', '/reset/new'];
 
 export function RequireAuth({ children }: { children: React.ReactNode }) {
   const { s } = useStore();
-  const { pathname } = useLocation();
-  if (s.signedIn || !MEMBER_ONLY.includes(pathname)) return <>{children}</>;
-  return <Navigate to="/login" replace />;
+  const { pathname, search } = useLocation();
+  if (s.signedIn || OPEN_WITHOUT_SESSION.includes(pathname)) return <>{children}</>;
+  return <Navigate to="/login" replace state={{ from: pathname + search }} />;
 }

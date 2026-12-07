@@ -4,12 +4,35 @@ import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { useStore } from '../store';
+import { Icon } from '../ui/icons';
+import type { IconName } from '../ui/icons';
 
 /* 10 · 23 — الإشعارات. كل حاجة شغالة: الضغط على إشعار بيعلّمه مقروء، «علّم الكل مقروء» بيصفّر
    العداد، تاب التفضيلات بيعرض بطاقات التفضيل، وساعات الهدوء ووقت التذكير بيتغيّروا فعلاً. */
 
 /* Each notice opens the screen it is about: a comment or a mention lands in the community hub, the streak
    warning on the lesson path, the workshop on the community centre. */
+/* One mark per kind of notice: a comment, a follow, a mention, a reply, the streak warning and an announcement
+   each keep their own symbol and colour, so the column reads as a list of kinds instead of four loose shapes. */
+const LOOK: Record<string, { icon: IconName; tone: string }> = {
+  comment: { icon: 'comment', tone: 'border-gold/45 bg-gold/[0.08] text-goldBright' },
+  follow: { icon: 'user', tone: 'border-ok/45 bg-ok/10 text-ok' },
+  mention: { icon: 'quote', tone: 'border-gold/45 bg-gold/[0.08] text-goldBright' },
+  reply: { icon: 'reply', tone: 'border-gold/45 bg-gold/[0.08] text-goldBright' },
+  streak: { icon: 'flame', tone: 'border-danger/45 bg-danger/10 text-danger' },
+  system: { icon: 'bell', tone: 'border-line bg-surface2 text-ink2' },
+};
+
+/* Which kind each sample notice is: the kind picks the mark, and the id is the same in every language. */
+const KIND: Record<string, string> = {
+  n1: 'comment',
+  n2: 'follow',
+  n3: 'mention',
+  n4: 'reply',
+  n5: 'streak',
+  n6: 'system',
+};
+
 const DEST: Record<string, string> = {
   n1: '/community/hub',
   n2: '/communities',
@@ -148,11 +171,11 @@ export function Notifications() {
                   </span>
                   <span
                     className={
-                      'grid h-9 w-9 flex-none place-items-center rounded-full border text-[11px] font-bold ' +
-                      (item.unread ? 'border-gold/50 bg-surface3 text-goldBright' : 'border-line bg-surface2 text-ink2')
+                      'grid h-9 w-9 flex-none place-items-center rounded-full border ' +
+                      (LOOK[KIND[item.id]] ?? LOOK.system).tone
                     }
                   >
-                    {item.initials}
+                    <Icon name={(LOOK[KIND[item.id]] ?? LOOK.system).icon} size={16} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className={'block truncate text-[12px] font-bold ' + (item.unread ? 'text-goldBright' : 'text-ink')}>
@@ -162,7 +185,6 @@ export function Notifications() {
                     {item.sub ? <span className="block text-[10px] text-ink3">{item.sub}</span> : null}
                     <span className="mt-0.5 block text-[10px] text-ink3">{item.time}</span>
                   </span>
-                  <span className="mt-1 flex-none text-[11px] text-ink3" aria-hidden="true">↗</span>
                 </Link>
               ))}
             </section>
