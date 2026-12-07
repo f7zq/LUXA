@@ -37,26 +37,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Many residents are concerned about the rising cost of housing.",
-            "يشعر كثير من السكان بالقلق بشأن ارتفاع تكلفة السكن.",
-            "The manager was concerned that the team might miss the deadline.",
-            "كان المدير قلقًا من احتمال أن يفوّت الفريق الموعد النهائي."
-          ],
-          "ar": "Parents are ___ about their children's safety."
+          "en": "Many residents are concerned about the rising cost of housing.",
+          "ar": "يشعر كثير من السكان بالقلق بشأن ارتفاع تكلفة السكن."
         },
         {
-          "en": [
-            "concerned",
-            "constant",
-            "conscious"
-          ],
-          "ar": 0
+          "en": "The manager was concerned that the team might miss the deadline.",
+          "ar": "كان المدير قلقًا من احتمال أن يفوّت الفريق الموعد النهائي."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Concerned means worried about something or interested in its effects."
+        "prompt": "Parents are ___ about their children's safety.",
+        "options": [
+          "concerned",
+          "constant",
+          "conscious"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Concerned means worried about something or interested in its effects."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -79,26 +77,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The university will conduct research on air pollution.",
-            "ستُجري الجامعة بحثًا عن تلوث الهواء.",
-            "Employees are expected to maintain professional conduct.",
-            "يُتوقع من الموظفين الالتزام بسلوك مهني."
-          ],
-          "ar": "The team will ___ a survey next month."
+          "en": "The university will conduct research on air pollution.",
+          "ar": "ستُجري الجامعة بحثًا عن تلوث الهواء."
         },
         {
-          "en": [
-            "conduct",
-            "construct",
-            "convert"
-          ],
-          "ar": 0
+          "en": "Employees are expected to maintain professional conduct.",
+          "ar": "يُتوقع من الموظفين الالتزام بسلوك مهني."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Conduct a survey means organize and carry it out; conduct can also mean behavior."
+        "prompt": "The team will ___ a survey next month.",
+        "options": [
+          "conduct",
+          "construct",
+          "convert"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Conduct a survey means organize and carry it out; conduct can also mean behavior."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -121,26 +117,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Regular practice helped her build confidence.",
-            "ساعدها التدريب المنتظم على بناء ثقتها بنفسها.",
-            "I have confidence in the new team.",
-            "لديّ ثقة في الفريق الجديد."
-          ],
-          "ar": "Speaking practice can help you build ___."
+          "en": "Regular practice helped her build confidence.",
+          "ar": "ساعدها التدريب المنتظم على بناء ثقتها بنفسها."
         },
         {
-          "en": [
-            "confidence",
-            "conflict",
-            "consideration"
-          ],
-          "ar": 0
+          "en": "I have confidence in the new team.",
+          "ar": "لديّ ثقة في الفريق الجديد."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Confidence is a feeling of trust in your abilities or in someone or something."
+        "prompt": "Speaking practice can help you build ___.",
+        "options": [
+          "confidence",
+          "conflict",
+          "consideration"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Confidence is a feeling of trust in your abilities or in someone or something."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -163,26 +157,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The two departments are trying to resolve the conflict.",
-            "يحاول القسمان حلّ الخلاف.",
-            "His personal interests may conflict with his professional duties.",
-            "قد تتعارض مصالحه الشخصية مع واجباته المهنية."
-          ],
-          "ar": "A disagreement between groups can develop into a ___."
+          "en": "The two departments are trying to resolve the conflict.",
+          "ar": "يحاول القسمان حلّ الخلاف."
         },
         {
-          "en": [
-            "conflict",
-            "contract",
-            "contest"
-          ],
-          "ar": 0
+          "en": "His personal interests may conflict with his professional duties.",
+          "ar": "قد تتعارض مصالحه الشخصية مع واجباته المهنية."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Conflict is a serious disagreement; as a verb, it can mean be incompatible."
+        "prompt": "A disagreement between groups can develop into a ___.",
+        "options": [
+          "conflict",
+          "contract",
+          "contest"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Conflict is a serious disagreement; as a verb, it can mean be incompatible."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -205,26 +197,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The instructions were confusing, so I asked for help.",
-            "كانت التعليمات مربكة، لذلك طلبت المساعدة.",
-            "The map looks confusing at first, but it is easy to use.",
-            "تبدو الخريطة مربكة في البداية، لكنها سهلة الاستخدام."
-          ],
-          "ar": "The directions were so ___ that we got lost."
+          "en": "The instructions were confusing, so I asked for help.",
+          "ar": "كانت التعليمات مربكة، لذلك طلبت المساعدة."
         },
         {
-          "en": [
-            "confusing",
-            "conscious",
-            "consistent"
-          ],
-          "ar": 0
+          "en": "The map looks confusing at first, but it is easy to use.",
+          "ar": "تبدو الخريطة مربكة في البداية، لكنها سهلة الاستخدام."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Confusing describes something that makes it difficult to understand."
+        "prompt": "The directions were so ___ that we got lost.",
+        "options": [
+          "confusing",
+          "conscious",
+          "consistent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Confusing describes something that makes it difficult to understand."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -247,26 +237,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Congress debated the proposed education bill.",
-            "ناقش الكونجرس مشروع قانون التعليم المقترح.",
-            "Scientists from many countries attended the annual congress.",
-            "حضر المؤتمر السنوي علماء من دول كثيرة."
-          ],
-          "ar": "The elected lawmaking body of the United States is called ___."
+          "en": "Congress debated the proposed education bill.",
+          "ar": "ناقش الكونجرس مشروع قانون التعليم المقترح."
         },
         {
-          "en": [
-            "Congress",
-            "construction",
-            "committee"
-          ],
-          "ar": 0
+          "en": "Scientists from many countries attended the annual congress.",
+          "ar": "حضر المؤتمر السنوي علماء من دول كثيرة."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "In the United States, Congress is the national legislature; the word can also mean a large formal meeting."
+        "prompt": "The elected lawmaking body of the United States is called ___.",
+        "options": [
+          "Congress",
+          "construction",
+          "committee"
+        ],
+        "correct_index": 0,
+        "explanation_en": "In the United States, Congress is the national legislature; the word can also mean a large formal meeting."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -289,26 +277,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "He was conscious of the risks before signing the agreement.",
-            "كان مدركًا للمخاطر قبل توقيع الاتفاق.",
-            "The patient remained conscious throughout the examination.",
-            "ظل المريض واعيًا طوال الفحص."
-          ],
-          "ar": "She is very ___ of how her words affect others."
+          "en": "He was conscious of the risks before signing the agreement.",
+          "ar": "كان مدركًا للمخاطر قبل توقيع الاتفاق."
         },
         {
-          "en": [
-            "conscious",
-            "confusing",
-            "constant"
-          ],
-          "ar": 0
+          "en": "The patient remained conscious throughout the examination.",
+          "ar": "ظل المريض واعيًا طوال الفحص."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Conscious means awake and aware, or noticing a particular fact."
+        "prompt": "She is very ___ of how her words affect others.",
+        "options": [
+          "conscious",
+          "confusing",
+          "constant"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Conscious means awake and aware, or noticing a particular fact."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -331,26 +317,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The company chose a conservative approach to spending.",
-            "اختارت الشركة نهجًا حذرًا في الإنفاق.",
-            "Some conservatives oppose rapid changes to traditional institutions.",
-            "يعارض بعض المحافظين التغييرات السريعة في المؤسسات التقليدية."
-          ],
-          "ar": "They used a ___ estimate to avoid promising too much."
+          "en": "The company chose a conservative approach to spending.",
+          "ar": "اختارت الشركة نهجًا حذرًا في الإنفاق."
         },
         {
-          "en": [
-            "conservative",
-            "contemporary",
-            "consistent"
-          ],
-          "ar": 0
+          "en": "Some conservatives oppose rapid changes to traditional institutions.",
+          "ar": "يعارض بعض المحافظين التغييرات السريعة في المؤسسات التقليدية."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Conservative can describe cautious choices or traditional political and social views."
+        "prompt": "They used a ___ estimate to avoid promising too much.",
+        "options": [
+          "conservative",
+          "contemporary",
+          "consistent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Conservative can describe cautious choices or traditional political and social views."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -373,26 +357,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "After careful consideration, she accepted the offer.",
-            "بعد تفكير متأنٍ، قبلت العرض.",
-            "The plan was changed out of consideration for local residents.",
-            "عُدّلت الخطة مراعاةً للسكان المحليين."
-          ],
-          "ar": "We need to take all the costs into ___."
+          "en": "After careful consideration, she accepted the offer.",
+          "ar": "بعد تفكير متأنٍ، قبلت العرض."
         },
         {
-          "en": [
-            "consideration",
-            "confidence",
-            "construction"
-          ],
-          "ar": 0
+          "en": "The plan was changed out of consideration for local residents.",
+          "ar": "عُدّلت الخطة مراعاةً للسكان المحليين."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Consideration means careful thought, or thoughtful attention to other people's needs."
+        "prompt": "We need to take all the costs into ___.",
+        "options": [
+          "consideration",
+          "confidence",
+          "construction"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Consideration means careful thought, or thoughtful attention to other people's needs."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -415,26 +397,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The new method has produced consistent results.",
-            "حققت الطريقة الجديدة نتائج ثابتة.",
-            "Her explanation is consistent with the available evidence.",
-            "يتفق تفسيرها مع الأدلة المتاحة."
-          ],
-          "ar": "Your actions should be ___ with your stated goals."
+          "en": "The new method has produced consistent results.",
+          "ar": "حققت الطريقة الجديدة نتائج ثابتة."
         },
         {
-          "en": [
-            "consistent",
-            "constant",
-            "confusing"
-          ],
-          "ar": 0
+          "en": "Her explanation is consistent with the available evidence.",
+          "ar": "يتفق تفسيرها مع الأدلة المتاحة."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Consistent means steady over time or in agreement with something else."
+        "prompt": "Your actions should be ___ with your stated goals.",
+        "options": [
+          "consistent",
+          "constant",
+          "confusing"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Consistent means steady over time or in agreement with something else."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -457,26 +437,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The machine makes a constant noise during operation.",
-            "تصدر الآلة ضوضاء مستمرة أثناء التشغيل.",
-            "The team worked under constant pressure to meet the deadline.",
-            "عمل الفريق تحت ضغط مستمر للوفاء بالموعد النهائي."
-          ],
-          "ar": "The laboratory must maintain a ___ temperature."
+          "en": "The machine makes a constant noise during operation.",
+          "ar": "تصدر الآلة ضوضاء مستمرة أثناء التشغيل."
         },
         {
-          "en": [
-            "constant",
-            "constantly",
-            "consistent"
-          ],
-          "ar": 0
+          "en": "The team worked under constant pressure to meet the deadline.",
+          "ar": "عمل الفريق تحت ضغط مستمر للوفاء بالموعد النهائي."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Constant describes something that continues without stopping or remains unchanged."
+        "prompt": "The laboratory must maintain a ___ temperature.",
+        "options": [
+          "constant",
+          "constantly",
+          "consistent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Constant describes something that continues without stopping or remains unchanged."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -499,26 +477,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Technology is constantly changing.",
-            "تتغير التكنولوجيا باستمرار.",
-            "The nurse constantly monitored the patient's condition.",
-            "راقبت الممرضة حالة المريض باستمرار."
-          ],
-          "ar": "The weather seems to be ___ changing this week."
+          "en": "Technology is constantly changing.",
+          "ar": "تتغير التكنولوجيا باستمرار."
         },
         {
-          "en": [
-            "constantly",
-            "constant",
-            "closely"
-          ],
-          "ar": 0
+          "en": "The nurse constantly monitored the patient's condition.",
+          "ar": "راقبت الممرضة حالة المريض باستمرار."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Constantly is an adverb meaning all the time or very frequently."
+        "prompt": "The weather seems to be ___ changing this week.",
+        "options": [
+          "constantly",
+          "constant",
+          "closely"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Constantly is an adverb meaning all the time or very frequently."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -541,26 +517,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Workers will construct a new bridge across the river.",
-            "سيبني العمال جسرًا جديدًا فوق النهر.",
-            "Students were asked to construct an argument using clear evidence.",
-            "طُلب من الطلاب بناء حجة باستخدام أدلة واضحة."
-          ],
-          "ar": "Engineers plan to ___ a tunnel beneath the road."
+          "en": "Workers will construct a new bridge across the river.",
+          "ar": "سيبني العمال جسرًا جديدًا فوق النهر."
         },
         {
-          "en": [
-            "construct",
-            "conduct",
-            "contract"
-          ],
-          "ar": 0
+          "en": "Students were asked to construct an argument using clear evidence.",
+          "ar": "طُلب من الطلاب بناء حجة باستخدام أدلة واضحة."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Construct means build physically or create something organized, such as an argument."
+        "prompt": "Engineers plan to ___ a tunnel beneath the road.",
+        "options": [
+          "construct",
+          "conduct",
+          "contract"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Construct means build physically or create something organized, such as an argument."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -583,26 +557,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The road is closed because of construction work.",
-            "الطريق مغلق بسبب أعمال البناء.",
-            "The new hospital is still under construction.",
-            "لا يزال المستشفى الجديد قيد الإنشاء."
-          ],
-          "ar": "Please keep away from the ___ site."
+          "en": "The road is closed because of construction work.",
+          "ar": "الطريق مغلق بسبب أعمال البناء."
         },
         {
-          "en": [
-            "construction",
-            "contribution",
-            "combination"
-          ],
-          "ar": 0
+          "en": "The new hospital is still under construction.",
+          "ar": "لا يزال المستشفى الجديد قيد الإنشاء."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Construction is the process or industry of building structures."
+        "prompt": "Please keep away from the ___ site.",
+        "options": [
+          "construction",
+          "contribution",
+          "combination"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Construction is the process or industry of building structures."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -625,26 +597,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "The museum displays contemporary art from across the world.",
-            "يعرض المتحف فنًا معاصرًا من أنحاء العالم.",
-            "The book examines contemporary social issues.",
-            "يتناول الكتاب قضايا اجتماعية معاصرة."
-          ],
-          "ar": "The gallery specializes in ___ art."
+          "en": "The museum displays contemporary art from across the world.",
+          "ar": "يعرض المتحف فنًا معاصرًا من أنحاء العالم."
         },
         {
-          "en": [
-            "contemporary",
-            "classic",
-            "conservative"
-          ],
-          "ar": 0
+          "en": "The book examines contemporary social issues.",
+          "ar": "يتناول الكتاب قضايا اجتماعية معاصرة."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Contemporary usually means modern or belonging to the present period."
+        "prompt": "The gallery specializes in ___ art.",
+        "options": [
+          "contemporary",
+          "classic",
+          "conservative"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Contemporary usually means modern or belonging to the present period."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -667,26 +637,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "She entered a writing contest at her university.",
-            "شاركت في مسابقة للكتابة في جامعتها.",
-            "The company plans to contest the court's decision.",
-            "تخطط الشركة للطعن في قرار المحكمة."
-          ],
-          "ar": "He hopes to ___ the result because he believes it was unfair."
+          "en": "She entered a writing contest at her university.",
+          "ar": "شاركت في مسابقة للكتابة في جامعتها."
         },
         {
-          "en": [
-            "contest",
-            "contract",
-            "contribute"
-          ],
-          "ar": 0
+          "en": "The company plans to contest the court's decision.",
+          "ar": "تخطط الشركة للطعن في قرار المحكمة."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Contest can be a competition as a noun or mean formally challenge something as a verb."
+        "prompt": "He hopes to ___ the result because he believes it was unfair.",
+        "options": [
+          "contest",
+          "contract",
+          "contribute"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Contest can be a competition as a noun or mean formally challenge something as a verb."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -709,26 +677,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Both parties must sign the contract before work begins.",
-            "يجب على الطرفين توقيع العقد قبل بدء العمل.",
-            "People can contract certain infections through contaminated water.",
-            "قد يُصاب الناس ببعض أنواع العدوى عبر المياه الملوثة."
-          ],
-          "ar": "Read every condition before you sign a ___."
+          "en": "Both parties must sign the contract before work begins.",
+          "ar": "يجب على الطرفين توقيع العقد قبل بدء العمل."
         },
         {
-          "en": [
-            "contract",
-            "contest",
-            "conflict"
-          ],
-          "ar": 0
+          "en": "People can contract certain infections through contaminated water.",
+          "ar": "قد يُصاب الناس ببعض أنواع العدوى عبر المياه الملوثة."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Contract is a legal agreement as a noun; as a verb it has several meanings, including become smaller or catch an illness."
+        "prompt": "Read every condition before you sign a ___.",
+        "options": [
+          "contract",
+          "contest",
+          "conflict"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Contract is a legal agreement as a noun; as a verb it has several meanings, including become smaller or catch an illness."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -751,26 +717,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Everyone can contribute ideas during the planning meeting.",
-            "يمكن للجميع تقديم أفكار خلال اجتماع التخطيط.",
-            "Lack of sleep can contribute to poor concentration.",
-            "قد يسهم قلة النوم في ضعف التركيز."
-          ],
-          "ar": "Volunteers ___ their time to help the community."
+          "en": "Everyone can contribute ideas during the planning meeting.",
+          "ar": "يمكن للجميع تقديم أفكار خلال اجتماع التخطيط."
         },
         {
-          "en": [
-            "contribute",
-            "convert",
-            "conduct"
-          ],
-          "ar": 0
+          "en": "Lack of sleep can contribute to poor concentration.",
+          "ar": "قد يسهم قلة النوم في ضعف التركيز."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Contribute means give something to a shared effort or help cause a result."
+        "prompt": "Volunteers ___ their time to help the community.",
+        "options": [
+          "contribute",
+          "convert",
+          "conduct"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Contribute means give something to a shared effort or help cause a result."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -793,26 +757,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "Her research made an important contribution to medicine.",
-            "قدّم بحثها مساهمة مهمة في الطب.",
-            "We appreciate your contribution to the team.",
-            "نقدّر مساهمتك في الفريق."
-          ],
-          "ar": "The scientist received an award for her ___ to medical research."
+          "en": "Her research made an important contribution to medicine.",
+          "ar": "قدّم بحثها مساهمة مهمة في الطب."
         },
         {
-          "en": [
-            "contribution",
-            "consideration",
-            "construction"
-          ],
-          "ar": 0
+          "en": "We appreciate your contribution to the team.",
+          "ar": "نقدّر مساهمتك في الفريق."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "A contribution is something given or done to help a person, group, or field."
+        "prompt": "The scientist received an award for her ___ to medical research.",
+        "options": [
+          "contribution",
+          "consideration",
+          "construction"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A contribution is something given or done to help a person, group, or field."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
@@ -835,26 +797,24 @@
       ],
       "examples": [
         {
-          "en": [
-            "You can convert the document into a PDF file.",
-            "يمكنك تحويل المستند إلى ملف PDF.",
-            "The old factory was converted into a public library.",
-            "حُوّل المصنع القديم إلى مكتبة عامة."
-          ],
-          "ar": "This software can ___ audio files into different formats."
+          "en": "You can convert the document into a PDF file.",
+          "ar": "يمكنك تحويل المستند إلى ملف PDF."
         },
         {
-          "en": [
-            "convert",
-            "construct",
-            "conduct"
-          ],
-          "ar": 0
+          "en": "The old factory was converted into a public library.",
+          "ar": "حُوّل المصنع القديم إلى مكتبة عامة."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "Convert means change something into a different form, system, or use."
+        "prompt": "This software can ___ audio files into different formats.",
+        "options": [
+          "convert",
+          "construct",
+          "conduct"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Convert means change something into a different form, system, or use."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
