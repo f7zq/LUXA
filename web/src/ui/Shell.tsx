@@ -423,7 +423,7 @@ export function Shell({
         }
       >
         {bare ? null : <SideNav path={p} flush={panes} />}
-        <main className={'px-page pb-[84px] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
+        <main className={'px-page pb-[calc(96px+env(safe-area-inset-bottom))] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
           {head ? (
             <div className="flex items-center gap-3 pb-1">
               {showBack ? (
