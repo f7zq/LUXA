@@ -350,9 +350,8 @@ export function CommentThread({
       <li
         key={row.id}
         className={
-          'rounded-[8px] border bg-surface2 px-2.5 py-1.5 ' +
-          (nested ? 'ms-3 border-s-2 border-s-gold/45 border-y-0 border-e-0 ' : '') +
-          (isPinned ? 'border-gold/45' : nested ? '' : 'border-line')
+          'rounded-[8px] border px-2.5 py-1.5 ' +
+          (nested ? 'border-line bg-surface3 ' : 'bg-surface2 ' + (isPinned ? 'border-gold/45' : 'border-line'))
         }
       >
         <div className="flex items-center justify-between gap-2">
@@ -400,12 +399,21 @@ export function CommentThread({
 
   return (
     <ul className={'m-0 flex list-none flex-col gap-1.5 ' + className}>
-      {roots.map((row) => (
-        <Fragment key={row.id}>
-          {draw(row, false)}
-          {(children.get(row.id) ?? []).map((child) => draw(child, true))}
-        </Fragment>
-      ))}
+      {roots.map((row) => {
+        const answers = children.get(row.id) ?? [];
+        return (
+          <Fragment key={row.id}>
+            {draw(row, false)}
+            {answers.length > 0 ? (
+              /* the answers sit behind one gold rail, indented 24px from the comment they answer, on a slightly
+                 darker card so a reply never reads as another top-level comment */
+              <ul className="m-0 ms-6 flex list-none flex-col gap-1.5 border-s-2 border-s-gold/60 ps-2.5">
+                {answers.map((child) => draw(child, true))}
+              </ul>
+            ) : null}
+          </Fragment>
+        );
+      })}
     </ul>
   );
 }

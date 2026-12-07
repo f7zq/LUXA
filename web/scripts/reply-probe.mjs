@@ -28,12 +28,15 @@ for (const [w,vh] of [[1280,900],[390,844]]) {
   }
   const info = await p.evaluate(()=>{
     const dlg=document.querySelector('[role="dialog"]');
+    const rail=dlg?dlg.querySelector('ul ul')||dlg.querySelector('li ul'):null;
     const lis=[...(dlg?dlg.querySelectorAll('li'):[])];
-    const nested=lis.filter(li=>li.className.includes('ms-3'));
-    const n=nested[0];
-    return {opened:!!dlg, rows:lis.length, nested:nested.length,
-      border: n? getComputedStyle(n).borderInlineStartColor+' / '+getComputedStyle(n).borderInlineStartWidth : null,
-      label: n? n.innerText.split('\n').slice(0,3).join(' | ') : null,
+    const nestedLi=rail?rail.querySelector('li'):null;
+    const cs=rail?getComputedStyle(rail):null;
+    return {opened:!!dlg, rows:lis.length, rail:!!rail,
+      railBorder: cs? cs.borderInlineStartColor+' / '+cs.borderInlineStartWidth : null,
+      railIndent: rail? Math.round(rail.getBoundingClientRect().left - rail.parentElement.getBoundingClientRect().left) : null,
+      nestedBg: nestedLi? getComputedStyle(nestedLi).backgroundColor : null,
+      nestedLabel: nestedLi? nestedLi.innerText.split('\n').slice(0,2).join(' | ') : null,
       overflowX:document.documentElement.scrollWidth-innerWidth};
   });
   console.log(w+' '+JSON.stringify(info));
