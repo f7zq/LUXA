@@ -166,3 +166,12 @@
 - [تقرير تسليم محرك سلامة التقدم](LUXA-LEARNING-PROGRESS-INTEGRITY-REPORT.md)
 - [سياسة سلامة أحداث التعلم](../../content/learning_progress_integrity_policy.json)
 - [التنفيذ المرجعي واختباراته](../../content/tools/learning-progress-integrity.mjs)
+
+## 3.5 محرك الاختبارات والتقييم التنفيذي
+
+- [مواصفة التنفيذ المرجعي لمحرك التقييم](LUXA-ASSESSMENT-ENGINE-IMPLEMENTATION-SPEC.md)
+- [تقرير تنفيذ محرك التقييم](LUXA-ASSESSMENT-ENGINE-IMPLEMENTATION-REPORT.md)
+- [خوارزمية اختيار الأسئلة والتقييم والتجميع](../../content/tools/assessment-engine.mjs)
+- [اختبارات محرك التقييم](../../content/tools/assessment-engine.test.mjs)
+- [سياسة اختيار عناصر التقييم](../../content/assessment_selection_policy.json)
+- [الحالات المرجعية للتقييم](../../content/assessment_engine_test_vectors.json)

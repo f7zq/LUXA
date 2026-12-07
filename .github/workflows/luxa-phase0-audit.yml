@@ -191,3 +191,21 @@ jobs:
 
       - name: Run learning progress integrity tests
         run: node --test content/tools/learning-progress-integrity.test.mjs
+
+  assessment-engine:
+    name: Assessment engine tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run assessment engine tests
+        run: node --test content/tools/assessment-engine.test.mjs
