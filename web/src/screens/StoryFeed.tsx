@@ -43,8 +43,8 @@ const SAMPLE_FEEDBACK: Record<string, { good: SampleNote[]; fix: SampleNote[] }>
       { id: 'f2', member: 'karim', author: { ar: 'كريم فؤاد', en: 'Karim Fouad' }, initials: { ar: 'ك', en: 'KF' }, text: { ar: 'حلو إنك كتبت تفاصيل: السوق وعدد التفاح.', en: 'Nice that you added details: the market and the number of apples.' }, at: '' },
     ],
     fix: [
-      { id: 'f3', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'بعد have بنستخدم التصريف التالت: gone مش went.', en: 'After "have" we use the third form: gone, not went.' }, at: '' },
-      { id: 'f4', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'buyed مش كلمة: الماضي من buy هو bought.', en: '"buyed" is not a word: the past of buy is bought.' }, at: '' },
+      { id: 'f3', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'بعد have نستخدم التصريف الثالث: gone لا went.', en: 'After "have" we use the third form: gone, not went.' }, at: '' },
+      { id: 'f4', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'buyed ليست كلمة؛ ماضي buy هو bought.', en: '"buyed" is not a word: the past of buy is bought.' }, at: '' },
     ],
   },
   'story-2': {

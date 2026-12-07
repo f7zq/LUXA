@@ -25,8 +25,8 @@ const RESULTS: Row[] = [
   { kind: 'word', term: 'context', gloss: 'السياق', en: { term: 'context', gloss: 'the context' }, sub: 'r1', kw: 'context سياق context', to: '/dictionary' },
   { kind: 'word', term: 'content', gloss: 'المحتوى', en: { term: 'content', gloss: 'the content' }, sub: 'r2', kw: 'content محتوى context', to: '/dictionary' },
   { kind: 'lesson', term: 'كلمات في السياق', gloss: '', en: { term: 'Words in context', gloss: '' }, sub: 'r3', kw: 'context سياق كلمات lesson', to: '/lesson/new-word' },
-  { kind: 'library', term: 'إزاي نتعلم من السياق مش من الحفظ', gloss: '', en: { term: 'Learning from context, not memorising', gloss: '' }, sub: 'r4', kw: 'context سياق تعلم article', to: '/library/story' },
-  { kind: 'lesson', term: 'المفردات اللي بتتشابه', gloss: '', en: { term: 'Words that look alike', gloss: '' }, sub: 'r5', kw: 'context مفردات lesson', to: '/practice' },
+  { kind: 'library', term: 'كيف نتعلّم من السياق لا من الحفظ', gloss: '', en: { term: 'Learning from context, not memorising', gloss: '' }, sub: 'r4', kw: 'context سياق تعلم article', to: '/library/story' },
+  { kind: 'lesson', term: 'المفردات المتشابهة', gloss: '', en: { term: 'Words that look alike', gloss: '' }, sub: 'r5', kw: 'context مفردات lesson', to: '/practice' },
 ];
 
 const KINDS: Kind[] = ['word', 'lesson', 'library'];
