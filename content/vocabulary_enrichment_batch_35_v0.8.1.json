@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Batch 35: bilingual collocations, additional example, and retrieval question for the next 20 canonical vocabulary entries after Batch 34.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "death",
+      "word": "death",
+      "level": "A2",
+      "source_definition": "The end of the life of a person, animal, or plant.",
+      "source_ar": "الموت",
+      "collocations": [
+        {
+          "en": "natural death",
+          "ar": "وفاة طبيعية"
+        },
+        {
+          "en": "cause of death",
+          "ar": "سبب الوفاة"
+        }
+      ],
+      "additional_example": {
+        "en": "The family spoke quietly about the death of their grandfather.",
+        "ar": "تحدثت العائلة بهدوء عن وفاة جدهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Death is the end of a living thing's life.",
+        "answer": "نهاية حياة كائن حي",
+        "options": [
+          "نهاية حياة كائن حي",
+          "a new beginning",
+          "a long journey",
+          "a type of celebration"
+        ],
+        "explanation_en": "The end of the life of a person, animal, or plant."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "debate",
+      "word": "debate",
+      "level": "B2",
+      "source_definition": "A formal discussion where people express different opinions on a topic; to discuss or think carefully about different sides of an issue.",
+      "source_ar": "مناظرة",
+      "collocations": [
+        {
+          "en": "political debate",
+          "ar": "مناظرة سياسية"
+        },
+        {
+          "en": "hold a debate",
+          "ar": "يعقد مناظرة"
+        }
+      ],
+      "additional_example": {
+        "en": "The students had a debate about school uniforms.",
+        "ar": "أجرى الطلاب مناظرة حول الزي المدرسي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A debate is a discussion in which different opinions are presented.",
+        "answer": "نقاش تُعرض فيه آراء مختلفة",
+        "options": [
+          "نقاش تُعرض فيه آراء مختلفة",
+          "a private letter",
+          "a cooking lesson",
+          "a quiet place"
+        ],
+        "explanation_en": "A formal discussion where people express different opinions on a topic; to discuss or think carefully about different sides of an issue."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "debt",
+      "word": "debt",
+      "level": "B2",
+      "source_definition": "An amount of money that you owe to a person, bank, or company.",
+      "source_ar": "دين",
+      "collocations": [
+        {
+          "en": "pay off a debt",
+          "ar": "يسدد دينًا"
+        },
+        {
+          "en": "credit card debt",
+          "ar": "ديون بطاقة الائتمان"
+        }
+      ],
+      "additional_example": {
+        "en": "He is saving money to pay off his debt.",
+        "ar": "يدخر المال ليسدد دينه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Debt is money that a person or organization owes.",
+        "answer": "مال يدين به شخص أو مؤسسة",
+        "options": [
+          "مال يدين به شخص أو مؤسسة",
+          "money you owe",
+          "a free gift",
+          "a monthly holiday"
+        ],
+        "explanation_en": "An amount of money that you owe to a person, bank, or company."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decade",
+      "word": "decade",
+      "level": "B1",
+      "source_definition": "A period of ten years.",
+      "source_ar": "عقد",
+      "collocations": [
+        {
+          "en": "last decade",
+          "ar": "العقد الماضي"
+        },
+        {
+          "en": "over a decade",
+          "ar": "على مدى أكثر من عقد"
+        }
+      ],
+      "additional_example": {
+        "en": "Technology changed quickly over the last decade.",
+        "ar": "تغيرت التكنولوجيا بسرعة خلال العقد الماضي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A decade is a period of ten years.",
+        "answer": "فترة مدتها عشر سنوات",
+        "options": [
+          "فترة مدتها عشر سنوات",
+          "ten years",
+          "ten days",
+          "one hundred years"
+        ],
+        "explanation_en": "A period of ten years."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "december",
+      "word": "December",
+      "level": "A1",
+      "source_definition": "The twelfth and last month of the year, between November and January.",
+      "source_ar": "شهر ديسمبر",
+      "collocations": [
+        {
+          "en": "in December",
+          "ar": "في ديسمبر"
+        },
+        {
+          "en": "December holidays",
+          "ar": "عطلات ديسمبر"
+        }
+      ],
+      "additional_example": {
+        "en": "Our school year ends in December.",
+        "ar": "تنتهي سنتنا الدراسية في ديسمبر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "December is the twelfth month of the year.",
+        "answer": "الشهر الثاني عشر من السنة",
+        "options": [
+          "الشهر الثاني عشر من السنة",
+          "the twelfth month",
+          "the first month",
+          "a season"
+        ],
+        "explanation_en": "The twelfth and last month of the year, between November and January."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decent",
+      "word": "decent",
+      "level": "B2",
+      "source_definition": "Good enough and acceptable in quality, or honest, polite, and fair in behavior.",
+      "source_ar": "لائق",
+      "collocations": [
+        {
+          "en": "decent job",
+          "ar": "وظيفة لائقة"
+        },
+        {
+          "en": "decent meal",
+          "ar": "وجبة جيدة"
+        }
+      ],
+      "additional_example": {
+        "en": "They found a decent place to stay for the night.",
+        "ar": "وجدوا مكانًا لائقًا للإقامة طوال الليل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Decent means acceptable or good enough, and can describe honest behavior.",
+        "answer": "مقبول أو جيد بما يكفي، وقد يصف السلوك النزيه",
+        "options": [
+          "مقبول أو جيد بما يكفي، وقد يصف السلوك النزيه",
+          "acceptable or good enough",
+          "very dangerous",
+          "completely empty"
+        ],
+        "explanation_en": "Good enough and acceptable in quality, or honest, polite, and fair in behavior."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decide",
+      "word": "decide",
+      "level": "A1",
+      "source_definition": "To choose something after thinking about the options.",
+      "source_ar": "يقرر",
+      "collocations": [
+        {
+          "en": "decide to leave",
+          "ar": "يقرر المغادرة"
+        },
+        {
+          "en": "decide what to do",
+          "ar": "يقرر ما الذي سيفعله"
+        }
+      ],
+      "additional_example": {
+        "en": "We need to decide where to meet after work.",
+        "ar": "نحتاج أن نقرر أين نلتقي بعد العمل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To decide is to make a choice after thinking.",
+        "answer": "يتخذ اختيارًا بعد التفكير",
+        "options": [
+          "يتخذ اختيارًا بعد التفكير",
+          "choose after thinking",
+          "forget a name",
+          "ask for directions"
+        ],
+        "explanation_en": "To choose something after thinking about the options."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decision",
+      "word": "decision",
+      "level": "A2",
+      "source_definition": "A choice or judgment that you make after thinking carefully.",
+      "source_ar": "قرار",
+      "collocations": [
+        {
+          "en": "make a decision",
+          "ar": "يتخذ قرارًا"
+        },
+        {
+          "en": "final decision",
+          "ar": "قرار نهائي"
+        }
+      ],
+      "additional_example": {
+        "en": "It was a difficult decision, but she felt sure about it.",
+        "ar": "كان قرارًا صعبًا، لكنها شعرت بالاطمئنان إليه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A decision is a choice made after considering something.",
+        "answer": "اختيار يتم بعد التفكير في الأمر",
+        "options": [
+          "اختيار يتم بعد التفكير في الأمر",
+          "a choice made after thinking",
+          "a type of machine",
+          "a place to meet"
+        ],
+        "explanation_en": "A choice or judgment that you make after thinking carefully."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "declare",
+      "word": "declare",
+      "level": "B2",
+      "source_definition": "To announce something clearly and officially, especially in public or to officials.",
+      "source_ar": "يعلن رسميا",
+      "collocations": [
+        {
+          "en": "declare a result",
+          "ar": "يعلن نتيجة"
+        },
+        {
+          "en": "declare officially",
+          "ar": "يعلن رسميًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The company will declare the winner tomorrow.",
+        "ar": "ستعلن الشركة الفائز غدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To declare is to announce something clearly or officially.",
+        "answer": "يعلن شيئًا بوضوح أو بصورة رسمية",
+        "options": [
+          "يعلن شيئًا بوضوح أو بصورة رسمية",
+          "announce clearly or officially",
+          "hide a message",
+          "change a color"
+        ],
+        "explanation_en": "To announce something clearly and officially, especially in public or to officials."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decline",
+      "word": "decline",
+      "level": "B2",
+      "source_definition": "To politely say no to an offer, or to become smaller, weaker, or fewer; a gradual decrease or drop.",
+      "source_ar": "يرفض بأدب",
+      "collocations": [
+        {
+          "en": "decline an offer",
+          "ar": "يرفض عرضًا"
+        },
+        {
+          "en": "a sharp decline",
+          "ar": "انخفاض حاد"
+        }
+      ],
+      "additional_example": {
+        "en": "She had to decline the invitation because she was busy.",
+        "ar": "اضطرت إلى رفض الدعوة لأنها كانت مشغولة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Decline can mean to refuse politely or to become less.",
+        "answer": "يرفض بأدب أو يصبح أقل",
+        "options": [
+          "يرفض بأدب أو يصبح أقل",
+          "refuse or become less",
+          "grow quickly",
+          "arrive early"
+        ],
+        "explanation_en": "To politely say no to an offer, or to become smaller, weaker, or fewer; a gradual decrease or drop."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decorate",
+      "word": "decorate",
+      "level": "B2",
+      "source_definition": "To add things to a room or object to make it look more attractive, or to paint and fix up a room.",
+      "source_ar": "يزين",
+      "collocations": [
+        {
+          "en": "decorate a room",
+          "ar": "يزين غرفة"
+        },
+        {
+          "en": "decorate a cake",
+          "ar": "يزين كعكة"
+        }
+      ],
+      "additional_example": {
+        "en": "They used paper flowers to decorate the classroom.",
+        "ar": "استخدموا زهورًا ورقية لتزيين الفصل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To decorate is to add things that make a place or object look attractive.",
+        "answer": "يضيف أشياء تجعل المكان أو الشيء أجمل",
+        "options": [
+          "يضيف أشياء تجعل المكان أو الشيء أجمل",
+          "make something look attractive",
+          "break something apart",
+          "measure a distance"
+        ],
+        "explanation_en": "To add things to a room or object to make it look more attractive, or to paint and fix up a room."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decoration",
+      "word": "decoration",
+      "level": "B2",
+      "source_definition": "Something pretty put on a place or object to make it look better, or the act of decorating.",
+      "source_ar": "زينة",
+      "collocations": [
+        {
+          "en": "Christmas decorations",
+          "ar": "زينة عيد الميلاد"
+        },
+        {
+          "en": "wall decoration",
+          "ar": "زينة حائط"
+        }
+      ],
+      "additional_example": {
+        "en": "The children made a decoration for the front door.",
+        "ar": "صنع الأطفال زينة للباب الأمامي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A decoration is something added to make a place or object look nicer.",
+        "answer": "شيء يضاف لجعل المكان أو الشيء أجمل",
+        "options": [
+          "شيء يضاف لجعل المكان أو الشيء أجمل",
+          "something added to make a place nicer",
+          "a written warning",
+          "a type of payment"
+        ],
+        "explanation_en": "Something pretty put on a place or object to make it look better, or the act of decorating."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "decrease",
+      "word": "decrease",
+      "level": "B2",
+      "source_definition": "To become smaller in number, size, or amount, or make something smaller; a reduction in size or amount.",
+      "source_ar": "ينخفض",
+      "collocations": [
+        {
+          "en": "decrease in price",
+          "ar": "انخفاض في السعر"
+        },
+        {
+          "en": "decrease the amount",
+          "ar": "يقلل الكمية"
+        }
+      ],
+      "additional_example": {
+        "en": "The shop will decrease the price next week.",
+        "ar": "سيخفض المتجر السعر الأسبوع المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To decrease is to become or make smaller in amount, size, or number.",
+        "answer": "يصبح أقل أو يجعل الكمية أو الحجم أو العدد أقل",
+        "options": [
+          "يصبح أقل أو يجعل الكمية أو الحجم أو العدد أقل",
+          "become or make smaller",
+          "become more expensive",
+          "stay exactly the same"
+        ],
+        "explanation_en": "To become smaller in number, size, or amount, or make something smaller; a reduction in size or amount."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "deep",
+      "word": "deep",
+      "level": "A2 (adj.), B1 (adv.)",
+      "source_definition": "Going far down from the top or surface, very strong or serious; far down or far inside.",
+      "source_ar": "عميق",
+      "collocations": [
+        {
+          "en": "deep water",
+          "ar": "ماء عميق"
+        },
+        {
+          "en": "deep sleep",
+          "ar": "نوم عميق"
+        }
+      ],
+      "additional_example": {
+        "en": "The lake is too deep for young children to swim in.",
+        "ar": "البحيرة عميقة جدًا لسباحة الأطفال الصغار فيها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Deep describes something far below a surface or something very strong.",
+        "answer": "يصف شيئًا بعيدًا تحت السطح أو شيئًا قويًا جدًا",
+        "options": [
+          "يصف شيئًا بعيدًا تحت السطح أو شيئًا قويًا جدًا",
+          "far below a surface",
+          "very close to the top",
+          "without any color"
+        ],
+        "explanation_en": "Going far down from the top or surface, very strong or serious; far down or far inside."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "deeply",
+      "word": "deeply",
+      "level": "B2",
+      "source_definition": "Very much; in a strong and serious emotional way.",
+      "source_ar": "بعمق",
+      "collocations": [
+        {
+          "en": "deeply worried",
+          "ar": "قلق جدًا"
+        },
+        {
+          "en": "deeply affected",
+          "ar": "متأثر بشدة"
+        }
+      ],
+      "additional_example": {
+        "en": "I was deeply grateful for their help.",
+        "ar": "كنت ممتنًا جدًا لمساعدتهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Deeply means very much or in a strong emotional way.",
+        "answer": "بشدة أو بدرجة كبيرة، خاصة عاطفيًا",
+        "options": [
+          "بشدة أو بدرجة كبيرة، خاصة عاطفيًا",
+          "very much",
+          "for a short time",
+          "in a careless way"
+        ],
+        "explanation_en": "Very much; in a strong and serious emotional way."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "defeat",
+      "word": "defeat",
+      "level": "B2",
+      "source_definition": "To win against someone in a game, war, or election; the fact of losing or being beaten.",
+      "source_ar": "يهزم",
+      "collocations": [
+        {
+          "en": "suffer defeat",
+          "ar": "يتعرض للهزيمة"
+        },
+        {
+          "en": "defeat an opponent",
+          "ar": "يهزم منافسًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Our team worked hard but could not defeat its opponent.",
+        "ar": "عمل فريقنا بجد لكنه لم يستطع هزيمة منافسه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To defeat someone is to win against them.",
+        "answer": "يفوز على شخص أو يهزمه",
+        "options": [
+          "يفوز على شخص أو يهزمه",
+          "win against someone",
+          "help a stranger",
+          "leave a place"
+        ],
+        "explanation_en": "To win against someone in a game, war, or election; the fact of losing or being beaten."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "defend",
+      "word": "defend",
+      "level": "B2",
+      "source_definition": "To protect someone or something from attack, or to speak in support of a person, idea, or action.",
+      "source_ar": "يدافع عن",
+      "collocations": [
+        {
+          "en": "defend your rights",
+          "ar": "يدافع عن حقوقك"
+        },
+        {
+          "en": "defend a country",
+          "ar": "يدافع عن دولة"
+        }
+      ],
+      "additional_example": {
+        "en": "The lawyer will defend her client in court.",
+        "ar": "سيدافع المحامي عن موكلته في المحكمة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To defend is to protect someone or support them against criticism.",
+        "answer": "يحمي شخصًا أو يسانده في مواجهة النقد",
+        "options": [
+          "يحمي شخصًا أو يسانده في مواجهة النقد",
+          "protect or support",
+          "sell something",
+          "make a promise"
+        ],
+        "explanation_en": "To protect someone or something from attack, or to speak in support of a person, idea, or action."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "defense",
+      "word": "defense",
+      "level": "B2",
+      "source_definition": "Protection against attack or danger, an argument supporting someone, or the players protecting a goal.",
+      "source_ar": "دفاع",
+      "collocations": [
+        {
+          "en": "self-defense",
+          "ar": "الدفاع عن النفس"
+        },
+        {
+          "en": "strong defense",
+          "ar": "دفاع قوي"
+        }
+      ],
+      "additional_example": {
+        "en": "The players practiced their defense before the match.",
+        "ar": "تدرب اللاعبون على دفاعهم قبل المباراة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Defense is protection against attack or danger.",
+        "answer": "الحماية من الهجوم أو الخطر",
+        "options": [
+          "الحماية من الهجوم أو الخطر",
+          "protection against danger",
+          "a kind of celebration",
+          "a shopping list"
+        ],
+        "explanation_en": "Protection against attack or danger, an argument supporting someone, or the players protecting a goal."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "define",
+      "word": "define",
+      "level": "B1",
+      "source_definition": "To explain the exact meaning of a word or idea, or to clearly show the limits of something.",
+      "source_ar": "يعرف",
+      "collocations": [
+        {
+          "en": "define a word",
+          "ar": "يعرّف كلمة"
+        },
+        {
+          "en": "clearly define",
+          "ar": "يحدد بوضوح"
+        }
+      ],
+      "additional_example": {
+        "en": "Can you define this term in simple English?",
+        "ar": "هل يمكنك تعريف هذا المصطلح بإنجليزية بسيطة؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To define is to explain the exact meaning or limits of something.",
+        "answer": "يشرح المعنى الدقيق لشيء أو حدوده",
+        "options": [
+          "يشرح المعنى الدقيق لشيء أو حدوده",
+          "explain the exact meaning",
+          "repeat a sound",
+          "make something heavier"
+        ],
+        "explanation_en": "To explain the exact meaning of a word or idea, or to clearly show the limits of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "definite",
+      "word": "definite",
+      "level": "B1",
+      "source_definition": "Clear, fixed, and certain, with no doubt.",
+      "source_ar": "محدد",
+      "collocations": [
+        {
+          "en": "definite answer",
+          "ar": "إجابة مؤكدة"
+        },
+        {
+          "en": "definite plan",
+          "ar": "خطة محددة"
+        }
+      ],
+      "additional_example": {
+        "en": "We need a definite answer before Friday.",
+        "ar": "نحتاج إلى إجابة مؤكدة قبل يوم الجمعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Definite means clear, certain, and not likely to change.",
+        "answer": "واضح ومؤكد وغير مرجح أن يتغير",
+        "options": [
+          "واضح ومؤكد وغير مرجح أن يتغير",
+          "clear and certain",
+          "weak and uncertain",
+          "very noisy"
+        ],
+        "explanation_en": "Clear, fixed, and certain, with no doubt."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
