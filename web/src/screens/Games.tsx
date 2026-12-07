@@ -211,10 +211,13 @@ export function Games() {
 
         <div className={'grid grid-cols-3 gap-2 ' + (allBoard ? 'hidden' : 'lg:hidden')}>
           {top3.map((r) => (
-            <div key={r.id} className="card flex flex-col items-center gap-1 p-2.5">
+            <div key={r.id} className="flex flex-col items-center gap-1">
+              {/* the rank sits above the card, and a member's name is never cut: it wraps inside the card */}
               <span className="text-[10px] font-bold text-ink3">{r.rank}</span>
-              <b className="w-full truncate text-center text-[11px] font-bold text-ink">{r.name}</b>
-              <span className="text-[10px] text-ink3">{r.points}</span>
+              <div className="card flex w-full flex-col items-center gap-1 p-2.5">
+                <b className="w-full text-center text-[11px] font-bold leading-[1.45] text-ink">{r.name}</b>
+                <span className="text-[10px] text-ink3">{r.points}</span>
+              </div>
             </div>
           ))}
         </div>
@@ -233,7 +236,7 @@ export function Games() {
                   {r.name.slice(0, 1)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <b className="block truncate text-[12px] font-bold text-ink">
+                  <b className="block text-[12px] font-bold leading-[1.45] text-ink">
                     {r.name}
                     {r.id === 'b4' ? <span className="ms-1.5 text-[9px] font-semibold text-goldBright">{g.me}</span> : null}
                   </b>
