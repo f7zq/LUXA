@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Fourteenth controlled batch enriching the next 20 uncovered vocabulary sense IDs after behavior in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "behind",
+      "word": "behind",
+      "level": "A1",
+      "source_definition": "At or toward the back of someone or something, or slower than expected.",
+      "source_ar": "خلف؛ متأخر عن",
+      "collocations": [
+        {
+          "en": "behind the door",
+          "ar": "خلف الباب"
+        },
+        {
+          "en": "fall behind",
+          "ar": "يتأخر"
+        }
+      ],
+      "additional_example": {
+        "en": "The keys are behind the books on the shelf.",
+        "ar": "المفاتيح خلف الكتب الموجودة على الرف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are behind the other runners, where are you?",
+        "answer": "You are farther back than they are.",
+        "options": [
+          "You are farther back than they are.",
+          "You are in front of everyone.",
+          "You have finished the race.",
+          "You are running in the wrong direction."
+        ],
+        "explanation_en": "“Behind” describes a position at the back or being late or slower than expected."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "being",
+      "word": "being",
+      "level": "B2",
+      "source_definition": "A living person or creature, or the state of existing.",
+      "source_ar": "كائن؛ وجود",
+      "collocations": [
+        {
+          "en": "human being",
+          "ar": "إنسان"
+        },
+        {
+          "en": "living being",
+          "ar": "كائن حي"
+        }
+      ],
+      "additional_example": {
+        "en": "Every human being needs clean water.",
+        "ar": "يحتاج كل إنسان إلى مياه نظيفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a human being?",
+        "answer": "A person.",
+        "options": [
+          "A person.",
+          "A type of machine.",
+          "A place to live.",
+          "A written agreement."
+        ],
+        "explanation_en": "“Being” can refer to a living creature or to existence, as in “the state of being.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "belief",
+      "word": "belief",
+      "level": "B1",
+      "source_definition": "A strong feeling that something is true, right, or real.",
+      "source_ar": "اعتقاد؛ إيمان",
+      "collocations": [
+        {
+          "en": "strong belief",
+          "ar": "اعتقاد راسخ"
+        },
+        {
+          "en": "personal belief",
+          "ar": "اعتقاد شخصي"
+        }
+      ],
+      "additional_example": {
+        "en": "Her belief in hard work helped her continue.",
+        "ar": "ساعدها إيمانها بالعمل الجاد على الاستمرار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone has a strong belief, what do they have?",
+        "answer": "A strong feeling that something is true or right.",
+        "options": [
+          "A strong feeling that something is true or right.",
+          "A list of daily appointments.",
+          "A tool for fixing a machine.",
+          "A plan to travel tomorrow."
+        ],
+        "explanation_en": "A “belief” is an idea or opinion that someone accepts as true."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "believe",
+      "word": "believe",
+      "level": "A1",
+      "source_definition": "To think that something is true or real, or to trust what someone says.",
+      "source_ar": "يعتقد؛ يصدق",
+      "collocations": [
+        {
+          "en": "believe someone",
+          "ar": "يصدق شخصًا"
+        },
+        {
+          "en": "believe in yourself",
+          "ar": "يؤمن بنفسه"
+        }
+      ],
+      "additional_example": {
+        "en": "I believe you can learn this skill with practice.",
+        "ar": "أعتقد أنك تستطيع تعلم هذه المهارة بالتدريب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence means that you think something is true?",
+        "answer": "I believe his story.",
+        "options": [
+          "I believe his story.",
+          "I borrowed his story.",
+          "I corrected his story.",
+          "I forgot his story."
+        ],
+        "explanation_en": "“Believe” means think something is true or trust what a person says."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bell",
+      "word": "bell",
+      "level": "B1",
+      "source_definition": "A hollow metal object that makes a ringing sound when hit, or an electric device that rings.",
+      "source_ar": "جرس",
+      "collocations": [
+        {
+          "en": "doorbell",
+          "ar": "جرس الباب"
+        },
+        {
+          "en": "school bell",
+          "ar": "جرس المدرسة"
+        }
+      ],
+      "additional_example": {
+        "en": "The school bell rings at eight o'clock.",
+        "ar": "يرن جرس المدرسة في الساعة الثامنة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a bell usually do?",
+        "answer": "It makes a ringing sound.",
+        "options": [
+          "It makes a ringing sound.",
+          "It produces written messages.",
+          "It measures distance.",
+          "It keeps food cold."
+        ],
+        "explanation_en": "A “bell” is an object or device that makes a clear ringing sound."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "belong",
+      "word": "belong",
+      "level": "A2",
+      "source_definition": "To be owned by someone, or to be a member or part of a group or place.",
+      "source_ar": "يخص؛ ينتمي إلى",
+      "collocations": [
+        {
+          "en": "belong to me",
+          "ar": "يخصني"
+        },
+        {
+          "en": "belong to a team",
+          "ar": "ينتمي إلى فريق"
+        }
+      ],
+      "additional_example": {
+        "en": "These books belong to the school library.",
+        "ar": "هذه الكتب تخص مكتبة المدرسة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a bag belongs to Sara, whose bag is it?",
+        "answer": "It is Sara's bag.",
+        "options": [
+          "It is Sara's bag.",
+          "It belongs to the school.",
+          "Nobody owns it.",
+          "It belongs to the speaker."
+        ],
+        "explanation_en": "“Belong to” shows ownership; “belong” can also describe being part of a group or place."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "below",
+      "word": "below",
+      "level": "A1",
+      "source_definition": "In a lower place or position, or less than a number or level.",
+      "source_ar": "أسفل؛ أقل من",
+      "collocations": [
+        {
+          "en": "below the surface",
+          "ar": "تحت السطح"
+        },
+        {
+          "en": "below average",
+          "ar": "أقل من المتوسط"
+        }
+      ],
+      "additional_example": {
+        "en": "The temperature stayed below zero last night.",
+        "ar": "ظلت درجة الحرارة أقل من الصفر الليلة الماضية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a score is below 50, what is true?",
+        "answer": "It is less than 50.",
+        "options": [
+          "It is less than 50.",
+          "It is exactly 50.",
+          "It is more than 50.",
+          "It has no numerical value."
+        ],
+        "explanation_en": "“Below” describes a lower position or an amount that is less than a level."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "belt",
+      "word": "belt",
+      "level": "A2",
+      "source_definition": "A long strip of leather or cloth worn around the waist, or a safety strap in a car or plane.",
+      "source_ar": "حزام",
+      "collocations": [
+        {
+          "en": "seat belt",
+          "ar": "حزام الأمان"
+        },
+        {
+          "en": "leather belt",
+          "ar": "حزام جلدي"
+        }
+      ],
+      "additional_example": {
+        "en": "Always wear your seat belt when the car is moving.",
+        "ar": "احرص دائمًا على ارتداء حزام الأمان عندما تكون السيارة متحركة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the main purpose of a seat belt?",
+        "answer": "To help keep a passenger safely in a seat.",
+        "options": [
+          "To help keep a passenger safely in a seat.",
+          "To make the car travel faster.",
+          "To open the car windows.",
+          "To measure the fuel level."
+        ],
+        "explanation_en": "A “belt” is worn around the waist or used as a safety strap."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bend",
+      "word": "bend",
+      "level": "B1",
+      "source_definition": "To curve or fold something, or to move the top part of your body down; a curve in a road or river.",
+      "source_ar": "ينحني؛ يثني؛ منعطف",
+      "collocations": [
+        {
+          "en": "bend your knees",
+          "ar": "اثنِ ركبتيك"
+        },
+        {
+          "en": "bend a wire",
+          "ar": "يثني سلكًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Bend your knees when you lift a heavy box.",
+        "ar": "اثنِ ركبتيك عندما ترفع صندوقًا ثقيلًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you bend a straight wire, what happens?",
+        "answer": "You make it curve.",
+        "options": [
+          "You make it curve.",
+          "You make it disappear.",
+          "You turn it into liquid.",
+          "You make it longer without changing its shape."
+        ],
+        "explanation_en": "“Bend” means make something curved or move part of your body into a curved position."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "benefit",
+      "word": "benefit",
+      "level": "A2",
+      "source_definition": "Something good or helpful that you get from something; to help someone or get help from something.",
+      "source_ar": "فائدة؛ يستفيد",
+      "collocations": [
+        {
+          "en": "health benefits",
+          "ar": "فوائد صحية"
+        },
+        {
+          "en": "benefit from practice",
+          "ar": "يستفيد من التدريب"
+        }
+      ],
+      "additional_example": {
+        "en": "One benefit of walking is that it can improve your health.",
+        "ar": "من فوائد المشي أنه قد يحسن صحتك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you benefit from a course, what happens?",
+        "answer": "The course helps you in some way.",
+        "options": [
+          "The course helps you in some way.",
+          "You have to teach the course.",
+          "The course becomes more expensive.",
+          "You forget everything you learned."
+        ],
+        "explanation_en": "“Benefit” can mean an advantage or positive result, and it can also mean to receive an advantage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bent",
+      "word": "bent",
+      "level": "B2",
+      "source_definition": "Not straight; curved or angled out of shape.",
+      "source_ar": "مثني؛ منحني",
+      "collocations": [
+        {
+          "en": "bent metal",
+          "ar": "معدن مثني"
+        },
+        {
+          "en": "bent over",
+          "ar": "منحنٍ إلى الأمام"
+        }
+      ],
+      "additional_example": {
+        "en": "The old sign was bent after the storm.",
+        "ar": "كانت اللافتة القديمة مثنية بعد العاصفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a metal bar is bent, what does it look like?",
+        "answer": "It is no longer straight.",
+        "options": [
+          "It is no longer straight.",
+          "It is perfectly round.",
+          "It is completely invisible.",
+          "It has turned into wood."
+        ],
+        "explanation_en": "“Bent” is the past form and past participle of “bend”; as an adjective, it means not straight."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "best",
+      "word": "best",
+      "level": "A1",
+      "source_definition": "Better than all others; in the highest quality way; the top person, thing, or effort.",
+      "source_ar": "الأفضل؛ بأفضل شكل",
+      "collocations": [
+        {
+          "en": "best friend",
+          "ar": "أفضل صديق"
+        },
+        {
+          "en": "do your best",
+          "ar": "يبذل قصارى جهده"
+        }
+      ],
+      "additional_example": {
+        "en": "This is the best book I have read this year.",
+        "ar": "هذا أفضل كتاب قرأته هذا العام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If something is the best in a group, how does it compare with the others?",
+        "answer": "It is better than all the others.",
+        "options": [
+          "It is better than all the others.",
+          "It is worse than every other one.",
+          "It is exactly the same as all the others.",
+          "It is the newest but not necessarily good."
+        ],
+        "explanation_en": "“Best” is the superlative form of “good” or “well.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bet",
+      "word": "bet",
+      "level": "B2",
+      "source_definition": "To risk money on the result of a game or event, or to feel very sure about something; money risked on a result.",
+      "source_ar": "يراهن؛ يثق بشدة",
+      "collocations": [
+        {
+          "en": "bet on a result",
+          "ar": "يراهن على نتيجة"
+        },
+        {
+          "en": "I bet (that)",
+          "ar": "أراهن / أعتقد بشدة أن"
+        }
+      ],
+      "additional_example": {
+        "en": "I bet it will rain later; the sky is very dark.",
+        "ar": "أعتقد بشدة أن المطر سيسقط لاحقًا؛ فالسماء شديدة الظلمة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In informal speech, what does “I bet you're tired” usually express?",
+        "answer": "A strong guess or belief that you are tired.",
+        "options": [
+          "A strong guess or belief that you are tired.",
+          "A request for you to pay money.",
+          "A command to leave immediately.",
+          "A question about your address."
+        ],
+        "explanation_en": "“Bet” can refer to risking money on an outcome; informally, “I bet” can introduce a confident guess."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "better",
+      "word": "better",
+      "level": "A1",
+      "source_definition": "Higher in quality or healthier than before; in a more skillful or pleasant way; or a person who is higher in skill, quality, or position than someone else.",
+      "source_ar": "أفضل؛ أحسن",
+      "collocations": [
+        {
+          "en": "feel better",
+          "ar": "يشعر بتحسن"
+        },
+        {
+          "en": "better than before",
+          "ar": "أفضل من قبل"
+        }
+      ],
+      "additional_example": {
+        "en": "I feel better today than I did yesterday.",
+        "ar": "أشعر بتحسن اليوم مقارنةً بالأمس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If your English is better this month, what does that mean?",
+        "answer": "It has improved compared with before.",
+        "options": [
+          "It has improved compared with before.",
+          "You have stopped studying English.",
+          "It is exactly the same as before.",
+          "You have forgotten more words."
+        ],
+        "explanation_en": "“Better” is the comparative form of “good” or “well” and describes improvement or a higher quality."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "between",
+      "word": "between",
+      "level": "A1",
+      "source_definition": "In the space, time, or amount that separates two or more things, people, or numbers.",
+      "source_ar": "بين",
+      "collocations": [
+        {
+          "en": "between two buildings",
+          "ar": "بين مبنيين"
+        },
+        {
+          "en": "between Monday and Friday",
+          "ar": "بين الاثنين والجمعة"
+        }
+      ],
+      "additional_example": {
+        "en": "The café is between the bank and the post office.",
+        "ar": "يقع المقهى بين البنك ومكتب البريد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If your seat is between Ali and Mona, where is it?",
+        "answer": "It is in the space separating Ali and Mona.",
+        "options": [
+          "It is in the space separating Ali and Mona.",
+          "It is behind both of them.",
+          "It is above them.",
+          "It is outside the building."
+        ],
+        "explanation_en": "“Between” describes a position or relationship separating two or more points or things."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beyond",
+      "word": "beyond",
+      "level": "B2",
+      "source_definition": "Further away than a place, time, or limit; more than something.",
+      "source_ar": "وراء؛ أبعد من؛ يتجاوز",
+      "collocations": [
+        {
+          "en": "beyond the city",
+          "ar": "خارج المدينة / وراءها"
+        },
+        {
+          "en": "beyond expectations",
+          "ar": "أكثر من التوقعات"
+        }
+      ],
+      "additional_example": {
+        "en": "The small village is beyond the mountains.",
+        "ar": "تقع القرية الصغيرة وراء الجبال."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a task is beyond your current ability, what does that mean?",
+        "answer": "It is more difficult than you can manage right now.",
+        "options": [
+          "It is more difficult than you can manage right now.",
+          "It is easier than every other task.",
+          "It is already finished.",
+          "It is located inside your home."
+        ],
+        "explanation_en": "“Beyond” can mean farther than a place or more than a limit or ability."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bicycle",
+      "word": "bicycle",
+      "level": "A1",
+      "source_definition": "A vehicle with two wheels that you ride by pushing pedals with your feet.",
+      "source_ar": "دراجة هوائية",
+      "collocations": [
+        {
+          "en": "ride a bicycle",
+          "ar": "يركب دراجة هوائية"
+        },
+        {
+          "en": "bicycle helmet",
+          "ar": "خوذة دراجة"
+        }
+      ],
+      "additional_example": {
+        "en": "He rides his bicycle to work when the weather is good.",
+        "ar": "يركب دراجته الهوائية إلى العمل عندما يكون الطقس جيدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How does a person usually move a bicycle forward?",
+        "answer": "By pushing the pedals with their feet.",
+        "options": [
+          "By pushing the pedals with their feet.",
+          "By turning a steering wheel.",
+          "By using a hand-held remote.",
+          "By pulling it with a rope."
+        ],
+        "explanation_en": "A “bicycle” is a two-wheeled vehicle powered by pedaling."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "big",
+      "word": "big",
+      "level": "A1",
+      "source_definition": "Large in size, amount, or importance.",
+      "source_ar": "كبير؛ ضخم",
+      "collocations": [
+        {
+          "en": "big difference",
+          "ar": "فرق كبير"
+        },
+        {
+          "en": "big decision",
+          "ar": "قرار مهم"
+        }
+      ],
+      "additional_example": {
+        "en": "Moving to a new city was a big decision for her.",
+        "ar": "كان الانتقال إلى مدينة جديدة قرارًا مهمًا بالنسبة إليها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word is closest in meaning to “big” in “a big house”?",
+        "answer": "Large.",
+        "options": [
+          "Large.",
+          "Tiny.",
+          "Empty.",
+          "Quiet."
+        ],
+        "explanation_en": "“Big” commonly describes large size, amount, or importance."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bike",
+      "word": "bike",
+      "level": "A1",
+      "source_definition": "A short, common word for a bicycle (or sometimes a motorcycle).",
+      "source_ar": "دراجة؛ دراجة نارية",
+      "collocations": [
+        {
+          "en": "ride a bike",
+          "ar": "يركب دراجة"
+        },
+        {
+          "en": "bike helmet",
+          "ar": "خوذة دراجة"
+        }
+      ],
+      "additional_example": {
+        "en": "I left my bike outside the library.",
+        "ar": "تركت دراجتي خارج المكتبة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In everyday American English, what does “bike” usually mean?",
+        "answer": "A bicycle; sometimes a motorcycle depending on context.",
+        "options": [
+          "A bicycle; sometimes a motorcycle depending on context.",
+          "A large public bus.",
+          "A train ticket.",
+          "A type of walking shoe."
+        ],
+        "explanation_en": "“Bike” is an informal, common short form of “bicycle”; context can also make it mean motorcycle."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bill",
+      "word": "bill",
+      "level": "A1",
+      "source_definition": "A paper showing how much money you must pay, paper money, or a proposed law; to send a request for payment.",
+      "source_ar": "فاتورة؛ ورقة نقدية؛ مشروع قانون",
+      "collocations": [
+        {
+          "en": "electricity bill",
+          "ar": "فاتورة الكهرباء"
+        },
+        {
+          "en": "pay the bill",
+          "ar": "يدفع الفاتورة"
+        }
+      ],
+      "additional_example": {
+        "en": "Could we have the bill, please?",
+        "ar": "هل يمكننا الحصول على الفاتورة من فضلك؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "At a restaurant, what does “the bill” mean?",
+        "answer": "The amount of money you need to pay.",
+        "options": [
+          "The amount of money you need to pay.",
+          "The list of available meals only.",
+          "The name of the restaurant owner.",
+          "A free dessert for every customer."
+        ],
+        "explanation_en": "“Bill” commonly means a request for payment; it can also mean paper money or a proposed law."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
