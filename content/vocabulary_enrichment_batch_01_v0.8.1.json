@@ -1,0 +1,678 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "First controlled batch adding collocations, a second bilingual example, and one retrieval question to 20 existing vocabulary sense IDs.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "abandon",
+      "word": "abandon",
+      "level": "B2",
+      "source_definition": "To leave someone or something behind completely, or to stop doing something.",
+      "collocations": [
+        {
+          "en": "abandon a plan",
+          "ar": "يتخلى عن خطة"
+        },
+        {
+          "en": "abandon hope",
+          "ar": "يفقد الأمل / يتخلى عن الأمل"
+        }
+      ],
+      "additional_example": {
+        "en": "The company had to abandon the project when the costs became too high.",
+        "ar": "اضطرت الشركة إلى التخلي عن المشروع عندما أصبحت التكاليف مرتفعة جدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to stop following a plan?",
+        "answer": "abandon a plan",
+        "options": [
+          "make a plan",
+          "abandon a plan",
+          "follow a plan",
+          "explain a plan"
+        ],
+        "explanation_en": "The correct answer is “abandon a plan.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ability",
+      "word": "ability",
+      "level": "A2",
+      "source_definition": "The power or skill to do something.",
+      "collocations": [
+        {
+          "en": "ability to learn",
+          "ar": "القدرة على التعلم"
+        },
+        {
+          "en": "natural ability",
+          "ar": "موهبة فطرية"
+        }
+      ],
+      "additional_example": {
+        "en": "Her ability to explain things clearly makes her a good teacher.",
+        "ar": "قدرتها على شرح الأشياء بوضوح تجعلها معلمة جيدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase completes this sentence: He has the ___ to solve difficult problems.",
+        "answer": "ability",
+        "options": [
+          "ability",
+          "able",
+          "absolutely",
+          "academic"
+        ],
+        "explanation_en": "The correct answer is “ability.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "able",
+      "word": "able",
+      "level": "A2",
+      "source_definition": "Having the power, skill, or chance to do something.",
+      "collocations": [
+        {
+          "en": "be able to attend",
+          "ar": "يتمكن من الحضور"
+        },
+        {
+          "en": "be able to afford",
+          "ar": "يستطيع تحمل التكلفة"
+        }
+      ],
+      "additional_example": {
+        "en": "I will be able to meet you after work.",
+        "ar": "سأتمكن من مقابلتك بعد العمل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct form: She will ___ to join us tomorrow.",
+        "answer": "be able",
+        "options": [
+          "be able",
+          "able",
+          "is able",
+          "being able"
+        ],
+        "explanation_en": "The correct answer is “be able.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "about",
+      "word": "about",
+      "level": "A1",
+      "source_definition": "On the subject of something, or close to a number or time.",
+      "collocations": [
+        {
+          "en": "talk about something",
+          "ar": "يتحدث عن شيء"
+        },
+        {
+          "en": "about ten minutes",
+          "ar": "حوالي عشر دقائق"
+        }
+      ],
+      "additional_example": {
+        "en": "The lesson is about daily routines, and it takes about ten minutes.",
+        "ar": "الدرس عن الروتين اليومي، ويستغرق حوالي عشر دقائق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “The film starts in about ten minutes,” what does about mean?",
+        "answer": "approximately",
+        "options": [
+          "under",
+          "approximately",
+          "exactly",
+          "far from"
+        ],
+        "explanation_en": "The correct answer is “approximately.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "above",
+      "word": "above",
+      "level": "A1",
+      "source_definition": "In a higher place or position than something else.",
+      "collocations": [
+        {
+          "en": "above the door",
+          "ar": "فوق الباب"
+        },
+        {
+          "en": "above average",
+          "ar": "أعلى من المتوسط"
+        }
+      ],
+      "additional_example": {
+        "en": "The clock is above the door.",
+        "ar": "الساعة فوق الباب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means better or higher than the usual level?",
+        "answer": "above average",
+        "options": [
+          "below average",
+          "average above",
+          "above average",
+          "average level"
+        ],
+        "explanation_en": "The correct answer is “above average.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "abroad",
+      "word": "abroad",
+      "level": "B2",
+      "source_definition": "In or to a foreign country.",
+      "collocations": [
+        {
+          "en": "study abroad",
+          "ar": "يدرس في الخارج"
+        },
+        {
+          "en": "work abroad",
+          "ar": "يعمل في الخارج"
+        }
+      ],
+      "additional_example": {
+        "en": "Her brother plans to study abroad next year.",
+        "ar": "يخطط أخوها للدراسة في الخارج العام المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to study in another country?",
+        "answer": "study abroad",
+        "options": [
+          "study abroad",
+          "study outside",
+          "study away",
+          "study overseasly"
+        ],
+        "explanation_en": "The correct answer is “study abroad.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "absolute",
+      "word": "absolute",
+      "level": "B2",
+      "source_definition": "Complete and total, with no limits or doubts.",
+      "collocations": [
+        {
+          "en": "absolute silence",
+          "ar": "صمت تام"
+        },
+        {
+          "en": "absolute certainty",
+          "ar": "يقين تام"
+        }
+      ],
+      "additional_example": {
+        "en": "The room fell into absolute silence when the announcement began.",
+        "ar": "ساد صمت تام في الغرفة عندما بدأ الإعلان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which adjective commonly completes “___ silence”?",
+        "answer": "absolute",
+        "options": [
+          "absolutely",
+          "absolute",
+          "absoluteness",
+          "academic"
+        ],
+        "explanation_en": "The correct answer is “absolute.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "absolutely",
+      "word": "absolutely",
+      "level": "B1",
+      "source_definition": "Completely, or used as a strong way to say \"yes.\"",
+      "collocations": [
+        {
+          "en": "absolutely certain",
+          "ar": "متأكد تمامًا"
+        },
+        {
+          "en": "absolutely necessary",
+          "ar": "ضروري للغاية"
+        }
+      ],
+      "additional_example": {
+        "en": "It is absolutely necessary to save a copy of your work.",
+        "ar": "من الضروري للغاية أن تحتفظ بنسخة من عملك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the natural phrase.",
+        "answer": "absolutely necessary",
+        "options": [
+          "absolute necessary",
+          "absolutely necessary",
+          "necessary absolutely",
+          "absolutely necessity"
+        ],
+        "explanation_en": "The correct answer is “absolutely necessary.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "academic",
+      "word": "academic",
+      "level": "B1",
+      "source_definition": "Related to schools, colleges, and studying.",
+      "collocations": [
+        {
+          "en": "academic year",
+          "ar": "العام الدراسي"
+        },
+        {
+          "en": "academic performance",
+          "ar": "الأداء الأكاديمي"
+        }
+      ],
+      "additional_example": {
+        "en": "Her academic performance improved after she changed her study routine.",
+        "ar": "تحسن أداؤها الأكاديمي بعد أن غيرت روتين دراستها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase refers to a school's or university's yearly study period?",
+        "answer": "academic year",
+        "options": [
+          "year academic",
+          "academic year",
+          "academically year",
+          "school academic"
+        ],
+        "explanation_en": "The correct answer is “academic year.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "accept",
+      "word": "accept",
+      "level": "A2",
+      "source_definition": "To agree to take something that is offered, or to say yes to an idea.",
+      "collocations": [
+        {
+          "en": "accept an offer",
+          "ar": "يقبل عرضًا"
+        },
+        {
+          "en": "accept responsibility",
+          "ar": "يتحمل المسؤولية"
+        }
+      ],
+      "additional_example": {
+        "en": "He decided to accept the job offer.",
+        "ar": "قرر أن يقبل عرض العمل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which verb phrase means to say yes to a proposal?",
+        "answer": "accept an offer",
+        "options": [
+          "refuse an offer",
+          "accept an offer",
+          "make an offer",
+          "look for an offer"
+        ],
+        "explanation_en": "The correct answer is “accept an offer.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "acceptable",
+      "word": "acceptable",
+      "level": "B2",
+      "source_definition": "Good enough to be allowed or agreed to.",
+      "collocations": [
+        {
+          "en": "acceptable standard",
+          "ar": "مستوى مقبول"
+        },
+        {
+          "en": "socially acceptable",
+          "ar": "مقبول اجتماعيًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The report must meet an acceptable standard of quality.",
+        "ar": "يجب أن يحقق التقرير مستوى مقبولًا من الجودة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means good enough to be approved?",
+        "answer": "acceptable standard",
+        "options": [
+          "accept standard",
+          "acceptable standard",
+          "accepting standard",
+          "acceptably standard"
+        ],
+        "explanation_en": "The correct answer is “acceptable standard.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "access",
+      "word": "access",
+      "level": "B1",
+      "source_definition": "The right or way to enter a place or use something; to reach or open something.",
+      "collocations": [
+        {
+          "en": "access to information",
+          "ar": "الوصول إلى المعلومات"
+        },
+        {
+          "en": "access a website",
+          "ar": "يدخل إلى موقع إلكتروني"
+        }
+      ],
+      "additional_example": {
+        "en": "Students need access to reliable information.",
+        "ar": "يحتاج الطلاب إلى الوصول إلى معلومات موثوقة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct phrase: access ___ information.",
+        "answer": "to",
+        "options": [
+          "for",
+          "at",
+          "to",
+          "with"
+        ],
+        "explanation_en": "The correct answer is “to.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "accident",
+      "word": "accident",
+      "level": "A2",
+      "source_definition": "An unexpected event that causes damage or injury, or something that happens by mistake.",
+      "collocations": [
+        {
+          "en": "car accident",
+          "ar": "حادث سيارة"
+        },
+        {
+          "en": "by accident",
+          "ar": "عن طريق الخطأ"
+        }
+      ],
+      "additional_example": {
+        "en": "I deleted the file by accident, so I had to restore it.",
+        "ar": "حذفت الملف عن طريق الخطأ، لذلك اضطررت إلى استعادته."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means something happened unintentionally?",
+        "answer": "by accident",
+        "options": [
+          "on accidently",
+          "by accident",
+          "with accident",
+          "from accident"
+        ],
+        "explanation_en": "The correct answer is “by accident.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "accompany",
+      "word": "accompany",
+      "level": "B2",
+      "source_definition": "To go somewhere with someone as a companion.",
+      "collocations": [
+        {
+          "en": "accompany someone to a place",
+          "ar": "يرافق شخصًا إلى مكان"
+        },
+        {
+          "en": "be accompanied by music",
+          "ar": "يكون مصحوبًا بالموسيقى"
+        }
+      ],
+      "additional_example": {
+        "en": "A nurse will accompany the patient to the examination room.",
+        "ar": "سترافق ممرضة المريض إلى غرفة الفحص."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to go somewhere with another person?",
+        "answer": "accompany someone to a place",
+        "options": [
+          "avoid someone at a place",
+          "accompany someone to a place",
+          "wait someone to a place",
+          "explain someone to a place"
+        ],
+        "explanation_en": "The correct answer is “accompany someone to a place.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "account",
+      "word": "account",
+      "level": "B1",
+      "source_definition": "A bank or online profile, or a report of what happened; to explain or form part of a total.",
+      "collocations": [
+        {
+          "en": "bank account",
+          "ar": "حساب بنكي"
+        },
+        {
+          "en": "take something into account",
+          "ar": "يأخذ شيئًا في الاعتبار"
+        }
+      ],
+      "additional_example": {
+        "en": "Please take the travel time into account when planning the meeting.",
+        "ar": "يرجى أخذ وقت السفر في الاعتبار عند التخطيط للاجتماع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to consider something before deciding?",
+        "answer": "take into account",
+        "options": [
+          "take into account",
+          "take account from",
+          "make an account to",
+          "put account over"
+        ],
+        "explanation_en": "The correct answer is “take into account.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "accurate",
+      "word": "accurate",
+      "level": "B2",
+      "source_definition": "Correct and exact, with no mistakes.",
+      "collocations": [
+        {
+          "en": "accurate information",
+          "ar": "معلومات دقيقة"
+        },
+        {
+          "en": "highly accurate",
+          "ar": "دقيق للغاية"
+        }
+      ],
+      "additional_example": {
+        "en": "The map is accurate enough to help visitors find the museum.",
+        "ar": "الخريطة دقيقة بما يكفي لمساعدة الزوار على العثور على المتحف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the natural phrase.",
+        "answer": "accurate information",
+        "options": [
+          "accuracy information",
+          "accurately information",
+          "accurate information",
+          "information accurate"
+        ],
+        "explanation_en": "The correct answer is “accurate information.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "achieve",
+      "word": "achieve",
+      "level": "A2",
+      "source_definition": "To successfully reach a goal or finish something difficult.",
+      "collocations": [
+        {
+          "en": "achieve a goal",
+          "ar": "يحقق هدفًا"
+        },
+        {
+          "en": "achieve success",
+          "ar": "يحقق النجاح"
+        }
+      ],
+      "additional_example": {
+        "en": "You can achieve your goal if you practise regularly.",
+        "ar": "يمكنك تحقيق هدفك إذا تدربت بانتظام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to successfully reach a target?",
+        "answer": "achieve a goal",
+        "options": [
+          "make a goal",
+          "do a goal",
+          "achieve a goal",
+          "take a goal"
+        ],
+        "explanation_en": "The correct answer is “achieve a goal.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "achievement",
+      "word": "achievement",
+      "level": "B1",
+      "source_definition": "Something good and difficult that you have succeeded in doing.",
+      "collocations": [
+        {
+          "en": "major achievement",
+          "ar": "إنجاز كبير"
+        },
+        {
+          "en": "sense of achievement",
+          "ar": "شعور بالإنجاز"
+        }
+      ],
+      "additional_example": {
+        "en": "Finishing the course gave her a real sense of achievement.",
+        "ar": "منحها إكمال الدورة شعورًا حقيقيًا بالإنجاز."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase describes the positive feeling after doing something difficult?",
+        "answer": "sense of achievement",
+        "options": [
+          "sense of achievement",
+          "achievement sense",
+          "sense for achieve",
+          "achieving sense"
+        ],
+        "explanation_en": "The correct answer is “sense of achievement.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "acknowledge",
+      "word": "acknowledge",
+      "level": "B2",
+      "source_definition": "To accept or admit that something is true, or to show you noticed someone or something.",
+      "collocations": [
+        {
+          "en": "acknowledge a mistake",
+          "ar": "يعترف بخطأ"
+        },
+        {
+          "en": "acknowledge receipt",
+          "ar": "يؤكد الاستلام"
+        }
+      ],
+      "additional_example": {
+        "en": "The manager acknowledged the mistake and promised to correct it.",
+        "ar": "اعترف المدير بالخطأ ووعد بتصحيحه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to admit that you made an error?",
+        "answer": "acknowledge a mistake",
+        "options": [
+          "avoid a mistake",
+          "acknowledge a mistake",
+          "achieve a mistake",
+          "accurate a mistake"
+        ],
+        "explanation_en": "The correct answer is “acknowledge a mistake.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "acquire",
+      "word": "acquire",
+      "level": "B2",
+      "source_definition": "To get or learn something through effort or by buying it.",
+      "collocations": [
+        {
+          "en": "acquire a skill",
+          "ar": "يكتسب مهارة"
+        },
+        {
+          "en": "acquire knowledge",
+          "ar": "يكتسب معرفة"
+        }
+      ],
+      "additional_example": {
+        "en": "It takes time to acquire the skills needed for this job.",
+        "ar": "يستغرق اكتساب المهارات اللازمة لهذه الوظيفة وقتًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which verb means to gain a skill or knowledge over time?",
+        "answer": "acquire",
+        "options": [
+          "acquire",
+          "abandon",
+          "accompany",
+          "accept"
+        ],
+        "explanation_en": "The correct answer is “acquire.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ],
+  "merge_policy": [
+    "Match exact item_id; do not merge by surface spelling alone.",
+    "Preserve Oxford CEFR and learning_stage fields unchanged.",
+    "Append the additional example; never replace the existing example.",
+    "Store collocations as reviewed structured records; do not flatten them into an ambiguous comma-separated string.",
+    "Append the retrieval question only after editorial review and duplicate-question check.",
+    "Keep multi-sense entries separate and link examples to their exact item_id.",
+    "Do not create audio or image URLs; asset references remain pending production."
+  ]
+}
