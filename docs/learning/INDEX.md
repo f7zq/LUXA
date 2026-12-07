@@ -137,3 +137,4 @@
 ### 4.3 Offline Composite Pack Validator
 - [أداة التحقق وبناء Manifest دون اتصال](../../content/tools/validate-composite-learning-packs.mjs)
 - [10 اختبارات وحدات مرجعية للأداة](../../content/tools/validate-composite-learning-packs.test.mjs)
+- [JSON Schema لعقد Manifest](../../content/schemas/composite-learning-pack-manifest.schema.json)
