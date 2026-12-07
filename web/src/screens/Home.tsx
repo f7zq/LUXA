@@ -13,6 +13,7 @@ import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
 import { ClampText } from '../ui/ClampText';
+import { isBirthdayToday } from '../lib/birthday';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -939,6 +940,17 @@ export function Home() {
           transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
           className="flex flex-col gap-3.5"
         >
+          {isBirthdayToday(s.profile.birthDate) ? (
+            <div className="card flex items-center gap-3 border-gold/45 bg-gold/[0.06] p-3.5">
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-goldgrad text-goldMarkInk">
+                <Icon name="flame" size={16} />
+              </span>
+              <div className="min-w-0">
+                <b className="block text-[12.5px] font-bold text-ink">{t.birthday.feedTitle}</b>
+                <span className="block text-[11px] leading-[1.8] text-ink2">{t.birthday.feedBody}</span>
+              </div>
+            </div>
+          ) : null}
           {s.posts.map((p) => (
             <NewPost key={p.id} post={p} />
           ))}

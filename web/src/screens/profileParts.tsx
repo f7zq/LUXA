@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { isBirthdayToday } from '../lib/birthday';
 import { useStore } from '../store';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { HANDLE_PREFIX } from '../accountCrypto';
@@ -75,6 +76,12 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
           <div className="flex w-full items-center gap-3">
             <span className="flex min-w-0 items-center gap-1.5">
               <b className="min-w-0 text-[15px] font-bold text-ink">{name}</b>
+            {isBirthdayToday(s.profile.birthDate) ? (
+              <span className="inline-flex flex-none items-center gap-1 rounded-full border border-gold/50 bg-gold/[0.10] px-2 py-0.5 text-[9.5px] font-bold text-goldBright">
+                <Icon name="flame" size={10} />
+                {t.birthday.marker}
+              </span>
+            ) : null}
               <VerifiedBadge memberId="self" />
             </span>
             <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
