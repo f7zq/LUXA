@@ -94,6 +94,22 @@ const clamped = (x: number, y: number, w: number, h: number, zoom: number) => {
   return { x: Math.min(0, Math.max(FRAME - w * k, x)), y: Math.min(0, Math.max(FRAME - h * k, y)) };
 };
 
+/* One swatch per display mode, used by the folded theme row and by the list under it. */
+const SWATCH: Record<string, string> = {
+  auto: 'linear-gradient(90deg,#111 0 50%,#f5efe2 50% 100%)',
+  dark: '#111114',
+  light: '#f7f2e6',
+  turquoise: '#40e0d0',
+  amoled: '#000000',
+  contrast: '#ffffff',
+  warm: '#f3e6cf',
+  sepia: '#c4905c',
+  midnight: '#0e1630',
+  softgreen: '#8cc896',
+  rose: '#e880a0',
+  grayscale: '#c8c8c8',
+};
+
 export function ProfileSettings({ standalone = false }: { standalone?: boolean } = {}) {
   const { t, lang, setLang } = useI18n();
   const p = t.profile;
@@ -128,6 +144,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
   const drag = useRef<null | { px: number; py: number; x: number; y: number }>(null);
 
   const [twoFa, setTwoFa] = useStored('luxa-2fa', false);
+  const [themeOpen, setThemeOpen] = useState(false);
   const [devices, setDevices] = useState(s.devices.list.map((d) => ({ ...d })));
   const [devicesOpen, setDevicesOpen] = useState(false);
 
@@ -535,54 +552,55 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               <b className="block text-[12.5px] font-bold text-ink">{s.theme.title}</b>
               <span className="block text-[10.5px] leading-[1.75] text-ink3">{s.theme.sub}</span>
             </span>
-            <div className="flex flex-col gap-1.5">
-              {THEME_CHOICES.map((mode) => {
-                const active = themeChoice === mode;
-                const swatch: Record<string, string> = {
-                  auto: 'linear-gradient(90deg,#111 0 50%,#f5efe2 50% 100%)',
-                  dark: '#111114',
-                  light: '#f7f2e6',
-                  turquoise: '#40e0d0',
-                  amoled: '#000000',
-                  contrast: '#ffffff',
-                  warm: '#f3e6cf',
-                  sepia: '#c4905c',
-                  midnight: '#0e1630',
-                  softgreen: '#8cc896',
-                  rose: '#e880a0',
-                  grayscale: '#c8c8c8',
-                };
-                return (
-                  <button
-                    key={mode}
-                    type="button"
-                    aria-pressed={active}
-                    data-theme-mode={mode}
-                    onClick={() => {
-                      setTheme(mode);
-                      say(s.saved);
-                    }}
-                    className={
-                      'flex items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-start ' +
-                      (active ? 'border-gold bg-gold/10' : 'border-line bg-surface2')
-                    }
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="h-6 w-6 flex-none rounded-full border border-line"
-                      style={{ background: swatch[mode] }}
-                    />
-                    <span className="min-w-0 flex-1">
-                      <b className={'block text-[11.5px] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
-                      <span className="block text-[10px] leading-[1.6] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
-                    </span>
-                    <span className={'flex-none ' + (active ? 'text-goldBright' : 'text-transparent')} aria-hidden={!active}>
-                      <Icon name="check" size={14} />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            {/* The themes are folded into one row that names the one in use. The full list opens under it and folds
+                back the moment a theme is picked, so the section never runs past a screen. */}
+            <button
+              type="button"
+              aria-expanded={themeOpen}
+              data-theme-current={themeChoice}
+              onClick={() => setThemeOpen((v) => !v)}
+              className={
+                'flex w-full items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-start ' +
+                (themeOpen ? 'border-gold/45 bg-gold/[0.06]' : 'border-line bg-surface2')
+              }
+            >
+              <span aria-hidden="true" className="h-5 w-5 flex-none rounded-full border border-line" style={{ background: SWATCH[themeChoice] }} />
+              <b className="min-w-0 flex-1 text-[12px] font-bold text-ink">{t.themeModes[themeChoice]}</b>
+              <span className={'flex-none text-ink3 transition-transform ' + (themeOpen ? 'rotate-180' : '')}>
+                <Icon name="chevron" size={13} />
+              </span>
+            </button>
+            {themeOpen ? (
+              <div className="flex max-h-[52vh] flex-col gap-[3px] overflow-y-auto">
+                {THEME_CHOICES.map((mode) => {
+                  const active = themeChoice === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={active}
+                      data-theme-mode={mode}
+                      onClick={() => {
+                        setTheme(mode);
+                        say(s.saved);
+                        setThemeOpen(false);
+                      }}
+                      className={
+                        'flex w-full items-center gap-2 rounded-[9px] border px-2.5 py-1 text-start ' +
+                        (active ? 'border-gold bg-gold/10' : 'border-line bg-surface2')
+                      }
+                    >
+                      <span aria-hidden="true" className="h-4 w-4 flex-none rounded-full border border-line" style={{ background: SWATCH[mode] }} />
+                      <b className={'flex-none text-[11.5px] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
+                      <span className="min-w-0 flex-1 text-[10px] leading-[1.5] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
+                      <span className={'flex-none ' + (active ? 'text-goldBright' : 'text-transparent')} aria-hidden={!active}>
+                        <Icon name="check" size={13} />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
           <button
             type="button"
