@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "status": "draft-review-manifest",
+  "source_file": "content/stories_additional_23.json",
+  "story_count": 23,
+  "question_count": 92,
+  "levels": {
+    "Foundation": 5,
+    "A1": 3,
+    "A2": 5,
+    "B1": 5,
+    "B2": 5
+  },
+  "stories": [
+    {
+      "story_id": "st-foundation-01",
+      "level": "Foundation",
+      "title": "A New Classmate",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-foundation-02",
+      "level": "Foundation",
+      "title": "My Blue Bag",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-foundation-03",
+      "level": "Foundation",
+      "title": "The Little Cat",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-foundation-04",
+      "level": "Foundation",
+      "title": "At the School Gate",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-foundation-05",
+      "level": "Foundation",
+      "title": "A Rainy Day",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a1-08",
+      "level": "A1",
+      "title": "The Wrong Bus",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a1-09",
+      "level": "A1",
+      "title": "A Helpful Neighbor",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a1-10",
+      "level": "A1",
+      "title": "A Birthday Plan",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a2-06",
+      "level": "A2",
+      "title": "A Weekend Without Internet",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a2-07",
+      "level": "A2",
+      "title": "The Delayed Train",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a2-08",
+      "level": "A2",
+      "title": "A Cooking Mistake",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a2-09",
+      "level": "A2",
+      "title": "A New Volunteer",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-a2-10",
+      "level": "A2",
+      "title": "The First Day at a New Job",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b1-06",
+      "level": "B1",
+      "title": "The Community Garden",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b1-07",
+      "level": "B1",
+      "title": "A Difficult Choice",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b1-08",
+      "level": "B1",
+      "title": "A Small Business Idea",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b1-09",
+      "level": "B1",
+      "title": "The Lost Photograph",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b1-10",
+      "level": "B1",
+      "title": "A Meeting That Changed Things",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b2-06",
+      "level": "B2",
+      "title": "The Cost of Convenience",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b2-07",
+      "level": "B2",
+      "title": "An Unexpected Opportunity",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b2-08",
+      "level": "B2",
+      "title": "The City That Changed Its Streets",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b2-09",
+      "level": "B2",
+      "title": "A Question of Trust",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    },
+    {
+      "story_id": "st-b2-10",
+      "level": "B2",
+      "title": "The Power of a Small Decision",
+      "question_count": 4,
+      "pass_score": 80,
+      "editorial_status": "editorial-review-required"
+    }
+  ]
+}
