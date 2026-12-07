@@ -206,6 +206,7 @@ export function buildPackManifest(pack, knownIds, { maxChildren = 20, sourceComm
     expected_child_count: ids.length,
     max_children_per_segment: maxChildren,
     ordered_child_ids: ids,
+    inline_projects: pack.b2_project ? [pack.b2_project] : [],
     segments,
   };
   const manifestChecksum = sha256(canonicalJson(core));
