@@ -15,6 +15,7 @@ import { kidsMode } from '../lib/kidsPlan';
 import { useStore } from '../store';
 import { ClampText } from '../ui/ClampText';
 import { StressFeed, StressStrip } from './stressParts';
+import { imgFailed } from '../ui/img';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
    Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
@@ -72,7 +73,7 @@ export function Communities() {
             to="/community/hub"
             className="relative flex h-[86px] items-end overflow-hidden rounded-[10px] border border-lineWarm bg-surface p-2"
           >
-            <img src={card.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+            <img loading="lazy" decoding="async" onError={imgFailed} src={card.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
             <span className="absolute inset-0 bg-storyFoot" />
             {card.pinned ? (
               <span className="absolute start-1.5 top-1.5 rounded-full bg-bg/70 px-1.5 py-px text-[8.5px] text-goldBright">{t.home.stories[3].flag}</span>
@@ -99,7 +100,7 @@ export function Communities() {
 
       <section className="card mt-3 overflow-hidden">
         <div className="relative h-[132px]">
-          <img src={IMAGES[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" onError={imgFailed} src={IMAGES[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-storyFoot" />
           <span className="absolute end-2.5 top-2.5 rounded-full border border-gold/50 bg-bg/70 px-2 py-0.5 text-[10px] font-semibold text-goldBright">
             {c.featured.badge}

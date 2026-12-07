@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { imgFailed } from '../ui/img';
 
 /* 66 · 67 — /mistakes. أخطائي: كل كلمة غلطت فيها بصوتها وصورتها ومعناها وبديلها،
    وملخص الأخطاء وتصدير البطاقات على الشاشة الكبيرة. الأعداد في الملف مش في القاموس. */
@@ -97,7 +98,7 @@ export function Mistakes() {
               <li key={w.id}>
                 <article className="overflow-hidden rounded-[12px] border border-line bg-surface">
                   <div className="flex items-start gap-3 p-3">
-                    <img src="/images/word.jpg" alt="" className="h-[78px] w-[90px] flex-none rounded-[8px] object-cover" />
+                    <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-[78px] w-[90px] flex-none rounded-[8px] object-cover" />
                     <div className="flex flex-1 flex-col gap-0.5">
                       <b className="text-[15px] font-bold leading-tight text-ink" dir="ltr">
                         {w.word}

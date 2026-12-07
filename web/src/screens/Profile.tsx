@@ -10,6 +10,7 @@ import { ClampText } from '../ui/ClampText';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
+import { imgFailed } from '../ui/img';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
@@ -148,7 +149,7 @@ export function Profile() {
                   </div>
                   ) : null}
 
-                  {post.image ? <img src={post.image} alt="" className="h-36 w-full rounded-[9px] object-cover" /> : null}
+                  {post.image ? <img loading="lazy" decoding="async" onError={imgFailed} src={post.image} alt="" className="h-36 w-full rounded-[9px] object-cover" /> : null}
 
                   <div className="flex items-center justify-between border-t border-line pt-2 text-[10.5px] text-ink3">
                     <button

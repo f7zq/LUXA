@@ -8,6 +8,7 @@ import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { AutoText } from '../ui/AutoText';
+import { VirtualList } from '../ui/Virtual';
 import { CAPS } from '../lib/caps';
 import { members } from '../content/members';
 import { stressData } from '../content/stress';
@@ -314,6 +315,15 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   }, [convId, readConv]);
 
   const [draft, setDraft] = useState('');
+  const [find, setFind] = useState('');
+  const [findOpen, setFindOpen] = useState(false);
+  /* A search over this conversation narrows what the list shows. The index is kept beside each match so a reply
+     still points at the message itself, not at its place in the narrowed list. */
+  const query = find.trim().toLowerCase();
+  const indexOf = query
+    ? list.map((msg, i) => (msg.text.toLowerCase().includes(query) ? i : -1)).filter((i) => i >= 0)
+    : list.map((_, i) => i);
+  const shown = indexOf.map((i) => list[i]);
   const [reply, setReply] = useState<number | null>(mode === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
   const [picker, setPicker] = useState(mode === 'emoji');
   const [liked, setLiked] = useState<number[]>([]);
@@ -331,12 +341,28 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   const [fresh, setFresh] = useState(0);
   const seen = useRef(list.length);
 
+  /* The list measures each bubble as it draws it, so its height grows for a moment after a jump. A few frames of
+     re-anchoring land the thread on its real last message instead of stopping short of it. */
+  const settle = (frames = 6) => {
+    let left = frames;
+    const step = () => {
+      const el = scroller.current;
+      if (!el) return;
+      el.scrollTop = el.scrollHeight;
+      left -= 1;
+      if (left > 0) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
   const toBottom = (smooth: boolean) => {
     const el = scroller.current;
     if (!el) return;
     el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
     setFresh(0);
     setAtBottom(true);
+    if (smooth) window.setTimeout(() => settle(3), 320);
+    else settle(3);
   };
 
   const onScroll = () => {
@@ -355,14 +381,28 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
 
   /* Opening a conversation lands on its last message. */
   useEffect(() => {
-    const el = scroller.current;
-    if (!el) return;
-    el.scrollTop = el.scrollHeight;
+    settle(8);
     setAtBottom(true);
     setFresh(0);
     seen.current = list.length;
     /* eslint-disable-next-line react-hooks/exhaustive-deps */
   }, [convId]);
+
+  /* A search starts at its first match rather than wherever the thread was left, and closing it puts the reader
+     back at the last message. */
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    if (find.trim()) {
+      el.scrollTop = 0;
+      setAtBottom(false);
+      return;
+    }
+    settle(4);
+    setAtBottom(true);
+    setFresh(0);
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+  }, [find]);
 
   /* A new message follows itself when the reader is at the end; otherwise it waits behind the mark. */
   useEffect(() => {
@@ -497,6 +537,18 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
               </h1>
               <span className="truncate text-[11px] text-ink3">{th.pinned}</span>
             </div>
+            <button
+              type="button"
+              aria-label={th.findLabel}
+              aria-expanded={findOpen}
+              onClick={() => {
+                setFindOpen((v) => !v);
+                if (findOpen) setFind('');
+              }}
+              className={'grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 ' + (findOpen ? 'text-goldBright' : 'text-ink2')}
+            >
+              <Icon name="search" size={16} />
+            </button>
             {/* inside the messages list the conversation is already the second panel, so there is nowhere to go
                 back to; the standalone thread screen keeps its way out */}
             {embedded ? null : (
@@ -508,13 +560,53 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
             )}
           </header>
 
+          {findOpen ? (
+            <div className="flex items-center gap-2 border-b border-line px-3 py-2">
+              <input
+                autoFocus
+                value={find}
+                onChange={(e) => setFind(e.target.value)}
+                aria-label={th.findLabel}
+                placeholder={th.find}
+                className="h-9 min-w-0 flex-1 rounded-full border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+              />
+              <span className="flex-none text-[11px] text-ink3">
+                {th.findResults} · <span className="font-en">{shown.length}</span>
+              </span>
+              <button
+                type="button"
+                aria-label={th.findClose}
+                onClick={() => {
+                  setFind('');
+                  setFindOpen(false);
+                }}
+                className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2"
+              >
+                <Icon name="close" size={14} />
+              </button>
+            </div>
+          ) : null}
+
           <div ref={scroller} onScroll={onScroll} className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 pb-6 pt-3">
             <span className="mx-auto rounded-full border border-line bg-surface2 px-3 py-1 text-[11px] text-ink3">{th.today}</span>
-            {list.map((m, i) => {
-              const prev = list[i - 1];
+            {shown.length === 0 ? (
+              <span className="mx-auto rounded-[10px] border border-line bg-surface2 px-3 py-2 text-center text-[12px] text-ink3">{th.findEmpty}</span>
+            ) : null}
+            {shown.length === 0 ? null : (
+            <VirtualList
+              className="flex-none"
+              count={shown.length}
+              estimate={66}
+              gap={12}
+              rowKey={(j) => indexOf[j]}
+              label={th.findLabel}
+              row={(j) => {
+              const i = indexOf[j];
+              const m = shown[j];
+              const prev = shown[j - 1];
               const grouped = prev && prev.mine === m.mine;
               return (
-                <div key={i} data-bubble={i} className={'flex w-full gap-2 ' + (m.mine ? 'justify-end' : 'justify-start')}>
+                <div data-bubble={i} className={'flex w-full gap-2 ' + (m.mine ? 'justify-end' : 'justify-start')}>
                   {m.mine ? null : (
                     <span className="mt-auto w-7 flex-none">
                       {grouped ? null : (
@@ -587,7 +679,9 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                   ) : null}
                 </div>
               );
-            })}
+              }}
+            />
+            )}
             <div className="flex items-center gap-2 pt-1 text-[11px] text-ink3">
               <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold">{th.initials}</span>
               {th.typing}

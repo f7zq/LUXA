@@ -43,7 +43,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key)));
+      /* Only this app's own caches are ours to delete: another app on the same origin keeps its own. */
+      await Promise.all(keys.filter((key) => key !== VERSION && key.startsWith('luxa-shell-')).map((key) => caches.delete(key)));
       await self.clients.claim();
     })(),
   );

@@ -6,6 +6,7 @@ import { isBirthdayToday } from '../lib/birthday';
 import { useStore } from '../store';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { HANDLE_PREFIX } from '../accountCrypto';
+import { imgFailed } from '../ui/img';
 
 /* الرأس المشترك لصفحات الملف الشخصي (07 · 08 · 09 / 20 · 21 · 22): الغلاف والأفاتار والاسم
    والإحصاء والتابات، عشان التلات تابات يبقى لهم نفس الهيدر بالظبط. */
@@ -67,7 +68,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
           </span>
         </div>
         <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
-          {s.profile.avatar ? <img src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : initial}
+          {s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : initial}
         </span>
       </div>
 

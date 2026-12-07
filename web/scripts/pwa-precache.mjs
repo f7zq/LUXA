@@ -5,8 +5,13 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const DIST = new URL('../dist/', import.meta.url);
+/* Only what the first screen needs is downloaded up front: the entry chunk, the stylesheet, the fonts and the two
+   dictionaries this build ships. Every other screen and language is a hashed file the worker keeps the moment it is
+   first asked for, which is what the fetch handler already does for /assets/. */
+const KEEP = [/^index-.*\.js$/, /\.css$/, /\.woff2?$/, /^ar-.*\.js$/, /^en-.*\.js$/];
 const assets = readdirSync(new URL('assets/', DIST))
   .filter((name) => /\.(js|css|woff2?|png|svg|jpg|webp)$/.test(name))
+  .filter((name) => KEEP.some((re) => re.test(name)))
   .sort()
   .map((name) => '/assets/' + name);
 

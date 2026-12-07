@@ -4,6 +4,7 @@ import { PrefsSwitch } from './PrefsSwitch';
 import { Shell } from './Shell';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { imgFailed } from './img';
 
 /* The crash fallback. A render error anywhere below this boundary replaces the screen with this card instead of a
    blank page: the mascot, the mark, one line saying what happened, and two ways out, retry and home. It sits inside
@@ -16,7 +17,7 @@ function Fallback({ onRetry }: { onRetry: () => void }) {
 
   const card = (
     <section className="mx-auto flex w-full max-w-[400px] flex-col items-center gap-2.5 text-center">
-      <img src="/images/think.webp" alt={d.mascotAlt} className="h-[112px] w-auto select-none lg:h-[136px]" draggable={false} />
+      <img loading="lazy" decoding="async" onError={imgFailed} src="/images/think.webp" alt={d.mascotAlt} className="h-[112px] w-auto select-none lg:h-[136px]" draggable={false} />
       <span
         aria-hidden="true"
         className="grid h-11 w-11 place-items-center rounded-full border border-gold/45 bg-gold/10 font-en text-[22px] font-black leading-none text-goldBright"

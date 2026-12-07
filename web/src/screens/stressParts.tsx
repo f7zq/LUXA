@@ -7,6 +7,7 @@ import { AutoText } from '../ui/AutoText';
 import { Icon } from '../ui/icons';
 import { VirtualList } from '../ui/Virtual';
 import { STRESS_COUNTS, stressData, stressRings, stressSearch, type SPost } from '../content/stress';
+import { imgFailed } from '../ui/img';
 
 /* The screens the heavy dataset reaches. Every card here is one record of the load-test set, drawn with the same
    markup the sample posts use, so the measurement is of the real feed and not of a stand-in.
@@ -210,7 +211,7 @@ export function StressStories() {
                 (wasSeen ? 'border-lineWarm/60 opacity-80' : 'border-gold/60')
               }
             >
-              <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" onError={imgFailed} src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
               <span className="absolute inset-0 bg-storyFoot" />
               {ring.pieces.some((p) => p.video) ? (
                 <span className="absolute start-2 top-2 grid h-4 w-4 place-items-center rounded-full bg-bg/60 text-ink2">
@@ -313,7 +314,7 @@ function StressStoryViewer({
           onPointerDown={() => setPaused(true)}
           onPointerUp={() => setPaused(false)}
         >
-          <img src={STORY_IMAGES[ring % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" onError={imgFailed} src={STORY_IMAGES[ring % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-storyFoot" />
           {piece.video ? (
             <span className="absolute start-3 top-3 rounded-full bg-bg/70 px-2 py-1 text-[9.5px] text-ink2">{t.home.composer.video}</span>

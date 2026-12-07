@@ -6,6 +6,7 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { imgFailed } from '../ui/img';
 
 /* 80 · 81 — /library/story. صفحة القراءة: الغلاف بصوته، نص القصة، كلمات القصة بمعانيها،
    وجملة نموذجية تتقرأ. «شارك» بينسخ الرابط، و«احفظ PDF» بيفتح نافذة الطباعة للحفظ كـ PDF.
@@ -131,7 +132,7 @@ export function LibraryStory() {
           {/* الغلاف + النص */}
           <div className="flex flex-col gap-3">
             <section className="relative h-[196px] overflow-hidden rounded-[12px] border border-line lg:h-[168px]">
-              <img src={STORY.img} alt="" className="h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" onError={imgFailed} src={STORY.img} alt="" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/5 to-bg/5" />
               <span className="absolute top-3 start-3">{play(body.join(' '), 'solid')}</span>
               <div className="absolute inset-x-0 bottom-2.5 flex flex-col items-start gap-0.5 px-3">
@@ -208,7 +209,7 @@ export function LibraryStory() {
             {WORDS.map((w) => (
               <section key={w.id} className="card flex flex-col p-3">
                 <div className="flex items-center gap-2.5">
-                  <img src={w.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
+                  <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
                   <div className="min-w-0 flex-1">
                     <b className="block font-en text-[13px] font-bold text-ink" dir="ltr">
                       {w.word}

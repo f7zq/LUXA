@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { imgFailed } from '../ui/img';
 
 /* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
    وأنت بتكتب، وكارت الأكثر بحثًا على الديسكتوب. الكلمات والنطق والجمل بيانات في الملف، مش في القاموس. */
@@ -138,7 +139,7 @@ export function Dictionary() {
             </div>
 
             <section className="relative h-[168px] overflow-hidden rounded-[12px] border border-line">
-              <img src={WEEK.img} alt="" className="h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" onError={imgFailed} src={WEEK.img} alt="" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/30 to-bg/40" />
               <span className="absolute top-2.5 end-2.5 rounded-full border border-lineWarm bg-bg/70 px-2.5 py-1 text-[9px] font-semibold text-goldBright">
                 {d.weekWord}
@@ -157,7 +158,7 @@ export function Dictionary() {
             <span className="text-end text-[10.5px] text-ink3">{lang === 'ar' ? WEEK.ar : WEEK.en}</span>
 
             <div className="flex items-center gap-2.5 rounded-[12px] border border-line bg-surface p-2.5">
-              <img src={WEEK.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
+              <img loading="lazy" decoding="async" onError={imgFailed} src={WEEK.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="m-0 text-[11.5px] font-semibold text-ink" dir="ltr">
                   {WEEK.sentence}
@@ -175,7 +176,7 @@ export function Dictionary() {
               <ul className="m-0 mt-1 flex list-none flex-col p-0">
                 {TOP.map((w) => (
                   <li key={w.id} className="flex items-center gap-2.5 border-t border-line py-2">
-                    <img src={w.img} alt="" className="h-9 w-11 flex-none rounded-[6px] object-cover" />
+                    <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-9 w-11 flex-none rounded-[6px] object-cover" />
                     <div className="min-w-0 flex-1">
                       <b className="block font-en text-[11px] font-bold text-ink" dir="ltr">
                         {w.word}
@@ -206,7 +207,7 @@ export function Dictionary() {
                 {shown.map((w) => (
                   <li key={w.id} className="rounded-[12px] border border-line bg-surface">
                     <div className="flex items-center gap-2.5 p-2.5">
-                      <img src={w.img} alt="" className="h-12 w-12 flex-none rounded-[8px] object-cover" />
+                      <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-12 flex-none rounded-[8px] object-cover" />
                       <div className="min-w-0 flex-1">
                         <b className="block font-en text-[12.5px] font-bold text-ink" dir="ltr">
                           {w.word}

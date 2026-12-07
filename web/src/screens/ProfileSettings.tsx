@@ -14,6 +14,7 @@ import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { loadPhoto, renderAvatar } from '../avatar';
 import { SettingsTabs } from '../ui/ScreenLinks';
+import { imgFailed } from '../ui/img';
 
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
    كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
@@ -282,7 +283,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
             <span className="text-[10px] leading-[1.8] text-ink3">{s.profileForm.sub}</span>
             <div className="flex items-center gap-3">
               <span className="grid h-14 w-14 flex-none place-items-center overflow-hidden rounded-full border border-gold/50 bg-surface2 text-goldBright">
-                {store.profile.avatar ? <img src={store.profile.avatar} alt="" className="h-full w-full object-cover" /> : <Icon name="user" size={20} />}
+                {store.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={store.profile.avatar} alt="" className="h-full w-full object-cover" /> : <Icon name="user" size={20} />}
               </span>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => avatarFile.current?.click()} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
@@ -892,7 +893,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 className="relative touch-none select-none overflow-hidden rounded-full border border-gold/50 bg-surface3"
                 style={{ width: FRAME, height: FRAME }}
               >
-                <img
+                <img loading="lazy" decoding="async" onError={imgFailed}
                   src={picked.url}
                   alt=""
                   draggable={false}

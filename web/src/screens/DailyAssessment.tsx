@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { imgFailed } from '../ui/img';
 
 /* 72 · 73 — /daily-assessment. سؤال اليوم: صورة ومشغل، جملة ناقصة وأربع اختيارات،
    والاختيار بيسجل والزر بينقل للسؤال اللي بعده، والنقاط تحت بتتحرك مع التقدم.
@@ -82,7 +83,7 @@ export function DailyAssessment() {
 
           <section className="overflow-hidden rounded-[12px] border border-line bg-surface">
             <div className="relative h-[152px] w-full lg:h-[190px]">
-              <img src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
+              <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
               <button
                 type="button"
                 onClick={speak}

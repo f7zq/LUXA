@@ -19,6 +19,7 @@ import { ClampText } from '../ui/ClampText';
 import { Toast } from '../ui/Toast';
 import { isBirthdayToday } from '../lib/birthday';
 import { StressFeed, StressStories, StressStrip } from './stressParts';
+import { imgFailed } from '../ui/img';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -286,7 +287,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               </span>
             </span>
           ) : (
-            <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" onError={imgFailed} src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           )}
           <span className="pointer-events-none absolute inset-0 bg-storyFoot" />
           {/* The author sits over the picture instead of in a band of their own, which hands that band's height to
@@ -436,7 +437,7 @@ function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void })
               (wasSeen ? 'border-lineWarm/60 opacity-80' : 'border-gold/60')
             }
           >
-            <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" onError={imgFailed} src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute inset-0 bg-storyFoot" />
             {hasVideo ? (
               <span className="absolute start-2 top-2 grid h-4 w-4 place-items-center rounded-full bg-bg/60 text-ink2">
@@ -468,7 +469,7 @@ function WordCard() {
     <section className="overflow-hidden rounded-lg border border-gold/40 bg-surface">
       <div className="relative flex min-h-[172px] flex-col items-center justify-center gap-2.5 bg-wordart px-4 pb-[18px] pt-3.5">
         <span className="word-media absolute inset-0">
-          <img src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
           <span className="absolute inset-0 bg-storyTop" />
         </span>
         <span className="absolute start-3.5 top-3 z-[2] text-[11px] text-goldBright">{t.home.word.kicker}</span>

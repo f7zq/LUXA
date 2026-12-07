@@ -840,3 +840,9 @@
 body {
   overflow-wrap: anywhere;
 }
+
+/* A picture that failed to load keeps its frame and shows the surface, so a missing file reads as an empty tile
+   rather than the browser's broken-image mark. */
+.img-failed {
+  background-color: var(--surface3, rgb(128 128 128 / 0.14));
+}

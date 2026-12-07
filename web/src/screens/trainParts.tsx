@@ -1,4 +1,5 @@
 import { Icon } from '../ui/icons';
+import { imgFailed } from '../ui/img';
 
 /* Shared pieces for the training screens: head with a counter and progress, the media card that holds the
    word, the rows card for the numbers, and the two answer buttons. */
@@ -42,7 +43,7 @@ export function MediaCard({
 }) {
   return (
     <section className="relative overflow-hidden rounded-[14px] border border-line">
-      <img src={src} alt="" className="h-[210px] w-full object-cover lg:h-[300px]" />
+      <img loading="lazy" decoding="async" onError={imgFailed} src={src} alt="" className="h-[210px] w-full object-cover lg:h-[300px]" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20" />
       <button
         type="button"

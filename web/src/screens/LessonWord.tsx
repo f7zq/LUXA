@@ -7,6 +7,7 @@ import { MediaCard } from './trainParts';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { imgFailed } from '../ui/img';
 
 /* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
    والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
@@ -122,7 +123,7 @@ export function LessonWord() {
             </b>
             <span className="mt-0.5 block text-[9.5px] text-ink3">{lang === 'ar' ? a.ar : a.en}</span>
           </div>
-          <img src={a.img} alt="" className="h-8 w-8 flex-none rounded-[6px] object-cover" />
+          <img loading="lazy" decoding="async" onError={imgFailed} src={a.img} alt="" className="h-8 w-8 flex-none rounded-[6px] object-cover" />
         </div>
       ))}
     </section>
@@ -179,7 +180,7 @@ export function LessonWord() {
             <p className="m-0 text-center text-[11.5px] leading-[1.9] text-ink2">{lang === 'ar' ? w.ar : w.en}</p>
 
             <section className="overflow-hidden rounded-[12px] border border-line bg-surface p-0">
-              <img src={w.exImg} alt="" className="h-[150px] w-full object-cover lg:h-[168px]" />
+              <img loading="lazy" decoding="async" onError={imgFailed} src={w.exImg} alt="" className="h-[150px] w-full object-cover lg:h-[168px]" />
               <div className="flex flex-col gap-1.5 px-3.5 py-3">
                 <div className="flex items-center justify-between gap-2">
                   <button

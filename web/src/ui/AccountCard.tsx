@@ -5,6 +5,7 @@ import { UserAvatar } from './UserAvatar';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { HANDLE_PREFIX } from '../accountCrypto';
+import { imgFailed } from './img';
 
 /* The account mark in the top bar: the picture with the name beside it. A tap opens a small card under it with
    who is signed in, the handle, the plan, the points and the level, and one gold way into the account. Every
@@ -64,7 +65,7 @@ export function AccountMenu() {
         'grid ' + size + ' flex-none place-items-center overflow-hidden rounded-full border border-gold/40 bg-avatarGold text-goldBright'
       }
     >
-      {s.profile.avatar ? <img src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : <UserAvatar className={size + ' rounded-full border-0'} />}
+      {s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : <UserAvatar className={size + ' rounded-full border-0'} />}
     </span>
   );
 
