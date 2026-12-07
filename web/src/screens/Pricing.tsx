@@ -2,16 +2,19 @@ import { Link } from 'react-router-dom';
 import { LegalLayout } from '../ui/LegalLayout';
 import { BackLink } from '../ui/ScreenLinks';
 import { useI18n } from '../i18n';
+import { discountOf, monthsOf, priceText, usePrices, type PlanId } from '../lib/prices';
 
 /* /pricing — the plans that live inside the account, in the open. A visitor compares them before signing up;
    the payment itself still happens inside the account, where the wallet number is served. */
 
-type Plan = { id: string; months: 'perMonth' | 'perTwoMonths' | 'perYear'; price: number; off: number };
+type Plan = { id: PlanId; months: 'perMonth' | 'perTwoMonths' | 'perYear'; price: number | null; off: number | null };
 
-const PLANS: Plan[] = [
-  { id: 'm1', months: 'perMonth', price: 150, off: 0 },
-  { id: 'm2', months: 'perTwoMonths', price: 270, off: 10 },
-  { id: 'y1', months: 'perYear', price: 1200, off: 33 },
+/* The three terms, with the price the owner set for each. No number is written here: a term he has not priced
+   yet shows without one. */
+const TERMS: { id: PlanId; months: 'perMonth' | 'perTwoMonths' | 'perYear' }[] = [
+  { id: 'm1', months: 'perMonth' },
+  { id: 'm2', months: 'perTwoMonths' },
+  { id: 'y1', months: 'perYear' },
 ];
 
 const fill = (s: string, v: Record<string, string | number>) =>
@@ -21,6 +24,12 @@ export function Pricing() {
   const { t } = useI18n();
   const p = t.pricingPage;
   const s = t.subscription;
+  const [prices] = usePrices();
+  const PLANS: Plan[] = TERMS.map((x) => ({
+    ...x,
+    price: prices[x.id],
+    off: discountOf(prices[x.id], prices.m1, monthsOf(x.id)),
+  }));
 
   return (
     <LegalLayout>
@@ -46,13 +55,15 @@ export function Pricing() {
                 </span>
               ) : null}
               <b className="text-[12.5px] font-bold text-ink">{s[plan.months]}</b>
-              <span className="flex items-baseline gap-1">
-                <b className="font-en text-[24px] font-bold leading-none text-ink">{plan.price.toLocaleString('en-US')}</b>
-                <span className="text-[11px] text-ink3">{s.currency}</span>
-              </span>
-              <span className="min-h-4 text-[10.5px] font-semibold text-goldBright">
-                {plan.off ? fill(s.off, { n: plan.off }) : ''}
-              </span>
+              {plan.price === null ? null : (
+                <span className="flex items-baseline gap-1">
+                  <b className="font-en text-[24px] font-bold leading-none text-ink">{priceText(plan.price)}</b>
+                  <span className="text-[11px] text-ink3">{s.currency}</span>
+                </span>
+              )}
+              {plan.off === null ? null : (
+                <span className="min-h-4 text-[10.5px] font-semibold text-goldBright">{fill(s.off, { n: plan.off })}</span>
+              )}
             </div>
           );
         })}

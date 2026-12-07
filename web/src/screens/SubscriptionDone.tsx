@@ -7,7 +7,6 @@ import { useStore } from '../store';
 /* 52 · 53 — /subscription/done. تأكيد إن الطلب وصل، ورقم الطلب اللي بيتابع بيه الحالة. */
 
 const ORDER_ID = 'LX-2401-8842';
-const AMOUNT = 1200;
 
 export function SubscriptionDone() {
   const { t } = useI18n();
@@ -15,9 +14,11 @@ export function SubscriptionDone() {
 
   const { s } = useStore();
   const order = s.orders[0];
+  /* The amount on this page is the one recorded with the request. With no request recorded there is no amount to
+     show, so the row is left out rather than filled with a number the owner never set. */
   const rows = [
     { label: d.planLabel, value: order?.term ?? t.subscription.perYear },
-    { label: d.amountLabel, value: order?.total ?? AMOUNT.toLocaleString('en-US') + ' ' + t.subscription.currency },
+    ...(order ? [{ label: d.amountLabel, value: order.total }] : []),
   ];
 
   return (

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { usePrices, type PlanId } from '../lib/prices';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
@@ -581,6 +582,18 @@ function BillingModule({ payments, setPayments, say, push }: ModProps & { paymen
   const h = t.adminHub;
   const b = h.billing;
   const [state, setState] = useState('all');
+  const [prices, setPrices] = usePrices();
+  const setPrice = (id: PlanId, raw: string) => {
+    const digits = raw.replace(/[^\d]/g, '');
+    setPrices((p) => ({ ...p, [id]: digits ? Number(digits) : null }));
+  };
+  /* The four prices the owner sets himself. An empty field is a plan with no price yet, not a zero. */
+  const PLAN_ROWS: { id: PlanId; name: string; per: string }[] = [
+    { id: 'm1', name: t.subscription.perMonth, per: t.kidsLock.per },
+    { id: 'm2', name: t.subscription.perTwoMonths, per: '' },
+    { id: 'y1', name: t.subscription.perYear, per: '' },
+    { id: 'kids', name: t.kidsLock.planName, per: t.kidsLock.per },
+  ];
   const stateLabel = (s: string) => (b.statuses as Record<string, string>)[s] ?? s;
   const list = payments.filter((p) => state === 'all' || p.status === state);
 
@@ -617,16 +630,28 @@ function BillingModule({ payments, setPayments, say, push }: ModProps & { paymen
     <div className="flex flex-col gap-3">
       <ModHead title={b.title} sub={b.sub} />
 
-      <div className="grid gap-2.5 sm:grid-cols-3">
-        {b.plans.map((p) => (
-          <div key={p.id} className="card flex flex-col gap-1 p-3">
-            <b className="text-[11.5px] font-bold text-ink">{p.name}</b>
-            <span className="text-[19px] font-bold leading-none text-goldBright">{p.price}</span>
-            <span className="text-[10px] text-ink3">{p.note}</span>
-            <span className="mt-1 text-[10.5px] text-ink2">{p.members}</span>
-          </div>
+      <b className="text-[12px] font-bold text-ink">{b.priceTitle}</b>
+      <div className="grid gap-2.5 sm:grid-cols-2">
+        {PLAN_ROWS.map((row) => (
+          <label key={row.id} className="card flex flex-col gap-1 p-3">
+            <b className="text-[11.5px] font-bold text-ink">{row.name}</b>
+            <span className="flex items-center gap-1.5">
+              <input
+                value={prices[row.id] === null ? '' : String(prices[row.id])}
+                onChange={(e) => setPrice(row.id, e.target.value)}
+                inputMode="numeric"
+                dir="ltr"
+                placeholder={b.priceEmpty}
+                aria-label={row.name}
+                className="h-8 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-2 font-en text-[12px] font-bold text-ink outline-none placeholder:text-[10.5px] placeholder:font-normal placeholder:text-ink3 focus:border-gold/60"
+              />
+              <span className="text-[10px] text-ink3">{t.subscription.currency}</span>
+            </span>
+            {row.per ? <span className="text-[10px] text-ink3">{row.per}</span> : null}
+          </label>
         ))}
       </div>
+      <p className="m-0 text-[10px] leading-[1.8] text-ink3">{b.priceNote}</p>
 
       <div className="flex flex-wrap items-center gap-2">
         {(['all', 'paid', 'pending', 'refunded'] as const).map((k) => (

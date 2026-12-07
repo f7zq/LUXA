@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { isEgyptVisitor } from '../lib/egypt';
 import { useStore } from '../store';
 import { KIDS_TIER } from '../lib/kidsPlan';
+import { discountOf, monthsOf, priceText, usePrices, type PlanId } from '../lib/prices';
 import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 50 · 51 — /subscription. اختيار الباقة، رقم المحفظة، وإثبات التحويل.
@@ -17,12 +18,14 @@ const fill = (s: string, v: Record<string, string | number>) =>
 
 const WALLET = '0100 0000 0000';
 
-type Plan = { id: string; months: 'perMonth' | 'perTwoMonths' | 'perYear'; price: number; off: number };
+type Plan = { id: PlanId; months: 'perMonth' | 'perTwoMonths' | 'perYear'; price: number | null; off: number | null };
 
-const PLANS: Plan[] = [
-  { id: 'm1', months: 'perMonth', price: 150, off: 0 },
-  { id: 'm2', months: 'perTwoMonths', price: 270, off: 10 },
-  { id: 'y1', months: 'perYear', price: 1200, off: 33 },
+/* The three terms, with the price the owner set for each. No number is written here: a term he has not priced
+   yet shows without one and cannot be ordered until he sets it. */
+const TERMS: { id: PlanId; months: 'perMonth' | 'perTwoMonths' | 'perYear' }[] = [
+  { id: 'm1', months: 'perMonth' },
+  { id: 'm2', months: 'perTwoMonths' },
+  { id: 'y1', months: 'perYear' },
 ];
 
 const TIERS = ['tierAdult', 'tierTeen', 'tierFamily'] as const;
@@ -36,6 +39,12 @@ export function Subscription() {
   const [params] = useSearchParams();
   const [tier, setTier] = useState<(typeof TIERS)[number]>(params.get('tier') === KIDS_TIER ? 'tierTeen' : 'tierAdult');
   const [plan, setPlan] = useState(params.get('tier') === KIDS_TIER ? 'm1' : 'y1');
+  const [prices] = usePrices();
+  const PLANS: Plan[] = TERMS.map((x) => ({
+    ...x,
+    price: prices[x.id],
+    off: discountOf(prices[x.id], prices.m1, monthsOf(x.id)),
+  }));
   const [proof, setProof] = useState('');
   const [ref, setRef] = useState('');
   const [toast, setToast] = useState('');
@@ -68,7 +77,11 @@ export function Subscription() {
       return;
     }
     const chosen = PLANS.find((x) => x.id === plan) ?? PLANS[PLANS.length - 1];
-    choosePlan(d[chosen.months], chosen.price.toLocaleString('en-US') + ' ' + d.currency, chosen.price);
+    if (chosen.price === null) {
+      say(d.priceUnset);
+      return;
+    }
+    choosePlan(d[chosen.months], priceText(chosen.price) + ' ' + d.currency, chosen.price);
     go('/subscription/done');
   };
 
@@ -125,13 +138,15 @@ export function Subscription() {
                     </span>
                   ) : null}
                   <b className="text-[12px] font-bold text-ink">{d[p.months]}</b>
-                  <span className="flex items-baseline gap-1">
-                    <b className="font-en text-[19px] font-bold leading-none text-ink">{p.price.toLocaleString('en-US')}</b>
-                    <span className="text-[10px] text-ink3">{d.currency}</span>
-                  </span>
-                  <span className="min-h-4 text-[10px] font-semibold text-goldBright">
-                    {p.off ? fill(d.off, { n: p.off }) : ''}
-                  </span>
+                  {p.price === null ? null : (
+                    <span className="flex items-baseline gap-1">
+                      <b className="font-en text-[19px] font-bold leading-none text-ink">{priceText(p.price)}</b>
+                      <span className="text-[10px] text-ink3">{d.currency}</span>
+                    </span>
+                  )}
+                  {p.off === null ? null : (
+                    <span className="min-h-4 text-[10px] font-semibold text-goldBright">{fill(d.off, { n: p.off })}</span>
+                  )}
                   <span
                     className={
                       'mt-0.5 h-8 rounded-[8px] text-center text-[11px] font-bold leading-8 ' +

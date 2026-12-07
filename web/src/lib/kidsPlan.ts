@@ -1,8 +1,7 @@
 import { ageYears } from '../birth';
 
-/* The kids plan, in one place. The price is the monthly number the subscription screen already shows for the
-   month term; when the owner answers with the real kids price, this constant is the only line to change. */
-export const KIDS_PLAN_MONTHLY = 150;
+/* The kids plan, in one place. Its monthly price is not set here: it is one of the four prices the owner sets on
+   the admin screen (see lib/prices.ts), and the plan shows without a number until he sets it. */
 
 export const KIDS_TIER = 'teen';
 

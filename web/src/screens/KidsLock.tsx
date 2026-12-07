@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
-import { KIDS_PLAN_MONTHLY } from '../lib/kidsPlan';
+import { priceText, usePrices } from '../lib/prices';
 
 /* The age lock. An account whose birth date says under 18 stays shut until the paid kids plan is on, so this
    screen is the only thing that opens; every other address sends the reader back here. */
@@ -11,6 +11,8 @@ export function KidsLock() {
   const { t } = useI18n();
   const d = t.kidsLock;
   const { s } = useStore();
+  const [prices] = usePrices();
+  const kids = prices.kids;
   const go = useNavigate();
   const waiting = s.orders.some((o) => o.status === 'review');
   /* The 72-hour deletion is a rule for accounts made from now on: an older account that turns out to be under 18
@@ -46,8 +48,12 @@ export function KidsLock() {
             <div className="flex items-baseline justify-between gap-3">
               <b className="text-[13px] font-bold text-ink">{d.planName}</b>
               <span className="flex items-baseline gap-1">
-                <b className="font-en text-[24px] font-bold leading-none text-ink">{KIDS_PLAN_MONTHLY.toLocaleString('en-US')}</b>
-                <span className="text-[11px] text-ink3">{t.subscription.currency}</span>
+                {kids === null ? null : (
+                  <>
+                    <b className="font-en text-[24px] font-bold leading-none text-ink">{priceText(kids)}</b>
+                    <span className="text-[11px] text-ink3">{t.subscription.currency}</span>
+                  </>
+                )}
                 <span className="text-[11px] text-ink3">· {d.per}</span>
               </span>
             </div>
