@@ -476,7 +476,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
               publish();
             }
           }}
-          className="min-h-11 flex-1 resize-none overflow-y-auto rounded-md border border-line bg-surface3 px-3.5 py-2.5 text-sm2 leading-[1.7] text-ink placeholder:text-ink3"
+          className="min-h-11 flex-1 resize-none overflow-y-auto rounded-md border border-line bg-surface3 px-3.5 py-2.5 text-sm2 leading-[1.7] text-ink placeholder:text-ink3 max-[639px]:min-h-[66px] max-[380px]:min-h-[76px] max-[380px]:text-[11px]"
         />
         <UserAvatar className="h-11 w-11 rounded-[13px]" />
       </div>
@@ -923,9 +923,9 @@ export function Home() {
         <Stories onOpen={(index, mine) => setStory({ index, mine })} />
         <WordCard />
         <Composer onPublish={publish} />
-        <div className="flex items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-meta text-ink3">{t.home.filters.note}</span>
-          <Tabs.Root value={filter} onValueChange={(v) => setFilter(v as 'all' | 'following' | 'nearby')}>
+          <Tabs.Root value={filter} onValueChange={(v) => setFilter(v as 'all' | 'following' | 'nearby')} className="max-[400px]:w-full">
             <Tabs.List className="seg" aria-label={t.home.sortLabel}>
               <Tabs.Trigger value="all">{t.home.filters.all}</Tabs.Trigger>
               <Tabs.Trigger value="following">{t.home.filters.following}</Tabs.Trigger>

@@ -792,3 +792,10 @@
   background: rgb(var(--luxa-surface));
   border-color: rgb(var(--luxa-line));
 }
+
+/* At 320 the three filters had to shrink until their words broke in half. On a narrow phone the row takes the
+   full width, the three share it evenly, and each label stays on one line. */
+@media (max-width: 400px) {
+  .seg { width: 100%; }
+  .seg > button { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 10.5px; white-space: nowrap; }
+}
