@@ -1420,6 +1420,12 @@ export const it = {
         "used": "42 GB",
         "total": "100GB"
       }
+    },
+    "groups": {
+      "money": "Fatturazione",
+      "content": "Contenuti e utenti",
+      "system": "Sistema e accesso",
+      "support": "Supporto e avvisi"
     }
   },
   "games": {

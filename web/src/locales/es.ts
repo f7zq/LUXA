@@ -1420,6 +1420,12 @@ export const es = {
         "lastValue": "Hoy 3:00 a.m.",
         "run": "Haz una copia de seguridad ahora"
       }
+    },
+    "groups": {
+      "money": "Facturación",
+      "support": "Soporte y avisos",
+      "content": "Contenido y usuarios",
+      "system": "Sistema y acceso"
     }
   },
   "games": {

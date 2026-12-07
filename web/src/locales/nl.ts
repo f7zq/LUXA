@@ -1420,6 +1420,12 @@ export const nl = {
         "label": "Opslag gebruikt",
         "total": "100 GB"
       }
+    },
+    "groups": {
+      "money": "Facturering",
+      "content": "Inhoud en gebruikers",
+      "system": "Systeem en toegang",
+      "support": "Ondersteuning en mededelingen"
     }
   },
   "games": {

@@ -1420,6 +1420,12 @@ export const ko = {
       },
       "title": "시스템 상태 및 백업",
       "sub": "서비스 상태, 스토리지 및 마지막 백업."
+    },
+    "groups": {
+      "money": "청구",
+      "content": "콘텐츠 및 사용자",
+      "support": "지원 및 공지사항",
+      "system": "시스템 및 접근"
     }
   },
   "games": {

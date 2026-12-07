@@ -1420,6 +1420,12 @@ export const sv = {
         "total": "100 GB",
         "label": "Förvaring används"
       }
+    },
+    "groups": {
+      "money": "Fakturering",
+      "system": "System och åtkomst",
+      "content": "Innehåll och användare",
+      "support": "Support och meddelanden"
     }
   },
   "games": {

@@ -49,7 +49,16 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
   return (
     <section className="card overflow-hidden p-0">
       <div className="relative">
-        <img src="/images/story-2.jpg" alt="" className="h-[150px] w-full object-cover lg:h-[210px]" />
+        {/* the cover is a branded band of its own: the story photographs are used by the story rail and the
+            people cards, so reusing one of them here made the same picture appear three times */}
+        <div className="profile-cover relative h-[150px] w-full lg:h-[210px]">
+          <span
+            aria-hidden
+            className="profile-cover-mark pointer-events-none absolute inset-0 grid select-none place-items-center ps-[0.34em] font-en text-[44px] font-bold leading-none tracking-[0.34em] lg:text-[58px]"
+          >
+            {t.app.name}
+          </span>
+        </div>
         <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
           {s.profile.avatar ? <img src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : initial}
         </span>

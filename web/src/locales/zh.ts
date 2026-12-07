@@ -1420,6 +1420,12 @@ export const zh = {
       },
       "title": "系统健康和备份",
       "sub": "服务状态、存储和上次备份。"
+    },
+    "groups": {
+      "money": "计费",
+      "support": "支持和通知",
+      "system": "系统及访问",
+      "content": "内容和用户"
     }
   },
   "games": {

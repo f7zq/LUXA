@@ -1420,6 +1420,12 @@ export const tr = {
         "used": "42GB",
         "total": "100GB"
       }
+    },
+    "groups": {
+      "money": "Faturalandırma",
+      "content": "İçerik ve kullanıcılar",
+      "system": "Sistem ve erişim",
+      "support": "Destek ve bildirimler"
     }
   },
   "games": {

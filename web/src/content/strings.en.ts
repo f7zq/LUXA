@@ -946,6 +946,7 @@ export const en: Dict = {
     now: 'Now',
     system: 'System',
     count: 'rows',
+    groups: { content: 'Content and users', support: 'Support and notices', money: 'Billing', system: 'System and access' },
     modules: [
       {
         id: 'overview',

@@ -1420,6 +1420,12 @@ export const pt = {
         "auto": "Backups automáticos agendados não estão disponíveis aqui.",
         "done": "Backup feito"
       }
+    },
+    "groups": {
+      "money": "Cobrança",
+      "content": "Conteúdo e usuários",
+      "support": "Suporte e avisos",
+      "system": "Sistema e acesso"
     }
   },
   "games": {

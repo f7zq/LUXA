@@ -852,6 +852,7 @@ export const adminHub = {
   now: 'الآن',
   system: 'النظام',
   count: 'صف',
+  groups: { content: 'المحتوى والمستخدمون', support: 'الدعم والتنبيهات', money: 'المالية', system: 'النظام والأمان' },
   modules: [
     {
       id: 'overview',

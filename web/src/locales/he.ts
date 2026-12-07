@@ -1420,6 +1420,12 @@ export const he = {
         "total": "100 GB",
         "label": "נעשה שימוש באחסון"
       }
+    },
+    "groups": {
+      "money": "חיוב",
+      "system": "מערכת וגישה",
+      "content": "תוכן ומשתמשים",
+      "support": "תמיכה והודעות"
     }
   },
   "games": {

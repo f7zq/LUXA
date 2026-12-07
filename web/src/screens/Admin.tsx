@@ -11,6 +11,14 @@ import { Toast } from '../ui/Toast';
    كل رقم وكل صف من الموكاب المعتمد أو مثال محلي قصير: مفيش خادم ومفيش بيانات حقيقية.
    كل زرار وفلتر بيعمل حاجة على الحالة المحلية دي، واللي مش متاح معلّم بوضوح كـ placeholder. */
 
+/* The module ids never leave the code: the captions below are the only translated part of the grouping. */
+const ADMIN_GROUPS = [
+  { id: 'content', ids: ['overview', 'users', 'content'] },
+  { id: 'support', ids: ['support', 'notify'] },
+  { id: 'money', ids: ['billing'] },
+  { id: 'system', ids: ['audit', 'roles', 'settings', 'health'] },
+] as const;
+
 type ModId = 'overview' | 'users' | 'content' | 'billing' | 'notify' | 'audit' | 'roles' | 'settings' | 'support' | 'health';
 
 type UserRow = { id: string; name: string; email: string; role: string; status: string; last: string; joined: string };
@@ -147,22 +155,35 @@ export function Admin() {
           <p className="m-0 mt-2 text-meta leading-[1.9] text-ink2">{a.sub}</p>
         </header>
 
-        <nav aria-label={h.navTitle} className="-mx-1 flex flex-wrap gap-1.5 px-1 pb-1">
-          {h.modules.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={mod === m.id}
-              onClick={() => setMod(m.id as ModId)}
-              className={
-                'flex flex-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold ' +
-                (mod === m.id ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
-              }
-            >
-              <Icon name={m.icon as IconName} size={13} />
-              {m.label}
-            </button>
-          ))}
+        {/* the modules are grouped instead of running as one long row: related screens sit under their own
+            caption, so eleven destinations read as four clusters at any width */}
+        <nav aria-label={h.navTitle} className="-mx-1 grid grid-cols-1 gap-x-6 gap-y-3 px-1 pb-1 sm:grid-cols-2">
+          {ADMIN_GROUPS.map((g) => {
+            const list = h.modules.filter((m) => (g.ids as readonly string[]).includes(m.id));
+            if (list.length === 0) return null;
+            return (
+              <div key={g.id} className="flex min-w-0 flex-col gap-1.5">
+                <span className="text-[9.5px] font-semibold tracking-[0.06em] text-ink3">{h.groups[g.id]}</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {list.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      aria-pressed={mod === m.id}
+                      onClick={() => setMod(m.id as ModId)}
+                      className={
+                        'flex flex-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold ' +
+                        (mod === m.id ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
+                      }
+                    >
+                      <Icon name={m.icon as IconName} size={13} />
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         {mod === 'overview' ? (

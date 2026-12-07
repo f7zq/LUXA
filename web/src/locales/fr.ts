@@ -1420,6 +1420,12 @@ export const fr = {
         "used": "42 Go",
         "total": "100 Go"
       }
+    },
+    "groups": {
+      "money": "Facturation",
+      "system": "Système et accès",
+      "support": "Assistance et avis",
+      "content": "Contenu et utilisateurs"
     }
   },
   "games": {

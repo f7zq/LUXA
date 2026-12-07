@@ -1420,6 +1420,12 @@ export const pl = {
         "label": "Używana pamięć",
         "used": "42 GB"
       }
+    },
+    "groups": {
+      "content": "Treść i użytkownicy",
+      "money": "Rozliczenia",
+      "system": "System i dostęp",
+      "support": "Wsparcie i powiadomienia"
     }
   },
   "games": {

@@ -1420,6 +1420,12 @@ export const id = {
       },
       "sub": "Status layanan, penyimpanan dan cadangan terakhir.",
       "title": "Kesehatan sistem dan cadangan"
+    },
+    "groups": {
+      "money": "Penagihan",
+      "system": "Sistem dan akses",
+      "support": "Dukungan dan pemberitahuan",
+      "content": "Konten dan pengguna"
     }
   },
   "games": {

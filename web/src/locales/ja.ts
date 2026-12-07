@@ -1420,6 +1420,12 @@ export const ja = {
         "label": "使用済みストレージ",
         "total": "100GB"
       }
+    },
+    "groups": {
+      "money": "請求する",
+      "content": "コンテンツとユーザー",
+      "support": "サポートとお知らせ",
+      "system": "システムとアクセス"
     }
   },
   "games": {
