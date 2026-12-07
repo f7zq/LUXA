@@ -11,7 +11,10 @@ const VERSION = 'luxa-shell-1';
 const SHELL = [
   '/',
   '/index.html',
-  '/manifest.webmanifest',
+  '/site.webmanifest',
+  '/favicon.ico',
+  '/favicon-16.png',
+  '/favicon-32.png',
   '/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

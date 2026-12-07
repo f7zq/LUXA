@@ -182,7 +182,7 @@ export function Landing() {
           </div>
           <Link
             to="/register"
-            className="mt-3.5 flex h-12 items-center justify-center gap-2 rounded-[10px] bg-goldgrad text-base2 font-bold text-goldInk shadow-goldBtn lg:mt-0 lg:w-[180px]"
+            className="mt-3.5 flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-goldgrad px-5 text-base2 font-bold text-goldInk shadow-goldBtn lg:mt-0 lg:min-w-[180px] lg:px-6"
           >
             {l.band.cta}
             <span aria-hidden="true" className="hidden lg:inline">{l.band.arrow}</span>
