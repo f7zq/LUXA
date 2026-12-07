@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twenty-seventh controlled batch enriching the next 20 uncovered vocabulary sense IDs after commitment in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "committee",
+      "word": "committee",
+      "level": "B2",
+      "source_definition": "A group of people chosen to make decisions or discuss plans for a larger organization.",
+      "source_ar": "لجنة",
+      "collocations": [
+        {
+          "en": "organizing committee",
+          "ar": "اللجنة المنظمة"
+        },
+        {
+          "en": "committee meeting",
+          "ar": "اجتماع اللجنة"
+        }
+      ],
+      "additional_example": {
+        "en": "The committee will review the proposals and make a decision next week.",
+        "ar": "ستراجع اللجنة المقترحات وتتخذ قرارًا الأسبوع المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a committee?",
+        "answer": "a group chosen to discuss or decide something",
+        "options": [
+          "a group chosen to discuss or decide something",
+          "a single person working alone",
+          "a public building for sports",
+          "a list of personal phone numbers"
+        ],
+        "explanation_en": "A committee is a group appointed or selected to consider a topic, organize work, or make decisions."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "common",
+      "word": "common",
+      "level": "A1",
+      "source_definition": "Happening often or found in many places, or shared by two or more people or things.",
+      "source_ar": "شائع",
+      "collocations": [
+        {
+          "en": "common mistake",
+          "ar": "خطأ شائع"
+        },
+        {
+          "en": "common sense",
+          "ar": "الحس السليم"
+        }
+      ],
+      "additional_example": {
+        "en": "It's common for beginners to make mistakes when learning a new language.",
+        "ar": "من الشائع أن يرتكب المبتدئون أخطاء عند تعلم لغة جديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If something is common, it is…",
+        "answer": "usual or found often",
+        "options": [
+          "impossible to find",
+          "usual or found often",
+          "always dangerous",
+          "very expensive"
+        ],
+        "explanation_en": "Common describes something that happens often, is widespread, or is shared."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "commonly",
+      "word": "commonly",
+      "level": "B2",
+      "source_definition": "Often, usually, or by most people.",
+      "source_ar": "عادة",
+      "collocations": [
+        {
+          "en": "commonly used",
+          "ar": "مستخدم على نطاق واسع"
+        },
+        {
+          "en": "commonly known",
+          "ar": "معروف على نطاق واسع"
+        }
+      ],
+      "additional_example": {
+        "en": "This expression is commonly used in everyday American English.",
+        "ar": "يُستخدم هذا التعبير عادةً في الإنجليزية الأمريكية اليومية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a word is commonly used, it is…",
+        "answer": "used often by many people",
+        "options": [
+          "used only once",
+          "used often by many people",
+          "never used in speech",
+          "known by one person only"
+        ],
+        "explanation_en": "Commonly is an adverb meaning often or by many people."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "communicate",
+      "word": "communicate",
+      "level": "A2",
+      "source_definition": "To share information, ideas, or feelings with someone by speaking, writing, or body language.",
+      "source_ar": "يتواصل",
+      "collocations": [
+        {
+          "en": "communicate clearly",
+          "ar": "يتواصل بوضوح"
+        },
+        {
+          "en": "communicate with someone",
+          "ar": "يتواصل مع شخص"
+        }
+      ],
+      "additional_example": {
+        "en": "Good teammates communicate clearly when they work on a project.",
+        "ar": "يتواصل أعضاء الفريق الجيدون بوضوح عندما يعملون على مشروع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How can people communicate?",
+        "answer": "by speaking, writing, or using gestures",
+        "options": [
+          "only by sleeping",
+          "by speaking, writing, or using gestures",
+          "only by looking at the sky",
+          "without sharing any information"
+        ],
+        "explanation_en": "Communicate means share information or feelings through speech, writing, signs, or other methods."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "communication",
+      "word": "communication",
+      "level": "B1",
+      "source_definition": "The act of sharing information or feelings with others, or a message or system used for sending information.",
+      "source_ar": "تواصل",
+      "collocations": [
+        {
+          "en": "clear communication",
+          "ar": "تواصل واضح"
+        },
+        {
+          "en": "communication skills",
+          "ar": "مهارات التواصل"
+        }
+      ],
+      "additional_example": {
+        "en": "Clear communication helps a team avoid misunderstandings.",
+        "ar": "يساعد التواصل الواضح الفريق على تجنب سوء الفهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What are communication skills?",
+        "answer": "skills used to share and understand information",
+        "options": [
+          "skills used to share and understand information",
+          "skills used only to repair machines",
+          "the ability to run very fast",
+          "knowledge of every country"
+        ],
+        "explanation_en": "Communication is the process of sharing information, ideas, and feelings."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "community",
+      "word": "community",
+      "level": "A2",
+      "source_definition": "All the people who live in the same area, or a group of people who share common interests or backgrounds.",
+      "source_ar": "مجتمع محلي",
+      "collocations": [
+        {
+          "en": "local community",
+          "ar": "المجتمع المحلي"
+        },
+        {
+          "en": "online community",
+          "ar": "مجتمع إلكتروني"
+        }
+      ],
+      "additional_example": {
+        "en": "The local community organized a clean-up day in the park.",
+        "ar": "نظم المجتمع المحلي يومًا لتنظيف الحديقة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an online community?",
+        "answer": "a group of people who connect on the internet",
+        "options": [
+          "a group of people who connect on the internet",
+          "a building with no internet access",
+          "a single computer program",
+          "a list of weather reports"
+        ],
+        "explanation_en": "A community is a group connected by location, shared interests, or another common feature."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "company",
+      "word": "company",
+      "level": "A1",
+      "source_definition": "A business organization that sells goods or services, or the state of being with another person.",
+      "source_ar": "شركة",
+      "collocations": [
+        {
+          "en": "technology company",
+          "ar": "شركة تكنولوجيا"
+        },
+        {
+          "en": "work for a company",
+          "ar": "يعمل لدى شركة"
+        }
+      ],
+      "additional_example": {
+        "en": "She works for a small company that makes educational apps.",
+        "ar": "تعمل لدى شركة صغيرة تصنع تطبيقات تعليمية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “He works for a software company,” what does “company” mean?",
+        "answer": "a business organization",
+        "options": [
+          "a business organization",
+          "a group of friends visiting",
+          "a kind of school subject",
+          "a piece of office furniture"
+        ],
+        "explanation_en": "Company can mean a business organization; it can also mean being with other people."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "compare",
+      "word": "compare",
+      "level": "A1",
+      "source_definition": "To look at two or more things to see how they are similar or different.",
+      "source_ar": "يقارن",
+      "collocations": [
+        {
+          "en": "compare prices",
+          "ar": "يقارن الأسعار"
+        },
+        {
+          "en": "compare two options",
+          "ar": "يقارن بين خيارين"
+        }
+      ],
+      "additional_example": {
+        "en": "Let's compare the two phones before we choose one.",
+        "ar": "دعنا نقارن الهاتفين قبل أن نختار أحدهما."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why do people compare two products?",
+        "answer": "to notice their similarities and differences",
+        "options": [
+          "to make both products disappear",
+          "to notice their similarities and differences",
+          "to avoid learning their names",
+          "to change the weather"
+        ],
+        "explanation_en": "Compare means examine things to identify what is similar and what is different."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "comparison",
+      "word": "comparison",
+      "level": "B1",
+      "source_definition": "The act of comparing two or more people or things to notice similarities and differences.",
+      "source_ar": "مقارنة",
+      "collocations": [
+        {
+          "en": "make a comparison",
+          "ar": "يعقد مقارنة"
+        },
+        {
+          "en": "in comparison with",
+          "ar": "بالمقارنة مع"
+        }
+      ],
+      "additional_example": {
+        "en": "A comparison of the two plans shows that the second one costs less.",
+        "ar": "تُظهر مقارنة الخطتين أن تكلفة الثانية أقل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a comparison help you identify?",
+        "answer": "similarities and differences",
+        "options": [
+          "only the names of objects",
+          "similarities and differences",
+          "the age of every person",
+          "the exact time of an event"
+        ],
+        "explanation_en": "A comparison is an examination of two or more things to see how they are alike or different."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "compete",
+      "word": "compete",
+      "level": "A2",
+      "source_definition": "To try to win a game, race, or prize, or to try to be more successful than others.",
+      "source_ar": "يتنافس",
+      "collocations": [
+        {
+          "en": "compete in a race",
+          "ar": "يتنافس في سباق"
+        },
+        {
+          "en": "compete for a prize",
+          "ar": "يتنافس على جائزة"
+        }
+      ],
+      "additional_example": {
+        "en": "Five teams will compete in the final tournament.",
+        "ar": "ستتنافس خمسة فرق في البطولة النهائية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If two teams compete, they…",
+        "answer": "try to win against each other",
+        "options": [
+          "help each other avoid the game",
+          "try to win against each other",
+          "leave before the game starts",
+          "watch a movie together"
+        ],
+        "explanation_en": "Compete means try to win or achieve something against other people or groups."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "competition",
+      "word": "competition",
+      "level": "A2",
+      "source_definition": "An organized event where people try to win a prize, or the situation in which people or businesses try to beat each other.",
+      "source_ar": "مسابقة",
+      "collocations": [
+        {
+          "en": "enter a competition",
+          "ar": "يشارك في مسابقة"
+        },
+        {
+          "en": "strong competition",
+          "ar": "منافسة قوية"
+        }
+      ],
+      "additional_example": {
+        "en": "Our school is holding a writing competition this month.",
+        "ar": "تنظم مدرستنا مسابقة للكتابة هذا الشهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What happens in a competition?",
+        "answer": "people try to win or do better than others",
+        "options": [
+          "everyone receives the same job automatically",
+          "people try to win or do better than others",
+          "nobody takes part",
+          "people agree not to try"
+        ],
+        "explanation_en": "Competition can be an event with winners or the general situation of trying to do better than others."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "competitive",
+      "word": "competitive",
+      "level": "B1",
+      "source_definition": "Wanting very much to win or be more successful than others, or involving strong competition.",
+      "source_ar": "تنافسي",
+      "collocations": [
+        {
+          "en": "competitive market",
+          "ar": "سوق تنافسي"
+        },
+        {
+          "en": "competitive person",
+          "ar": "شخص يحب المنافسة"
+        }
+      ],
+      "additional_example": {
+        "en": "The company operates in a highly competitive market.",
+        "ar": "تعمل الشركة في سوق شديد التنافسية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A competitive market has…",
+        "answer": "businesses trying to attract the same customers",
+        "options": [
+          "no businesses at all",
+          "businesses trying to attract the same customers",
+          "only one product forever",
+          "no customers"
+        ],
+        "explanation_en": "Competitive can describe someone eager to win or a situation where people or businesses compete strongly."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "competitor",
+      "word": "competitor",
+      "level": "B1",
+      "source_definition": "A person, team, or company that competes against another.",
+      "source_ar": "منافس",
+      "collocations": [
+        {
+          "en": "main competitor",
+          "ar": "المنافس الرئيسي"
+        },
+        {
+          "en": "business competitor",
+          "ar": "منافس تجاري"
+        }
+      ],
+      "additional_example": {
+        "en": "Our biggest competitor released a similar product last week.",
+        "ar": "أطلق أكبر منافس لنا منتجًا مشابهًا الأسبوع الماضي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a competitor?",
+        "answer": "someone or a group trying to win against you",
+        "options": [
+          "someone or a group trying to win against you",
+          "a person who repairs your house",
+          "someone who buys every product",
+          "a person who never takes part"
+        ],
+        "explanation_en": "A competitor is a person, team, or organization taking part in competition against another."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "complain",
+      "word": "complain",
+      "level": "A2",
+      "source_definition": "To say that something is wrong, annoying, or not satisfactory.",
+      "source_ar": "يشتكي",
+      "collocations": [
+        {
+          "en": "complain about the service",
+          "ar": "يشتكي من الخدمة"
+        },
+        {
+          "en": "complain to the manager",
+          "ar": "يشتكي إلى المدير"
+        }
+      ],
+      "additional_example": {
+        "en": "Several customers complained about the long waiting time.",
+        "ar": "اشتكى عدة عملاء من طول وقت الانتظار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you complain about a service, you…",
+        "answer": "say that you are unhappy with it",
+        "options": [
+          "say that you are unhappy with it",
+          "recommend it to everyone",
+          "pay for it twice",
+          "stop using all services forever"
+        ],
+        "explanation_en": "Complain means express dissatisfaction or say that something is wrong."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "complaint",
+      "word": "complaint",
+      "level": "B1",
+      "source_definition": "A statement expressing dissatisfaction or saying that something is wrong.",
+      "source_ar": "شكوى",
+      "collocations": [
+        {
+          "en": "make a complaint",
+          "ar": "يقدم شكوى"
+        },
+        {
+          "en": "customer complaint",
+          "ar": "شكوى عميل"
+        }
+      ],
+      "additional_example": {
+        "en": "The hotel received a complaint about the noise at night.",
+        "ar": "تلقى الفندق شكوى بشأن الضوضاء ليلًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a complaint?",
+        "answer": "a statement that something is unsatisfactory",
+        "options": [
+          "a statement that something is unsatisfactory",
+          "a promise to buy something",
+          "a list of holiday destinations",
+          "a message saying thank you"
+        ],
+        "explanation_en": "A complaint is an expression of dissatisfaction, often about a product, service, or situation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "complete",
+      "word": "complete",
+      "level": "A1",
+      "source_definition": "Having all parts and nothing missing, or finished; to finish doing or making something.",
+      "source_ar": "كامل",
+      "collocations": [
+        {
+          "en": "complete the task",
+          "ar": "يكمل المهمة"
+        },
+        {
+          "en": "complete set",
+          "ar": "مجموعة كاملة"
+        }
+      ],
+      "additional_example": {
+        "en": "Please complete the form and send it before Friday.",
+        "ar": "يُرجى إكمال النموذج وإرساله قبل يوم الجمعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a task is complete, it is…",
+        "answer": "finished",
+        "options": [
+          "just beginning",
+          "finished",
+          "missing every part",
+          "impossible to start"
+        ],
+        "explanation_en": "Complete can mean finished or having every necessary part; as a verb, it means finish something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "completely",
+      "word": "completely",
+      "level": "A2",
+      "source_definition": "Totally; in every way possible.",
+      "source_ar": "تمامًا",
+      "collocations": [
+        {
+          "en": "completely different",
+          "ar": "مختلف تمامًا"
+        },
+        {
+          "en": "completely understand",
+          "ar": "يفهم تمامًا"
+        }
+      ],
+      "additional_example": {
+        "en": "I completely understand why you need more time.",
+        "ar": "أفهم تمامًا لماذا تحتاج إلى مزيد من الوقت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “completely full” mean?",
+        "answer": "full with no space left",
+        "options": [
+          "almost empty",
+          "full with no space left",
+          "half full",
+          "not open"
+        ],
+        "explanation_en": "Completely means totally or fully, with nothing left out."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "complex",
+      "word": "complex",
+      "level": "B1",
+      "source_definition": "Having many connected parts and difficult to understand; a group of related buildings or a psychological feeling.",
+      "source_ar": "معقد",
+      "collocations": [
+        {
+          "en": "complex problem",
+          "ar": "مشكلة معقدة"
+        },
+        {
+          "en": "apartment complex",
+          "ar": "مجمع سكني"
+        }
+      ],
+      "additional_example": {
+        "en": "The software solves a complex problem by breaking it into smaller steps.",
+        "ar": "يحل البرنامج مشكلة معقدة عن طريق تقسيمها إلى خطوات أصغر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A complex problem is usually…",
+        "answer": "made up of many connected parts",
+        "options": [
+          "very simple and easy",
+          "made up of many connected parts",
+          "already solved",
+          "unrelated to anything"
+        ],
+        "explanation_en": "Complex describes something with many connected parts that may be difficult to understand or manage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "complicated",
+      "word": "complicated",
+      "level": "B2",
+      "source_definition": "Involving many details or parts that make something hard to understand or deal with.",
+      "source_ar": "معقد",
+      "collocations": [
+        {
+          "en": "complicated process",
+          "ar": "عملية معقدة"
+        },
+        {
+          "en": "complicated situation",
+          "ar": "موقف معقد"
+        }
+      ],
+      "additional_example": {
+        "en": "The instructions looked complicated, so I asked for a simpler explanation.",
+        "ar": "بدت التعليمات معقدة، لذلك طلبت شرحًا أبسط."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If instructions are complicated, they are…",
+        "answer": "difficult to understand or follow",
+        "options": [
+          "very short and obvious",
+          "difficult to understand or follow",
+          "written in large letters only",
+          "always incorrect"
+        ],
+        "explanation_en": "Complicated describes something with many details or steps that make it hard to understand or handle."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "component",
+      "word": "component",
+      "level": "B2",
+      "source_definition": "One of the individual parts that make up a larger machine, system, or plan.",
+      "source_ar": "مكون",
+      "collocations": [
+        {
+          "en": "key component",
+          "ar": "مكون أساسي"
+        },
+        {
+          "en": "electronic component",
+          "ar": "مكون إلكتروني"
+        }
+      ],
+      "additional_example": {
+        "en": "The battery is an important component of the device.",
+        "ar": "البطارية مكون مهم في الجهاز."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a component of a machine?",
+        "answer": "one of the parts that make up the machine",
+        "options": [
+          "one of the parts that make up the machine",
+          "a person who buys the machine",
+          "the place where the machine is sold",
+          "a color used to paint the machine"
+        ],
+        "explanation_en": "A component is one part of a larger whole, such as a machine, system, or plan."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
