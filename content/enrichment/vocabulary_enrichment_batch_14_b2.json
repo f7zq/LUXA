@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-14",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-13",
+    "source_order_start": 220,
+    "source_order_end": 239
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-221",
+      "source_item_id": "extraordinary",
+      "word": "extraordinary",
+      "level": "B2",
+      "meaning_ar": "غير عادي أو مميز بدرجة كبيرة",
+      "definition_en": "Very unusual, special, or surprising; much better or greater than ordinary.",
+      "ipa": "/ɪkˈstrɔːrdəˌneri/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "extraordinary achievement",
+        "extraordinary talent",
+        "extraordinary circumstances",
+        "extraordinary effort"
+      ],
+      "examples": [
+        {
+          "en": "She made an extraordinary effort to finish the project.",
+          "ar": "بذلت جهدًا استثنائيًا لإنهاء المشروع."
+        },
+        {
+          "en": "The museum has an extraordinary collection of photographs.",
+          "ar": "يضم المتحف مجموعة استثنائية من الصور."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It was an ___ performance that impressed everyone.",
+        "options": [
+          "extraordinary",
+          "external",
+          "efficient"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Extraordinary means very unusual, special, or much better than ordinary."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-222",
+      "source_item_id": "facility",
+      "word": "facility",
+      "level": "B2",
+      "meaning_ar": "مرفق أو مبنى أو خدمة أو معدات لغرض محدد",
+      "definition_en": "A building, service, or piece of equipment provided for a particular purpose.",
+      "ipa": "/fəˈsɪləti/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "sports facility",
+        "medical facility",
+        "research facility",
+        "modern facilities"
+      ],
+      "examples": [
+        {
+          "en": "The university has a modern sports facility.",
+          "ar": "تمتلك الجامعة مرفقًا رياضيًا حديثًا."
+        },
+        {
+          "en": "The town needs better medical facilities.",
+          "ar": "تحتاج البلدة إلى مرافق طبية أفضل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company opened a new training ___.",
+        "options": [
+          "facility",
+          "failure",
+          "firm"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A facility is a building, service, or equipment provided for a particular purpose."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-223",
+      "source_item_id": "failure",
+      "word": "failure",
+      "level": "B2",
+      "meaning_ar": "فشل أو عدم نجاح؛ تعطل آلة أو نظام",
+      "definition_en": "A lack of success in doing something, or the stopping of a machine or system from working.",
+      "ipa": "/ˈfeɪljɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "complete failure",
+        "failure rate",
+        "system failure",
+        "fear of failure"
+      ],
+      "examples": [
+        {
+          "en": "The project was a failure because it lacked planning.",
+          "ar": "فشل المشروع بسبب افتقاره إلى التخطيط."
+        },
+        {
+          "en": "A power failure stopped the machines.",
+          "ar": "أدى انقطاع الكهرباء إلى توقف الآلات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report examined the causes of the system ___.",
+        "options": [
+          "failure",
+          "fault",
+          "facility"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Failure is a lack of success or a situation in which something stops working."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-224",
+      "source_item_id": "faith",
+      "word": "faith",
+      "level": "B2",
+      "meaning_ar": "إيمان أو ثقة قوية بشخص أو شيء",
+      "definition_en": "Strong trust or confidence in someone or something, or strong religious belief.",
+      "ipa": "/feɪθ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "have faith in",
+        "lose faith",
+        "faith in yourself",
+        "keep the faith"
+      ],
+      "examples": [
+        {
+          "en": "She has faith in her team's ability.",
+          "ar": "لديها ثقة في قدرة فريقها."
+        },
+        {
+          "en": "His faith helped him remain hopeful during difficult times.",
+          "ar": "ساعده إيمانه على الاحتفاظ بالأمل في الأوقات الصعبة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You need to have ___ in your own abilities.",
+        "options": [
+          "faith",
+          "fault",
+          "feedback"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Faith means strong trust or confidence, or religious belief."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-225",
+      "source_item_id": "fault",
+      "word": "fault",
+      "level": "B2",
+      "meaning_ar": "خطأ أو مسؤولية عن مشكلة؛ عيب أو نقطة ضعف",
+      "definition_en": "Responsibility for a mistake or problem, or a weakness or flaw in something.",
+      "ipa": "/fɔːlt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "my fault",
+        "find fault with",
+        "at fault",
+        "fault in the system"
+      ],
+      "examples": [
+        {
+          "en": "The accident was not entirely his fault.",
+          "ar": "لم يكن الحادث خطأه بالكامل."
+        },
+        {
+          "en": "The technician found a fault in the electrical system.",
+          "ar": "اكتشف الفني عيبًا في النظام الكهربائي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It was my ___ that the file was not saved.",
+        "options": [
+          "fault",
+          "failure",
+          "fee"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Fault can mean responsibility for a mistake or a weakness in something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-226",
+      "source_item_id": "feather",
+      "word": "feather",
+      "level": "B2",
+      "meaning_ar": "ريشة تغطي جسم الطائر وجناحيه",
+      "definition_en": "One of the soft, light parts that cover a bird's body and wings.",
+      "ipa": "/ˈfeðɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "bird's feather",
+        "feather pillow",
+        "soft feather",
+        "feather pattern"
+      ],
+      "examples": [
+        {
+          "en": "A blue feather lay on the ground.",
+          "ar": "كانت ريشة زرقاء ملقاة على الأرض."
+        },
+        {
+          "en": "The bird uses its feathers to stay warm.",
+          "ar": "يستخدم الطائر ريشه ليظل دافئًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The child found a small ___ beside the nest.",
+        "options": [
+          "feather",
+          "flame",
+          "flash"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A feather is one of the soft, light parts covering a bird."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-227",
+      "source_item_id": "fee",
+      "word": "fee",
+      "level": "B2",
+      "meaning_ar": "رسوم مالية مقابل خدمة أو دخول أو تسجيل",
+      "definition_en": "An amount of money paid for a professional service, entrance, or registration.",
+      "ipa": "/fiː/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "entrance fee",
+        "annual fee",
+        "registration fee",
+        "pay a fee"
+      ],
+      "examples": [
+        {
+          "en": "There is a small fee to enter the museum.",
+          "ar": "هناك رسوم بسيطة لدخول المتحف."
+        },
+        {
+          "en": "The bank charges a monthly service fee.",
+          "ar": "يفرض البنك رسوم خدمة شهرية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You must pay a registration ___ before the course begins.",
+        "options": [
+          "fee",
+          "faith",
+          "fault"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A fee is money paid for a service, entrance, or registration."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-228",
+      "source_item_id": "feedback",
+      "word": "feedback",
+      "level": "B2",
+      "meaning_ar": "ملاحظات أو آراء تساعد على تحسين الأداء",
+      "definition_en": "Advice, comments, or opinions about how well someone did something or how good a product is.",
+      "ipa": "/ˈfiːdbæk/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "give feedback",
+        "positive feedback",
+        "constructive feedback",
+        "customer feedback"
+      ],
+      "examples": [
+        {
+          "en": "The teacher gave me useful feedback on my writing.",
+          "ar": "قدم لي المعلم ملاحظات مفيدة على كتابتي."
+        },
+        {
+          "en": "Customer feedback helped the company improve its service.",
+          "ar": "ساعدت ملاحظات العملاء الشركة على تحسين خدمتها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please give us ___ on the new learning activity.",
+        "options": [
+          "feedback",
+          "faith",
+          "finding"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Feedback is advice or comments about performance or quality."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-229",
+      "source_item_id": "fellow",
+      "word": "fellow",
+      "level": "B2",
+      "meaning_ar": "زميل أو شخص يشاركك وظيفة أو اهتمامًا أو وضعًا",
+      "definition_en": "Used to describe people who share the same job, interest, situation, or country as you.",
+      "ipa": "/ˈfeloʊ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "fellow students",
+        "fellow workers",
+        "fellow citizens",
+        "a fellow member"
+      ],
+      "examples": [
+        {
+          "en": "I discussed the idea with my fellow students.",
+          "ar": "ناقشت الفكرة مع زملائي الطلاب."
+        },
+        {
+          "en": "She introduced me to a fellow researcher.",
+          "ar": "قدمتني إلى زميل باحث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The event brought together ___ professionals from many countries.",
+        "options": [
+          "fellow",
+          "former",
+          "firm"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Fellow describes people who share the same work, interest, or situation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-230",
+      "source_item_id": "finance",
+      "word": "finance",
+      "level": "B2",
+      "meaning_ar": "التمويل وإدارة الأموال؛ يموّل مشروعًا",
+      "definition_en": "The management of large amounts of money, or (plural) the money someone has; to provide money for a project or purchase.",
+      "ipa": "/ˈfaɪnæns/ (or /fəˈnæns/)",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "personal finance",
+        "finance department",
+        "finance a project",
+        "finance a purchase"
+      ],
+      "examples": [
+        {
+          "en": "She studied finance at university.",
+          "ar": "درست التمويل في الجامعة."
+        },
+        {
+          "en": "The bank agreed to finance the new project.",
+          "ar": "وافق البنك على تمويل المشروع الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company needs additional ___ to expand.",
+        "options": [
+          "finance",
+          "finding",
+          "fortune"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Finance concerns managing money; as a verb, it means provide money for something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-231",
+      "source_item_id": "finding",
+      "word": "finding",
+      "level": "B2",
+      "meaning_ar": "نتيجة أو معلومة تم التوصل إليها من بحث أو تحقيق",
+      "definition_en": "Information or a conclusion discovered as the result of research or an investigation.",
+      "ipa": "/ˈfaɪndɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "research findings",
+        "key finding",
+        "major finding",
+        "findings suggest"
+      ],
+      "examples": [
+        {
+          "en": "The findings suggest that the new method is effective.",
+          "ar": "تشير النتائج إلى أن الطريقة الجديدة فعّالة."
+        },
+        {
+          "en": "The investigation produced several important findings.",
+          "ar": "أسفر التحقيق عن عدة نتائج مهمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report presents the main ___ of the study.",
+        "options": [
+          "findings",
+          "finances",
+          "feedback"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A finding is information or a conclusion discovered through research or investigation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-232",
+      "source_item_id": "firm",
+      "word": "firm",
+      "level": "B2",
+      "meaning_ar": "شركة تجارية، خاصة شركة تقدم خدمات مهنية",
+      "definition_en": "A business or company, especially one providing professional services such as law, accounting, or consulting.",
+      "ipa": "/fɝm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "law firm",
+        "accounting firm",
+        "consulting firm",
+        "firm owner"
+      ],
+      "examples": [
+        {
+          "en": "He works for a large law firm.",
+          "ar": "يعمل لدى شركة محاماة كبيرة."
+        },
+        {
+          "en": "The firm provides advice to small businesses.",
+          "ar": "تقدم الشركة استشارات للشركات الصغيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She joined a consulting ___ after graduation.",
+        "options": [
+          "firm",
+          "facility",
+          "fellow"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A firm is a business or company, often one providing professional services."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-233",
+      "source_item_id": "flame",
+      "word": "flame",
+      "level": "B2",
+      "meaning_ar": "لهب ساخن ومضيء ناتج عن احتراق",
+      "definition_en": "A bright, hot, glowing stream of burning gas from a fire.",
+      "ipa": "/fleɪm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "flame of a candle",
+        "bright flame",
+        "flame spread",
+        "open flame"
+      ],
+      "examples": [
+        {
+          "en": "A small flame appeared at the top of the candle.",
+          "ar": "ظهر لهب صغير أعلى الشمعة."
+        },
+        {
+          "en": "Keep paper away from an open flame.",
+          "ar": "أبعد الورق عن اللهب المكشوف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The match produced a brief ___.",
+        "options": [
+          "flame",
+          "flash",
+          "feather"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A flame is the bright, hot stream of gas produced by fire."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-234",
+      "source_item_id": "flash",
+      "word": "flash",
+      "level": "B2",
+      "meaning_ar": "وميض ضوء سريع؛ يلمع فجأة أو بسرعة",
+      "definition_en": "A sudden bright light that lasts only a moment, or a quick memory card; to shine brightly and briefly.",
+      "ipa": "/flæʃ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "flash of light",
+        "flash memory",
+        "flash a warning",
+        "flash briefly"
+      ],
+      "examples": [
+        {
+          "en": "A flash of lightning lit up the sky.",
+          "ar": "أضاء وميض البرق السماء."
+        },
+        {
+          "en": "The camera flashed when I took the picture.",
+          "ar": "أضاء فلاش الكاميرا عندما التقطت الصورة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I saw a sudden ___ of light outside.",
+        "options": [
+          "flash",
+          "flame",
+          "float"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Flash can mean a brief bright light or the act of shining suddenly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-235",
+      "source_item_id": "flexible",
+      "word": "flexible",
+      "level": "B2",
+      "meaning_ar": "مرن أو قابل للتكيف وتغيير الخطط",
+      "definition_en": "Able to bend easily without breaking, or willing to change plans and adapt easily.",
+      "ipa": "/ˈfleksəbəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "flexible schedule",
+        "flexible approach",
+        "remain flexible",
+        "flexible working hours"
+      ],
+      "examples": [
+        {
+          "en": "My manager allows flexible working hours.",
+          "ar": "يسمح لي مديري بساعات عمل مرنة."
+        },
+        {
+          "en": "We need a flexible plan in case the weather changes.",
+          "ar": "نحتاج إلى خطة مرنة في حال تغير الطقس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A ___ schedule can help employees balance work and family.",
+        "options": [
+          "flexible",
+          "folding",
+          "former"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Flexible means able to bend or willing to adapt to changing conditions."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-236",
+      "source_item_id": "float",
+      "word": "float",
+      "level": "B2",
+      "meaning_ar": "يطفو على سطح سائل أو يتحرك بخفة في الهواء",
+      "definition_en": "To stay on the surface of a liquid without sinking, or move slowly and lightly through the air.",
+      "ipa": "/floʊt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "float on water",
+        "float in the air",
+        "float freely",
+        "help someone float"
+      ],
+      "examples": [
+        {
+          "en": "Wood can float on water.",
+          "ar": "يمكن للخشب أن يطفو على الماء."
+        },
+        {
+          "en": "A balloon floated slowly toward the ceiling.",
+          "ar": "تحرك بالون ببطء نحو السقف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Small pieces of ice ___ on the surface.",
+        "options": [
+          "float",
+          "fold",
+          "flash"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Float means stay on a liquid's surface or move lightly through the air."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-237",
+      "source_item_id": "folding",
+      "word": "folding",
+      "level": "B2",
+      "meaning_ar": "قابل للطي أو مصمم ليُطوى لتوفير المساحة",
+      "definition_en": "Designed to fold flat so it takes up less space when stored or carried.",
+      "ipa": "/ˈfoʊldɪŋ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "folding chair",
+        "folding table",
+        "folding screen",
+        "folding bicycle"
+      ],
+      "examples": [
+        {
+          "en": "We keep a folding chair in the car.",
+          "ar": "نحتفظ بكرسي قابل للطي في السيارة."
+        },
+        {
+          "en": "The folding table is easy to store.",
+          "ar": "من السهل تخزين الطاولة القابلة للطي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They bought a ___ bike for their small apartment.",
+        "options": [
+          "folding",
+          "flexible",
+          "former"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Folding describes something designed to fold flat for storage or carrying."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-238",
+      "source_item_id": "forgive",
+      "word": "forgive",
+      "level": "B2",
+      "meaning_ar": "يسامح شخصًا ويتوقف عن الشعور بالغضب تجاهه",
+      "definition_en": "To stop feeling angry with someone who hurt you or made a mistake.",
+      "ipa": "/fɚˈɡɪv/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "forgive someone",
+        "forgive a mistake",
+        "forgive and forget",
+        "hard to forgive"
+      ],
+      "examples": [
+        {
+          "en": "It can take time to forgive someone who hurt you.",
+          "ar": "قد يستغرق الأمر وقتًا لمسامحة شخص آذاك."
+        },
+        {
+          "en": "She decided to forgive him for the misunderstanding.",
+          "ar": "قررت أن تسامحه على سوء الفهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It is not always easy to ___ a serious mistake.",
+        "options": [
+          "forgive",
+          "forget",
+          "fault"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Forgive means stop feeling angry with someone for something they did."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-239",
+      "source_item_id": "former",
+      "word": "former",
+      "level": "B2",
+      "meaning_ar": "سابق أو كان يشغل منصبًا في الماضي؛ الأول من شيئين",
+      "definition_en": "Having had a particular job, role, or status in the past; or the first of two things just mentioned.",
+      "ipa": "/ˈfɔːrmɚ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "former president",
+        "former employee",
+        "former colleague",
+        "the former option"
+      ],
+      "examples": [
+        {
+          "en": "The former manager now works abroad.",
+          "ar": "يعمل المدير السابق الآن في الخارج."
+        },
+        {
+          "en": "Of the two plans, I prefer the former.",
+          "ar": "من بين الخطتين، أفضل الأولى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ director will attend the meeting as a guest.",
+        "options": [
+          "former",
+          "fellow",
+          "firm"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Former refers to a past role or to the first of two things mentioned."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-240",
+      "source_item_id": "fortune",
+      "word": "fortune",
+      "level": "B2",
+      "meaning_ar": "ثروة كبيرة أو حظ جيد أو سيئ",
+      "definition_en": "A very large amount of money, or good or bad luck.",
+      "ipa": "/ˈfɔːrtʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "make a fortune",
+        "small fortune",
+        "good fortune",
+        "by pure fortune"
+      ],
+      "examples": [
+        {
+          "en": "She made a fortune by building a successful business.",
+          "ar": "جمعت ثروة من خلال تأسيس شركة ناجحة."
+        },
+        {
+          "en": "By good fortune, nobody was injured.",
+          "ar": "لحسن الحظ، لم يُصب أحد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He spent a ___ on his new house.",
+        "options": [
+          "fortune",
+          "finance",
+          "fee"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Fortune can mean a large amount of money or luck."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
