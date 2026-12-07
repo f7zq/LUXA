@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Ninth controlled batch enriching the next 20 uncovered vocabulary sense IDs in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "arrive",
+      "word": "arrive",
+      "level": "A1",
+      "source_definition": "To reach a place at the end of a trip or journey.",
+      "collocations": [
+        {
+          "en": "arrive at the airport",
+          "ar": "يصل إلى المطار"
+        },
+        {
+          "en": "arrive home",
+          "ar": "يصل إلى المنزل"
+        }
+      ],
+      "additional_example": {
+        "en": "What time did your train arrive at the station?",
+        "ar": "في أي وقت وصل قطارك إلى المحطة؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which preposition is usually used with a specific place?",
+        "answer": "arrive at the station",
+        "options": [
+          "arrive to the station",
+          "arrive at the station",
+          "arrive on the station",
+          "arrive for the station"
+        ],
+        "explanation_en": "Use “arrive at” for many specific places and “arrive in” for cities or countries; say “arrive home” without a preposition."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "art",
+      "word": "art",
+      "level": "A1",
+      "source_definition": "The creation of beautiful things such as paintings, drawings, or sculptures.",
+      "collocations": [
+        {
+          "en": "work of art",
+          "ar": "عمل فني"
+        },
+        {
+          "en": "modern art",
+          "ar": "الفن الحديث"
+        }
+      ],
+      "additional_example": {
+        "en": "The gallery displays art from local artists.",
+        "ar": "يعرض المعرض أعمالًا فنية لفنانين محليين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which item is an example of art?",
+        "answer": "a painting",
+        "options": [
+          "a parking ticket",
+          "a painting",
+          "a bus schedule",
+          "a phone charger"
+        ],
+        "explanation_en": "Art includes creative works such as paintings, drawings, and sculptures."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "article",
+      "word": "article",
+      "level": "A1",
+      "source_definition": "A piece of writing in a newspaper, magazine, or website; or a single item or grammar word like \"a\" or \"the.\"",
+      "collocations": [
+        {
+          "en": "news article",
+          "ar": "مقال إخباري"
+        },
+        {
+          "en": "write an article",
+          "ar": "يكتب مقالًا"
+        }
+      ],
+      "additional_example": {
+        "en": "I read an interesting article about space exploration.",
+        "ar": "قرأت مقالًا ممتعًا عن استكشاف الفضاء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an article on a news website?",
+        "answer": "a piece of writing",
+        "options": [
+          "a piece of writing",
+          "a building entrance",
+          "a type of photograph only",
+          "a spoken greeting"
+        ],
+        "explanation_en": "“Article” can mean a piece of writing; in grammar it also refers to words such as “a,” “an,” and “the.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "artificial",
+      "word": "artificial",
+      "level": "B2",
+      "source_definition": "Made by people, not natural.",
+      "collocations": [
+        {
+          "en": "artificial light",
+          "ar": "ضوء صناعي"
+        },
+        {
+          "en": "artificial intelligence",
+          "ar": "الذكاء الاصطناعي"
+        }
+      ],
+      "additional_example": {
+        "en": "The room has no windows, so it depends on artificial light.",
+        "ar": "لا توجد نوافذ في الغرفة، لذا فهي تعتمد على الإضاءة الصناعية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If something is artificial, it is…",
+        "answer": "made by people rather than occurring naturally",
+        "options": [
+          "always dangerous",
+          "made by people rather than occurring naturally",
+          "very old",
+          "found only in the ocean"
+        ],
+        "explanation_en": "“Artificial” means human-made or not natural."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "artist",
+      "word": "artist",
+      "level": "A1",
+      "source_definition": "Someone who creates art, especially paintings or drawings.",
+      "collocations": [
+        {
+          "en": "local artist",
+          "ar": "فنان محلي"
+        },
+        {
+          "en": "street artist",
+          "ar": "فنان شوارع"
+        }
+      ],
+      "additional_example": {
+        "en": "The artist painted a colorful picture of the harbor.",
+        "ar": "رسم الفنان لوحة ملونة للميناء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is an artist?",
+        "answer": "someone who creates works of art",
+        "options": [
+          "someone who repairs cars",
+          "someone who creates works of art",
+          "someone who delivers mail",
+          "someone who studies weather"
+        ],
+        "explanation_en": "An artist creates works such as paintings, drawings, or sculptures."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "artistic",
+      "word": "artistic",
+      "level": "B2",
+      "source_definition": "Related to art, or having skill in creating beautiful things.",
+      "collocations": [
+        {
+          "en": "artistic talent",
+          "ar": "موهبة فنية"
+        },
+        {
+          "en": "artistic style",
+          "ar": "أسلوب فني"
+        }
+      ],
+      "additional_example": {
+        "en": "She has an artistic eye for color and design.",
+        "ar": "لديها حس فني في اختيار الألوان والتصميم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Someone with artistic talent is good at…",
+        "answer": "creating or understanding art",
+        "options": [
+          "calculating taxes only",
+          "creating or understanding art",
+          "repairing engines",
+          "memorizing phone numbers"
+        ],
+        "explanation_en": "“Artistic” describes a connection with art or skill in creating it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "as",
+      "word": "as",
+      "level": "A1",
+      "source_definition": "Used to compare two equal things, to state someone's role, or to mean \"while\" or \"because.\"",
+      "collocations": [
+        {
+          "en": "as soon as",
+          "ar": "بمجرد أن"
+        },
+        {
+          "en": "as a teacher",
+          "ar": "بصفته معلمًا"
+        }
+      ],
+      "additional_example": {
+        "en": "As I was leaving, the phone rang.",
+        "ar": "بينما كنت أغادر، رن الهاتف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “She works as a nurse,” what does “as” mean?",
+        "answer": "in the role of",
+        "options": [
+          "because of",
+          "in the role of",
+          "after",
+          "instead of"
+        ],
+        "explanation_en": "“As” has several uses; here it introduces someone's role or job."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ashamed",
+      "word": "ashamed",
+      "level": "B2",
+      "source_definition": "Feeling embarrassed or guilty because you did something wrong or silly.",
+      "collocations": [
+        {
+          "en": "feel ashamed",
+          "ar": "يشعر بالخجل"
+        },
+        {
+          "en": "ashamed of a mistake",
+          "ar": "يشعر بالخجل من خطأ"
+        }
+      ],
+      "additional_example": {
+        "en": "He felt ashamed of the way he had spoken to his friend.",
+        "ar": "شعر بالخجل من الطريقة التي تحدث بها إلى صديقه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you feel ashamed, you may feel…",
+        "answer": "embarrassed or guilty about something",
+        "options": [
+          "proud of every action",
+          "embarrassed or guilty about something",
+          "excited about a trip",
+          "hungry for lunch"
+        ],
+        "explanation_en": "“Ashamed” describes embarrassment or guilt about something you did or feel."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "aside",
+      "word": "aside",
+      "level": "B2",
+      "source_definition": "To one side, or out of the way.",
+      "collocations": [
+        {
+          "en": "put something aside",
+          "ar": "يضع شيئًا جانبًا"
+        },
+        {
+          "en": "step aside",
+          "ar": "يتنحى جانبًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Please put your phone aside while we talk.",
+        "ar": "يُرجى وضع هاتفك جانبًا بينما نتحدث."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “put it aside” mean?",
+        "answer": "move it to one side",
+        "options": [
+          "throw it away",
+          "move it to one side",
+          "use it immediately",
+          "hide it forever"
+        ],
+        "explanation_en": "“Aside” means to one side or out of the way."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ask",
+      "word": "ask",
+      "level": "A1",
+      "source_definition": "To say a question to get information, or to say you want someone to give or do something.",
+      "collocations": [
+        {
+          "en": "ask a question",
+          "ar": "يطرح سؤالًا"
+        },
+        {
+          "en": "ask for help",
+          "ar": "يطلب المساعدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Don't be afraid to ask for help when you need it.",
+        "ar": "لا تخف من طلب المساعدة عندما تحتاج إليها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase is correct?",
+        "answer": "ask someone a question",
+        "options": [
+          "ask someone a question",
+          "ask someone for a question",
+          "ask to someone a question",
+          "ask someone with question"
+        ],
+        "explanation_en": "Common patterns include “ask a question,” “ask someone,” and “ask for help.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "asleep",
+      "word": "asleep",
+      "level": "A2",
+      "source_definition": "Sleeping; not awake.",
+      "collocations": [
+        {
+          "en": "fall asleep",
+          "ar": "يغفو"
+        },
+        {
+          "en": "fast asleep",
+          "ar": "نائم بعمق"
+        }
+      ],
+      "additional_example": {
+        "en": "The baby was asleep when we arrived.",
+        "ar": "كان الطفل نائمًا عندما وصلنا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone is asleep, they are…",
+        "answer": "sleeping",
+        "options": [
+          "awake",
+          "sleeping",
+          "working",
+          "running"
+        ],
+        "explanation_en": "“Asleep” is an adjective meaning sleeping; it usually follows a linking verb, as in “is asleep.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "aspect",
+      "word": "aspect",
+      "level": "B2",
+      "source_definition": "One part or feature of a situation, idea, or problem.",
+      "collocations": [
+        {
+          "en": "important aspect",
+          "ar": "جانب مهم"
+        },
+        {
+          "en": "different aspect",
+          "ar": "جانب مختلف"
+        }
+      ],
+      "additional_example": {
+        "en": "Cost is only one aspect of choosing a new computer.",
+        "ar": "التكلفة ليست سوى جانب واحد من اختيار كمبيوتر جديد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an aspect of a problem?",
+        "answer": "one part or feature of it",
+        "options": [
+          "the whole solution",
+          "one part or feature of it",
+          "a person who caused it",
+          "a place far away"
+        ],
+        "explanation_en": "An “aspect” is one part, feature, or side of a larger subject."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "assess",
+      "word": "assess",
+      "level": "B2",
+      "source_definition": "To carefully judge the value, quality, or level of something.",
+      "collocations": [
+        {
+          "en": "assess the risk",
+          "ar": "يقيّم المخاطر"
+        },
+        {
+          "en": "assess performance",
+          "ar": "يقيّم الأداء"
+        }
+      ],
+      "additional_example": {
+        "en": "The teacher will assess each student's progress at the end of the month.",
+        "ar": "سيقيّم المعلم تقدم كل طالب في نهاية الشهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to assess something?",
+        "answer": "judge or evaluate it carefully",
+        "options": [
+          "ignore it",
+          "judge or evaluate it carefully",
+          "copy it",
+          "decorate it"
+        ],
+        "explanation_en": "“Assess” means carefully evaluate quality, value, level, or risk."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "assessment",
+      "word": "assessment",
+      "level": "B2",
+      "source_definition": "The act of judging the quality, level, or value of something, or a test used for this.",
+      "collocations": [
+        {
+          "en": "language assessment",
+          "ar": "تقييم اللغة"
+        },
+        {
+          "en": "risk assessment",
+          "ar": "تقييم المخاطر"
+        }
+      ],
+      "additional_example": {
+        "en": "The course includes a short assessment after each unit.",
+        "ar": "تتضمن الدورة تقييمًا قصيرًا بعد كل وحدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an assessment?",
+        "answer": "an evaluation or test",
+        "options": [
+          "an evaluation or test",
+          "a holiday celebration",
+          "a travel document",
+          "a type of meal"
+        ],
+        "explanation_en": "“Assessment” is the noun for the process or result of evaluating something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "assignment",
+      "word": "assignment",
+      "level": "B1",
+      "source_definition": "A piece of work or task given to someone, especially as part of a job or school class.",
+      "collocations": [
+        {
+          "en": "school assignment",
+          "ar": "واجب مدرسي"
+        },
+        {
+          "en": "complete an assignment",
+          "ar": "ينجز مهمة"
+        }
+      ],
+      "additional_example": {
+        "en": "I need to finish my history assignment before Friday.",
+        "ar": "أحتاج إلى إنهاء واجب التاريخ قبل يوم الجمعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a school assignment?",
+        "answer": "a task given to a student",
+        "options": [
+          "a task given to a student",
+          "a school building",
+          "a classmate",
+          "a holiday"
+        ],
+        "explanation_en": "An assignment is a piece of work given to someone, often by a teacher or manager."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "assist",
+      "word": "assist",
+      "level": "B1",
+      "source_definition": "To help someone do something, often in an official or polite way.",
+      "collocations": [
+        {
+          "en": "assist a customer",
+          "ar": "يساعد عميلًا"
+        },
+        {
+          "en": "assist with a task",
+          "ar": "يساعد في مهمة"
+        }
+      ],
+      "additional_example": {
+        "en": "A staff member will assist you with the registration process.",
+        "ar": "سيساعدك أحد الموظفين في عملية التسجيل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “assist” mean?",
+        "answer": "help",
+        "options": [
+          "argue",
+          "help",
+          "delay",
+          "replace"
+        ],
+        "explanation_en": "“Assist” means help; it is often a little more formal than “help.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "assistant",
+      "word": "assistant",
+      "level": "A2",
+      "source_definition": "Someone whose job is to help another person; helping someone in a lower position.",
+      "collocations": [
+        {
+          "en": "teaching assistant",
+          "ar": "مساعد تدريس"
+        },
+        {
+          "en": "personal assistant",
+          "ar": "مساعد شخصي"
+        }
+      ],
+      "additional_example": {
+        "en": "The store assistant helped me find the right size.",
+        "ar": "ساعدني موظف المتجر في العثور على المقاس المناسب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an assistant?",
+        "answer": "a person whose job is to help someone",
+        "options": [
+          "a person whose job is to help someone",
+          "the owner of every business",
+          "a customer",
+          "a building designer"
+        ],
+        "explanation_en": "An assistant is someone whose role includes helping another person or team."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "associate",
+      "word": "associate",
+      "level": "B2",
+      "source_definition": "To connect one person or thing with another in your mind.",
+      "collocations": [
+        {
+          "en": "associate a word with an image",
+          "ar": "يربط كلمة بصورة"
+        },
+        {
+          "en": "closely associate",
+          "ar": "يربط ارتباطًا وثيقًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Many people associate the color green with nature.",
+        "ar": "يربط كثير من الناس اللون الأخضر بالطبيعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “associate A with B” mean?",
+        "answer": "connect A with B in your mind",
+        "options": [
+          "separate A from B",
+          "connect A with B in your mind",
+          "measure A against B",
+          "hide A behind B"
+        ],
+        "explanation_en": "“Associate” means connect one thing or idea with another."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "associated",
+      "word": "associated",
+      "level": "B2",
+      "source_definition": "Connected with something else.",
+      "collocations": [
+        {
+          "en": "closely associated with",
+          "ar": "مرتبط ارتباطًا وثيقًا بـ"
+        },
+        {
+          "en": "associated risks",
+          "ar": "المخاطر المرتبطة"
+        }
+      ],
+      "additional_example": {
+        "en": "Stress is sometimes associated with a lack of sleep.",
+        "ar": "يرتبط التوتر أحيانًا بقلة النوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If two things are associated, they are…",
+        "answer": "connected in some way",
+        "options": [
+          "completely unrelated",
+          "connected in some way",
+          "always identical",
+          "in different countries"
+        ],
+        "explanation_en": "“Associated” is the adjective or past participle meaning connected with something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "association",
+      "word": "association",
+      "level": "B2",
+      "source_definition": "An official group of people who share the same job or interest, or a connection between ideas.",
+      "collocations": [
+        {
+          "en": "professional association",
+          "ar": "جمعية مهنية"
+        },
+        {
+          "en": "in association with",
+          "ar": "بالتعاون مع"
+        }
+      ],
+      "additional_example": {
+        "en": "She joined a professional association for language teachers.",
+        "ar": "انضمت إلى جمعية مهنية لمعلمي اللغات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What can an association be?",
+        "answer": "an organized group with a shared interest",
+        "options": [
+          "an organized group with a shared interest",
+          "a single appointment",
+          "a kind of weather",
+          "a piece of furniture"
+        ],
+        "explanation_en": "“Association” can mean an organized group or a connection between ideas."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
