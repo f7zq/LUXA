@@ -28,6 +28,13 @@
 - [تقرير التحقق من دفعة إثراء المفردات الثامنة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-08-REPORT.md)
 - [بيانات إثراء المفردات — الدفعة الثامنة](../../content/enrichment/vocabulary_enrichment_batch_08_b2.json)
 
+- [تقرير التحقق من دفعة إثراء المفردات الثامنة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-08-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة الثامنة](../../content/enrichment/vocabulary_enrichment_batch_08_b2.json)
+- [تقرير التحقق من دفعة إثراء المفردات التاسعة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-09-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة التاسعة](../../content/enrichment/vocabulary_enrichment_batch_09_b2.json)
+- [تقرير التحقق من دفعة إثراء المفردات العاشرة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-10-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة العاشرة](../../content/enrichment/vocabulary_enrichment_batch_10_b2.json)
+
 ## 3. النطق وMouth Coach
 
 - [بيانات 24 صامتًا و17 حركة](../../content/mouth_coach_phonemes.json)
