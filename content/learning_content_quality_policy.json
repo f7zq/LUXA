@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-read-only-quality-signals",
+  "validator_version": "1.0.0",
+  "source_mutation": false,
+  "auto_fix": false,
+  "auto_approve": false,
+  "semantic_judgment": "human-review-required",
+  "severity": {
+    "critical": { "blocks_import": true, "blocks_publish": true },
+    "high": { "blocks_import": true, "blocks_publish": true },
+    "medium": { "blocks_import": true, "blocks_publish": true },
+    "low": { "blocks_import": false, "blocks_publish": false },
+    "info": { "blocks_import": false, "blocks_publish": false }
+  },
+  "checks": {
+    "vocabulary": ["required-definition-ipa-arabic-support", "bilingual-examples", "duplicate-examples-review-signal", "example-length-review-signal"],
+    "stories": ["bilingual-title", "bilingual-sentence-pairs", "comprehension-question-shape", "answer-exactly-one-option", "unique-options", "explanation-presence", "editorial-review-state"],
+    "cross_content": ["canonical-id-uniqueness"]
+  },
+  "heuristic_boundaries": {
+    "target-word-literal-match": "info-only; inflection-and-context-can-be-valid",
+    "exact-example-reuse": "low-only; may be intentional",
+    "example-length": "low-only; context-sensitive",
+    "empty-vocabulary-questions": "not-a-finding; separate question generation is used in the current content export"
+  },
+  "release_gate": {
+    "zero_critical_and_high_findings": true,
+    "medium_findings_resolved_or_approved": true,
+    "human_review_required_for_semantics": true
+  }
+}

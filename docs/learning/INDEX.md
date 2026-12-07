@@ -175,3 +175,11 @@
 - [اختبارات محرك التقييم](../../content/tools/assessment-engine.test.mjs)
 - [سياسة اختيار عناصر التقييم](../../content/assessment_selection_policy.json)
 - [الحالات المرجعية للتقييم](../../content/assessment_engine_test_vectors.json)
+
+## 3.6 مدقق جودة المحتوى التعليمي
+
+- [مواصفة مدقق الجودة والإشارات التربوية](LUXA-LEARNING-CONTENT-QUALITY-AUDIT-SPEC.md)
+- [تقرير تنفيذ مدقق الجودة](LUXA-LEARNING-CONTENT-QUALITY-AUDIT-REPORT.md)
+- [سياسة إشارات جودة المحتوى](../../content/learning_content_quality_policy.json)
+- [المدقق التنفيذي للقراءة فقط](../../content/tools/learning-content-quality-audit.mjs)
+- [اختبارات المدقق](../../content/tools/learning-content-quality-audit.test.mjs)

@@ -209,3 +209,37 @@ jobs:
 
       - name: Run assessment engine tests
         run: node --test content/tools/assessment-engine.test.mjs
+
+  learning-content-quality-audit:
+    name: Learning content quality audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run quality auditor unit tests
+        run: node --test content/tools/learning-content-quality-audit.test.mjs
+
+      - name: Run read-only content quality audit
+        run: |
+          mkdir -p "${RUNNER_TEMP}/luxa-content-quality"
+          node content/tools/learning-content-quality-audit.mjs \
+            --source-commit "${GITHUB_SHA}" \
+            --out "${RUNNER_TEMP}/luxa-content-quality/report.json"
+
+      - name: Upload content quality audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: luxa-learning-content-quality-audit
+          path: ${{ runner.temp }}/luxa-content-quality/report.json
+          if-no-files-found: ignore
+          retention-days: 14
