@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twenty-eighth controlled batch enriching the next 20 uncovered vocabulary sense IDs after component in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "computer",
+      "word": "computer",
+      "level": "A1",
+      "source_definition": "An electronic machine that stores, processes, and displays information.",
+      "source_ar": "حاسوب",
+      "collocations": [
+        {
+          "en": "personal computer",
+          "ar": "حاسوب شخصي"
+        },
+        {
+          "en": "computer screen",
+          "ar": "شاشة الحاسوب"
+        }
+      ],
+      "additional_example": {
+        "en": "I use my computer to study English and write documents.",
+        "ar": "أستخدم حاسوبي لدراسة الإنجليزية وكتابة المستندات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a computer used for?",
+        "answer": "processing and storing information",
+        "options": [
+          "washing clothes",
+          "processing and storing information",
+          "cooking food",
+          "measuring body temperature only"
+        ],
+        "explanation_en": "A computer is an electronic machine that processes, stores, and displays information."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "concentrate",
+      "word": "concentrate",
+      "level": "B1",
+      "source_definition": "To give all your attention and thought to what you are doing.",
+      "source_ar": "يركز",
+      "collocations": [
+        {
+          "en": "concentrate on work",
+          "ar": "يركز على العمل"
+        },
+        {
+          "en": "concentrate hard",
+          "ar": "يركز بشدة"
+        }
+      ],
+      "additional_example": {
+        "en": "I find it easier to concentrate when the room is quiet.",
+        "ar": "أجد أنه من الأسهل التركيز عندما تكون الغرفة هادئة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you concentrate on a task, you…",
+        "answer": "give it your full attention",
+        "options": [
+          "ignore it completely",
+          "give it your full attention",
+          "finish it without looking",
+          "ask someone else to do it"
+        ],
+        "explanation_en": "Concentrate means direct your attention and thoughts toward one activity or subject."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "concentration",
+      "word": "concentration",
+      "level": "B2",
+      "source_definition": "The ability to direct all your attention to one thing, or a large amount of something in one place.",
+      "source_ar": "تركيز",
+      "collocations": [
+        {
+          "en": "deep concentration",
+          "ar": "تركيز عميق"
+        },
+        {
+          "en": "lack of concentration",
+          "ar": "نقص التركيز"
+        }
+      ],
+      "additional_example": {
+        "en": "Regular breaks can help you maintain concentration while studying.",
+        "ar": "يمكن أن تساعدك فترات الراحة المنتظمة على الحفاظ على التركيز أثناء الدراسة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does concentration mean when studying?",
+        "answer": "the ability to keep your attention on your work",
+        "options": [
+          "the ability to keep your attention on your work",
+          "the number of books in a room",
+          "the speed of speaking",
+          "the amount of time spent sleeping"
+        ],
+        "explanation_en": "Concentration is the ability to focus attention; in science it can also mean the amount of a substance in a mixture."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "concept",
+      "word": "concept",
+      "level": "B2",
+      "source_definition": "An abstract idea, principle, or basic plan behind something.",
+      "source_ar": "مفهوم",
+      "collocations": [
+        {
+          "en": "basic concept",
+          "ar": "مفهوم أساسي"
+        },
+        {
+          "en": "understand a concept",
+          "ar": "يفهم مفهومًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The teacher explained the concept with a simple example.",
+        "ar": "شرح المعلم المفهوم بمثال بسيط."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a concept?",
+        "answer": "an idea or general principle",
+        "options": [
+          "a physical tool for cutting",
+          "an idea or general principle",
+          "a list of people's addresses",
+          "a type of weather"
+        ],
+        "explanation_en": "A concept is an idea or principle that helps people understand or organize a subject."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "concern",
+      "word": "concern",
+      "level": "B2",
+      "source_definition": "A feeling of worry, or something important to someone; to make someone worried, or to be about someone or something.",
+      "source_ar": "قلق",
+      "collocations": [
+        {
+          "en": "cause concern",
+          "ar": "يسبب القلق"
+        },
+        {
+          "en": "main concern",
+          "ar": "الشاغل الرئيسي"
+        }
+      ],
+      "additional_example": {
+        "en": "The safety of the children is our main concern.",
+        "ar": "سلامة الأطفال هي شاغلنا الرئيسي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If something causes concern, it…",
+        "answer": "makes people feel worried",
+        "options": [
+          "makes people feel worried",
+          "makes everyone laugh",
+          "solves every problem",
+          "has no effect on anyone"
+        ],
+        "explanation_en": "Concern can mean worry or something important that needs attention; as a verb, it can mean relate to or worry someone."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "concerned",
+      "word": "concerned",
+      "level": "B2",
+      "source_definition": "Feeling worried about something, or involved in or affected by something.",
+      "source_ar": "قلق",
+      "collocations": [
+        {
+          "en": "concerned about safety",
+          "ar": "قلق بشأن السلامة"
+        },
+        {
+          "en": "deeply concerned",
+          "ar": "قلق للغاية"
+        }
+      ],
+      "additional_example": {
+        "en": "Her parents were concerned about her long journey home.",
+        "ar": "كان والداها قلقين بشأن رحلتها الطويلة إلى المنزل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are concerned about a friend, you…",
+        "answer": "feel worried about your friend",
+        "options": [
+          "feel worried about your friend",
+          "have never met your friend",
+          "want to avoid your friend",
+          "are certain nothing matters"
+        ],
+        "explanation_en": "Concerned often means worried; it can also mean involved in or connected with a matter."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "concert",
+      "word": "concert",
+      "level": "A1",
+      "source_definition": "A public performance of music by singers or musicians.",
+      "source_ar": "حفل موسيقي",
+      "collocations": [
+        {
+          "en": "live concert",
+          "ar": "حفل موسيقي مباشر"
+        },
+        {
+          "en": "concert ticket",
+          "ar": "تذكرة حفل موسيقي"
+        }
+      ],
+      "additional_example": {
+        "en": "We're going to a concert at the city theater tonight.",
+        "ar": "سنذهب إلى حفل موسيقي في مسرح المدينة الليلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What do people usually do at a concert?",
+        "answer": "listen to live music",
+        "options": [
+          "listen to live music",
+          "take a driving test",
+          "buy kitchen furniture",
+          "attend a mathematics class"
+        ],
+        "explanation_en": "A concert is a public music performance, usually by one or more musicians or singers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conclude",
+      "word": "conclude",
+      "level": "B1",
+      "source_definition": "To decide something after thinking about all the facts, or to bring something to an end.",
+      "source_ar": "يستنتج",
+      "collocations": [
+        {
+          "en": "conclude that",
+          "ar": "يستنتج أن"
+        },
+        {
+          "en": "conclude a meeting",
+          "ar": "ينهي اجتماعًا"
+        }
+      ],
+      "additional_example": {
+        "en": "After reviewing the evidence, the researchers concluded that the method was effective.",
+        "ar": "بعد مراجعة الأدلة، استنتج الباحثون أن الطريقة كانت فعالة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you conclude that a plan will work, you…",
+        "answer": "decide this after considering the information",
+        "options": [
+          "decide this after considering the information",
+          "refuse to read any details",
+          "start a completely different plan",
+          "forget the question"
+        ],
+        "explanation_en": "Conclude can mean reach a decision from evidence or bring an event, discussion, or piece of writing to an end."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conclusion",
+      "word": "conclusion",
+      "level": "B1",
+      "source_definition": "The final part of something, or a judgment reached after thinking carefully.",
+      "source_ar": "خاتمة",
+      "collocations": [
+        {
+          "en": "reach a conclusion",
+          "ar": "يتوصل إلى استنتاج"
+        },
+        {
+          "en": "final conclusion",
+          "ar": "الاستنتاج النهائي"
+        }
+      ],
+      "additional_example": {
+        "en": "The report's conclusion summarizes the most important findings.",
+        "ar": "تلخص خاتمة التقرير أهم النتائج."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the conclusion of a report?",
+        "answer": "the final section that presents the main result",
+        "options": [
+          "the title at the top",
+          "the final section that presents the main result",
+          "the list of page numbers only",
+          "the first sentence of every paragraph"
+        ],
+        "explanation_en": "A conclusion is the ending or the judgment reached after considering information."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "condition",
+      "word": "condition",
+      "level": "A2",
+      "source_definition": "The state that something or someone is in, a rule that must be agreed to, or (plural) the situation around you.",
+      "source_ar": "حالة",
+      "collocations": [
+        {
+          "en": "good condition",
+          "ar": "حالة جيدة"
+        },
+        {
+          "en": "weather conditions",
+          "ar": "أحوال الطقس"
+        }
+      ],
+      "additional_example": {
+        "en": "The used laptop is still in good condition.",
+        "ar": "لا يزال الكمبيوتر المحمول المستعمل في حالة جيدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a car is in good condition, it…",
+        "answer": "is working well and is not badly damaged",
+        "options": [
+          "is working well and is not badly damaged",
+          "has no wheels",
+          "cannot be used",
+          "is always brand new"
+        ],
+        "explanation_en": "Condition can describe the state something is in; it can also mean a requirement or surrounding circumstances."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conduct",
+      "word": "conduct",
+      "level": "B2",
+      "source_definition": "To organize and carry out an activity, or to guide a group; the way someone behaves in a situation.",
+      "source_ar": "يجري",
+      "collocations": [
+        {
+          "en": "conduct research",
+          "ar": "يجري بحثًا"
+        },
+        {
+          "en": "professional conduct",
+          "ar": "سلوك مهني"
+        }
+      ],
+      "additional_example": {
+        "en": "The university will conduct research into online learning.",
+        "ar": "ستجري الجامعة بحثًا حول التعلم عبر الإنترنت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “conduct research” mean?",
+        "answer": "organize and carry out a study",
+        "options": [
+          "organize and carry out a study",
+          "cancel every lesson",
+          "copy another person's work",
+          "sell research equipment"
+        ],
+        "explanation_en": "Conduct as a verb means organize and carry out an activity; as a noun, it can mean behavior."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conference",
+      "word": "conference",
+      "level": "A2",
+      "source_definition": "A large formal meeting where people from the same field share ideas and discuss topics for one or more days.",
+      "source_ar": "مؤتمر",
+      "collocations": [
+        {
+          "en": "business conference",
+          "ar": "مؤتمر أعمال"
+        },
+        {
+          "en": "attend a conference",
+          "ar": "يحضر مؤتمرًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Researchers from several countries attended the technology conference.",
+        "ar": "حضر باحثون من عدة دول مؤتمر التكنولوجيا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why might professionals attend a conference?",
+        "answer": "to meet and discuss ideas in their field",
+        "options": [
+          "to repair their homes",
+          "to meet and discuss ideas in their field",
+          "to take a private driving lesson",
+          "to shop for groceries"
+        ],
+        "explanation_en": "A conference is a formal gathering where people discuss ideas and share information about a subject or profession."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "confidence",
+      "word": "confidence",
+      "level": "B2",
+      "source_definition": "A feeling of trusting your own abilities or trusting someone else.",
+      "source_ar": "ثقة",
+      "collocations": [
+        {
+          "en": "build confidence",
+          "ar": "يبني الثقة"
+        },
+        {
+          "en": "confidence in yourself",
+          "ar": "الثقة بالنفس"
+        }
+      ],
+      "additional_example": {
+        "en": "Practicing every day helped him build confidence when speaking English.",
+        "ar": "ساعده التدريب كل يوم على بناء الثقة عند التحدث بالإنجليزية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does self-confidence mean?",
+        "answer": "trust in your own abilities",
+        "options": [
+          "fear of meeting everyone",
+          "trust in your own abilities",
+          "the ability to remember every date",
+          "a lack of interest in learning"
+        ],
+        "explanation_en": "Confidence is a feeling of trust or belief in your own abilities or in another person."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "confident",
+      "word": "confident",
+      "level": "B1",
+      "source_definition": "Feeling sure about your own ability, or sure that something good will happen.",
+      "source_ar": "واثق",
+      "collocations": [
+        {
+          "en": "feel confident",
+          "ar": "يشعر بالثقة"
+        },
+        {
+          "en": "confident speaker",
+          "ar": "متحدث واثق"
+        }
+      ],
+      "additional_example": {
+        "en": "She feels more confident after practicing her presentation several times.",
+        "ar": "تشعر بثقة أكبر بعد التدرب على عرضها عدة مرات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A confident speaker usually…",
+        "answer": "feels sure about speaking",
+        "options": [
+          "feels sure about speaking",
+          "refuses to say anything",
+          "does not understand the topic",
+          "always speaks without preparation"
+        ],
+        "explanation_en": "Confident describes someone who feels sure about their ability or about a particular result."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "confirm",
+      "word": "confirm",
+      "level": "B1",
+      "source_definition": "To state or show for sure that something is true, or that a plan or booking is definite.",
+      "source_ar": "يؤكد",
+      "collocations": [
+        {
+          "en": "confirm a booking",
+          "ar": "يؤكد حجزًا"
+        },
+        {
+          "en": "confirm the details",
+          "ar": "يؤكد التفاصيل"
+        }
+      ],
+      "additional_example": {
+        "en": "Please confirm your email address before creating the account.",
+        "ar": "يُرجى تأكيد عنوان بريدك الإلكتروني قبل إنشاء الحساب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to confirm a reservation?",
+        "answer": "make sure the reservation is definite",
+        "options": [
+          "cancel the reservation",
+          "make sure the reservation is definite",
+          "change the restaurant's name",
+          "forget the reservation details"
+        ],
+        "explanation_en": "Confirm means state or establish that something is true, correct, or definitely arranged."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "conflict",
+      "word": "conflict",
+      "level": "B2",
+      "source_definition": "A serious disagreement, fight, or clash between ideas or groups; to disagree or be incompatible with something.",
+      "source_ar": "صراع",
+      "collocations": [
+        {
+          "en": "armed conflict",
+          "ar": "صراع مسلح"
+        },
+        {
+          "en": "conflict of interest",
+          "ar": "تضارب المصالح"
+        }
+      ],
+      "additional_example": {
+        "en": "The two reports contain information that conflicts with each other.",
+        "ar": "يحتوي التقريران على معلومات تتعارض مع بعضها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a conflict of interest?",
+        "answer": "a situation where personal interests may affect a decision",
+        "options": [
+          "a situation where personal interests may affect a decision",
+          "a meeting with no decisions",
+          "a shared hobby between friends",
+          "a plan that everyone agrees on"
+        ],
+        "explanation_en": "Conflict can mean serious disagreement or incompatibility; a conflict of interest occurs when competing interests may influence judgment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "confuse",
+      "word": "confuse",
+      "level": "B1",
+      "source_definition": "To make someone unable to understand clearly, or to mistake one person or thing for another.",
+      "source_ar": "يربك",
+      "collocations": [
+        {
+          "en": "confuse someone",
+          "ar": "يربك شخصًا"
+        },
+        {
+          "en": "confuse A with B",
+          "ar": "يخلط بين أ و ب"
+        }
+      ],
+      "additional_example": {
+        "en": "The similar names sometimes confuse new students.",
+        "ar": "تربك الأسماء المتشابهة الطلاب الجدد أحيانًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If two instructions confuse you, they…",
+        "answer": "make them difficult for you to understand",
+        "options": [
+          "make them difficult for you to understand",
+          "help you remember everything",
+          "make the task disappear",
+          "give you more free time"
+        ],
+        "explanation_en": "Confuse means make someone uncertain or unable to understand, or mistake one thing for another."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "confused",
+      "word": "confused",
+      "level": "B1",
+      "source_definition": "Unable to think clearly or understand what is happening.",
+      "source_ar": "مرتبك",
+      "collocations": [
+        {
+          "en": "feel confused",
+          "ar": "يشعر بالارتباك"
+        },
+        {
+          "en": "look confused",
+          "ar": "يبدو مرتبكًا"
+        }
+      ],
+      "additional_example": {
+        "en": "I was confused by the instructions, so I asked the teacher for help.",
+        "ar": "شعرت بالارتباك بسبب التعليمات، لذلك طلبت المساعدة من المعلم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you feel confused, you…",
+        "answer": "do not understand something clearly",
+        "options": [
+          "do not understand something clearly",
+          "know exactly what to do",
+          "feel certain about every answer",
+          "have finished the activity"
+        ],
+        "explanation_en": "Confused describes a person who is uncertain or unable to understand a situation clearly."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "confusing",
+      "word": "confusing",
+      "level": "B2",
+      "source_definition": "Difficult to understand; making people feel confused.",
+      "source_ar": "مربك",
+      "collocations": [
+        {
+          "en": "confusing explanation",
+          "ar": "شرح مربك"
+        },
+        {
+          "en": "confusing instructions",
+          "ar": "تعليمات مربكة"
+        }
+      ],
+      "additional_example": {
+        "en": "The website's confusing layout made it hard to find the settings.",
+        "ar": "جعل تصميم الموقع المربك العثور على الإعدادات أمرًا صعبًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a map is confusing, it is…",
+        "answer": "difficult to understand or follow",
+        "options": [
+          "easy to read",
+          "difficult to understand or follow",
+          "completely blank",
+          "always accurate and simple"
+        ],
+        "explanation_en": "Confusing describes something that causes difficulty or uncertainty; confused describes the person experiencing it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "congress",
+      "word": "congress",
+      "level": "B2",
+      "source_definition": "The elected lawmaking body of the United States (made up of the Senate and House of Representatives), or a large formal meeting.",
+      "source_ar": "الكونجرس",
+      "collocations": [
+        {
+          "en": "U.S. Congress",
+          "ar": "الكونجرس الأمريكي"
+        },
+        {
+          "en": "congressional election",
+          "ar": "انتخابات الكونجرس"
+        }
+      ],
+      "additional_example": {
+        "en": "The U.S. Congress is made up of the Senate and the House of Representatives.",
+        "ar": "يتكون الكونجرس الأمريكي من مجلس الشيوخ ومجلس النواب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the U.S. Congress?",
+        "answer": "the federal lawmaking body of the United States",
+        "options": [
+          "the federal lawmaking body of the United States",
+          "the highest court in every country",
+          "a national weather service",
+          "a private university"
+        ],
+        "explanation_en": "In the United States, Congress is the national legislative body consisting of two chambers: the Senate and the House of Representatives."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
