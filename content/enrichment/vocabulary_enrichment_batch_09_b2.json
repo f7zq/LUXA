@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-09",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-08",
+    "source_order_start": 120,
+    "source_order_end": 139
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-121",
+      "source_item_id": "convinced",
+      "word": "convinced",
+      "level": "B2",
+      "meaning_ar": "مقتنع تمامًا بصحة شيء أو بوجهة نظر معينة",
+      "definition_en": "Completely sure and believing that something is true.",
+      "ipa": "/kənˈvɪnst/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "be convinced that",
+        "firmly convinced",
+        "convince someone of",
+        "remain convinced"
+      ],
+      "examples": [
+        {
+          "en": "I am convinced that regular practice makes a difference.",
+          "ar": "أنا مقتنع بأن التدريب المنتظم يُحدث فرقًا."
+        },
+        {
+          "en": "She was firmly convinced of the team's ability to succeed.",
+          "ar": "كانت مقتنعة تمامًا بقدرة الفريق على النجاح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Are you ___ that this is the right decision?",
+        "options": [
+          "convinced",
+          "conscious",
+          "concerned"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Convinced means completely sure that something is true."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-122",
+      "source_item_id": "core",
+      "word": "core",
+      "level": "B2",
+      "meaning_ar": "الجزء المركزي أو الأهم؛ أساسي",
+      "definition_en": "The hard center of some fruits, or the most important central part of something; basic and central.",
+      "ipa": "/kɔːr/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "core values",
+        "core business",
+        "the core of the problem",
+        "core skills"
+      ],
+      "examples": [
+        {
+          "en": "Trust is at the core of every strong relationship.",
+          "ar": "الثقة هي جوهر كل علاقة قوية."
+        },
+        {
+          "en": "The course focuses on core communication skills.",
+          "ar": "تركز الدورة على مهارات التواصل الأساسية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The central and most important part of something is its ___.",
+        "options": [
+          "core",
+          "crew",
+          "county"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Core refers to the central or most essential part."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-123",
+      "source_item_id": "corporate",
+      "word": "corporate",
+      "level": "B2",
+      "meaning_ar": "متعلق بالشركات أو المؤسسات التجارية",
+      "definition_en": "Relating to large companies or business corporations.",
+      "ipa": "/ˈkɔːrpɚət/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "corporate culture",
+        "corporate office",
+        "corporate responsibility",
+        "corporate policy"
+      ],
+      "examples": [
+        {
+          "en": "The company is trying to improve its corporate culture.",
+          "ar": "تحاول الشركة تحسين ثقافتها المؤسسية."
+        },
+        {
+          "en": "She works in the corporate office in Chicago.",
+          "ar": "تعمل في المكتب الرئيسي للشركة في شيكاغو."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new ___ policy applies to all employees.",
+        "options": [
+          "corporate",
+          "county",
+          "courage"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Corporate describes something connected with a company or corporation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-124",
+      "source_item_id": "council",
+      "word": "council",
+      "level": "B2",
+      "meaning_ar": "مجلس من أشخاص يتخذون قرارات أو يقدمون المشورة",
+      "definition_en": "A group of people elected or chosen to make rules, decisions, or give advice for a town or organization.",
+      "ipa": "/ˈkaʊnsəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "city council",
+        "council meeting",
+        "council member",
+        "local council"
+      ],
+      "examples": [
+        {
+          "en": "The city council approved the new park.",
+          "ar": "وافق مجلس المدينة على الحديقة الجديدة."
+        },
+        {
+          "en": "A council meeting will take place on Thursday.",
+          "ar": "سيُعقد اجتماع المجلس يوم الخميس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The local ___ discussed public transport.",
+        "options": [
+          "council",
+          "crew",
+          "criterion"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A council is a group chosen or elected to make decisions or give advice."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-125",
+      "source_item_id": "county",
+      "word": "county",
+      "level": "B2",
+      "meaning_ar": "مقاطعة؛ منطقة إدارية داخل ولاية أو بلد",
+      "definition_en": "A smaller local area within a state or country that has its own local government.",
+      "ipa": "/ˈkaʊnti/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "county government",
+        "county court",
+        "county line",
+        "county council"
+      ],
+      "examples": [
+        {
+          "en": "Her family lives in a small county in Texas.",
+          "ar": "تعيش عائلتها في مقاطعة صغيرة بولاية تكساس."
+        },
+        {
+          "en": "The county government is responsible for several local services.",
+          "ar": "تتولى حكومة المقاطعة مسؤولية عدد من الخدمات المحلية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A ___ is a local administrative area in some countries.",
+        "options": [
+          "county",
+          "council",
+          "country"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A county is a local administrative division, especially in the United States."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-126",
+      "source_item_id": "courage",
+      "word": "courage",
+      "level": "B2",
+      "meaning_ar": "الشجاعة والقدرة على مواجهة الخوف أو الصعوبات",
+      "definition_en": "The ability to face danger, pain, or difficulty without letting fear stop you.",
+      "ipa": "/ˈkɝɪdʒ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "show courage",
+        "great courage",
+        "courage to speak",
+        "moral courage"
+      ],
+      "examples": [
+        {
+          "en": "It takes courage to admit that you made a mistake.",
+          "ar": "يتطلب الاعتراف بارتكاب خطأ شجاعة."
+        },
+        {
+          "en": "She showed great courage during a difficult time.",
+          "ar": "أظهرت شجاعة كبيرة خلال فترة صعبة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He had the ___ to speak honestly.",
+        "options": [
+          "courage",
+          "confidence",
+          "criterion"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Courage is the ability to face danger or difficulty despite fear."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-127",
+      "source_item_id": "crash",
+      "word": "crash",
+      "level": "B2",
+      "meaning_ar": "اصطدام؛ تعطل مفاجئ؛ يصطدم أو يتعطل",
+      "definition_en": "An accident where a vehicle hits something violently, or a sudden computer failure; to hit violently or stop working suddenly.",
+      "ipa": "/kræʃ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "car crash",
+        "plane crash",
+        "computer crash",
+        "crash into"
+      ],
+      "examples": [
+        {
+          "en": "The driver escaped serious injury in the crash.",
+          "ar": "نجا السائق من إصابة خطيرة في التصادم."
+        },
+        {
+          "en": "My computer may crash if I open too many programs.",
+          "ar": "قد يتعطل حاسوبي إذا فتحت برامج كثيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The old computer tends to ___ when too many apps are open.",
+        "options": [
+          "crash",
+          "curve",
+          "crew"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Crash can mean a violent collision or a sudden system failure."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-128",
+      "source_item_id": "creation",
+      "word": "creation",
+      "level": "B2",
+      "meaning_ar": "إنشاء شيء جديد؛ شيء تم ابتكاره أو صنعه",
+      "definition_en": "The act of making something new, or something unique that someone has made.",
+      "ipa": "/kriˈeɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "the creation of",
+        "creative creation",
+        "new creation",
+        "creation process"
+      ],
+      "examples": [
+        {
+          "en": "The creation of the website took several months.",
+          "ar": "استغرق إنشاء الموقع عدة أشهر."
+        },
+        {
+          "en": "The artist displayed her latest creation.",
+          "ar": "عرضت الفنانة أحدث أعمالها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ of a new product often takes time.",
+        "options": [
+          "creation",
+          "creature",
+          "criterion"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Creation is the act of making something or the thing that is made."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-129",
+      "source_item_id": "creature",
+      "word": "creature",
+      "level": "B2",
+      "meaning_ar": "مخلوق حي، خاصة حيوان أو طائر أو حشرة",
+      "definition_en": "Any living thing, especially an animal, bird, fish, or insect (usually not a plant).",
+      "ipa": "/ˈkriːtʃɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "living creature",
+        "sea creature",
+        "strange creature",
+        "small creature"
+      ],
+      "examples": [
+        {
+          "en": "A tiny creature was hiding under the stone.",
+          "ar": "كان مخلوق صغير يختبئ تحت الحجر."
+        },
+        {
+          "en": "The documentary explores creatures that live deep in the ocean.",
+          "ar": "يستكشف الفيلم الوثائقي الكائنات التي تعيش في أعماق المحيط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A whale is a large sea ___.",
+        "options": [
+          "creature",
+          "creation",
+          "crop"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A creature is a living being, especially an animal."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-130",
+      "source_item_id": "crew",
+      "word": "crew",
+      "level": "B2",
+      "meaning_ar": "طاقم يعمل معًا على سفينة أو طائرة أو مهمة",
+      "definition_en": "A group of people who work together on a ship, airplane, film set, or special task.",
+      "ipa": "/kruː/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "flight crew",
+        "film crew",
+        "crew member",
+        "crew leader"
+      ],
+      "examples": [
+        {
+          "en": "The flight crew welcomed the passengers.",
+          "ar": "رحّب طاقم الطائرة بالركاب."
+        },
+        {
+          "en": "A small film crew recorded the event.",
+          "ar": "سجّل طاقم تصوير صغير الحدث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Every member of the ship's ___ had a specific job.",
+        "options": [
+          "crew",
+          "council",
+          "county"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A crew is a group of people working together on a shared task."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-131",
+      "source_item_id": "crisis",
+      "word": "crisis",
+      "level": "B2",
+      "meaning_ar": "أزمة أو فترة خطيرة تتطلب قرارات سريعة",
+      "definition_en": "A time of great danger, difficulty, or uncertainty when quick action is needed.",
+      "ipa": "/ˈkraɪsɪs/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "economic crisis",
+        "in a crisis",
+        "crisis management",
+        "face a crisis"
+      ],
+      "examples": [
+        {
+          "en": "The country faced an economic crisis.",
+          "ar": "واجهت البلاد أزمة اقتصادية."
+        },
+        {
+          "en": "Good communication is essential during a crisis.",
+          "ar": "يُعد التواصل الجيد ضروريًا أثناء الأزمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The team met urgently to respond to the ___.",
+        "options": [
+          "crisis",
+          "criterion",
+          "creation"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A crisis is a time of serious danger, difficulty, or uncertainty."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-132",
+      "source_item_id": "criterion",
+      "word": "criterion",
+      "level": "B2",
+      "meaning_ar": "معيار يُستخدم للحكم أو التقييم؛ جمعها criteria",
+      "definition_en": "A standard or principle used to judge or decide something.",
+      "ipa": "/kraɪˈtɪriən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "main criterion",
+        "selection criteria",
+        "meet the criterion",
+        "evaluation criterion"
+      ],
+      "examples": [
+        {
+          "en": "Cost is an important criterion when choosing a supplier.",
+          "ar": "التكلفة معيار مهم عند اختيار مورّد."
+        },
+        {
+          "en": "The candidates must meet every selection criterion.",
+          "ar": "يجب أن يستوفي المرشحون جميع معايير الاختيار."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Price is one important ___ for choosing a product.",
+        "options": [
+          "criterion",
+          "critic",
+          "crisis"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A criterion is a standard used to make a judgment; its plural is criteria."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-133",
+      "source_item_id": "critic",
+      "word": "critic",
+      "level": "B2",
+      "meaning_ar": "ناقد يقيّم الأعمال أو شخص يعارض شيئًا",
+      "definition_en": "Someone whose job is to judge and write opinions about movies, books, or food, or someone who disagrees with something.",
+      "ipa": "/ˈkrɪtɪk/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "film critic",
+        "music critic",
+        "food critic",
+        "sharp critic"
+      ],
+      "examples": [
+        {
+          "en": "The critic praised the film's acting.",
+          "ar": "أشاد الناقد بأداء التمثيل في الفيلم."
+        },
+        {
+          "en": "A food critic visited the new restaurant.",
+          "ar": "زار ناقد طعام المطعم الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A person who reviews films professionally is a film ___.",
+        "options": [
+          "critic",
+          "criticism",
+          "criterion"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A critic gives opinions or judgments about works or ideas."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-134",
+      "source_item_id": "critical",
+      "word": "critical",
+      "level": "B2",
+      "meaning_ar": "حاسم أو بالغ الأهمية؛ خطير؛ ناقد أو تحليلي",
+      "definition_en": "Extremely important, very serious or dangerous, or expressing disapproval or careful judgment.",
+      "ipa": "/ˈkrɪtɪkəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "critical role",
+        "critical decision",
+        "critical condition",
+        "critical thinking"
+      ],
+      "examples": [
+        {
+          "en": "Good timing is critical to the success of the project.",
+          "ar": "التوقيت الجيد حاسم لنجاح المشروع."
+        },
+        {
+          "en": "The patient was in critical condition after the accident.",
+          "ar": "كانت حالة المريض حرجة بعد الحادث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Accurate information is ___ when making a safety decision.",
+        "options": [
+          "critical",
+          "crucial",
+          "critic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Critical can mean extremely important, very serious, or involving careful judgment."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-135",
+      "source_item_id": "criticism",
+      "word": "criticism",
+      "level": "B2",
+      "meaning_ar": "نقد أو تعليقات تبيّن العيوب؛ تقييم تحليلي",
+      "definition_en": "Comments that point out faults or mistakes, or the careful evaluation of art, books, or ideas.",
+      "ipa": "/ˈkrɪtɪsɪzəm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "constructive criticism",
+        "face criticism",
+        "public criticism",
+        "receive criticism"
+      ],
+      "examples": [
+        {
+          "en": "She accepted the criticism and improved her work.",
+          "ar": "تقبلت النقد وحسّنت عملها."
+        },
+        {
+          "en": "Constructive criticism can help people develop new skills.",
+          "ar": "يمكن للنقد البنّاء مساعدة الناس على تطوير مهارات جديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The writer received positive ___ for the article.",
+        "options": [
+          "criticism",
+          "critic",
+          "criterion"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Criticism can identify faults or offer careful evaluation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-136",
+      "source_item_id": "criticize",
+      "word": "criticize",
+      "level": "B2",
+      "meaning_ar": "ينتقد أو يقيّم عملًا ويشير إلى عيوبه",
+      "definition_en": "To point out the faults or mistakes of someone or something, or to judge a work carefully.",
+      "ipa": "/ˈkrɪtɪsaɪz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "criticize a decision",
+        "strongly criticize",
+        "criticize publicly",
+        "criticize someone for"
+      ],
+      "examples": [
+        {
+          "en": "It is easy to criticize a plan without offering an alternative.",
+          "ar": "من السهل انتقاد خطة دون تقديم بديل."
+        },
+        {
+          "en": "The report criticized the company for ignoring safety rules.",
+          "ar": "انتقد التقرير الشركة لتجاهلها قواعد السلامة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Try not to ___ people without understanding the situation.",
+        "options": [
+          "criticize",
+          "criticism",
+          "critic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Criticize means point out faults or express a judgment about something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-137",
+      "source_item_id": "crop",
+      "word": "crop",
+      "level": "B2",
+      "meaning_ar": "محصول زراعي؛ يزرع محصولًا أو يقص جزءًا من صورة",
+      "definition_en": "A plant such as wheat, corn, or rice grown by farmers for food or sale, or the amount harvested.",
+      "ipa": "/krɑːp/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "cash crop",
+        "crop production",
+        "crop failure",
+        "crop field"
+      ],
+      "examples": [
+        {
+          "en": "Farmers expect a good crop this year.",
+          "ar": "يتوقع المزارعون محصولًا جيدًا هذا العام."
+        },
+        {
+          "en": "A lack of rain can cause crop failure.",
+          "ar": "قد يؤدي نقص الأمطار إلى فشل المحصول."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Rice is an important food ___.",
+        "options": [
+          "crop",
+          "crew",
+          "curve"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A crop is a plant grown for food or sale, or the amount harvested."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-138",
+      "source_item_id": "crucial",
+      "word": "crucial",
+      "level": "B2",
+      "meaning_ar": "بالغ الأهمية لأن النتائج تعتمد عليه",
+      "definition_en": "Extremely important because many other things depend on it.",
+      "ipa": "/ˈkruːʃəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "crucial role",
+        "crucial factor",
+        "crucial decision",
+        "crucial information"
+      ],
+      "examples": [
+        {
+          "en": "Your support was crucial to our success.",
+          "ar": "كان دعمك حاسمًا في نجاحنا."
+        },
+        {
+          "en": "It is crucial to check the details before signing.",
+          "ar": "من الضروري التحقق من التفاصيل قبل التوقيع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Clear instructions are ___ for completing the task safely.",
+        "options": [
+          "crucial",
+          "curved",
+          "critical"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Crucial means extremely important to the success or outcome of something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-139",
+      "source_item_id": "cure",
+      "word": "cure",
+      "level": "B2",
+      "meaning_ar": "يشفي أو يعالج تمامًا؛ علاج يزيل المرض",
+      "definition_en": "To make a sick person healthy again or fix a problem completely; a medicine or treatment that ends an illness.",
+      "ipa": "/kjʊr/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "cure a disease",
+        "find a cure",
+        "cure for cancer",
+        "miracle cure"
+      ],
+      "examples": [
+        {
+          "en": "Scientists are working to find a cure for the disease.",
+          "ar": "يعمل العلماء على إيجاد علاج للمرض."
+        },
+        {
+          "en": "This treatment may cure the infection.",
+          "ar": "قد يعالج هذا العلاج العدوى تمامًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Researchers hope to discover a ___ for the illness.",
+        "options": [
+          "cure",
+          "crisis",
+          "curve"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Cure can mean make someone healthy again or a treatment that ends an illness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-140",
+      "source_item_id": "curve",
+      "word": "curve",
+      "level": "B2",
+      "meaning_ar": "منحنى أو انحناء؛ ينحني",
+      "definition_en": "A smooth, rounded bend or line; to bend smoothly without sharp angles.",
+      "ipa": "/kɝv/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "sharp curve",
+        "learning curve",
+        "curve around",
+        "curved line"
+      ],
+      "examples": [
+        {
+          "en": "The road has a dangerous curve near the bridge.",
+          "ar": "يوجد منحنى خطير في الطريق بالقرب من الجسر."
+        },
+        {
+          "en": "The graph shows how prices change along the curve.",
+          "ar": "يوضح الرسم البياني كيف تتغير الأسعار على طول المنحنى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Slow down before you reach the sharp ___.",
+        "options": [
+          "curve",
+          "crop",
+          "crash"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A curve is a smooth bend or line; as a verb, it means bend smoothly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
