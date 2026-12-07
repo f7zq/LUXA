@@ -367,3 +367,21 @@ jobs:
 
       - name: Run speaking and interaction engine tests
         run: node --test content/tools/speaking-interaction-engine.test.mjs
+
+  reading-comprehension-engine:
+    name: Reading comprehension engine tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run reading comprehension engine tests
+        run: node --test content/tools/reading-comprehension-engine.test.mjs
