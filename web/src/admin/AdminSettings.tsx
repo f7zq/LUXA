@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type AuditEntry } from './api';
+import { adminApi, adminData, type AuditEntry } from './api';
 import { useStored } from '../lib/useStored';
 
 /* الشاشة 9 — الإعدادات. ثمانية تبويبات، آخرها سجل التدقيق للقراءة فقط.
@@ -24,7 +24,7 @@ export function AdminSettings() {
   const c = useAdminCopy();
   const d = c.settings;
   const [tab, setTab] = useState<Tab>('general');
-  const [audit, setAudit] = useState<AuditEntry[] | null>(null);
+  const [audit, setAudit] = useState<AuditEntry[] | null>(() => adminData.audit());
   const [flags, setFlags] = useStored('luxa-admin-flags', {
     verify: true,
     terms: true,

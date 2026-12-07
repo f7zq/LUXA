@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type CannedReply, type HelpArticle, type Ticket } from './api';
+import { adminApi, adminData, type CannedReply, type HelpArticle, type Ticket } from './api';
 
 /* الشاشة 8 — الدعم. صندوق التذاكر، والردود الجاهزة، ومقالات مركز المساعدة. */
 
@@ -12,9 +12,9 @@ export function AdminSupport() {
   const c = useAdminCopy();
   const d = c.support;
   const [tab, setTab] = useState<Tab>('tickets');
-  const [tickets, setTickets] = useState<Ticket[] | null>(null);
-  const [canned, setCanned] = useState<CannedReply[]>([]);
-  const [articles, setArticles] = useState<HelpArticle[]>([]);
+  const [tickets, setTickets] = useState<Ticket[] | null>(() => adminData.tickets());
+  const [canned, setCanned] = useState<CannedReply[]>(() => adminData.canned());
+  const [articles, setArticles] = useState<HelpArticle[]>(() => adminData.articles());
   const [state, setState] = useState<Ticket['state'] | 'all'>('all');
   const [reply, setReply] = useState('');
 

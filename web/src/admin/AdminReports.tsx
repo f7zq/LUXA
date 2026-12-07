@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type Stats } from './api';
+import { adminApi, adminData, type Stats } from './api';
 
 /* الشاشة 6 — التقارير. أربعة تبويبات، ولكل واحد مرشح فترة ومقارنة بالفترة السابقة وتصدير CSV.
    كل رقم من طبقة الخدمات، والشاشة تقول ذلك في سطر واحد. */
@@ -15,7 +15,7 @@ export function AdminReports() {
   const d = c.reports;
   const [tab, setTab] = useState<Tab>('growth');
   const [range, setRange] = useState<Range>(30);
-  const [stats, setStats] = useState<Stats | null>(null);
+  const [stats, setStats] = useState<Stats | null>(() => adminData.stats());
 
   useEffect(() => {
     let alive = true;

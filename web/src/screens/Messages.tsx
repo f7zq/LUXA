@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
@@ -371,9 +371,13 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
     return () => window.clearTimeout(id);
   }, [toast]);
 
-  /* Opening a conversation lands on its last message. */
-  useEffect(() => {
-    settle(8);
+  /* Opening a conversation lands on its last message before the browser paints: the list is already scrolled to
+     its end in the same commit that draws it, so the thread never shows its middle for a frame and then jumps.
+     A couple of frames follow for a bubble that draws taller than it measured. */
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollTop = el.scrollHeight;
+    settle(2);
     setAtBottom(true);
     setFresh(0);
     seen.current = list.length;

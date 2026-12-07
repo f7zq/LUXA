@@ -266,3 +266,30 @@ export const adminApi = {
   articles: () => later(ARTICLES),
   canned: () => later(CANNED),
 };
+
+/* The panel's content is local sample data, so a screen can draw it in its very first frame instead of showing an
+   empty box that fills a moment later and moves everything under it. The promise API above stays the shape a real
+   request will take; these readers are what a screen seeds its first render with. */
+export const adminData = {
+  stats: () => STATS,
+  users: () => USERS,
+  user: (id: string) => USERS.find((u) => u.id === id) ?? null,
+  subscriberOf: (name: string) => SUBSCRIBERS.find((x) => x.name === name) ?? null,
+  reportsBy: (name: string) => QUEUE.filter((q) => q.author === name),
+  lessons: () => LESSONS,
+  subscribers: () => SUBSCRIBERS,
+  transactions: () => TRANSACTIONS,
+  coupons: () => COUPONS,
+  queue: () => QUEUE,
+  tickets: () => TICKETS,
+  audit: () => AUDIT,
+  questions: () => QUESTIONS,
+  media: () => MEDIA,
+  tags: () => TAGS,
+  sections: () => SECTIONS,
+  banned: () => BANNED,
+  blockedWords: () => BLOCKED_WORDS,
+  posts: () => POSTS,
+  articles: () => ARTICLES,
+  canned: () => CANNED,
+};

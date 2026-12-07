@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type Coupon, type Subscriber, type Transaction } from './api';
+import { adminApi, adminData, type Coupon, type Subscriber, type Transaction } from './api';
 import { usePrices, type PlanId } from '../lib/prices';
 import { LIMIT_KEYS, useLimits } from '../lib/limits';
 import { useI18n } from '../i18n';
@@ -18,9 +18,9 @@ export function AdminBilling() {
   const { t } = useI18n();
   const d = c.billing;
   const [tab, setTab] = useState<Tab>('subs');
-  const [subs, setSubs] = useState<Subscriber[] | null>(null);
-  const [tx, setTx] = useState<Transaction[] | null>(null);
-  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [subs, setSubs] = useState<Subscriber[] | null>(() => adminData.subscribers());
+  const [tx, setTx] = useState<Transaction[] | null>(() => adminData.transactions());
+  const [coupons, setCoupons] = useState<Coupon[]>(() => adminData.coupons());
   const [failed, setFailed] = useState(false);
   const [subState, setSubState] = useState<Subscriber['state'] | 'all'>('all');
   const [txState, setTxState] = useState<Transaction['state'] | 'all'>('all');
@@ -29,8 +29,6 @@ export function AdminBilling() {
 
   const load = useCallback(() => {
     setFailed(false);
-    setSubs(null);
-    setTx(null);
     Promise.all([adminApi.subscribers(), adminApi.transactions(), adminApi.coupons()])
       .then(([s, t, k]) => {
         setSubs(s);

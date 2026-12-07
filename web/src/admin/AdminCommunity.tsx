@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type Banned, type Post, type QueueItem, type Section as ForumSection } from './api';
+import { adminApi, adminData, type Banned, type Post, type QueueItem, type Section as ForumSection } from './api';
 
 /* الشاشة 4 — المجتمع والإشراف. طابور مراجعة واحد في المقدمة، وحوله المنشورات والأقسام والمحظورون والقواعد.
    كل زر هنا يغيّر الشاشة فقط، والطابور يقول ذلك في سطر واحد. */
@@ -13,17 +13,16 @@ export function AdminCommunity() {
   const c = useAdminCopy();
   const d = c.community;
   const [tab, setTab] = useState<Tab>('queue');
-  const [queue, setQueue] = useState<QueueItem[] | null>(null);
-  const [sections, setSections] = useState<ForumSection[]>([]);
-  const [banned, setBanned] = useState<Banned[]>([]);
-  const [words, setWords] = useState<string[]>([]);
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [queue, setQueue] = useState<QueueItem[] | null>(() => adminData.queue());
+  const [sections, setSections] = useState<ForumSection[]>(() => adminData.sections());
+  const [banned, setBanned] = useState<Banned[]>(() => adminData.banned());
+  const [words, setWords] = useState<string[]>(() => adminData.blockedWords());
+  const [posts, setPosts] = useState<Post[]>(() => adminData.posts());
   const [failed, setFailed] = useState(false);
   const [done, setDone] = useState<string[]>([]);
 
   const load = useCallback(() => {
     setFailed(false);
-    setQueue(null);
     Promise.all([adminApi.queue(), adminApi.sections(), adminApi.banned(), adminApi.blockedWords(), adminApi.posts()])
       .then(([q, s, b, w, ps]) => {
         setQueue(q);

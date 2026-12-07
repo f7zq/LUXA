@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type Lesson, type MediaFile, type Question, type Tag } from './api';
+import { adminApi, adminData, type Lesson, type MediaFile, type Question, type Tag } from './api';
 
 /* الشاشة 3 — المحتوى التعليمي. خمسة تبويبات: المسارات، الدروس، بنك الأسئلة، المكتبة، التصنيفات.
    الترتيب والحفظ يغيّران الشاشة فقط، والشاشة تقول ذلك في سطر واحد. */
@@ -16,10 +16,10 @@ export function AdminContent() {
   const c = useAdminCopy();
   const d = c.content;
   const [tab, setTab] = useState<Tab>('lessons');
-  const [rows, setRows] = useState<Lesson[] | null>(null);
-  const [questions, setQuestions] = useState<Question[]>([]);
-  const [media, setMedia] = useState<MediaFile[]>([]);
-  const [tags, setTags] = useState<Tag[]>([]);
+  const [rows, setRows] = useState<Lesson[] | null>(() => adminData.lessons());
+  const [questions, setQuestions] = useState<Question[]>(() => adminData.questions());
+  const [media, setMedia] = useState<MediaFile[]>(() => adminData.media());
+  const [tags, setTags] = useState<Tag[]>(() => adminData.tags());
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('');
   const [state, setState] = useState<LessonState | 'all'>('all');
@@ -28,7 +28,6 @@ export function AdminContent() {
 
   const load = useCallback(() => {
     setFailed(false);
-    setRows(null);
     Promise.all([adminApi.lessons(), adminApi.questions(), adminApi.media(), adminApi.tags()])
       .then(([ls, qs, md, tg]) => {
         setRows(ls);

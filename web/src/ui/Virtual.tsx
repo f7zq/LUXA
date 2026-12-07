@@ -149,6 +149,22 @@ export function VirtualList({
     if (from + view.height >= total - view.height) onNearEnd();
   }, [from, view.height, total, count, onNearEnd]);
 
+  /* Rows are measured before the browser paints, so the window lands on real heights instead of the estimate:
+     a row that draws taller than it was guessed is corrected inside the same frame, and the list never moves
+     after it has been seen. The frame-after pass stays for a row that grows later, such as an image arriving. */
+  useLayoutEffect(() => {
+    if (!nodes.current.size) return;
+    let changed = false;
+    for (const [index, el] of nodes.current) {
+      const h = el.offsetHeight;
+      if (h > 0 && Math.abs((heights.current[index] ?? 0) - h) > 0.5) {
+        heights.current[index] = h;
+        changed = true;
+      }
+    }
+    if (changed) setVersion((v) => v + 1);
+  }, [rows]);
+
   useEffect(() => {
     if (nodes.current.size) remeasure();
   }, [rows, remeasure]);

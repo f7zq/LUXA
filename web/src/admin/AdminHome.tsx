@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type Stats } from './api';
+import { adminApi, adminData, type Stats } from './api';
 import { AdminStress } from './AdminStress';
 
 /* الشاشة 1 — الرئيسية. أربع بطاقات، رسم واحد للفترة المختارة، ما يحتاج إجراءً، آخر النشاط، واختصارات.
@@ -32,7 +32,7 @@ function Spark({ points }: { points: { signups: number; revenue: number }[] }) {
 
 export function AdminHome() {
   const c = useAdminCopy();
-  const [stats, setStats] = useState<Stats | null>(null);
+  const [stats, setStats] = useState<Stats | null>(() => adminData.stats());
   const [range, setRange] = useState<Range>(30);
 
   useEffect(() => {

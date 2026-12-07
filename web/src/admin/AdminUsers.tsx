@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type AccountState, type AdminUser, type PlanId, type Role } from './api';
+import { adminApi, adminData, type AccountState, type AdminUser, type PlanId, type Role } from './api';
 import { useStore } from '../store';
 import { stressData } from '../content/stress';
 
@@ -33,7 +33,7 @@ const STATES: AccountState[] = ['active', 'suspended', 'blocked', 'pending'];
 export function AdminUsers() {
   const c = useAdminCopy();
   const u = c.users;
-  const [rows, setRows] = useState<AdminUser[] | null>(null);
+  const [rows, setRows] = useState<AdminUser[] | null>(() => adminData.users());
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('');
   const [role, setRole] = useState<Role | 'all'>('all');
@@ -45,7 +45,6 @@ export function AdminUsers() {
 
   const load = useCallback(() => {
     setFailed(false);
-    setRows(null);
     if (s.stress) {
       /* The heavy set's two thousand members, shaped exactly the way the services layer returns them, so the
          table under load is the same table. */
