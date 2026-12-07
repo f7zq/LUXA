@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-29",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-28",
+    "source_order_start": 520,
+    "source_order_end": 539
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "The next 20 B2 vocabulary source records after batch 28 in canonical item_id order.",
+    "Each item includes four collocations, two bilingual examples, and a three-option multiple-choice question.",
+    "Polysemous entries distinguish common senses using clear everyday contexts; suspect includes noun/verb stress distinction.",
+    "The strike entry uses a workplace-protest sense and a neutral idiomatic example; no harmful operational details are included.",
+    "Draft editorial content only; Arabic translations and usage require human review before publication.",
+    "No audio or image assets are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-521",
+      "source_item_id": "steel",
+      "word": "steel",
+      "level": "B2",
+      "meaning_ar": "فولاذ؛ صلب",
+      "definition_en": "A strong, hard metal made mainly from iron and carbon, widely used in construction, vehicles, and tools.",
+      "ipa": "/stiːl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "stainless steel",
+        "steel industry",
+        "steel frame",
+        "steel bridge"
+      ],
+      "examples": [
+        {
+          "en": "Most modern kitchen knives and pots are made of stainless steel.",
+          "ar": "تُصنع معظم سكاكين وقدور المطبخ الحديثة من الفولاذ المقاوم للصدأ."
+        },
+        {
+          "en": "The new building has a strong steel frame.",
+          "ar": "يحتوي المبنى الجديد على هيكل فولاذي قوي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The kitchen sink is made of stainless ___.",
+        "options": [
+          "steel",
+          "silk",
+          "stone"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Stainless steel is a durable metal commonly used in kitchens."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-522",
+      "source_item_id": "steep",
+      "word": "steep",
+      "level": "B2",
+      "meaning_ar": "شديد الانحدار؛ حاد؛ باهظ",
+      "definition_en": "Rising or falling sharply at a high angle; also used for prices or increases that are unusually high.",
+      "ipa": "/stiːp/",
+      "part_of_speech": "Adjective, Verb",
+      "collocations": [
+        "steep hill",
+        "steep slope",
+        "steep increase",
+        "steep price"
+      ],
+      "examples": [
+        {
+          "en": "Slow down when driving down a steep mountain road.",
+          "ar": "خفف السرعة عند القيادة نزولًا على طريق جبلي شديد الانحدار."
+        },
+        {
+          "en": "Customers complained about the steep increase in delivery fees.",
+          "ar": "اشتكى العملاء من الزيادة الحادة في رسوم التوصيل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The path is too ___ for bicycles to climb easily.",
+        "options": [
+          "steep",
+          "sticky",
+          "steady"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Steep describes a sharp angle or, figuratively, an unusually large increase."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-523",
+      "source_item_id": "sticky",
+      "word": "sticky",
+      "level": "B2",
+      "meaning_ar": "لزج؛ دبق؛ رطب وخانق",
+      "definition_en": "Covered with a substance that sticks to things; also describes hot, humid weather.",
+      "ipa": "/ˈstɪki/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "sticky fingers",
+        "sticky tape",
+        "sticky notes",
+        "sticky weather"
+      ],
+      "examples": [
+        {
+          "en": "Wash the kids' sticky hands after they finish eating honey and fruit.",
+          "ar": "اغسل أيدي الأطفال اللزجة بعد أن ينتهوا من أكل العسل والفاكهة."
+        },
+        {
+          "en": "I wrote the reminder on a yellow sticky note.",
+          "ar": "كتبت التذكير على ورقة ملاحظات لاصقة صفراء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Use a ___ note to mark the page.",
+        "options": [
+          "sticky",
+          "steep",
+          "steel"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A sticky note has an adhesive edge that lets it attach to a surface."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-524",
+      "source_item_id": "stock",
+      "word": "stock",
+      "level": "B2",
+      "meaning_ar": "مخزون؛ أسهم؛ مرق",
+      "definition_en": "A supply of goods kept for sale; shares in a company; or a flavored liquid used as a base for cooking.",
+      "ipa": "/stɑːk/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "in stock",
+        "out of stock",
+        "stock market",
+        "chicken stock"
+      ],
+      "examples": [
+        {
+          "en": "That popular winter jacket is currently out of stock in medium size.",
+          "ar": "تلك السترة الشتوية الرائجة غير متوفرة حاليًا في المخزون بالمقاس المتوسط."
+        },
+        {
+          "en": "The recipe uses vegetable stock instead of water.",
+          "ar": "تستخدم الوصفة مرق الخضراوات بدلًا من الماء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The store has the new model ___ and ready to sell.",
+        "options": [
+          "in stock",
+          "on stock",
+          "at stock"
+        ],
+        "correct_index": 0,
+        "explanation_en": "In stock is the standard expression meaning that a product is available for sale."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-525",
+      "source_item_id": "stream",
+      "word": "stream",
+      "level": "B2",
+      "meaning_ar": "جدول ماء؛ تدفق؛ بث مباشر",
+      "definition_en": "A small, narrow river; a continuous flow of people, information, or liquid; or online audio or video delivered continuously.",
+      "ipa": "/striːm/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "mountain stream",
+        "live stream",
+        "stream of traffic",
+        "stream music"
+      ],
+      "examples": [
+        {
+          "en": "Clear cold water flowed gently through a narrow mountain stream.",
+          "ar": "تدفق الماء البارد الصافي برفق عبر جدول جبلي ضيق."
+        },
+        {
+          "en": "The band will stream its concert online tonight.",
+          "ar": "ستبث الفرقة حفلها الموسيقي عبر الإنترنت الليلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We watched the concert through a live ___.",
+        "options": [
+          "stream",
+          "slope",
+          "stretch"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A live stream is audio or video delivered online as it happens."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-526",
+      "source_item_id": "stretch",
+      "word": "stretch",
+      "level": "B2",
+      "meaning_ar": "يمدّ؛ يتمطّى؛ امتداد",
+      "definition_en": "To make something longer or wider, extend your body or muscles, or continue across a distance or period; also a continuous area or period.",
+      "ipa": "/stretʃ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "stretch your legs",
+        "stretch a budget",
+        "stretch across",
+        "a stretch of road"
+      ],
+      "examples": [
+        {
+          "en": "Stand up and stretch your back every hour if you sit at a desk all day.",
+          "ar": "قف ومدّد ظهرك كل ساعة إذا كنت تجلس على مكتب طوال اليوم."
+        },
+        {
+          "en": "The beach stretches for several miles along the coast.",
+          "ar": "يمتد الشاطئ عدة أميال على طول الساحل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Take a short break and ___ your legs.",
+        "options": [
+          "stretch",
+          "strike",
+          "sweep"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Stretch your legs means extend or move them, especially after sitting."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-527",
+      "source_item_id": "strict",
+      "word": "strict",
+      "level": "B2",
+      "meaning_ar": "صارم؛ حازم",
+      "definition_en": "Requiring rules to be followed carefully, without allowing much freedom or exceptions.",
+      "ipa": "/strɪkt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "strict rules",
+        "strict teacher",
+        "strict deadline",
+        "strict control"
+      ],
+      "examples": [
+        {
+          "en": "The library has a strict rule against bringing food or open drinks inside.",
+          "ar": "لدى المكتبة قاعدة صارمة تمنع إدخال الطعام أو المشروبات المفتوحة."
+        },
+        {
+          "en": "Our manager is strict about arriving on time.",
+          "ar": "مديرنا صارم فيما يتعلق بالحضور في الموعد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The school has ___ rules about safety.",
+        "options": [
+          "strict",
+          "steady",
+          "sincere"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Strict means that rules are enforced firmly and carefully."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-528",
+      "source_item_id": "strike",
+      "word": "strike",
+      "level": "B2",
+      "meaning_ar": "يضرب؛ يضرب عن العمل؛ إضراب",
+      "definition_en": "To hit something; to stop working as a protest; or to come suddenly into someone's mind. As a noun, it can mean a work stoppage or a hit.",
+      "ipa": "/straɪk/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "go on strike",
+        "call a strike",
+        "strike a deal",
+        "strike someone as"
+      ],
+      "examples": [
+        {
+          "en": "Bus drivers went on strike to ask for safer working hours.",
+          "ar": "أضرب سائقو الحافلات عن العمل للمطالبة بساعات عمل أكثر أمانًا."
+        },
+        {
+          "en": "It suddenly struck me that I had left my keys at home.",
+          "ar": "خطر ببالي فجأة أنني تركت مفاتيحي في المنزل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The workers voted to ___ for better conditions.",
+        "options": [
+          "strike",
+          "stare",
+          "stretch"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Strike can mean stop working together as a form of protest."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-529",
+      "source_item_id": "struggle",
+      "word": "struggle",
+      "level": "B2",
+      "meaning_ar": "يكافح؛ يواجه صعوبة؛ كفاح",
+      "definition_en": "To make a great effort to do something difficult or deal with a problem; also a difficult effort or fight.",
+      "ipa": "/ˈstrʌɡəl/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "struggle with",
+        "struggle to understand",
+        "daily struggle",
+        "economic struggle"
+      ],
+      "examples": [
+        {
+          "en": "Many learners struggle with silent letters at first, so be patient.",
+          "ar": "يواجه كثير من المتعلمين صعوبة مع الحروف الصامتة في البداية، لذا تحلَّ بالصبر."
+        },
+        {
+          "en": "She had to struggle to balance work and family life.",
+          "ar": "اضطرت إلى بذل جهد كبير لتحقيق التوازن بين العمل والحياة الأسرية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I sometimes ___ to understand fast speech.",
+        "options": [
+          "struggle",
+          "submit",
+          "surround"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Struggle to do something means find it difficult and need to make a strong effort."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-530",
+      "source_item_id": "submit",
+      "word": "submit",
+      "level": "B2",
+      "meaning_ar": "يقدّم؛ يسلّم؛ يخضع",
+      "definition_en": "To send or hand in a document, application, or assignment for consideration; it can also mean accept another person's authority.",
+      "ipa": "/səbˈmɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "submit an application",
+        "submit a report",
+        "submit homework",
+        "submit a request"
+      ],
+      "examples": [
+        {
+          "en": "Please submit your application form online before Friday at five o'clock.",
+          "ar": "من فضلك قدّم استمارة طلبك عبر الإنترنت قبل يوم الجمعة الساعة الخامسة."
+        },
+        {
+          "en": "You must submit the final report before the deadline.",
+          "ar": "يجب أن تسلّم التقرير النهائي قبل الموعد المحدد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Remember to ___ your assignment before midnight.",
+        "options": [
+          "submit",
+          "summarize",
+          "surround"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Submit is the formal verb used when handing in work or an application."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-531",
+      "source_item_id": "sum",
+      "word": "sum",
+      "level": "B2",
+      "meaning_ar": "مبلغ؛ مجموع؛ يلخّص",
+      "definition_en": "An amount of money or the result of adding numbers; as a verb, sum up means state the main points briefly.",
+      "ipa": "/sʌm/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "large sum of money",
+        "sum of two numbers",
+        "sum up",
+        "in sum"
+      ],
+      "examples": [
+        {
+          "en": "To sum up, consistency matters much more than studying for hours once a month.",
+          "ar": "خلاصة القول، الاستمرارية أهم بكثير من الدراسة لساعات مرة واحدة في الشهر."
+        },
+        {
+          "en": "The shop paid a large sum for the new equipment.",
+          "ar": "دفع المتجر مبلغًا كبيرًا مقابل المعدات الجديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "At the end of the talk, the speaker will ___ up the main ideas.",
+        "options": [
+          "sum",
+          "add",
+          "count"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sum up is a phrase meaning give a short statement of the main points."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-532",
+      "source_item_id": "surgery",
+      "word": "surgery",
+      "level": "B2",
+      "meaning_ar": "جراحة؛ عملية جراحية",
+      "definition_en": "Medical treatment in which a surgeon operates on the body to repair, remove, or replace a damaged or diseased part.",
+      "ipa": "/ˈsɝːdʒəri/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "have surgery",
+        "minor surgery",
+        "heart surgery",
+        "surgery department"
+      ],
+      "examples": [
+        {
+          "en": "He recovered very well after having minor knee surgery last month.",
+          "ar": "تعافى بشكل جيد جدًا بعد إجرائه جراحة بسيطة في الركبة الشهر الماضي."
+        },
+        {
+          "en": "Her doctor recommended surgery to repair the injury.",
+          "ar": "أوصى طبيبها بإجراء جراحة لإصلاح الإصابة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He will have knee ___ next week.",
+        "options": [
+          "surgery",
+          "sympathy",
+          "species"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Surgery is the medical procedure or field involving operations."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-533",
+      "source_item_id": "surround",
+      "word": "surround",
+      "level": "B2",
+      "meaning_ar": "يحيط؛ يطوّق",
+      "definition_en": "To be or place all around a person, place, or thing on every side.",
+      "ipa": "/səˈraʊnd/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "surround a house",
+        "be surrounded by",
+        "surrounding area",
+        "surround yourself with"
+      ],
+      "examples": [
+        {
+          "en": "Tall green pine trees surround the peaceful mountain cabin.",
+          "ar": "تحيط أشجار الصنوبر الخضراء الطويلة بالكوخ الجبلي الهادئ."
+        },
+        {
+          "en": "A low fence surrounds the school garden.",
+          "ar": "يحيط سياج منخفض بحديقة المدرسة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Tall buildings ___ the small park.",
+        "options": [
+          "surround",
+          "submit",
+          "sweep"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Surround means be all around something on every side."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-534",
+      "source_item_id": "surrounding",
+      "word": "surrounding",
+      "level": "B2",
+      "meaning_ar": "محيط؛ مجاور",
+      "definition_en": "Located around a particular place or thing; nearby.",
+      "ipa": "/səˈraʊndɪŋ/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "surrounding area",
+        "surrounding towns",
+        "surrounding countryside",
+        "the surroundings"
+      ],
+      "examples": [
+        {
+          "en": "People came from the city and surrounding towns to enjoy the festival.",
+          "ar": "جاء الناس من المدينة والبلدات المحيطة للاستمتاع بالمهرجان."
+        },
+        {
+          "en": "The hotel offers a clear view of the surrounding countryside.",
+          "ar": "يوفر الفندق إطلالة واضحة على المناطق الريفية المحيطة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Visitors explored the village and the ___ countryside.",
+        "options": [
+          "surrounding",
+          "surrounded",
+          "surround"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Surrounding is an adjective placed before a noun to mean nearby or all around."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-535",
+      "source_item_id": "suspect",
+      "word": "suspect",
+      "level": "B2",
+      "meaning_ar": "يشتبه؛ مشتبه فيه",
+      "definition_en": "To believe that something may be true, especially something wrong; as a noun, a person believed possibly to be involved in a crime.",
+      "ipa": "/səˈspekt/ (verb), /ˈsʌspekt/ (noun)",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "suspect that",
+        "suspect someone of",
+        "main suspect",
+        "prime suspect"
+      ],
+      "examples": [
+        {
+          "en": "Police questioned the main suspect near the train station last night.",
+          "ar": "استجوبت الشرطة المشتبه فيه الرئيسي بالقرب من محطة القطار الليلة الماضية."
+        },
+        {
+          "en": "I suspect that the meeting will take longer than planned.",
+          "ar": "أظن أن الاجتماع سيستغرق وقتًا أطول من المخطط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Investigators interviewed the main ___ in the case.",
+        "options": [
+          "suspect",
+          "specialist",
+          "sponsor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "As a noun, suspect means a person believed possibly to be involved in a crime."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-536",
+      "source_item_id": "swear",
+      "word": "swear",
+      "level": "B2",
+      "meaning_ar": "يقسم؛ يحلف؛ يسبّ",
+      "definition_en": "To make a serious promise, often by calling on something sacred; also to use rude or offensive language.",
+      "ipa": "/swer/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "swear an oath",
+        "swear to tell the truth",
+        "swear at someone",
+        "swear words"
+      ],
+      "examples": [
+        {
+          "en": "Witnesses in court must swear to tell the whole truth honestly.",
+          "ar": "يجب على الشهود في المحكمة أن يقسموا على قول الحقيقة كاملة بأمانة."
+        },
+        {
+          "en": "He promised not to swear during the family dinner.",
+          "ar": "وعد بألا يستخدم ألفاظًا بذيئة أثناء العشاء العائلي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "In court, witnesses may have to ___ to tell the truth.",
+        "options": [
+          "swear",
+          "sweep",
+          "stare"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Swear to tell the truth is a formal promise made by a witness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-537",
+      "source_item_id": "sweep",
+      "word": "sweep",
+      "level": "B2",
+      "meaning_ar": "يكنس؛ يجتاح؛ يكتسح",
+      "definition_en": "To clean a floor or surface with a broom; also to move quickly and widely across an area.",
+      "ipa": "/swiːp/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "sweep the floor",
+        "sweep away",
+        "sweep across",
+        "sweep up leaves"
+      ],
+      "examples": [
+        {
+          "en": "Could you please sweep the front porch after the leaves fall?",
+          "ar": "هل يمكنك كنس الشرفة الأمامية من فضلك بعد تساقط الأوراق؟"
+        },
+        {
+          "en": "A cool breeze swept across the open field.",
+          "ar": "هب نسيم بارد عبر الحقل المفتوح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please ___ the kitchen floor after dinner.",
+        "options": [
+          "sweep",
+          "swear",
+          "stretch"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sweep means clean a surface using a broom."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-538",
+      "source_item_id": "sympathy",
+      "word": "sympathy",
+      "level": "B2",
+      "meaning_ar": "تعاطف؛ مواساة",
+      "definition_en": "A feeling of care and understanding for someone who is sad, hurt, or facing a difficult situation.",
+      "ipa": "/ˈsɪmpəθi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "feel sympathy for",
+        "express sympathy",
+        "deepest sympathy",
+        "a message of sympathy"
+      ],
+      "examples": [
+        {
+          "en": "Neighbors showed warm sympathy and brought meals when she broke her leg.",
+          "ar": "أظهر الجيران تعاطفًا دافئًا وأحضروا وجبات عندما كسرت ساقها."
+        },
+        {
+          "en": "I sent a card to express my sympathy after his loss.",
+          "ar": "أرسلت بطاقة لأعبر عن مواساتي له بعد خسارته."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We expressed our ___ to the family after their loss.",
+        "options": [
+          "sympathy",
+          "specialty",
+          "silence"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sympathy is understanding and caring about another person's sadness or difficulty."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-539",
+      "source_item_id": "tale",
+      "word": "tale",
+      "level": "B2",
+      "meaning_ar": "حكاية؛ قصة",
+      "definition_en": "A story, especially one that is exciting, traditional, imaginative, or unusual.",
+      "ipa": "/teɪl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "fairy tale",
+        "tell a tale",
+        "cautionary tale",
+        "tall tale"
+      ],
+      "examples": [
+        {
+          "en": "My grandfather told us an exciting tale about sailing across the sea.",
+          "ar": "روى لنا جدي حكاية مشوقة عن الإبحار عبر البحر."
+        },
+        {
+          "en": "The film is a modern tale of friendship and courage.",
+          "ar": "الفيلم حكاية حديثة عن الصداقة والشجاعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The children listened to a fairy ___ before bed.",
+        "options": [
+          "tale",
+          "tank",
+          "task"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Fairy tale is the common expression for an imaginary or magical story."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-540",
+      "source_item_id": "tank",
+      "word": "tank",
+      "level": "B2",
+      "meaning_ar": "خزان؛ حوض أسماك",
+      "definition_en": "A large container for storing liquid or gas; also a glass container for keeping fish.",
+      "ipa": "/tæŋk/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "gas tank",
+        "water tank",
+        "fish tank",
+        "fuel tank"
+      ],
+      "examples": [
+        {
+          "en": "We stopped at the station to fill up the gas tank before the road trip.",
+          "ar": "توقفنا عند المحطة لملء خزان البنزين قبل الرحلة البرية."
+        },
+        {
+          "en": "The fish tank needs cleaning once a week.",
+          "ar": "يحتاج حوض الأسماك إلى التنظيف مرة كل أسبوع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We filled the car's gas ___ before leaving.",
+        "options": [
+          "tank",
+          "tale",
+          "tape"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Gas tank is the standard expression for the container that stores fuel in a car."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
