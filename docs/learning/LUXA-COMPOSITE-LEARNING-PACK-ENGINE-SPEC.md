@@ -117,6 +117,13 @@ Fail closed with stable reason codes:
 - `MANIFEST_CHECKSUM_MISMATCH`
 - `SEGMENT_SEQUENCE_GAP`
 - `LEGACY_CONSUMER_LIMIT_EXCEEDED`
+- `VOCABULARY_CHECKPOINT_MISMATCH`
+- `B2_PROJECT_REQUIRED_FIELD_MISSING`
+- `CANONICAL_CONTENT_ID_DUPLICATE`
+- `DUPLICATE_PACK_ID`
+- `DUPLICATE_PACK_DAY`
+- `PACK_DAY_COVERAGE_INVALID`
+- `NEW_CONTENT_ON_CATCHUP_DAY`
 
 Do not auto-repair, silently skip, truncate, reorder, or mark a failed pack ready.
 
@@ -127,5 +134,5 @@ This specification does not implement API endpoints, React components, database 
 ## 6.1 Existing curriculum structures
 
 - Vocabulary checkpoints in `vocabulary_checkpoints` are atomic pedagogical groups. The packer must preserve each checkpoint as one unit and must not split it across segments. The flattened checkpoint IDs must exactly equal `vocabulary_item_ids` in order; otherwise emit `VOCABULARY_CHECKPOINT_MISMATCH`.
-- The inline `b2_project` object is retained as logical-pack metadata and included in the manifest checksum. It is not falsely resolved as a canonical `learn_content.item_id`; a later consumer must preserve its project ID, title, output contract, and skill.
+- The inline `b2_project` object is retained as logical-pack metadata and included in the manifest checksum. It is not falsely resolved as a canonical `learn_content.item_id`; a later consumer must preserve its project ID, title, and output contract. The existing day-90 capstone does not define a `skill` field, so `skill` is optional metadata and must not be invented or required by structural validation.
 - Canonical references and inline project definitions remain distinct source types.
