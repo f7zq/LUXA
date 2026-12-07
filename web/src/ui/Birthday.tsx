@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { useI18n } from '../i18n';
 import { isBirthdayToday, markSeen, seenToday } from '../lib/birthday';
 import { kidsLocked } from '../lib/kidsPlan';
+import { useFocusTrap } from './FocusTrap';
 
 /* The birthday moment: one full screen of gold on the first open of the day, then a quiet close. The date is the
    profile's, and ?birthday=1 shows it for review without touching anyone's real date. */
@@ -38,17 +39,20 @@ export function Birthday() {
     birthdayGift(!kidsLocked(s));
   }, [open, preview, birthdayGift, s]);
 
-  if (!open) return null;
-
   const close = () => {
     if (!preview) markSeen();
     setOpen(false);
   };
 
+  /* The celebration fills the screen, so the keyboard stays in it until it closes. */
+  const trap = useFocusTrap(open, close);
+
+  if (!open) return null;
+
   const name = s.profile.firstName || s.profile.name || '';
 
   return (
-    <div className="fixed inset-0 z-[70] overflow-y-auto overscroll-contain bg-bg/95 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-label={d.title}>
+    <div ref={trap} className="fixed inset-0 z-[70] overflow-y-auto overscroll-contain bg-bg/95 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-label={d.title}>
       {/* Gold falling from the top edge: light, slow, and gone under reduced motion. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {Array.from({ length: 26 }).map((_, i) => (
