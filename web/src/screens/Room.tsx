@@ -108,7 +108,7 @@ export function Room() {
         <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:grid-rows-1">
           {/* the room: one card that holds the header, the stage, the facts and the controls */}
           <div className="flex min-h-0 flex-col">
-            <section className="card relative flex min-h-0 flex-col p-3 lg:flex-1 lg:justify-between lg:p-3.5">
+            <section className="card relative flex min-h-0 flex-col p-3 lg:flex-1 lg:p-3.5">
               <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
 
               <div className="relative grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-2">
@@ -175,8 +175,8 @@ export function Room() {
               </div>
 
               {/* the stage takes the room card's middle and holds the speakers */}
-              <div className="relative flex min-h-0 flex-1 flex-col justify-center py-2 lg:max-h-[55vh] lg:py-4">
-                <span className="mb-2 hidden text-[10px] font-semibold tracking-wide text-ink3 lg:block lg:text-[10.5px]">
+              <div className="relative flex min-h-0 flex-1 flex-col gap-2 py-2 lg:justify-between lg:gap-0 lg:py-4">
+                <span className="hidden text-[10px] font-semibold tracking-wide text-ink3 lg:block lg:text-[10.5px]">
                   {r.speakersLabel}
                 </span>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-evenly lg:gap-x-4">
@@ -192,9 +192,8 @@ export function Room() {
                     </div>
                   ))}
                 </div>
-              </div>
 
-              <div className="relative hidden flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-3 text-[10.5px] text-ink3 lg:flex">
+                <div className="relative hidden flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-2.5 text-[10.5px] text-ink3 lg:flex">
                 <span>
                   <span className="text-ink2">{r.host}: </span>
                   {name(room.speakers[0])}
@@ -209,6 +208,7 @@ export function Room() {
                   <span className="text-ink2">{r.topicLabel}: </span>
                   {room.topic}
                 </span>
+                </div>
               </div>
 
               {/* one row of round controls, at the card's foot */}
