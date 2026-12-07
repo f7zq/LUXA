@@ -94,6 +94,7 @@ const NotFound = screen(() => import('./screens/NotFound'), 'NotFound');
 const Rooms = screen(() => import('./screens/Rooms'), 'Rooms');
 const Room = screen(() => import('./screens/Room'), 'Room');
 const Sitemap = screen(() => import('./screens/Sitemap'), 'Sitemap');
+const Pricing = screen(() => import('./screens/Pricing'), 'Pricing');
 const Privacy = screen(() => import('./screens/Legal'), 'Privacy');
 const Support = screen(() => import('./screens/Legal'), 'Support');
 const Terms = screen(() => import('./screens/Legal'), 'Terms');
@@ -212,6 +213,7 @@ export function App() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/pricing" element={<Pricing />} />
           <Route path="/rooms/:id" element={<Room />} />
           <Route path="/u/:handle" element={<MemberProfile />} />
           {routes.map((r) => {

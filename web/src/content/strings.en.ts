@@ -615,6 +615,20 @@ export const en: Dict = {
     voiceHeading: 'Send a voice room invite. The link opens the discussion room.',
   },
 
+  pricingPage: {
+    title: 'Pricing',
+    intro: 'The plans you see inside the account, shown here before signing up. Payment is by Vodafone Cash wallet, and activation is reviewed by hand.',
+    plansTitle: 'Plans',
+    stepsTitle: 'How subscribing works',
+    steps: [
+      'Create an account from the sign-up page.',
+      'Choose a plan on the subscription page inside the account.',
+      'Send the amount to the wallet number shown there, then send the transfer receipt.',
+      'The transfer is reviewed by hand and the plan is activated after that.',
+    ],
+    cta: 'Create an account',
+    signin: 'Sign in',
+  },
   sitemap: {
     title: 'Sitemap',
     intro: 'Every page in LUXA in one place. Tap any name to go straight there.',

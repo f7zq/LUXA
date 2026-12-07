@@ -3268,5 +3268,19 @@ export const tr = {
   "clamp": {
     "more": "Daha fazlasını göster",
     "less": "Daha az göster"
+  },
+  "pricingPage": {
+    "plansTitle": "Planlar",
+    "signin": "Oturum aç",
+    "title": "Fiyatlandırma",
+    "cta": "Bir hesap oluşturun",
+    "steps": [
+      "Kayıt sayfasından bir hesap oluşturun.",
+      "Hesabın içindeki abonelik sayfasından bir plan seçin.",
+      "Tutarı orada gösterilen cüzdan numarasına gönderin, ardından transfer makbuzunu gönderin.",
+      "Transfer elle incelenir ve sonrasında plan devreye alınır."
+    ],
+    "intro": "Hesapta gördüğünüz planlar, kaydolmadan önce burada gösterilmektedir. Ödeme Vodafone Cash cüzdanı ile yapılır ve aktivasyon elle incelenir.",
+    "stepsTitle": "Abone olma nasıl çalışır?"
   }
 };

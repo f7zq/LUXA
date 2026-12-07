@@ -3268,5 +3268,19 @@ export const es = {
   "clamp": {
     "more": "Mostrar más",
     "less": "Mostrar menos"
+  },
+  "pricingPage": {
+    "cta": "Crea una cuenta",
+    "title": "Precios",
+    "plansTitle": "Planes",
+    "signin": "Iniciar sesión",
+    "stepsTitle": "Cómo funciona la suscripción",
+    "steps": [
+      "Cree una cuenta desde la página de registro.",
+      "Elija un plan en la página de suscripción dentro de la cuenta.",
+      "Envíe el monto al número de billetera que se muestra allí, luego envíe el recibo de la transferencia.",
+      "La transferencia se revisa manualmente y luego se activa el plan."
+    ],
+    "intro": "Los planes que ves dentro de la cuenta, se muestran aquí antes de registrarte. El pago se realiza mediante monedero Vodafone Cash y la activación se revisa manualmente."
   }
 };

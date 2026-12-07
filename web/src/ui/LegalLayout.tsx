@@ -28,9 +28,21 @@ export function LegalLayout({ children, bar = false }: { children: React.ReactNo
             </span>
             <span className="font-en text-[11px] font-bold tracking-[0.16em] text-ink2">LUXA</span>
           </span>
-          <nav className="flex flex-wrap items-center gap-4" aria-label={t.nav.aria}>
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label={t.nav.aria}>
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
               {t.legal.terms.title}
+            </Link>
+            <Link to="/privacy" className="text-ink2 underline-offset-4 hover:underline">
+              {t.landing.footer.privacy}
+            </Link>
+            <Link to="/pricing" className="text-ink2 underline-offset-4 hover:underline">
+              {t.landing.footer.pricing}
+            </Link>
+            <Link to="/support" className="text-ink2 underline-offset-4 hover:underline">
+              {t.landing.footer.contact}
+            </Link>
+            <Link to="/sitemap" className="text-ink2 underline-offset-4 hover:underline">
+              {t.landing.footer.sitemap}
             </Link>
           </nav>
         </div>

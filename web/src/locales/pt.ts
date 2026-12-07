@@ -3268,5 +3268,19 @@ export const pt = {
   "clamp": {
     "less": "Mostrar menos",
     "more": "Mostrar mais"
+  },
+  "pricingPage": {
+    "cta": "Crie uma conta",
+    "plansTitle": "Planos",
+    "signin": "Entrar",
+    "title": "Preços",
+    "stepsTitle": "Como funciona a assinatura",
+    "steps": [
+      "Crie uma conta na página de inscrição.",
+      "Escolha um plano na página de assinatura da conta.",
+      "Envie o valor para o número da carteira ali indicado e, em seguida, envie o recibo da transferência.",
+      "A transferência é revisada manualmente e o plano é ativado depois disso."
+    ],
+    "intro": "Os planos que você vê dentro da conta, mostrados aqui antes de se inscrever. O pagamento é feito pela carteira Vodafone Cash e a ativação é analisada manualmente."
   }
 };

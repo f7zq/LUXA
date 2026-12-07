@@ -559,13 +559,28 @@ export const sitemap = {
           { label: 'الجلسات', to: '/sessions' },
           { label: 'بياناتك', to: '/your-data' },
           { label: 'طلباتي', to: '/orders' },
-          { label: 'الأسعار', to: '/subscription' },
+          { label: 'الأسعار', to: '/pricing' },
           { label: 'الشروط', to: '/terms' },
           { label: 'الخصوصية', to: '/privacy' },
           { label: 'تواصل معنا', to: '/support' },
         ],
       },
     ],
+} as const;
+
+export const pricingPage = {
+  title: 'الأسعار',
+  intro: 'الباقات اللي بتشوفها جوه الحساب، معروضة هنا قبل التسجيل. الدفع بمحفظة فودافون كاش، والتفعيل بمراجعة يدوية.',
+  plansTitle: 'الباقات',
+  stepsTitle: 'إزاي الاشتراك بيتم',
+  steps: [
+    'إنشاء حساب جديد من صفحة التسجيل.',
+    'اختيار الباقة من صفحة الاشتراك جوه الحساب.',
+    'التحويل على رقم المحفظة اللي بيظهر في الصفحة، وبعدها إرسال صورة التحويل.',
+    'المراجعة بتتم يدويًا، والتفعيل بيوصل بعدها.',
+  ],
+  cta: 'إنشاء حساب',
+  signin: 'تسجيل الدخول',
 } as const;
 
 export const landing = {

@@ -3268,5 +3268,19 @@ export const nl = {
   "clamp": {
     "more": "Laat meer zien",
     "less": "Laat minder zien"
+  },
+  "pricingPage": {
+    "signin": "Log in",
+    "title": "Prijzen",
+    "plansTitle": "Plannen",
+    "cta": "Maak een account aan",
+    "intro": "De plannen die u in het account ziet, worden hier weergegeven voordat u zich aanmeldt. De betaling gebeurt via de Vodafone Cash-portemonnee en de activering wordt handmatig gecontroleerd.",
+    "steps": [
+      "Maak een account aan via de aanmeldingspagina.",
+      "Kies een abonnement op de abonnementspagina in het account.",
+      "Stuur het bedrag naar het daar weergegeven portemonneenummer en stuur vervolgens het overschrijvingsbewijs.",
+      "De overdracht wordt handmatig gecontroleerd en daarna wordt het plan geactiveerd."
+    ],
+    "stepsTitle": "Hoe een abonnement werkt"
   }
 };

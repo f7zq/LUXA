@@ -3268,5 +3268,19 @@ export const fr = {
   "clamp": {
     "more": "Afficher plus",
     "less": "Afficher moins"
+  },
+  "pricingPage": {
+    "title": "Tarifs",
+    "cta": "Créer un compte",
+    "plansTitle": "Forfaits",
+    "signin": "Se connecter",
+    "steps": [
+      "Créez un compte à partir de la page d'inscription.",
+      "Choisissez un forfait sur la page d'abonnement à l'intérieur du compte.",
+      "Envoyez le montant au numéro de portefeuille qui y est indiqué, puis envoyez le reçu de transfert.",
+      "Le transfert est examiné manuellement et le plan est ensuite activé."
+    ],
+    "intro": "Les plans que vous voyez dans le compte, affichés ici avant de vous inscrire. Le paiement s'effectue par portefeuille Vodafone Cash et l'activation est vérifiée manuellement.",
+    "stepsTitle": "Comment fonctionne l'abonnement"
   }
 };

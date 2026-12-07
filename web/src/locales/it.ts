@@ -3268,5 +3268,19 @@ export const it = {
   "clamp": {
     "more": "Mostra di più",
     "less": "Mostra meno"
+  },
+  "pricingPage": {
+    "plansTitle": "Piani",
+    "signin": "Registrazione",
+    "cta": "Creare un account",
+    "title": "Prezzi",
+    "stepsTitle": "Come funziona l'abbonamento",
+    "steps": [
+      "Crea un account dalla pagina di registrazione.",
+      "Scegli un piano nella pagina di abbonamento all'interno dell'account.",
+      "Invia l'importo al numero di portafoglio indicato lì, quindi invia la ricevuta del trasferimento.",
+      "Il trasferimento viene rivisto manualmente e successivamente il piano viene attivato."
+    ],
+    "intro": "I piani che vedi all'interno dell'account, mostrati qui prima di registrarti. Il pagamento avviene tramite il portafoglio Vodafone Cash e l'attivazione viene controllata manualmente."
   }
 };

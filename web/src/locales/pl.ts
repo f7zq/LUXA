@@ -3268,5 +3268,19 @@ export const pl = {
   "clamp": {
     "more": "Pokaż więcej",
     "less": "Pokaż mniej"
+  },
+  "pricingPage": {
+    "title": "Wycena",
+    "cta": "Utwórz konto",
+    "plansTitle": "Plany",
+    "signin": "Zalogować się",
+    "intro": "Plany, które widzisz na koncie, pokazane tutaj przed rejestracją. Płatność odbywa się za pomocą portfela Vodafone Cash, a aktywacja jest sprawdzana ręcznie.",
+    "steps": [
+      "Utwórz konto ze strony rejestracji.",
+      "Wybierz plan na stronie subskrypcji na koncie.",
+      "Wyślij kwotę na wskazany tam numer portfela, a następnie wyślij potwierdzenie przelewu.",
+      "Przelew jest sprawdzany ręcznie, po czym plan zostaje aktywowany."
+    ],
+    "stepsTitle": "Jak działa subskrypcja"
   }
 };

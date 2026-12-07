@@ -3268,5 +3268,19 @@ export const de = {
   "clamp": {
     "more": "Mehr anzeigen",
     "less": "Weniger anzeigen"
+  },
+  "pricingPage": {
+    "signin": "anmelden",
+    "title": "Preise",
+    "plansTitle": "Pläne",
+    "cta": "Ein Konto erstellen",
+    "steps": [
+      "Erstellen Sie auf der Anmeldeseite ein Konto.",
+      "Wählen Sie auf der Abonnementseite im Konto einen Plan aus.",
+      "Senden Sie den Betrag an die dort angezeigte Wallet-Nummer und senden Sie anschließend den Überweisungsbeleg.",
+      "Die Übertragung wird manuell überprüft und der Plan anschließend aktiviert."
+    ],
+    "intro": "Die Pläne, die Sie im Konto sehen, werden hier vor der Anmeldung angezeigt. Die Zahlung erfolgt über das Vodafone Cash Wallet und die Aktivierung wird manuell überprüft.",
+    "stepsTitle": "So funktioniert das Abonnieren"
   }
 };

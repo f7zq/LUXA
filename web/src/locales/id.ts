@@ -3268,5 +3268,19 @@ export const id = {
   "clamp": {
     "more": "Tampilkan lebih banyak",
     "less": "Tampilkan lebih sedikit"
+  },
+  "pricingPage": {
+    "title": "Harga",
+    "cta": "Buat akun",
+    "plansTitle": "Rencana",
+    "signin": "Masuk",
+    "stepsTitle": "Cara kerja berlangganan",
+    "steps": [
+      "Buat akun dari halaman pendaftaran.",
+      "Pilih paket di halaman berlangganan di dalam akun.",
+      "Kirim sejumlah uang ke nomor dompet yang tertera di sana, lalu kirimkan bukti transfer.",
+      "Transfer ditinjau secara manual dan paket diaktifkan setelah itu."
+    ],
+    "intro": "Paket yang Anda lihat di dalam akun, ditampilkan di sini sebelum mendaftar. Pembayaran dilakukan melalui dompet Vodafone Cash, dan aktivasi ditinjau secara manual."
   }
 };

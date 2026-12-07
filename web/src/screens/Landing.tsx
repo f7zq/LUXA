@@ -195,7 +195,7 @@ export function Landing() {
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
               {l.footer.terms}
             </Link>
-            <Link to="/subscription" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/pricing" className="text-ink2 underline-offset-4 hover:underline">
               {l.footer.pricing}
             </Link>
             <Link to="/privacy" className="text-ink2 underline-offset-4 hover:underline">

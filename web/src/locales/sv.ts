@@ -3268,5 +3268,19 @@ export const sv = {
   "clamp": {
     "more": "Visa mer",
     "less": "Visa mindre"
+  },
+  "pricingPage": {
+    "title": "Prissättning",
+    "signin": "Logga in",
+    "cta": "Skapa ett konto",
+    "steps": [
+      "Skapa ett konto från registreringssidan.",
+      "Välj en plan på prenumerationssidan i kontot.",
+      "Skicka beloppet till plånboksnumret som visas där och skicka sedan överföringskvittot.",
+      "Överföringen granskas för hand och planen aktiveras efter det."
+    ],
+    "intro": "Planerna du ser inuti kontot, visas här innan du registrerar dig. Betalning sker med Vodafone Cash-plånbok och aktivering granskas för hand.",
+    "stepsTitle": "Hur prenumeration fungerar",
+    "plansTitle": "Planer"
   }
 };
