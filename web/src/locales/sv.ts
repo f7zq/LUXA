@@ -1908,7 +1908,9 @@ export const sv = {
     },
     "shareLabel": "Dela inlägget",
     "commentLabel": "Kommentarer till inlägget",
-    "saveLabel": "Spara inlägget"
+    "saveLabel": "Spara inlägget",
+    "writePost": "Skriv ett inlägg",
+    "emptyPosts": "Inget på din profil än. Allt du skriver på startskärmen visas här."
   },
   "notifications": {
     "unreadUnit": "oläst",

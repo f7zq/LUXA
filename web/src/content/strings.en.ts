@@ -1732,6 +1732,8 @@ export const en: Dict = {
       achievements: 'Achievements',
       stories: 'Stories',
     },
+    emptyPosts: 'Nothing on your profile yet. Anything you write on the home screen shows up here.',
+    writePost: 'Write a post',
     posts: [
       {
         id: 'p1',

@@ -91,7 +91,9 @@ export function Profile() {
     comments: '0',
     shares: '0',
   }));
-  const posts: Post[] = [...mine, ...p.posts.map((x) => ({ ...x }))];
+  /* One source for the posts on this page: what the reader published. The sample rows the mockup drew under
+     someone else's name are not the reader's own, so they stay off their profile. */
+  const posts: Post[] = mine;
 
   const share = (id: string) => {
     const url = window.location.origin + '/profile#' + id;
@@ -122,6 +124,20 @@ export function Profile() {
           /* one column of posts at the full width of the content: a post never sits beside a longer one and
              leaves a hole under itself */
           <div className="flex flex-col gap-3">
+            {posts.length === 0 ? (
+              <section className="card flex flex-col items-center gap-2 p-6 text-center">
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright">
+                  <Icon name="comment" size={18} />
+                </span>
+                <b className="max-w-[38ch] text-base2 font-bold text-ink">{p.emptyPosts}</b>
+                <Link
+                  to="/"
+                  className="mt-1 rounded-[10px] bg-goldgrad px-4 py-2 text-sm2 font-bold text-goldInk shadow-goldBtn"
+                >
+                  {p.writePost}
+                </Link>
+              </section>
+            ) : null}
             {posts.map((post) => {
               const isLiked = s.liked[post.id] === true;
               const isSaved = s.saved[post.id] === true;

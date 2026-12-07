@@ -1908,7 +1908,9 @@ export const fr = {
     },
     "shareLabel": "Partager la publication",
     "commentLabel": "Commentaires sur le message",
-    "saveLabel": "Enregistrez le message"
+    "saveLabel": "Enregistrez le message",
+    "writePost": "Écrire un article",
+    "emptyPosts": "Rien sur votre profil pour l'instant. Tout ce que vous écrivez sur l'écran d'accueil apparaît ici."
   },
   "notifications": {
     "title": "Notifications",

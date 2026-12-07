@@ -1908,7 +1908,9 @@ export const nl = {
     },
     "commentLabel": "Opmerkingen over het bericht",
     "shareLabel": "Deel het bericht",
-    "saveLabel": "Bewaar het bericht"
+    "saveLabel": "Bewaar het bericht",
+    "writePost": "Schrijf een bericht",
+    "emptyPosts": "Er staat nog niets op je profiel. Alles wat u op het startscherm schrijft, wordt hier weergegeven."
   },
   "notifications": {
     "title": "Meldingen",

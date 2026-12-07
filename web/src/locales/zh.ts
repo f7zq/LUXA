@@ -1908,7 +1908,9 @@ export const zh = {
     },
     "shareLabel": "分享帖子",
     "commentLabel": "对帖子的评论",
-    "saveLabel": "保存帖子"
+    "saveLabel": "保存帖子",
+    "writePost": "写一篇文章",
+    "emptyPosts": "您的个人资料上还没有任何内容。您在主屏幕上写的任何内容都会显示在这里。"
   },
   "notifications": {
     "unreadUnit": "未读",

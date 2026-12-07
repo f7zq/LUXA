@@ -359,18 +359,14 @@ function useMoreSlot(path: string) {
   useEffect(() => {
     const main = document.querySelector('main');
     if (!main) return;
-    const title = main.querySelector('h1, h2, [class*="text-title"]');
-    let block: Element | null = title;
-    /* climb to the block the screen's own wrapper holds, so the slot lands beside that block and not inside the
-       title's own row */
-    while (block && block.parentElement && block.parentElement.parentElement !== main) block = block.parentElement;
     const host = document.createElement('div');
     host.setAttribute('data-more-slot', 'mobile');
     /* the list belongs to the phone; on desktop the side column carries it, and an empty grid item would
        push the next block onto a new row */
     host.className = 'lg:hidden';
-    if (block && block.parentElement) block.insertAdjacentElement('afterend', host);
-    else main.prepend(host);
+    /* an extra door at the foot of the screen: it goes after the screen's own content, so a reader never
+       scrolls past it to reach what they came for */
+    main.append(host);
     setSlot(host);
     return () => {
       host.remove();

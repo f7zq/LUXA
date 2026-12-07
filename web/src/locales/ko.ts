@@ -1908,7 +1908,9 @@ export const ko = {
     },
     "shareLabel": "게시물을 공유하세요",
     "commentLabel": "게시물에 달린 댓글",
-    "saveLabel": "게시물을 저장하세요"
+    "saveLabel": "게시물을 저장하세요",
+    "writePost": "게시물 작성",
+    "emptyPosts": "아직 프로필에 아무것도 없습니다. 홈 화면에 작성한 모든 내용이 여기에 표시됩니다."
   },
   "notifications": {
     "title": "알림",

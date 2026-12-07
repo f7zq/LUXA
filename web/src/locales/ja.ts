@@ -1908,7 +1908,9 @@ export const ja = {
     },
     "commentLabel": "投稿へのコメント",
     "shareLabel": "投稿をシェアする",
-    "saveLabel": "投稿を保存する"
+    "saveLabel": "投稿を保存する",
+    "writePost": "投稿を書く",
+    "emptyPosts": "プロフィールにはまだ何もありません。ホーム画面に書いた内容はすべてここに表示されます。"
   },
   "notifications": {
     "title": "通知",

@@ -1908,7 +1908,9 @@ export const pl = {
     },
     "shareLabel": "Udostępnij post",
     "commentLabel": "Komentarze do postu",
-    "saveLabel": "Zapisz post"
+    "saveLabel": "Zapisz post",
+    "writePost": "Napisz posta",
+    "emptyPosts": "Nie ma jeszcze nic na Twoim profilu. Wszystko, co napiszesz na ekranie głównym, pojawi się tutaj."
   },
   "notifications": {
     "title": "Powiadomienia",

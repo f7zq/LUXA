@@ -1908,7 +1908,9 @@ export const id = {
     },
     "commentLabel": "Komentar di postingan",
     "shareLabel": "Bagikan kiriman tersebut",
-    "saveLabel": "Simpan postingannya"
+    "saveLabel": "Simpan postingannya",
+    "writePost": "Tulis postingan",
+    "emptyPosts": "Belum ada apa pun di profil Anda. Apa pun yang Anda tulis di layar beranda akan muncul di sini."
   },
   "notifications": {
     "title": "Pemberitahuan",

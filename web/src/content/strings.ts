@@ -1639,6 +1639,8 @@ export const profile = {
     achievements: 'الإنجازات',
     stories: 'القصص',
   },
+  emptyPosts: 'لسه مفيش منشورات على ملفك. أي حاجة تكتبها في الرئيسية تظهر هنا.',
+  writePost: 'اكتب منشور',
   posts: [
     {
       id: 'p1',

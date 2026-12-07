@@ -1908,7 +1908,9 @@ export const he = {
     },
     "commentLabel": "הערות על הפוסט",
     "shareLabel": "שתפו את הפוסט",
-    "saveLabel": "שמור את הפוסט"
+    "saveLabel": "שמור את הפוסט",
+    "writePost": "כתוב פוסט",
+    "emptyPosts": "עדיין אין שום דבר בפרופיל שלך. כל מה שאתה כותב במסך הבית מופיע כאן."
   },
   "notifications": {
     "title": "התראות",

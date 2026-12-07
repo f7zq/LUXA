@@ -1908,7 +1908,9 @@ export const tr = {
     },
     "shareLabel": "Gönderiyi paylaş",
     "commentLabel": "Gönderiye yapılan yorumlar",
-    "saveLabel": "Gönderiyi kaydet"
+    "saveLabel": "Gönderiyi kaydet",
+    "emptyPosts": "Henüz profilinizde hiçbir şey yok. Ana ekrana yazdığınız her şey burada görünür.",
+    "writePost": "Bir yazı yaz"
   },
   "notifications": {
     "title": "Bildirimler",

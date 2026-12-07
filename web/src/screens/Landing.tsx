@@ -187,12 +187,12 @@ export function Landing() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-none flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-3.5 text-[11px] text-ink3 lg:flex-row-reverse lg:justify-between lg:px-8 lg:py-5">
           <nav className="flex flex-wrap items-center justify-center gap-2.5 lg:gap-5" aria-label={t.nav.aria}>
-            <span>{l.footer.privacy}</span>
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
               {l.footer.terms}
             </Link>
-            <span className="hidden lg:inline">{l.footer.pricing}</span>
-            <span className="hidden lg:inline">{l.footer.contact}</span>
+            <Link to="/subscription" className="text-ink2 underline-offset-4 hover:underline">
+              {l.footer.pricing}
+            </Link>
           </nav>
           <span>{l.footer.rights}</span>
         </div>

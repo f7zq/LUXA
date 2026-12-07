@@ -94,6 +94,9 @@ const BUILT: Record<string, ComponentType> = {
   '/search': Search,
   '/community/hub': CommunityHub,
   '/profile': Profile,
+  /* النقاط lives on the achievements screen, which is where the sidebar tab already goes; the route keeps an
+     older link from landing on a missing page. */
+  '/points': () => <Navigate to="/profile/achievements" replace />,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,
   '/profile/settings': () => <Navigate to="/settings" replace />,

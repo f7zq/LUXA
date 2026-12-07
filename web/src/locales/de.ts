@@ -1908,7 +1908,9 @@ export const de = {
     },
     "commentLabel": "Kommentare zum Beitrag",
     "shareLabel": "Teile den Beitrag",
-    "saveLabel": "Speichern Sie den Beitrag"
+    "saveLabel": "Speichern Sie den Beitrag",
+    "writePost": "Schreiben Sie einen Beitrag",
+    "emptyPosts": "Auf Ihrem Profil ist noch nichts zu finden. Alles, was Sie auf dem Startbildschirm schreiben, wird hier angezeigt."
   },
   "notifications": {
     "title": "Benachrichtigungen",

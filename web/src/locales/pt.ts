@@ -1908,7 +1908,9 @@ export const pt = {
     },
     "shareLabel": "Compartilhe a postagem",
     "commentLabel": "Comentários na postagem",
-    "saveLabel": "Salve a postagem"
+    "saveLabel": "Salve a postagem",
+    "emptyPosts": "Nada em seu perfil ainda. Tudo o que você escreve na tela inicial aparece aqui.",
+    "writePost": "Escreva uma postagem"
   },
   "notifications": {
     "title": "Notificações",
