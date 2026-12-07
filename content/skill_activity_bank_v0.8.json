@@ -1,0 +1,845 @@
+{
+  "schema_version": "0.8.0",
+  "status": "draft-content-bank-not-imported",
+  "locale": "en-US",
+  "explanation_locale": "ar",
+  "accent": "General American",
+  "purpose": "Add explicit skill practice missing from the exported learning activity set. Tasks are authored drafts; they are not published lessons and require editorial, CEFR, accessibility, and asset review.",
+  "rules": {
+    "primary_skill_is_scored_separately": true,
+    "secondary_skills_are_not_double_counted": true,
+    "no_audio_button_without_approved_asset": true,
+    "speaking_recording_is_optional": true,
+    "typed_alternative_available_when_audio_capture_is_unavailable": true,
+    "retries_use_new_context": true,
+    "no_single_task_establishes_mastery": true,
+    "preserve_original_oxford_cefr": true
+  },
+  "levels": {
+    "Foundation": {
+      "outcome": "Understand and produce very short familiar language; decode basic words and spell simple items.",
+      "max_text_words": 45,
+      "expected_response": "word, phrase, or 1-3 short sentences"
+    },
+    "A1": {
+      "outcome": "Handle simple familiar exchanges and produce short connected language.",
+      "max_text_words": 90,
+      "expected_response": "2-5 connected sentences"
+    },
+    "A2": {
+      "outcome": "Describe experiences, plans, reasons, and familiar problems.",
+      "max_text_words": 150,
+      "expected_response": "short paragraph or 30-60 second response"
+    },
+    "B1": {
+      "outcome": "Explain opinions, summarize information, and manage less predictable familiar situations.",
+      "max_text_words": 220,
+      "expected_response": "organized paragraph or 60-90 second response"
+    },
+    "B2": {
+      "outcome": "Interpret nuance, synthesize viewpoints, defend a position, and communicate flexibly.",
+      "max_text_words": 320,
+      "expected_response": "structured essay, synthesis, or 90-120 second response"
+    }
+  },
+  "activities": [
+    {
+      "id": "sk-foundation-listen-01",
+      "level": "Foundation",
+      "primary_skill": "listening",
+      "secondary_skills": [
+        "vocabulary",
+        "pronunciation"
+      ],
+      "title": "Hear the first sound",
+      "objective": "Identify the first sound in a familiar spoken word.",
+      "prompt": "Listen to the approved recording of “sun”. Choose the word that begins with the same sound: sock / moon / fish.",
+      "stimulus": {
+        "kind": "audio",
+        "asset_id": "asset-required-sun-en-us",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "single-choice",
+        "expected": "sock"
+      },
+      "scoring": {
+        "max": 1,
+        "criteria": [
+          "Correct sound match"
+        ]
+      },
+      "feedback": "The first sound in “sun” and “sock” is /s/. Listen again and notice the steady air.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-foundation-speak-01",
+      "level": "Foundation",
+      "primary_skill": "speaking",
+      "secondary_skills": [
+        "interaction"
+      ],
+      "title": "Say your name",
+      "objective": "Say a simple personal introduction clearly.",
+      "prompt": "Say: “My name is ___.” You may listen to the model first. Do not share private contact details.",
+      "stimulus": {
+        "kind": "model-audio",
+        "asset_id": "asset-required-introduction-en-us",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "optional-audio-or-text",
+        "target": "one sentence"
+      },
+      "scoring": {
+        "rubric_id": "foundation-speaking-0-4",
+        "dimensions": [
+          "task_completion",
+          "intelligibility"
+        ],
+        "human_review_required_for_certification": true
+      },
+      "feedback": "Check that the listener can understand your name and the sentence frame.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-foundation-read-01",
+      "level": "Foundation",
+      "primary_skill": "reading",
+      "secondary_skills": [
+        "phonics",
+        "vocabulary"
+      ],
+      "title": "Read a short label",
+      "objective": "Decode a familiar CVC word and connect it to meaning.",
+      "prompt": "Read “map”. Choose the picture or meaning that matches: a drawing that helps you find a place / an animal / a drink.",
+      "stimulus": {
+        "kind": "text-and-image",
+        "image_asset_id": "asset-required-map-illustration",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "single-choice",
+        "expected": "a drawing that helps you find a place"
+      },
+      "scoring": {
+        "max": 1,
+        "criteria": [
+          "Accurate decoding and meaning selection"
+        ]
+      },
+      "feedback": "Say each sound slowly, then blend them: /m/ /æ/ /p/ → map.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-foundation-write-01",
+      "level": "Foundation",
+      "primary_skill": "writing",
+      "secondary_skills": [
+        "spelling"
+      ],
+      "title": "Write three labels",
+      "objective": "Write familiar words with recognizable spelling.",
+      "prompt": "Write the words: cat, pen, sun. Then choose one and write “I see a ___.”",
+      "stimulus": {
+        "kind": "word-bank",
+        "items": [
+          "cat",
+          "pen",
+          "sun"
+        ]
+      },
+      "response": {
+        "kind": "short-text",
+        "target": "three words and one sentence"
+      },
+      "scoring": {
+        "rubric_id": "foundation-writing-0-4",
+        "dimensions": [
+          "letter-formation",
+          "spelling",
+          "sentence-frame"
+        ],
+        "ignore_handwriting_style": true
+      },
+      "feedback": "Check the letter order and the space between words.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-foundation-pron-01",
+      "level": "Foundation",
+      "primary_skill": "pronunciation",
+      "secondary_skills": [
+        "listening"
+      ],
+      "title": "Contrast /p/ and /b/",
+      "objective": "Hear and attempt the difference between /p/ and /b/ at the beginning of a word.",
+      "prompt": "Listen to “pat” and “bat”. Point to the word you hear, then optionally repeat each word.",
+      "stimulus": {
+        "kind": "minimal-pair-audio",
+        "asset_ids": [
+          "asset-required-pat-en-us",
+          "asset-required-bat-en-us"
+        ],
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "discrimination-plus-optional-speech"
+      },
+      "scoring": {
+        "max": 2,
+        "criteria": [
+          "Sound discrimination",
+          "Intelligible attempt; accent imitation is not required"
+        ]
+      },
+      "feedback": "Both sounds use the lips. /p/ has no voice; /b/ uses voice.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a1-listen-01",
+      "level": "A1",
+      "primary_skill": "listening",
+      "secondary_skills": [
+        "vocabulary"
+      ],
+      "title": "Find the time",
+      "objective": "Understand a time and one detail in a short everyday message.",
+      "prompt": "Listen to a short message: “Hi, Sam. The bus leaves at eight fifteen. Meet me by the library.” Answer: What time does the bus leave? Where should Sam meet the speaker?",
+      "stimulus": {
+        "kind": "short-audio-dialogue",
+        "asset_id": "asset-required-a1-bus-message",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "two-short-answers",
+        "expected": [
+          "8:15",
+          "by the library"
+        ]
+      },
+      "scoring": {
+        "max": 2,
+        "criteria": [
+          "Correct time",
+          "Correct meeting place"
+        ]
+      },
+      "feedback": "Listen for the time expression and the place phrase. Replay once before answering.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a1-speak-01",
+      "level": "A1",
+      "primary_skill": "speaking",
+      "secondary_skills": [
+        "interaction"
+      ],
+      "title": "Order a drink",
+      "objective": "Make a simple polite request and respond to one follow-up.",
+      "prompt": "Role-play ordering a drink. Say what you would like, answer “What size would you like?”, and say thank you.",
+      "stimulus": {
+        "kind": "role-play-card",
+        "context": "small cafe"
+      },
+      "response": {
+        "kind": "spoken-turns-or-text",
+        "target": "3-4 short turns"
+      },
+      "scoring": {
+        "rubric_id": "a1-interaction-0-4",
+        "dimensions": [
+          "request",
+          "response",
+          "politeness",
+          "intelligibility"
+        ]
+      },
+      "feedback": "A useful frame is “I'd like a ___, please.” Try to answer the follow-up in a complete phrase.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a1-read-01",
+      "level": "A1",
+      "primary_skill": "reading",
+      "secondary_skills": [
+        "vocabulary"
+      ],
+      "title": "Read a simple notice",
+      "objective": "Find a stated detail in a short public notice.",
+      "prompt": "Read: “Community Library. Open Monday to Friday, 9 a.m.–6 p.m. Closed on Sunday.” Answer: Is it open on Sunday? What time does it close on Tuesday?",
+      "stimulus": {
+        "kind": "short-text",
+        "text": "Community Library. Open Monday to Friday, 9 a.m.–6 p.m. Closed on Sunday."
+      },
+      "response": {
+        "kind": "short-answer",
+        "expected": [
+          "No",
+          "6 p.m."
+        ]
+      },
+      "scoring": {
+        "max": 2,
+        "criteria": [
+          "Correct opening day status",
+          "Correct closing time"
+        ]
+      },
+      "feedback": "Find the exact sentence that contains the day and the time.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a1-write-01",
+      "level": "A1",
+      "primary_skill": "writing",
+      "secondary_skills": [
+        "grammar",
+        "vocabulary"
+      ],
+      "title": "Write about your day",
+      "objective": "Write a short sequence using simple present and time words.",
+      "prompt": "Write 4-5 sentences about a normal day. Include one morning activity, one afternoon activity, and one evening activity. Do not include private addresses or phone numbers.",
+      "stimulus": {
+        "kind": "planning-cues",
+        "items": [
+          "In the morning...",
+          "In the afternoon...",
+          "In the evening..."
+        ]
+      },
+      "response": {
+        "kind": "short-paragraph",
+        "target": "4-5 sentences"
+      },
+      "scoring": {
+        "rubric_id": "a1-writing-0-4",
+        "dimensions": [
+          "task_completion",
+          "sequence",
+          "basic_sentence_control",
+          "readability"
+        ]
+      },
+      "feedback": "Check subject + verb, capital letters, full stops, and the order of your day.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a1-pron-01",
+      "level": "A1",
+      "primary_skill": "pronunciation",
+      "secondary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "title": "Word stress in two-syllable words",
+      "objective": "Notice and produce clear first-syllable stress in familiar nouns.",
+      "prompt": "Listen to “TAble” and “WINdow”. Tap the stronger syllable, then repeat each word at a natural speed.",
+      "stimulus": {
+        "kind": "stress-model-audio",
+        "asset_ids": [
+          "asset-required-table",
+          "asset-required-window"
+        ],
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "stress-identification-plus-optional-speech"
+      },
+      "scoring": {
+        "max": 2,
+        "criteria": [
+          "Correct stress location",
+          "Understandable production"
+        ]
+      },
+      "feedback": "The first syllable is stronger in both words. Keep the second syllable lighter.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a2-listen-01",
+      "level": "A2",
+      "primary_skill": "listening",
+      "secondary_skills": [
+        "inference"
+      ],
+      "title": "Understand a changed plan",
+      "objective": "Identify a plan change and the reason in a short conversation.",
+      "prompt": "Listen to two friends changing a weekend plan. Answer: What was the original plan? What changed? Why did they change it?",
+      "stimulus": {
+        "kind": "dialogue-audio",
+        "asset_id": "asset-required-a2-plan-change",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "three-short-answers"
+      },
+      "scoring": {
+        "rubric_id": "a2-listening-0-4",
+        "dimensions": [
+          "main_idea",
+          "detail",
+          "reason"
+        ]
+      },
+      "feedback": "Separate what they planned first from the final decision. Listen for “because” or a similar reason marker.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a2-speak-01",
+      "level": "A2",
+      "primary_skill": "speaking",
+      "secondary_skills": [
+        "interaction"
+      ],
+      "title": "Describe a past experience",
+      "objective": "Describe a familiar past experience and answer a follow-up question.",
+      "prompt": "Talk about a useful thing you learned recently. Say when you learned it, how you learned it, and why it was useful. Then answer: Would you recommend it to a friend?",
+      "stimulus": {
+        "kind": "speaking-prompt"
+      },
+      "response": {
+        "kind": "spoken-response-or-text",
+        "target": "30-60 seconds or 5-7 sentences"
+      },
+      "scoring": {
+        "rubric_id": "a2-speaking-0-4",
+        "dimensions": [
+          "relevance",
+          "sequence",
+          "past-time-control",
+          "follow_up_response"
+        ]
+      },
+      "feedback": "Use a clear beginning, two details, and a reason. Try not to memorize a fixed paragraph.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a2-read-01",
+      "level": "A2",
+      "primary_skill": "reading",
+      "secondary_skills": [
+        "inference",
+        "vocabulary"
+      ],
+      "title": "Read a practical email",
+      "objective": "Understand purpose, key details, and a simple implied request.",
+      "prompt": "Read a short email asking to move an appointment. Identify the writer's purpose, the new suggested time, and what the reader is expected to do.",
+      "stimulus": {
+        "kind": "email-text",
+        "text": "Hi Alex, I’m sorry, but I can’t make our meeting on Thursday morning. Could we meet after 3 p.m. on Friday instead? Please let me know if that works. Thanks, Maya."
+      },
+      "response": {
+        "kind": "three-questions",
+        "expected": [
+          "change the meeting time",
+          "after 3 p.m. Friday",
+          "reply to confirm or suggest another time"
+        ]
+      },
+      "scoring": {
+        "max": 3,
+        "criteria": [
+          "Purpose",
+          "Time detail",
+          "Implied action"
+        ]
+      },
+      "feedback": "Look at the request and the final sentence to infer the next action.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a2-write-01",
+      "level": "A2",
+      "primary_skill": "writing",
+      "secondary_skills": [
+        "grammar",
+        "organization"
+      ],
+      "title": "Give practical advice",
+      "objective": "Write a connected paragraph giving advice with reasons.",
+      "prompt": "A friend wants to improve their English but has only 20 minutes a day. Write 70-90 words with two practical suggestions and a reason for each.",
+      "stimulus": {
+        "kind": "scenario-card"
+      },
+      "response": {
+        "kind": "paragraph",
+        "target": "70-90 words"
+      },
+      "scoring": {
+        "rubric_id": "a2-writing-0-4",
+        "dimensions": [
+          "task_completion",
+          "organization",
+          "advice_language",
+          "sentence_control"
+        ]
+      },
+      "feedback": "Give each suggestion a reason. Use connectors such as “because”, “so”, and “also”.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-a2-pron-01",
+      "level": "A2",
+      "primary_skill": "pronunciation",
+      "secondary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "title": "Past-tense -ed endings",
+      "objective": "Distinguish /t/, /d/, and /ɪd/ endings in regular past-tense verbs.",
+      "prompt": "Listen to “worked”, “played”, and “wanted”. Group each ending by sound, then repeat the verbs in a short sentence.",
+      "stimulus": {
+        "kind": "phonology-audio-set",
+        "asset_ids": [
+          "asset-required-worked",
+          "asset-required-played",
+          "asset-required-wanted"
+        ],
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "classification-plus-sentence"
+      },
+      "scoring": {
+        "max": 4,
+        "criteria": [
+          "Three correct sound groups",
+          "One intelligible sentence"
+        ]
+      },
+      "feedback": "The spelling is the same, but the ending sound depends on the final sound of the base verb.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b1-listen-01",
+      "level": "B1",
+      "primary_skill": "listening",
+      "secondary_skills": [
+        "inference",
+        "note_taking"
+      ],
+      "title": "Follow a short talk",
+      "objective": "Identify the main claim, two supporting points, and the speaker's attitude.",
+      "prompt": "Listen to a 2-minute talk about reducing food waste. Write the main claim, two examples, and whether the speaker sounds optimistic, concerned, or neutral.",
+      "stimulus": {
+        "kind": "short-monologue-audio",
+        "asset_id": "asset-required-b1-food-waste-talk",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "structured-notes"
+      },
+      "scoring": {
+        "rubric_id": "b1-listening-0-4",
+        "dimensions": [
+          "main_claim",
+          "supporting_details",
+          "attitude"
+        ]
+      },
+      "feedback": "Do not try to write every word. Listen for repeated ideas, examples, and attitude markers.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b1-speak-01",
+      "level": "B1",
+      "primary_skill": "speaking",
+      "secondary_skills": [
+        "argumentation",
+        "interaction"
+      ],
+      "title": "Compare two solutions",
+      "objective": "Compare options, justify a preference, and respond to a challenge.",
+      "prompt": "Your town can improve public transport by adding more buses or building safer cycle lanes. Compare both options, choose one, give two reasons, and respond to this challenge: “What about people who cannot cycle?”",
+      "stimulus": {
+        "kind": "decision-scenario"
+      },
+      "response": {
+        "kind": "spoken-argument-or-text",
+        "target": "60-90 seconds"
+      },
+      "scoring": {
+        "rubric_id": "b1-speaking-0-4",
+        "dimensions": [
+          "comparison",
+          "reasons",
+          "coherence",
+          "response_to_follow_up"
+        ]
+      },
+      "feedback": "Acknowledge the other option before explaining why your choice is stronger.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b1-read-01",
+      "level": "B1",
+      "primary_skill": "reading",
+      "secondary_skills": [
+        "inference",
+        "argument_analysis"
+      ],
+      "title": "Separate evidence from opinion",
+      "objective": "Identify a writer's position, supporting evidence, and one limitation.",
+      "prompt": "Read a short opinion article about remote work. Mark the writer's main position, one factual example, one opinion, and one limitation the writer acknowledges.",
+      "stimulus": {
+        "kind": "article-text",
+        "text": "Remote work can reduce commuting time and give employees more control over their schedules. A survey at one company found that most staff felt more focused at home. However, the survey included only that company's employees, so the results may not represent every workplace. Some teams also need regular face-to-face collaboration."
+      },
+      "response": {
+        "kind": "evidence-classification"
+      },
+      "scoring": {
+        "max": 4,
+        "criteria": [
+          "Position",
+          "Evidence",
+          "Opinion",
+          "Limitation"
+        ]
+      },
+      "feedback": "A survey result is evidence about the surveyed group, not automatic proof about every workplace.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b1-write-01",
+      "level": "B1",
+      "primary_skill": "writing",
+      "secondary_skills": [
+        "argumentation",
+        "organization"
+      ],
+      "title": "Write a balanced opinion",
+      "objective": "Present a position, support it, acknowledge another view, and conclude.",
+      "prompt": "Write 140-170 words answering: Should schools teach practical digital skills as a required subject? Give your view, two reasons, one opposing point, and a conclusion.",
+      "stimulus": {
+        "kind": "essay-prompt"
+      },
+      "response": {
+        "kind": "opinion-essay",
+        "target": "140-170 words"
+      },
+      "scoring": {
+        "rubric_id": "b1-writing-0-4",
+        "dimensions": [
+          "position",
+          "support",
+          "counterpoint",
+          "cohesion",
+          "language_control"
+        ]
+      },
+      "feedback": "Make your position clear, but show that you understand why someone might disagree.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b1-pron-01",
+      "level": "B1",
+      "primary_skill": "pronunciation",
+      "secondary_skills": [
+        "speaking",
+        "listening"
+      ],
+      "title": "Sentence stress and thought groups",
+      "objective": "Use stress and pausing to make a multi-clause explanation easier to follow.",
+      "prompt": "Read a short explanation aloud. Mark the important content words and divide it into thought groups. Record an optional attempt and compare it with the model.",
+      "stimulus": {
+        "kind": "annotated-text-and-audio",
+        "text": "Although the first plan was cheaper, we chose the second option because it was safer and more reliable.",
+        "asset_id": "asset-required-b1-thought-groups",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "optional-speech"
+      },
+      "scoring": {
+        "rubric_id": "b1-pronunciation-0-4",
+        "dimensions": [
+          "thought_grouping",
+          "content_word_stress",
+          "intelligibility"
+        ],
+        "do_not_score_native_accent_similarity": true
+      },
+      "feedback": "Stress the words that carry the contrast and pause at meaningful boundaries.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b2-listen-01",
+      "level": "B2",
+      "primary_skill": "listening",
+      "secondary_skills": [
+        "inference",
+        "critical_listening"
+      ],
+      "title": "Evaluate competing viewpoints",
+      "objective": "Synthesize two speakers' positions and identify a qualification or unstated assumption.",
+      "prompt": "Listen to a discussion between two experts about artificial intelligence in education. Summarize each position, identify one point of agreement, and explain one assumption behind either argument.",
+      "stimulus": {
+        "kind": "two-speaker-discussion",
+        "asset_id": "asset-required-b2-ai-education",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "synthesis-notes"
+      },
+      "scoring": {
+        "rubric_id": "b2-listening-0-4",
+        "dimensions": [
+          "viewpoint_accuracy",
+          "synthesis",
+          "inference",
+          "qualification"
+        ]
+      },
+      "feedback": "Distinguish what each speaker says explicitly from what their argument assumes.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b2-speak-01",
+      "level": "B2",
+      "primary_skill": "speaking",
+      "secondary_skills": [
+        "argumentation",
+        "interaction"
+      ],
+      "title": "Defend a nuanced position",
+      "objective": "Present a qualified argument, respond spontaneously, and refine a claim when challenged.",
+      "prompt": "Discuss this claim: “Convenience is more important than privacy in modern technology.” Take a nuanced position, support it with examples, then respond to two follow-up challenges that question your assumptions.",
+      "stimulus": {
+        "kind": "structured-debate"
+      },
+      "response": {
+        "kind": "spoken-response",
+        "target": "90-120 seconds plus follow-ups"
+      },
+      "scoring": {
+        "rubric_id": "b2-speaking-0-4",
+        "dimensions": [
+          "fluency",
+          "precision",
+          "argument_development",
+          "interaction",
+          "register"
+        ],
+        "human_review_required_for_certification": true
+      },
+      "feedback": "Avoid an absolute yes/no answer if the issue has trade-offs. Define what you mean by convenience and privacy.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b2-read-01",
+      "level": "B2",
+      "primary_skill": "reading",
+      "secondary_skills": [
+        "tone",
+        "inference",
+        "synthesis"
+      ],
+      "title": "Interpret tone and qualification",
+      "objective": "Analyze stance, tone, qualification, and the relationship between claims and evidence.",
+      "prompt": "Read a 700-900 word editorial. Identify the thesis, two qualified claims, the writer's tone, one counterargument, and whether the evidence fully supports the conclusion.",
+      "stimulus": {
+        "kind": "long-form-editorial",
+        "asset_id": "text-to-be-authored-b2-editorial",
+        "status": "not-authored"
+      },
+      "response": {
+        "kind": "analytical-response"
+      },
+      "scoring": {
+        "rubric_id": "b2-reading-0-4",
+        "dimensions": [
+          "thesis",
+          "qualification",
+          "tone",
+          "counterargument",
+          "evidence_evaluation"
+        ]
+      },
+      "feedback": "Look for hedging words such as “arguably”, “to some extent”, and “in most cases”.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b2-write-01",
+      "level": "B2",
+      "primary_skill": "writing",
+      "secondary_skills": [
+        "synthesis",
+        "argumentation"
+      ],
+      "title": "Synthesize and evaluate sources",
+      "objective": "Combine two short sources, evaluate their claims, and produce a coherent independent argument.",
+      "prompt": "Read two short texts presenting different views on whether cities should restrict private cars in central areas. Write 220-280 words that synthesize both views, evaluate their evidence, and reach a qualified conclusion.",
+      "stimulus": {
+        "kind": "paired-source-pack",
+        "asset_ids": [
+          "text-to-be-authored-b2-source-a",
+          "text-to-be-authored-b2-source-b"
+        ],
+        "status": "not-authored"
+      },
+      "response": {
+        "kind": "synthesis-essay",
+        "target": "220-280 words"
+      },
+      "scoring": {
+        "rubric_id": "b2-writing-0-4",
+        "dimensions": [
+          "source_synthesis",
+          "critical_evaluation",
+          "organization",
+          "range",
+          "accuracy",
+          "register"
+        ],
+        "human_review_required_for_certification": true
+      },
+      "feedback": "Do not write two separate summaries. Connect the sources and explain how they support or challenge your conclusion.",
+      "editorial_status": "draft"
+    },
+    {
+      "id": "sk-b2-pron-01",
+      "level": "B2",
+      "primary_skill": "pronunciation",
+      "secondary_skills": [
+        "speaking",
+        "interaction"
+      ],
+      "title": "Use prosody to signal stance",
+      "objective": "Use stress, intonation, and pausing to communicate contrast, qualification, and emphasis clearly.",
+      "prompt": "Say the same sentence three ways: neutral, skeptical, and strongly qualified. Use the sentence “That may be true in some cases, but it does not explain the whole problem.”",
+      "stimulus": {
+        "kind": "prosody-models",
+        "asset_id": "asset-required-b2-prosody",
+        "status": "not-produced"
+      },
+      "response": {
+        "kind": "three-optional-speech-versions"
+      },
+      "scoring": {
+        "rubric_id": "b2-prosody-0-4",
+        "dimensions": [
+          "meaningful_stress",
+          "intonation_control",
+          "pausing",
+          "intelligibility"
+        ],
+        "do_not_score_native_accent_similarity": true
+      },
+      "feedback": "The goal is to make your intended stance clear, not to imitate one speaker's accent.",
+      "editorial_status": "draft"
+    }
+  ],
+  "scoring_note": "Rubric identifiers are proposed references and must be authored and reviewed before scoring. The sample tasks are not CEFR certification instruments.",
+  "release_gate": [
+    "English editorial review",
+    "CEFR level review",
+    "Arabic support review",
+    "answer-key validation",
+    "audio/image rights and production",
+    "accessibility review",
+    "learner pilot",
+    "schema validation"
+  ]
+}
