@@ -36,8 +36,9 @@ const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
   const { t } = useI18n();
-  /* The story fills the screen and holds the keyboard until it closes. */
-  const trap = useFocusTrap(true, onClose);
+  /* The story fills the screen and holds the keyboard until it closes. The focus starts on the viewer itself, not
+     on a button, so the space bar still pauses the story instead of pressing whatever was focused. */
+  const trap = useFocusTrap(true, onClose, 'container');
   const { s: store, markStorySeen } = useStore();
   /* The rings are records: one per member, each holding that member's pieces. «قصتك» steps through the stories the
      reader has posted; a member ring steps through theirs and then moves on to the next member. */

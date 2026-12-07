@@ -7,7 +7,12 @@ const FOCUSABLE =
    carries instead of walking off into the page behind, Escape closes it, and the control that opened it takes the
    focus back when it goes away. The page behind is still in the document, so without this a keyboard reader leaves
    the dialog without meaning to and lands on a screen they cannot see. */
-export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(active: boolean, onClose?: () => void) {
+export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(
+  active: boolean,
+  onClose?: () => void,
+  /** Where the focus starts: the first control, or the sheet itself when its own keys (space, arrows) matter. */
+  start: 'first' | 'container' = 'first',
+) {
   const ref = useRef<T>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -19,7 +24,7 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(active: boo
     const back = document.activeElement as HTMLElement | null;
     const items = () =>
       Array.from(host.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null || el === document.activeElement);
-    const first = items()[0];
+    const first = start === 'first' ? items()[0] : null;
     if (first) first.focus({ preventScroll: true });
     else {
       host.setAttribute('tabindex', '-1');
@@ -54,7 +59,7 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(active: boo
       host.removeEventListener('keydown', onKey);
       if (back && document.contains(back)) back.focus({ preventScroll: true });
     };
-  }, [active]);
+  }, [active, start]);
 
   return ref;
 }
