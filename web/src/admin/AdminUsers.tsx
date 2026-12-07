@@ -23,6 +23,10 @@ const save = (name: string, rows: string[][]) => {
   URL.revokeObjectURL(url);
 };
 
+/* A page of rows at a time: two thousand members in one table is a page that takes seconds to lay out and gives
+   nothing back. The filters, the selection and the export still work on the whole list. */
+const PAGE = 50;
+
 const ROLES: Role[] = ['owner', 'admin', 'editor', 'moderator'];
 const STATES: AccountState[] = ['active', 'suspended', 'blocked', 'pending'];
 
@@ -35,6 +39,7 @@ export function AdminUsers() {
   const [role, setRole] = useState<Role | 'all'>('all');
   const [state, setState] = useState<AccountState | 'all'>('all');
   const [picked, setPicked] = useState<string[]>([]);
+  const [page, setPage] = useState(0);
 
   const { s } = useStore();
 
@@ -80,6 +85,16 @@ export function AdminUsers() {
         (state === 'all' || r.state === state),
     );
   }, [rows, q, role, state]);
+
+  /* A filter that changes while the reader is on page nine should put them back on the first page, not on an
+     empty one. */
+  useEffect(() => {
+    setPage(0);
+  }, [q, role, state]);
+
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  const current = Math.min(page, pages - 1);
+  const pageRows = list.slice(current * PAGE, current * PAGE + PAGE);
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
@@ -242,7 +257,7 @@ export function AdminUsers() {
                   </tr>
                 </thead>
                 <tbody>
-                  {list.map((r) => (
+                  {pageRows.map((r) => (
                     <tr key={r.id} className="border-b border-line last:border-0">
                       <td className="p-2">
                         <input
@@ -280,7 +295,7 @@ export function AdminUsers() {
             </div>
 
             <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:hidden">
-              {list.map((r) => (
+              {pageRows.map((r) => (
                 <li key={r.id} className="card flex flex-col gap-1.5 p-3">
                   <div className="flex items-start gap-2">
                     <input
@@ -313,6 +328,29 @@ export function AdminUsers() {
                 </li>
               ))}
             </ul>
+            {pages > 1 ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10.5px] text-ink3">{u.pageOf.replace('{n}', String(current + 1)).replace('{m}', String(pages))}</span>
+                <div className="ms-auto flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.max(0, current - 1))}
+                    disabled={current === 0}
+                    className="min-h-8 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] font-semibold text-ink2 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {u.prevPage}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPage(Math.min(pages - 1, current + 1))}
+                    disabled={current >= pages - 1}
+                    className="min-h-8 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] font-semibold text-ink2 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {u.nextPage}
+                  </button>
+                </div>
+              </div>
+            ) : null}
           </>
         )}
 

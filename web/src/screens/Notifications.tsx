@@ -92,6 +92,9 @@ export function Notifications() {
     }));
   }, [s.stress, s.notifRead, n.items, prefs, lang]);
   const [tab, setTab] = useState<'activity' | 'prefs'>('activity');
+  /* Sixty notices at a time, with the next sixty a press away: a thousand rows do not all have to be in the page
+     for the reader to reach the end of them. */
+  const [shown, setShown] = useState(60);
   /* The notices that name a member point at that member, so the name and the mark above it open the member's page. */
   const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
   const quiet = s.quiet;
@@ -212,7 +215,7 @@ export function Notifications() {
               </p>
             ) : null}
             <section className={'card divide-y divide-line overflow-hidden p-0' + (items.length === 0 ? ' hidden' : '')}>
-              {items.map((item) => {
+              {items.slice(0, shown).map((item) => {
                 const to = item.handle ? '/u/' + item.handle : handleByName[item.name] ? '/u/' + handleByName[item.name] : '';
                 const mark = () => {
                   if (!item.unread) return;
@@ -265,6 +268,18 @@ export function Notifications() {
                 );
               })}
             </section>
+
+            {items.length > shown ? (
+              <button
+                type="button"
+                onClick={() => setShown((n) => n + 60)}
+                className="min-h-9 w-full rounded-[10px] border border-line bg-surface2 text-[11px] font-semibold text-ink2"
+              >
+                {t.stress.more} · <span className="font-en text-ink3">{items.length - shown}</span>
+              </button>
+            ) : items.length > 60 ? (
+              <p className="m-0 text-center text-[10px] text-ink3">{t.stress.end}</p>
+            ) : null}
 
             <div className="grid gap-3 lg:grid-cols-2">
               {quietCard}

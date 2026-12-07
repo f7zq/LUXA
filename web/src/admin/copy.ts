@@ -50,6 +50,9 @@ const ar = {
     mock: 'أرقام هذه الشاشة من بيانات تجريبية في طبقة الخدمات، وليست من خادم.',
   },
   users: {
+    pageOf: 'صفحة {n} من {m}',
+    prevPage: 'السابق',
+    nextPage: 'التالي',
     title: 'المستخدمون',
     lead: 'كل حساب، بدوره وخططه وحالته. البحث والمرشحات تعمل على القائمة المعروضة.',
     search: 'ابحث بالاسم أو البريد',
@@ -296,6 +299,9 @@ const en: typeof ar = {
     mock: 'The numbers on this screen come from sample data in the services layer, not from a server.',
   },
   users: {
+    pageOf: 'Page {n} of {m}',
+    prevPage: 'Previous',
+    nextPage: 'Next',
     title: 'Users',
     lead: 'Every account with its role, plan and state. Search and filters work on the list shown.',
     search: 'Search by name or email',
