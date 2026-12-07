@@ -22,8 +22,8 @@
         }
       ],
       "additional_example": {
-        "en": "It is easy to criticize others, but harder to offer solutions.",
-        "ar": "من السهل انتقاد الآخرين، لكن الأصعب تقديم الحلول."
+        "en": "The manager asked us to criticize the proposal fairly.",
+        "ar": "طلب منا المدير أن ننتقد الاقتراح بإنصاف."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -56,8 +56,8 @@
         }
       ],
       "additional_example": {
-        "en": "Heavy rain damaged the corn crop this summer.",
-        "ar": "ألحق المطر الغزير ضررًا بمحصول الذرة هذا الصيف."
+        "en": "This region grows a large crop of olives every year.",
+        "ar": "تزرع هذه المنطقة محصولًا كبيرًا من الزيتون كل عام."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -90,8 +90,8 @@
         }
       ],
       "additional_example": {
-        "en": "Look left and right before you cross the road.",
-        "ar": "انظر يسارًا ويمينًا قبل أن تعبر الطريق."
+        "en": "Be careful when you cross the busy street.",
+        "ar": "كن حذرًا عندما تعبر الشارع المزدحم."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -124,8 +124,8 @@
         }
       ],
       "additional_example": {
-        "en": "A large crowd gathered in the square for the festival.",
-        "ar": "تجمع حشد كبير في الساحة لحضور المهرجان."
+        "en": "The crowd cheered when the singer came on stage.",
+        "ar": "هتف الحشد عندما صعد المغني إلى المسرح."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -158,8 +158,8 @@
         }
       ],
       "additional_example": {
-        "en": "The subway is always crowded during rush hour.",
-        "ar": "يكون مترو الأنفاق مزدحمًا دائمًا خلال ساعة الذروة."
+        "en": "We took an earlier bus because the next one was crowded.",
+        "ar": "استقللنا حافلة مبكرة لأن الحافلة التالية كانت مزدحمة."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -192,8 +192,8 @@
         }
       ],
       "additional_example": {
-        "en": "Getting enough sleep is crucial for good health.",
-        "ar": "الحصول على قسط كافٍ من النوم بالغ الأهمية للصحة الجيدة."
+        "en": "Regular practice is crucial if you want to improve.",
+        "ar": "التدريب المنتظم ضروري إذا كنت تريد التحسن."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -226,8 +226,8 @@
         }
       ],
       "additional_example": {
-        "en": "It is cruel to leave a pet outside in freezing weather.",
-        "ar": "من القسوة ترك حيوان أليف في الخارج في طقس متجمد."
+        "en": "The teacher explained why cruel jokes can hurt people.",
+        "ar": "شرح المعلم لماذا يمكن أن تؤذي النكات القاسية الناس."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -260,8 +260,8 @@
         }
       ],
       "additional_example": {
-        "en": "The little girl began to cry when she lost her toy.",
-        "ar": "بدأت الفتاة الصغيرة تبكي عندما فقدت لعبتها."
+        "en": "He tried not to cry during the sad film.",
+        "ar": "حاول ألا يبكي أثناء الفيلم الحزين."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -294,8 +294,8 @@
         }
       ],
       "additional_example": {
-        "en": "Traveling teaches you about cultural differences around the world.",
-        "ar": "يعلّمك السفر عن الاختلافات الثقافية حول العالم."
+        "en": "The museum offers cultural activities for children.",
+        "ar": "يقدم المتحف أنشطة ثقافية للأطفال."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -328,8 +328,8 @@
         }
       ],
       "additional_example": {
-        "en": "Food is an important part of every country's culture.",
-        "ar": "الطعام جزء مهم من ثقافة كل بلد."
+        "en": "Learning a language can help you understand another culture.",
+        "ar": "يمكن أن يساعدك تعلم لغة على فهم ثقافة أخرى."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -362,8 +362,8 @@
         }
       ],
       "additional_example": {
-        "en": "I always drink a cup of warm tea after lunch.",
-        "ar": "أشرب دائمًا كوبًا من الشاي الدافئ بعد الغداء."
+        "en": "She filled the cup with warm water.",
+        "ar": "ملأت الكوب بالماء الدافئ."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -396,8 +396,8 @@
         }
       ],
       "additional_example": {
-        "en": "The plates and glasses are in the top kitchen cupboard.",
-        "ar": "الأطباق والأكواب موجودة في خزانة المطبخ العلوية."
+        "en": "There are extra towels in the bathroom cupboard.",
+        "ar": "توجد مناشف إضافية في خزانة الحمام."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -430,8 +430,8 @@
         }
       ],
       "additional_example": {
-        "en": "Doctors hope to find a cure for this rare disease soon.",
-        "ar": "يأمل الأطباء في إيجاد علاج شافٍ لهذا المرض النادر قريبًا."
+        "en": "There is no simple cure for every kind of headache.",
+        "ar": "لا يوجد علاج بسيط لكل أنواع الصداع."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -464,8 +464,8 @@
         }
       ],
       "additional_example": {
-        "en": "Her daughter has thick, dark curly hair.",
-        "ar": "ابنتها لديها شعر مجعد داكن وكثيف."
+        "en": "His curly hair became wet in the rain.",
+        "ar": "ابتل شعره المجعد تحت المطر."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -498,8 +498,8 @@
         }
       ],
       "additional_example": {
-        "en": "You can exchange your currency at the airport counter.",
-        "ar": "يمكنك تحويل عملتك عند مكتب الصرافة في المطار."
+        "en": "The value of a currency can change over time.",
+        "ar": "يمكن أن تتغير قيمة العملة بمرور الوقت."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -532,8 +532,8 @@
         }
       ],
       "additional_example": {
-        "en": "Please update your current address in your online profile.",
-        "ar": "من فضلك حدّث عنوانك الحالي في ملفك على الإنترنت."
+        "en": "The current version of the app includes several improvements.",
+        "ar": "يتضمن الإصدار الحالي من التطبيق عدة تحسينات."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -566,8 +566,8 @@
         }
       ],
       "additional_example": {
-        "en": "She is currently studying engineering at a university in Texas.",
-        "ar": "هي تدرس الهندسة حاليًا في جامعة بولاية تكساس."
+        "en": "The library is currently closed for repairs.",
+        "ar": "المكتبة مغلقة حاليًا لإجراء إصلاحات."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -600,8 +600,8 @@
         }
       ],
       "additional_example": {
-        "en": "Close the curtains before turning on the lights at night.",
-        "ar": "أغلق الستائر قبل إشعال الأنوار ليلًا."
+        "en": "A strong wind moved the curtain near the open window.",
+        "ar": "حركت رياح قوية الستارة قرب النافذة المفتوحة."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -634,8 +634,8 @@
         }
       ],
       "additional_example": {
-        "en": "Slow down because there is a sharp curve ahead.",
-        "ar": "خفّف السرعة لأن هناك منعطفًا حادًا في الأمام."
+        "en": "Follow the curve in the path until you reach the lake.",
+        "ar": "اتبع انحناء الممر حتى تصل إلى البحيرة."
       },
       "retrieval_question": {
         "type": "multiple_choice",
@@ -668,8 +668,8 @@
         }
       ],
       "additional_example": {
-        "en": "The modern building has a beautiful curved glass roof.",
-        "ar": "يتميز المبنى الحديث بسقف زجاجي منحنٍ جميل."
+        "en": "The artist drew a curved line across the page.",
+        "ar": "رسم الفنان خطًا منحنيًا عبر الصفحة."
       },
       "retrieval_question": {
         "type": "multiple_choice",
