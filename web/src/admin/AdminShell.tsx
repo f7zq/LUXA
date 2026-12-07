@@ -87,11 +87,11 @@ export function AdminShell({ section, title, children }: { section: Section; tit
       </header>
 
       <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-3 py-3 lg:flex-row lg:gap-5 lg:px-5 lg:py-5">
-        <aside className="order-1 w-full lg:order-1 lg:w-[240px] lg:flex-none">
+        <aside className="order-2 w-full lg:order-1 lg:w-[240px] lg:flex-none">
           <div className="rounded-[12px] border border-line bg-surface p-2 lg:sticky lg:top-[72px]">{nav}</div>
         </aside>
 
-        <main className="order-2 min-w-0 flex-1 lg:order-2">
+        <main className="order-1 min-w-0 flex-1 lg:order-2">
           <div className="flex h-11 items-center gap-2">
             <Link to="/" className="flex items-center gap-1 text-[11px] text-ink3 no-underline hover:text-ink2">
               {c.back}
