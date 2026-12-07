@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { adminApi, type Stats } from './api';
@@ -130,6 +131,30 @@ export function AdminHome() {
             )}
           </section>
         </div>
+
+        <section className="card flex flex-col gap-2 p-3.5">
+          <b className="text-[12px] font-bold text-ink">{c.home.shortcuts}</b>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/admin/content"
+              className="rounded-[9px] border border-gold/45 bg-surface2 px-3 py-2 text-[11px] font-semibold text-goldBright no-underline"
+            >
+              {c.home.shortcutRows.lesson}
+            </Link>
+            <Link
+              to="/admin/messages"
+              className="rounded-[9px] border border-line bg-surface2 px-3 py-2 text-[11px] font-semibold text-ink2 no-underline"
+            >
+              {c.home.shortcutRows.announce}
+            </Link>
+            <Link
+              to="/admin/users"
+              className="rounded-[9px] border border-line bg-surface2 px-3 py-2 text-[11px] font-semibold text-ink2 no-underline"
+            >
+              {c.home.shortcutRows.user}
+            </Link>
+          </div>
+        </section>
 
         <p className="m-0 text-[10px] leading-[1.8] text-ink3">{c.home.mock}</p>
       </div>
