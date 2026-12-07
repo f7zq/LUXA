@@ -20,6 +20,7 @@ import { Toast } from '../ui/Toast';
 import { isBirthdayToday } from '../lib/birthday';
 import { StressFeed, StressStories, StressStrip } from './stressParts';
 import { imgFailed } from '../ui/img';
+import { useFocusTrap } from '../ui/FocusTrap';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -731,6 +732,8 @@ function PostActions({
   const saved = s.saved[id] === true;
   const extra = s.comments[id] ?? 0;
   const [open, setOpen] = useState(false);
+  /* The comments sheet opens over the feed and holds the keyboard while it is open. */
+  const trap = useFocusTrap(open, () => setOpen(false));
   const [draft, setDraft] = useState('');
   /* the comment this draft answers, if any: it travels with the posted reply so the list can hang it under
      the comment it was written on */
@@ -812,6 +815,7 @@ function PostActions({
           writing box under it, instead of stretching the post inside the feed. */}
       {open ? (
         <div
+          ref={trap}
           className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
           role="dialog"
           aria-modal="true"
