@@ -412,6 +412,72 @@ export const id = {
       "accept": "Saya setuju dengan persyaratannya",
       "hint": "Gulir ke akhir persyaratan untuk mengaktifkan tombol persetujuan.",
       "acceptedOn": "Perjanjian Anda dicatat di perangkat ini pada"
+    },
+    "privacy": {
+      "title": "Kebijakan privasi",
+      "updated": "Terakhir diperbarui: Desember 2026",
+      "sections": [
+        {
+          "title": "Apa yang kami simpan",
+          "body": [
+            "Detail akun yang Anda ketik sendiri: nama, nama pengguna, email, tanggal lahir dan jenis kelamin. Gender diperlukan karena bentuk alamat Arab bergantung padanya.",
+            "Konten Anda di dalam platform: postingan, komentar, pesan, hasil latihan, dan kata-kata yang Anda tambahkan untuk ditinjau."
+          ]
+        },
+        {
+          "title": "Tempat data Anda berada",
+          "body": [
+            "Dalam versi platform ini, data Anda disimpan di perangkat Anda sendiri, di tempat penyimpanan browser. Itu tidak dikirim ke server dan tidak muncul di perangkat lain.",
+            "Jika Anda menghapus data browser atau menggunakan perangkat lain, akun dan konten Anda tidak akan ada di sana, karena cadangan cloud belum diaktifkan."
+          ]
+        },
+        {
+          "title": "Apa yang tidak kami kumpulkan",
+          "body": [
+            "Kami tidak melacak lokasi Anda, kami tidak menjual data Anda, dan kami tidak membagikannya kepada pengiklan. Kami tidak meminta nomor telepon atau detail pembayaran Anda dalam versi ini."
+          ]
+        },
+        {
+          "title": "Kontrol Anda",
+          "body": [
+            "Anda memilih siapa yang melihat profil dan postingan Anda di pengaturan privasi di dalam akun Anda.",
+            "Anda dapat mengunduh salinan data Anda, atau menghapus akun Anda dan kontennya selamanya, dari halaman data Anda."
+          ]
+        },
+        {
+          "title": "Kontak",
+          "body": [
+            "Untuk pertanyaan privasi apa pun, tulis ke support@luxa.example."
+          ]
+        }
+      ],
+      "intro": "Halaman ini menjelaskan apa yang kami simpan tentang Anda, apa yang tidak kami simpan, di mana ia berada, dan bagaimana Anda mengendalikannya. Itu ditulis dalam bahasa yang sederhana, tanpa ungkapan hukum yang samar-samar."
+    },
+    "support": {
+      "title": "Hubungi kami",
+      "sections": [
+        {
+          "title": "E-mail",
+          "body": [
+            "support@luxa.contoh",
+            "Jika ini tentang akun Anda, sertakan nama pengguna Anda agar kami dapat menemukannya lebih cepat."
+          ]
+        },
+        {
+          "body": [
+            "Jika ada konten yang hilang, coba segarkan halaman terlebih dahulu. Jika akun tidak dapat dibuka, periksa apakah Anda menggunakan browser dan perangkat yang sama dengan tempat Anda mendaftar."
+          ],
+          "title": "Sebelum Anda menulis"
+        },
+        {
+          "body": [
+            "Jika Anda melihat postingan atau pesan yang melanggar ketentuan, kirimkan tautan dengan deskripsi singkat kepada kami dan kami akan meninjaunya."
+          ],
+          "title": "Melaporkan konten"
+        }
+      ],
+      "updated": "Kami biasanya membalas dalam satu hari kerja",
+      "intro": "Jika ada yang tidak beres dengan akun Anda, pelajaran atau permainan, atau Anda mempunyai saran, kirimkan surat kepada kami. Setiap pesan sampai ke tim platform, dan kami tidak pernah meminta kata sandi Anda."
     }
   },
   "landing": {

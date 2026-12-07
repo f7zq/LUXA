@@ -412,6 +412,72 @@ export const nl = {
       ],
       "updated": "Laatst bijgewerkt: december 2026",
       "intro": "Welkom bij LUXA. Deze voorwaarden hebben betrekking op uw gebruik van het platform: de lessen, de community, de games en de berichten. Door het platform te gebruiken, gaat u ermee akkoord. Lees ze in uw eigen tempo en schrijf ons als er iets uitgelegd moet worden."
+    },
+    "privacy": {
+      "updated": "Laatst bijgewerkt: december 2026",
+      "title": "Privacybeleid",
+      "intro": "Op deze pagina wordt uitgelegd wat we over u bewaren, wat we niet bewaren, waar het zich bevindt en hoe u het beheert. Het is geschreven in duidelijke taal, zonder vage juridische bewoordingen.",
+      "sections": [
+        {
+          "body": [
+            "De accountgegevens die u zelf intypt: uw naam, gebruikersnaam, e-mailadres, geboortedatum en geslacht. Geslacht is vereist omdat Arabische adresformulieren hiervan afhankelijk zijn.",
+            "Uw inhoud op het platform: berichten, opmerkingen, berichten, trainingsresultaten en de woorden die u ter beoordeling heeft toegevoegd."
+          ],
+          "title": "Wat we behouden"
+        },
+        {
+          "body": [
+            "In deze versie van het platform worden uw gegevens op uw eigen apparaat opgeslagen, in het browseropslaggebied. Het wordt niet naar een server verzonden en verschijnt niet op een ander apparaat.",
+            "Als u uw browsergegevens wist of een ander apparaat gebruikt, zullen uw account en inhoud er niet zijn, omdat cloudback-up nog niet is ingeschakeld."
+          ],
+          "title": "Waar uw gegevens zich bevinden"
+        },
+        {
+          "body": [
+            "Wij volgen uw locatie niet, wij verkopen uw gegevens niet en delen deze niet met adverteerders. In deze versie vragen wij niet om uw telefoonnummer of betaalgegevens."
+          ],
+          "title": "Wat we niet verzamelen"
+        },
+        {
+          "title": "Jouw controles",
+          "body": [
+            "U kiest wie uw profiel en uw berichten ziet in de privacy-instellingen in uw account.",
+            "U kunt een kopie van uw gegevens downloaden of uw account en de inhoud ervan definitief verwijderen vanaf uw gegevenspagina."
+          ]
+        },
+        {
+          "title": "Contact",
+          "body": [
+            "Voor elke privacyvraag kunt u schrijven naar support@luxa.example."
+          ]
+        }
+      ]
+    },
+    "support": {
+      "title": "Neem contact met ons op",
+      "updated": "Wij antwoorden doorgaans binnen één werkdag",
+      "sections": [
+        {
+          "body": [
+            "support@luxa.voorbeeld",
+            "Als het om uw account gaat, vermeld dan uw gebruikersnaam zodat wij deze sneller kunnen vinden."
+          ],
+          "title": "E-mail"
+        },
+        {
+          "title": "Voordat je schrijft",
+          "body": [
+            "Als er inhoud ontbreekt, probeer dan eerst de pagina te vernieuwen. Als er geen account wordt geopend, controleer dan of u dezelfde browser en hetzelfde apparaat gebruikt waarmee u zich heeft aangemeld."
+          ]
+        },
+        {
+          "title": "Inhoud rapporteren",
+          "body": [
+            "Als je een bericht of bericht ziet dat in strijd is met de voorwaarden, stuur ons dan de link met een korte beschrijving, zodat we het kunnen beoordelen."
+          ]
+        }
+      ],
+      "intro": "Als er iets misgaat met uw account, een les of een spel, of als u een suggestie heeft, schrijf ons dan. Elk bericht bereikt het platformteam en we vragen nooit om uw wachtwoord."
     }
   },
   "landing": {

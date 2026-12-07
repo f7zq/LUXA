@@ -412,6 +412,72 @@ export const it = {
       ],
       "updated": "Ultimo aggiornamento: dicembre 2026",
       "intro": "Benvenuti in LUXA. Questi termini coprono il tuo utilizzo della piattaforma: le lezioni, la community, i giochi e i messaggi. Utilizzando la piattaforma li accetti. Leggili al tuo ritmo e scrivici se c'è bisogno di spiegazioni."
+    },
+    "privacy": {
+      "updated": "Ultimo aggiornamento: dicembre 2026",
+      "title": "Politica sulla riservatezza",
+      "sections": [
+        {
+          "body": [
+            "I dettagli dell'account che digiti tu stesso: nome, nome utente, email, data di nascita e sesso. Il genere è obbligatorio perché i moduli dell'indirizzo arabo dipendono da esso.",
+            "I tuoi contenuti all'interno della piattaforma: post, commenti, messaggi, risultati degli esercizi e le parole che hai aggiunto per la revisione."
+          ],
+          "title": "Ciò che conserviamo"
+        },
+        {
+          "body": [
+            "In questa versione della piattaforma i tuoi dati sono archiviati sul tuo dispositivo, nell'area di archiviazione del browser. Non viene inviato a un server e non viene visualizzato su un altro dispositivo.",
+            "Se cancelli i dati del browser o utilizzi un altro dispositivo, il tuo account e i tuoi contenuti non saranno più presenti, perché il backup sul cloud non è ancora attivato."
+          ],
+          "title": "Dove risiedono i tuoi dati"
+        },
+        {
+          "title": "Ciò che non raccogliamo",
+          "body": [
+            "Non tracciamo la tua posizione, non vendiamo i tuoi dati e non li condividiamo con gli inserzionisti. In questa versione non chiediamo il tuo numero di telefono o i dettagli di pagamento."
+          ]
+        },
+        {
+          "body": [
+            "Scegli chi può vedere il tuo profilo e i tuoi post nelle impostazioni sulla privacy all'interno del tuo account.",
+            "Puoi scaricare una copia dei tuoi dati o eliminare definitivamente il tuo account e i suoi contenuti dalla pagina dei tuoi dati."
+          ],
+          "title": "I tuoi controlli"
+        },
+        {
+          "title": "Contatto",
+          "body": [
+            "Per qualsiasi domanda sulla privacy, scrivi a support@luxa.example."
+          ]
+        }
+      ],
+      "intro": "Questa pagina spiega cosa conserviamo di te, cosa non conserviamo, dove vive e come lo controlli. È scritto in un linguaggio semplice, senza vaghe frasi giuridiche."
+    },
+    "support": {
+      "sections": [
+        {
+          "title": "E-mail",
+          "body": [
+            "support@luxa.esempio",
+            "Se riguarda il tuo account, includi il tuo nome utente in modo che possiamo trovarlo più velocemente."
+          ]
+        },
+        {
+          "title": "Prima di scrivere",
+          "body": [
+            "Se manca del contenuto, prova prima ad aggiornare la pagina. Se un account non si apre, controlla di utilizzare lo stesso browser e dispositivo da cui ti sei registrato."
+          ]
+        },
+        {
+          "title": "Segnalazione di contenuti",
+          "body": [
+            "Se vedi un post o un messaggio che non rispetta i termini, inviaci il collegamento con una breve descrizione e lo esamineremo."
+          ]
+        }
+      ],
+      "title": "Contattaci",
+      "updated": "Solitamente rispondiamo entro un giorno lavorativo",
+      "intro": "Se qualcosa va storto con il tuo account, una lezione o un gioco, oppure hai un suggerimento, scrivici. Ogni messaggio raggiunge il team della piattaforma e non chiediamo mai la tua password."
     }
   },
   "landing": {

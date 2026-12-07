@@ -412,6 +412,72 @@ export const tr = {
         }
       ],
       "title": "Kullanım Koşulları"
+    },
+    "privacy": {
+      "title": "Gizlilik politikası",
+      "updated": "Son güncelleme: Aralık 2026",
+      "sections": [
+        {
+          "body": [
+            "Kendi yazdığınız hesap ayrıntıları: adınız, kullanıcı adınız, e-posta adresiniz, doğum tarihiniz ve cinsiyetiniz. Arapça adres formları buna bağlı olduğundan cinsiyet gereklidir.",
+            "Platform içindeki içeriğiniz: gönderiler, yorumlar, mesajlar, egzersiz sonuçları ve inceleme için eklediğiniz kelimeler."
+          ],
+          "title": "Ne saklıyoruz"
+        },
+        {
+          "body": [
+            "Platformun bu sürümünde verileriniz kendi cihazınızın tarayıcı depolama alanında depolanır. Bir sunucuya gönderilmez ve başka bir cihazda görünmez.",
+            "Tarayıcı verilerinizi temizlerseniz veya başka bir cihaz kullanırsanız, bulut yedekleme henüz açık olmadığından hesabınız ve içeriğiniz orada olmayacaktır."
+          ],
+          "title": "Verileriniz nerede yaşıyor"
+        },
+        {
+          "body": [
+            "Konumunuzu takip etmiyoruz, verilerinizi satmıyoruz ve reklamverenlerle paylaşmıyoruz. Bu sürümde telefon numaranızı veya ödeme ayrıntılarınızı istemiyoruz."
+          ],
+          "title": "Neleri toplamıyoruz"
+        },
+        {
+          "body": [
+            "Hesabınızın içindeki gizlilik ayarlarından profilinizi ve gönderilerinizi kimlerin göreceğini seçersiniz.",
+            "Veri sayfanızdan verilerinizin bir kopyasını indirebilir veya hesabınızı ve içeriğini tamamen silebilirsiniz."
+          ],
+          "title": "Kontrolleriniz"
+        },
+        {
+          "title": "Temas etmek",
+          "body": [
+            "Gizlilikle ilgili herhangi bir soru için support@luxa.example adresine yazın."
+          ]
+        }
+      ],
+      "intro": "Bu sayfada sizinle ilgili neleri sakladığımız, neleri saklamadığımız, nerede yaşadığı ve onu nasıl kontrol ettiğiniz açıklanmaktadır. Belirsiz yasal ifadeler olmaksızın sade bir dille yazılmıştır."
+    },
+    "support": {
+      "title": "Bize Ulaşın",
+      "sections": [
+        {
+          "title": "E-posta",
+          "body": [
+            "destek@luxa.örnek",
+            "Hesabınızla ilgiliyse kullanıcı adınızı ekleyin, böylece daha hızlı bulabiliriz."
+          ]
+        },
+        {
+          "title": "Sen yazmadan önce",
+          "body": [
+            "İçerik eksikse önce sayfayı yenilemeyi deneyin. Hesap açılmazsa kaydolduğunuz tarayıcı ve cihazda olduğunuzdan emin olun."
+          ]
+        },
+        {
+          "body": [
+            "Şartları ihlal eden bir gönderi veya mesaj görürseniz, kısa bir açıklamayla birlikte bağlantıyı bize gönderin, biz de inceleyelim."
+          ],
+          "title": "İçeriği bildirme"
+        }
+      ],
+      "updated": "Genellikle bir iş günü içinde cevap veririz",
+      "intro": "Hesabınızda, bir derste veya oyunda bir sorun olursa ya da bir öneriniz varsa bize yazın. Her mesaj platform ekibine ulaşır ve hiçbir zaman şifrenizi sormayız."
     }
   },
   "landing": {

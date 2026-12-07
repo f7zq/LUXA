@@ -193,6 +193,12 @@ export function Landing() {
             <Link to="/subscription" className="text-ink2 underline-offset-4 hover:underline">
               {l.footer.pricing}
             </Link>
+            <Link to="/privacy" className="text-ink2 underline-offset-4 hover:underline">
+              {l.footer.privacy}
+            </Link>
+            <Link to="/support" className="text-ink2 underline-offset-4 hover:underline">
+              {l.footer.contact}
+            </Link>
           </nav>
           <span>{l.footer.rights}</span>
         </div>

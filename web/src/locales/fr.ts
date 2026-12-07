@@ -412,6 +412,72 @@ export const fr = {
         }
       ],
       "intro": "Bienvenue chez LUXA. Ces conditions couvrent votre utilisation de la plateforme : les cours, la communauté, les jeux et les messages. En utilisant la plateforme, vous les acceptez. Lisez-les à votre rythme et écrivez-nous si quelque chose nécessite des explications."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "updated": "Dernière mise à jour : décembre 2026",
+      "sections": [
+        {
+          "body": [
+            "Les détails du compte que vous saisissez vous-même : votre nom, nom d'utilisateur, email, date de naissance et sexe. Le sexe est requis car les formulaires d’adresse arabes en dépendent.",
+            "Votre contenu sur la plateforme : publications, commentaires, messages, résultats d'exercices et mots que vous avez ajoutés pour révision."
+          ],
+          "title": "Ce que nous gardons"
+        },
+        {
+          "body": [
+            "Dans cette version de la plateforme, vos données sont stockées sur votre propre appareil, dans la zone de stockage du navigateur. Il n’est pas envoyé à un serveur et n’apparaît pas sur un autre appareil.",
+            "Si vous effacez les données de votre navigateur ou utilisez un autre appareil, votre compte et votre contenu ne seront pas là, car la sauvegarde dans le cloud n'est pas encore activée."
+          ],
+          "title": "Où se trouvent vos données"
+        },
+        {
+          "title": "Ce que nous ne collectons pas",
+          "body": [
+            "Nous ne suivons pas votre localisation, nous ne vendons pas vos données et nous ne les partageons pas avec les annonceurs. Nous ne vous demandons pas votre numéro de téléphone ni vos informations de paiement dans cette version."
+          ]
+        },
+        {
+          "body": [
+            "Vous choisissez qui voit votre profil et vos publications dans les paramètres de confidentialité de votre compte.",
+            "Vous pouvez télécharger une copie de vos données ou supprimer définitivement votre compte et son contenu depuis votre page de données."
+          ],
+          "title": "Vos contrôles"
+        },
+        {
+          "title": "Contact",
+          "body": [
+            "Pour toute question relative à la confidentialité, écrivez à support@luxa.example."
+          ]
+        }
+      ],
+      "intro": "Cette page explique ce que nous gardons sur vous, ce que nous ne gardons pas, où il vit et comment vous le contrôlez. Il est rédigé dans un langage simple, sans formulation juridique vague."
+    },
+    "support": {
+      "title": "Contactez-nous",
+      "sections": [
+        {
+          "title": "E-mail",
+          "body": [
+            "support@luxa.exemple",
+            "S'il s'agit de votre compte, indiquez votre nom d'utilisateur afin que nous puissions le trouver plus rapidement."
+          ]
+        },
+        {
+          "title": "Avant d'écrire",
+          "body": [
+            "Si du contenu est manquant, essayez d’abord d’actualiser la page. Si un compte ne s'ouvre pas, vérifiez que vous êtes sur le même navigateur et le même appareil à partir duquel vous vous êtes inscrit."
+          ]
+        },
+        {
+          "body": [
+            "Si vous voyez une publication ou un message qui enfreint les conditions, envoyez-nous le lien avec une brève description et nous l'examinerons."
+          ],
+          "title": "Contenu du rapport"
+        }
+      ],
+      "updated": "Nous répondons généralement dans un délai d'un jour ouvrable",
+      "intro": "Si quelque chose ne va pas avec votre compte, une leçon ou un jeu, ou si vous avez une suggestion, écrivez-nous. Chaque message parvient à l'équipe de la plateforme, et nous ne vous demandons jamais votre mot de passe."
     }
   },
   "landing": {

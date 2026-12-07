@@ -412,6 +412,72 @@ export const pl = {
       "accept": "Zgadzam się na warunki",
       "ready": "Dotarłeś do końca. Możesz się teraz zgodzić.",
       "hint": "Przewiń do końca warunków, aby włączyć przycisk zgody."
+    },
+    "privacy": {
+      "updated": "Ostatnia aktualizacja: grudzień 2026 r",
+      "title": "Polityka prywatności",
+      "sections": [
+        {
+          "body": [
+            "Dane konta, które sam wpisujesz: imię i nazwisko, nazwa użytkownika, adres e-mail, data urodzenia i płeć. Płeć jest wymagana, ponieważ od niej zależą arabskie formularze adresowe.",
+            "Twoje treści na platformie: posty, komentarze, wiadomości, wyniki ćwiczeń i słowa, które dodałeś do sprawdzenia."
+          ],
+          "title": "Co trzymamy"
+        },
+        {
+          "body": [
+            "W tej wersji platformy Twoje dane przechowywane są na Twoim własnym urządzeniu, w obszarze pamięci przeglądarki. Nie jest wysyłany na serwer i nie pojawia się na innym urządzeniu.",
+            "Jeśli wyczyścisz dane przeglądarki lub użyjesz innego urządzenia, Twoje konto i treści tam nie będą, ponieważ kopia zapasowa w chmurze nie jest jeszcze włączona."
+          ],
+          "title": "Gdzie znajdują się Twoje dane"
+        },
+        {
+          "body": [
+            "Nie śledzimy Twojej lokalizacji, nie sprzedajemy Twoich danych i nie udostępniamy ich reklamodawcom. W tej wersji nie pytamy o numer telefonu ani szczegóły płatności."
+          ],
+          "title": "Czego nie zbieramy"
+        },
+        {
+          "body": [
+            "W ustawieniach prywatności na Twoim koncie decydujesz, kto widzi Twój profil i Twoje posty.",
+            "Ze strony danych możesz pobrać kopię swoich danych lub trwale usunąć swoje konto i jego zawartość."
+          ],
+          "title": "Twoje kontrole"
+        },
+        {
+          "title": "Kontakt",
+          "body": [
+            "W przypadku jakichkolwiek pytań dotyczących prywatności napisz na adres support@luxa.example."
+          ]
+        }
+      ],
+      "intro": "Na tej stronie wyjaśniono, co o Tobie przechowujemy, a czego nie, gdzie się znajduje i w jaki sposób go kontrolujesz. Jest napisany prostym językiem, bez niejasnych sformułowań prawnych."
+    },
+    "support": {
+      "title": "Skontaktuj się z nami",
+      "sections": [
+        {
+          "title": "E-mail",
+          "body": [
+            "wsparcie@luxa.przykład",
+            "Jeśli chodzi o Twoje konto, podaj swoją nazwę użytkownika, abyśmy mogli ją szybciej znaleźć."
+          ]
+        },
+        {
+          "body": [
+            "Jeśli brakuje treści, spróbuj najpierw odświeżyć stronę. Jeśli konto nie zostanie otwarte, sprawdź, czy korzystasz z tej samej przeglądarki i urządzenia, z którego się rejestrowałeś."
+          ],
+          "title": "Zanim napiszesz"
+        },
+        {
+          "body": [
+            "Jeśli zobaczysz post lub wiadomość łamiącą warunki, wyślij nam link z krótkim opisem, a my go sprawdzimy."
+          ],
+          "title": "Zgłaszanie treści"
+        }
+      ],
+      "updated": "Zwykle odpowiadamy w ciągu jednego dnia roboczego",
+      "intro": "Jeśli coś pójdzie nie tak z Twoim kontem, lekcją lub grą, albo masz sugestię, napisz do nas. Każda wiadomość dociera do zespołu platformy i nigdy nie prosimy o podanie hasła."
     }
   },
   "landing": {

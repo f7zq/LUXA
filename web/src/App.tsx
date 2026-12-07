@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import type { ComponentType } from 'react';
 import { MOCKUPS } from './mockups';
 import { Home } from './screens/Home';
-import { Terms } from './screens/Legal';
+import { Privacy, Support, Terms } from './screens/Legal';
 import { Signup } from './screens/Signup';
 import { Signin } from './screens/Signin';
 import { Verify } from './screens/Verify';
@@ -135,6 +135,8 @@ export function App() {
     <RequireAuth>
     <Routes>
       <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/support" element={<Support />} />
       <Route path="/u/:handle" element={<MemberProfile />} />
       {routes.map((r) => {
         const Screen = BUILT[r];

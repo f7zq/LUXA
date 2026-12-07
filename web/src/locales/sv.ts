@@ -412,6 +412,72 @@ export const sv = {
       ],
       "updated": "Senast uppdaterad: december 2026",
       "intro": "Välkommen till LUXA. Dessa villkor täcker din användning av plattformen: lektionerna, gemenskapen, spelen och meddelandena. Genom att använda plattformen godkänner du dem. Läs dem i din egen takt och skriv till oss om något behöver förklaras."
+    },
+    "privacy": {
+      "updated": "Senast uppdaterad: december 2026",
+      "title": "Integritetspolicy",
+      "sections": [
+        {
+          "body": [
+            "Kontouppgifterna skriver du själv: ditt namn, användarnamn, e-post, födelsedatum och kön. Kön krävs eftersom arabiska adressformulär beror på det.",
+            "Ditt innehåll på plattformen: inlägg, kommentarer, meddelanden, träningsresultat och orden du lagt till för granskning."
+          ],
+          "title": "Vad vi behåller"
+        },
+        {
+          "body": [
+            "I den här versionen av plattformen lagras dina data på din egen enhet, i webbläsarens lagringsområde. Den skickas inte till en server och visas inte på en annan enhet.",
+            "Om du rensar din webbläsardata eller använder en annan enhet kommer ditt konto och innehåll inte att finnas där, eftersom molnsäkerhetskopiering inte är påslagen än."
+          ],
+          "title": "Var din data finns"
+        },
+        {
+          "body": [
+            "Vi spårar inte din plats, vi säljer inte din data och vi delar den inte med annonsörer. Vi ber inte om ditt telefonnummer eller betalningsinformation i denna version."
+          ],
+          "title": "Det vi inte samlar in"
+        },
+        {
+          "body": [
+            "Du väljer vem som ser din profil och dina inlägg i sekretessinställningarna på ditt konto.",
+            "Du kan ladda ner en kopia av dina data, eller ta bort ditt konto och dess innehåll för gott, från din datasida."
+          ],
+          "title": "Dina kontroller"
+        },
+        {
+          "title": "Kontakta",
+          "body": [
+            "För alla sekretessfrågor, skriv till support@luxa.example."
+          ]
+        }
+      ],
+      "intro": "Den här sidan förklarar vad vi har om dig, vad vi inte sparar, var den bor och hur du kontrollerar den. Den är skriven i klartext, utan vaga juridiska fraser."
+    },
+    "support": {
+      "sections": [
+        {
+          "title": "E-post",
+          "body": [
+            "support@luxa.exempel",
+            "Om det handlar om ditt konto, inkludera ditt användarnamn så att vi kan hitta det snabbare."
+          ]
+        },
+        {
+          "title": "Innan du skriver",
+          "body": [
+            "Om innehåll saknas, försök att uppdatera sidan först. Om ett konto inte öppnas, kontrollera att du använder samma webbläsare och enhet som du registrerade dig från."
+          ]
+        },
+        {
+          "title": "Rapportera innehåll",
+          "body": [
+            "Om du ser ett inlägg eller meddelande som bryter mot villkoren, skicka oss länken med en kort beskrivning så granskar vi det."
+          ]
+        }
+      ],
+      "title": "Kontakta oss",
+      "updated": "Vi svarar vanligtvis inom en arbetsdag",
+      "intro": "Om något går fel med ditt konto, en lektion eller ett spel, eller om du har ett förslag, skriv till oss. Varje meddelande når plattformsteamet och vi ber aldrig om ditt lösenord."
     }
   },
   "landing": {

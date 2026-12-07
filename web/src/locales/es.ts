@@ -412,6 +412,72 @@ export const es = {
           "title": "Contacto"
         }
       ]
+    },
+    "privacy": {
+      "sections": [
+        {
+          "title": "lo que guardamos",
+          "body": [
+            "Los detalles de la cuenta los escribe usted mismo: su nombre, nombre de usuario, correo electrónico, fecha de nacimiento y sexo. El género es obligatorio porque las formas de direcciones árabes dependen de él.",
+            "Tu contenido dentro de la plataforma: publicaciones, comentarios, mensajes, resultados de ejercicios y las palabras que agregaste para revisión."
+          ]
+        },
+        {
+          "body": [
+            "En esta versión de la plataforma tus datos se almacenan en tu propio dispositivo, en el área de almacenamiento del navegador. No se envía a un servidor y no aparece en otro dispositivo.",
+            "Si borra los datos de su navegador o utiliza otro dispositivo, su cuenta y su contenido no estarán allí porque la copia de seguridad en la nube aún no está activada."
+          ],
+          "title": "Dónde viven tus datos"
+        },
+        {
+          "title": "Lo que no recogemos",
+          "body": [
+            "No rastreamos su ubicación, no vendemos sus datos y no los compartimos con anunciantes. No solicitamos su número de teléfono ni detalles de pago en esta versión."
+          ]
+        },
+        {
+          "title": "Tus controles",
+          "body": [
+            "Tú eliges quién ve tu perfil y tus publicaciones en la configuración de privacidad dentro de tu cuenta.",
+            "Puede descargar una copia de sus datos o eliminar su cuenta y su contenido definitivamente desde su página de datos."
+          ]
+        },
+        {
+          "title": "Contacto",
+          "body": [
+            "Para cualquier pregunta sobre privacidad, escriba a support@luxa.example."
+          ]
+        }
+      ],
+      "updated": "Última actualización: diciembre de 2026",
+      "title": "Política de privacidad",
+      "intro": "Esta página explica lo que guardamos sobre usted, lo que no guardamos, dónde vive y cómo usted lo controla. Está escrito en un lenguaje sencillo, sin frases legales vagas."
+    },
+    "support": {
+      "title": "Contáctenos",
+      "sections": [
+        {
+          "title": "Correo electrónico",
+          "body": [
+            "soporte@luxa.ejemplo",
+            "Si se trata de tu cuenta, incluye tu nombre de usuario para que podamos encontrarla más rápido."
+          ]
+        },
+        {
+          "title": "antes de escribir",
+          "body": [
+            "Si falta contenido, intente actualizar la página primero. Si no se abre una cuenta, verifique que esté en el mismo navegador y dispositivo desde el que se registró."
+          ]
+        },
+        {
+          "body": [
+            "Si ve una publicación o mensaje que infringe los términos, envíenos el enlace con una breve descripción y lo revisaremos."
+          ],
+          "title": "Informar contenido"
+        }
+      ],
+      "intro": "Si algo sale mal con tu cuenta, una lección o un juego, o tienes alguna sugerencia, escríbenos. Cada mensaje llega al equipo de la plataforma y nunca le pedimos su contraseña.",
+      "updated": "Generalmente respondemos dentro de un día hábil."
     }
   },
   "landing": {

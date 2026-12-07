@@ -464,7 +464,68 @@ export const en: Dict = {
         },
       ],
     },
+    privacy: {
+    title: 'Privacy policy',
+    updated: 'Last updated: December 2026',
+    intro:
+      'This page explains what we keep about you, what we do not keep, where it lives and how you control it. It is written in plain language, without vague legal phrasing.',
+    sections: [
+      {
+        title: 'What we keep',
+        body: [
+          'The account details you type yourself: your name, username, email, date of birth and gender. Gender is required because Arabic address forms depend on it.',
+          'Your content inside the platform: posts, comments, messages, exercise results and the words you added for review.',
+        ],
+      },
+      {
+        title: 'Where your data lives',
+        body: [
+          'In this version of the platform your data is stored on your own device, in the browser storage area. It is not sent to a server and does not appear on another device.',
+          'If you clear your browser data or use another device, your account and content will not be there, because cloud backup is not switched on yet.',
+        ],
+      },
+      {
+        title: 'What we do not collect',
+        body: [
+          'We do not track your location, we do not sell your data and we do not share it with advertisers. We do not ask for your phone number or payment details in this version.',
+        ],
+      },
+      {
+        title: 'Your controls',
+        body: [
+          'You choose who sees your profile and your posts in the privacy settings inside your account.',
+          'You can download a copy of your data, or delete your account and its content for good, from your data page.',
+        ],
+      },
+      {
+        title: 'Contact',
+        body: ['For any privacy question, write to support@luxa.example.'],
+      },
+    ],
   },
+  support: {
+    title: 'Contact us',
+    updated: 'We usually reply within one working day',
+    intro:
+      'If something goes wrong with your account, a lesson or a game, or you have a suggestion, write to us. Every message reaches the platform team, and we never ask for your password.',
+    sections: [
+      {
+        title: 'Email',
+        body: ['support@luxa.example', 'If it is about your account, include your username so we can find it faster.'],
+      },
+      {
+        title: 'Before you write',
+        body: [
+          'If content is missing, try refreshing the page first. If an account will not open, check that you are on the same browser and device you signed up from.',
+        ],
+      },
+      {
+        title: 'Reporting content',
+        body: ['If you see a post or message that breaks the terms, send us the link with a short description and we will review it.'],
+      },
+    ],
+  },
+},
 
   landing: {
     nav: { login: 'Sign in', signIn: 'Sign in', start: 'Start for free' },

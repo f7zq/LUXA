@@ -44,6 +44,18 @@ function useOrigin(): boolean {
   return params.get('from') === '/register';
 }
 
+/* The two information pages share the terms layout: a title, the update line, and sections read from the
+   dictionary, so their copy stays a content change rather than a layout change. */
+export function Privacy() {
+  const { t } = useI18n();
+  return <LegalScreen doc={t.legal.privacy} />;
+}
+
+export function Support() {
+  const { t } = useI18n();
+  return <LegalScreen doc={t.legal.support} />;
+}
+
 export function Terms() {
   const { t } = useI18n();
   const from = useOrigin();
