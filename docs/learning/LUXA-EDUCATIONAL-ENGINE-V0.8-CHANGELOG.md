@@ -23,3 +23,12 @@
 - Confirm unique activity IDs and all required fields.
 - Confirm each stage has exactly one task per target primary skill.
 - Editorial, CEFR, Arabic, assessment, pronunciation, accessibility, and learner-pilot reviews remain pending.
+
+
+## Algorithm additions
+- Algorithm 48: skill evidence, mastery, and CEFR progression.
+- Algorithm 49: adaptive pacing and composite daily planner.
+- Algorithm 50: Mouth Coach viseme synchronization and speech feedback.
+
+## Verification
+See [v0.8 verification report](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md). The 25-activity JSON bank passed structural validation. Editorial, CEFR, Arabic, audio, accessibility, and learner-pilot reviews remain pending.
