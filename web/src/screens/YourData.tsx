@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { SettingsTabs } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { checkCredential } from '../accountCrypto';
 
 /* 48 · 49 — /your-data. تنزيل نسخة من البيانات، وحذف الحساب بتأكيدين:
    كلمة السر + كلمة DELETE مكتوبة بالإيد. الزرار الأحمر مش بيتفعّل غير لما الاتنين يتحققوا. */
@@ -28,7 +29,14 @@ export function YourData() {
 
   /* Both buttons do the real thing: the export is this browser's own data as a file, the delete clears it. */
   const download = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify({ ...s, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }));
+    /* The file carries the store and the three keys that live outside it, so what is downloaded is everything this
+       browser keeps, not most of it. */
+    const outside = {
+      theme: localStorage.getItem('luxa-theme'),
+      notifPrefs: localStorage.getItem('luxa-notif-prefs'),
+      lang: localStorage.getItem('luxa-lang'),
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ ...s, outside, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = 'luxa-data.json';
@@ -40,7 +48,21 @@ export function YourData() {
     setPassword('');
     setWord('');
   };
-  const remove = () => {
+  const [checking, setChecking] = useState(false);
+
+  /* Deleting really checks the password against the account kept in this browser. Before, any non-empty text
+     armed the button and the delete went through, so the field was decoration rather than a guard. */
+  const remove = async () => {
+    if (s.account) {
+      setChecking(true);
+      const ok = await checkCredential(password, s.account.salt, s.account.hash);
+      setChecking(false);
+      if (!ok) {
+        setPassword('');
+        say(d.wrongPassword);
+        return;
+      }
+    }
     resetAll();
     say(d.deleteDone);
   };
@@ -117,8 +139,15 @@ export function YourData() {
             </button>
             <button
               type="button"
-              onClick={() => (armed ? remove() : say(d.needBoth))}
-              className="min-h-10 flex-1 rounded-[9px] border border-danger/70 bg-danger/10 px-4 text-[11.5px] font-bold text-danger"
+              disabled={checking}
+              onClick={() => {
+                if (!armed) {
+                  say(d.needBoth);
+                  return;
+                }
+                void remove();
+              }}
+              className="min-h-10 flex-1 rounded-[9px] border border-danger/70 bg-danger/10 px-4 text-[11.5px] font-bold text-danger disabled:cursor-not-allowed disabled:opacity-60"
             >
               {d.deleteBtn}
             </button>

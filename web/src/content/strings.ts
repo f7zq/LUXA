@@ -2583,6 +2583,7 @@ export const yourData = {
   deleteSub: 'الحذف نهائي، وسيتعطّل برنامجك، وسيُزال حسابك وتقدّمك ومنشوراتك.',
   passwordLabel: '⟦اكتب|اكتبي⟧ كلمة السر للتأكيد',
   confirmLabel: '⟦اكتب|اكتبي⟧ DELETE للتأكيد',
+  wrongPassword: 'كلمة المرور غير مطابقة لكلمة مرور هذا الحساب، ولم يُحذف شيء.',
   needBoth: 'يُفعَّل الزر عند كتابة كلمة المرور و DELETE.',
   cancel: 'إلغاء',
   deleteBtn: 'احذف حسابي نهائيًا',
@@ -3061,6 +3062,8 @@ export const accountCard = {
    refused to copy. Each one says what happened, and the save one offers the write again. */
 export const failure = {
   saveText: 'التغيير غير محفوظ على جهازك.',
+  recoveredText: 'تعذّرت قراءة بيانات هذا المتصفح، فبدأنا من حالة فارغة. النسخة القديمة محفوظة على الجهاز ولم تُحذف.',
+  recoveredClose: 'فهمت',
   saveRetry: 'حاول مرة أخرى',
   copyText: 'لم نتمكن من نسخ الرابط. حاول مرة أخرى.',
   limitText: 'وصلت حدّ اليوم لهذا النشاط. الحدود تُحفظ على هذا الجهاز.',

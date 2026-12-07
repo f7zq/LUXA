@@ -168,12 +168,42 @@ function yesterdayKey(): string {
   return dayKey(d);
 }
 
+/* A value in the key that cannot be read is the one case where the reader could lose everything without being
+   told. The unreadable text is copied aside first, under its own key, so nothing is thrown away, and the app says
+   what happened instead of quietly starting empty. At most three copies are kept. */
+const KEEP = KEY + '.unreadable.';
+let keptAt: string | null = null;
+
+function keepUnreadable(raw: string): void {
+  if (keptAt !== null) return;
+  try {
+    const stamp = String(Date.now());
+    localStorage.setItem(KEEP + stamp, raw);
+    keptAt = stamp;
+    const keys = Object.keys(localStorage)
+      .filter((k) => k.startsWith(KEEP))
+      .sort();
+    for (const k of keys.slice(0, Math.max(0, keys.length - 3))) localStorage.removeItem(k);
+  } catch {
+    /* no room to keep a copy: the reader is still told, which is the part that matters */
+    keptAt = 'lost';
+  }
+}
+
+/** The key the unreadable copy was kept under, for the screen that offers it back. */
+export function unreadableKey(): string | null {
+  return keptAt === null || keptAt === 'lost' ? null : KEEP + keptAt;
+}
+
 function read(): State {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
     const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) return EMPTY;
+    if (typeof parsed !== 'object' || parsed === null) {
+      keepUnreadable(raw);
+      return EMPTY;
+    }
     const stored = parsed as Partial<State>;
     const legacyTheme = localStorage.getItem('luxa-theme');
     return {
@@ -183,6 +213,12 @@ function read(): State {
       profile: { ...EMPTY.profile, ...(stored.profile ?? {}) },
     };
   } catch {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) keepUnreadable(raw);
+    } catch {
+      /* nothing to keep */
+    }
     return EMPTY;
   }
 }
@@ -209,6 +245,10 @@ export type Store = {
   dismissLimit: () => void;
   /** offers the refused write again */
   retrySave: () => void;
+  /** true when the stored data could not be read on this load and a copy was kept aside */
+  recovered: boolean;
+  /** hides the line about the unreadable copy */
+  dismissRecovered: () => void;
   /** Marks today as an active day: the streak grows once a day and starts again after a gap. */
   touch: () => void;
   /** Records points; false when a daily limit stopped the activity, so the screen can leave it unplayed. */
@@ -315,6 +355,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
      kept on the device. The flag puts that on screen, with the same write offered again. */
   const [saveError, setSaveError] = useState(false);
   const [limitNotice, setLimitNotice] = useState<'' | 'reviews' | 'games' | 'library'>('');
+  /* `read` above has already run by the time this line is evaluated, so the flag it set is the one shown. */
+  const [recovered, setRecovered] = useState(() => keptAt !== null);
   /* The actions are built once, so the limit guard reads the state through a ref rather than closing over it. */
   const sRef = useRef(s);
   sRef.current = s;
@@ -365,7 +407,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
   }, [persist]);
 
+  /* A change made in another tab is read back here, so two windows on the same account agree instead of drifting
+     apart until one of them is reloaded. The state that comes from the other tab is not written back. */
+  const fromOtherTab = useRef(false);
   useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== KEY || e.newValue === null) return;
+      fromOtherTab.current = true;
+      setS(read());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  useEffect(() => {
+    if (fromOtherTab.current) {
+      fromOtherTab.current = false;
+      return;
+    }
     pending.current = s;
     if (timer.current) return;
     timer.current = window.setTimeout(() => {
@@ -402,7 +461,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* The actions never read the state they are handed a copy of, so they are built once and keep the same
      identity. That matters: a screen that calls one inside an effect would otherwise loop, because every state
      change would hand it a new function. */
-  const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification' | 'limitNotice' | 'dismissLimit'>>(() => {
+  const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification' | 'limitNotice' | 'dismissLimit' | 'recovered' | 'dismissRecovered'>>(() => {
     /* The daily limits the owner set in the admin panel, applied where the activity is recorded: a review or a
        game that would go past the number for this plan is not counted, and the bar says why. The free row and the
        paid rows come from the same two places the admin editor writes and the subscription page reads. */
@@ -638,7 +697,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         if (!on) forgetStressData();
         patch((p) => ({ ...p, stress: on }));
       },
-      resetAll: () => setS(EMPTY),
+      /* Deleting the account's data has to take the keys that sit outside the store with it, or the reset is
+         partial: the language, the theme and the notification switches all live under their own keys. */
+      resetAll: () => {
+        for (const k of ['luxa-theme', 'luxa-notif-prefs', 'luxa-lang']) {
+          try {
+            localStorage.removeItem(k);
+          } catch {
+            /* nothing to do */
+          }
+        }
+        setS(EMPTY);
+      },
     };
   }, [patch, touch]);
 
@@ -675,14 +745,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     persist(s);
   }, [persist, s]);
   const value = useMemo<Store>(() => {
-    const base: Store = { s, saveError, retrySave, limitNotice, dismissLimit: () => setLimitNotice(''), ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification };
+    const base: Store = { s, saveError, retrySave, limitNotice, dismissLimit: () => setLimitNotice(''), recovered, dismissRecovered: () => setRecovered(false), ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification };
     if (!kidsMode(s)) return base;
     /* On the kids plan the refused writes are replaced by a no-op, so a control that slipped through changes
        nothing at all instead of half-working. */
     const shut: Record<string, unknown> = { ...base };
     for (const name of KIDS_REFUSED) shut[name] = () => undefined;
     return shut as unknown as Store;
-  }, [s, saveError, limitNotice, retrySave, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
+  }, [s, saveError, limitNotice, retrySave, recovered, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

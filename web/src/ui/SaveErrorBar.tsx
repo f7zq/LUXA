@@ -7,7 +7,7 @@ import { useStore } from '../store';
 export function SaveErrorBar() {
   const { t } = useI18n();
   const d = t.failure;
-  const { saveError, retrySave, limitNotice, dismissLimit } = useStore();
+  const { saveError, retrySave, limitNotice, dismissLimit, recovered, dismissRecovered } = useStore();
   if (limitNotice) {
     return (
       <div
@@ -22,6 +22,26 @@ export function SaveErrorBar() {
           className="flex-none rounded-full border border-gold/45 bg-gold/10 px-2.5 py-1 text-[10.5px] font-bold text-goldBright"
         >
           {d.limitClose}
+        </button>
+      </div>
+    );
+  }
+  /* An unreadable stored value is a loss the reader has to hear about: the app starts empty, and the old text is
+     kept on the device. The line stays until it is dismissed. */
+  if (recovered) {
+    return (
+      <div
+        role="alert"
+        className="fixed inset-x-3 bottom-[calc(16px+env(safe-area-inset-bottom,0px))] z-50 mx-auto flex w-fit max-w-[calc(100%-24px)] items-start gap-2 rounded-[12px] border border-danger/50 bg-surface2 px-3 py-2 shadow-pop lg:bottom-[24px]"
+      >
+        <Icon name="flag" size={13} />
+        <span className="min-w-0 text-[11px] font-semibold leading-[1.8] text-ink2">{d.recoveredText}</span>
+        <button
+          type="button"
+          onClick={dismissRecovered}
+          className="flex-none rounded-full border border-gold/45 bg-gold/10 px-2.5 py-1 text-[10.5px] font-bold text-goldBright"
+        >
+          {d.recoveredClose}
         </button>
       </div>
     );

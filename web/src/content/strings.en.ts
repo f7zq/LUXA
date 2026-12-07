@@ -2626,7 +2626,8 @@ export const en: Dict = {
       deleteSub: 'Deleting is permanent and ends your program: your account, progress and posts go with it.',
       passwordLabel: 'Enter your password to confirm',
       confirmLabel: 'Type DELETE to confirm',
-      needBoth: 'The button unlocks once you enter your password and DELETE.',
+      wrongPassword: 'That password does not match this account, so nothing was deleted.',
+    needBoth: 'The button unlocks once you enter your password and DELETE.',
       cancel: 'Cancel',
       deleteBtn: 'Delete my account permanently',
       deleteDone: 'Account deletion request recorded',
@@ -2956,6 +2957,8 @@ export const en: Dict = {
   },
   failure: {
     saveText: 'Your change was not saved on this device.',
+    recoveredText: 'The data in this browser could not be read, so the app started from an empty state. The old copy is still kept on this device.',
+    recoveredClose: 'Got it',
     saveRetry: 'Try again',
     copyText: "We couldn't copy the link. Try again.",
     limitText: "You have reached today's limit for this activity. Limits are kept on this device.",
