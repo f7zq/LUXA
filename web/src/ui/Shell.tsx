@@ -8,6 +8,7 @@ import { useI18n } from '../i18n';
 import { MoreProvider, MoreRows } from './ScreenLinks';
 import { NotifyHost } from './NotifyHost';
 import { useStore } from '../store';
+import { isAdmin } from '../lib/roles';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -244,6 +245,7 @@ function PlusCard() {
 
 export function SideNav({ path, flush = false }: { path: string; flush?: boolean }) {
   const { t } = useI18n();
+  const { s } = useStore();
   return (
     <aside
       className={
@@ -278,6 +280,21 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
         ))}
       </nav>
       <PlusCard />
+      {/* the control panel is the admin's own door: it sits under the plus card and only that account draws it */}
+      {isAdmin(s.profile.username) ? (
+        <Link
+          to="/admin"
+          className="flex items-center gap-2.5 rounded-lg border border-line bg-surface px-3.5 py-3"
+        >
+          <span className="grid h-[26px] w-[26px] place-items-center rounded-full border border-line bg-surface2 text-ink2">
+            <Icon name="shield" size={14} />
+          </span>
+          <span className="text-sm2 font-semibold text-ink2">{t.admin.title}</span>
+          <span className="ms-auto text-ink3" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
+      ) : null}
     </aside>
   );
 }
@@ -387,16 +404,16 @@ export function Shell({
       <TopBar wide={wide} />
       <div
         className={
-          (panes ? '' : 'mx-auto ') +
+          'mx-auto w-full ' +
           /* The three columns fill the window instead of sitting in a capped box: the two sides keep the width the
              mockups gave them and the middle takes whatever is left, so a wide screen grows the feed rather than
              leaving an empty band at either edge. Only the page's own padding stays at the sides. */
           (bare
             ? 'block'
             : panes
-              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 ' +
+              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(248px,296px)_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full lg:max-w-[1680px] ' +
                 (wide ? 'xl:px-10' : 'xl:px-8')
-              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)] ' +
+              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(248px,296px)_minmax(0,1fr)_minmax(240px,288px)] lg:w-full lg:max-w-[1680px] ' +
                 (wide ? 'xl:px-10' : 'xl:px-8'))
         }
       >

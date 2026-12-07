@@ -119,7 +119,9 @@ export function Profile() {
         />
 
         {tab === 'posts' ? (
-          <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
+          /* one column of posts at the full width of the content: a post never sits beside a longer one and
+             leaves a hole under itself */
+          <div className="flex flex-col gap-3">
             {posts.map((post) => {
               const isLiked = s.liked[post.id] === true;
               const isSaved = s.saved[post.id] === true;

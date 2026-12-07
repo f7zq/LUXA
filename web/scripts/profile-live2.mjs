@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+import { readFileSync } from 'node:fs';
+const store = readFileSync('/tmp/seeds/male.json', 'utf8');
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox','--disable-dev-shm-usage','--lang=ar','--hide-scrollbars'] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 800 });
+await page.evaluateOnNewDocument((v) => { localStorage.setItem('luxa.store.v1', v); localStorage.setItem('luxa-lang','ar'); localStorage.setItem('luxa-theme','dark'); }, store);
+await page.goto('https://luxa-d8f786ba04.surge.sh/profile', { waitUntil: 'networkidle2' });
+await new Promise((r) => setTimeout(r, 1000));
+await page.evaluate(() => window.scrollTo(0, 620));
+await new Promise((r) => setTimeout(r, 400));
+console.log(JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('article.card')].map((el) => { const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width) }; }))));
+await page.screenshot({ path: '/downloads/luxa-cols/profile-posts-1280.png' });
+await browser.close();
