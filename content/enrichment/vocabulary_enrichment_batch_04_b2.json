@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-04",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-03",
+    "source_order_start": 20,
+    "source_order_end": 39
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer; does not modify existing learning content, dictionary, learning path, database, or website.",
+  "quality_notes": [
+    "The next 20 B2 source records are covered in original source order, continuing after aid.",
+    "Original Oxford CEFR and learning_stage metadata remain untouched.",
+    "Each item includes four collocations, a second bilingual example, and one answer-keyed practice question.",
+    "Audio and image assets are not claimed to exist; editorial review is required before publication."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-21",
+      "source_item_id": "aircraft",
+      "word": "aircraft",
+      "level": "B2",
+      "meaning_ar": "طائرة",
+      "definition_en": "Any vehicle that can fly, such as an airplane or a helicopter.",
+      "ipa": "/ˈerkræft/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "commercial aircraft",
+        "military aircraft",
+        "aircraft engine",
+        "aircraft carrier"
+      ],
+      "examples": [
+        {
+          "ar": "المطار يتسع لخمسين طائرة.",
+          "en": "The airport has space for fifty aircraft."
+        },
+        {
+          "en": "The aircraft landed safely despite the strong winds.",
+          "ar": "هبطت الطائرة بسلام رغم الرياح القوية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The airport can handle large ___ such as passenger planes and cargo planes.",
+        "options": [
+          "aircraft",
+          "agencies",
+          "angles"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Aircraft is the general word for flying vehicles; its plural form is also aircraft."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-22",
+      "source_item_id": "alter",
+      "word": "alter",
+      "level": "B2",
+      "meaning_ar": "يغير",
+      "definition_en": "To change something slightly, or to make changes to clothes so they fit better.",
+      "ipa": "/ˈɔːltɚ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "alter a plan",
+        "alter your appearance",
+        "slightly alter",
+        "alter the design"
+      ],
+      "examples": [
+        {
+          "ar": "اضطررنا إلى تعديل خطط سفرنا بسبب العاصفة.",
+          "en": "We had to alter our travel plans because of the storm."
+        },
+        {
+          "en": "We had to alter the schedule to give everyone more time.",
+          "ar": "اضطررنا إلى تعديل الجدول لمنح الجميع مزيدًا من الوقت."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We may need to ___ the meeting time if the manager is late.",
+        "options": [
+          "acquire",
+          "alter",
+          "arise"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Alter means to change something, usually partly or slightly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-23",
+      "source_item_id": "anger",
+      "word": "anger",
+      "level": "B2",
+      "meaning_ar": "غضب",
+      "definition_en": "A strong feeling of being very upset or mad at someone or something.",
+      "ipa": "/ˈæŋɡɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "control your anger",
+        "express anger",
+        "in anger",
+        "cause anger"
+      ],
+      "examples": [
+        {
+          "ar": "حاول أن يسيطر على غضبه أثناء الجدال.",
+          "en": "He tried to control his anger during the argument."
+        },
+        {
+          "en": "He walked away to avoid saying something in anger.",
+          "ar": "ابتعد حتى لا يقول شيئًا بدافع الغضب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She took a deep breath and tried to control her ___.",
+        "options": [
+          "angle",
+          "anger",
+          "approval"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Anger is a strong feeling of being upset or mad."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-24",
+      "source_item_id": "angle",
+      "word": "angle",
+      "level": "B2",
+      "meaning_ar": "زاوية",
+      "definition_en": "The space between two lines that meet, or a way of looking at a situation.",
+      "ipa": "/ˈæŋɡəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "from a different angle",
+        "wide angle",
+        "camera angle",
+        "angle of view"
+      ],
+      "examples": [
+        {
+          "ar": "لننظر إلى هذه المشكلة من زاوية مختلفة.",
+          "en": "Let's look at this problem from a different angle."
+        },
+        {
+          "en": "The photographer changed the camera angle to improve the picture.",
+          "ar": "غيّر المصور زاوية الكاميرا لتحسين الصورة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Let's examine the issue from another ___.",
+        "options": [
+          "angle",
+          "annual",
+          "appeal"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Angle can mean the space between lines or a particular way of viewing something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-25",
+      "source_item_id": "anniversary",
+      "word": "anniversary",
+      "level": "B2",
+      "meaning_ar": "ذكرى سنوية",
+      "definition_en": "The date each year when you remember an important event from the past.",
+      "ipa": "/ˌænɪˈvɝsəri/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "wedding anniversary",
+        "golden anniversary",
+        "anniversary celebration",
+        "mark an anniversary"
+      ],
+      "examples": [
+        {
+          "ar": "يحتفل والداي بالذكرى السنوية العاشرة لزواجهما اليوم.",
+          "en": "My parents are celebrating their tenth wedding anniversary today."
+        },
+        {
+          "en": "They bought each other gifts for their wedding anniversary.",
+          "ar": "اشترى كل منهما هدية للآخر بمناسبة ذكرى زواجهما."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Their company will celebrate its twentieth ___ next month.",
+        "options": [
+          "annual",
+          "anniversary",
+          "approval"
+        ],
+        "correct_index": 1,
+        "explanation_en": "An anniversary is the yearly date of an important past event."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-26",
+      "source_item_id": "annual",
+      "word": "annual",
+      "level": "B2",
+      "meaning_ar": "سنوي",
+      "definition_en": "Happening once every year.",
+      "ipa": "/ˈænjuəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "annual report",
+        "annual meeting",
+        "annual fee",
+        "annual event"
+      ],
+      "examples": [
+        {
+          "ar": "تقوم عائلتنا برحلة سنوية إلى الشاطئ كل صيف.",
+          "en": "Our family takes an annual trip to the beach every summer."
+        },
+        {
+          "en": "The organization publishes an annual report every December.",
+          "ar": "تنشر المؤسسة تقريرًا سنويًا كل شهر ديسمبر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The school holds an ___ sports day at the end of each year.",
+        "options": [
+          "anxious",
+          "annual",
+          "apparent"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Annual means happening once every year."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-27",
+      "source_item_id": "anxious",
+      "word": "anxious",
+      "level": "B2",
+      "meaning_ar": "قلق",
+      "definition_en": "Feeling worried and nervous about something that might happen.",
+      "ipa": "/ˈæŋkʃəs/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "feel anxious",
+        "anxious about",
+        "anxious to know",
+        "anxious moment"
+      ],
+      "examples": [
+        {
+          "ar": "يشعر كثير من الطلاب بالقلق قبل الامتحان الكبير.",
+          "en": "Many students feel anxious before a big exam."
+        },
+        {
+          "en": "I was anxious about the interview, but it went well.",
+          "ar": "كنت قلقًا بشأن المقابلة، لكنها سارت على نحو جيد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She feels ___ about her exam results because they are not ready yet.",
+        "options": [
+          "anxious",
+          "artistic",
+          "appropriate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Anxious means worried or nervous about something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-28",
+      "source_item_id": "apparent",
+      "word": "apparent",
+      "level": "B2",
+      "meaning_ar": "واضح",
+      "definition_en": "Easy to see or understand; obvious.",
+      "ipa": "/əˈpærənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "become apparent",
+        "apparent reason",
+        "apparent difference",
+        "it is apparent that"
+      ],
+      "examples": [
+        {
+          "ar": "كان من الواضح أنها كانت متعبة جدًا بعد العمل.",
+          "en": "It was apparent that she was very tired after work."
+        },
+        {
+          "en": "It soon became apparent that we needed more help.",
+          "ar": "سرعان ما أصبح واضحًا أننا نحتاج إلى مزيد من المساعدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It was ___ from his expression that he disagreed.",
+        "options": [
+          "artificial",
+          "apparent",
+          "ashamed"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Apparent means clear or easy to notice or understand."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-29",
+      "source_item_id": "apparently",
+      "word": "apparently",
+      "level": "B2",
+      "meaning_ar": "على ما يبدو / ظاهريا / حسبما سمعت",
+      "definition_en": "According to what people say or what seems to be true, though you are not completely sure.",
+      "ipa": "/əˈpærəntli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "apparently true",
+        "apparently unaware",
+        "apparently simple",
+        "apparently healthy"
+      ],
+      "examples": [
+        {
+          "ar": "على ما يبدو، سيفتح المطعم الجديد يوم الاثنين القادم.",
+          "en": "Apparently, the new restaurant opens next Monday."
+        },
+        {
+          "en": "Apparently, the train is delayed because of bad weather.",
+          "ar": "على ما يبدو، تأخر القطار بسبب سوء الأحوال الجوية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "___, the shop has moved to a new location, although I have not checked.",
+        "options": [
+          "Apparently",
+          "Absolutely",
+          "Annually"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Apparently introduces information that seems true or has been reported, but is not fully confirmed."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-30",
+      "source_item_id": "appeal",
+      "word": "appeal",
+      "level": "B2",
+      "meaning_ar": "مناشدة",
+      "definition_en": "A serious request for help, or the quality of being attractive; to interest someone or ask for help.",
+      "ipa": "/əˈpiːl/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "appeal for help",
+        "strong appeal",
+        "wide appeal",
+        "appeal to someone"
+      ],
+      "examples": [
+        {
+          "ar": "تلك الوظيفة تروق لي حقًا لأنني أحب السفر.",
+          "en": "That job really appeals to me because I love traveling."
+        },
+        {
+          "en": "The charity made an appeal for donations after the storm.",
+          "ar": "أطلقت الجمعية الخيرية نداءً للتبرع بعد العاصفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The idea may ___ to people who enjoy working outdoors.",
+        "options": [
+          "alter",
+          "appeal",
+          "arise"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Appeal to someone means to attract or interest them; an appeal can also be a serious request."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-31",
+      "source_item_id": "approach",
+      "word": "approach",
+      "level": "B2",
+      "meaning_ar": "نهج",
+      "definition_en": "A way of doing something; to come near to someone or something, or to start dealing with a problem.",
+      "ipa": "/əˈproʊtʃ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "practical approach",
+        "different approach",
+        "approach a problem",
+        "direct approach"
+      ],
+      "examples": [
+        {
+          "ar": "يحتاج المعلمون إلى أسلوب واضح لمساعدة الطلاب الجدد.",
+          "en": "Teachers need a clear approach to help new students."
+        },
+        {
+          "en": "We need a more practical approach to solving this problem.",
+          "ar": "نحتاج إلى نهج أكثر عملية لحل هذه المشكلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The team decided to try a different ___ to customer service.",
+        "options": [
+          "approach",
+          "approval",
+          "aircraft"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An approach is a way of dealing with something; as a verb, approach can mean come nearer."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-32",
+      "source_item_id": "appropriate",
+      "word": "appropriate",
+      "level": "B2",
+      "meaning_ar": "مناسب",
+      "definition_en": "Right or suitable for a particular situation or person.",
+      "ipa": "/əˈproʊpriət/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "appropriate behavior",
+        "appropriate response",
+        "highly appropriate",
+        "appropriate for children"
+      ],
+      "examples": [
+        {
+          "ar": "الجينز غير مناسب لمقابلة عمل رسمية.",
+          "en": "Jeans are not appropriate for a formal job interview."
+        },
+        {
+          "en": "Please wear appropriate clothing for the weather.",
+          "ar": "يرجى ارتداء ملابس مناسبة لحالة الطقس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A quiet room is more ___ for an important online interview.",
+        "options": [
+          "artificial",
+          "appropriate",
+          "aggressive"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Appropriate means suitable or right for a particular situation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-33",
+      "source_item_id": "approval",
+      "word": "approval",
+      "level": "B2",
+      "meaning_ar": "موافقة",
+      "definition_en": "Official permission to do something, or the feeling that someone or something is good.",
+      "ipa": "/əˈpruːvəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "official approval",
+        "seek approval",
+        "give approval",
+        "approval process"
+      ],
+      "examples": [
+        {
+          "ar": "تحتاج إلى موافقة المدير قبل شراء معدات جديدة.",
+          "en": "You need the manager's approval before buying new equipment."
+        },
+        {
+          "en": "The project cannot begin without official approval.",
+          "ar": "لا يمكن أن يبدأ المشروع دون موافقة رسمية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We are waiting for the director's ___ before we order the equipment.",
+        "options": [
+          "approval",
+          "approach",
+          "anger"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Approval is permission or a positive opinion."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-34",
+      "source_item_id": "approve",
+      "word": "approve",
+      "level": "B2",
+      "meaning_ar": "يوافق على",
+      "definition_en": "To officially agree to a plan or request, or to think something is good.",
+      "ipa": "/əˈpruːv/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "approve a request",
+        "approve a plan",
+        "approve of something",
+        "formally approve"
+      ],
+      "examples": [
+        {
+          "ar": "وافقت اللجنة على خطتنا لفعالية الحي.",
+          "en": "The committee approved our plan for the community event."
+        },
+        {
+          "en": "The school principal approved the new timetable.",
+          "ar": "وافق مدير المدرسة على الجدول الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The committee must ___ the budget before the project starts.",
+        "options": [
+          "arise",
+          "approve",
+          "alter"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Approve means officially agree to something; approve of means think it is good."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-35",
+      "source_item_id": "arise",
+      "word": "arise",
+      "level": "B2",
+      "meaning_ar": "ينشأ",
+      "definition_en": "To happen or start to exist, especially a problem, question, or opportunity.",
+      "ipa": "/əˈraɪz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "problems arise",
+        "questions arise",
+        "opportunity arises",
+        "arise from"
+      ],
+      "examples": [
+        {
+          "ar": "قد تنشأ مشكلات جديدة إذا تجاهلنا التحذير.",
+          "en": "New problems may arise if we ignore the warning."
+        },
+        {
+          "en": "Unexpected difficulties may arise during the journey.",
+          "ar": "قد تنشأ صعوبات غير متوقعة أثناء الرحلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "If any questions ___, please contact the support team.",
+        "options": [
+          "arise",
+          "appeal",
+          "alter"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Arise means to happen or begin to exist; it is often used for problems or questions."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-36",
+      "source_item_id": "armed",
+      "word": "armed",
+      "level": "B2",
+      "meaning_ar": "مسلح",
+      "definition_en": "Carrying a weapon, such as a gun.",
+      "ipa": "/ɑːrmd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "armed guards",
+        "armed forces",
+        "armed police",
+        "heavily armed"
+      ],
+      "examples": [
+        {
+          "ar": "وقف حراس مسلحون عند مدخل البنك.",
+          "en": "Armed guards stood at the entrance of the bank."
+        },
+        {
+          "en": "Armed guards protected the entrance to the building.",
+          "ar": "حرس مسلحون قاموا بحماية مدخل المبنى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The museum is protected by ___ guards.",
+        "options": [
+          "annual",
+          "armed",
+          "artistic"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Armed means carrying a weapon; it commonly describes guards or forces."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-37",
+      "source_item_id": "arms",
+      "word": "arms",
+      "level": "B2",
+      "meaning_ar": "أسلحة",
+      "definition_en": "Weapons used in fighting or war, such as guns and missiles.",
+      "ipa": "/ɑːrmz/",
+      "part_of_speech": "Noun (Plural)",
+      "collocations": [
+        "nuclear arms",
+        "arms control",
+        "arms reduction",
+        "lay down arms"
+      ],
+      "examples": [
+        {
+          "ar": "اتفقت الدولتان على تقليص أسلحتهما النووية.",
+          "en": "The two countries agreed to reduce their nuclear arms."
+        },
+        {
+          "en": "The treaty aims to reduce the number of nuclear arms.",
+          "ar": "تهدف المعاهدة إلى خفض عدد الأسلحة النووية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The agreement focuses on international ___ control.",
+        "options": [
+          "arms",
+          "angles",
+          "aircraft"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Arms is a plural noun meaning weapons; it is common in formal and political contexts."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-38",
+      "source_item_id": "artificial",
+      "word": "artificial",
+      "level": "B2",
+      "meaning_ar": "صناعي",
+      "definition_en": "Made by people, not natural.",
+      "ipa": "/ˌɑːrtɪˈfɪʃəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "artificial intelligence",
+        "artificial light",
+        "artificial flavor",
+        "artificial materials"
+      ],
+      "examples": [
+        {
+          "ar": "هذا العصير لا يحتوي على ألوان أو نكهات صناعية.",
+          "en": "This juice has no artificial colors or flavors."
+        },
+        {
+          "en": "The laboratory uses artificial light to control the experiment.",
+          "ar": "يستخدم المختبر إضاءة صناعية للتحكم في التجربة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Some drinks contain ___ colors instead of natural ones.",
+        "options": [
+          "artistic",
+          "artificial",
+          "apparent"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Artificial means made by people rather than occurring naturally."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-39",
+      "source_item_id": "artistic",
+      "word": "artistic",
+      "level": "B2",
+      "meaning_ar": "فني",
+      "definition_en": "Related to art, or having skill in creating beautiful things.",
+      "ipa": "/ɑːrˈtɪstɪk/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "artistic talent",
+        "artistic style",
+        "artistic ability",
+        "artistic work"
+      ],
+      "examples": [
+        {
+          "ar": "أختي موهوبة فنيًا جدًا وتحب الرسم.",
+          "en": "My sister is very artistic and loves painting."
+        },
+        {
+          "en": "The city is known for its artistic community.",
+          "ar": "تشتهر المدينة بمجتمعها الفني."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Her ___ skills are clear in the detailed paintings she creates.",
+        "options": [
+          "artistic",
+          "anxious",
+          "annual"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Artistic relates to art or the ability to create art."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-40",
+      "source_item_id": "ashamed",
+      "word": "ashamed",
+      "level": "B2",
+      "meaning_ar": "خجلان",
+      "definition_en": "Feeling embarrassed or guilty because you did something wrong or silly.",
+      "ipa": "/əˈʃeɪmd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "feel ashamed",
+        "ashamed of",
+        "deeply ashamed",
+        "ashamed to admit"
+      ],
+      "examples": [
+        {
+          "ar": "شعر بالخجل من الكذب على أفضل أصدقائه.",
+          "en": "He felt ashamed of lying to his best friend."
+        },
+        {
+          "en": "He was ashamed of the way he had treated his friend.",
+          "ar": "شعر بالخجل من الطريقة التي عامل بها صديقه."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I felt ___ of my mistake, so I apologized immediately.",
+        "options": [
+          "apparent",
+          "ashamed",
+          "appropriate"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Ashamed means feeling embarrassed or guilty about something you did."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
