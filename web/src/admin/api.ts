@@ -166,6 +166,30 @@ const TAGS: Tag[] = [
   { id: 't-04', label: 'استماع', lessons: 3 },
 ];
 
+export type Section = { id: string; name: string; posts: number; state: 'open' | 'slow' | 'closed' };
+export type Banned = { id: string; name: string; until: string; reason: string };
+
+const SECTIONS: Section[] = [
+  { id: 'c-01', name: 'الأسئلة', posts: 128, state: 'open' },
+  { id: 'c-02', name: 'الترحيب', posts: 64, state: 'open' },
+  { id: 'c-03', name: 'النقاش الحر', posts: 210, state: 'slow' },
+  { id: 'c-04', name: 'أرشيف', posts: 90, state: 'closed' },
+];
+
+const BANNED: Banned[] = [{ id: 'b-01', name: 'كريم فؤاد', until: '2026-12-21', reason: 'روابط متكررة' }];
+
+export type Post = { id: string; author: string; body: string; section: string; at: string };
+
+const POSTS: Post[] = QUEUE.map((q, i) => ({
+  id: 'p-' + q.id,
+  author: q.author,
+  body: q.body,
+  section: SECTIONS[i % SECTIONS.length].name,
+  at: q.at,
+}));
+
+const BLOCKED_WORDS = ['كلمة محظورة ١', 'كلمة محظورة ٢', 'كلمة محظورة ٣'];
+
 /* Thirty days of sample movement, oldest first, so the range filter has something real to slice. */
 const SERIES: DayPoint[] = Array.from({ length: 30 }, (_, i) => {
   const day = 8 + i;
@@ -214,4 +238,8 @@ export const adminApi = {
   questions: () => later(QUESTIONS),
   media: () => later(MEDIA),
   tags: () => later(TAGS),
+  sections: () => later(SECTIONS),
+  banned: () => later(BANNED),
+  blockedWords: () => later(BLOCKED_WORDS),
+  posts: () => later(POSTS),
 };

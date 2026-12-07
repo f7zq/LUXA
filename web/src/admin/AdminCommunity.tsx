@@ -1,0 +1,236 @@
+import { useCallback, useEffect, useState } from 'react';
+import { AdminShell } from './AdminShell';
+import { useAdminCopy } from './copy';
+import { adminApi, type Banned, type Post, type QueueItem, type Section as ForumSection } from './api';
+
+/* الشاشة 4 — المجتمع والإشراف. طابور مراجعة واحد في المقدمة، وحوله المنشورات والأقسام والمحظورون والقواعد.
+   كل زر هنا يغيّر الشاشة فقط، والطابور يقول ذلك في سطر واحد. */
+
+type Tab = 'queue' | 'posts' | 'sections' | 'banned' | 'rules';
+const TABS: Tab[] = ['queue', 'posts', 'sections', 'banned', 'rules'];
+
+export function AdminCommunity() {
+  const c = useAdminCopy();
+  const d = c.community;
+  const [tab, setTab] = useState<Tab>('queue');
+  const [queue, setQueue] = useState<QueueItem[] | null>(null);
+  const [sections, setSections] = useState<ForumSection[]>([]);
+  const [banned, setBanned] = useState<Banned[]>([]);
+  const [words, setWords] = useState<string[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [done, setDone] = useState<string[]>([]);
+
+  const load = useCallback(() => {
+    setFailed(false);
+    setQueue(null);
+    Promise.all([adminApi.queue(), adminApi.sections(), adminApi.banned(), adminApi.blockedWords(), adminApi.posts()])
+      .then(([q, s, b, w, ps]) => {
+        setQueue(q);
+        setSections(s);
+        setBanned(b);
+        setWords(w);
+        setPosts(ps);
+      })
+      .catch(() => setFailed(true));
+  }, []);
+
+  useEffect(load, [load]);
+
+  const act = (id: string) => {
+    setQueue((q) => (q ? q.filter((x) => x.id !== id) : q));
+    setDone((x) => [...x, id]);
+  };
+
+  return (
+    <AdminShell section="community" title={d.title}>
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+
+        <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
+          {TABS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTab(t)}
+              aria-pressed={tab === t}
+              className={
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
+              }
+            >
+              {d.tabs[t]}
+            </button>
+          ))}
+        </div>
+
+        {failed ? (
+          <div className="card flex flex-col items-center gap-2 p-6">
+            <span className="text-[11.5px] text-ink2">{c.content.error}</span>
+            <button type="button" onClick={load} className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright">
+              {c.content.retry}
+            </button>
+          </div>
+        ) : queue === null ? (
+          <div className="card flex flex-col gap-2 p-3">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-12 animate-pulse rounded-[7px] bg-surface2" aria-hidden="true" />
+            ))}
+          </div>
+        ) : (
+          <>
+            {tab === 'queue' && (
+              <>
+                {queue.length === 0 ? (
+                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.queueEmpty}</p>
+                ) : (
+                  <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                    {queue.map((item) => (
+                      <li key={item.id} className="card flex flex-col gap-2 p-3">
+                        <div className="flex items-start gap-2">
+                          <div className="min-w-0 flex-1">
+                            <b className="block truncate text-[11.5px] font-bold text-ink">{item.author}</b>
+                            <span className="block text-[11px] leading-[1.85] text-ink2">{item.body}</span>
+                          </div>
+                          <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink3">
+                            {d.reports} {item.reports}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-full border border-[#c05a4a]/45 px-2 py-0.5 text-[9.5px] text-[#d98374]">
+                            {d.reason}: {item.reason}
+                          </span>
+                          <button type="button" onClick={() => act(item.id)} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">
+                            {d.keep}
+                          </button>
+                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-[#c05a4a]/45 px-2.5 text-[10.5px] font-semibold text-[#d98374]">
+                            {d.remove}
+                          </button>
+                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">
+                            {d.warn}
+                          </button>
+                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">
+                            {d.ban}
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {done.length > 0 ? (
+                  <p className="m-0 text-[10px] leading-[1.8] text-ink3">{done.length + ' · ' + d.queueNote}</p>
+                ) : (
+                  <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.queueNote}</p>
+                )}
+              </>
+            )}
+
+            {tab === 'posts' && (
+              <div className="card overflow-hidden p-0">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="border-b border-line text-[10px] text-ink3">
+                      <th className="p-2 text-start font-semibold">{d.postsCols.author}</th>
+                      <th className="p-2 text-start font-semibold">{d.postsCols.body}</th>
+                      <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.postsCols.section}</th>
+                      <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.postsCols.at}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {posts.map((row) => (
+                      <tr key={row.id} className="border-b border-line last:border-0">
+                        <td className="max-w-[140px] truncate p-2 text-[11.5px] text-ink2">{row.author}</td>
+                        <td className="p-2 text-[11px] leading-[1.8] text-ink2">{row.body}</td>
+                        <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{row.section}</td>
+                        <td dir="ltr" className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">{row.at}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {tab === 'sections' && (
+              <div className="card overflow-hidden p-0">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="border-b border-line text-[10px] text-ink3">
+                      <th className="p-2 text-start font-semibold">{d.sectionsCols.name}</th>
+                      <th className="p-2 text-start font-semibold">{d.sectionsCols.posts}</th>
+                      <th className="p-2 text-start font-semibold">{d.sectionsCols.state}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sections.map((row) => (
+                      <tr key={row.id} className="border-b border-line last:border-0">
+                        <td className="p-2 text-[11.5px] text-ink2">{row.name}</td>
+                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.posts}</td>
+                        <td className="p-2 text-[10.5px] text-ink3">{d.sectionState[row.state]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {tab === 'banned' && (
+              banned.length === 0 ? (
+                <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.bannedEmpty}</p>
+              ) : (
+                <div className="card overflow-hidden p-0">
+                  <table className="w-full border-collapse">
+                    <thead>
+                      <tr className="border-b border-line text-[10px] text-ink3">
+                        <th className="p-2 text-start font-semibold">{d.bannedCols.name}</th>
+                        <th className="p-2 text-start font-semibold">{d.bannedCols.until}</th>
+                        <th className="p-2 text-start font-semibold">{d.bannedCols.reason}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {banned.map((row) => (
+                        <tr key={row.id} className="border-b border-line last:border-0">
+                          <td className="p-2 text-[11.5px] text-ink2">{row.name}</td>
+                          <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">{row.until}</td>
+                          <td className="p-2 text-[10.5px] text-ink3">{row.reason}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )
+            )}
+
+            {tab === 'rules' && (
+              <div className="flex flex-col gap-2">
+                <section className="card flex flex-col gap-2 p-3.5">
+                  <b className="text-[11.5px] font-bold text-ink">{d.words}</b>
+                  <div className="flex flex-wrap gap-1.5">
+                    {words.map((w) => (
+                      <span key={w} className="rounded-full border border-line bg-surface2 px-2.5 py-1 text-[10.5px] text-ink2">
+                        {w}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="text-[10px] leading-[1.8] text-ink3">{d.wordsNote}</span>
+                </section>
+                <section className="card flex flex-col gap-1.5 p-3.5">
+                  <b className="text-[11.5px] font-bold text-ink">{d.limits}</b>
+                  <ul className="m-0 flex list-none flex-col p-0">
+                    {(['links', 'slow', 'approve'] as const).map((k) => (
+                      <li key={k} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+                        <span className="min-w-0 flex-1 truncate text-[11px] text-ink2">{d.limitsRows[k]}</span>
+                        <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-semibold text-goldBright">
+                          {d.on}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </AdminShell>
+  );
+}
