@@ -2252,7 +2252,7 @@ export const flashcards = {
   rows: [
     { id: 'f1', label: 'عمرها', value: '4 بطاقات' },
     { id: 'f2', label: 'غير متأكد', value: '1 بطاقة' },
-    { id: 'f3', label: 'فاضل', value: '15 بطاقة' },
+    { id: 'f3', label: 'متبقٍّ', value: '15 بطاقة' },
   ],
   unsure: 'غير متأكد',
   know: 'أعرفها',
@@ -2350,7 +2350,7 @@ export const questions = {
     },
     {
       id: 'q3',
-      text: 'أحسن طريقة ⟦احفظ|احفظي⟧ بيها الكلمات الجديدة؟',
+      text: 'ما أفضل طريقة لحفظ الكلمات الجديدة؟',
       solved: true,
       helpful: 3,
       answers: [
@@ -2362,7 +2362,7 @@ export const questions = {
         { id: 'a12', member: 'hoda_samir', name: 'هدى سمير', initials: 'هـ', text: 'علّمها لصاحبك، الشرح بيثبّت.' },
       ],
     },
-    { id: 'q4', text: 'إمتى أستخدم present perfect بدل past simple؟', solved: false, helpful: 3, answers: [] },
+    { id: 'q4', text: 'متى أستخدم present perfect بدل past simple؟', solved: false, helpful: 3, answers: [] },
   ],
 };
 
@@ -2451,7 +2451,7 @@ export const daily = {
   kickerAr: 'تقييم اليوم',
   subtitle: 'تحتاج إلى 80% على الأقل لاجتياز اليوم. إذا لم تنجح، يمكنك إعادة الاختبار.',
   passChip: '80% للاجتياز',
-  prompt: 'اكمل الجملة',
+  prompt: 'أكمل الجملة',
   listen: '⟦اسمع|اسمعي⟧ الجملة',
   next: 'التالي',
   pickFirst: '⟦اختر|اختاري⟧ إجابة أولًا',
