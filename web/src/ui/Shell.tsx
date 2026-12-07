@@ -407,14 +407,14 @@ export function Shell({
       <div
         className={
           'mx-auto w-full ' +
-          /* The two sidebars hug the screen edges with a 24px inset and keep a fixed 240/260px width; the middle stops
-             at 760px and the leftover space is split between the two gaps, so the feed never stretches and never
-             drifts to one side. */
+          /* The two sidebars hug the screen edges with a 24px inset and keep a fixed 240/260px width. The middle column
+             is a fixed 704px at every desktop width, so it never grows with the window: the extra space lands in the
+             two gaps beside it and the column stays where the reader last saw it. */
           (bare
             ? 'block'
             : panes
               ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full min-[1440px]:grid-cols-[260px_minmax(0,1fr)] '
-              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[240px_minmax(0,760px)_240px] lg:justify-between lg:w-full min-[1440px]:grid-cols-[260px_minmax(0,760px)_260px] ')
+              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[240px_704px_240px] lg:justify-between lg:w-full min-[1440px]:grid-cols-[260px_704px_260px] ')
         }
       >
         {bare ? null : <SideNav path={p} flush={panes} />}
