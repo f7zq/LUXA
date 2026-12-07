@@ -78,7 +78,8 @@ export const tr = {
     "notifications": "Bildirimler",
     "search": "Kişileri, oyunları veya konuları arayın...",
     "account": "Hesabınız",
-    "messages": "Mesajlar"
+    "messages": "Mesajlar",
+    "back": "Geri"
   },
   "side": {
     "learningKicker": "SONRAKİ ÖĞRENME ADIMINIZ",

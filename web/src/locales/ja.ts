@@ -78,7 +78,8 @@ export const ja = {
     "notifications": "通知",
     "account": "あなたのアカウント",
     "search": "人、ゲーム、トピックを検索...",
-    "messages": "メッセージ"
+    "messages": "メッセージ",
+    "back": "戻る"
   },
   "side": {
     "discoverRows": [

@@ -78,7 +78,8 @@ export const pl = {
     "notifications": "Powiadomienia",
     "account": "Twoje konto",
     "search": "Szukaj osób, gier lub tematów...",
-    "messages": "Wiadomości"
+    "messages": "Wiadomości",
+    "back": "Z powrotem"
   },
   "side": {
     "discoverRows": [

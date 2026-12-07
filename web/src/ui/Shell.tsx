@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
@@ -398,7 +398,13 @@ export function Shell({
   panes?: boolean;
 }) {
   const loc = useLocation();
+  const nav = useNavigate();
+  const { t } = useI18n();
   const p = path || loc.pathname;
+  /* every inner screen gets the same way out, at the head of the middle column: the browser's own history when
+     there is one, and the home screen when the reader landed on the address directly */
+  const goBack = () => (loc.key === 'default' ? nav('/') : nav(-1));
+  const showBack = !bare && !panes && p !== '/' && p !== '';
   const moreSlot = useMoreSlot(p);
   return (
     <MoreProvider>
@@ -419,6 +425,20 @@ export function Shell({
       >
         {bare ? null : <SideNav path={p} flush={panes} />}
         <main className={'px-page pb-[84px] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
+          {showBack ? (
+            <div className="pt-1 pb-2">
+              <button
+                type="button"
+                onClick={goBack}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 text-[11.5px] font-semibold text-goldBright"
+              >
+                <span className="back-chevron">
+                  <Icon name="chevron" size={12} />
+                </span>
+                {t.app.back}
+              </button>
+            </div>
+          ) : null}
           {children}
           {moreSlot ? createPortal(<MoreRows compact />, moreSlot) : null}
         </main>

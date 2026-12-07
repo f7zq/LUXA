@@ -4,7 +4,8 @@ export const de = {
     "notifications": "Benachrichtigungen",
     "account": "Ihr Konto",
     "search": "Suchen Sie nach Personen, Spielen oder Themen ...",
-    "messages": "Nachrichten"
+    "messages": "Nachrichten",
+    "back": "Zurück"
   },
   "nav": {
     "groups": [

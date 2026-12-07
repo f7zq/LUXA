@@ -4,7 +4,8 @@ export const uk = {
     "notifications": "Сповіщення",
     "search": "Шукайте людей, ігри чи теми...",
     "account": "Ваш рахунок",
-    "messages": "Повідомлення"
+    "messages": "Повідомлення",
+    "back": "Назад"
   },
   "nav": {
     "groups": [

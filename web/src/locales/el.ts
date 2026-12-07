@@ -4,7 +4,8 @@ export const el = {
     "notifications": "Ειδοποιήσεις",
     "account": "Ο λογαριασμός σας",
     "search": "Αναζήτηση ατόμων, παιχνιδιών ή θεμάτων...",
-    "messages": "Μηνύματα"
+    "messages": "Μηνύματα",
+    "back": "Πίσω"
   },
   "nav": {
     "groups": [

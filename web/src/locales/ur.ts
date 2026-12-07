@@ -78,7 +78,8 @@ export const ur = {
     "account": "آپ کا اکاؤنٹ",
     "notifications": "اطلاعات",
     "search": "لوگوں، گیمز یا موضوعات کو تلاش کریں...",
-    "messages": "پیغامات"
+    "messages": "پیغامات",
+    "back": "پیچھے"
   },
   "side": {
     "discoverRows": [

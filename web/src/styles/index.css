@@ -593,6 +593,11 @@
   .profile-cover { background-image: radial-gradient(120% 150% at 88% -20%, rgb(var(--luxa-gold) / 0.34) 0%, rgb(var(--luxa-gold) / 0.10) 34%, transparent 62%), linear-gradient(155deg, rgb(var(--luxa-story-0)) 0%, rgb(var(--luxa-story-1)) 46%, rgb(var(--luxa-story-2)) 100%); }
   .profile-cover-mark { color: rgb(var(--luxa-gold) / 0.18); }
 
+  /* the back chevron points the way the reader came: right in the Arabic page, left in the English one */
+  .back-chevron { display: inline-flex; }
+  .back-chevron svg { transform: none; }
+  [dir='ltr'] .back-chevron svg { transform: scaleX(-1); }
+
   /* small labelled chip */
   .word-chip { @apply inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 py-1.5 text-meta font-semibold text-goldBright; }
   .word-chip b { @apply font-en font-semibold; }

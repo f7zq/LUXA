@@ -78,7 +78,8 @@ export const he = {
     "notifications": "התראות",
     "search": "חפש אנשים, משחקים או נושאים...",
     "account": "החשבון שלך",
-    "messages": "הודעות"
+    "messages": "הודעות",
+    "back": "בְּחֲזָרָה"
   },
   "side": {
     "discoverRows": [

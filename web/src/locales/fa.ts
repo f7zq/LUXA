@@ -4,7 +4,8 @@ export const fa = {
     "account": "حساب شما",
     "notifications": "اطلاعیه ها",
     "search": "جستجوی افراد، بازی ها یا موضوعات...",
-    "messages": "پیام ها"
+    "messages": "پیام ها",
+    "back": "برگشت"
   },
   "nav": {
     "groups": [

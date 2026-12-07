@@ -4,7 +4,8 @@ export const ko = {
     "notifications": "알림",
     "account": "귀하의 계정",
     "search": "사람, 게임, 주제 검색...",
-    "messages": "메시지"
+    "messages": "메시지",
+    "back": "뒤쪽에"
   },
   "nav": {
     "groups": [

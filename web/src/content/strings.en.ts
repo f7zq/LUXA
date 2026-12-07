@@ -112,6 +112,7 @@ export const en: Dict = {
   "confirmPassword": "Confirm password",
   },
   app: {
+    back: 'Back',
     name: 'LUXA',
     search: 'Search people, games or topics...',
     account: 'Your account',

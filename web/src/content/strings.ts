@@ -3,6 +3,7 @@
    Screen files import from this file so copy can be revised in one place. */
 
 export const app = {
+  back: 'رجوع',
   name: 'LUXA',
   search: '⟦ابحث عن أشخاص أو ألعاب أو مواضيع...|ابحثي عن أشخاص أو ألعاب أو مواضيع...|البحث عن أشخاص أو ألعاب أو مواضيع...⟧',
   account: 'حسابك',

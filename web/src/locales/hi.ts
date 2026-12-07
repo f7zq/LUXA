@@ -78,7 +78,8 @@ export const hi = {
     "notifications": "सूचनाएं",
     "search": "लोग, गेम या विषय खोजें...",
     "account": "आपका खाता",
-    "messages": "संदेशों"
+    "messages": "संदेशों",
+    "back": "पीछे"
   },
   "side": {
     "discoverRows": [
