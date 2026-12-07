@@ -32,3 +32,5 @@
 
 ## Verification
 See [v0.8 verification report](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md). The 25-activity JSON bank passed structural validation. Editorial, CEFR, Arabic, audio, accessibility, and learner-pilot reviews remain pending.
+
+- Added content/skill_coverage_90_day_v0.8.json and LUXA-SKILL-COVERAGE-90D.md: a 90-day skills overlay aligned to the existing 6+1 map, with 12 catch-up days and a final integrated assessment.
