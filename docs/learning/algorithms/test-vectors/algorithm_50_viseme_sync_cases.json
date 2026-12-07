@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "algorithm": "50",
+  "status": "draft_test_vectors_not_executable",
+  "cases": [
+    {
+      "id": "V50-001",
+      "scenario": "valid_phoneme_timeline",
+      "input": {
+        "audio_version": "aud-v3",
+        "phoneme_version": "phon-v3",
+        "timestamps_valid": true,
+        "mapping_coverage": 1
+      },
+      "expected": {
+        "animation": "enabled",
+        "clock_source": "audio_playback_clock"
+      }
+    },
+    {
+      "id": "V50-002",
+      "scenario": "asset_version_mismatch",
+      "input": {
+        "audio_version": "aud-v3",
+        "phoneme_version": "phon-v2"
+      },
+      "expected": {
+        "animation": "disabled",
+        "fallback": "static_articulation_guidance",
+        "reason": "ASSET_VERSION_MISMATCH"
+      }
+    },
+    {
+      "id": "V50-003",
+      "scenario": "seek_pause_resume",
+      "input": {
+        "events": [
+          "play",
+          "seek:2.4",
+          "pause",
+          "resume"
+        ],
+        "timeline_valid": true
+      },
+      "expected": {
+        "viseme_after_each_event": "derived_from_current_audio_position",
+        "drift_accumulation": false
+      }
+    },
+    {
+      "id": "V50-004",
+      "scenario": "missing_timestamps",
+      "input": {
+        "timestamps_valid": false
+      },
+      "expected": {
+        "animation": "disabled",
+        "fallback": "static_articulation_guidance"
+      }
+    },
+    {
+      "id": "V50-005",
+      "scenario": "low_confidence_alignment",
+      "input": {
+        "alignment_confidence": "low"
+      },
+      "expected": {
+        "learner_specific_feedback": "withheld",
+        "fallback": "general_pronunciation_guidance"
+      }
+    },
+    {
+      "id": "V50-006",
+      "scenario": "reduced_motion",
+      "input": {
+        "reduced_motion": true
+      },
+      "expected": {
+        "continuous_animation": false,
+        "alternative": "static_or_stepwise_visual_guidance"
+      }
+    }
+  ]
+}
