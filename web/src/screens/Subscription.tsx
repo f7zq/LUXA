@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { isEgyptVisitor } from '../lib/egypt';
 import { useStore } from '../store';
+import { KIDS_TIER } from '../lib/kidsPlan';
 import { SettingsTabs } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 
@@ -32,8 +33,10 @@ export function Subscription() {
   const d = t.subscription;
   const go = useNavigate();
   const [egypt] = useState(isEgyptVisitor);
-  const [tier, setTier] = useState<(typeof TIERS)[number]>('tierAdult');
-  const [plan, setPlan] = useState('y1');
+  /* The age lock sends an under-18 account here with ?tier=teen, so the kids tier is already chosen. */
+  const [params] = useSearchParams();
+  const [tier, setTier] = useState<(typeof TIERS)[number]>(params.get('tier') === KIDS_TIER ? 'tierTeen' : 'tierAdult');
+  const [plan, setPlan] = useState(params.get('tier') === KIDS_TIER ? 'm1' : 'y1');
   const [proof, setProof] = useState('');
   const [ref, setRef] = useState('');
   const [toast, setToast] = useState('');

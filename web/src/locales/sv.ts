@@ -3282,5 +3282,22 @@ export const sv = {
     "intro": "Planerna du ser inuti kontot, visas här innan du registrerar dig. Betalning sker med Vodafone Cash-plånbok och aktivering granskas för hand.",
     "stepsTitle": "Hur prenumeration fungerar",
     "plansTitle": "Planer"
+  },
+  "kidsLock": {
+    "help": "Kontakta oss",
+    "per": "per månad",
+    "terms": "Villkor",
+    "title": "Detta konto är inte aktivt ännu",
+    "cta": "Prenumerera på barnplanen",
+    "signout": "Logga ut",
+    "planName": "Barn planerar",
+    "lead": "Födelsedatumet på det här kontot är under 18 år, så kontot förblir inaktivt tills barnplanen prenumereras och bekräftas. Resten av sidan är stängd tills dess.",
+    "review": "Begäran om barnplanen registreras och granskas. Kontot aktiveras när överföringen har bekräftats.",
+    "rows": [
+      "Varje lektion, biblioteket och spelen på sajten.",
+      "Kontot aktiveras när prenumerationen har bekräftats.",
+      "Prenumerationen tas med målsmans samtycke."
+    ],
+    "consent": "Vårdnadshavarens samtycke som registreras vid registreringen är det som räknas, och överföringen bekräftas för hand."
   }
 };

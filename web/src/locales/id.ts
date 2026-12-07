@@ -3282,5 +3282,22 @@ export const id = {
       "Transfer ditinjau secara manual dan paket diaktifkan setelah itu."
     ],
     "intro": "Paket yang Anda lihat di dalam akun, ditampilkan di sini sebelum mendaftar. Pembayaran dilakukan melalui dompet Vodafone Cash, dan aktivasi ditinjau secara manual."
+  },
+  "kidsLock": {
+    "terms": "Ketentuan",
+    "help": "Hubungi kami",
+    "per": "per bulan",
+    "signout": "Keluar",
+    "consent": "Persetujuan wali yang dicatat saat pendaftaran adalah yang terpenting, dan transfer dikonfirmasi dengan tangan.",
+    "rows": [
+      "Setiap pelajaran, perpustakaan dan permainan di situs.",
+      "Akun diaktifkan setelah langganan dikonfirmasi.",
+      "Langganan diambil dengan persetujuan wali."
+    ],
+    "lead": "Tanggal lahir di akun ini tertulis di bawah 18 tahun, sehingga akun tetap tidak aktif hingga paket anak berlangganan dan dikonfirmasi. Situs lainnya tetap ditutup sampai saat itu.",
+    "title": "Akun ini belum aktif",
+    "cta": "Berlangganan paket anak-anak",
+    "planName": "Rencana anak-anak",
+    "review": "Permintaan paket anak-anak dicatat dan sedang ditinjau. Akun diaktifkan setelah transfer dikonfirmasi."
   }
 };

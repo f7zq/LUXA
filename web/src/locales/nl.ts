@@ -3282,5 +3282,22 @@ export const nl = {
       "De overdracht wordt handmatig gecontroleerd en daarna wordt het plan geactiveerd."
     ],
     "stepsTitle": "Hoe een abonnement werkt"
+  },
+  "kidsLock": {
+    "per": "per maand",
+    "help": "Neem contact met ons op",
+    "terms": "Voorwaarden",
+    "signout": "Meld u af",
+    "rows": [
+      "Elke les, de bibliotheek en de spelletjes op de site.",
+      "Het account wordt geactiveerd zodra het abonnement is bevestigd.",
+      "Het abonnement wordt afgesloten met toestemming van een voogd."
+    ],
+    "consent": "De toestemming van de voogd die bij aanmelding is geregistreerd, is degene die telt en de overdracht wordt handmatig bevestigd.",
+    "review": "De aanvraag voor het kinderplan wordt geregistreerd en wordt beoordeeld. Het account wordt geactiveerd zodra de overdracht is bevestigd.",
+    "lead": "De geboortedatum op dit account vermeldt jonger dan 18 jaar, dus het account blijft inactief totdat het kinderabonnement is geabonneerd en bevestigd. De rest van het terrein blijft tot die tijd gesloten.",
+    "title": "Dit account is nog niet actief",
+    "cta": "Neem een ​​abonnement op het kinderabonnement",
+    "planName": "Kinderen plannen"
   }
 };

@@ -3282,5 +3282,22 @@ export const fr = {
     ],
     "intro": "Les plans que vous voyez dans le compte, affichés ici avant de vous inscrire. Le paiement s'effectue par portefeuille Vodafone Cash et l'activation est vérifiée manuellement.",
     "stepsTitle": "Comment fonctionne l'abonnement"
+  },
+  "kidsLock": {
+    "terms": "Termes",
+    "per": "par mois",
+    "help": "Contactez-nous",
+    "signout": "se déconnecter",
+    "title": "Ce compte n'est pas encore actif",
+    "cta": "Abonnez-vous au forfait enfants",
+    "planName": "Forfait enfants",
+    "consent": "Le consentement du tuteur enregistré lors de l'inscription est celui qui compte, et le transfert est confirmé manuellement.",
+    "review": "La demande de forfait enfants est enregistrée et en cours d’examen. Le compte s'active une fois le transfert confirmé.",
+    "rows": [
+      "Chaque cours, la bibliothèque et les jeux sur le site.",
+      "Le compte s'active une fois l'abonnement confirmé.",
+      "L'abonnement est pris avec l'accord d'un tuteur."
+    ],
+    "lead": "La date de naissance sur ce compte indique moins de 18 ans, le compte reste donc inactif jusqu'à ce que le forfait enfants soit souscrit et confirmé. Le reste du site reste fermé d'ici là."
   }
 };

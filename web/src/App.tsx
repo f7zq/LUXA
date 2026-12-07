@@ -95,6 +95,7 @@ const Rooms = screen(() => import('./screens/Rooms'), 'Rooms');
 const Room = screen(() => import('./screens/Room'), 'Room');
 const Sitemap = screen(() => import('./screens/Sitemap'), 'Sitemap');
 const Pricing = screen(() => import('./screens/Pricing'), 'Pricing');
+const KidsLock = screen(() => import('./screens/KidsLock'), 'KidsLock');
 const Privacy = screen(() => import('./screens/Legal'), 'Privacy');
 const Support = screen(() => import('./screens/Legal'), 'Support');
 const Terms = screen(() => import('./screens/Legal'), 'Terms');
@@ -140,6 +141,7 @@ const BUILT: Record<string, ComponentType> = {
   '/subscription': Subscription,
   '/subscription/done': SubscriptionDone,
   '/sitemap': Sitemap,
+  '/kids-lock': KidsLock,
   '/rooms': Rooms,
   '/orders': Orders,
   '/welcome': Welcome,

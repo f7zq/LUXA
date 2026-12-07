@@ -615,6 +615,23 @@ export const en: Dict = {
     voiceHeading: 'Send a voice room invite. The link opens the discussion room.',
   },
 
+  kidsLock: {
+    title: 'This account is not active yet',
+    lead: 'The birth date on this account says under 18, so the account stays inactive until the kids plan is subscribed and confirmed. The rest of the site stays closed until then.',
+    planName: 'Kids plan',
+    per: 'per month',
+    rows: [
+      'Every lesson, the library and the games on the site.',
+      'The account activates once the subscription is confirmed.',
+      'The subscription is taken with a guardian\'s consent.',
+    ],
+    cta: 'Subscribe to the kids plan',
+    review: 'The kids plan request is recorded and under review. The account activates once the transfer is confirmed.',
+    consent: 'The guardian consent recorded at sign-up is the one that counts, and the transfer is confirmed by hand.',
+    terms: 'Terms',
+    help: 'Contact us',
+    signout: 'Sign out',
+  },
   pricingPage: {
     title: 'Pricing',
     intro: 'The plans you see inside the account, shown here before signing up. Payment is by Vodafone Cash wallet, and activation is reviewed by hand.',

@@ -1,0 +1,79 @@
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Icon } from '../ui/icons';
+import { useI18n } from '../i18n';
+import { useStore } from '../store';
+import { KIDS_PLAN_MONTHLY } from '../lib/kidsPlan';
+
+/* The age lock. An account whose birth date says under 18 stays shut until the paid kids plan is on, so this
+   screen is the only thing that opens; every other address sends the reader back here. */
+export function KidsLock() {
+  const { t } = useI18n();
+  const d = t.kidsLock;
+  const { s } = useStore();
+  const go = useNavigate();
+  const waiting = s.orders.some((o) => o.status === 'review');
+
+  /* The lock sits on top of the page rather than replacing it, so the page behind stays visible through the
+     veil and the page underneath cannot be scrolled while it is up. */
+  useEffect(() => {
+    const before = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = before;
+    };
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-bg/45 backdrop-blur-[3px]">
+      <div className="mx-auto flex min-h-full w-full max-w-[560px] flex-col justify-center px-5 py-8">
+        <div className="flex flex-col gap-4 rounded-[18px] border border-line bg-surface/85 p-5 shadow-pop backdrop-blur-md lg:p-6">
+          <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/40 bg-gold/[0.08] text-goldBright">
+            <Icon name="key" size={20} />
+          </span>
+
+          <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
+          <p className="m-0 text-base2 leading-[1.95] text-ink2">{d.lead}</p>
+
+          <div className="rounded-[12px] border border-gold/50 bg-surface2 p-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <b className="text-[13px] font-bold text-ink">{d.planName}</b>
+              <span className="flex items-baseline gap-1">
+                <b className="font-en text-[24px] font-bold leading-none text-ink">{KIDS_PLAN_MONTHLY.toLocaleString('en-US')}</b>
+                <span className="text-[11px] text-ink3">{t.subscription.currency}</span>
+                <span className="text-[11px] text-ink3">· {d.per}</span>
+              </span>
+            </div>
+            <ul className="m-0 mt-3 list-none space-y-1.5 p-0">
+              {d.rows.map((row) => (
+                <li key={row} className="flex items-start gap-2 text-[12px] leading-[1.85] text-ink2">
+                  <span className="mt-[3px] text-goldBright">
+                    <Icon name="check" size={12} />
+                  </span>
+                  <span>{row}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {waiting ? (
+            <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3.5 py-3 text-[12px] leading-[1.85] text-ink2">
+              {d.review}
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={() => go('/subscription?tier=teen')}
+              className="flex h-12 items-center justify-center rounded-[10px] bg-goldgrad text-[13.5px] font-bold text-goldInk shadow-goldBtn"
+            >
+              {d.cta}
+            </button>
+          )}
+
+          <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{d.consent}</p>
+
+        </div>
+      </div>
+    </div>
+  );
+}

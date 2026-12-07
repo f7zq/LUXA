@@ -3282,5 +3282,22 @@ export const tr = {
     ],
     "intro": "Hesapta gördüğünüz planlar, kaydolmadan önce burada gösterilmektedir. Ödeme Vodafone Cash cüzdanı ile yapılır ve aktivasyon elle incelenir.",
     "stepsTitle": "Abone olma nasıl çalışır?"
+  },
+  "kidsLock": {
+    "help": "Bize Ulaşın",
+    "terms": "Şartlar",
+    "per": "aylık",
+    "signout": "oturumu Kapat",
+    "cta": "Çocuk planına abone olun",
+    "title": "Bu hesap henüz aktif değil",
+    "planName": "Çocuk planı",
+    "review": "Çocuk planı talebi kaydediliyor ve inceleniyor. Hesap, transfer onaylandıktan sonra etkinleştirilir.",
+    "consent": "Kayıt sırasında kaydedilen veli onayı önemlidir ve aktarım elle onaylanır.",
+    "rows": [
+      "Her ders, kütüphane ve sitedeki oyunlar.",
+      "Hesap, abonelik onaylandıktan sonra etkinleştirilir.",
+      "Abonelik vasinin izniyle alınır."
+    ],
+    "lead": "Bu hesaptaki doğum tarihi 18'in altında olduğu için çocuk planına abone olunup onaylanana kadar hesap pasif kalır. Sitenin geri kalanı o zamana kadar kapalı kalacak."
   }
 };

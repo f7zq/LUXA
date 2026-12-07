@@ -3282,5 +3282,22 @@ export const de = {
     ],
     "intro": "Die Pläne, die Sie im Konto sehen, werden hier vor der Anmeldung angezeigt. Die Zahlung erfolgt über das Vodafone Cash Wallet und die Aktivierung wird manuell überprüft.",
     "stepsTitle": "So funktioniert das Abonnieren"
+  },
+  "kidsLock": {
+    "per": "pro Monat",
+    "terms": "Bedingungen",
+    "help": "Kontaktieren Sie uns",
+    "signout": "Abmelden",
+    "planName": "Kinderplan",
+    "cta": "Abonnieren Sie den Kinderplan",
+    "title": "Dieses Konto ist noch nicht aktiv",
+    "rows": [
+      "Jede Lektion, die Bibliothek und die Spiele auf der Website.",
+      "Das Konto wird aktiviert, sobald das Abonnement bestätigt ist.",
+      "Das Abonnement erfolgt mit Zustimmung eines Erziehungsberechtigten."
+    ],
+    "consent": "Maßgeblich ist die bei der Anmeldung erfasste Einwilligung des Erziehungsberechtigten, die Übertragung wird handschriftlich bestätigt.",
+    "review": "Die Anfrage zum Kinderplan wird aufgezeichnet und überprüft. Das Konto wird aktiviert, sobald die Übertragung bestätigt wurde.",
+    "lead": "Das Geburtsdatum dieses Kontos lautet „unter 18“, daher bleibt das Konto inaktiv, bis der Kinderplan abonniert und bestätigt wird. Der Rest der Seite bleibt bis dahin geschlossen."
   }
 };

@@ -3282,5 +3282,22 @@ export const pl = {
       "Przelew jest sprawdzany ręcznie, po czym plan zostaje aktywowany."
     ],
     "stepsTitle": "Jak działa subskrypcja"
+  },
+  "kidsLock": {
+    "per": "na miesiąc",
+    "terms": "Warunki",
+    "help": "Skontaktuj się z nami",
+    "rows": [
+      "Każda lekcja, biblioteka i gry na stronie.",
+      "Konto aktywuje się po potwierdzeniu subskrypcji.",
+      "Zapis odbywa się za zgodą opiekuna."
+    ],
+    "review": "Żądanie planu dla dzieci jest rejestrowane i sprawdzane. Konto zostaje aktywowane po potwierdzeniu przelewu.",
+    "consent": "Liczy się zgoda opiekuna zarejestrowana przy rejestracji, a przelew zostaje potwierdzony ręcznie.",
+    "lead": "Data urodzenia na tym koncie wskazuje, że nie ukończyłeś 18 lat, więc konto pozostaje nieaktywne do czasu wykupienia i potwierdzenia planu dla dzieci. Pozostała część serwisu pozostaje do tego czasu zamknięta.",
+    "cta": "Zapisz się na plan dla dzieci",
+    "title": "To konto nie jest jeszcze aktywne",
+    "signout": "Wyloguj się",
+    "planName": "Dzieci planują"
   }
 };

@@ -3282,5 +3282,22 @@ export const it = {
       "Il trasferimento viene rivisto manualmente e successivamente il piano viene attivato."
     ],
     "intro": "I piani che vedi all'interno dell'account, mostrati qui prima di registrarti. Il pagamento avviene tramite il portafoglio Vodafone Cash e l'attivazione viene controllata manualmente."
+  },
+  "kidsLock": {
+    "terms": "Termini",
+    "help": "Contattaci",
+    "signout": "disconnessione",
+    "per": "al mese",
+    "planName": "Piano per bambini",
+    "cta": "Abbonati al piano bambini",
+    "title": "Questo account non è ancora attivo",
+    "rows": [
+      "Ogni lezione, la biblioteca e i giochi sul sito.",
+      "L'account si attiva una volta confermata l'iscrizione.",
+      "L'abbonamento viene effettuato con il consenso di un tutore."
+    ],
+    "review": "La richiesta del piano per bambini viene registrata ed è in fase di revisione. L'account si attiva una volta confermato il trasferimento.",
+    "consent": "Quello che conta è il consenso del tutore registrato al momento dell'iscrizione e il trasferimento viene confermato manualmente.",
+    "lead": "La data di nascita su questo account indica minore di 18 anni, quindi l'account rimane inattivo finché il piano per bambini non viene sottoscritto e confermato. Il resto del sito rimarrà chiuso fino ad allora."
   }
 };

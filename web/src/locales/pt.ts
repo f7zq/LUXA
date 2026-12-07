@@ -3282,5 +3282,22 @@ export const pt = {
       "A transferência é revisada manualmente e o plano é ativado depois disso."
     ],
     "intro": "Os planos que você vê dentro da conta, mostrados aqui antes de se inscrever. O pagamento é feito pela carteira Vodafone Cash e a ativação é analisada manualmente."
+  },
+  "kidsLock": {
+    "per": "por mês",
+    "terms": "Termos",
+    "help": "Contate-nos",
+    "signout": "sair",
+    "review": "A solicitação do plano infantil é registrada e está sob revisão. A conta é ativada assim que a transferência é confirmada.",
+    "rows": [
+      "Cada aula, a biblioteca e os jogos do site.",
+      "A conta é ativada assim que a assinatura é confirmada.",
+      "A assinatura é feita com o consentimento do responsável."
+    ],
+    "consent": "O consentimento do responsável registado no registo é o que conta, sendo a transferência confirmada manualmente.",
+    "planName": "Plano infantil",
+    "lead": "A data de nascimento desta conta é menor de 18 anos, portanto a conta permanece inativa até que o plano infantil seja assinado e confirmado. O resto do site permanece fechado até então.",
+    "cta": "Assine o plano infantil",
+    "title": "Esta conta ainda não está ativa"
   }
 };

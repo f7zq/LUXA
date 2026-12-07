@@ -3282,5 +3282,22 @@ export const es = {
       "La transferencia se revisa manualmente y luego se activa el plan."
     ],
     "intro": "Los planes que ves dentro de la cuenta, se muestran aquí antes de registrarte. El pago se realiza mediante monedero Vodafone Cash y la activación se revisa manualmente."
+  },
+  "kidsLock": {
+    "per": "por mes",
+    "help": "Contáctenos",
+    "terms": "Términos",
+    "signout": "desconectar",
+    "cta": "Suscríbete al plan niños",
+    "title": "Esta cuenta aún no está activa",
+    "planName": "plan para niños",
+    "lead": "La fecha de nacimiento en esta cuenta dice que es menor de 18 años, por lo que la cuenta permanece inactiva hasta que se suscriba y confirme el plan para niños. El resto del sitio permanecerá cerrado hasta entonces.",
+    "rows": [
+      "Cada lección, la biblioteca y los juegos en el sitio.",
+      "La cuenta se activa una vez confirmada la suscripción.",
+      "La suscripción se realiza con el consentimiento de un tutor."
+    ],
+    "review": "La solicitud del plan para niños queda registrada y bajo revisión. La cuenta se activa una vez confirmada la transferencia.",
+    "consent": "El consentimiento del tutor registrado al registrarse es el que cuenta y la transferencia se confirma manualmente."
   }
 };
