@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twenty-sixth controlled batch enriching the next 20 uncovered vocabulary sense IDs after cold in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "collapse",
+      "word": "collapse",
+      "level": "B2",
+      "source_definition": "To fall down suddenly, or to fail completely; a sudden failure or fall.",
+      "source_ar": "ينهار",
+      "collocations": [
+        {
+          "en": "collapse suddenly",
+          "ar": "ينهار فجأة"
+        },
+        {
+          "en": "economic collapse",
+          "ar": "انهيار اقتصادي"
+        }
+      ],
+      "additional_example": {
+        "en": "The old building was closed because part of its roof might collapse.",
+        "ar": "أُغلق المبنى القديم لأن جزءًا من سقفه قد ينهار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a building collapses, it…",
+        "answer": "falls down suddenly",
+        "options": [
+          "falls down suddenly",
+          "becomes more expensive",
+          "moves to another place",
+          "gets a new roof"
+        ],
+        "explanation_en": "Collapse means fall down suddenly; it can also describe a system or plan that fails completely."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "colleague",
+      "word": "colleague",
+      "level": "A2",
+      "source_definition": "A person you work with in the same company, office, or profession.",
+      "source_ar": "زميل عمل",
+      "collocations": [
+        {
+          "en": "work colleague",
+          "ar": "زميل في العمل"
+        },
+        {
+          "en": "former colleague",
+          "ar": "زميل عمل سابق"
+        }
+      ],
+      "additional_example": {
+        "en": "I asked a colleague to check the report before the meeting.",
+        "ar": "طلبت من زميل في العمل مراجعة التقرير قبل الاجتماع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is your colleague?",
+        "answer": "someone you work with",
+        "options": [
+          "someone you work with",
+          "someone who lives next door only",
+          "a person who sells you a ticket",
+          "a family member you visit"
+        ],
+        "explanation_en": "A colleague is a person you work with, often in the same organization or profession."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "collect",
+      "word": "collect",
+      "level": "A2",
+      "source_definition": "To bring things together as a hobby or for a purpose, or to pick something up from a place.",
+      "source_ar": "يجمع",
+      "collocations": [
+        {
+          "en": "collect stamps",
+          "ar": "يجمع الطوابع"
+        },
+        {
+          "en": "collect information",
+          "ar": "يجمع المعلومات"
+        }
+      ],
+      "additional_example": {
+        "en": "We need to collect the forms from the front desk.",
+        "ar": "نحتاج إلى جمع الاستمارات من مكتب الاستقبال."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “collect stamps” mean?",
+        "answer": "gather stamps as a hobby",
+        "options": [
+          "throw stamps away",
+          "gather stamps as a hobby",
+          "write letters on stamps",
+          "sell a post office"
+        ],
+        "explanation_en": "Collect means gather things together; it can also mean go somewhere to pick something up."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "collection",
+      "word": "collection",
+      "level": "B1",
+      "source_definition": "A group of similar objects kept together, or the act of gathering things.",
+      "source_ar": "مجموعة",
+      "collocations": [
+        {
+          "en": "art collection",
+          "ar": "مجموعة فنية"
+        },
+        {
+          "en": "stamp collection",
+          "ar": "مجموعة طوابع"
+        }
+      ],
+      "additional_example": {
+        "en": "The museum has a large collection of photographs from the 1920s.",
+        "ar": "يضم المتحف مجموعة كبيرة من الصور الفوتوغرافية من عشرينيات القرن الماضي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a stamp collection?",
+        "answer": "a group of stamps kept together",
+        "options": [
+          "a machine that prints stamps",
+          "a group of stamps kept together",
+          "a letter sent without a stamp",
+          "a shop that sells envelopes"
+        ],
+        "explanation_en": "A collection is a group of things gathered or kept together, often because they share a type or interest."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "college",
+      "word": "college",
+      "level": "A1",
+      "source_definition": "A school or institution where students study after high school, usually to earn an academic degree.",
+      "source_ar": "كلية",
+      "collocations": [
+        {
+          "en": "college student",
+          "ar": "طالب جامعي"
+        },
+        {
+          "en": "go to college",
+          "ar": "يلتحق بالكلية"
+        }
+      ],
+      "additional_example": {
+        "en": "My brother plans to go to college next year.",
+        "ar": "يخطط أخي للالتحاق بالكلية العام المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When do many students go to college?",
+        "answer": "after high school",
+        "options": [
+          "before they start school",
+          "after high school",
+          "only after retirement",
+          "before they are born"
+        ],
+        "explanation_en": "College is an educational institution people commonly attend after finishing high school."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "color",
+      "word": "color",
+      "level": "A1",
+      "source_definition": "The appearance of something such as red, blue, green, or yellow when light hits it.",
+      "source_ar": "لون",
+      "collocations": [
+        {
+          "en": "favorite color",
+          "ar": "اللون المفضل"
+        },
+        {
+          "en": "bright colors",
+          "ar": "ألوان زاهية"
+        }
+      ],
+      "additional_example": {
+        "en": "What color is your new backpack?",
+        "ar": "ما لون حقيبتك الجديدة؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which of these is a color?",
+        "answer": "purple",
+        "options": [
+          "Monday",
+          "purple",
+          "seven",
+          "quickly"
+        ],
+        "explanation_en": "Color describes how something looks, such as red, blue, green, or purple. American spelling is color; British spelling is colour."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "colored",
+      "word": "colored",
+      "level": "B1",
+      "source_definition": "Having a particular color, or having many colors rather than black and white.",
+      "source_ar": "ملون",
+      "collocations": [
+        {
+          "en": "colored paper",
+          "ar": "ورق ملون"
+        },
+        {
+          "en": "colored pencils",
+          "ar": "أقلام رصاص ملونة"
+        }
+      ],
+      "additional_example": {
+        "en": "The children used colored pencils to draw the garden.",
+        "ar": "استخدم الأطفال أقلام رصاص ملونة لرسم الحديقة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What are colored pencils?",
+        "answer": "pencils that make marks in different colors",
+        "options": [
+          "pencils that make marks in different colors",
+          "pencils that cannot write",
+          "pencils made only of paper",
+          "pencils used as rulers"
+        ],
+        "explanation_en": "Colored means having color; in American English, colored is the usual spelling."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "column",
+      "word": "column",
+      "level": "A2",
+      "source_definition": "A vertical line of numbers or text in a table, a regular newspaper article, or a tall round stone support.",
+      "source_ar": "عمود",
+      "collocations": [
+        {
+          "en": "left-hand column",
+          "ar": "العمود الأيسر"
+        },
+        {
+          "en": "newspaper column",
+          "ar": "عمود صحفي"
+        }
+      ],
+      "additional_example": {
+        "en": "Write each student's name in the first column of the table.",
+        "ar": "اكتب اسم كل طالب في العمود الأول من الجدول."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In a table, what is a column?",
+        "answer": "a vertical group of information",
+        "options": [
+          "a horizontal page border",
+          "a vertical group of information",
+          "the title above the table",
+          "a note at the bottom of a page"
+        ],
+        "explanation_en": "A column is a vertical arrangement of information; the word has other meanings in buildings and newspapers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "combination",
+      "word": "combination",
+      "level": "B2",
+      "source_definition": "Two or more things joined or mixed together, or a sequence of numbers, letters, or symbols used to open a lock.",
+      "source_ar": "مزيج",
+      "collocations": [
+        {
+          "en": "color combination",
+          "ar": "تناسق الألوان"
+        },
+        {
+          "en": "winning combination",
+          "ar": "تركيبة ناجحة"
+        }
+      ],
+      "additional_example": {
+        "en": "The recipe uses a combination of fresh herbs and spices.",
+        "ar": "تستخدم الوصفة مزيجًا من الأعشاب والتوابل الطازجة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A combination of ingredients is…",
+        "answer": "two or more ingredients used together",
+        "options": [
+          "one ingredient used twice",
+          "two or more ingredients used together",
+          "a list of kitchen rules",
+          "a meal with no ingredients"
+        ],
+        "explanation_en": "A combination is a set of things brought together or used together."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "combine",
+      "word": "combine",
+      "level": "B1",
+      "source_definition": "To join or mix two or more things together so they form one.",
+      "source_ar": "يمزج",
+      "collocations": [
+        {
+          "en": "combine ideas",
+          "ar": "يدمج الأفكار"
+        },
+        {
+          "en": "combine work and study",
+          "ar": "يجمع بين العمل والدراسة"
+        }
+      ],
+      "additional_example": {
+        "en": "You can combine these two files into one document.",
+        "ar": "يمكنك دمج هذين الملفين في مستند واحد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “combine two files” mean?",
+        "answer": "join them to make one file",
+        "options": [
+          "delete both files",
+          "join them to make one file",
+          "print each file twice",
+          "rename the computer"
+        ],
+        "explanation_en": "Combine means put things together so they form a single group, mixture, or result."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "come",
+      "word": "come",
+      "level": "A1",
+      "source_definition": "To move toward the speaker or listener, or to arrive at a place.",
+      "source_ar": "يأتي",
+      "collocations": [
+        {
+          "en": "come here",
+          "ar": "تعال إلى هنا"
+        },
+        {
+          "en": "come home",
+          "ar": "يعود إلى المنزل"
+        }
+      ],
+      "additional_example": {
+        "en": "Can you come to my house after work?",
+        "ar": "هل يمكنك المجيء إلى منزلي بعد العمل؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the past tense of “come”?",
+        "answer": "came",
+        "options": [
+          "comed",
+          "came",
+          "coming",
+          "comes"
+        ],
+        "explanation_en": "Come is an irregular verb: come, came, come."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "comedy",
+      "word": "comedy",
+      "level": "A2",
+      "source_definition": "A funny movie, play, or TV show, or entertainment that makes people laugh.",
+      "source_ar": "كوميديا",
+      "collocations": [
+        {
+          "en": "comedy show",
+          "ar": "عرض كوميدي"
+        },
+        {
+          "en": "romantic comedy",
+          "ar": "كوميديا رومانسية"
+        }
+      ],
+      "additional_example": {
+        "en": "We watched a comedy because we wanted to laugh.",
+        "ar": "شاهدنا فيلمًا كوميديًا لأننا أردنا الضحك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the main purpose of a comedy?",
+        "answer": "to make people laugh",
+        "options": [
+          "to teach people to drive",
+          "to make people laugh",
+          "to report the weather",
+          "to explain a math formula"
+        ],
+        "explanation_en": "Comedy is entertainment intended to amuse people and make them laugh."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "comfort",
+      "word": "comfort",
+      "level": "B2",
+      "source_definition": "A pleasant feeling of being relaxed and free from pain or worry; to make someone feel less sad or worried.",
+      "source_ar": "راحة",
+      "collocations": [
+        {
+          "en": "physical comfort",
+          "ar": "راحة جسدية"
+        },
+        {
+          "en": "take comfort in",
+          "ar": "يجد العزاء في"
+        }
+      ],
+      "additional_example": {
+        "en": "Her kind words gave him comfort during a difficult time.",
+        "ar": "منحته كلماتها الطيبة بعض الراحة خلال وقت صعب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a friend gives you comfort, they…",
+        "answer": "help you feel less upset or worried",
+        "options": [
+          "make your problem worse",
+          "help you feel less upset or worried",
+          "ask you to leave immediately",
+          "give you an unrelated task"
+        ],
+        "explanation_en": "Comfort can mean a state of ease or support that helps someone feel less pain, sadness, or worry."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "comfortable",
+      "word": "comfortable",
+      "level": "A2",
+      "source_definition": "Making you feel physically relaxed, or feeling relaxed and free from worry.",
+      "source_ar": "مريح",
+      "collocations": [
+        {
+          "en": "comfortable chair",
+          "ar": "كرسي مريح"
+        },
+        {
+          "en": "feel comfortable",
+          "ar": "يشعر بالراحة"
+        }
+      ],
+      "additional_example": {
+        "en": "These shoes are comfortable enough to wear all day.",
+        "ar": "هذه الأحذية مريحة بما يكفي لارتدائها طوال اليوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a chair is comfortable, it…",
+        "answer": "feels pleasant to sit in",
+        "options": [
+          "is difficult to sit in",
+          "feels pleasant to sit in",
+          "is always made of metal",
+          "has no place to sit"
+        ],
+        "explanation_en": "Comfortable describes something that makes you feel relaxed or physically at ease."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "command",
+      "word": "command",
+      "level": "B2",
+      "source_definition": "An official order to do something, or control over a group or skill; to give an order or be in charge of a group.",
+      "source_ar": "أمر",
+      "collocations": [
+        {
+          "en": "give a command",
+          "ar": "يصدر أمرًا"
+        },
+        {
+          "en": "in command of",
+          "ar": "يتولى قيادة"
+        }
+      ],
+      "additional_example": {
+        "en": "The officer gave a clear command to the team.",
+        "ar": "أصدر الضابط أمرًا واضحًا للفريق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a command?",
+        "answer": "an instruction that tells someone what to do",
+        "options": [
+          "a friendly suggestion with no request",
+          "an instruction that tells someone what to do",
+          "a description of someone's appearance",
+          "a question about the weather"
+        ],
+        "explanation_en": "Command can mean an authoritative order, leadership, or the ability to use a skill well."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "comment",
+      "word": "comment",
+      "level": "A2",
+      "source_definition": "A spoken or written opinion or remark about something; to give an opinion or remark about something.",
+      "source_ar": "تعليق",
+      "collocations": [
+        {
+          "en": "leave a comment",
+          "ar": "يترك تعليقًا"
+        },
+        {
+          "en": "make a comment",
+          "ar": "يدلي بتعليق"
+        }
+      ],
+      "additional_example": {
+        "en": "She left a helpful comment under the video.",
+        "ar": "تركت تعليقًا مفيدًا أسفل الفيديو."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a comment online?",
+        "answer": "a written response or opinion",
+        "options": [
+          "a written response or opinion",
+          "a computer password",
+          "a private bank account",
+          "a video editing tool"
+        ],
+        "explanation_en": "A comment is something someone says or writes to express a thought or opinion."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "commercial",
+      "word": "commercial",
+      "level": "B1",
+      "source_definition": "Related to buying and selling goods or making a profit; an advertisement on television, radio, or online video.",
+      "source_ar": "تجاري",
+      "collocations": [
+        {
+          "en": "commercial building",
+          "ar": "مبنى تجاري"
+        },
+        {
+          "en": "TV commercial",
+          "ar": "إعلان تلفزيوني"
+        }
+      ],
+      "additional_example": {
+        "en": "The company made a short commercial to introduce its new product.",
+        "ar": "أعدت الشركة إعلانًا قصيرًا للتعريف بمنتجها الجديد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a TV commercial?",
+        "answer": "an advertisement shown on television",
+        "options": [
+          "a live weather report",
+          "an advertisement shown on television",
+          "a private phone call",
+          "a school examination"
+        ],
+        "explanation_en": "Commercial can describe business activity or an advertisement designed to promote a product or service."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "commission",
+      "word": "commission",
+      "level": "B2",
+      "source_definition": "Extra money paid to someone based on how much they sell, or an official group studying a problem; to formally ask someone to create a work or report.",
+      "source_ar": "عمولة مالية",
+      "collocations": [
+        {
+          "en": "sales commission",
+          "ar": "عمولة مبيعات"
+        },
+        {
+          "en": "pay a commission",
+          "ar": "يدفع عمولة"
+        }
+      ],
+      "additional_example": {
+        "en": "The salesperson earns a commission for each successful sale.",
+        "ar": "يحصل مندوب المبيعات على عمولة مقابل كل عملية بيع ناجحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In sales, what is a commission?",
+        "answer": "money earned based on sales",
+        "options": [
+          "a fixed fine for arriving late",
+          "money earned based on sales",
+          "a free product sample",
+          "a document showing office hours"
+        ],
+        "explanation_en": "Commission often means payment calculated as a percentage or amount for each sale; it also has other formal meanings."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "commit",
+      "word": "commit",
+      "level": "B1",
+      "source_definition": "To do something wrong or illegal, or to promise to give your time or effort to something.",
+      "source_ar": "يرتكب",
+      "collocations": [
+        {
+          "en": "commit a crime",
+          "ar": "يرتكب جريمة"
+        },
+        {
+          "en": "commit to a plan",
+          "ar": "يلتزم بخطة"
+        }
+      ],
+      "additional_example": {
+        "en": "She decided to commit to learning English for thirty minutes every day.",
+        "ar": "قررت الالتزام بتعلم الإنجليزية لمدة ثلاثين دقيقة كل يوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “commit to a plan” mean?",
+        "answer": "promise to follow the plan",
+        "options": [
+          "forget the plan",
+          "promise to follow the plan",
+          "change the plan every minute",
+          "hide the plan from everyone"
+        ],
+        "explanation_en": "Commit can mean carry out an act, especially a crime, or dedicate yourself to a decision, task, or promise."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "commitment",
+      "word": "commitment",
+      "level": "B2",
+      "source_definition": "A firm promise to do something, or strong dedication to a job, goal, or person.",
+      "source_ar": "التزام",
+      "collocations": [
+        {
+          "en": "long-term commitment",
+          "ar": "التزام طويل الأمد"
+        },
+        {
+          "en": "show commitment",
+          "ar": "يُظهر التزامًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Learning a language requires patience and commitment.",
+        "ar": "يتطلب تعلم لغة الصبر والالتزام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A person who shows commitment to a goal…",
+        "answer": "continues to work toward it seriously",
+        "options": [
+          "gives up immediately",
+          "continues to work toward it seriously",
+          "avoids making any effort",
+          "changes goals every hour"
+        ],
+        "explanation_en": "Commitment is a serious promise or dedication to keep working toward something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
