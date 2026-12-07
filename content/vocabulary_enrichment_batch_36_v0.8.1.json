@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Batch 36: bilingual collocations, additional example, and retrieval question for the next 20 canonical vocabulary entries after Batch 35.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "definitely",
+      "word": "definitely",
+      "level": "A2",
+      "source_definition": "Without any doubt; certainly.",
+      "source_ar": "بالتأكيد / قطعا",
+      "collocations": [
+        {
+          "en": "definitely true",
+          "ar": "صحيح بالتأكيد"
+        },
+        {
+          "en": "definitely not",
+          "ar": "بالتأكيد لا"
+        }
+      ],
+      "additional_example": {
+        "en": "I will definitely call you when I arrive.",
+        "ar": "سأتصل بك بالتأكيد عندما أصل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Without any doubt; certainly.",
+        "answer": "دون أي شك؛ بالتأكيد",
+        "options": [
+          "دون أي شك؛ بالتأكيد",
+          "possibly",
+          "never",
+          "by accident"
+        ],
+        "explanation_en": "Without any doubt; certainly."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "definition",
+      "word": "definition",
+      "level": "B1",
+      "source_definition": "A statement that explains the exact meaning of a word or phrase.",
+      "source_ar": "تعريف",
+      "collocations": [
+        {
+          "en": "clear definition",
+          "ar": "تعريف واضح"
+        },
+        {
+          "en": "give a definition",
+          "ar": "يقدم تعريفًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The dictionary gives a simple definition of the word.",
+        "ar": "يقدم القاموس تعريفًا بسيطًا للكلمة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "An explanation of the exact meaning of a word or phrase.",
+        "answer": "شرح للمعنى الدقيق لكلمة أو عبارة",
+        "options": [
+          "شرح للمعنى الدقيق لكلمة أو عبارة",
+          "a list of prices",
+          "a personal opinion",
+          "a travel plan"
+        ],
+        "explanation_en": "A statement that explains the exact meaning of a word or phrase."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "degree",
+      "word": "degree",
+      "level": "A2",
+      "source_definition": "A unit for measuring temperature or angles, a qualification earned at a university, or the level or amount of something.",
+      "source_ar": "درجة",
+      "collocations": [
+        {
+          "en": "university degree",
+          "ar": "شهادة جامعية"
+        },
+        {
+          "en": "high degree",
+          "ar": "درجة عالية"
+        }
+      ],
+      "additional_example": {
+        "en": "She hopes to get a degree in computer science.",
+        "ar": "تأمل أن تحصل على شهادة في علوم الكمبيوتر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A qualification from a university, a measurement unit, or a level of something.",
+        "answer": "مؤهل جامعي أو وحدة قياس أو مستوى لشيء ما",
+        "options": [
+          "مؤهل جامعي أو وحدة قياس أو مستوى لشيء ما",
+          "a kind of vehicle",
+          "a cooking method",
+          "a type of weather"
+        ],
+        "explanation_en": "A unit for measuring temperature or angles, a qualification earned at a university, or the level or amount of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "delay",
+      "word": "delay",
+      "level": "B2",
+      "source_definition": "To make something happen later than planned, or to slow someone down; a period of waiting later than expected.",
+      "source_ar": "يؤخر",
+      "collocations": [
+        {
+          "en": "without delay",
+          "ar": "دون تأخير"
+        },
+        {
+          "en": "cause a delay",
+          "ar": "يسبب تأخيرًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Heavy rain may delay the train.",
+        "ar": "قد تؤخر الأمطار الغزيرة القطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To make something happen later than planned, or a period of waiting.",
+        "answer": "يجعل شيئًا يحدث لاحقًا من الموعد أو فترة انتظار",
+        "options": [
+          "يجعل شيئًا يحدث لاحقًا من الموعد أو فترة انتظار",
+          "make something happen later",
+          "finish something early",
+          "remove a problem"
+        ],
+        "explanation_en": "To make something happen later than planned, or to slow someone down; a period of waiting later than expected."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "deliberate",
+      "word": "deliberate",
+      "level": "B2",
+      "source_definition": "Done on purpose rather than by accident, or slow and careful.",
+      "source_ar": "متعمد",
+      "collocations": [
+        {
+          "en": "deliberate choice",
+          "ar": "اختيار متعمد"
+        },
+        {
+          "en": "deliberate action",
+          "ar": "تصرف متعمد"
+        }
+      ],
+      "additional_example": {
+        "en": "Leaving the door open was a deliberate choice.",
+        "ar": "كان ترك الباب مفتوحًا اختيارًا متعمدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Done on purpose, or done slowly and carefully.",
+        "answer": "يحدث عن قصد أو يتم ببطء وحذر",
+        "options": [
+          "يحدث عن قصد أو يتم ببطء وحذر",
+          "done on purpose",
+          "done without thinking",
+          "done by mistake"
+        ],
+        "explanation_en": "Done on purpose rather than by accident, or slow and careful."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "deliberately",
+      "word": "deliberately",
+      "level": "B2",
+      "source_definition": "On purpose; in a planned and intentional way, or slowly and carefully.",
+      "source_ar": "عمدا",
+      "collocations": [
+        {
+          "en": "deliberately ignore",
+          "ar": "يتجاهل عمدًا"
+        },
+        {
+          "en": "deliberately slowly",
+          "ar": "ببطء متعمد"
+        }
+      ],
+      "additional_example": {
+        "en": "He deliberately spoke slowly so everyone could understand.",
+        "ar": "تحدث ببطء عن قصد حتى يتمكن الجميع من الفهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In an intentional or carefully planned way.",
+        "answer": "بطريقة مقصودة أو مخططة بعناية",
+        "options": [
+          "بطريقة مقصودة أو مخططة بعناية",
+          "by accident",
+          "without a plan",
+          "very quickly"
+        ],
+        "explanation_en": "On purpose; in a planned and intentional way, or slowly and carefully."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "delicious",
+      "word": "delicious",
+      "level": "A1",
+      "source_definition": "Having a very pleasant taste or smell.",
+      "source_ar": "لذيذ جدا",
+      "collocations": [
+        {
+          "en": "delicious meal",
+          "ar": "وجبة لذيذة جدًا"
+        },
+        {
+          "en": "absolutely delicious",
+          "ar": "لذيذ للغاية"
+        }
+      ],
+      "additional_example": {
+        "en": "The soup smells delicious.",
+        "ar": "رائحة الحساء شهية جدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Having a very pleasant taste or smell.",
+        "answer": "له مذاق أو رائحة طيبة جدًا",
+        "options": [
+          "له مذاق أو رائحة طيبة جدًا",
+          "having a very pleasant taste",
+          "being difficult to carry",
+          "having no smell"
+        ],
+        "explanation_en": "Having a very pleasant taste or smell."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "deliver",
+      "word": "deliver",
+      "level": "B1",
+      "source_definition": "To take goods, letters, or food to a person's house or workplace, or to give a speech.",
+      "source_ar": "يوصل",
+      "collocations": [
+        {
+          "en": "deliver a package",
+          "ar": "يوصل طردًا"
+        },
+        {
+          "en": "deliver a speech",
+          "ar": "يلقي خطابًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The driver will deliver the package this afternoon.",
+        "ar": "سيوصل السائق الطرد بعد ظهر اليوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To take something to a person or place, or to give a speech.",
+        "answer": "ينقل شيئًا إلى شخص أو مكان أو يلقي خطابًا",
+        "options": [
+          "ينقل شيئًا إلى شخص أو مكان أو يلقي خطابًا",
+          "take something to a place or person",
+          "borrow something for a week",
+          "repair a broken object"
+        ],
+        "explanation_en": "To take goods, letters, or food to a person's house or workplace, or to give a speech."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "delivery",
+      "word": "delivery",
+      "level": "B2",
+      "source_definition": "The act of bringing goods, mail, or food to a place, or the birth of a baby.",
+      "source_ar": "توصيل",
+      "collocations": [
+        {
+          "en": "free delivery",
+          "ar": "توصيل مجاني"
+        },
+        {
+          "en": "delivery address",
+          "ar": "عنوان التوصيل"
+        }
+      ],
+      "additional_example": {
+        "en": "The store offers free delivery on large orders.",
+        "ar": "يقدم المتجر توصيلًا مجانيًا للطلبات الكبيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "The act of bringing goods or food to a place.",
+        "answer": "عملية إحضار السلع أو الطعام إلى مكان",
+        "options": [
+          "عملية إحضار السلع أو الطعام إلى مكان",
+          "the act of bringing something to a place",
+          "the act of choosing a subject",
+          "the cost of making a product"
+        ],
+        "explanation_en": "The act of bringing goods, mail, or food to a place, or the birth of a baby."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "demand",
+      "word": "demand",
+      "level": "B2",
+      "source_definition": "A strong request, or people's desire to buy a product; to ask for something firmly, or to need something.",
+      "source_ar": "طلب",
+      "collocations": [
+        {
+          "en": "high demand",
+          "ar": "طلب مرتفع"
+        },
+        {
+          "en": "meet demand",
+          "ar": "يلبي الطلب"
+        }
+      ],
+      "additional_example": {
+        "en": "There is strong demand for affordable computers.",
+        "ar": "هناك طلب قوي على أجهزة الكمبيوتر ذات الأسعار المناسبة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A strong request or the desire to buy something; to ask firmly or need.",
+        "answer": "طلب قوي أو رغبة في شراء شيء؛ يطلب بإصرار أو يحتاج",
+        "options": [
+          "طلب قوي أو رغبة في شراء شيء؛ يطلب بإصرار أو يحتاج",
+          "a strong request or desire",
+          "a quiet suggestion",
+          "a type of agreement"
+        ],
+        "explanation_en": "A strong request, or people's desire to buy a product; to ask for something firmly, or to need something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "demonstrate",
+      "word": "demonstrate",
+      "level": "B2",
+      "source_definition": "To show clearly how something works or prove it is true, or to take part in a public protest.",
+      "source_ar": "يوضح عمليا",
+      "collocations": [
+        {
+          "en": "demonstrate a skill",
+          "ar": "يعرض مهارة عمليًا"
+        },
+        {
+          "en": "clearly demonstrate",
+          "ar": "يوضح بجلاء"
+        }
+      ],
+      "additional_example": {
+        "en": "The teacher will demonstrate how to use the new tool.",
+        "ar": "سيوضح المعلم كيفية استخدام الأداة الجديدة عمليًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To show clearly how something works or prove a point.",
+        "answer": "يوضح كيفية عمل شيء أو يثبت نقطة",
+        "options": [
+          "يوضح كيفية عمل شيء أو يثبت نقطة",
+          "show clearly how something works",
+          "hide how something works",
+          "forget how to use something"
+        ],
+        "explanation_en": "To show clearly how something works or prove it is true, or to take part in a public protest."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dentist",
+      "word": "dentist",
+      "level": "A2",
+      "source_definition": "A doctor trained to examine and treat people's teeth and gums.",
+      "source_ar": "طبيب أسنان",
+      "collocations": [
+        {
+          "en": "visit the dentist",
+          "ar": "يزور طبيب الأسنان"
+        },
+        {
+          "en": "dentist's office",
+          "ar": "عيادة طبيب الأسنان"
+        }
+      ],
+      "additional_example": {
+        "en": "I have an appointment with the dentist tomorrow.",
+        "ar": "لدي موعد مع طبيب الأسنان غدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A doctor who examines and treats teeth and gums.",
+        "answer": "طبيب يفحص الأسنان واللثة ويعالجهما",
+        "options": [
+          "طبيب يفحص الأسنان واللثة ويعالجهما",
+          "a doctor for teeth and gums",
+          "a doctor for the eyes",
+          "a person who sells medicine"
+        ],
+        "explanation_en": "A doctor trained to examine and treat people's teeth and gums."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "deny",
+      "word": "deny",
+      "level": "B2",
+      "source_definition": "To say that something is not true, or to refuse to allow someone to have something.",
+      "source_ar": "ينكر",
+      "collocations": [
+        {
+          "en": "deny a claim",
+          "ar": "ينكر ادعاءً"
+        },
+        {
+          "en": "deny permission",
+          "ar": "يرفض الإذن"
+        }
+      ],
+      "additional_example": {
+        "en": "The company did not deny the report.",
+        "ar": "لم تنفِ الشركة التقرير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To say something is not true or refuse to allow it.",
+        "answer": "يقول إن شيئًا غير صحيح أو يرفض السماح به",
+        "options": [
+          "يقول إن شيئًا غير صحيح أو يرفض السماح به",
+          "say something is not true",
+          "agree with every idea",
+          "explain a difficult word"
+        ],
+        "explanation_en": "To say that something is not true, or to refuse to allow someone to have something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "department",
+      "word": "department",
+      "level": "A2",
+      "source_definition": "One part of a large organization such as a business, university, store, or government.",
+      "source_ar": "قسم",
+      "collocations": [
+        {
+          "en": "sales department",
+          "ar": "قسم المبيعات"
+        },
+        {
+          "en": "department manager",
+          "ar": "مدير القسم"
+        }
+      ],
+      "additional_example": {
+        "en": "Please ask the finance department for help.",
+        "ar": "يرجى طلب المساعدة من قسم المالية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "One part of a large organization, store, or institution.",
+        "answer": "جزء من مؤسسة أو متجر أو منظمة كبيرة",
+        "options": [
+          "جزء من مؤسسة أو متجر أو منظمة كبيرة",
+          "one section of an organization",
+          "a type of vehicle",
+          "a personal hobby"
+        ],
+        "explanation_en": "One part of a large organization such as a business, university, store, or government."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "departure",
+      "word": "departure",
+      "level": "B1",
+      "source_definition": "The act of leaving a place, especially to start a trip.",
+      "source_ar": "مغادرة",
+      "collocations": [
+        {
+          "en": "departure time",
+          "ar": "موعد المغادرة"
+        },
+        {
+          "en": "departure gate",
+          "ar": "بوابة المغادرة"
+        }
+      ],
+      "additional_example": {
+        "en": "Our departure was delayed because of the weather.",
+        "ar": "تأخرت مغادرتنا بسبب الطقس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "The act of leaving a place, especially to begin a journey.",
+        "answer": "فعل مغادرة مكان، خاصة لبدء رحلة",
+        "options": [
+          "فعل مغادرة مكان، خاصة لبدء رحلة",
+          "the act of leaving a place",
+          "the act of arriving",
+          "a place to sleep"
+        ],
+        "explanation_en": "The act of leaving a place, especially to start a trip."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "depend",
+      "word": "depend",
+      "level": "A2",
+      "source_definition": "To be decided or affected by something else, or to trust someone for help or support.",
+      "source_ar": "يعتمد على",
+      "collocations": [
+        {
+          "en": "depend on others",
+          "ar": "يعتمد على الآخرين"
+        },
+        {
+          "en": "it depends",
+          "ar": "الأمر يعتمد"
+        }
+      ],
+      "additional_example": {
+        "en": "The final price may depend on the delivery cost.",
+        "ar": "قد يعتمد السعر النهائي على تكلفة التوصيل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To be affected by something or rely on someone for support.",
+        "answer": "يتأثر بشيء أو يعتمد على شخص للحصول على الدعم",
+        "options": [
+          "يتأثر بشيء أو يعتمد على شخص للحصول على الدعم",
+          "be affected by or rely on",
+          "be completely unrelated to",
+          "finish without help"
+        ],
+        "explanation_en": "To be decided or affected by something else, or to trust someone for help or support."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "depressed",
+      "word": "depressed",
+      "level": "B2",
+      "source_definition": "Feeling very sad, hopeless, and low in energy for a period of time.",
+      "source_ar": "مكتئب",
+      "collocations": [
+        {
+          "en": "feel depressed",
+          "ar": "يشعر بالاكتئاب"
+        },
+        {
+          "en": "deeply depressed",
+          "ar": "مكتئب بشدة"
+        }
+      ],
+      "additional_example": {
+        "en": "He felt depressed after losing his job and needed support.",
+        "ar": "شعر بالاكتئاب بعد فقدان وظيفته واحتاج إلى الدعم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Feeling very sad and without hope for a period of time.",
+        "answer": "يشعر بحزن شديد وفقدان الأمل لفترة من الوقت",
+        "options": [
+          "يشعر بحزن شديد وفقدان الأمل لفترة من الوقت",
+          "feeling very sad and hopeless",
+          "feeling very hungry",
+          "feeling excited"
+        ],
+        "explanation_en": "Feeling very sad, hopeless, and low in energy for a period of time."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "depressing",
+      "word": "depressing",
+      "level": "B2",
+      "source_definition": "Making you feel very sad and without hope.",
+      "source_ar": "كئيب",
+      "collocations": [
+        {
+          "en": "depressing news",
+          "ar": "أخبار محبطة"
+        },
+        {
+          "en": "a depressing situation",
+          "ar": "موقف كئيب"
+        }
+      ],
+      "additional_example": {
+        "en": "The empty streets made the town look depressing.",
+        "ar": "جعلت الشوارع الخالية البلدة تبدو كئيبة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Making someone feel very sad or without hope.",
+        "answer": "يجعل الشخص يشعر بحزن شديد أو فقدان الأمل",
+        "options": [
+          "يجعل الشخص يشعر بحزن شديد أو فقدان الأمل",
+          "making someone feel sad",
+          "making someone feel energetic",
+          "being very expensive"
+        ],
+        "explanation_en": "Making you feel very sad and without hope."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "depth",
+      "word": "depth",
+      "level": "B2",
+      "source_definition": "The distance from the top or surface down to the bottom, or seriousness and detail.",
+      "source_ar": "عمق",
+      "collocations": [
+        {
+          "en": "depth of the pool",
+          "ar": "عمق حمام السباحة"
+        },
+        {
+          "en": "in depth",
+          "ar": "بالتفصيل"
+        }
+      ],
+      "additional_example": {
+        "en": "The guide explained the depth of the river.",
+        "ar": "شرح المرشد عمق النهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "The distance from a surface to the bottom, or the level of detail.",
+        "answer": "المسافة من السطح إلى القاع أو مستوى التفصيل",
+        "options": [
+          "المسافة من السطح إلى القاع أو مستوى التفصيل",
+          "distance from the top to the bottom",
+          "distance from one town to another",
+          "the height of a building"
+        ],
+        "explanation_en": "The distance from the top or surface down to the bottom, or seriousness and detail."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "describe",
+      "word": "describe",
+      "level": "A1",
+      "source_definition": "To say or write what someone or something looks like or is like.",
+      "source_ar": "يصف",
+      "collocations": [
+        {
+          "en": "describe a person",
+          "ar": "يصف شخصًا"
+        },
+        {
+          "en": "describe in detail",
+          "ar": "يصف بالتفصيل"
+        }
+      ],
+      "additional_example": {
+        "en": "Can you describe the house you saw yesterday?",
+        "ar": "هل يمكنك وصف المنزل الذي رأيته أمس؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To say or write what someone or something is like.",
+        "answer": "يقول أو يكتب كيف يبدو شخص أو شيء",
+        "options": [
+          "يقول أو يكتب كيف يبدو شخص أو شيء",
+          "say or write what something is like",
+          "make something disappear",
+          "choose a new name"
+        ],
+        "explanation_en": "To say or write what someone or something looks like or is like."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
