@@ -12,7 +12,7 @@ test("reordered words are not silently accepted",()=>{const r=evaluate("I really
 test("curly and straight apostrophes normalize",()=>{const r=evaluate("I don’t know.","I don't know.");assert.equal(r.scores.lexical_accuracy_percent,100);assert.equal(r.scores.punctuation_accuracy_percent,100);});
 test("Unicode composed and decomposed forms normalize",()=>{const r=evaluate("café is open.","cafe\u0301 is open.");assert.equal(r.scores.lexical_accuracy_percent,100);});
 test("word tasks focus on lexical accuracy",()=>{const r=evaluateDictationAttempt({target_text:"Beautiful",transcript:"beautiful!",task_type:"word"});assert.equal(r.scores.overall_percent,100);});
-test("punctuation is neutral if reference has no punctuation",()=>{const r=evaluate("open the door","open the door!");assert.equal(r.scores.punctuation_accuracy_percent,0);assert.equal(r.scores.lexical_accuracy_percent,100);});
+test("extra punctuation is detected when the reference has none",()=>{const r=evaluate("open the door","open the door!");assert.equal(r.scores.punctuation_accuracy_percent,0);assert.equal(r.scores.lexical_accuracy_percent,100);});
 test("empty or punctuation-only transcript is rejected",()=>{assert.throws(()=>evaluate("Hello there.","   "),/transcript must be a non-empty string/);assert.throws(()=>evaluate("Hello there.","!!!"),/must contain at least one word/);});
 test("empty target and invalid task type are rejected",()=>{assert.throws(()=>evaluate("","hello"),/target_text must be a non-empty string/);assert.throws(()=>evaluate("hello","hello",{task_type:"audio"}),/task_type must be word, sentence, or paragraph/);});
 test("input length is bounded",()=>{assert.throws(()=>evaluate("hello","a".repeat(12001)),/maximum supported length/);});
