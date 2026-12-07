@@ -9,11 +9,12 @@
 
 | Workstream | Branch | Verified head | Scope |
 |---|---|---|---|
-| Educational algorithms and architecture | `work/luxa-educational-engine-v08` | `9a827b9032a4f70b1428a69297224d41cc37b751` | Algorithm specifications 24–50, catalogue audit and test vectors |
+| Educational algorithms and architecture | `work/luxa-educational-engine-v08` | `9a827b9032a4f70b1428a69297224d41cc37b751` (baseline before this register) | Algorithm specifications 24–50, catalogue audit and test vectors |
 | Vocabulary enrichment drafts | `work/luxa-social-experience` | `1d01717f1fe79e0f66af0b6d0e9eb6276873737d` | Two standalone B2 vocabulary enrichment batches |
 | 90-day learning/content plan | `work/luxa-social-experience` (source branch named in the plan) | Must be rechecked before editing | Curriculum, daily packs, stories, review policy and content contracts |
 | Website/backend | Separate supplied site/backend workstream | Not part of this register | Do not modify from the educational-content preparation branch |
 
+**Register commit:** `4122d8af0b3875b0493993a39870ca3c830b27ba` (this file).  
 **Do not assume these branches are synchronized. Do not merge or cherry-pick between them without a separate review.**
 
 ## 2. Verified vocabulary-enrichment status
