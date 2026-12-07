@@ -47,8 +47,8 @@ function stageAvailability(stage,record,pairs,assets){
   return {...gates[stage],status:gates[stage].ready?"ready":"blocked_missing_evidence"};
 }
 function levelFor(record){
-  if(record.kind==="consonant")return "A1";
-  if(["ɪ","ɛ","æ","ɑ","ʊ","ʌ","ə"].includes(record.ipa))return "A1";
+  if(record.kind==="consonant")return ["p","b","t","d","k","g","m","n"].includes(record.ipa)?"Foundation":"A1";
+  if(["i","ɪ","ɛ","æ","ɑ","ʊ","ʌ","ə"].includes(record.ipa))return "A1";
   return "A2";
 }
 /** Build a transparent session plan; missing media stays blocked rather than receiving fake playable controls. */
