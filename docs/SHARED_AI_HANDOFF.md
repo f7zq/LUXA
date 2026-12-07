@@ -1286,3 +1286,16 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Important limitation: specifications and vectors are reference artifacts only; no executable engine or runtime tests were created. Existing `adaptive_mentor_rules.json`, `learning_review_policy.json`, and `learning_assessment_blueprint.json` remain unchanged and proposed/not connected.
 - No frontend, backend, SQL, migrations, RLS, APIs, database, learner progress, or deployment settings were changed.
 - Next safe phase: define the assessment item-selection/scoring reference engine, then reconcile all algorithm contracts before any runtime integration.
+
+
+## 2026-12-07 — Assessment and Learning Path engines
+
+- Added `docs/learning/LUXA-ASSESSMENT-ENGINE-SPEC.md`, `content/assessment_selection_policy.json`, and `content/assessment_engine_test_vectors.json` (20 unique cases), plus `docs/learning/LUXA-ASSESSMENT-ENGINE-REPORT.md`.
+- Assessment contract defines approved-item hard filters, deterministic coverage-first selection, seeded tie-breaks, exposure/retest controls, objective scoring, production uncertainty/human review, core-skill gates, and idempotent submission. Existing assessment blueprint remains unchanged and provisional.
+- Added `docs/learning/LUXA-LEARNING-PATH-ENGINE-SPEC.md`, `content/learning_path_engine_policy.json`, `content/learning_path_structural_audit.json`, and `content/learning_path_engine_test_vectors.json` (20 unique cases), plus `docs/learning/LUXA-LEARNING-PATH-ENGINE-REPORT.md`.
+- Read-only audit of `learn_path.json`: 3,111 rows, 3,111 unique activity IDs, all prerequisite references resolve, no dependency cycles, no same-unit prerequisite order violations. Four cross-stage dependencies were identified; `path_order` is unit-local and must not be compared globally.
+- Read-only audit of 90-day packs: 56/90 days exceed the legacy 20-direct-activity-ID limit; maximum child count is 62. No child items were truncated or changed. Import remains blocked until a composite-aware consumer exists.
+- Both JSON vector files parsed; each contains 20 unique test cases. Index updated.
+- Important limitation: all engines and vectors are reference artifacts only; no executable runtime code or runtime tests were created. The path and daily-pack source files remain unchanged.
+- No frontend, backend, SQL, migrations, RLS, APIs, database, learner progress, or deployment settings were changed.
+- Next safe phase: Content Validation and Integrity Engine, followed by a cross-engine consistency review before any runtime integration.
