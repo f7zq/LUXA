@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-10",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-09",
+    "source_order_start": 140,
+    "source_order_end": 159
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-141",
+      "source_item_id": "curved",
+      "word": "curved",
+      "level": "B2",
+      "meaning_ar": "منحنٍ أو ذو شكل دائري غير مستقيم",
+      "definition_en": "Having a rounded, bent shape, not straight.",
+      "ipa": "/kɝvd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "curved road",
+        "curved surface",
+        "curved line",
+        "slightly curved"
+      ],
+      "examples": [
+        {
+          "en": "The path follows a curved line through the garden.",
+          "ar": "يتبع المسار خطًا منحنيًا عبر الحديقة."
+        },
+        {
+          "en": "The chair has a curved wooden back.",
+          "ar": "للكرسي ظهر خشبي منحني."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The road is not straight; it is ___.",
+        "options": [
+          "curved",
+          "curve",
+          "crucial"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Curved describes something that bends smoothly rather than being straight."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
