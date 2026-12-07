@@ -248,6 +248,8 @@ function StressStoryViewer({
   const [i, setI] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
+  /* The story fills the screen and holds the keyboard; the focus starts on it so its own keys still work. */
+  const trap = useFocusTrap(true, onClose, 'container');
   const current = rings[ring];
   const total = Math.max(1, current?.pieces.length ?? 1);
 
@@ -288,7 +290,7 @@ function StressStoryViewer({
   const piece = current.pieces[i];
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={current.author.name}>
+    <div ref={trap} className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={current.author.name}>
       <div className="relative mx-auto flex w-full max-w-[430px] flex-1 flex-col gap-2.5 px-3.5 pb-4 pt-3.5">
         <div className="flex gap-1">
           {Array.from({ length: total }).map((_, k) => (
