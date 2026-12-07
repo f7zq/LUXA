@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Thirteenth controlled batch enriching the next 20 uncovered vocabulary sense IDs after beach in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "bean",
+      "word": "bean",
+      "level": "A2",
+      "source_definition": "A seed or pod from certain plants that people eat as food, or the seed used to make coffee.",
+      "source_ar": "فاصولياء؛ حبة",
+      "collocations": [
+        {
+          "en": "green beans",
+          "ar": "فاصولياء خضراء"
+        },
+        {
+          "en": "coffee bean",
+          "ar": "حبة قهوة"
+        }
+      ],
+      "additional_example": {
+        "en": "Add a few beans to the soup for extra protein.",
+        "ar": "أضف بعض حبات الفاصولياء إلى الحساء لزيادة البروتين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which food is a bean?",
+        "answer": "A small seed or pod that can be eaten.",
+        "options": [
+          "A small seed or pod that can be eaten.",
+          "A piece of fresh fish.",
+          "A type of bread.",
+          "A sweet fruit juice."
+        ],
+        "explanation_en": "“Bean” commonly refers to an edible seed or pod; coffee beans are used to make coffee."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bear-animal",
+      "word": "bear",
+      "level": "A2",
+      "source_definition": "A large, heavy wild animal with thick fur and sharp claws.",
+      "source_ar": "دب",
+      "collocations": [
+        {
+          "en": "brown bear",
+          "ar": "دب بني"
+        },
+        {
+          "en": "polar bear",
+          "ar": "دب قطبي"
+        }
+      ],
+      "additional_example": {
+        "en": "We saw a bear in the wildlife documentary.",
+        "ar": "رأينا دبًا في الفيلم الوثائقي عن الحياة البرية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which animal is a large wild mammal with thick fur and claws?",
+        "answer": "A bear.",
+        "options": [
+          "A bear.",
+          "A butterfly.",
+          "A goldfish.",
+          "A sparrow."
+        ],
+        "explanation_en": "A bear is a large wild mammal; different species live in different habitats."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bear-deal-with",
+      "word": "bear",
+      "level": "B2",
+      "source_definition": "To accept, tolerate, or deal with something unpleasant or painful.",
+      "source_ar": "يتحمل؛ يطيق",
+      "collocations": [
+        {
+          "en": "bear the pain",
+          "ar": "يتحمل الألم"
+        },
+        {
+          "en": "cannot bear",
+          "ar": "لا يستطيع تحمل"
+        }
+      ],
+      "additional_example": {
+        "en": "I can't bear the noise when I'm trying to concentrate.",
+        "ar": "لا أستطيع تحمل الضوضاء عندما أحاول التركيز."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you cannot bear something, how do you feel about it?",
+        "answer": "You find it very difficult to tolerate.",
+        "options": [
+          "You find it very difficult to tolerate.",
+          "You enjoy it very much.",
+          "You have never noticed it.",
+          "You want to make it louder."
+        ],
+        "explanation_en": "As a verb, “bear” can mean tolerate or endure something difficult or unpleasant."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beat",
+      "word": "beat",
+      "level": "A2",
+      "source_definition": "To defeat someone in a game, to hit repeatedly, or to mix fast; a regular sound or rhythm in music or the heart.",
+      "source_ar": "يهزم؛ يضرب؛ إيقاع",
+      "collocations": [
+        {
+          "en": "beat a team",
+          "ar": "يهزم فريقًا"
+        },
+        {
+          "en": "heart beat",
+          "ar": "نبض القلب"
+        }
+      ],
+      "additional_example": {
+        "en": "Our school team hopes to beat its biggest rival.",
+        "ar": "يأمل فريق مدرستنا في هزيمة أكبر منافسيه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If one team beats another in a match, what happens?",
+        "answer": "It wins against the other team.",
+        "options": [
+          "It wins against the other team.",
+          "It leaves before the match starts.",
+          "It changes the rules.",
+          "It loses every point."
+        ],
+        "explanation_en": "“Beat” has several meanings, including defeat in a game, hit repeatedly, and a regular rhythm."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beautiful",
+      "word": "beautiful",
+      "level": "A1",
+      "source_definition": "Very pleasant to look at, listen to, or experience.",
+      "source_ar": "جميل؛ رائع",
+      "collocations": [
+        {
+          "en": "beautiful view",
+          "ar": "منظر جميل"
+        },
+        {
+          "en": "beautiful voice",
+          "ar": "صوت جميل"
+        }
+      ],
+      "additional_example": {
+        "en": "The mountains look beautiful in the morning light.",
+        "ar": "تبدو الجبال جميلة في ضوء الصباح."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a place is beautiful, how might people describe it?",
+        "answer": "Very pleasant to look at or experience.",
+        "options": [
+          "Very pleasant to look at or experience.",
+          "Very difficult to find.",
+          "Extremely noisy.",
+          "Too expensive to visit."
+        ],
+        "explanation_en": "“Beautiful” describes something that gives great pleasure to the senses or feelings."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beauty",
+      "word": "beauty",
+      "level": "B1",
+      "source_definition": "The quality of being very pleasing to look at or experience.",
+      "source_ar": "الجمال",
+      "collocations": [
+        {
+          "en": "natural beauty",
+          "ar": "الجمال الطبيعي"
+        },
+        {
+          "en": "the beauty of nature",
+          "ar": "جمال الطبيعة"
+        }
+      ],
+      "additional_example": {
+        "en": "The beauty of the old town attracts many visitors.",
+        "ar": "يجذب جمال البلدة القديمة كثيرًا من الزوار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “beauty” describe?",
+        "answer": "The quality of being pleasing to look at or experience.",
+        "options": [
+          "The quality of being pleasing to look at or experience.",
+          "The cost of buying a building.",
+          "The speed of a moving vehicle.",
+          "The age of a person."
+        ],
+        "explanation_en": "“Beauty” is the quality of being beautiful or giving pleasure to the senses."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "because",
+      "word": "because",
+      "level": "A1",
+      "source_definition": "Used to give the reason for something.",
+      "source_ar": "لأن",
+      "collocations": [
+        {
+          "en": "because I was tired",
+          "ar": "لأنني كنت متعبًا"
+        },
+        {
+          "en": "because of this",
+          "ar": "بسبب هذا"
+        }
+      ],
+      "additional_example": {
+        "en": "I stayed home because it was raining.",
+        "ar": "بقيت في المنزل لأن المطر كان يهطل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why do we use “because” in a sentence?",
+        "answer": "To give a reason.",
+        "options": [
+          "To give a reason.",
+          "To ask for a price.",
+          "To compare two colors.",
+          "To describe a future date."
+        ],
+        "explanation_en": "“Because” introduces a reason and is usually followed by a subject and verb."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "because-of",
+      "word": "because of",
+      "level": "A1",
+      "source_definition": "Used before a noun or noun phrase to show the reason for something.",
+      "source_ar": "بسبب",
+      "collocations": [
+        {
+          "en": "because of the rain",
+          "ar": "بسبب المطر"
+        },
+        {
+          "en": "because of traffic",
+          "ar": "بسبب حركة المرور"
+        }
+      ],
+      "additional_example": {
+        "en": "The match was delayed because of the heavy rain.",
+        "ar": "تأجلت المباراة بسبب الأمطار الغزيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase correctly uses “because of”?",
+        "answer": "because of the traffic",
+        "options": [
+          "because of the traffic",
+          "because the traffic",
+          "because of it was raining",
+          "because of she was late"
+        ],
+        "explanation_en": "“Because of” is followed by a noun or noun phrase; “because” is followed by a clause."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "become",
+      "word": "become",
+      "level": "A1",
+      "source_definition": "To start to be something different; to grow or change into a new state.",
+      "source_ar": "يصبح",
+      "collocations": [
+        {
+          "en": "become famous",
+          "ar": "يصبح مشهورًا"
+        },
+        {
+          "en": "become a teacher",
+          "ar": "يصبح معلمًا"
+        }
+      ],
+      "additional_example": {
+        "en": "She wants to become a doctor in the future.",
+        "ar": "تريد أن تصبح طبيبة في المستقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If the weather becomes cold, what happens?",
+        "answer": "It changes and starts to be cold.",
+        "options": [
+          "It changes and starts to be cold.",
+          "It stays exactly the same.",
+          "It becomes warmer.",
+          "It stops being weather."
+        ],
+        "explanation_en": "“Become” means change into a new state, condition, or role."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bed",
+      "word": "bed",
+      "level": "A1",
+      "source_definition": "A piece of furniture that people sleep on.",
+      "source_ar": "سرير",
+      "collocations": [
+        {
+          "en": "go to bed",
+          "ar": "يذهب إلى الفراش"
+        },
+        {
+          "en": "make the bed",
+          "ar": "يرتب السرير"
+        }
+      ],
+      "additional_example": {
+        "en": "I usually read for ten minutes before I go to bed.",
+        "ar": "أقرأ عادةً لمدة عشر دقائق قبل أن أذهب إلى الفراش."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a bed mainly used for?",
+        "answer": "Sleeping.",
+        "options": [
+          "Sleeping.",
+          "Cooking food.",
+          "Washing clothes.",
+          "Keeping books."
+        ],
+        "explanation_en": "A “bed” is furniture designed for sleeping or resting."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bedroom",
+      "word": "bedroom",
+      "level": "A1",
+      "source_definition": "A room in a house or apartment used for sleeping.",
+      "source_ar": "غرفة نوم",
+      "collocations": [
+        {
+          "en": "main bedroom",
+          "ar": "غرفة النوم الرئيسية"
+        },
+        {
+          "en": "bedroom window",
+          "ar": "نافذة غرفة النوم"
+        }
+      ],
+      "additional_example": {
+        "en": "There is a small desk next to the window in my bedroom.",
+        "ar": "يوجد مكتب صغير بجوار النافذة في غرفة نومي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which room is mainly used for sleeping?",
+        "answer": "A bedroom.",
+        "options": [
+          "A bedroom.",
+          "A kitchen.",
+          "A garage.",
+          "A bathroom."
+        ],
+        "explanation_en": "A “bedroom” is a room used mainly for sleeping."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bee",
+      "word": "bee",
+      "level": "B1",
+      "source_definition": "A small flying insect, often with yellow and black stripes, that feeds on flowers; some types make honey.",
+      "source_ar": "نحلة",
+      "collocations": [
+        {
+          "en": "honey bee",
+          "ar": "نحلة العسل"
+        },
+        {
+          "en": "bee sting",
+          "ar": "لسعة نحلة"
+        }
+      ],
+      "additional_example": {
+        "en": "Bees carry pollen from one flower to another.",
+        "ar": "تنقل النحلات حبوب اللقاح من زهرة إلى أخرى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What important job do many bees do for plants?",
+        "answer": "They move pollen between flowers.",
+        "options": [
+          "They move pollen between flowers.",
+          "They eat the roots of every plant.",
+          "They stop flowers from growing.",
+          "They turn leaves into soil."
+        ],
+        "explanation_en": "Bees help many plants reproduce by carrying pollen between flowers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beef",
+      "word": "beef",
+      "level": "A2",
+      "source_definition": "Meat from a cow or steer, eaten as food.",
+      "source_ar": "لحم بقري",
+      "collocations": [
+        {
+          "en": "beef soup",
+          "ar": "حساء اللحم البقري"
+        },
+        {
+          "en": "beef sandwich",
+          "ar": "شطيرة لحم بقري"
+        }
+      ],
+      "additional_example": {
+        "en": "They ordered rice with grilled beef for dinner.",
+        "ar": "طلبوا أرزًا مع لحم بقري مشوي على العشاء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What animal does beef come from?",
+        "answer": "A cow or steer.",
+        "options": [
+          "A cow or steer.",
+          "A chicken.",
+          "A fish.",
+          "A sheep."
+        ],
+        "explanation_en": "“Beef” is the meat from cattle."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beer",
+      "word": "beer",
+      "level": "A1",
+      "source_definition": "An alcoholic drink made from grain and hops.",
+      "source_ar": "بيرة",
+      "collocations": [
+        {
+          "en": "bottle of beer",
+          "ar": "زجاجة بيرة"
+        },
+        {
+          "en": "beer glass",
+          "ar": "كأس بيرة"
+        }
+      ],
+      "additional_example": {
+        "en": "The menu lists several kinds of beer.",
+        "ar": "تتضمن قائمة المشروبات عدة أنواع من البيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which description matches the word “beer”?",
+        "answer": "An alcoholic drink commonly made from grain.",
+        "options": [
+          "An alcoholic drink commonly made from grain.",
+          "A hot drink made from coffee beans.",
+          "A sweet drink made from fresh oranges.",
+          "A type of mineral water."
+        ],
+        "explanation_en": "“Beer” is an alcoholic drink usually made by fermenting grains; this is a vocabulary definition, not a recommendation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "before",
+      "word": "before",
+      "level": "A1",
+      "source_definition": "Earlier than a certain time or event.",
+      "source_ar": "قبل",
+      "collocations": [
+        {
+          "en": "before lunch",
+          "ar": "قبل الغداء"
+        },
+        {
+          "en": "the day before",
+          "ar": "اليوم السابق"
+        }
+      ],
+      "additional_example": {
+        "en": "Please wash your hands before dinner.",
+        "ar": "يُرجى غسل يديك قبل العشاء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you arrive before 8:00, when do you arrive?",
+        "answer": "Earlier than 8:00.",
+        "options": [
+          "Earlier than 8:00.",
+          "Exactly at 8:00.",
+          "Later than 8:00.",
+          "Only after midnight."
+        ],
+        "explanation_en": "“Before” refers to a time or event that comes earlier than another."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beg",
+      "word": "beg",
+      "level": "B2",
+      "source_definition": "To ask someone very strongly and emotionally for something, or to ask strangers for money or food.",
+      "source_ar": "يتوسل؛ يتسول",
+      "collocations": [
+        {
+          "en": "beg for help",
+          "ar": "يتوسل طلبًا للمساعدة"
+        },
+        {
+          "en": "beg someone to stay",
+          "ar": "يتوسل إلى شخص كي يبقى"
+        }
+      ],
+      "additional_example": {
+        "en": "He had to beg his manager for another chance.",
+        "ar": "اضطر إلى التوسل إلى مديره لمنحه فرصة أخرى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone begs you to listen, how are they asking?",
+        "answer": "They are asking very strongly or desperately.",
+        "options": [
+          "They are asking very strongly or desperately.",
+          "They are giving you a formal order.",
+          "They are making a casual suggestion.",
+          "They are refusing to speak."
+        ],
+        "explanation_en": "“Beg” means ask urgently or emotionally, often because something feels very important."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "begin",
+      "word": "begin",
+      "level": "A1",
+      "source_definition": "To start doing something, or to start to happen.",
+      "source_ar": "يبدأ",
+      "collocations": [
+        {
+          "en": "begin a lesson",
+          "ar": "يبدأ درسًا"
+        },
+        {
+          "en": "begin to understand",
+          "ar": "يبدأ في الفهم"
+        }
+      ],
+      "additional_example": {
+        "en": "The movie will begin in a few minutes.",
+        "ar": "سيبدأ الفيلم خلال بضع دقائق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word is closest in meaning to “begin”?",
+        "answer": "Start.",
+        "options": [
+          "Start.",
+          "Finish.",
+          "Forget.",
+          "Repeat."
+        ],
+        "explanation_en": "“Begin” means start; its past form is “began” and its past participle is “begun.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beginning",
+      "word": "beginning",
+      "level": "A1",
+      "source_definition": "The start or first part of something, such as a story, day, or event.",
+      "source_ar": "بداية",
+      "collocations": [
+        {
+          "en": "at the beginning",
+          "ar": "في البداية"
+        },
+        {
+          "en": "the beginning of the year",
+          "ar": "بداية العام"
+        }
+      ],
+      "additional_example": {
+        "en": "The answer is explained at the beginning of the chapter.",
+        "ar": "تم شرح الإجابة في بداية الفصل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is the beginning of a story?",
+        "answer": "At its first part.",
+        "options": [
+          "At its first part.",
+          "At its final page only.",
+          "In the middle of another story.",
+          "Outside the book."
+        ],
+        "explanation_en": "“Beginning” is the first part or starting point of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "behave",
+      "word": "behave",
+      "level": "A2",
+      "source_definition": "To act in a particular way, or to act politely and follow rules.",
+      "source_ar": "يتصرف؛ يسلك",
+      "collocations": [
+        {
+          "en": "behave well",
+          "ar": "يتصرف جيدًا"
+        },
+        {
+          "en": "behave badly",
+          "ar": "يتصرف بشكل سيئ"
+        }
+      ],
+      "additional_example": {
+        "en": "The children behaved well during the school trip.",
+        "ar": "تصرف الأطفال بشكل جيد خلال الرحلة المدرسية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a student behaves well in class, what does the student do?",
+        "answer": "Acts appropriately and follows the rules.",
+        "options": [
+          "Acts appropriately and follows the rules.",
+          "Shouts over the teacher.",
+          "Breaks classroom equipment.",
+          "Refuses to follow every instruction."
+        ],
+        "explanation_en": "“Behave” describes the way someone acts, especially whether the behavior is appropriate."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "behavior",
+      "word": "behavior",
+      "level": "A2",
+      "source_definition": "The way a person or animal acts toward others.",
+      "source_ar": "سلوك",
+      "collocations": [
+        {
+          "en": "good behavior",
+          "ar": "سلوك جيد"
+        },
+        {
+          "en": "animal behavior",
+          "ar": "سلوك الحيوانات"
+        }
+      ],
+      "additional_example": {
+        "en": "The teacher praised the class for its excellent behavior.",
+        "ar": "أثنى المعلم على الفصل بسبب سلوكه الممتاز."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a person's behavior describe?",
+        "answer": "The way the person acts.",
+        "options": [
+          "The way the person acts.",
+          "The person's shoe size.",
+          "The person's home address.",
+          "The person's favorite subject only."
+        ],
+        "explanation_en": "“Behavior” is the way a person or animal acts in different situations."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
