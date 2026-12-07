@@ -24,10 +24,15 @@ export function NotFound() {
   ];
 
   const card = (
-    <section className="mx-auto flex w-full max-w-[400px] flex-col items-center gap-2.5 text-center">
-      <img src="/images/think.webp" alt={d.mascotAlt} className="h-[120px] w-auto select-none lg:h-[148px]" draggable={false} />
-      <span dir="ltr" className="font-en text-[54px] font-black leading-none tracking-[0.06em] text-goldBright lg:text-[64px]">
-        {d.figure}
+    <section className="mx-auto flex w-full max-w-[400px] flex-col items-center gap-2.5 text-center sm:max-w-[470px] lg:max-w-[560px]">
+      {/* the identity is black and gold only: the figure carries the screen, with a soft gold glow and a hairline
+          under it instead of an illustration in other colours */}
+      <span className="relative mt-2 flex flex-col items-center">
+        <span aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -top-6 h-28 rounded-full bg-gold/10 blur-2xl" />
+        <span dir="ltr" className="relative font-en text-[58px] font-black leading-none tracking-[0.06em] text-goldBright lg:text-[68px]">
+          {d.figure}
+        </span>
+        <span aria-hidden="true" className="mt-2.5 h-px w-20 bg-gold/50" />
       </span>
       <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
       <p className="m-0 max-w-[300px] text-[12px] leading-[1.9] text-ink2">{d.body}</p>
