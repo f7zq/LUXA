@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-22",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-21",
+    "source_order_start": 380,
+    "source_order_end": 399
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-381",
+      "source_item_id": "opposed",
+      "word": "opposed",
+      "level": "B2",
+      "meaning_ar": "معارض بشدة لفكرة أو اقتراح",
+      "definition_en": "Strongly disagreeing with something (\"opposed to\").",
+      "ipa": "/əˈpoʊzd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "be opposed to",
+        "strongly opposed",
+        "opposed to change",
+        "remain opposed"
+      ],
+      "examples": [
+        {
+          "en": "Many residents are opposed to the new traffic plan.",
+          "ar": "يعارض كثير من السكان خطة المرور الجديدة."
+        },
+        {
+          "en": "She is strongly opposed to wasting public money.",
+          "ar": "هي تعارض بشدة إهدار المال العام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The committee is ___ to changing the rules.",
+        "options": [
+          "opposed",
+          "opposition",
+          "otherwise"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Opposed means strongly disagreeing with something; it is commonly followed by to."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-382",
+      "source_item_id": "opposition",
+      "word": "opposition",
+      "level": "B2",
+      "meaning_ar": "معارضة أو اختلاف قوي؛ الحزب أو الفريق المنافس",
+      "definition_en": "Strong disagreement with a plan or idea, or the political group or team competing against the one in power.",
+      "ipa": "/ˌɑːpəˈzɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "face opposition",
+        "political opposition",
+        "strong opposition",
+        "opposition party"
+      ],
+      "examples": [
+        {
+          "en": "The proposal faced strong opposition from local residents.",
+          "ar": "واجه المقترح معارضة قوية من السكان المحليين."
+        },
+        {
+          "en": "The opposition party criticized the government's decision.",
+          "ar": "انتقد حزب المعارضة قرار الحكومة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The plan was delayed because of public ___.",
+        "options": [
+          "opposition",
+          "opposed",
+          "outcome"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Opposition means strong disagreement or the political group competing with those in power."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-383",
+      "source_item_id": "organ",
+      "word": "organ",
+      "level": "B2",
+      "meaning_ar": "عضو في الجسم له وظيفة محددة؛ آلة موسيقية كبيرة",
+      "definition_en": "A part inside the body with a special job, such as the heart or lungs, or a large keyboard musical instrument.",
+      "ipa": "/ˈɔːrɡən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "vital organ",
+        "internal organ",
+        "organ donation",
+        "pipe organ"
+      ],
+      "examples": [
+        {
+          "en": "The heart is an important organ in the human body.",
+          "ar": "القلب عضو مهم في جسم الإنسان."
+        },
+        {
+          "en": "The church has a large pipe organ.",
+          "ar": "توجد في الكنيسة آلة أورغن كبيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The liver is an ___ that helps process nutrients.",
+        "options": [
+          "organ",
+          "origin",
+          "outer"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An organ is a body part with a special function or a large keyboard instrument."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-384",
+      "source_item_id": "origin",
+      "word": "origin",
+      "level": "B2",
+      "meaning_ar": "أصل أو بداية أو مصدر شخص أو شيء",
+      "definition_en": "The beginning, source, or place where something or someone comes from.",
+      "ipa": "/ˈɔːrɪdʒɪn/ (or /ˈɑːrɪdʒɪn/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "place of origin",
+        "country of origin",
+        "origin of the problem",
+        "of unknown origin"
+      ],
+      "examples": [
+        {
+          "en": "The document explains the origin of the tradition.",
+          "ar": "تشرح الوثيقة أصل هذا التقليد."
+        },
+        {
+          "en": "The police are trying to discover the origin of the fire.",
+          "ar": "تحاول الشرطة اكتشاف مصدر الحريق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The scientist studied the ___ of the ancient language.",
+        "options": [
+          "origin",
+          "organ",
+          "outline"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Origin is the beginning, source, or place where something comes from."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-385",
+      "source_item_id": "otherwise",
+      "word": "otherwise",
+      "level": "B2",
+      "meaning_ar": "وإلا؛ أو بطريقة مختلفة",
+      "definition_en": "Used to show what the bad result will be if something is not done, or in a different way.",
+      "ipa": "/ˈʌðɚwaɪz/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "hurry up, otherwise",
+        "otherwise known as",
+        "unless otherwise stated",
+        "otherwise difficult"
+      ],
+      "examples": [
+        {
+          "en": "Save your work now; otherwise, you may lose it.",
+          "ar": "احفظ عملك الآن؛ وإلا فقد تفقده."
+        },
+        {
+          "en": "The room was small but otherwise comfortable.",
+          "ar": "كانت الغرفة صغيرة لكنها مريحة من النواحي الأخرى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Wear a coat; ___, you may feel cold outside.",
+        "options": [
+          "otherwise",
+          "overall",
+          "outer"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Otherwise can introduce a bad result if something is not done or mean in another way."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-386",
+      "source_item_id": "outcome",
+      "word": "outcome",
+      "level": "B2",
+      "meaning_ar": "نتيجة نهائية لحدث أو قرار أو اختبار",
+      "definition_en": "The final result or effect of an event, meeting, test, or action.",
+      "ipa": "/ˈaʊtkʌm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "final outcome",
+        "positive outcome",
+        "expected outcome",
+        "outcome of a meeting"
+      ],
+      "examples": [
+        {
+          "en": "The outcome of the discussion was positive.",
+          "ar": "كانت نتيجة المناقشة إيجابية."
+        },
+        {
+          "en": "We cannot predict the outcome of the election.",
+          "ar": "لا يمكننا التنبؤ بنتيجة الانتخابات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The doctor explained the possible ___ of the treatment.",
+        "options": [
+          "outcome",
+          "origin",
+          "opposition"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Outcome is the final result or effect of an event or action."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-387",
+      "source_item_id": "outer",
+      "word": "outer",
+      "level": "B2",
+      "meaning_ar": "خارجي أو أبعد عن المركز؛ عكس داخلي",
+      "definition_en": "On the outside of something, or farther from the center (opposite of inner).",
+      "ipa": "/ˈaʊtɚ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "outer layer",
+        "outer space",
+        "outer edge",
+        "outer wall"
+      ],
+      "examples": [
+        {
+          "en": "The outer layer protects the device from dust.",
+          "ar": "تحمي الطبقة الخارجية الجهاز من الغبار."
+        },
+        {
+          "en": "They walked along the outer edge of the park.",
+          "ar": "ساروا على طول الحافة الخارجية للحديقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ walls of the building need painting.",
+        "options": [
+          "outer",
+          "overall",
+          "inner"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Outer means on the outside or farther from the center."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-388",
+      "source_item_id": "outline",
+      "word": "outline",
+      "level": "B2",
+      "meaning_ar": "مخطط موجز للنقاط الرئيسية؛ يحدد الأفكار الأساسية",
+      "definition_en": "A short summary of the main points of a plan or essay, or the outer shape of an object; to describe the main ideas briefly.",
+      "ipa": "/ˈaʊtlaɪn/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "detailed outline",
+        "outline a plan",
+        "outline the main points",
+        "essay outline"
+      ],
+      "examples": [
+        {
+          "en": "The teacher asked us to prepare an outline before writing.",
+          "ar": "طلب منا المعلم إعداد مخطط قبل الكتابة."
+        },
+        {
+          "en": "The report outlines three possible solutions.",
+          "ar": "يعرض التقرير الخطوط العريضة لثلاثة حلول ممكنة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please ___ your main arguments in the introduction.",
+        "options": [
+          "outline",
+          "outcome",
+          "origin"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Outline is a summary of main points or the outer shape; as a verb, it means describe main ideas briefly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-389",
+      "source_item_id": "overall",
+      "word": "overall",
+      "level": "B2",
+      "meaning_ar": "شامل أو إجمالي عند أخذ كل الأجزاء معًا",
+      "definition_en": "Including everything; taking all parts together as a whole.",
+      "ipa": "/ˌoʊvɚˈɔːl/ (adv., adj.), /ˈoʊvɚɔːl/ (adj.)",
+      "part_of_speech": "Adjective, Adverb",
+      "collocations": [
+        "overall result",
+        "overall performance",
+        "overall cost",
+        "overall impression"
+      ],
+      "examples": [
+        {
+          "en": "The overall result was better than expected.",
+          "ar": "كانت النتيجة الإجمالية أفضل من المتوقع."
+        },
+        {
+          "en": "Overall, the course was useful and well organized.",
+          "ar": "بشكل عام، كانت الدورة مفيدة ومنظمة جيدًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ cost includes transport and accommodation.",
+        "options": [
+          "overall",
+          "outer",
+          "otherwise"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Overall means including everything or considering all parts together."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-390",
+      "source_item_id": "owe",
+      "word": "owe",
+      "level": "B2",
+      "meaning_ar": "يدين بالمال؛ يشعر بأنه مدين بالشكر أو الاحترام",
+      "definition_en": "To have to pay money back to someone, or feel that you should give thanks or respect for help you received.",
+      "ipa": "/oʊ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "owe money",
+        "owe someone an apology",
+        "owe a debt",
+        "owe a lot to"
+      ],
+      "examples": [
+        {
+          "en": "I still owe the bank some money.",
+          "ar": "ما زلت مدينًا للبنك ببعض المال."
+        },
+        {
+          "en": "I owe my success to the support of my family.",
+          "ar": "أدين بنجاحي إلى دعم أسرتي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You ___ me an explanation for the delay.",
+        "options": [
+          "owe",
+          "own",
+          "offer"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Owe means have to repay money or feel that you should give thanks or respect."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-391",
+      "source_item_id": "pace",
+      "word": "pace",
+      "level": "B2",
+      "meaning_ar": "وتيرة أو سرعة حدوث شيء؛ يمشي ذهابًا وإيابًا بتوتر",
+      "definition_en": "The speed at which someone or something moves or happens, or a single step; to walk back and forth nervously.",
+      "ipa": "/peɪs/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "at a steady pace",
+        "keep pace with",
+        "set the pace",
+        "pace up and down"
+      ],
+      "examples": [
+        {
+          "en": "The team worked at a steady pace.",
+          "ar": "عمل الفريق بوتيرة ثابتة."
+        },
+        {
+          "en": "He paced up and down while waiting for the call.",
+          "ar": "ظل يمشي ذهابًا وإيابًا أثناء انتظار المكالمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The project is moving at a faster ___ than expected.",
+        "options": [
+          "pace",
+          "phase",
+          "panel"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Pace is the speed at which something happens; as a verb, it can mean walk back and forth."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-392",
+      "source_item_id": "panel",
+      "word": "panel",
+      "level": "B2",
+      "meaning_ar": "لوح مسطح أو لوحة تحكم؛ مجموعة خبراء تناقش موضوعًا",
+      "definition_en": "A flat rectangular piece of wood, glass, or solar cells, a board with controls, or a group of experts discussing a topic.",
+      "ipa": "/ˈpænəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "control panel",
+        "solar panel",
+        "discussion panel",
+        "panel of experts"
+      ],
+      "examples": [
+        {
+          "en": "The technician checked the control panel.",
+          "ar": "فحص الفني لوحة التحكم."
+        },
+        {
+          "en": "A panel of experts discussed the future of education.",
+          "ar": "ناقشت لجنة من الخبراء مستقبل التعليم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The conference invited a ___ of specialists to answer questions.",
+        "options": [
+          "panel",
+          "participant",
+          "passage"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Panel can mean a flat piece, a control board, or a group of experts."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-393",
+      "source_item_id": "participant",
+      "word": "participant",
+      "level": "B2",
+      "meaning_ar": "شخص يشارك في نشاط أو حدث أو دراسة",
+      "definition_en": "A person who takes part in an activity, event, or study.",
+      "ipa": "/pɑːrˈtɪsəpənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "active participant",
+        "study participant",
+        "conference participant",
+        "participant in"
+      ],
+      "examples": [
+        {
+          "en": "Each participant received a certificate.",
+          "ar": "حصل كل مشارك على شهادة."
+        },
+        {
+          "en": "The researchers interviewed every participant in the study.",
+          "ar": "أجرى الباحثون مقابلة مع كل مشارك في الدراسة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Every ___ must register before the event.",
+        "options": [
+          "participant",
+          "panel",
+          "partner"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A participant is a person who takes part in an activity or event."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-394",
+      "source_item_id": "partly",
+      "word": "partly",
+      "level": "B2",
+      "meaning_ar": "جزئيًا أو إلى حد ما وليس بالكامل",
+      "definition_en": "To some extent, or in part, but not completely.",
+      "ipa": "/ˈpɑːrtli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "partly responsible",
+        "partly because",
+        "partly covered",
+        "partly successful"
+      ],
+      "examples": [
+        {
+          "en": "The road was partly blocked by fallen trees.",
+          "ar": "كان الطريق مسدودًا جزئيًا بسبب الأشجار المتساقطة."
+        },
+        {
+          "en": "The project succeeded partly because of good planning.",
+          "ar": "نجح المشروع جزئيًا بفضل التخطيط الجيد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The building is ___ hidden behind the trees.",
+        "options": [
+          "partly",
+          "fully",
+          "largely"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Partly means to some extent or in part, but not completely."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-395",
+      "source_item_id": "passage",
+      "word": "passage",
+      "level": "B2",
+      "meaning_ar": "ممر ضيق؛ مقطع من كتاب أو خطاب؛ مرور الوقت",
+      "definition_en": "A long narrow way connecting rooms or places, a short section from a book or speech, or the passing of time.",
+      "ipa": "/ˈpæsɪdʒ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "narrow passage",
+        "passage of time",
+        "passage from a book",
+        "underground passage"
+      ],
+      "examples": [
+        {
+          "en": "A narrow passage connects the two rooms.",
+          "ar": "يربط ممر ضيق بين الغرفتين."
+        },
+        {
+          "en": "The passage describes the character's childhood.",
+          "ar": "يصف المقطع طفولة الشخصية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The museum guide read a short ___ from the novel.",
+        "options": [
+          "passage",
+          "panel",
+          "phase"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Passage can mean a narrow way, a section of text, or the passing of time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-396",
+      "source_item_id": "permanent",
+      "word": "permanent",
+      "level": "B2",
+      "meaning_ar": "دائم أو يستمر فترة طويلة دون تغيير",
+      "definition_en": "Lasting forever or for a very long time without changing (opposite of temporary).",
+      "ipa": "/ˈpɝmənənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "permanent job",
+        "permanent address",
+        "permanent solution",
+        "permanent damage"
+      ],
+      "examples": [
+        {
+          "en": "She is looking for a permanent job.",
+          "ar": "تبحث عن وظيفة دائمة."
+        },
+        {
+          "en": "The storm caused permanent damage to the old bridge.",
+          "ar": "تسببت العاصفة في أضرار دائمة للجسر القديم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They hope to find a ___ solution to the problem.",
+        "options": [
+          "permanent",
+          "temporary",
+          "limited"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Permanent means lasting for a very long time or without changing; the opposite is temporary."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-397",
+      "source_item_id": "permit",
+      "word": "permit",
+      "level": "B2",
+      "meaning_ar": "يسمح رسميًا؛ تصريح أو وثيقة مكتوبة",
+      "definition_en": "To officially allow something (more formal than \"allow\"); an official written document giving permission.",
+      "ipa": "/pɚˈmɪt/ (v.), /ˈpɝmɪt/ (n.)",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "permit access",
+        "permit someone to",
+        "work permit",
+        "parking permit"
+      ],
+      "examples": [
+        {
+          "en": "The rules do not permit visitors to take photographs.",
+          "ar": "لا تسمح القواعد للزوار بالتقاط الصور."
+        },
+        {
+          "en": "You need a permit to park in this area.",
+          "ar": "تحتاج إلى تصريح للوقوف في هذه المنطقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager may ___ staff to work from home.",
+        "options": [
+          "permit",
+          "oppose",
+          "obtain"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Permit as a verb means officially allow; as a noun, it is a written permission document."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-398",
+      "source_item_id": "perspective",
+      "word": "perspective",
+      "level": "B2",
+      "meaning_ar": "وجهة نظر أو طريقة خاصة لفهم موقف",
+      "definition_en": "A particular way of thinking about or viewing a situation or problem.",
+      "ipa": "/pɚˈspektɪv/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "different perspective",
+        "from my perspective",
+        "change perspective",
+        "global perspective"
+      ],
+      "examples": [
+        {
+          "en": "Travel can give you a new perspective on life.",
+          "ar": "يمكن للسفر أن يمنحك وجهة نظر جديدة عن الحياة."
+        },
+        {
+          "en": "From my perspective, the plan is practical.",
+          "ar": "من وجهة نظري، الخطة عملية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Try to see the issue from another ___.",
+        "options": [
+          "perspective",
+          "phase",
+          "notion"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Perspective is a particular way of thinking about or viewing a situation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-399",
+      "source_item_id": "phase",
+      "word": "phase",
+      "level": "B2",
+      "meaning_ar": "مرحلة مميزة ضمن عملية أو تطور",
+      "definition_en": "A distinct stage or period in a process of change or development.",
+      "ipa": "/feɪz/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "early phase",
+        "final phase",
+        "testing phase",
+        "phase of development"
+      ],
+      "examples": [
+        {
+          "en": "The project is now entering its final phase.",
+          "ar": "يدخل المشروع الآن مرحلته النهائية."
+        },
+        {
+          "en": "During the first phase, the team collected information.",
+          "ar": "خلال المرحلة الأولى، جمع الفريق المعلومات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company will test the product in the next ___.",
+        "options": [
+          "phase",
+          "passage",
+          "pace"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A phase is a distinct stage or period in a process of change or development."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-400",
+      "source_item_id": "phenomenon",
+      "word": "phenomenon",
+      "level": "B2",
+      "meaning_ar": "ظاهرة أو حدث يُلاحظ في الطبيعة أو المجتمع",
+      "definition_en": "A fact, event, or situation in nature or society that is observed and often unusual or interesting.",
+      "ipa": "/fəˈnɑːmənɑːn/ (or /fəˈnɑːmənən/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "natural phenomenon",
+        "social phenomenon",
+        "rare phenomenon",
+        "explain a phenomenon"
+      ],
+      "examples": [
+        {
+          "en": "The northern lights are a natural phenomenon.",
+          "ar": "الشفق القطبي ظاهرة طبيعية."
+        },
+        {
+          "en": "The researchers studied the phenomenon in detail.",
+          "ar": "درس الباحثون الظاهرة بالتفصيل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The sudden increase in prices is an unusual ___.",
+        "options": [
+          "phenomenon",
+          "phase",
+          "perspective"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A phenomenon is an observable fact, event, or situation, often unusual or interesting."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
