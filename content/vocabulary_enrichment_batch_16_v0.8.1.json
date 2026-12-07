@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Sixteenth controlled batch enriching the next 20 uncovered vocabulary sense IDs after body in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "boil",
+      "word": "boil",
+      "level": "A2",
+      "source_definition": "When a liquid becomes very hot and forms bubbles, or to cook food in boiling water.",
+      "source_ar": "يغلي؛ يسلق",
+      "collocations": [
+        {
+          "en": "boil water",
+          "ar": "يغلي الماء"
+        },
+        {
+          "en": "boiled eggs",
+          "ar": "بيض مسلوق"
+        }
+      ],
+      "additional_example": {
+        "en": "Boil the water before adding the pasta.",
+        "ar": "اغلِ الماء قبل إضافة المعكرونة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What happens when water boils?",
+        "answer": "It becomes hot and forms bubbles.",
+        "options": [
+          "It becomes hot and forms bubbles.",
+          "It turns into ice immediately.",
+          "It becomes solid metal.",
+          "It disappears without changing."
+        ],
+        "explanation_en": "“Boil” can describe a liquid reaching its boiling point or cooking food in boiling water."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bomb",
+      "word": "bomb",
+      "level": "B1",
+      "source_definition": "A weapon designed to explode and cause damage; to attack a place with bombs.",
+      "source_ar": "قنبلة؛ يقصف",
+      "collocations": [
+        {
+          "en": "bomb threat",
+          "ar": "تهديد بوجود قنبلة"
+        },
+        {
+          "en": "bomb damage",
+          "ar": "أضرار القصف"
+        }
+      ],
+      "additional_example": {
+        "en": "The documentary explains how the city was rebuilt after the bombing.",
+        "ar": "يوضح الفيلم الوثائقي كيف أُعيد بناء المدينة بعد القصف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In a news report, what does “bomb damage” refer to?",
+        "answer": "Damage caused by an explosive weapon.",
+        "options": [
+          "Damage caused by an explosive weapon.",
+          "Damage caused by heavy rain.",
+          "Damage caused by a computer virus only.",
+          "Damage caused by normal daily use."
+        ],
+        "explanation_en": "“Bomb” is a word for an explosive weapon; “bombing” refers to an attack using such weapons."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bond",
+      "word": "bond",
+      "level": "B2",
+      "source_definition": "A strong connection or feeling between people, or an official financial agreement.",
+      "source_ar": "رابطة؛ صلة؛ سند",
+      "collocations": [
+        {
+          "en": "strong bond",
+          "ar": "رابطة قوية"
+        },
+        {
+          "en": "family bond",
+          "ar": "رابطة عائلية"
+        }
+      ],
+      "additional_example": {
+        "en": "Working together helped build a strong bond between the classmates.",
+        "ar": "ساعد العمل معًا على بناء رابطة قوية بين زملاء الفصل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a strong bond between friends?",
+        "answer": "A close connection between them.",
+        "options": [
+          "A close connection between them.",
+          "A written list of homework.",
+          "A type of school building.",
+          "A short disagreement that ends a friendship."
+        ],
+        "explanation_en": "“Bond” can mean a close connection between people or a formal financial agreement."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bone",
+      "word": "bone",
+      "level": "A2",
+      "source_definition": "One of the hard white parts inside the body of a person or animal.",
+      "source_ar": "عظم",
+      "collocations": [
+        {
+          "en": "broken bone",
+          "ar": "عظم مكسور"
+        },
+        {
+          "en": "bone structure",
+          "ar": "تركيب العظام"
+        }
+      ],
+      "additional_example": {
+        "en": "Calcium helps keep your bones strong.",
+        "ar": "يساعد الكالسيوم في الحفاظ على قوة عظامك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What are bones part of?",
+        "answer": "The skeleton inside the body.",
+        "options": [
+          "The skeleton inside the body.",
+          "The outer surface of the skin.",
+          "The digestive system's food only.",
+          "The hair on your head."
+        ],
+        "explanation_en": "A “bone” is one of the hard parts that form the skeleton."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "book",
+      "word": "book",
+      "level": "A1",
+      "source_definition": "A set of printed or written pages bound together; to reserve a seat, room, or ticket in advance.",
+      "source_ar": "كتاب؛ يحجز",
+      "collocations": [
+        {
+          "en": "read a book",
+          "ar": "يقرأ كتابًا"
+        },
+        {
+          "en": "book a room",
+          "ar": "يحجز غرفة"
+        }
+      ],
+      "additional_example": {
+        "en": "We need to book a hotel room before our trip.",
+        "ar": "نحتاج إلى حجز غرفة في فندق قبل رحلتنا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “I want to book a table,” what does “book” mean?",
+        "answer": "Reserve a table in advance.",
+        "options": [
+          "Reserve a table in advance.",
+          "Write a story in a notebook.",
+          "Buy a table for your home.",
+          "Move a table to another room."
+        ],
+        "explanation_en": "“Book” is a noun for a set of pages and a verb meaning reserve something in advance."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "boot",
+      "word": "boot",
+      "level": "A1",
+      "source_definition": "A strong shoe that covers your foot and the lower part of your leg.",
+      "source_ar": "حذاء طويل؛ بوت",
+      "collocations": [
+        {
+          "en": "winter boots",
+          "ar": "أحذية شتوية طويلة"
+        },
+        {
+          "en": "leather boots",
+          "ar": "أحذية جلدية"
+        }
+      ],
+      "additional_example": {
+        "en": "Wear your boots because the ground is wet.",
+        "ar": "ارتدِ حذاءك لأن الأرض مبتلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which type of footwear is usually called a boot?",
+        "answer": "A shoe that covers the foot and part of the leg.",
+        "options": [
+          "A shoe that covers the foot and part of the leg.",
+          "A thin sock.",
+          "A pair of sandals with no back.",
+          "A soft indoor hat."
+        ],
+        "explanation_en": "A “boot” is a type of shoe that usually covers the ankle or more of the leg."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "border",
+      "word": "border",
+      "level": "B1",
+      "source_definition": "The official line separating two countries or areas, or the outer edge of something; to be next to another country or area.",
+      "source_ar": "حدود؛ حافة",
+      "collocations": [
+        {
+          "en": "cross the border",
+          "ar": "يعبر الحدود"
+        },
+        {
+          "en": "border control",
+          "ar": "مراقبة الحدود"
+        }
+      ],
+      "additional_example": {
+        "en": "The river forms part of the border between the two countries.",
+        "ar": "يشكل النهر جزءًا من الحدود بين البلدين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a country’s border separate?",
+        "answer": "Its territory from another country or area.",
+        "options": [
+          "Its territory from another country or area.",
+          "The rooms inside one house.",
+          "The pages inside a book.",
+          "The front and back of a car."
+        ],
+        "explanation_en": "A “border” can be a boundary between areas or the outer edge around something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bored",
+      "word": "bored",
+      "level": "A1",
+      "source_definition": "Feeling tired and unhappy because you have nothing interesting to do.",
+      "source_ar": "يشعر بالملل",
+      "collocations": [
+        {
+          "en": "feel bored",
+          "ar": "يشعر بالملل"
+        },
+        {
+          "en": "get bored",
+          "ar": "يشعر بالملل"
+        }
+      ],
+      "additional_example": {
+        "en": "I get bored when I have to wait for a long time.",
+        "ar": "أشعر بالملل عندما أضطر إلى الانتظار وقتًا طويلًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How does a bored person usually feel?",
+        "answer": "Uninterested because nothing seems engaging.",
+        "options": [
+          "Uninterested because nothing seems engaging.",
+          "Very excited about an activity.",
+          "Angry because something is dangerous.",
+          "Surprised by good news."
+        ],
+        "explanation_en": "“Bored” describes how a person feels when something is not interesting."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "boring",
+      "word": "boring",
+      "level": "A1",
+      "source_definition": "Not interesting; making you feel tired or impatient.",
+      "source_ar": "ممل",
+      "collocations": [
+        {
+          "en": "boring movie",
+          "ar": "فيلم ممل"
+        },
+        {
+          "en": "boring meeting",
+          "ar": "اجتماع ممل"
+        }
+      ],
+      "additional_example": {
+        "en": "The lecture was boring, so some students stopped paying attention.",
+        "ar": "كانت المحاضرة مملة، لذلك توقف بعض الطلاب عن الانتباه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence describes something boring?",
+        "answer": "The movie was not interesting.",
+        "options": [
+          "The movie was not interesting.",
+          "The movie was exciting and funny.",
+          "The movie was easy to understand and enjoyable.",
+          "The movie was full of surprises."
+        ],
+        "explanation_en": "“Boring” describes the thing or activity that makes someone feel bored."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "born",
+      "word": "born",
+      "level": "A1",
+      "source_definition": "Brought into life at birth.",
+      "source_ar": "وُلِد؛ مولود",
+      "collocations": [
+        {
+          "en": "be born in July",
+          "ar": "يولد في يوليو"
+        },
+        {
+          "en": "newborn baby",
+          "ar": "طفل حديث الولادة"
+        }
+      ],
+      "additional_example": {
+        "en": "My grandmother was born in a small village.",
+        "ar": "وُلدت جدتي في قرية صغيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which question asks about the place someone was born?",
+        "answer": "Where were you born?",
+        "options": [
+          "Where were you born?",
+          "Where do you work now?",
+          "What do you want to buy?",
+          "When did you finish school?"
+        ],
+        "explanation_en": "“Born” is used to talk about the time or place of someone's birth: “was born” or “were born.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "borrow",
+      "word": "borrow",
+      "level": "A2",
+      "source_definition": "To take and use something that belongs to someone else, with the plan of returning it later.",
+      "source_ar": "يستعير",
+      "collocations": [
+        {
+          "en": "borrow a book",
+          "ar": "يستعير كتابًا"
+        },
+        {
+          "en": "borrow money",
+          "ar": "يقترض مالًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Can I borrow your pen for a minute?",
+        "ar": "هل يمكنني استعارة قلمك لمدة دقيقة؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you borrow a book from a friend, what should you do later?",
+        "answer": "Return the book to your friend.",
+        "options": [
+          "Return the book to your friend.",
+          "Keep it forever without asking.",
+          "Sell it immediately.",
+          "Give your friend a different book without explaining."
+        ],
+        "explanation_en": "“Borrow” means take something temporarily with the intention of giving it back."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "boss",
+      "word": "boss",
+      "level": "A2",
+      "source_definition": "The person who is in charge of you at work and tells you what to do.",
+      "source_ar": "رئيس العمل؛ مدير",
+      "collocations": [
+        {
+          "en": "talk to your boss",
+          "ar": "يتحدث إلى مديره"
+        },
+        {
+          "en": "boss at work",
+          "ar": "رئيسه في العمل"
+        }
+      ],
+      "additional_example": {
+        "en": "My boss asked me to finish the report by Thursday.",
+        "ar": "طلب مني مديري إنهاء التقرير بحلول يوم الخميس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is usually your boss at work?",
+        "answer": "The person responsible for managing or supervising your work.",
+        "options": [
+          "The person responsible for managing or supervising your work.",
+          "A customer who visits the office.",
+          "A friend who lives nearby.",
+          "A person who delivers the mail."
+        ],
+        "explanation_en": "A “boss” is someone who supervises or manages other workers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "both",
+      "word": "both",
+      "level": "A1",
+      "source_definition": "The two people or things together; one and the other.",
+      "source_ar": "كلاهما؛ الاثنان",
+      "collocations": [
+        {
+          "en": "both of us",
+          "ar": "كلانا"
+        },
+        {
+          "en": "both hands",
+          "ar": "كلتا اليدين"
+        }
+      ],
+      "additional_example": {
+        "en": "Both of my sisters speak English.",
+        "ar": "كلتا أختيّ تتحدثان الإنجليزية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If both doors are open, how many doors are open?",
+        "answer": "Two.",
+        "options": [
+          "Two.",
+          "One.",
+          "Three.",
+          "None."
+        ],
+        "explanation_en": "“Both” refers to two people or things together."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bother",
+      "word": "bother",
+      "level": "B1",
+      "source_definition": "To annoy, worry, or interrupt someone, or to make the effort to do something.",
+      "source_ar": "يزعج؛ يكلف نفسه",
+      "collocations": [
+        {
+          "en": "bother someone",
+          "ar": "يزعج شخصًا"
+        },
+        {
+          "en": "don't bother",
+          "ar": "لا تتكلف"
+        }
+      ],
+      "additional_example": {
+        "en": "Sorry to bother you, but could I ask a quick question?",
+        "ar": "آسف لإزعاجك، لكن هل يمكنني طرح سؤال سريع؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “Don't bother to call me,” what does “bother” suggest?",
+        "answer": "Make the effort to do something.",
+        "options": [
+          "Make the effort to do something.",
+          "Forget how to use a phone.",
+          "Speak more loudly.",
+          "Ask someone else to call."
+        ],
+        "explanation_en": "“Bother” can mean annoy or interrupt someone, and in some phrases it means make an effort."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bottle",
+      "word": "bottle",
+      "level": "A1",
+      "source_definition": "A glass or plastic container with a narrow neck used for holding liquids.",
+      "source_ar": "زجاجة",
+      "collocations": [
+        {
+          "en": "water bottle",
+          "ar": "زجاجة ماء"
+        },
+        {
+          "en": "bottle of milk",
+          "ar": "زجاجة حليب"
+        }
+      ],
+      "additional_example": {
+        "en": "She filled her bottle with cold water before leaving.",
+        "ar": "ملأت زجاجتها بالماء البارد قبل المغادرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a bottle mainly used for?",
+        "answer": "Holding liquids.",
+        "options": [
+          "Holding liquids.",
+          "Cutting vegetables.",
+          "Writing on paper.",
+          "Keeping shoes clean."
+        ],
+        "explanation_en": "A “bottle” is a container, usually with a narrow neck, for liquids."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bottom",
+      "word": "bottom",
+      "level": "A2",
+      "source_definition": "The lowest part or surface of something; located at the lowest level.",
+      "source_ar": "قاع؛ أسفل",
+      "collocations": [
+        {
+          "en": "at the bottom",
+          "ar": "في الأسفل"
+        },
+        {
+          "en": "bottom of the page",
+          "ar": "أسفل الصفحة"
+        }
+      ],
+      "additional_example": {
+        "en": "Write your phone number at the bottom of the form.",
+        "ar": "اكتب رقم هاتفك في أسفل الاستمارة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is the bottom of a page?",
+        "answer": "At the lowest part of the page.",
+        "options": [
+          "At the lowest part of the page.",
+          "At the top of the page.",
+          "In the middle of the title.",
+          "Outside the document."
+        ],
+        "explanation_en": "“Bottom” refers to the lowest part or position of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bowl",
+      "word": "bowl",
+      "level": "A2",
+      "source_definition": "A deep, round dish used for holding food or liquids like soup or cereal.",
+      "source_ar": "وعاء؛ زبدية",
+      "collocations": [
+        {
+          "en": "bowl of soup",
+          "ar": "وعاء من الحساء"
+        },
+        {
+          "en": "mixing bowl",
+          "ar": "وعاء خلط"
+        }
+      ],
+      "additional_example": {
+        "en": "He ate a bowl of cereal for breakfast.",
+        "ar": "تناول وعاءً من حبوب الإفطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which container is commonly used for soup or cereal?",
+        "answer": "A bowl.",
+        "options": [
+          "A bowl.",
+          "A wallet.",
+          "A pillow.",
+          "A notebook."
+        ],
+        "explanation_en": "A “bowl” is a deep, usually round dish used for food or liquids."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "box",
+      "word": "box",
+      "level": "A1",
+      "source_definition": "A container with flat sides, usually made of cardboard, wood, or plastic, or a small square on a form or screen.",
+      "source_ar": "صندوق؛ مربع",
+      "collocations": [
+        {
+          "en": "cardboard box",
+          "ar": "صندوق كرتوني"
+        },
+        {
+          "en": "check the box",
+          "ar": "يضع علامة في المربع"
+        }
+      ],
+      "additional_example": {
+        "en": "Please put the empty bottles in this cardboard box.",
+        "ar": "يُرجى وضع الزجاجات الفارغة في هذا الصندوق الكرتوني."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a cardboard box usually used for?",
+        "answer": "Storing or carrying things.",
+        "options": [
+          "Storing or carrying things.",
+          "Measuring body temperature.",
+          "Making phone calls.",
+          "Cleaning a window."
+        ],
+        "explanation_en": "A “box” is a container; it can also mean a small square space on a form or screen."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "boy",
+      "word": "boy",
+      "level": "A1",
+      "source_definition": "A male child or young male person.",
+      "source_ar": "ولد؛ صبي",
+      "collocations": [
+        {
+          "en": "young boy",
+          "ar": "ولد صغير"
+        },
+        {
+          "en": "school boy",
+          "ar": "تلميذ"
+        }
+      ],
+      "additional_example": {
+        "en": "The boy is reading a book in the garden.",
+        "ar": "يقرأ الولد كتابًا في الحديقة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word refers to a male child?",
+        "answer": "Boy.",
+        "options": [
+          "Boy.",
+          "Girl.",
+          "Woman.",
+          "Mother."
+        ],
+        "explanation_en": "A “boy” is a male child or young male person."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "boyfriend",
+      "word": "boyfriend",
+      "level": "A1",
+      "source_definition": "A man or boy that someone is having a romantic relationship with.",
+      "source_ar": "حبيب؛ شريك عاطفي",
+      "collocations": [
+        {
+          "en": "her boyfriend",
+          "ar": "حبيبها"
+        },
+        {
+          "en": "boyfriend and girlfriend",
+          "ar": "حبيبان"
+        }
+      ],
+      "additional_example": {
+        "en": "She introduced her boyfriend to her family.",
+        "ar": "قدمت حبيبها إلى عائلتها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In everyday English, what does “boyfriend” usually mean?",
+        "answer": "A male romantic partner.",
+        "options": [
+          "A male romantic partner.",
+          "A male teacher at school.",
+          "A brother or cousin.",
+          "A male customer at a store."
+        ],
+        "explanation_en": "“Boyfriend” usually means a male romantic partner."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
