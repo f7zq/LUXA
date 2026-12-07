@@ -138,12 +138,6 @@ export function Games() {
                     <span>
                       {c.plays} · {g.section.last}: {c.last}
                     </span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="rounded-full border border-dashed border-line px-2 py-0.5 text-[9px] font-semibold">
-                        {g.daily.start}
-                      </span>
-                      {g.daily.note}
-                    </span>
                     <button
                       type="button"
                       onClick={() => setInviteFor(c.title)}
