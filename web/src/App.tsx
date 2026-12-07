@@ -11,8 +11,40 @@ import { useStore } from './store';
 /* Every screen is its own file, fetched when its address is opened, so the first page a visitor loads carries
    the frame and the front door only. While a screen is on its way the shell stays up and its middle column
    holds the loading shapes, so nothing stands empty and nothing jumps when the screen arrives. */
+const RELOAD_KEY = 'luxa-screen-reload';
+
 const screen = (load: () => Promise<Record<string, unknown>>, name: string) =>
-  lazy(async () => ({ default: (await load())[name] as ComponentType<any> }));
+  lazy(async () => {
+    try {
+      const module = await load();
+      try {
+        sessionStorage.removeItem(RELOAD_KEY);
+      } catch {
+        /* private mode blocks storage; the reload guard simply does not apply there */
+      }
+      return { default: module[name] as ComponentType<any> };
+    } catch (error) {
+      /* A tab left open across a deploy asks for a file the new build no longer has. Reload once so the page
+         picks up the current build instead of landing on the error screen. If the reload does not fix it the
+         error screen shows as usual, so a real fault is never hidden behind a reload loop. */
+      let reloaded = '1';
+      try {
+        reloaded = sessionStorage.getItem(RELOAD_KEY) ?? '';
+      } catch {
+        /* no storage: fall through to the error screen */
+      }
+      if (!reloaded) {
+        try {
+          sessionStorage.setItem(RELOAD_KEY, '1');
+        } catch {
+          /* no storage: fall through to the error screen */
+        }
+        window.location.reload();
+        return new Promise<never>(() => undefined);
+      }
+      throw error;
+    }
+  });
 
 const Signup = screen(() => import('./screens/Signup'), 'Signup');
 const Signin = screen(() => import('./screens/Signin'), 'Signin');
