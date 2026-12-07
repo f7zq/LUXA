@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "status": "reference-test-vectors-not-executed-as-runtime",
+  "vectors": [
+    {
+      "id": "CV-001",
+      "rule": "CONTENT_DUPLICATE_ITEM_ID",
+      "input": {
+        "ids": [
+          "a",
+          "b",
+          "a"
+        ]
+      },
+      "expected": {
+        "count": 1,
+        "blocking": true
+      }
+    },
+    {
+      "id": "CV-002",
+      "rule": "PATH_TARGET_MISSING",
+      "input": {
+        "content_ids": [
+          "a"
+        ],
+        "path_ids": [
+          "a",
+          "missing"
+        ]
+      },
+      "expected": {
+        "missing": [
+          "missing"
+        ]
+      }
+    },
+    {
+      "id": "CV-003",
+      "rule": "PATH_LEVEL_MISMATCH",
+      "input": {
+        "content": {
+          "a": "A1"
+        },
+        "path": {
+          "a": "A2"
+        }
+      },
+      "expected": {
+        "mismatch": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "CV-004",
+      "rule": "PREREQUISITE_MISSING",
+      "input": {
+        "activity": "b",
+        "requires": "x",
+        "known_ids": [
+          "a",
+          "b"
+        ]
+      },
+      "expected": {
+        "missing": "x"
+      }
+    },
+    {
+      "id": "CV-005",
+      "rule": "VOCAB_REQUIRED_FIELD_EMPTY",
+      "input": {
+        "word": "",
+        "pos": "Verb",
+        "ipa": "/x/",
+        "def": "meaning"
+      },
+      "expected": {
+        "field": "word",
+        "blocking": true
+      }
+    },
+    {
+      "id": "CV-006",
+      "rule": "VOCAB_EXAMPLE_MISSING",
+      "input": {
+        "examples": []
+      },
+      "expected": {
+        "blocking": true
+      }
+    },
+    {
+      "id": "CV-007",
+      "rule": "MCQ_ANSWER_KEY_INVALID",
+      "input": {
+        "answer": "B",
+        "options": [
+          "A",
+          "C"
+        ]
+      },
+      "expected": {
+        "matches": 0,
+        "blocking": true
+      }
+    },
+    {
+      "id": "CV-008",
+      "rule": "MCQ_DUPLICATE_OPTIONS",
+      "input": {
+        "answer": "A",
+        "options": [
+          "A",
+          "A",
+          "B"
+        ]
+      },
+      "expected": {
+        "duplicates": 1
+      }
+    },
+    {
+      "id": "CV-009",
+      "rule": "STAGE_MAP_ORPHAN_ID",
+      "input": {
+        "item_id": "orphan",
+        "content_ids": [
+          "a"
+        ]
+      },
+      "expected": {
+        "orphan": true
+      }
+    },
+    {
+      "id": "CV-010",
+      "rule": "DAILY_PACK_DIRECT_LIMIT",
+      "input": {
+        "direct_items": 21,
+        "limit": 20
+      },
+      "expected": {
+        "over_limit": true
+      }
+    },
+    {
+      "id": "CV-011",
+      "rule": "STORY_LINK_TARGET_MISSING",
+      "input": {
+        "linked_activity_id": "missing",
+        "content_ids": []
+      },
+      "expected": {
+        "missing": true
+      }
+    },
+    {
+      "id": "CV-012",
+      "rule": "STORY_NOT_APPROVED",
+      "input": {
+        "publication_status": "draft"
+      },
+      "expected": {
+        "blocked": true
+      }
+    },
+    {
+      "id": "CV-013",
+      "rule": "ASSET_NOT_VERIFIED",
+      "input": {
+        "asset_status": "planned"
+      },
+      "expected": {
+        "block_publish": true
+      }
+    },
+    {
+      "id": "CV-014",
+      "rule": "SEMANTIC_REVIEW_REQUIRED",
+      "input": {
+        "linguistic_review": "not-performed"
+      },
+      "expected": {
+        "human_review": true
+      }
+    },
+    {
+      "id": "CV-015",
+      "rule": "SUPPRESSION_EXPIRED",
+      "input": {
+        "waiver_expires": "past"
+      },
+      "expected": {
+        "reopen_finding": true
+      }
+    }
+  ]
+}
