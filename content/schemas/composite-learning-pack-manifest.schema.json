@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://luxa.example/schemas/composite-learning-pack-manifest.schema.json",
+  "title": "LUXA Composite Learning Pack Manifest",
+  "description": "Derived offline manifest for ordered learning activities. A valid schema instance is not by itself approval to import or publish.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "source_commit",
+    "source_hashes",
+    "pack_id",
+    "day",
+    "phase",
+    "type",
+    "target_minutes",
+    "expected_child_count",
+    "max_children_per_segment",
+    "ordered_child_ids",
+    "inline_projects",
+    "segments",
+    "manifest_checksum",
+    "legacy_compatible",
+    "consumer_status",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "policy_id": {
+      "const": "luxa-composite-learning-pack-v1"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{7,40}$"
+    },
+    "source_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packs",
+        "canonical_content",
+        "additional_stories"
+      ],
+      "properties": {
+        "packs": {
+          "$ref": "#/$defs/sha256"
+        },
+        "canonical_content": {
+          "$ref": "#/$defs/sha256"
+        },
+        "additional_stories": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "pack_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "day": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 90
+    },
+    "phase": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_minutes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "expected_child_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_children_per_segment": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "ordered_child_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "inline_projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/inlineProject"
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    },
+    "manifest_checksum": {
+      "$ref": "#/$defs/sha256"
+    },
+    "legacy_compatible": {
+      "type": "boolean"
+    },
+    "consumer_status": {
+      "enum": [
+        "within-legacy-limit",
+        "requires-composite-aware-consumer"
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "valid",
+        "findings"
+      ],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "inlineProject": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "output"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skill": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "segment_id",
+        "segment_index",
+        "start_index",
+        "end_index",
+        "child_count",
+        "child_ids",
+        "groups",
+        "atomic_group_ids",
+        "checksum"
+      ],
+      "properties": {
+        "segment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segment_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "child_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "child_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "foundation",
+              "vocabulary",
+              "grammar",
+              "story",
+              "project"
+            ]
+          }
+        },
+        "atomic_group_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "checksum": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}
