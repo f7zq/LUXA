@@ -104,34 +104,31 @@ export function Room() {
   return (
     <Shell path="/rooms" panes>
       {/* one fixed screen: the height under the app bar, nothing scrolls but the chat */}
-      <div className="flex h-[calc(100dvh-140px)] flex-col overflow-hidden lg:h-full lg:min-h-0">
+      <div className="flex h-[calc(100dvh-140px)] flex-col overflow-hidden pt-4 lg:h-full lg:min-h-0 lg:pt-0">
         <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:grid-rows-1">
           {/* the room: one card that holds the header, the stage, the facts and the controls */}
           <div className="flex min-h-0 flex-col">
-            <section className="card relative flex min-h-0 flex-col p-3 lg:flex-1 lg:p-4">
+            <section className="card relative flex min-h-0 flex-col p-3 lg:flex-1 lg:p-3.5">
               <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
 
-              <div className="relative flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <h1 className="m-0 truncate text-[15px] font-bold leading-tight text-ink">{room.name}</h1>
-                  <span className="mt-0.5 block truncate text-[10.5px] text-ink3">{room.topic}</span>
-                </div>
-                <div className="flex flex-none items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.08] px-2.5 py-1 text-[10px] font-semibold text-goldBright">
+              <div className="relative grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-2">
+                <h1 className="col-span-3 col-start-1 row-start-1 m-0 min-w-0 truncate text-[15px] font-bold leading-tight text-ink lg:order-1 lg:flex-none lg:text-[14px]">{room.name}</h1>
+                <span className="col-start-1 row-start-2 min-w-0 truncate text-[10.5px] leading-tight text-ink3 lg:order-2 lg:min-w-0 lg:flex-1 lg:text-[10px]">{room.topic}</span>
+                <span className="col-start-2 row-start-2 inline-flex flex-none items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.08] px-1.5 py-1 text-[10px] font-semibold text-goldBright lg:order-3">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-goldBright opacity-70" />
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-goldBright" />
                     </span>
                     {t.rooms.live} · {room.speakers.length + listeners.length}
                   </span>
-                  <span ref={eye} className="inline-flex">
+                  <span ref={eye} className="col-start-3 row-start-2 inline-flex lg:order-4">
                     <button
                       type="button"
                       onClick={() => setPeople((v) => !v)}
                       aria-haspopup="dialog"
                       aria-expanded={people}
                       aria-label={r.listenersTitle}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface2 px-2.5 py-1 text-[10px] font-semibold text-ink2"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface2 px-2 py-1 text-[10px] font-semibold text-ink2"
                     >
                       <Icon name="eye" size={13} />
                       {listeners.length}
@@ -175,22 +172,26 @@ export function Room() {
                         )}
                       </div>
                     ) : null}
-                </div>
               </div>
 
               {/* the stage takes the room card's middle and holds the speakers */}
-              <div className="relative flex min-h-0 flex-1 flex-wrap items-center justify-center gap-x-5 gap-y-3 py-4">
-                {room.speakers.map((key) => (
-                  <div key={key} className="flex w-[96px] flex-col items-center gap-1.5">
-                    <span className="relative grid h-14 w-14 place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] text-[15px] font-bold text-goldBright shadow-[0_0_0_5px_rgba(212,175,55,0.06)] lg:h-16 lg:w-16 lg:text-[16px]">
-                      {initials(key)}
-                      <span className="absolute -bottom-1 end-0 grid h-5 w-5 place-items-center rounded-full border border-gold/50 bg-[#12100e] text-goldBright lg:h-6 lg:w-6">
-                        <Glyph name="mic" size={11} />
+              <div className="relative flex min-h-0 flex-1 flex-col justify-center py-3 lg:py-4">
+                <span className="mb-2 hidden text-[10px] font-semibold tracking-wide text-ink3 lg:block lg:text-[10.5px]">
+                  {r.speakersLabel}
+                </span>
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-evenly lg:gap-x-4">
+                  {room.speakers.map((key) => (
+                    <div key={key} className="flex w-[96px] flex-col items-center gap-1.5 lg:w-[124px] lg:gap-2.5">
+                      <span className="relative grid h-14 w-14 place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] text-[15px] font-bold text-goldBright shadow-[0_0_0_5px_rgba(212,175,55,0.06)] lg:h-[92px] lg:w-[92px] lg:text-[22px] lg:shadow-[0_0_0_7px_rgba(212,175,55,0.07)]">
+                        {initials(key)}
+                        <span className="absolute -bottom-1 end-0 grid h-5 w-5 place-items-center rounded-full border border-gold/50 bg-[#12100e] text-goldBright lg:h-7 lg:w-7">
+                          <Glyph name="mic" size={13} />
+                        </span>
                       </span>
-                    </span>
-                    <span className="w-full break-words text-center text-[11px] font-semibold leading-[1.5] text-ink">{name(key)}</span>
-                  </div>
-                ))}
+                      <span className="w-full break-words text-center text-[11px] font-semibold leading-[1.5] text-ink lg:text-[13px]">{name(key)}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="relative hidden flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-3 text-[10.5px] text-ink3 lg:flex">

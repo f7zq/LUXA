@@ -492,6 +492,7 @@ export const room = {
   started: 'بدأت',
   topicLabel: 'الموضوع',
   noListeners: 'مفيش مستمعين في الغرفة دلوقتي.',
+  speakersLabel: 'المتحدثون',
   chat: [
     { id: 'm1', from: 'mariam', text: 'أهلاً بيكم، هنبدأ بعد دقيقة.', time: '٩:٠٠ م' },
     { id: 'm2', from: 'yousef', text: 'أنا معايا ١٨ كلمة مستحقة للمراجعة النهاردة.', time: '٩:٠١ م' },
