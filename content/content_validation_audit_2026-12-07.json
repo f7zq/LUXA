@@ -10,624 +10,454 @@
     "content/lexicon_learning_stage_map.json",
     "content/stories_additional_23.json",
     "content/library_story_catalogue_45_draft.json",
-    "content/learning_asset_manifest.json",
-    "content/learning_assessment_blueprint.json"
+    "content/learning_asset_manifest.json"
   ],
-  "method": "Deterministic structural checks over fetched source JSON; no semantic linguistic judgement, network asset existence check, audio playback, or runtime/database test.",
+  "method": "Deterministic structural checks. Story IDs are resolved across canonical content plus the separate 23-row story draft file. Daily direct counts include only the four *_item_ids arrays.",
   "stats": {
-    "content_rows": 3111,
-    "content_id_unique": 3111,
+    "canonical_content_rows": 3111,
+    "canonical_unique_ids": 3111,
     "path_rows": 3111,
-    "path_id_unique": 3111,
-    "stage_map_rows": 3000,
-    "daily_pack_count": 90,
-    "new_story_rows": 23,
+    "path_unique_ids": 3111,
+    "stage_map_entries": 3000,
+    "daily_packs": 90,
+    "additional_story_rows": 23,
     "catalogue_stories": 45,
-    "issues": 174,
+    "total_findings": 151,
     "by_rule": {
+      "DAILY_PACK_DIRECT_LIMIT": 56,
       "MCQ_ANSWER_KEY_INVALID": 2,
       "MCQ_DUPLICATE_OPTIONS": 2,
-      "DAILY_PACK_UNKNOWN_CONTENT_ID": 23,
-      "DAILY_PACK_DIRECT_LIMIT": 56,
-      "STORY_LINK_TARGET_MISSING": 23,
       "STORY_NOT_APPROVED": 45,
-      "STORY_EDITORIAL_REVIEW_REQUIRED": 23
+      "STORY_EDITORIAL_REVIEW_REQUIRED": 23,
+      "STORY_HUMAN_REVIEW_PENDING": 23
     },
     "by_severity": {
+      "medium": 147,
       "critical": 2,
-      "high": 48,
-      "medium": 124
+      "high": 2
     },
-    "blocking": 174
+    "blocking_findings": 151
   },
   "findings": [
-    {
-      "rule": "MCQ_ANSWER_KEY_INVALID",
-      "severity": "critical",
-      "blocking": true,
-      "entity": "f03",
-      "detail": "Question 0: answer appears 4 times in options"
-    },
-    {
-      "rule": "MCQ_DUPLICATE_OPTIONS",
-      "severity": "high",
-      "blocking": true,
-      "entity": "f03",
-      "detail": "Question 0: duplicate options"
-    },
-    {
-      "rule": "MCQ_ANSWER_KEY_INVALID",
-      "severity": "critical",
-      "blocking": true,
-      "entity": "f06",
-      "detail": "Question 2: answer appears 4 times in options"
-    },
-    {
-      "rule": "MCQ_DUPLICATE_OPTIONS",
-      "severity": "high",
-      "blocking": true,
-      "entity": "f06",
-      "detail": "Question 2: duplicate options"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-1",
-      "detail": "story_item_ids references st-foundation-01"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-2",
-      "detail": "story_item_ids references st-foundation-02"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-4",
-      "detail": "story_item_ids references st-foundation-03"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-6",
-      "detail": "story_item_ids references st-foundation-04"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-9",
-      "detail": "story_item_ids references st-foundation-05"
-    },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-11",
-      "detail": "72 direct array entries; documented current consumer limit is 20"
+      "detail": "62 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-12",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-13",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-15",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-16",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-17",
-      "detail": "71 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-18",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-19",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-20",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-22",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-23",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-24",
-      "detail": "story_item_ids references st-a1-08"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-24",
-      "detail": "71 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-25",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-26",
-      "detail": "story_item_ids references st-a1-09"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-26",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-27",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-29",
-      "detail": "story_item_ids references st-a1-10"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-29",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-30",
-      "detail": "67 direct array entries; documented current consumer limit is 20"
+      "detail": "59 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-31",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-32",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-33",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-34",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-36",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-37",
-      "detail": "67 direct array entries; documented current consumer limit is 20"
+      "detail": "59 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-38",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-39",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-40",
-      "detail": "story_item_ids references st-a2-06"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-40",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-41",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-43",
-      "detail": "story_item_ids references st-a2-07"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-43",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-44",
-      "detail": "story_item_ids references st-a2-08"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-44",
-      "detail": "67 direct array entries; documented current consumer limit is 20"
+      "detail": "59 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-45",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-46",
-      "detail": "story_item_ids references st-a2-09"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-46",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-47",
-      "detail": "68 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-48",
-      "detail": "story_item_ids references st-a2-10"
+      "detail": "60 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-48",
-      "detail": "70 direct array entries; documented current consumer limit is 20"
+      "detail": "61 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-50",
-      "detail": "65 direct array entries; documented current consumer limit is 20"
+      "detail": "58 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-51",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-52",
-      "detail": "53 direct array entries; documented current consumer limit is 20"
+      "detail": "46 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-53",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-54",
-      "detail": "51 direct array entries; documented current consumer limit is 20"
+      "detail": "45 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-55",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-57",
-      "detail": "53 direct array entries; documented current consumer limit is 20"
+      "detail": "46 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-58",
-      "detail": "55 direct array entries; documented current consumer limit is 20"
+      "detail": "47 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-59",
-      "detail": "53 direct array entries; documented current consumer limit is 20"
+      "detail": "46 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-60",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-61",
-      "detail": "51 direct array entries; documented current consumer limit is 20"
+      "detail": "45 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-62",
-      "detail": "53 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-64",
-      "detail": "story_item_ids references st-b1-06"
+      "detail": "46 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-64",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-65",
-      "detail": "51 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-66",
-      "detail": "story_item_ids references st-b1-07"
+      "detail": "45 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-66",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-67",
-      "detail": "53 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-68",
-      "detail": "story_item_ids references st-b1-08"
+      "detail": "46 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-68",
-      "detail": "55 direct array entries; documented current consumer limit is 20"
+      "detail": "47 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-69",
-      "detail": "53 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-71",
-      "detail": "story_item_ids references st-b1-09"
+      "detail": "46 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-71",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-72",
-      "detail": "51 direct array entries; documented current consumer limit is 20"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-73",
-      "detail": "story_item_ids references st-b1-10"
+      "detail": "45 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-73",
-      "detail": "57 direct array entries; documented current consumer limit is 20"
+      "detail": "48 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-74",
-      "detail": "53 direct array entries; documented current consumer limit is 20"
+      "detail": "46 direct item IDs; documented consumer limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-75",
-      "detail": "51 direct array entries; documented current consumer limit is 20"
+      "detail": "45 direct item IDs; documented consumer limit=20"
     },
     {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
+      "rule": "MCQ_ANSWER_KEY_INVALID",
+      "severity": "critical",
       "blocking": true,
-      "entity": "day-83",
-      "detail": "story_item_ids references st-b2-06"
+      "entity": "f03",
+      "detail": "q0: answer=\"My name is Sara.\"; matching_options=4"
     },
     {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
+      "rule": "MCQ_DUPLICATE_OPTIONS",
       "severity": "high",
       "blocking": true,
-      "entity": "day-85",
-      "detail": "story_item_ids references st-b2-07"
+      "entity": "f03",
+      "detail": "q0"
     },
     {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
+      "rule": "MCQ_ANSWER_KEY_INVALID",
+      "severity": "critical",
       "blocking": true,
-      "entity": "day-86",
-      "detail": "story_item_ids references st-b2-08"
+      "entity": "f06",
+      "detail": "q2: answer=\"Today is Monday.\"; matching_options=4"
     },
     {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
+      "rule": "MCQ_DUPLICATE_OPTIONS",
       "severity": "high",
       "blocking": true,
-      "entity": "day-87",
-      "detail": "story_item_ids references st-b2-09"
-    },
-    {
-      "rule": "DAILY_PACK_UNKNOWN_CONTENT_ID",
-      "severity": "high",
-      "blocking": true,
-      "entity": "day-88",
-      "detail": "story_item_ids references st-b2-10"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-foundation-01",
-      "detail": "No canonical activity st-foundation-01"
+      "entity": "f06",
+      "detail": "q2"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -641,14 +471,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-01",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-foundation-02",
-      "detail": "No canonical activity st-foundation-02"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -662,14 +485,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-02",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-foundation-03",
-      "detail": "No canonical activity st-foundation-03"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -683,14 +499,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-03",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-foundation-04",
-      "detail": "No canonical activity st-foundation-04"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -704,14 +513,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-04",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-foundation-05",
-      "detail": "No canonical activity st-foundation-05"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -725,7 +527,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-05",
-      "detail": "Editorial review flag is true"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -777,13 +579,6 @@
       "detail": "publication_status=draft"
     },
     {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a1-08",
-      "detail": "No canonical activity st-a1-08"
-    },
-    {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
@@ -795,14 +590,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-08",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a1-09",
-      "detail": "No canonical activity st-a1-09"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -816,14 +604,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-09",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a1-10",
-      "detail": "No canonical activity st-a1-10"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -837,7 +618,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-10",
-      "detail": "Editorial review flag is true"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -875,13 +656,6 @@
       "detail": "publication_status=draft"
     },
     {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a2-06",
-      "detail": "No canonical activity st-a2-06"
-    },
-    {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
@@ -893,14 +667,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-06",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a2-07",
-      "detail": "No canonical activity st-a2-07"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -914,14 +681,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-07",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a2-08",
-      "detail": "No canonical activity st-a2-08"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -935,14 +695,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-08",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a2-09",
-      "detail": "No canonical activity st-a2-09"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -956,14 +709,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-09",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-a2-10",
-      "detail": "No canonical activity st-a2-10"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -977,7 +723,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-10",
-      "detail": "Editorial review flag is true"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1015,13 +761,6 @@
       "detail": "publication_status=draft"
     },
     {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b1-06",
-      "detail": "No canonical activity st-b1-06"
-    },
-    {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
@@ -1033,14 +772,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-06",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b1-07",
-      "detail": "No canonical activity st-b1-07"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1054,14 +786,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-07",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b1-08",
-      "detail": "No canonical activity st-b1-08"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1075,14 +800,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-08",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b1-09",
-      "detail": "No canonical activity st-b1-09"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1096,14 +814,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-09",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b1-10",
-      "detail": "No canonical activity st-b1-10"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1117,7 +828,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-10",
-      "detail": "Editorial review flag is true"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1155,13 +866,6 @@
       "detail": "publication_status=draft"
     },
     {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b2-06",
-      "detail": "No canonical activity st-b2-06"
-    },
-    {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
@@ -1173,14 +877,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-06",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b2-07",
-      "detail": "No canonical activity st-b2-07"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1194,14 +891,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-07",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b2-08",
-      "detail": "No canonical activity st-b2-08"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1215,14 +905,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-08",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b2-09",
-      "detail": "No canonical activity st-b2-09"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1236,14 +919,7 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-09",
-      "detail": "Editorial review flag is true"
-    },
-    {
-      "rule": "STORY_LINK_TARGET_MISSING",
-      "severity": "high",
-      "blocking": true,
-      "entity": "st-b2-10",
-      "detail": "No canonical activity st-b2-10"
+      "detail": "editorial_review_required=true"
     },
     {
       "rule": "STORY_NOT_APPROVED",
@@ -1257,7 +933,168 @@
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-10",
-      "detail": "Editorial review flag is true"
+      "detail": "editorial_review_required=true"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-foundation-01",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-foundation-02",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-foundation-03",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-foundation-04",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-foundation-05",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a1-08",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a1-09",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a1-10",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a2-06",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a2-07",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a2-08",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a2-09",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-a2-10",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b1-06",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b1-07",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b1-08",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b1-09",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b1-10",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b2-06",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b2-07",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b2-08",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b2-09",
+      "detail": "content_review.status=editorial-review-required"
+    },
+    {
+      "rule": "STORY_HUMAN_REVIEW_PENDING",
+      "severity": "medium",
+      "blocking": true,
+      "entity": "st-b2-10",
+      "detail": "content_review.status=editorial-review-required"
     }
   ]
 }
