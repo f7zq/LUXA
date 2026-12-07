@@ -3209,6 +3209,7 @@ export const uk = {
     "noListeners": "У кімнаті ще немає слухачів.",
     "topicLabel": "Тема",
     "started": "розпочато",
-    "host": "Хост"
+    "host": "Хост",
+    "speakersLabel": "На сцені"
   }
 };

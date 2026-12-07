@@ -3209,6 +3209,7 @@ export const ja = {
     "noListeners": "ルームにはまだリスナーがいません。",
     "host": "ホスト",
     "topicLabel": "トピック",
-    "started": "開始しました"
+    "started": "開始しました",
+    "speakersLabel": "ステージ上"
   }
 };

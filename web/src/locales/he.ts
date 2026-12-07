@@ -3209,6 +3209,7 @@ export const he = {
     "noListeners": "עדיין אין מאזינים בחדר.",
     "host": "מְאָרֵחַ",
     "topicLabel": "נוֹשֵׂא",
-    "started": "התחיל"
+    "started": "התחיל",
+    "speakersLabel": "על הבמה"
   }
 };

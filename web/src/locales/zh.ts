@@ -3209,6 +3209,7 @@ export const zh = {
     "noListeners": "房间里还没有听众。",
     "started": "开始",
     "host": "主持人",
-    "topicLabel": "话题"
+    "topicLabel": "话题",
+    "speakersLabel": "舞台上"
   }
 };

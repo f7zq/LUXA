@@ -593,7 +593,7 @@ export const en: Dict = {
     started: 'Started',
     topicLabel: 'Topic',
     noListeners: 'No listeners in the room yet.',
-    speakersLabel: 'Speakers',
+    speakersLabel: 'On stage',
     chat: [
       { id: 'm1', from: 'mariam', text: 'Welcome in, we start in a minute.', time: '9:00 PM' },
       { id: 'm2', from: 'yousef', text: 'I have 18 words due for review today.', time: '9:01 PM' },

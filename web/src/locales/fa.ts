@@ -3209,6 +3209,7 @@ export const fa = {
     "noListeners": "هنوز شنونده ای در اتاق نیست.",
     "started": "شروع شد",
     "topicLabel": "موضوع",
-    "host": "میزبان"
+    "host": "میزبان",
+    "speakersLabel": "روی صحنه"
   }
 };

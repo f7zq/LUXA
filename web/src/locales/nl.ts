@@ -3209,6 +3209,7 @@ export const nl = {
     "noListeners": "Er zijn nog geen luisteraars in de kamer.",
     "topicLabel": "Onderwerp",
     "started": "Gestart",
-    "host": "Gastheer"
+    "host": "Gastheer",
+    "speakersLabel": "Op het podium"
   }
 };

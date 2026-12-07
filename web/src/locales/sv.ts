@@ -3209,6 +3209,7 @@ export const sv = {
     "noListeners": "Inga lyssnare i rummet ännu.",
     "host": "Värd",
     "topicLabel": "Ämne",
-    "started": "Startade"
+    "started": "Startade",
+    "speakersLabel": "På scenen"
   }
 };

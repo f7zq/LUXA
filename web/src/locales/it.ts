@@ -3209,6 +3209,7 @@ export const it = {
     "noListeners": "Nessun ascoltatore nella stanza ancora.",
     "started": "Iniziato",
     "host": "Ospite",
-    "topicLabel": "Argomento"
+    "topicLabel": "Argomento",
+    "speakersLabel": "Sul palco"
   }
 };

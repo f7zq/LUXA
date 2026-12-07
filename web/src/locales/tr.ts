@@ -3209,6 +3209,7 @@ export const tr = {
     "noListeners": "Henüz odada dinleyici yok.",
     "topicLabel": "Başlık",
     "host": "Ev sahibi",
-    "started": "Başlatıldı"
+    "started": "Başlatıldı",
+    "speakersLabel": "Sahnede"
   }
 };

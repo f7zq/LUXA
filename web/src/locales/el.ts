@@ -3209,6 +3209,7 @@ export const el = {
     "noListeners": "Δεν υπάρχουν ακόμη ακροατές στην αίθουσα.",
     "host": "Πλήθος",
     "topicLabel": "Θέμα",
-    "started": "Ξεκίνησε"
+    "started": "Ξεκίνησε",
+    "speakersLabel": "Επί σκηνής"
   }
 };

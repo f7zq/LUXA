@@ -3209,6 +3209,7 @@ export const ur = {
     "noListeners": "کمرے میں ابھی تک کوئی سننے والا نہیں ہے۔",
     "started": "شروع کر دیا۔",
     "host": "میزبان",
-    "topicLabel": "موضوع"
+    "topicLabel": "موضوع",
+    "speakersLabel": "اسٹیج پر"
   }
 };

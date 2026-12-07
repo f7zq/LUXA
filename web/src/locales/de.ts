@@ -3209,6 +3209,7 @@ export const de = {
     "noListeners": "Noch sind keine Zuhörer im Raum.",
     "host": "Gastgeber",
     "started": "Begonnen",
-    "topicLabel": "Thema"
+    "topicLabel": "Thema",
+    "speakersLabel": "Auf der Bühne"
   }
 };

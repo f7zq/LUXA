@@ -3209,6 +3209,7 @@ export const ru = {
     "noListeners": "Слушателей в комнате пока нет.",
     "topicLabel": "Тема",
     "host": "Хозяин",
-    "started": "Началось"
+    "started": "Началось",
+    "speakersLabel": "На сцене"
   }
 };

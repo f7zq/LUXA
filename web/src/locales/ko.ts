@@ -3209,6 +3209,7 @@ export const ko = {
     "noListeners": "아직 방에 청취자가 없습니다.",
     "topicLabel": "주제",
     "host": "주인",
-    "started": "시작됨"
+    "started": "시작됨",
+    "speakersLabel": "무대에서"
   }
 };

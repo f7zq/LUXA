@@ -3209,6 +3209,7 @@ export const hi = {
     "noListeners": "अभी तक कमरे में कोई श्रोता नहीं है।",
     "started": "शुरू कर दिया",
     "topicLabel": "विषय",
-    "host": "मेज़बान"
+    "host": "मेज़बान",
+    "speakersLabel": "स्टेज पर"
   }
 };

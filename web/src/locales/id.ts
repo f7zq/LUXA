@@ -3209,6 +3209,7 @@ export const id = {
     "noListeners": "Belum ada pendengar di ruangan itu.",
     "host": "Tuan rumah",
     "started": "Dimulai",
-    "topicLabel": "Topik"
+    "topicLabel": "Topik",
+    "speakersLabel": "Di atas panggung"
   }
 };
