@@ -283,7 +283,7 @@ export function Room() {
                   to="/rooms"
                   aria-label={r.leave}
                   title={r.leave}
-                  className="grid h-11 w-11 place-items-center rounded-full border border-[#e05a4e]/50 bg-[#e05a4e]/10 text-[#f08a80] lg:h-12 lg:w-12"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-danger/50 bg-danger/10 text-danger lg:h-12 lg:w-12"
                 >
                   <Glyph name="phoneOff" />
                 </Link>

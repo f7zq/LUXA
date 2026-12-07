@@ -12,10 +12,10 @@ export function SaveErrorBar() {
   return (
     <div
       role="alert"
-      className="fixed inset-x-3 top-[calc(60px+env(safe-area-inset-top,0px))] z-50 mx-auto flex w-fit max-w-[calc(100%-24px)] items-center gap-2 rounded-full border border-[#e05a4e]/50 bg-surface2 px-3 py-1.5 shadow-pop lg:top-[76px]"
+      className="fixed inset-x-3 top-[calc(60px+env(safe-area-inset-top,0px))] z-50 mx-auto flex w-fit max-w-[calc(100%-24px)] items-center gap-2 rounded-full border border-danger/50 bg-surface2 px-3 py-1.5 shadow-pop lg:top-[76px]"
     >
       <Icon name="flag" size={13} />
-      <span className="min-w-0 truncate text-[11px] font-semibold text-[#f08a80]">{d.saveText}</span>
+      <span className="min-w-0 truncate text-[11px] font-semibold text-danger">{d.saveText}</span>
       <button
         type="button"
         onClick={retrySave}

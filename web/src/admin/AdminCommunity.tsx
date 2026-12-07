@@ -97,13 +97,13 @@ export function AdminCommunity() {
                           </span>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full border border-[#c05a4a]/45 px-2 py-0.5 text-[9.5px] text-[#d98374]">
+                          <span className="rounded-full border border-danger/45 px-2 py-0.5 text-[9.5px] text-danger">
                             {d.reason}: {item.reason}
                           </span>
                           <button type="button" onClick={() => act(item.id)} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">
                             {d.keep}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-[#c05a4a]/45 px-2.5 text-[10.5px] font-semibold text-[#d98374]">
+                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-danger/45 px-2.5 text-[10.5px] font-semibold text-danger">
                             {d.remove}
                           </button>
                           <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">

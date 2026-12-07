@@ -12,6 +12,14 @@ const TABS: Tab[] = ['general', 'signup', 'pages', 'seo', 'integrations', 'roles
 const ROLES = ['owner', 'admin', 'editor', 'moderator'] as const;
 const PERMS = ['view', 'create', 'edit', 'remove', 'publish'] as const;
 
+const visitorTz = (() => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo';
+  } catch {
+    return 'Africa/Cairo';
+  }
+})();
+
 export function AdminSettings() {
   const c = useAdminCopy();
   const d = c.settings;
@@ -91,7 +99,7 @@ export function AdminSettings() {
             {rows([
               { k: d.generalRows.name, v: 'LUXA' },
               { k: d.generalRows.lang, v: 'العربية' },
-              { k: d.generalRows.tz, v: 'Africa/Cairo' },
+              { k: d.generalRows.tz, v: visitorTz },
               { k: d.generalRows.contact, v: 'support@luxa.example' },
             ])}
           </section>

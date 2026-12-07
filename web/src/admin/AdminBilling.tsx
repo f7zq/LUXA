@@ -59,7 +59,7 @@ export function AdminBilling() {
     s === 'paid'
       ? 'border-gold/45 text-goldBright'
       : s === 'failed'
-        ? 'border-[#c05a4a]/50 text-[#d98374]'
+        ? 'border-danger/50 text-danger'
         : 'border-line text-ink3';
 
   return (
