@@ -101,3 +101,6 @@
 
 - [تقرير دفعة إثراء المفردات السادسة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-06-REPORT.md)
 - [بيانات إثراء المفردات — الدفعة السادسة](../../content/vocabulary_enrichment_batch_06_v0.8.1.json)
+
+- [تقرير دفعة إثراء المفردات السابعة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-07-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة السابعة](../../content/vocabulary_enrichment_batch_07_v0.8.1.json)

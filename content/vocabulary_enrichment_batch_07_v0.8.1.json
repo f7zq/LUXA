@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Seventh controlled batch enriching the next 20 uncovered vocabulary sense IDs in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "anymore",
+      "word": "anymore",
+      "level": "A2",
+      "source_definition": "Used in negative sentences and questions to mean \"any longer\" or \"now.\"",
+      "collocations": [
+        {
+          "en": "not anymore",
+          "ar": "لم يعد / ليس بعد الآن"
+        },
+        {
+          "en": "don't work here anymore",
+          "ar": "لا أعمل هنا بعد الآن"
+        }
+      ],
+      "additional_example": {
+        "en": "I don't use that old phone anymore.",
+        "ar": "لم أعد أستخدم ذلك الهاتف القديم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “anymore” correctly?",
+        "answer": "She doesn't live here anymore.",
+        "options": [
+          "She anymore lives here.",
+          "She doesn't live here anymore.",
+          "She lives anymore here.",
+          "Anymore she live here."
+        ],
+        "explanation_en": "In this meaning, “anymore” commonly appears in negative sentences."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anyone",
+      "word": "anyone",
+      "level": "A1",
+      "source_definition": "Any person at all.",
+      "collocations": [
+        {
+          "en": "anyone else",
+          "ar": "أي شخص آخر"
+        },
+        {
+          "en": "anyone can",
+          "ar": "يمكن لأي شخص أن"
+        }
+      ],
+      "additional_example": {
+        "en": "Does anyone know where the nearest bus stop is?",
+        "ar": "هل يعرف أي شخص مكان أقرب موقف للحافلات؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “anyone” refer to?",
+        "answer": "any person",
+        "options": [
+          "any place",
+          "any person",
+          "any time",
+          "any amount"
+        ],
+        "explanation_en": "“Anyone” refers to any person and is common in questions and negatives."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anything",
+      "word": "anything",
+      "level": "A1",
+      "source_definition": "Any object, event, or action.",
+      "collocations": [
+        {
+          "en": "anything else",
+          "ar": "أي شيء آخر"
+        },
+        {
+          "en": "not anything",
+          "ar": "لا شيء"
+        }
+      ],
+      "additional_example": {
+        "en": "Would you like anything else with your coffee?",
+        "ar": "هل ترغب في أي شيء آخر مع قهوتك؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word refers to an object, event, or action?",
+        "answer": "anything",
+        "options": [
+          "anyone",
+          "anywhere",
+          "anything",
+          "anybody"
+        ],
+        "explanation_en": "“Anything” refers to a thing, action, or matter, not a person or place."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anyway",
+      "word": "anyway",
+      "level": "A2",
+      "source_definition": "Used to change the topic, end a conversation, or show something happens despite a problem.",
+      "collocations": [
+        {
+          "en": "anyway, let's begin",
+          "ar": "على أي حال، لنبدأ"
+        },
+        {
+          "en": "thanks anyway",
+          "ar": "شكرًا على أي حال"
+        }
+      ],
+      "additional_example": {
+        "en": "It was raining, but we went for a walk anyway.",
+        "ar": "كانت السماء تمطر، لكننا ذهبنا في نزهة على أي حال."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “anyway” show in this sentence: “It was difficult, but I tried anyway”?",
+        "answer": "the action happened despite the difficulty",
+        "options": [
+          "the action happened despite the difficulty",
+          "the speaker forgot the topic",
+          "the action happened next year",
+          "the speaker is asking for directions"
+        ],
+        "explanation_en": "“Anyway” can show that something happens despite a problem or difficulty."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anywhere",
+      "word": "anywhere",
+      "level": "A2",
+      "source_definition": "In or to any place.",
+      "collocations": [
+        {
+          "en": "go anywhere",
+          "ar": "يذهب إلى أي مكان"
+        },
+        {
+          "en": "not anywhere near",
+          "ar": "ليس قريبًا على الإطلاق من"
+        }
+      ],
+      "additional_example": {
+        "en": "You can sit anywhere you like.",
+        "ar": "يمكنك الجلوس في أي مكان تريده."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “anywhere” refer to?",
+        "answer": "any place",
+        "options": [
+          "any person",
+          "any place",
+          "any object",
+          "any time"
+        ],
+        "explanation_en": "“Anywhere” refers to any place or location."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "apart",
+      "word": "apart",
+      "level": "B1",
+      "source_definition": "Separated by distance or time, or into pieces.",
+      "collocations": [
+        {
+          "en": "fall apart",
+          "ar": "يتفكك"
+        },
+        {
+          "en": "far apart",
+          "ar": "متباعدان"
+        }
+      ],
+      "additional_example": {
+        "en": "The two villages are only five miles apart.",
+        "ar": "تفصل بين القريتين مسافة خمسة أميال فقط."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If two houses are far apart, they are…",
+        "answer": "separated by a large distance",
+        "options": [
+          "next door to each other",
+          "separated by a large distance",
+          "inside the same room",
+          "exactly the same house"
+        ],
+        "explanation_en": "“Apart” describes separation in space, time, or into pieces."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "apartment",
+      "word": "apartment",
+      "level": "A1",
+      "source_definition": "A set of rooms for living in, usually on one floor of a larger building.",
+      "collocations": [
+        {
+          "en": "apartment building",
+          "ar": "مبنى سكني للشقق"
+        },
+        {
+          "en": "rent an apartment",
+          "ar": "يستأجر شقة"
+        }
+      ],
+      "additional_example": {
+        "en": "They are looking for a two-bedroom apartment near the station.",
+        "ar": "إنهما يبحثان عن شقة بغرفتي نوم بالقرب من المحطة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In American English, what is an apartment?",
+        "answer": "a set of rooms in a residential building",
+        "options": [
+          "a single piece of furniture",
+          "a set of rooms in a residential building",
+          "a place to repair cars",
+          "a small shop"
+        ],
+        "explanation_en": "“Apartment” is the usual American English word for a home unit in a larger building."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "apologize",
+      "word": "apologize",
+      "level": "B1",
+      "source_definition": "To say you are sorry for doing something wrong or hurting someone.",
+      "collocations": [
+        {
+          "en": "apologize for being late",
+          "ar": "يعتذر عن التأخر"
+        },
+        {
+          "en": "apologize to someone",
+          "ar": "يعتذر لشخص"
+        }
+      ],
+      "additional_example": {
+        "en": "I called to apologize for missing your birthday dinner.",
+        "ar": "اتصلت لأعتذر عن عدم حضوري عشاء عيد ميلادك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct phrase.",
+        "answer": "apologize for a mistake",
+        "options": [
+          "apologize a mistake",
+          "apologize for a mistake",
+          "apologize to a mistake",
+          "apologize with a mistake"
+        ],
+        "explanation_en": "Use “apologize for” before the action or thing you are sorry about."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "app",
+      "word": "app",
+      "level": "A2",
+      "source_definition": "Short for \"application,\" a computer program designed for a phone, tablet, or computer.",
+      "collocations": [
+        {
+          "en": "mobile app",
+          "ar": "تطبيق للهاتف"
+        },
+        {
+          "en": "download an app",
+          "ar": "ينزّل تطبيقًا"
+        }
+      ],
+      "additional_example": {
+        "en": "I use a dictionary app to check new words.",
+        "ar": "أستخدم تطبيق قاموس للتحقق من الكلمات الجديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an app?",
+        "answer": "a software program",
+        "options": [
+          "a type of paper",
+          "a software program",
+          "a computer cable",
+          "a building"
+        ],
+        "explanation_en": "“App” is the common short form of “application,” a software program."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "apparent",
+      "word": "apparent",
+      "level": "B2",
+      "source_definition": "Easy to see or understand; obvious.",
+      "collocations": [
+        {
+          "en": "become apparent",
+          "ar": "يتضح"
+        },
+        {
+          "en": "for no apparent reason",
+          "ar": "من دون سبب واضح"
+        }
+      ],
+      "additional_example": {
+        "en": "It soon became apparent that we needed more time.",
+        "ar": "سرعان ما اتضح أننا نحتاج إلى مزيد من الوقت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a problem is apparent, it is…",
+        "answer": "easy to notice or understand",
+        "options": [
+          "impossible to see",
+          "easy to notice or understand",
+          "not important",
+          "already solved"
+        ],
+        "explanation_en": "“Apparent” means clear or easy to notice, though it can sometimes mean seeming rather than certain."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "apparently",
+      "word": "apparently",
+      "level": "B2",
+      "source_definition": "According to what people say or what seems to be true, though you are not completely sure.",
+      "collocations": [
+        {
+          "en": "apparently true",
+          "ar": "يبدو أنه صحيح"
+        },
+        {
+          "en": "apparently unaware",
+          "ar": "يبدو أنه غير مدرك"
+        }
+      ],
+      "additional_example": {
+        "en": "Apparently, the meeting has been moved to Friday.",
+        "ar": "يبدو أن الاجتماع قد نُقل إلى يوم الجمعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “apparently” suggest?",
+        "answer": "something seems true based on available information",
+        "options": [
+          "the speaker is completely certain from direct proof",
+          "something seems true based on available information",
+          "something is impossible",
+          "something happened every day"
+        ],
+        "explanation_en": "“Apparently” signals that information seems true or has been reported, but may not be fully confirmed."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "appeal",
+      "word": "appeal",
+      "level": "B2",
+      "source_definition": "A serious request for help, or the quality of being attractive; to interest someone or ask for help.",
+      "collocations": [
+        {
+          "en": "strong appeal",
+          "ar": "جاذبية كبيرة"
+        },
+        {
+          "en": "appeal for help",
+          "ar": "نداء لطلب المساعدة"
+        }
+      ],
+      "additional_example": {
+        "en": "The charity made an appeal for donations after the storm.",
+        "ar": "أطلقت الجمعية الخيرية نداءً للتبرع بعد العاصفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “The group made an appeal for help,” what does “appeal” mean?",
+        "answer": "a serious request",
+        "options": [
+          "a serious request",
+          "a type of building",
+          "a final answer",
+          "a daily routine"
+        ],
+        "explanation_en": "“Appeal” can mean a serious request; it can also mean attractiveness or interest."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "appear",
+      "word": "appear",
+      "level": "A2",
+      "source_definition": "To become visible or arrive, or to seem to be a certain way.",
+      "collocations": [
+        {
+          "en": "appear suddenly",
+          "ar": "يظهر فجأة"
+        },
+        {
+          "en": "appear to be",
+          "ar": "يبدو أنه"
+        }
+      ],
+      "additional_example": {
+        "en": "A message appeared on the screen after I restarted the computer.",
+        "ar": "ظهرت رسالة على الشاشة بعد أن أعدت تشغيل الكمبيوتر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “appear” to mean “seem”?",
+        "answer": "He appears to be tired.",
+        "options": [
+          "The sun will appear at 6 a.m.",
+          "He appears to be tired.",
+          "Please appear the document.",
+          "I appear my homework."
+        ],
+        "explanation_en": "“Appear” can mean become visible or seem to be a certain way."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "appearance",
+      "word": "appearance",
+      "level": "A2",
+      "source_definition": "The way someone or something looks, or the act of arriving somewhere.",
+      "collocations": [
+        {
+          "en": "physical appearance",
+          "ar": "المظهر الخارجي"
+        },
+        {
+          "en": "make an appearance",
+          "ar": "يظهر / يحضر"
+        }
+      ],
+      "additional_example": {
+        "en": "The building's appearance changed after the renovation.",
+        "ar": "تغير مظهر المبنى بعد التجديد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “appearance” mean in “physical appearance”?",
+        "answer": "the way someone looks",
+        "options": [
+          "the way someone looks",
+          "the sound someone makes",
+          "the place someone works",
+          "the food someone eats"
+        ],
+        "explanation_en": "“Appearance” often means the way a person or thing looks."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "apple",
+      "word": "apple",
+      "level": "A1",
+      "source_definition": "A round, sweet fruit with red, green, or yellow skin.",
+      "collocations": [
+        {
+          "en": "apple pie",
+          "ar": "فطيرة التفاح"
+        },
+        {
+          "en": "apple juice",
+          "ar": "عصير التفاح"
+        }
+      ],
+      "additional_example": {
+        "en": "She packed an apple and a sandwich for lunch.",
+        "ar": "وضعت تفاحة وشطيرة في حقيبتها لتناول الغداء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which is an apple?",
+        "answer": "a fruit",
+        "options": [
+          "a fruit",
+          "a kind of shoe",
+          "a vehicle",
+          "a musical instrument"
+        ],
+        "explanation_en": "An apple is a round fruit that can have red, green, or yellow skin."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "application",
+      "word": "application",
+      "level": "B1",
+      "source_definition": "A formal request for a job or place at a school, or a computer program.",
+      "collocations": [
+        {
+          "en": "job application",
+          "ar": "طلب توظيف"
+        },
+        {
+          "en": "application form",
+          "ar": "استمارة طلب"
+        }
+      ],
+      "additional_example": {
+        "en": "Please complete the application form before the interview.",
+        "ar": "يُرجى إكمال استمارة الطلب قبل المقابلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a job application?",
+        "answer": "a formal request for a job",
+        "options": [
+          "a formal request for a job",
+          "a monthly salary",
+          "a work schedule",
+          "a company advertisement"
+        ],
+        "explanation_en": "“Application” can mean a formal request or a software program, depending on context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "apply",
+      "word": "apply",
+      "level": "A2",
+      "source_definition": "To formally ask for a job or position, to use a rule in a situation, or to put something on a surface.",
+      "collocations": [
+        {
+          "en": "apply for a job",
+          "ar": "يتقدم لوظيفة"
+        },
+        {
+          "en": "apply sunscreen",
+          "ar": "يضع واقي الشمس"
+        }
+      ],
+      "additional_example": {
+        "en": "You can apply for the position through the company's website.",
+        "ar": "يمكنك التقدم للوظيفة من خلال موقع الشركة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to formally ask for a job?",
+        "answer": "apply for a job",
+        "options": [
+          "apply a job",
+          "apply for a job",
+          "apply to a job position for",
+          "apply with a job"
+        ],
+        "explanation_en": "Use “apply for” when formally requesting a job, course, or position."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "appointment",
+      "word": "appointment",
+      "level": "B1",
+      "source_definition": "An arrangement to meet someone at a set time, especially a doctor or business person.",
+      "collocations": [
+        {
+          "en": "make an appointment",
+          "ar": "يحجز موعدًا"
+        },
+        {
+          "en": "doctor's appointment",
+          "ar": "موعد مع الطبيب"
+        }
+      ],
+      "additional_example": {
+        "en": "I have a dentist appointment at ten tomorrow morning.",
+        "ar": "لدي موعد مع طبيب الأسنان غدًا في الساعة العاشرة صباحًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an appointment?",
+        "answer": "an arranged meeting at a set time",
+        "options": [
+          "an arranged meeting at a set time",
+          "a surprise visit with no time",
+          "a list of groceries",
+          "a public holiday"
+        ],
+        "explanation_en": "An appointment is a planned meeting, often with a professional."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "appreciate",
+      "word": "appreciate",
+      "level": "B1",
+      "source_definition": "To be grateful for something, or to understand how good or important something is.",
+      "collocations": [
+        {
+          "en": "really appreciate",
+          "ar": "يقدّر حقًا"
+        },
+        {
+          "en": "appreciate your help",
+          "ar": "يقدّر مساعدتك"
+        }
+      ],
+      "additional_example": {
+        "en": "I appreciate your patience while we fix the problem.",
+        "ar": "أقدّر صبرك بينما نعمل على حل المشكلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “I appreciate your help” mean?",
+        "answer": "I am grateful for your help",
+        "options": [
+          "I disagree with your help",
+          "I am grateful for your help",
+          "I forgot your help",
+          "I need to return your help immediately"
+        ],
+        "explanation_en": "“Appreciate” can mean feel grateful for something or recognize its value."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "approach",
+      "word": "approach",
+      "level": "B2",
+      "source_definition": "A way of doing something; to come near to someone or something, or to start dealing with a problem.",
+      "collocations": [
+        {
+          "en": "different approach",
+          "ar": "نهج مختلف"
+        },
+        {
+          "en": "approach a problem",
+          "ar": "يتعامل مع مشكلة"
+        }
+      ],
+      "additional_example": {
+        "en": "We need a practical approach to solving this problem.",
+        "ar": "نحتاج إلى نهج عملي لحل هذه المشكلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “a different approach to learning,” what does “approach” mean?",
+        "answer": "a way of doing something",
+        "options": [
+          "a way of doing something",
+          "a place to sleep",
+          "a final score",
+          "a type of machine"
+        ],
+        "explanation_en": "“Approach” can mean a method or way of doing something; as a verb, it can mean come nearer."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
