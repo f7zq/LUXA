@@ -78,6 +78,11 @@
 
 ## 4. التقييم وضمان الجودة
 
+- [مواصفة محرك المسار التعليمي والمتطلبات السابقة](LUXA-LEARNING-PATH-ENGINE-SPEC.md)
+- [تقرير تدقيق وتسليم محرك المسار](LUXA-LEARNING-PATH-ENGINE-REPORT.md)
+- [سياسة محرك المسار التعليمي](../../content/learning_path_engine_policy.json)
+- [نتائج التدقيق البنيوي للمسار الحالي](../../content/learning_path_structural_audit.json)
+- [حالات اختبار محرك المسار والحزم المركبة](../../content/learning_path_engine_test_vectors.json)
 - [مواصفة محرك الاختبارات والتقييم](LUXA-ASSESSMENT-ENGINE-SPEC.md)
 - [تقرير تسليم محرك التقييم](LUXA-ASSESSMENT-ENGINE-REPORT.md)
 - [سياسة اختيار الأسئلة والتصحيح المقترحة](../../content/assessment_selection_policy.json)
