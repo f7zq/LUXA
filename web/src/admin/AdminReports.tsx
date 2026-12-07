@@ -47,7 +47,7 @@ export function AdminReports() {
       return [
         { key: 'signups', value: fmt(now) },
         { key: 'activeWeek', value: fmt(stats.activeSubs) },
-        { key: 'retained', value: ch.dir === 'flat' ? d.flat : (ch.dir === 'up' ? d.up : d.down) + ' ' + ch.pct + '٪' },
+        { key: 'retained', value: prev.length === 0 ? d.noPrev : ch.dir === 'flat' ? d.flat : (ch.dir === 'up' ? d.up : d.down) + ' ' + ch.pct + '٪' },
       ];
     }
     if (tab === 'revenue') {

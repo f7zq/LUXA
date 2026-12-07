@@ -188,6 +188,21 @@ const POSTS: Post[] = QUEUE.map((q, i) => ({
   at: q.at,
 }));
 
+export type HelpArticle = { id: string; title: string; state: 'published' | 'draft' };
+export type CannedReply = { id: string; label: string; text: string };
+
+const ARTICLES: HelpArticle[] = [
+  { id: 'h-01', title: 'كيف أشترك في الباقة؟', state: 'published' },
+  { id: 'h-02', title: 'لم يُفعَّل حسابي بعد التحويل', state: 'published' },
+  { id: 'h-03', title: 'كيف أحذف حسابي وبياناتي؟', state: 'draft' },
+];
+
+const CANNED: CannedReply[] = [
+  { id: 'r-01', label: 'بانتظار مراجعة التحويل', text: 'شكرًا لتواصلك. تحويلك قيد المراجعة، ويُفعَّل الاشتراك بعد التأكيد.' },
+  { id: 'r-02', label: 'طلب معلومات إضافية', text: 'نحتاج رقم عملية التحويل أو صورة الإيصال لإتمام المراجعة.' },
+  { id: 'r-03', label: 'إغلاق التذكرة', text: 'تم حل المشكلة، وسنغلق التذكرة. تواصل معنا في أي وقت.' },
+];
+
 const BLOCKED_WORDS = ['كلمة محظورة ١', 'كلمة محظورة ٢', 'كلمة محظورة ٣'];
 
 /* Thirty days of sample movement, oldest first, so the range filter has something real to slice. */
@@ -242,4 +257,6 @@ export const adminApi = {
   banned: () => later(BANNED),
   blockedWords: () => later(BLOCKED_WORDS),
   posts: () => later(POSTS),
+  articles: () => later(ARTICLES),
+  canned: () => later(CANNED),
 };
