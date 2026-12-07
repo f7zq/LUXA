@@ -1,7 +1,7 @@
 # LUXA — Dictation Engine Delivery Report
 
 **Date:** 2026-12-07  
-**Status:** Reference evaluator and tests authored; execution and runtime integration pending.
+**Status:** Reference evaluator and tests authored; dedicated CI job wired; execution and runtime integration pending.
 
 ## Delivered
 
