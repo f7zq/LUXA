@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Eleventh controlled batch enriching the next 20 uncovered vocabulary sense IDs after automatic in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "automatically",
+      "word": "automatically",
+      "level": "B1",
+      "source_definition": "By itself without human control, or without thinking about it.",
+      "source_ar": "تلقائيًا",
+      "collocations": [
+        {
+          "en": "work automatically",
+          "ar": "يعمل تلقائيًا"
+        },
+        {
+          "en": "automatically generated",
+          "ar": "مُنشأ تلقائيًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The app automatically saves your work every few minutes.",
+        "ar": "يحفظ التطبيق عملك تلقائيًا كل بضع دقائق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How does the app save your work if it does so automatically?",
+        "answer": "It saves it by itself without being told each time.",
+        "options": [
+          "It saves it by itself without being told each time.",
+          "It asks you to save every second.",
+          "It deletes the work after each use.",
+          "It prints the work on paper."
+        ],
+        "explanation_en": "“Automatically” means something happens by itself, without someone controlling every step."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "available",
+      "word": "available",
+      "level": "A2",
+      "source_definition": "Ready to be used, bought, or found, or free to meet someone.",
+      "source_ar": "متاح",
+      "collocations": [
+        {
+          "en": "available online",
+          "ar": "متاح عبر الإنترنت"
+        },
+        {
+          "en": "available for a meeting",
+          "ar": "متاح لعقد اجتماع"
+        }
+      ],
+      "additional_example": {
+        "en": "The new course will be available to students next week.",
+        "ar": "ستكون الدورة الجديدة متاحة للطلاب الأسبوع المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a person is available at 3 p.m., what does that mean?",
+        "answer": "They are free to meet at that time.",
+        "options": [
+          "They are free to meet at that time.",
+          "They are sleeping all day.",
+          "They have left the country.",
+          "They cannot be contacted."
+        ],
+        "explanation_en": "“Available” can describe something ready to use or a person who has free time."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "average",
+      "word": "average",
+      "level": "A2",
+      "source_definition": "Typical or normal; a middle value found by adding amounts together and dividing by their number; to produce or reach a particular amount as an average over time, or to calculate the average of numbers.",
+      "source_ar": "متوسط؛ عادي",
+      "collocations": [
+        {
+          "en": "average temperature",
+          "ar": "متوسط درجة الحرارة"
+        },
+        {
+          "en": "above average",
+          "ar": "أعلى من المتوسط"
+        }
+      ],
+      "additional_example": {
+        "en": "The average score in the class was eighty percent.",
+        "ar": "كان متوسط الدرجات في الفصل ثمانين بالمئة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the average of 6 and 10?",
+        "answer": "8",
+        "options": [
+          "6",
+          "8",
+          "10",
+          "16"
+        ],
+        "explanation_en": "To find the average of two numbers, add them and divide the total by two."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "avoid",
+      "word": "avoid",
+      "level": "A2",
+      "source_definition": "To stay away from someone or something, or to try not to do something.",
+      "source_ar": "يتجنب",
+      "collocations": [
+        {
+          "en": "avoid mistakes",
+          "ar": "يتجنب الأخطاء"
+        },
+        {
+          "en": "avoid doing something",
+          "ar": "يتجنب فعل شيء"
+        }
+      ],
+      "additional_example": {
+        "en": "Try to avoid using your phone while you are driving.",
+        "ar": "حاول تجنب استخدام هاتفك أثناء القيادة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you avoid a mistake, what do you do?",
+        "answer": "You try not to make it.",
+        "options": [
+          "You try not to make it.",
+          "You make it on purpose.",
+          "You explain it to everyone.",
+          "You repeat it many times."
+        ],
+        "explanation_en": "“Avoid” means stay away from something or try not to do it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "award",
+      "word": "award",
+      "level": "A2",
+      "source_definition": "A prize given to someone for doing something well; to officially give a prize or money to someone.",
+      "source_ar": "جائزة؛ يمنح",
+      "collocations": [
+        {
+          "en": "win an award",
+          "ar": "يفوز بجائزة"
+        },
+        {
+          "en": "award a prize",
+          "ar": "يمنح جائزة"
+        }
+      ],
+      "additional_example": {
+        "en": "She received an award for her excellent work.",
+        "ar": "حصلت على جائزة تقديرًا لعملها الممتاز."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What happens when a school awards a student a prize?",
+        "answer": "The school officially gives the student a prize.",
+        "options": [
+          "The school officially gives the student a prize.",
+          "The school asks the student to pay a fee.",
+          "The student loses a book.",
+          "The school cancels every class."
+        ],
+        "explanation_en": "“Award” can be a prize (noun) or the act of officially giving a prize (verb)."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "aware",
+      "word": "aware",
+      "level": "B1",
+      "source_definition": "Knowing about a fact or situation, or noticing what is happening.",
+      "source_ar": "مدرك؛ واعٍ",
+      "collocations": [
+        {
+          "en": "be aware of",
+          "ar": "يكون على دراية بـ"
+        },
+        {
+          "en": "fully aware",
+          "ar": "مدرك تمامًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Are you aware of the changes to the schedule?",
+        "ar": "هل أنت على دراية بالتغييرات التي طرأت على الجدول؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are aware of a problem, what is true?",
+        "answer": "You know that the problem exists.",
+        "options": [
+          "You know that the problem exists.",
+          "You have caused the problem.",
+          "You have forgotten the problem.",
+          "You have solved every problem."
+        ],
+        "explanation_en": "“Aware” means knowing or noticing that something exists or is happening."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "away",
+      "word": "away",
+      "level": "A1",
+      "source_definition": "To or at a distance from a place or person.",
+      "source_ar": "بعيدًا؛ إلى مكان آخر",
+      "collocations": [
+        {
+          "en": "far away",
+          "ar": "بعيد جدًا"
+        },
+        {
+          "en": "go away",
+          "ar": "يذهب بعيدًا"
+        }
+      ],
+      "additional_example": {
+        "en": "My grandparents live only a few miles away.",
+        "ar": "يعيش جدي وجدتي على بُعد بضعة أميال فقط."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If the shop is two blocks away, where is it?",
+        "answer": "It is at a distance of two blocks.",
+        "options": [
+          "It is at a distance of two blocks.",
+          "It is inside your house.",
+          "It is directly above you.",
+          "It is closed forever."
+        ],
+        "explanation_en": "“Away” describes being at a distance or moving away from a place."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "awesome",
+      "word": "awesome",
+      "level": "A1",
+      "source_definition": "Very good, great, or impressive.",
+      "source_ar": "رائع جدًا",
+      "collocations": [
+        {
+          "en": "awesome idea",
+          "ar": "فكرة رائعة"
+        },
+        {
+          "en": "look awesome",
+          "ar": "يبدو رائعًا"
+        }
+      ],
+      "additional_example": {
+        "en": "We had an awesome time at the beach.",
+        "ar": "قضينا وقتًا رائعًا على الشاطئ."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone says your presentation was awesome, what do they mean?",
+        "answer": "They thought it was excellent.",
+        "options": [
+          "They thought it was excellent.",
+          "They could not hear it.",
+          "They thought it was too long to understand.",
+          "They want you to cancel it."
+        ],
+        "explanation_en": "In informal American English, “awesome” is a strong positive word meaning excellent or impressive."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "awful",
+      "word": "awful",
+      "level": "A2",
+      "source_definition": "Very bad, unpleasant, or terrible.",
+      "source_ar": "فظيع؛ سيئ جدًا",
+      "collocations": [
+        {
+          "en": "awful weather",
+          "ar": "طقس سيئ جدًا"
+        },
+        {
+          "en": "feel awful",
+          "ar": "يشعر بسوء شديد"
+        }
+      ],
+      "additional_example": {
+        "en": "The traffic was awful, so we arrived late.",
+        "ar": "كانت حركة المرور سيئة جدًا، لذلك وصلنا متأخرين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If the food tastes awful, how is it?",
+        "answer": "It tastes very bad.",
+        "options": [
+          "It tastes very bad.",
+          "It tastes delicious.",
+          "It is free of charge.",
+          "It is still being cooked."
+        ],
+        "explanation_en": "“Awful” describes something very bad or unpleasant."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "baby",
+      "word": "baby",
+      "level": "A1",
+      "source_definition": "A very young child, especially one who cannot yet walk or talk, or a very young animal.",
+      "source_ar": "رضيع؛ صغير الحيوان",
+      "collocations": [
+        {
+          "en": "newborn baby",
+          "ar": "طفل حديث الولادة"
+        },
+        {
+          "en": "baby clothes",
+          "ar": "ملابس أطفال"
+        }
+      ],
+      "additional_example": {
+        "en": "Their baby sleeps for several hours in the afternoon.",
+        "ar": "ينام طفلهما عدة ساعات بعد الظهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which person is usually called a baby?",
+        "answer": "A very young child who cannot yet walk or talk.",
+        "options": [
+          "A very young child who cannot yet walk or talk.",
+          "A teenager at school.",
+          "A person who teaches children.",
+          "An elderly person."
+        ],
+        "explanation_en": "A “baby” is a very young child; the word can also describe the young of an animal."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "back",
+      "word": "back",
+      "level": "A1",
+      "source_definition": "The rear part of your body or something; returning to a place; located behind; to support someone or something, or to move backward.",
+      "source_ar": "ظهر؛ خلف؛ عودة؛ يدعم",
+      "collocations": [
+        {
+          "en": "back pain",
+          "ar": "ألم الظهر"
+        },
+        {
+          "en": "come back",
+          "ar": "يعود"
+        }
+      ],
+      "additional_example": {
+        "en": "Please write your name on the back of the form.",
+        "ar": "يُرجى كتابة اسمك على ظهر الاستمارة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “Please come back tomorrow,” what does “back” mean?",
+        "answer": "Return to this place.",
+        "options": [
+          "Return to this place.",
+          "Move to a higher floor.",
+          "Stay here forever.",
+          "Turn something into a book."
+        ],
+        "explanation_en": "“Back” has several common uses: the rear part, a return, a position behind, or support."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "background",
+      "word": "background",
+      "level": "A2",
+      "source_definition": "The part behind the main object in a picture, or a person's past education, family, and work experience.",
+      "source_ar": "خلفية",
+      "collocations": [
+        {
+          "en": "background information",
+          "ar": "معلومات أساسية"
+        },
+        {
+          "en": "family background",
+          "ar": "خلفية عائلية"
+        }
+      ],
+      "additional_example": {
+        "en": "Please add a simple background to the presentation slide.",
+        "ar": "يُرجى إضافة خلفية بسيطة إلى شريحة العرض التقديمي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When an employer asks about your work background, what do they want to know?",
+        "answer": "They want to know about your previous work experience.",
+        "options": [
+          "They want to know about your previous work experience.",
+          "They want to know your favorite color.",
+          "They want to see your current lunch.",
+          "They want to know the weather outside."
+        ],
+        "explanation_en": "“Background” can mean what is behind something or a person's past experience and circumstances."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "backward",
+      "word": "backward",
+      "level": "B1",
+      "source_definition": "Toward the back, or in the reverse order or direction.",
+      "source_ar": "إلى الخلف؛ عكسيًا",
+      "collocations": [
+        {
+          "en": "move backward",
+          "ar": "يتحرك إلى الخلف"
+        },
+        {
+          "en": "backward movement",
+          "ar": "حركة إلى الخلف"
+        }
+      ],
+      "additional_example": {
+        "en": "The car rolled backward down the short slope.",
+        "ar": "تحركت السيارة إلى الخلف أسفل المنحدر القصير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you take one step backward, which way do you move?",
+        "answer": "Toward the back.",
+        "options": [
+          "Toward the back.",
+          "Straight upward.",
+          "Toward the front.",
+          "In a circle only."
+        ],
+        "explanation_en": "“Backward” describes movement toward the back or a reverse direction."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bacteria",
+      "word": "bacteria",
+      "level": "B2",
+      "source_definition": "Very small living things made of one cell that can only be seen with a microscope; some are helpful and some cause disease.",
+      "source_ar": "بكتيريا",
+      "collocations": [
+        {
+          "en": "harmful bacteria",
+          "ar": "بكتيريا ضارة"
+        },
+        {
+          "en": "bacteria grow",
+          "ar": "تنمو البكتيريا"
+        }
+      ],
+      "additional_example": {
+        "en": "Some bacteria help the body digest food.",
+        "ar": "تساعد بعض أنواع البكتيريا الجسم على هضم الطعام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is needed to see most bacteria clearly?",
+        "answer": "A microscope.",
+        "options": [
+          "A microscope.",
+          "A telescope.",
+          "A pair of sunglasses.",
+          "A loudspeaker."
+        ],
+        "explanation_en": "Bacteria are microscopic single-celled organisms; some are useful and others can cause illness."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bad",
+      "word": "bad",
+      "level": "A1",
+      "source_definition": "Not good; unpleasant, harmful, or low in quality.",
+      "source_ar": "سيئ",
+      "collocations": [
+        {
+          "en": "bad habit",
+          "ar": "عادة سيئة"
+        },
+        {
+          "en": "bad weather",
+          "ar": "طقس سيئ"
+        }
+      ],
+      "additional_example": {
+        "en": "Eating too much sugar every day can be bad for your teeth.",
+        "ar": "قد يكون تناول الكثير من السكر يوميًا سيئًا لأسنانك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a plan is bad, how would you describe it?",
+        "answer": "It is not good.",
+        "options": [
+          "It is not good.",
+          "It is perfect.",
+          "It is expensive but excellent.",
+          "It is finished early."
+        ],
+        "explanation_en": "“Bad” is the opposite of “good” and can describe quality, behavior, or effects."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "badly",
+      "word": "badly",
+      "level": "A2",
+      "source_definition": "In a poor way, or very much (when talking about needing or wanting something).",
+      "source_ar": "بشكل سيئ؛ بشدة",
+      "collocations": [
+        {
+          "en": "behave badly",
+          "ar": "يتصرف بشكل سيئ"
+        },
+        {
+          "en": "need something badly",
+          "ar": "يحتاج شيئًا بشدة"
+        }
+      ],
+      "additional_example": {
+        "en": "The team played badly in the first half.",
+        "ar": "لعب الفريق بشكل سيئ في الشوط الأول."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “I need a break badly,” what does “badly” mean?",
+        "answer": "Very much.",
+        "options": [
+          "Very much.",
+          "In a careless physical way.",
+          "Not at all.",
+          "Only a little."
+        ],
+        "explanation_en": "“Badly” often means in a poor way; with verbs such as “need” or “want,” it can mean very much."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bag",
+      "word": "bag",
+      "level": "A1",
+      "source_definition": "A container made of paper, plastic, cloth, or leather used for carrying things.",
+      "source_ar": "حقيبة؛ كيس",
+      "collocations": [
+        {
+          "en": "shopping bag",
+          "ar": "حقيبة تسوق"
+        },
+        {
+          "en": "plastic bag",
+          "ar": "كيس بلاستيكي"
+        }
+      ],
+      "additional_example": {
+        "en": "She put her books and lunch in her bag.",
+        "ar": "وضعت كتبها ووجبة الغداء في حقيبتها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What do you usually use a bag for?",
+        "answer": "To carry or store things.",
+        "options": [
+          "To carry or store things.",
+          "To measure the temperature.",
+          "To wash clothes.",
+          "To unlock a door."
+        ],
+        "explanation_en": "A “bag” is a container used to carry or hold things."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bake",
+      "word": "bake",
+      "level": "B1",
+      "source_definition": "To cook food such as bread, cakes, or cookies inside an oven using dry heat.",
+      "source_ar": "يخبز",
+      "collocations": [
+        {
+          "en": "bake a cake",
+          "ar": "يخبز كعكة"
+        },
+        {
+          "en": "freshly baked bread",
+          "ar": "خبز مخبوز طازجًا"
+        }
+      ],
+      "additional_example": {
+        "en": "We usually bake cookies together on weekends.",
+        "ar": "نخبز البسكويت معًا عادةً في عطلات نهاية الأسبوع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which appliance do you usually use to bake a cake?",
+        "answer": "An oven.",
+        "options": [
+          "An oven.",
+          "A refrigerator.",
+          "A washing machine.",
+          "A fan."
+        ],
+        "explanation_en": "“Bake” means cook food in an oven, especially bread, cakes, and cookies."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "balance",
+      "word": "balance",
+      "level": "B1",
+      "source_definition": "A state where things are steady or equal without falling, or the amount of money left in a bank account; to keep steady or make things equal.",
+      "source_ar": "توازن؛ رصيد",
+      "collocations": [
+        {
+          "en": "keep your balance",
+          "ar": "يحافظ على توازنه"
+        },
+        {
+          "en": "bank balance",
+          "ar": "رصيد البنك"
+        }
+      ],
+      "additional_example": {
+        "en": "It is important to balance work and free time.",
+        "ar": "من المهم تحقيق التوازن بين العمل ووقت الفراغ."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does your bank balance show?",
+        "answer": "How much money is in your account.",
+        "options": [
+          "How much money is in your account.",
+          "How many people work at the bank.",
+          "How long the bank has been open.",
+          "How much a building weighs."
+        ],
+        "explanation_en": "“Balance” can mean stability, a fair amount of different things, or the money remaining in an account."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ball",
+      "word": "ball",
+      "level": "A1",
+      "source_definition": "A round object used in sports and games, or anything shaped like a sphere.",
+      "source_ar": "كرة",
+      "collocations": [
+        {
+          "en": "football",
+          "ar": "كرة قدم"
+        },
+        {
+          "en": "tennis ball",
+          "ar": "كرة تنس"
+        }
+      ],
+      "additional_example": {
+        "en": "The children kicked the ball across the playground.",
+        "ar": "ركل الأطفال الكرة عبر ساحة اللعب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which object is usually round and used in many games?",
+        "answer": "A ball.",
+        "options": [
+          "A ball.",
+          "A ruler.",
+          "A notebook.",
+          "A key."
+        ],
+        "explanation_en": "A “ball” is a round object used in many sports and games."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
