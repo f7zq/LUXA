@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
@@ -12,6 +12,7 @@ import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
+import { storyRings } from '../content/storyData';
 import { CAPS, nearCap } from '../lib/caps';
 import { kidsMode } from '../lib/kidsPlan';
 import { ClampText } from '../ui/ClampText';
@@ -32,11 +33,15 @@ const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
   const { t } = useI18n();
-  const { s: store } = useStore();
-  /* «قصتك» steps through the stories the reader has posted, so the bars count his own and not one fixed frame. */
+  const { s: store, markStorySeen } = useStore();
+  /* The rings are records: one per member, each holding that member's pieces. «قصتك» steps through the stories the
+     reader has posted; a member ring steps through theirs and then moves on to the next member. */
+  const rings = useMemo(() => storyRings(), []);
   const own = store.stories ?? [];
-  const total = mine ? Math.max(1, own.length) : t.home.stories.length;
-  const [i, setI] = useState(mine ? 0 : index);
+  const [ringIdx, setRingIdx] = useState(index);
+  const ring = rings[ringIdx];
+  const total = mine ? Math.max(1, own.length) : Math.max(1, ring?.stories.length ?? 1);
+  const [i, setI] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
   const [open, setOpen] = useState(false);
@@ -45,12 +50,21 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
   const [draft, setDraft] = useState('');
   const [note, setNote] = useState('');
   const [reacted, setReacted] = useState('');
-  const story = t.home.stories[i % t.home.stories.length];
-  const name = mine ? t.home.storyMine : story.name;
-  const when = mine ? t.home.storyNow : story.time;
-  /* On his own story the line at the foot is what he wrote, so stepping through his stories shows each one. */
-  const ownStory = mine ? own[i] : undefined;
-  const caption = mine ? ownStory?.body ?? t.home.storyMine : story.topic;
+  /* The name and the line at the foot come from the record, not from a fixed sentence. */
+  const member = ring ? (t.members as Record<string, { name: string }>)[ring.key] : undefined;
+  const piece = mine ? undefined : ring?.stories[i];
+  const name = mine ? t.home.storyMine : member?.name ?? '';
+  const when = mine
+    ? t.home.storyNow
+    : piece
+      ? new Date(piece.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      : '';
+  const caption = mine ? own[i]?.body ?? t.home.storyMine : piece?.body ?? '';
+
+  /* Opening a ring marks it read, and the mark is kept for the next visit. */
+  useEffect(() => {
+    if (!mine && ring) markStorySeen(ring.key);
+  }, [mine, ring, markStorySeen]);
 
   useEffect(() => {
     if (!note) return;
@@ -67,25 +81,49 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
   }, [paused, i]);
 
   /* The end of the last story closes the viewer, the way a story ends on its own. */
-  useEffect(() => {
-    if (elapsed < STORY_MS) return;
+  /* The end of a piece moves to the next piece, and the end of a member's pieces moves to the next member. */
+  const forward = (): boolean => {
     if (i + 1 < total) {
       setI(i + 1);
       setElapsed(0);
-    } else {
-      onClose();
+      return true;
     }
-  }, [elapsed, i, total, onClose]);
+    if (!mine && ringIdx + 1 < rings.length) {
+      setRingIdx(ringIdx + 1);
+      setI(0);
+      setElapsed(0);
+      return true;
+    }
+    return false;
+  };
+
+  const back = (): boolean => {
+    if (i > 0) {
+      setI(i - 1);
+      setElapsed(0);
+      return true;
+    }
+    if (!mine && ringIdx > 0) {
+      const prev = rings[ringIdx - 1];
+      setRingIdx(ringIdx - 1);
+      setI(Math.max(0, (prev?.stories.length ?? 1) - 1));
+      setElapsed(0);
+      return true;
+    }
+    return false;
+  };
+
+  useEffect(() => {
+    if (elapsed < STORY_MS) return;
+    if (!forward()) onClose();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elapsed]);
 
   const go = (dir: 1 | -1) => {
     setPaused(false);
     setElapsed(0);
-    if (dir === 1) {
-      if (i + 1 < total) setI(i + 1);
-      else onClose();
-    } else if (i > 0) {
-      setI(i - 1);
-    }
+    const moved = dir === 1 ? forward() : back();
+    if (!moved) onClose();
   };
 
   /* A finger held down pauses the story where it is. A press that lifts within a tap moves the story instead,
@@ -366,12 +404,13 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
 
 function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void }) {
   const { t } = useI18n();
-  const { s, markStorySeen } = useStore();
+  const { s } = useStore();
+  const rings = useMemo(() => storyRings(), []);
   const seen = s.storySeen ?? [];
+  const members = t.members as Record<string, { name: string; initials: string }>;
   return (
     <div className="flex gap-2.5 overflow-x-auto pb-0.5 [scrollbar-width:none] lg:gap-3 [&::-webkit-scrollbar]:hidden">
-      {/* «قصتك» is the first thing in the row, so in Arabic it sits at the right-hand head of it whatever the
-          number of stories beside it. */}
+      {/* «قصتك» heads the row, so in Arabic it sits at the right-hand end of it however many rings follow. */}
       <button
         type="button"
         onClick={() => onOpen(0, true)}
@@ -382,17 +421,15 @@ function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void })
         </span>
         <span className="text-[10.5px] text-ink2">{t.home.storyMine}</span>
       </button>
-      {t.home.stories.map((s2, i) => {
-        const key = 'm' + i;
-        const wasSeen = seen.includes(key);
+      {rings.map((ring, i) => {
+        const m = members[ring.key];
+        const wasSeen = ring.stories.every((st) => seen.includes(st.id));
+        const hasVideo = ring.stories.some((st) => st.kind === 'video');
         return (
           <button
-            key={s2.label}
+            key={ring.key}
             type="button"
-            onClick={() => {
-              markStorySeen(key);
-              onOpen(i, false);
-            }}
+            onClick={() => onOpen(i, false)}
             className={
               'relative flex h-[118px] w-[78px] flex-none items-end justify-center overflow-hidden rounded-md border bg-story p-2 lg:h-[138px] lg:w-[92px] ' +
               (wasSeen ? 'border-lineWarm/60 opacity-80' : 'border-gold/60')
@@ -400,9 +437,13 @@ function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void })
           >
             <img src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute inset-0 bg-storyFoot" />
-            {s2.flag ? <span className="absolute start-2 top-2 rounded-full bg-bg/60 px-1.5 py-px text-[8.5px] text-ink2">{s2.flag}</span> : null}
+            {hasVideo ? (
+              <span className="absolute start-2 top-2 grid h-4 w-4 place-items-center rounded-full bg-bg/60 text-ink2">
+                <Icon name="video" size={9} />
+              </span>
+            ) : null}
             <span className="relative line-clamp-2 w-full text-center text-[10.5px] leading-[1.35] text-ink [overflow-wrap:anywhere]">
-              {s2.label}
+              {m?.name ?? ''}
             </span>
           </button>
         );
