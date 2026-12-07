@@ -2,7 +2,13 @@
    doing nothing when it cannot. Five screens used to carry their own copy of this; a browser without speech
    synthesis left all five silent with no explanation. */
 export function canSpeak(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  /* Feature-detected on the method itself, not on the property name: a browser can carry speechSynthesis with no
+     usable speak(), and a check that only asks whether the name exists would call that supported. */
+  return (
+    typeof window !== 'undefined' &&
+    typeof SpeechSynthesisUtterance !== 'undefined' &&
+    typeof window.speechSynthesis?.speak === 'function'
+  );
 }
 
 /* Returns false when nothing was spoken, so the caller can tell the reader instead of leaving the tap unanswered. */
