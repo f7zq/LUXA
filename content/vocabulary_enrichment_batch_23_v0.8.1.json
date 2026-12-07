@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twenty-third controlled batch enriching the next 20 uncovered vocabulary sense IDs after chat in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "cheap",
+      "word": "cheap",
+      "level": "A1",
+      "source_definition": "Costing very little money, or low in quality; at a low price.",
+      "source_ar": "رخيص الثمن",
+      "collocations": [
+        {
+          "en": "cheap ticket",
+          "ar": "تذكرة رخيصة"
+        },
+        {
+          "en": "cheap and cheerful",
+          "ar": "بسيط ورخيص وممتع"
+        }
+      ],
+      "additional_example": {
+        "en": "We found a cheap hotel near the station.",
+        "ar": "وجدنا فندقًا رخيصًا بالقرب من المحطة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a ticket is cheap, it…",
+        "answer": "does not cost much money",
+        "options": [
+          "does not cost much money",
+          "is difficult to find",
+          "is made of paper",
+          "costs more than usual"
+        ],
+        "explanation_en": "Cheap usually means low in price. It can sometimes suggest low quality, depending on context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cheat",
+      "word": "cheat",
+      "level": "B1",
+      "source_definition": "To act dishonestly in a game, test, or relationship to get an unfair advantage; someone who cheats, or an act of dishonesty or trick.",
+      "source_ar": "يغش",
+      "collocations": [
+        {
+          "en": "cheat on a test",
+          "ar": "يغش في اختبار"
+        },
+        {
+          "en": "cheat at cards",
+          "ar": "يغش في لعب الورق"
+        }
+      ],
+      "additional_example": {
+        "en": "The teacher reminded the students not to cheat during the exam.",
+        "ar": "ذكّر المعلم الطلاب بعدم الغش أثناء الامتحان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to cheat on a test?",
+        "answer": "to break the rules to get an unfair advantage",
+        "options": [
+          "to study with a friend",
+          "to break the rules to get an unfair advantage",
+          "to finish before everyone else",
+          "to ask the teacher a question"
+        ],
+        "explanation_en": "Cheat means act dishonestly to gain an unfair advantage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "check",
+      "word": "check",
+      "level": "A1",
+      "source_definition": "To look at something carefully to make sure it is correct or safe; an examination, a written bank order to pay money, or a restaurant bill.",
+      "source_ar": "يفحص",
+      "collocations": [
+        {
+          "en": "check your answers",
+          "ar": "يراجع إجاباتك"
+        },
+        {
+          "en": "check the time",
+          "ar": "يتحقق من الوقت"
+        }
+      ],
+      "additional_example": {
+        "en": "Please check your email address before you submit the form.",
+        "ar": "يُرجى مراجعة عنوان بريدك الإلكتروني قبل إرسال النموذج."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “check your answers” mean?",
+        "answer": "look at them to make sure they are correct",
+        "options": [
+          "copy them without reading",
+          "look at them to make sure they are correct",
+          "hide them from the teacher",
+          "translate every question"
+        ],
+        "explanation_en": "As a verb, check often means examine something to make sure it is correct, safe, or in good condition."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cheerful",
+      "word": "cheerful",
+      "level": "B1",
+      "source_definition": "Happy and positive in mood, or bright and pleasant in appearance.",
+      "source_ar": "بشوش",
+      "collocations": [
+        {
+          "en": "cheerful person",
+          "ar": "شخص بشوش"
+        },
+        {
+          "en": "cheerful smile",
+          "ar": "ابتسامة مبهجة"
+        }
+      ],
+      "additional_example": {
+        "en": "Her cheerful voice made everyone feel welcome.",
+        "ar": "جعل صوتها المبهج الجميع يشعرون بالترحيب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A cheerful person is usually…",
+        "answer": "happy and positive",
+        "options": [
+          "angry and impatient",
+          "happy and positive",
+          "quiet because they are afraid",
+          "uninterested in everything"
+        ],
+        "explanation_en": "Cheerful describes someone or something that seems happy, positive, and pleasant."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cheese",
+      "word": "cheese",
+      "level": "A1",
+      "source_definition": "A solid food made from milk, usually white or yellow.",
+      "source_ar": "جبن",
+      "collocations": [
+        {
+          "en": "cheese sandwich",
+          "ar": "شطيرة جبن"
+        },
+        {
+          "en": "a piece of cheese",
+          "ar": "قطعة جبن"
+        }
+      ],
+      "additional_example": {
+        "en": "Would you like some cheese with your bread?",
+        "ar": "هل تريد بعض الجبن مع الخبز؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is cheese usually made from?",
+        "answer": "milk",
+        "options": [
+          "rice",
+          "milk",
+          "potatoes",
+          "orange juice"
+        ],
+        "explanation_en": "Cheese is a food made from milk."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chef",
+      "word": "chef",
+      "level": "A2",
+      "source_definition": "A trained, professional cook who works in a restaurant or hotel.",
+      "source_ar": "طاهٍ محترف",
+      "collocations": [
+        {
+          "en": "head chef",
+          "ar": "رئيس الطهاة"
+        },
+        {
+          "en": "professional chef",
+          "ar": "طاهٍ محترف"
+        }
+      ],
+      "additional_example": {
+        "en": "The chef prepared a special meal for the guests.",
+        "ar": "أعد الطاهي وجبة خاصة للضيوف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where might a chef usually work?",
+        "answer": "in a restaurant kitchen",
+        "options": [
+          "in a restaurant kitchen",
+          "at a bus station",
+          "in a bank vault",
+          "on a construction site"
+        ],
+        "explanation_en": "A chef is a professional cook, commonly working in a restaurant or hotel."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chemical",
+      "word": "chemical",
+      "level": "B1",
+      "source_definition": "Related to chemistry, or involving chemical substances or reactions; a substance with a particular chemical composition.",
+      "source_ar": "كيميائي",
+      "collocations": [
+        {
+          "en": "chemical reaction",
+          "ar": "تفاعل كيميائي"
+        },
+        {
+          "en": "chemical substance",
+          "ar": "مادة كيميائية"
+        }
+      ],
+      "additional_example": {
+        "en": "The experiment showed how heat can cause a chemical reaction.",
+        "ar": "أظهرت التجربة كيف يمكن للحرارة أن تسبب تفاعلًا كيميائيًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a chemical reaction?",
+        "answer": "a process in which substances change into different substances",
+        "options": [
+          "a type of musical performance",
+          "a process in which substances change into different substances",
+          "a method of drawing a map",
+          "a change in the weather only"
+        ],
+        "explanation_en": "Chemical describes substances or processes connected with chemistry; a chemical reaction changes substances into other substances."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chemistry",
+      "word": "chemistry",
+      "level": "A2",
+      "source_definition": "The scientific study of substances and how they react and change, or a strong connection between people.",
+      "source_ar": "علم الكيمياء",
+      "collocations": [
+        {
+          "en": "chemistry class",
+          "ar": "حصة الكيمياء"
+        },
+        {
+          "en": "study chemistry",
+          "ar": "يدرس الكيمياء"
+        }
+      ],
+      "additional_example": {
+        "en": "We are learning about acids and bases in chemistry class.",
+        "ar": "نتعلم عن الأحماض والقواعد في حصة الكيمياء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does chemistry study?",
+        "answer": "substances and how they react and change",
+        "options": [
+          "the history of music",
+          "substances and how they react and change",
+          "the movement of planets only",
+          "the rules of grammar"
+        ],
+        "explanation_en": "Chemistry is the science of substances, their properties, and how they react or change."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chest",
+      "word": "chest",
+      "level": "B1",
+      "source_definition": "The front upper part of the body between the neck and stomach, or a large strong box for storing things.",
+      "source_ar": "صدر",
+      "collocations": [
+        {
+          "en": "chest pain",
+          "ar": "ألم في الصدر"
+        },
+        {
+          "en": "wooden chest",
+          "ar": "صندوق خشبي"
+        }
+      ],
+      "additional_example": {
+        "en": "He carried the small wooden chest upstairs.",
+        "ar": "حمل الصندوق الخشبي الصغير إلى الطابق العلوي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “She put the old letters in a chest,” what does “chest” mean?",
+        "answer": "a large box used for storage",
+        "options": [
+          "a part of the body",
+          "a large box used for storage",
+          "a type of chair",
+          "a kitchen tool"
+        ],
+        "explanation_en": "Chest can mean the upper front part of the body or a strong box used to store things."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chicken",
+      "word": "chicken",
+      "level": "A1",
+      "source_definition": "A common farm bird raised for eggs and meat, or the meat from this bird.",
+      "source_ar": "دجاجة",
+      "collocations": [
+        {
+          "en": "chicken soup",
+          "ar": "حساء الدجاج"
+        },
+        {
+          "en": "roast chicken",
+          "ar": "دجاج مشوي"
+        }
+      ],
+      "additional_example": {
+        "en": "We had chicken and rice for dinner.",
+        "ar": "تناولنا الدجاج والأرز على العشاء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “chicken” to mean food?",
+        "answer": "We ate chicken for lunch",
+        "options": [
+          "The chicken laid an egg",
+          "We ate chicken for lunch",
+          "The chicken is in the yard",
+          "A chicken is a farm bird"
+        ],
+        "explanation_en": "Chicken can refer to the farm bird or to its meat as food."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chief",
+      "word": "chief",
+      "level": "B2",
+      "source_definition": "Most important or highest in rank; the leader or head of a group or organization.",
+      "source_ar": "رئيسي",
+      "collocations": [
+        {
+          "en": "chief executive",
+          "ar": "الرئيس التنفيذي"
+        },
+        {
+          "en": "chief reason",
+          "ar": "السبب الرئيسي"
+        }
+      ],
+      "additional_example": {
+        "en": "Safety is the chief concern of the engineering team.",
+        "ar": "السلامة هي الشاغل الرئيسي لفريق الهندسة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “the chief reason for the delay,” what does “chief” mean?",
+        "answer": "the main or most important",
+        "options": [
+          "the least expensive",
+          "the main or most important",
+          "the most recent",
+          "the least likely"
+        ],
+        "explanation_en": "Chief can describe the most important thing or the person who leads a group."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "child",
+      "word": "child",
+      "level": "A1",
+      "source_definition": "A young human who is not yet an adult, or a son or daughter of any age.",
+      "source_ar": "طفل",
+      "collocations": [
+        {
+          "en": "young child",
+          "ar": "طفل صغير"
+        },
+        {
+          "en": "only child",
+          "ar": "الطفل الوحيد"
+        }
+      ],
+      "additional_example": {
+        "en": "The child is reading a book with her mother.",
+        "ar": "يقرأ الطفل كتابًا مع والدته."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the plural of “child”?",
+        "answer": "children",
+        "options": [
+          "childs",
+          "childes",
+          "children",
+          "childrens"
+        ],
+        "explanation_en": "Child is an irregular noun; its plural form is children."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "childhood",
+      "word": "childhood",
+      "level": "B1",
+      "source_definition": "The time of life when a person is a child.",
+      "source_ar": "مرحلة الطفولة",
+      "collocations": [
+        {
+          "en": "early childhood",
+          "ar": "الطفولة المبكرة"
+        },
+        {
+          "en": "childhood memories",
+          "ar": "ذكريات الطفولة"
+        }
+      ],
+      "additional_example": {
+        "en": "She spent most of her childhood in a small town.",
+        "ar": "قضت معظم طفولتها في بلدة صغيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When is childhood?",
+        "answer": "the period of life when someone is a child",
+        "options": [
+          "the period before someone is born",
+          "the period of life when someone is a child",
+          "the years after retirement",
+          "the time spent at one job"
+        ],
+        "explanation_en": "Childhood is the stage of life when a person is a child."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chip",
+      "word": "chip",
+      "level": "A2",
+      "source_definition": "A tiny electronic part in a computer, a thin crispy fried slice of potato, or a small broken piece off something.",
+      "source_ar": "شريحة إلكترونية",
+      "collocations": [
+        {
+          "en": "computer chip",
+          "ar": "شريحة كمبيوتر"
+        },
+        {
+          "en": "potato chips",
+          "ar": "رقائق البطاطس"
+        }
+      ],
+      "additional_example": {
+        "en": "The new computer has a faster chip.",
+        "ar": "يحتوي الكمبيوتر الجديد على شريحة أسرع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “The phone has a powerful chip,” what does “chip” mean?",
+        "answer": "a small electronic part",
+        "options": [
+          "a small electronic part",
+          "a large screen",
+          "a phone case",
+          "a charging cable"
+        ],
+        "explanation_en": "Chip has several meanings; in technology it refers to a small electronic component."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chocolate",
+      "word": "chocolate",
+      "level": "A1",
+      "source_definition": "A sweet brown food made from cocoa beans, eaten as a candy or used in drinks and cakes.",
+      "source_ar": "شوكولاتة",
+      "collocations": [
+        {
+          "en": "dark chocolate",
+          "ar": "شوكولاتة داكنة"
+        },
+        {
+          "en": "chocolate cake",
+          "ar": "كعكة الشوكولاتة"
+        }
+      ],
+      "additional_example": {
+        "en": "He bought a bar of chocolate at the store.",
+        "ar": "اشترى لوح شوكولاتة من المتجر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is chocolate made mainly from?",
+        "answer": "cocoa beans",
+        "options": [
+          "cocoa beans",
+          "potatoes",
+          "rice grains",
+          "fresh milk only"
+        ],
+        "explanation_en": "Chocolate is made from cocoa beans and is often used in sweets, drinks, and cakes."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "choice",
+      "word": "choice",
+      "level": "A2",
+      "source_definition": "The act of choosing, or the things you can choose from.",
+      "source_ar": "اختيار",
+      "collocations": [
+        {
+          "en": "make a choice",
+          "ar": "يتخذ قرارًا"
+        },
+        {
+          "en": "first choice",
+          "ar": "الخيار الأول"
+        }
+      ],
+      "additional_example": {
+        "en": "You have a choice between studying at home and going to the library.",
+        "ar": "لديك خيار بين الدراسة في المنزل والذهاب إلى المكتبة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “make a choice” mean?",
+        "answer": "decide between two or more possibilities",
+        "options": [
+          "forget all the possibilities",
+          "decide between two or more possibilities",
+          "ask someone to repeat a word",
+          "change the subject"
+        ],
+        "explanation_en": "A choice is a decision or one of the possibilities that can be selected."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "choose",
+      "word": "choose",
+      "level": "A1",
+      "source_definition": "To decide which person or thing you want from two or more options.",
+      "source_ar": "يختار",
+      "collocations": [
+        {
+          "en": "choose a book",
+          "ar": "يختار كتابًا"
+        },
+        {
+          "en": "choose between two options",
+          "ar": "يختار بين خيارين"
+        }
+      ],
+      "additional_example": {
+        "en": "You can choose any seat near the window.",
+        "ar": "يمكنك اختيار أي مقعد بالقرب من النافذة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the past tense of “choose”?",
+        "answer": "chose",
+        "options": [
+          "choosed",
+          "chosen",
+          "chose",
+          "choosing"
+        ],
+        "explanation_en": "Choose is an irregular verb: choose, chose, chosen."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "church",
+      "word": "church",
+      "level": "A2",
+      "source_definition": "A building where Christians go to pray and worship.",
+      "source_ar": "كنيسة",
+      "collocations": [
+        {
+          "en": "go to church",
+          "ar": "يذهب إلى الكنيسة"
+        },
+        {
+          "en": "church building",
+          "ar": "مبنى الكنيسة"
+        }
+      ],
+      "additional_example": {
+        "en": "The old church is in the center of the village.",
+        "ar": "تقع الكنيسة القديمة في وسط القرية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a church?",
+        "answer": "a building where Christians worship",
+        "options": [
+          "a building where Christians worship",
+          "a place where trains stop",
+          "a room for cooking",
+          "a store that sells books"
+        ],
+        "explanation_en": "A church is a place of Christian worship."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cigarette",
+      "word": "cigarette",
+      "level": "A2",
+      "source_definition": "A thin paper tube filled with cut tobacco that people smoke.",
+      "source_ar": "سيجارة",
+      "collocations": [
+        {
+          "en": "cigarette smoke",
+          "ar": "دخان السجائر"
+        },
+        {
+          "en": "cigarette packet",
+          "ar": "علبة سجائر"
+        }
+      ],
+      "additional_example": {
+        "en": "The sign says that smoking is not allowed inside the building.",
+        "ar": "توضح اللافتة أن التدخين غير مسموح داخل المبنى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “cigarette smoke” refer to?",
+        "answer": "smoke produced by a cigarette",
+        "options": [
+          "steam from hot water",
+          "smoke produced by a cigarette",
+          "dust from a road",
+          "air from a fan"
+        ],
+        "explanation_en": "A cigarette is a paper tube containing tobacco that is smoked; cigarette smoke is produced when it burns."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "circle",
+      "word": "circle",
+      "level": "A2",
+      "source_definition": "A completely round flat shape like a ring; to draw a circle around something, or move around it.",
+      "source_ar": "دائرة",
+      "collocations": [
+        {
+          "en": "draw a circle",
+          "ar": "يرسم دائرة"
+        },
+        {
+          "en": "in a circle",
+          "ar": "في شكل دائرة"
+        }
+      ],
+      "additional_example": {
+        "en": "Please draw a circle around the correct answer.",
+        "ar": "يُرجى رسم دائرة حول الإجابة الصحيحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which shape is a circle?",
+        "answer": "a completely round flat shape",
+        "options": [
+          "a shape with three straight sides",
+          "a completely round flat shape",
+          "a shape with four equal corners",
+          "a long narrow rectangle"
+        ],
+        "explanation_en": "A circle is a flat, completely round shape with no straight sides or corners."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
