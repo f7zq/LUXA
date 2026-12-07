@@ -4,6 +4,7 @@ import { useAdminCopy, type AdminCopy } from './copy';
 import { adminApi } from './api';
 import { useStore } from '../store';
 import { useNavigate } from 'react-router-dom';
+import { Brand } from '../ui/Brand';
 
 /* The frame every admin screen sits in: a sidebar on the right, one small top bar, and the screen's own header
    row with the back link at one end and the title on the same baseline. No action button lives in that row.
@@ -93,12 +94,14 @@ export function AdminShell({ section, title, children }: { section: Section; tit
     <div className="min-h-screen bg-bg text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-3 px-3 lg:px-5">
-          <Link to="/" className="flex items-center gap-2 text-ink no-underline">
-            <span className="font-en text-[13px] font-black tracking-[0.14em]">Kalimira</span>
+          {/* the same lockup as every other header: the mark and the wordmark come from one component, so a
+              header variant cannot end up with the wordmark alone */}
+          <span className="flex items-center gap-2 text-ink">
+            <Brand />
             <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-semibold text-goldBright">
               {c.brand}
             </span>
-          </Link>
+          </span>
           <div className="relative ms-auto hidden max-w-[320px] flex-1 md:block">
             <input
               type="search"
