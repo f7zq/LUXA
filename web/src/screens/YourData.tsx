@@ -111,7 +111,7 @@ export function YourData() {
             <button
               type="button"
               onClick={reset}
-              className="min-h-10 flex-none rounded-[9px] border border-line bg-surface px-4 text-[11.5px] font-bold text-ink"
+              className="min-h-10 flex-none rounded-[9px] border border-line bg-surface2 px-4 text-[11.5px] font-bold text-ink"
             >
               {d.cancel}
             </button>
