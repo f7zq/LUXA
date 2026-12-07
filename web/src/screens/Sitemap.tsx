@@ -16,7 +16,7 @@ export function Sitemap() {
       {s.groups.map((group) => (
         <section key={group.label} className="mt-8">
           <h2 className="m-0 text-base2 font-bold text-ink">{group.label}</h2>
-          <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
+          <ul className="m-0 mt-2 grid list-none grid-cols-1 gap-x-6 gap-y-1.5 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {group.links.map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className="text-base2 text-goldBright underline-offset-4 hover:underline">
