@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-33",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 1,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-32",
+    "source_order_start": 600,
+    "source_order_end": 600
+  },
+  "source": "content/learn_content.json",
+  "scope": "Final remaining B2 source record only; independent enrichment layer, not imported into canonical content or the application/database.",
+  "quality_notes": [
+    "Completes the remaining final B2 source entry after batch 32; the canonical source contains 601 B2 records in this ordered sequence.",
+    "The record includes four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "This is a one-record closing batch because only one B2 source record remained after the preceding 20-record batch.",
+    "Draft editorial content only; translation and usage require human review before publication.",
+    "No audio recording or image asset is included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-601",
+      "source_item_id": "zone",
+      "word": "zone",
+      "level": "B2",
+      "meaning_ar": "منطقة؛ نطاق مخصص لغرض معين",
+      "definition_en": "An area or space that is set apart for a particular purpose, activity, or set of rules.",
+      "ipa": "/zoʊn/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "time zone",
+        "comfort zone",
+        "school zone",
+        "no-parking zone"
+      ],
+      "examples": [
+        {
+          "en": "The meeting is scheduled for 10 a.m. in my time zone.",
+          "ar": "تم تحديد موعد الاجتماع في الساعة العاشرة صباحًا حسب منطقتي الزمنية."
+        },
+        {
+          "en": "Learning a new skill often means stepping outside your comfort zone.",
+          "ar": "غالبًا ما يعني تعلم مهارة جديدة الخروج من منطقة راحتك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Drivers must slow down when they enter a school ___.",
+        "options": [
+          "zone",
+          "wealth",
+          "venue"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A school zone is an area near a school where special traffic rules usually apply."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
