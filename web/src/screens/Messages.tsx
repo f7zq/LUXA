@@ -221,7 +221,7 @@ export function Messages() {
   const m = t.messages;
   const [composeSignal, setComposeSignal] = useState(0);
   return (
-    <Shell path="/messages" wide panes>
+    <Shell path="/messages" panes>
       <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
         <Conversations composeSignal={composeSignal} />
         <section className="card hidden flex-col items-center justify-center gap-2 p-6 text-center lg:flex lg:h-full lg:min-h-0">
@@ -412,7 +412,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const target = reply === null ? null : list[reply];
 
   return (
-    <Shell path="/messages" wide panes>
+    <Shell path="/messages" panes>
       <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
         <div className="hidden lg:block lg:h-full lg:min-h-0">
           <Conversations />

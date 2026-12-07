@@ -67,19 +67,20 @@ const isOn = (path: string, to: string) => {
   return to === '/' ? p === '/' : p === to || p.startsWith(to + '/');
 };
 
-export function TopBar({ wide = false }: { wide?: boolean }) {
+export function TopBar() {
   const { t } = useI18n();
   const { s } = useStore();
   /* the search screen draws the field the reader types in, so the bar keeps its own search control off that
-     screen instead of stacking a second, dead one above it */
+     screen instead of stacking a second, dead one above it. The control's own box stays behind as an empty slot,
+     because it is what holds the two marks at the far edge: without it the account and messages jump across the
+     bar on that one screen. Every screen therefore draws the same bar, with the same height and inset. */
   const onSearch = useLocation().pathname === '/search';
   const unread = t.notifications.items.filter((n) => n.unread && !s.notifRead.includes(n.id)).length;
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div
         className={
-          'mx-auto flex h-topbar items-center gap-2 px-4 lg:h-[68px] lg:max-w-none lg:px-6 ' +
-          (wide ? 'xl:px-10' : 'xl:px-8')
+          'mx-auto flex h-topbar items-center gap-2 px-4 lg:h-[68px] lg:max-w-none lg:px-6 xl:px-8'
         }
       >
       <div className="flex-none">
@@ -136,7 +137,9 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
             </Link>
           </>
         )}
-        {onSearch ? null : (
+        {onSearch ? (
+          <span aria-hidden="true" className="hidden lg:block lg:mx-auto lg:h-9 lg:max-w-[520px] lg:flex-1" />
+        ) : (
         <Link
           to="/search"
           aria-label={t.app.search}
@@ -399,14 +402,12 @@ export function Shell({
   children,
   path,
   bare = false,
-  wide = false,
   panes = false,
   head,
 }: {
   children: React.ReactNode;
   path: string;
   bare?: boolean;
-  wide?: boolean;
   /* `panes` hands the whole content area to the screen and stops the page itself from scrolling: the middle
      column takes the width the side column would have used, and whatever the screen puts inside scrolls in its
      own box. The messages screen is the one that needs it. */
@@ -427,7 +428,7 @@ export function Shell({
   return (
     <MoreProvider>
     <div className={'min-h-screen bg-page' + (panes && !bare ? ' lg:flex lg:h-screen lg:flex-col lg:overflow-hidden' : '')}>
-      <TopBar wide={wide} />
+      <TopBar />
       <div
         className={
           'mx-auto w-full ' +
