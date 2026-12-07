@@ -183,3 +183,10 @@
 - [سياسة إشارات جودة المحتوى](../../content/learning_content_quality_policy.json)
 - [المدقق التنفيذي للقراءة فقط](../../content/tools/learning-content-quality-audit.mjs)
 - [اختبارات المدقق](../../content/tools/learning-content-quality-audit.test.mjs)
+
+
+## 4.1 تغطية المحتوى وتوازن الصعوبة
+- [مواصفة محرك تغطية المحتوى وتوازن الصعوبة](LUXA-LEARNING-COVERAGE-DIFFICULTY-BALANCE-SPEC.md)
+- [تقرير تسليم محرك تغطية المحتوى وتوازن الصعوبة](LUXA-LEARNING-COVERAGE-DIFFICULTY-BALANCE-REPORT.md)
+- [سياسة تدقيق التغطية والتوازن](../../content/learning_coverage_balance_policy.json)
+- [التنفيذ المرجعي واختباراته](../../content/tools/learning-coverage-balance.mjs)

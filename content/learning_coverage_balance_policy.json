@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-read-only-audit-policy",
+  "principles": [
+    "Measure declared metadata; never infer a CEFR level, skill, or difficulty band from content volume or wording.",
+    "Volume imbalance is a review signal, not proof of low quality or incorrect level assignment.",
+    "Keep CEFR/source level, learning stage, and pedagogical difficulty as separate dimensions.",
+    "B2 project metadata and non-canonical outputs must not be forced into the canonical content-row count.",
+    "This audit is read-only and never rewrites content, learning paths, or daily packs."
+  ],
+  "accepted_levels": [
+    "Foundation",
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ],
+  "recognized_content_types": [
+    "vocabulary",
+    "grammar",
+    "stories",
+    "foundation"
+  ],
+  "severity_policy": {
+    "critical": "Duplicate canonical IDs or similarly blocking identity conflicts.",
+    "high": "Invalid or conflicting stage/type metadata or unresolved required canonical references.",
+    "medium": "Coverage/path/pack mapping gaps requiring owner review.",
+    "low": "Missing optional pedagogical metadata or objectives.",
+    "info": "Non-blocking observations."
+  },
+  "release_gate": {
+    "zero_critical": true,
+    "zero_high": true,
+    "medium_findings": "Must be resolved or explicitly accepted by a human reviewer before content import.",
+    "semantic_cefr_review": "Required; automated counts cannot certify CEFR alignment.",
+    "difficulty_review": "Required; difficulty is reported only when explicitly tagged."
+  },
+  "non_goals": [
+    "Automatic CEFR reassignment",
+    "Automatic difficulty inference",
+    "Automatic content generation",
+    "Automatic pack repair",
+    "Student progress or personal-data analysis"
+  ]
+}
