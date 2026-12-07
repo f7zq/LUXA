@@ -73,3 +73,49 @@ jobs:
       - name: Run static SQL security scan
         working-directory: code/backend
         run: npm run check:security
+
+  composite-learning-packs:
+    name: Composite learning pack validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run composite pack unit tests
+        run: node --test content/tools/validate-composite-learning-packs.test.mjs
+
+      - name: Build offline composite pack manifest
+        run: |
+          mkdir -p "${RUNNER_TEMP}/luxa-composite-validation"
+          node content/tools/validate-composite-learning-packs.mjs \
+            --source-commit "${GITHUB_SHA}" \
+            --out "${RUNNER_TEMP}/luxa-composite-validation/manifest.json"
+
+      - name: Enforce structural validation gate
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const report = JSON.parse(readFileSync(process.argv[1], "utf8"));
+            console.log(JSON.stringify(report.summary, null, 2));
+            if (report.summary.finding_count !== 0 || report.summary.pack_count !== 90) {
+              console.error("Composite pack structural validation failed.");
+              process.exit(1);
+            }
+          ' "${RUNNER_TEMP}/luxa-composite-validation/manifest.json"
+
+      - name: Upload derived manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: luxa-composite-learning-pack-manifest
+          path: ${{ runner.temp }}/luxa-composite-validation/manifest.json
+          if-no-files-found: ignore
+          retention-days: 14
