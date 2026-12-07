@@ -247,6 +247,8 @@ export function Communities() {
               }}
               replyLabel={t.mentions.reply}
               replyToLabel={t.mentions.replyTo}
+              showRepliesLabel={t.mentions.showReplies}
+              hideRepliesLabel={t.mentions.hideReplies}
             />
           </article>
         ))}

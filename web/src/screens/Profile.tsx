@@ -265,6 +265,8 @@ export function Profile() {
                           }}
                           replyLabel={t.mentions.reply}
                           replyToLabel={t.mentions.replyTo}
+                          showRepliesLabel={t.mentions.showReplies}
+                          hideRepliesLabel={t.mentions.hideReplies}
                           pinnedId={(s.pinnedComment ?? {})[post.id] ?? ''}
                           onPin={(commentId) => pinComment(post.id, (s.pinnedComment ?? {})[post.id] === commentId ? null : commentId)}
                           pinLabel={t.pins.pin}

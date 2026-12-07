@@ -2938,7 +2938,9 @@ export const sv = {
     "listLabel": "Medlemsförslag",
     "reply": "Svar",
     "replyTo": "Svara till {name}",
-    "remove": "Ta bort omnämnandet"
+    "remove": "Ta bort omnämnandet",
+    "showReplies": "Visa {n} svar",
+    "hideReplies": "Dölj svar"
   },
   "sampleComments": {
     "post-2": [

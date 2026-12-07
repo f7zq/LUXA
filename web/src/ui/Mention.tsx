@@ -304,6 +304,8 @@ export function CommentThread({
   onReply,
   replyLabel,
   replyToLabel,
+  showRepliesLabel = '',
+  hideRepliesLabel = '',
   pinnedId = '',
   onPin,
   pinLabel = '',
@@ -316,6 +318,9 @@ export function CommentThread({
   onReply: (handle: string, row: ThreadRow) => void;
   replyLabel: string;
   replyToLabel: string;
+  /** The line under a comment that opens its answers: `{n}` is replaced with how many there are. */
+  showRepliesLabel?: string;
+  hideRepliesLabel?: string;
   /** The comment pinned under this post, if any. It is drawn first. */
   pinnedId?: string;
   /** Supplied only by the author of the post: the author pins any comment on it, nobody else sees the action. */
@@ -340,6 +345,8 @@ export function CommentThread({
     children.set(parent.id, list);
   }
   const roots = ordered.filter((row) => !(row.replyTo && row.replyTo !== row.id && byId.has(row.replyTo)));
+
+  const [open, setOpen] = useState<Record<string, boolean>>({});
 
   const draw = (row: ThreadRow, nested: boolean) => {
     const isSelf = row.handle !== '' && row.handle.toLowerCase() === selfHandle.toLowerCase();
@@ -405,11 +412,26 @@ export function CommentThread({
           <Fragment key={row.id}>
             {draw(row, false)}
             {answers.length > 0 ? (
-              /* the answers sit behind one gold rail, indented 24px from the comment they answer, on a slightly
-                 darker card so a reply never reads as another top-level comment */
-              <ul className="m-0 ms-6 flex list-none flex-col gap-1.5 border-s-2 border-s-gold/60 ps-2.5">
-                {answers.map((child) => draw(child, true))}
-              </ul>
+              /* the answers stay folded behind one small gold line: the list stays readable, and opening the line
+                 shows them behind a gold rail, indented 24px, on a darker card */
+              <>
+                <button
+                  type="button"
+                  aria-expanded={open[row.id] === true}
+                  onClick={() => setOpen((o) => ({ ...o, [row.id]: !o[row.id] }))}
+                  className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold text-goldBright"
+                >
+                  <span aria-hidden="true" className="h-px w-4 bg-gold/50" />
+                  {open[row.id]
+                    ? hideRepliesLabel
+                    : showRepliesLabel.replace('{n}', String(answers.length))}
+                </button>
+                {open[row.id] ? (
+                  <ul className="m-0 ms-6 mt-1.5 flex list-none flex-col gap-1.5 border-s-2 border-s-gold/60 ps-2.5">
+                    {answers.map((child) => draw(child, true))}
+                  </ul>
+                ) : null}
+              </>
             ) : null}
           </Fragment>
         );

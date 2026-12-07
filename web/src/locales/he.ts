@@ -2938,7 +2938,9 @@ export const he = {
     "listLabel": "הצעות חברים",
     "reply": "תְגוּבָה",
     "replyTo": "השב ל-{name}",
-    "remove": "הסר את האזכור"
+    "remove": "הסר את האזכור",
+    "showReplies": "הצג {n} תשובות",
+    "hideReplies": "הסתר תשובות"
   },
   "sampleComments": {
     "post-1": [

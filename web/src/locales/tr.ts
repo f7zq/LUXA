@@ -2938,7 +2938,9 @@ export const tr = {
     "hint": "Bir üyeden bahsetmek için @ yazın",
     "reply": "Cevap vermek",
     "replyTo": "{name}'e yanıt ver",
-    "remove": "Bahsi kaldır"
+    "remove": "Bahsi kaldır",
+    "hideReplies": "Yanıtları gizle",
+    "showReplies": "{n} yanıtı göster"
   },
   "sampleComments": {
     "post-2": [

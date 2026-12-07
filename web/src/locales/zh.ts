@@ -2938,7 +2938,9 @@ export const zh = {
     "hint": "输入@以提及成员",
     "reply": "回复",
     "replyTo": "回复{名字}",
-    "remove": "删除提及"
+    "remove": "删除提及",
+    "hideReplies": "隐藏回复",
+    "showReplies": "显示 {n} 个回复"
   },
   "sampleComments": {
     "post-1": [

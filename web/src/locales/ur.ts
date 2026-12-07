@@ -2938,7 +2938,9 @@ export const ur = {
     "hint": "کسی ممبر کا ذکر کرنے کے لیے @ ٹائپ کریں۔",
     "reply": "جواب دیں۔",
     "replyTo": "{name} کو جواب دیں",
-    "remove": "ذکر کو ہٹا دیں۔"
+    "remove": "ذکر کو ہٹا دیں۔",
+    "hideReplies": "جوابات چھپائیں۔",
+    "showReplies": "{n} جوابات دکھائیں۔"
   },
   "sampleComments": {
     "post-2": [

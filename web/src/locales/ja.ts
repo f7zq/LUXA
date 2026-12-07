@@ -2938,7 +2938,9 @@ export const ja = {
     "hint": "@ を入力してメンバーに言及します",
     "reply": "返事",
     "replyTo": "{名前} に返信",
-    "remove": "言及を削除する"
+    "remove": "言及を削除する",
+    "hideReplies": "返信を非表示にする",
+    "showReplies": "{n} 件の返信を表示"
   },
   "sampleComments": {
     "post-1": [

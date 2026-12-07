@@ -2938,7 +2938,9 @@ export const es = {
     "listLabel": "Sugerencias de miembros",
     "reply": "Responder",
     "replyTo": "Responder a {nombre}",
-    "remove": "Quitar la mención"
+    "remove": "Quitar la mención",
+    "hideReplies": "Ocultar respuestas",
+    "showReplies": "Mostrar {n} respuestas"
   },
   "sampleComments": {
     "post-1": [

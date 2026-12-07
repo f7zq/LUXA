@@ -2938,7 +2938,9 @@ export const hi = {
     "hint": "किसी सदस्य का उल्लेख करने के लिए @ टाइप करें",
     "reply": "जवाब",
     "replyTo": "{नाम} को उत्तर दें",
-    "remove": "उल्लेख हटा दें"
+    "remove": "उल्लेख हटा दें",
+    "showReplies": "{n} उत्तर दिखाएँ",
+    "hideReplies": "उत्तर छिपाएँ"
   },
   "sampleComments": {
     "post-1": [

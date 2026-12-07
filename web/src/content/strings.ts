@@ -2880,6 +2880,8 @@ export const pins = {
 };
 
 export const mentions = {
+  showReplies: 'عرض الردود ({n})',
+  hideReplies: 'إخفاء الردود',
   listLabel: 'اقتراحات الأعضاء',
   hint: 'اكتب @ لإشارة عضو',
   reply: 'رد',

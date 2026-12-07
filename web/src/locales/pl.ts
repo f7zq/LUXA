@@ -2938,7 +2938,9 @@ export const pl = {
     "hint": "Wpisz @, aby wspomnieć o członku",
     "reply": "Odpowiedź",
     "replyTo": "Odpowiedz dla {name}",
-    "remove": "Usuń wzmiankę"
+    "remove": "Usuń wzmiankę",
+    "showReplies": "Pokaż {n} odpowiedzi",
+    "hideReplies": "Ukryj odpowiedzi"
   },
   "sampleComments": {
     "post-1": [

@@ -2841,6 +2841,8 @@ export const en: Dict = {
     badge: 'Pinned',
   },
   mentions: {
+    showReplies: 'Show {n} replies',
+    hideReplies: 'Hide replies',
     listLabel: 'Member suggestions',
     hint: 'Type @ to mention a member',
     reply: 'Reply',

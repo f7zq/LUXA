@@ -2938,7 +2938,9 @@ export const fa = {
     "hint": "برای ذکر عضو، @ را تایپ کنید",
     "reply": "پاسخ دهید",
     "replyTo": "پاسخ به {name}",
-    "remove": "ذکر را حذف کنید"
+    "remove": "ذکر را حذف کنید",
+    "hideReplies": "پنهان کردن پاسخ ها",
+    "showReplies": "نمایش {n} پاسخ"
   },
   "sampleComments": {
     "post-1": [

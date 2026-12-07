@@ -1,25 +1,5 @@
 import * as arDict from '../content/strings';
 import { en, type Dict } from '../content/strings.en';
-import { fr } from './fr';
-import { es } from './es';
-import { de } from './de';
-import { tr } from './tr';
-import { ru } from './ru';
-import { zh } from './zh';
-import { it } from './it';
-import { pt } from './pt';
-import { nl } from './nl';
-import { pl } from './pl';
-import { uk } from './uk';
-import { fa } from './fa';
-import { ur } from './ur';
-import { hi } from './hi';
-import { id } from './id';
-import { ja } from './ja';
-import { ko } from './ko';
-import { sv } from './sv';
-import { el } from './el';
-import { he } from './he';
 
 /* One dictionary file per language. The site ships Arabic and English today; adding a language means adding
    its dictionary here and one entry to LANGS, with no change to any screen. A language whose dictionary is
@@ -56,9 +36,43 @@ export const LANGS: LangMeta[] = [
   { code: 'he', native: 'עברית', english: 'Hebrew', dir: 'rtl', popular: false },
 ];
 
-const PARTIALS: Partial<Record<LangCode, unknown>> = {
-  fr, es, de, tr, ru, zh, it, pt, nl, pl, uk, fa, ur, hi, id, ja, ko, sv, el, he,
+/* Arabic and English ship in the first download, because they are the two the interface boots in. Every other
+   dictionary is its own file and is fetched the moment that language is chosen, so a reader who never leaves
+   Arabic never downloads nineteen dictionaries. */
+const LOADERS: Partial<Record<LangCode, () => Promise<unknown>>> = {
+  fr: () => import('./fr').then((m) => m.fr),
+  es: () => import('./es').then((m) => m.es),
+  de: () => import('./de').then((m) => m.de),
+  tr: () => import('./tr').then((m) => m.tr),
+  ru: () => import('./ru').then((m) => m.ru),
+  zh: () => import('./zh').then((m) => m.zh),
+  it: () => import('./it').then((m) => m.it),
+  pt: () => import('./pt').then((m) => m.pt),
+  nl: () => import('./nl').then((m) => m.nl),
+  pl: () => import('./pl').then((m) => m.pl),
+  uk: () => import('./uk').then((m) => m.uk),
+  fa: () => import('./fa').then((m) => m.fa),
+  ur: () => import('./ur').then((m) => m.ur),
+  hi: () => import('./hi').then((m) => m.hi),
+  id: () => import('./id').then((m) => m.id),
+  ja: () => import('./ja').then((m) => m.ja),
+  ko: () => import('./ko').then((m) => m.ko),
+  sv: () => import('./sv').then((m) => m.sv),
+  el: () => import('./el').then((m) => m.el),
+  he: () => import('./he').then((m) => m.he),
 };
+
+const loaded = new Map<LangCode, Dict>();
+
+/** The dictionary for a language, fetched on first use and kept afterwards. Arabic and English resolve at once. */
+export async function loadDict(code: LangCode): Promise<Dict> {
+  const cached = loaded.get(code);
+  if (cached) return cached;
+  const loader = LOADERS[code];
+  const dict = loader ? withFallback(await loader()) : dictFor(code);
+  loaded.set(code, dict);
+  return dict;
+}
 
 export function langMeta(code: LangCode): LangMeta {
   return LANGS.find((l) => l.code === code) ?? LANGS[0];
@@ -91,5 +105,6 @@ export function withFallback(partial: unknown): Dict {
 export function dictFor(code: LangCode): Dict {
   if (code === 'ar') return arDict as unknown as Dict;
   if (code === 'en') return en;
-  return withFallback(PARTIALS[code] ?? {});
+  const cached = loaded.get(code);
+  return cached ?? en;
 }

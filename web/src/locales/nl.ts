@@ -2938,7 +2938,9 @@ export const nl = {
     "listLabel": "Suggesties van leden",
     "reply": "Antwoord",
     "replyTo": "Reageer op {naam}",
-    "remove": "Verwijder de vermelding"
+    "remove": "Verwijder de vermelding",
+    "showReplies": "Toon {n} antwoorden",
+    "hideReplies": "Antwoorden verbergen"
   },
   "sampleComments": {
     "post-1": [

@@ -2938,7 +2938,9 @@ export const ko = {
     "listLabel": "회원 제안",
     "reply": "회신하다",
     "replyTo": "{이름}에게 답장하다",
-    "remove": "언급 삭제"
+    "remove": "언급 삭제",
+    "showReplies": "{n}개의 답글 표시",
+    "hideReplies": "답글 숨기기"
   },
   "sampleComments": {
     "post-2": [

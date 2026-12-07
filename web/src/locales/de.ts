@@ -2938,7 +2938,9 @@ export const de = {
     "hint": "Geben Sie @ ein, um ein Mitglied zu erwähnen",
     "reply": "Antwort",
     "replyTo": "Antwort an {Name}",
-    "remove": "Entfernen Sie die Erwähnung"
+    "remove": "Entfernen Sie die Erwähnung",
+    "showReplies": "{n} Antworten anzeigen",
+    "hideReplies": "Antworten ausblenden"
   },
   "sampleComments": {
     "post-1": [

@@ -2938,7 +2938,9 @@ export const uk = {
     "hint": "Введіть @, щоб згадати учасника",
     "reply": "Відповісти",
     "replyTo": "Відповісти {name}",
-    "remove": "Видалити згадку"
+    "remove": "Видалити згадку",
+    "showReplies": "Показати {n} відповідей",
+    "hideReplies": "Сховати відповіді"
   },
   "sampleComments": {
     "post-1": [

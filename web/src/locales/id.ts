@@ -2938,7 +2938,9 @@ export const id = {
     "listLabel": "saran anggota",
     "reply": "Membalas",
     "replyTo": "Balas ke {nama}",
-    "remove": "Hapus penyebutannya"
+    "remove": "Hapus penyebutannya",
+    "showReplies": "Tampilkan {n} balasan",
+    "hideReplies": "Sembunyikan balasan"
   },
   "sampleComments": {
     "post-1": [

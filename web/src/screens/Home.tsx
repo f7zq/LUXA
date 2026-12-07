@@ -698,6 +698,8 @@ function PostActions({
                 }}
                 replyLabel={t.mentions.reply}
                 replyToLabel={t.mentions.replyTo}
+                showRepliesLabel={t.mentions.showReplies}
+                hideRepliesLabel={t.mentions.hideReplies}
                 pinnedId={owner ? (s.pinnedComment ?? {})[id] ?? '' : ''}
                 onPin={owner ? (commentId) => pinComment(id, (s.pinnedComment ?? {})[id] === commentId ? null : commentId) : undefined}
                 pinLabel={t.pins.pin}

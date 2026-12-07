@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useStore } from './store';
 import { resolveGender } from './gender';
-import { dictFor, isLang, langMeta, type LangCode } from './locales';
+import { dictFor, isLang, langMeta, loadDict, type LangCode } from './locales';
 import type { Dict } from './content/strings.en';
 
 /* One language at a time, applied to <html lang dir> so every screen, every `start`/`end` utility and the
@@ -28,6 +28,9 @@ function readLang(): Lang {
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>(readLang);
+  /* the dictionary that is actually on screen: a language outside Arabic and English arrives as its own file,
+     and the interface keeps the current words until the new ones are ready instead of flashing English */
+  const [dict, setDict] = useState<Dict>(() => dictFor(readLang()));
   const dir = langMeta(lang).dir;
   const gender = useStore().s.profile.gender;
 
@@ -37,15 +40,22 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(STORAGE_KEY, lang);
   }, [lang, dir]);
 
+  useEffect(() => {
+    let alive = true;
+    if (lang === 'ar' || lang === 'en') setDict(dictFor(lang));
+    else void loadDict(lang).then((next) => { if (alive) setDict(next); });
+    return () => { alive = false; };
+  }, [lang]);
+
   const value = useMemo<I18nValue>(
     () => ({
       lang,
       dir,
-      t: resolveGender(dictFor(lang), gender),
+      t: resolveGender(dict, gender),
       setLang,
       toggle: () => setLang(lang === 'ar' ? 'en' : 'ar'),
     }),
-    [lang, dir, gender],
+    [lang, dir, gender, dict],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
