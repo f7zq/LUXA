@@ -1,0 +1,764 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-05",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-04",
+    "source_order_start": 40,
+    "source_order_end": 59
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer; does not modify existing learning content, dictionary, learning path, database, or website.",
+  "quality_notes": [
+    "Covers the next 20 B2 source records in source order after batch 04.",
+    "Original Oxford CEFR and learning_stage metadata remain untouched.",
+    "Each item includes four collocations, two bilingual examples, and one answer-keyed multiple-choice practice question.",
+    "Source definitions and IPA are preserved; Arabic meanings and examples are supplemental editorial content.",
+    "Audio and image assets are not claimed to exist; editorial review is required before publication."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-41",
+      "source_item_id": "aside",
+      "word": "aside",
+      "level": "B2",
+      "meaning_ar": "جانبًا / على جنب",
+      "definition_en": "To one side, or out of the way.",
+      "ipa": "/əˈsaɪd/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "put money aside",
+        "move aside",
+        "step aside",
+        "set something aside"
+      ],
+      "examples": [
+        {
+          "en": "Please move aside so the ambulance can pass.",
+          "ar": "من فضلك تنحَّ جانبًا حتى تتمكن سيارة الإسعاف من المرور."
+        },
+        {
+          "en": "She puts a little money aside every month for emergencies.",
+          "ar": "تدّخر مبلغًا صغيرًا جانبًا كل شهر لحالات الطوارئ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please step ___ and let the others enter.",
+        "options": [
+          "aside",
+          "ahead",
+          "across"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Aside means to or on one side, away from the main area."
+      }
+    },
+    {
+      "id": "enrich-b2-42",
+      "source_item_id": "aspect",
+      "word": "aspect",
+      "level": "B2",
+      "meaning_ar": "جانب / ناحية",
+      "definition_en": "One part or feature of a situation, idea, or problem.",
+      "ipa": "/ˈæspekt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "an important aspect",
+        "a positive aspect",
+        "every aspect",
+        "the social aspect"
+      ],
+      "examples": [
+        {
+          "en": "Cost is an important aspect of choosing a university.",
+          "ar": "التكلفة جانب مهم عند اختيار جامعة."
+        },
+        {
+          "en": "We discussed every aspect of the new project.",
+          "ar": "ناقشنا كل جانب من جوانب المشروع الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Safety is an important ___ of this job.",
+        "options": [
+          "aspect",
+          "attempt",
+          "attorney"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An aspect is one part or feature of a larger subject."
+      }
+    },
+    {
+      "id": "enrich-b2-43",
+      "source_item_id": "assess",
+      "word": "assess",
+      "level": "B2",
+      "meaning_ar": "يقيّم / يقدّر",
+      "definition_en": "To carefully judge the value, quality, or level of something.",
+      "ipa": "/əˈses/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "assess the risk",
+        "assess the damage",
+        "assess performance",
+        "assess a situation"
+      ],
+      "examples": [
+        {
+          "en": "The teacher will assess our speaking skills next week.",
+          "ar": "سيقيّم المعلم مهاراتنا في التحدث الأسبوع القادم."
+        },
+        {
+          "en": "Experts were sent to assess the damage after the storm.",
+          "ar": "أُرسل خبراء لتقييم الأضرار بعد العاصفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager needs to ___ each employee's performance.",
+        "options": [
+          "assess",
+          "associate",
+          "beg"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Assess means to examine something carefully and judge its quality or level."
+      }
+    },
+    {
+      "id": "enrich-b2-44",
+      "source_item_id": "assessment",
+      "word": "assessment",
+      "level": "B2",
+      "meaning_ar": "تقييم / اختبار لتحديد المستوى",
+      "definition_en": "The act of judging the quality, level, or value of something, or a test used for this.",
+      "ipa": "/əˈsesmənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "final assessment",
+        "risk assessment",
+        "language assessment",
+        "continuous assessment"
+      ],
+      "examples": [
+        {
+          "en": "Your final assessment will include a short interview.",
+          "ar": "سيشمل تقييمك النهائي مقابلة قصيرة."
+        },
+        {
+          "en": "The company carried out a risk assessment before opening the site.",
+          "ar": "أجرت الشركة تقييمًا للمخاطر قبل افتتاح الموقع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Students receive a final ___ at the end of the course.",
+        "options": [
+          "assessment",
+          "aspect",
+          "association"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An assessment is the process or test used to judge quality, ability, or level."
+      }
+    },
+    {
+      "id": "enrich-b2-45",
+      "source_item_id": "associate",
+      "word": "associate",
+      "level": "B2",
+      "meaning_ar": "يربط / يربط ذهنيًا",
+      "definition_en": "To connect one person or thing with another in your mind.",
+      "ipa": "/əˈsoʊʃieɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "associate A with B",
+        "closely associate",
+        "associate a smell with",
+        "associate a person with"
+      ],
+      "examples": [
+        {
+          "en": "Many people associate the smell of bread with home.",
+          "ar": "يربط كثير من الناس رائحة الخبز بالبيت."
+        },
+        {
+          "en": "I don't want you to associate this place with bad memories.",
+          "ar": "لا أريدك أن تربط هذا المكان بذكريات سيئة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "People often ___ the color green with nature.",
+        "options": [
+          "associate",
+          "assess",
+          "bet"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Associate A with B means to connect two things in your mind."
+      }
+    },
+    {
+      "id": "enrich-b2-46",
+      "source_item_id": "associated",
+      "word": "associated",
+      "level": "B2",
+      "meaning_ar": "مرتبط بـ / ذو صلة بـ",
+      "definition_en": "Connected with something else.",
+      "ipa": "/əˈsoʊʃieɪtɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "associated with",
+        "closely associated",
+        "risks associated with",
+        "costs associated with"
+      ],
+      "examples": [
+        {
+          "en": "The symptoms are often associated with stress.",
+          "ar": "غالبًا ما ترتبط الأعراض بالتوتر."
+        },
+        {
+          "en": "We need to calculate the costs associated with the move.",
+          "ar": "نحتاج إلى حساب التكاليف المرتبطة بالانتقال."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The extra costs ___ with the project were higher than expected.",
+        "options": [
+          "associated",
+          "aside",
+          "bent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Associated with means connected with or related to something."
+      }
+    },
+    {
+      "id": "enrich-b2-47",
+      "source_item_id": "association",
+      "word": "association",
+      "level": "B2",
+      "meaning_ar": "جمعية / رابطة / ارتباط",
+      "definition_en": "An official group of people who share the same job or interest, or a connection between ideas.",
+      "ipa": "/əˌsoʊʃiˈeɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "professional association",
+        "trade association",
+        "in association with",
+        "make an association"
+      ],
+      "examples": [
+        {
+          "en": "She joined a professional association for language teachers.",
+          "ar": "انضمت إلى جمعية مهنية لمعلمي اللغات."
+        },
+        {
+          "en": "The event was organized in association with a local charity.",
+          "ar": "نُظمت الفعالية بالتعاون مع مؤسسة خيرية محلية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He is a member of a teachers' professional ___.",
+        "options": [
+          "association",
+          "assessment",
+          "barrier"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An association can be an organized group formed around a shared profession or interest."
+      }
+    },
+    {
+      "id": "enrich-b2-48",
+      "source_item_id": "assume",
+      "word": "assume",
+      "level": "B2",
+      "meaning_ar": "يفترض / يتولى",
+      "definition_en": "To think something is true without having proof, or to take on a job or role.",
+      "ipa": "/əˈsuːm/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "assume that",
+        "wrongly assume",
+        "assume responsibility",
+        "assume control"
+      ],
+      "examples": [
+        {
+          "en": "I assumed that the meeting had been canceled.",
+          "ar": "افترضت أن الاجتماع قد أُلغي."
+        },
+        {
+          "en": "She will assume responsibility for the new team.",
+          "ar": "ستتولى مسؤولية الفريق الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Don't ___ that everyone understands the instructions.",
+        "options": [
+          "assume",
+          "assess",
+          "approach"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Assume can mean to accept something as true without checking, or to take responsibility or control."
+      }
+    },
+    {
+      "id": "enrich-b2-49",
+      "source_item_id": "attempt",
+      "word": "attempt",
+      "level": "B2",
+      "meaning_ar": "محاولة / يحاول",
+      "definition_en": "An effort to do something difficult; to try to do something.",
+      "ipa": "/əˈtempt/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "make an attempt",
+        "first attempt",
+        "attempt to do something",
+        "failed attempt"
+      ],
+      "examples": [
+        {
+          "en": "He made a serious attempt to solve the problem.",
+          "ar": "بذل محاولة جادة لحل المشكلة."
+        },
+        {
+          "en": "They attempted to contact the owner several times.",
+          "ar": "حاولوا التواصل مع المالك عدة مرات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She made her first ___ to climb the mountain.",
+        "options": [
+          "attempt",
+          "aspect",
+          "association"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An attempt is an effort to do something; as a verb, attempt means try."
+      }
+    },
+    {
+      "id": "enrich-b2-50",
+      "source_item_id": "attorney",
+      "word": "attorney",
+      "level": "B2",
+      "meaning_ar": "محامٍ",
+      "definition_en": "A lawyer; someone trained to represent people in legal matters and courts.",
+      "ipa": "/əˈtɝni/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "defense attorney",
+        "attorney's office",
+        "hire an attorney",
+        "attorney-client relationship"
+      ],
+      "examples": [
+        {
+          "en": "They hired an attorney to review the contract.",
+          "ar": "استعانوا بمحامٍ لمراجعة العقد."
+        },
+        {
+          "en": "The attorney explained the legal options to her client.",
+          "ar": "شرح المحامي الخيارات القانونية لموكّلته."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You should ask an ___ to explain the legal document.",
+        "options": [
+          "attorney",
+          "artist",
+          "assistant"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An attorney is a lawyer who gives legal advice or represents clients."
+      }
+    },
+    {
+      "id": "enrich-b2-51",
+      "source_item_id": "bacteria",
+      "word": "bacteria",
+      "level": "B2",
+      "meaning_ar": "بكتيريا",
+      "definition_en": "Very small living things made of one cell that can only be seen with a microscope; some are helpful and some cause disease.",
+      "ipa": "/bækˈtɪriə/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "harmful bacteria",
+        "beneficial bacteria",
+        "bacteria grow",
+        "bacteria spread"
+      ],
+      "examples": [
+        {
+          "en": "Some bacteria help the body digest food.",
+          "ar": "تساعد بعض أنواع البكتيريا الجسم على هضم الطعام."
+        },
+        {
+          "en": "Food should be stored properly to prevent bacteria from growing.",
+          "ar": "ينبغي تخزين الطعام بطريقة صحيحة لمنع نمو البكتيريا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Some ___ are useful and help us digest food.",
+        "options": [
+          "bacteria",
+          "barriers",
+          "attorneys"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Bacteria are microscopic living organisms; some are helpful and others can cause disease."
+      }
+    },
+    {
+      "id": "enrich-b2-52",
+      "source_item_id": "barrier",
+      "word": "barrier",
+      "level": "B2",
+      "meaning_ar": "حاجز / عائق",
+      "definition_en": "A fence or wall that blocks movement, or a problem that makes progress difficult.",
+      "ipa": "/ˈbæriɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "language barrier",
+        "break down barriers",
+        "major barrier",
+        "barrier to entry"
+      ],
+      "examples": [
+        {
+          "en": "A lack of experience can be a barrier to finding a job.",
+          "ar": "قد يكون نقص الخبرة عائقًا أمام العثور على وظيفة."
+        },
+        {
+          "en": "The two groups worked together to break down cultural barriers.",
+          "ar": "عملت المجموعتان معًا للتغلب على الحواجز الثقافية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A language ___ can make communication difficult.",
+        "options": [
+          "barrier",
+          "bacteria",
+          "aspect"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A barrier is something physical or abstract that blocks movement or progress."
+      }
+    },
+    {
+      "id": "enrich-b2-53",
+      "source_item_id": "basically",
+      "word": "basically",
+      "level": "B2",
+      "meaning_ar": "ببساطة / في الأساس / خلاصة القول",
+      "definition_en": "Used to introduce the simplest and most important point or summary of something.",
+      "ipa": "/ˈbeɪsɪkli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "basically the same",
+        "basically speaking",
+        "basically means",
+        "basically impossible"
+      ],
+      "examples": [
+        {
+          "en": "Basically, we need more time and a clearer plan.",
+          "ar": "ببساطة، نحن بحاجة إلى مزيد من الوقت وخطة أوضح."
+        },
+        {
+          "en": "The two phones are basically the same, apart from the camera.",
+          "ar": "الهاتفان متشابهان في الأساس، باستثناء الكاميرا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "___, the plan is simple: save money and avoid debt.",
+        "options": [
+          "Basically",
+          "Bitterly",
+          "Beyond"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Basically is used to give the main point or a simple summary."
+      }
+    },
+    {
+      "id": "enrich-b2-54",
+      "source_item_id": "bear-deal-with",
+      "word": "bear",
+      "level": "B2",
+      "meaning_ar": "يتحمل / يطيق",
+      "definition_en": "To accept, tolerate, or deal with something unpleasant or painful.",
+      "ipa": "/ber/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "can't bear",
+        "bear the pain",
+        "bear the responsibility",
+        "bear in mind"
+      ],
+      "examples": [
+        {
+          "en": "I can't bear the noise when I'm trying to study.",
+          "ar": "لا أطيق الضوضاء عندما أحاول المذاكرة."
+        },
+        {
+          "en": "She had to bear the responsibility for the final decision.",
+          "ar": "اضطرت إلى تحمّل مسؤولية القرار النهائي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I can't ___ waiting in long lines.",
+        "options": [
+          "bear",
+          "beg",
+          "bet"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Bear can mean tolerate or endure; its past form in this meaning is bore."
+      }
+    },
+    {
+      "id": "enrich-b2-55",
+      "source_item_id": "beg",
+      "word": "beg",
+      "level": "B2",
+      "meaning_ar": "يتوسل / يترجّى / يتسول",
+      "definition_en": "To ask someone very strongly and emotionally for something, or to ask strangers for money or food.",
+      "ipa": "/beɡ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "beg for help",
+        "beg someone to stay",
+        "beg for forgiveness",
+        "beg for money"
+      ],
+      "examples": [
+        {
+          "en": "He begged his friend to give him another chance.",
+          "ar": "توسل إلى صديقه أن يمنحه فرصة أخرى."
+        },
+        {
+          "en": "The organization helps people who are forced to beg for food.",
+          "ar": "تساعد المنظمة الأشخاص الذين يضطرون إلى التسول طلبًا للطعام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She had to ___ the driver to stop the car.",
+        "options": [
+          "beg",
+          "bend",
+          "bet"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Beg means to ask very strongly or desperately for something."
+      }
+    },
+    {
+      "id": "enrich-b2-56",
+      "source_item_id": "being",
+      "word": "being",
+      "level": "B2",
+      "meaning_ar": "كائن / وجود",
+      "definition_en": "A living person or creature, or the state of existing.",
+      "ipa": "/ˈbiːɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "human being",
+        "living being",
+        "a being of light",
+        "come into being"
+      ],
+      "examples": [
+        {
+          "en": "Every human being should have access to clean water.",
+          "ar": "ينبغي أن يحصل كل إنسان على مياه نظيفة."
+        },
+        {
+          "en": "The idea came into being after years of research.",
+          "ar": "ظهرت الفكرة إلى الوجود بعد سنوات من البحث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A human ___ needs food, water, and shelter.",
+        "options": [
+          "being",
+          "barrier",
+          "bet"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A being is a living creature or person; human being means a person."
+      }
+    },
+    {
+      "id": "enrich-b2-57",
+      "source_item_id": "bent",
+      "word": "bent",
+      "level": "B2",
+      "meaning_ar": "مثني / منحني",
+      "definition_en": "Not straight; curved or angled out of shape.",
+      "ipa": "/bent/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "bent metal",
+        "bent out of shape",
+        "slightly bent",
+        "bent branch"
+      ],
+      "examples": [
+        {
+          "en": "The key was bent, so it would not fit the lock.",
+          "ar": "كان المفتاح مثنيًا، لذلك لم يدخل في القفل."
+        },
+        {
+          "en": "A strong wind left several branches bent toward the ground.",
+          "ar": "جعلت الرياح القوية عدة أغصان منحنية نحو الأرض."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The metal bar was ___ after the accident.",
+        "options": [
+          "bent",
+          "beyond",
+          "bitter"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Bent describes something that is no longer straight; it is also the past form of bend."
+      }
+    },
+    {
+      "id": "enrich-b2-58",
+      "source_item_id": "bet",
+      "word": "bet",
+      "level": "B2",
+      "meaning_ar": "يراهن / رهان / أراهن أن",
+      "definition_en": "To risk money on the result of a game or event, or to feel very sure about something; money risked on a result.",
+      "ipa": "/bet/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "place a bet",
+        "bet on a team",
+        "I bet",
+        "bet money"
+      ],
+      "examples": [
+        {
+          "en": "He placed a small bet on the final match.",
+          "ar": "وضع رهانًا صغيرًا على المباراة النهائية."
+        },
+        {
+          "en": "I bet you will enjoy the new book.",
+          "ar": "أراهن أنك ستستمتع بالكتاب الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I ___ you forgot to bring your umbrella.",
+        "options": [
+          "bet",
+          "bent",
+          "beg"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Bet can mean to risk money or, informally, to say you are quite sure something is true."
+      }
+    },
+    {
+      "id": "enrich-b2-59",
+      "source_item_id": "beyond",
+      "word": "beyond",
+      "level": "B2",
+      "meaning_ar": "وراء / أبعد من / يتجاوز",
+      "definition_en": "Further away than a place, time, or limit; more than something.",
+      "ipa": "/bɪˈjɑːnd/",
+      "part_of_speech": "Preposition, Adverb",
+      "collocations": [
+        "beyond repair",
+        "beyond belief",
+        "beyond my control",
+        "beyond the limits"
+      ],
+      "examples": [
+        {
+          "en": "The small village is just beyond the bridge.",
+          "ar": "تقع القرية الصغيرة خلف الجسر مباشرة."
+        },
+        {
+          "en": "The cost of repairing the machine is beyond our budget.",
+          "ar": "تكلفة إصلاح الآلة تتجاوز ميزانيتنا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The damage was ___ repair, so they replaced the machine.",
+        "options": [
+          "beyond",
+          "aside",
+          "basically"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Beyond can mean farther than a point or more than a limit."
+      }
+    },
+    {
+      "id": "enrich-b2-60",
+      "source_item_id": "bitter",
+      "word": "bitter",
+      "level": "B2",
+      "meaning_ar": "مُرّ / مرير / شديد البرودة",
+      "definition_en": "Having a sharp, strong, not sweet taste; or feeling angry and hurt about unfair treatment; or extremely cold.",
+      "ipa": "/ˈbɪtɚ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "bitter taste",
+        "bitter disappointment",
+        "bitter argument",
+        "bitter cold"
+      ],
+      "examples": [
+        {
+          "en": "The medicine left a bitter taste in my mouth.",
+          "ar": "ترك الدواء طعمًا مرًّا في فمي."
+        },
+        {
+          "en": "He felt bitter after being treated unfairly.",
+          "ar": "شعر بالمرارة بعد أن عومل بطريقة غير عادلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Black coffee often has a ___ taste.",
+        "options": [
+          "bitter",
+          "bent",
+          "basically"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Bitter describes a sharp, not-sweet taste, and can also describe hurt or angry feelings."
+      }
+    }
+  ]
+}
