@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Thirty-first controlled batch enriching the next 20 uncovered vocabulary sense IDs after cool in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "copy",
+      "word": "copy",
+      "level": "A2",
+      "source_definition": "Something made to look or be exactly like another thing; to make something identical, or do the same thing someone else does.",
+      "source_ar": "نسخة",
+      "collocations": [
+        {
+          "en": "make a copy",
+          "ar": "ينشئ نسخة"
+        },
+        {
+          "en": "copy a file",
+          "ar": "ينسخ ملفًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Please make a copy of this document before you edit it.",
+        "ar": "يرجى إنشاء نسخة من هذا المستند قبل تعديله."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a copy of a document?",
+        "answer": "a version that is the same as the original",
+        "options": [
+          "a version that is the same as the original",
+          "a list of future appointments",
+          "a tool for measuring distance",
+          "a message sent without words"
+        ],
+        "explanation_en": "A copy is another version that reproduces the original."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "core",
+      "word": "core",
+      "level": "B2",
+      "source_definition": "The hard center of some fruits, or the most important central part of something; basic and central.",
+      "source_ar": "جوهر",
+      "collocations": [
+        {
+          "en": "core values",
+          "ar": "القيم الأساسية"
+        },
+        {
+          "en": "the core idea",
+          "ar": "الفكرة الجوهرية"
+        }
+      ],
+      "additional_example": {
+        "en": "Trust is at the core of a strong friendship.",
+        "ar": "الثقة هي جوهر الصداقة القوية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If something is at the core of a problem, it is…",
+        "answer": "at its most important center",
+        "options": [
+          "at its most important center",
+          "far away from the problem",
+          "unrelated to the situation",
+          "finished and forgotten"
+        ],
+        "explanation_en": "Core refers to the central or most important part."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "corn",
+      "word": "corn",
+      "level": "A2",
+      "source_definition": "A tall plant that grows yellow seeds on a cob, or those seeds eaten as food.",
+      "source_ar": "ذرة",
+      "collocations": [
+        {
+          "en": "corn on the cob",
+          "ar": "كوز ذرة"
+        },
+        {
+          "en": "sweet corn",
+          "ar": "ذرة حلوة"
+        }
+      ],
+      "additional_example": {
+        "en": "We bought fresh corn at the farmers' market.",
+        "ar": "اشترينا ذرة طازجة من سوق المزارعين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is corn?",
+        "answer": "a crop with edible seeds that grow on a cob",
+        "options": [
+          "a crop with edible seeds that grow on a cob",
+          "a type of small sea fish",
+          "a tool used in a kitchen",
+          "a kind of winter coat"
+        ],
+        "explanation_en": "Corn is a cereal crop whose kernels are eaten as food."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "corner",
+      "word": "corner",
+      "level": "A2",
+      "source_definition": "The point where two lines, walls, edges, or streets meet.",
+      "source_ar": "زاوية",
+      "collocations": [
+        {
+          "en": "around the corner",
+          "ar": "قريب جدًا / عند الناصية"
+        },
+        {
+          "en": "street corner",
+          "ar": "ناصية الشارع"
+        }
+      ],
+      "additional_example": {
+        "en": "The pharmacy is on the corner across from the bank.",
+        "ar": "الصيدلية عند ناصية الشارع مقابل البنك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is a street corner?",
+        "answer": "where two streets meet",
+        "options": [
+          "where two streets meet",
+          "in the middle of a large field",
+          "inside an elevator",
+          "at the top of a mountain"
+        ],
+        "explanation_en": "A corner is the place where two edges or streets meet."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "corporate",
+      "word": "corporate",
+      "level": "B2",
+      "source_definition": "Relating to large companies or business corporations.",
+      "source_ar": "خاص بالشركات",
+      "collocations": [
+        {
+          "en": "corporate office",
+          "ar": "مكتب الشركة"
+        },
+        {
+          "en": "corporate strategy",
+          "ar": "استراتيجية الشركة"
+        }
+      ],
+      "additional_example": {
+        "en": "She works in the corporate office downtown.",
+        "ar": "تعمل في المقر الإداري للشركة بوسط المدينة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A corporate policy is a policy related to…",
+        "answer": "a company or business organization",
+        "options": [
+          "a company or business organization",
+          "a family celebration",
+          "a school sports team",
+          "a local weather report"
+        ],
+        "explanation_en": "Corporate describes something connected with a company."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "correct",
+      "word": "correct",
+      "level": "A1",
+      "source_definition": "Right and with no mistakes, or suitable; to fix mistakes in something.",
+      "source_ar": "صحيح",
+      "collocations": [
+        {
+          "en": "correct answer",
+          "ar": "إجابة صحيحة"
+        },
+        {
+          "en": "correct a mistake",
+          "ar": "يصحح خطأ"
+        }
+      ],
+      "additional_example": {
+        "en": "Please correct the spelling mistake in this sentence.",
+        "ar": "يرجى تصحيح الخطأ الإملائي في هذه الجملة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If an answer is correct, it is…",
+        "answer": "right and not wrong",
+        "options": [
+          "right and not wrong",
+          "too expensive to buy",
+          "difficult to pronounce",
+          "missing from the page"
+        ],
+        "explanation_en": "Correct means accurate; as a verb, it means fix an error."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "correctly",
+      "word": "correctly",
+      "level": "A2",
+      "source_definition": "In the right way, without any mistakes.",
+      "source_ar": "بشكل صحيح",
+      "collocations": [
+        {
+          "en": "pronounce correctly",
+          "ar": "ينطق بشكل صحيح"
+        },
+        {
+          "en": "use something correctly",
+          "ar": "يستخدم شيئًا بطريقة صحيحة"
+        }
+      ],
+      "additional_example": {
+        "en": "Make sure you use the safety equipment correctly.",
+        "ar": "تأكد من استخدام معدات السلامة بطريقة صحيحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To spell a word correctly means to…",
+        "answer": "write its letters in the right order",
+        "options": [
+          "write its letters in the right order",
+          "say it as quickly as possible",
+          "translate it into any language",
+          "leave out its final letter"
+        ],
+        "explanation_en": "Correctly is an adverb meaning in an accurate or proper way."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cost",
+      "word": "cost",
+      "level": "A1",
+      "source_definition": "The amount of money needed to buy, make, or do something; to have a particular price, or require effort or loss.",
+      "source_ar": "تكلفة",
+      "collocations": [
+        {
+          "en": "the total cost",
+          "ar": "التكلفة الإجمالية"
+        },
+        {
+          "en": "cost a lot",
+          "ar": "يكلف كثيرًا"
+        }
+      ],
+      "additional_example": {
+        "en": "How much does it cost to repair the laptop?",
+        "ar": "كم تبلغ تكلفة إصلاح الكمبيوتر المحمول؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you ask how much something costs, you ask about…",
+        "answer": "its price",
+        "options": [
+          "its price",
+          "its color",
+          "its age",
+          "its location"
+        ],
+        "explanation_en": "Cost can be a noun for a price or a verb meaning require a particular amount of money."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "costume",
+      "word": "costume",
+      "level": "B1",
+      "source_definition": "Special clothes worn by actors in a play or movie, or worn for a party or festival, or traditional clothing of a country.",
+      "source_ar": "زي / ملابس تنكرية",
+      "collocations": [
+        {
+          "en": "wear a costume",
+          "ar": "يرتدي زيًا تنكريًا"
+        },
+        {
+          "en": "traditional costume",
+          "ar": "زي تقليدي"
+        }
+      ],
+      "additional_example": {
+        "en": "The actors changed into their costumes before the show.",
+        "ar": "ارتدى الممثلون أزياءهم قبل العرض."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does an actor usually wear on stage to represent a character?",
+        "answer": "a costume",
+        "options": [
+          "a costume",
+          "a receipt",
+          "a uniformed ticket",
+          "a cooking recipe"
+        ],
+        "explanation_en": "A costume is clothing worn for a performance, celebration, or traditional event."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cotton",
+      "word": "cotton",
+      "level": "B1",
+      "source_definition": "A soft white natural material grown on plants and used to make cloth, thread, or cotton balls.",
+      "source_ar": "قطن",
+      "collocations": [
+        {
+          "en": "cotton shirt",
+          "ar": "قميص قطني"
+        },
+        {
+          "en": "100% cotton",
+          "ar": "قطن 100%"
+        }
+      ],
+      "additional_example": {
+        "en": "This towel is made from soft cotton.",
+        "ar": "هذه المنشفة مصنوعة من القطن الناعم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Cotton is commonly used to make…",
+        "answer": "clothes and fabric",
+        "options": [
+          "clothes and fabric",
+          "glass bottles",
+          "metal tools",
+          "paper maps"
+        ],
+        "explanation_en": "Cotton is a natural fiber used to produce fabric and other products."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "could",
+      "word": "could",
+      "level": "A1",
+      "source_definition": "Used as the past tense of can, to talk about possibility, or to make polite requests.",
+      "source_ar": "استطاع / يمكن",
+      "collocations": [
+        {
+          "en": "could you help",
+          "ar": "هل يمكنك المساعدة"
+        },
+        {
+          "en": "could have done",
+          "ar": "كان من الممكن أن يفعل"
+        }
+      ],
+      "additional_example": {
+        "en": "Could you speak a little more slowly, please?",
+        "ar": "هل يمكنك التحدث ببطء أكثر قليلًا من فضلك؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses could to make a polite request?",
+        "answer": "Could you open the window?",
+        "options": [
+          "Could you open the window?",
+          "You must open the window now.",
+          "I opened the window yesterday.",
+          "The window is next to the door."
+        ],
+        "explanation_en": "Could is often used to make requests sound more polite."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "council",
+      "word": "council",
+      "level": "B2",
+      "source_definition": "A group of people elected or chosen to make rules, decisions, or give advice for a town or organization.",
+      "source_ar": "مجلس",
+      "collocations": [
+        {
+          "en": "city council",
+          "ar": "مجلس المدينة"
+        },
+        {
+          "en": "council meeting",
+          "ar": "اجتماع المجلس"
+        }
+      ],
+      "additional_example": {
+        "en": "The city council approved a plan for a new library.",
+        "ar": "وافق مجلس المدينة على خطة لإنشاء مكتبة جديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a city council usually do?",
+        "answer": "makes decisions about local government",
+        "options": [
+          "makes decisions about local government",
+          "teaches every school subject",
+          "runs a private family business",
+          "prints international passports"
+        ],
+        "explanation_en": "A council is a group appointed or elected to make decisions for an organization or area."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "count",
+      "word": "count",
+      "level": "A2",
+      "source_definition": "To say numbers in order, find the total number, or be important; the act of counting or a total number.",
+      "source_ar": "يعدّ / يحسب",
+      "collocations": [
+        {
+          "en": "count to ten",
+          "ar": "يعد حتى عشرة"
+        },
+        {
+          "en": "count the number",
+          "ar": "يحسب العدد"
+        }
+      ],
+      "additional_example": {
+        "en": "Count the chairs before the guests arrive.",
+        "ar": "احسب عدد الكراسي قبل وصول الضيوف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does count mean in “Count the books on the shelf”?",
+        "answer": "find how many books there are",
+        "options": [
+          "find how many books there are",
+          "write a story about the books",
+          "put the books in alphabetical order",
+          "buy more books"
+        ],
+        "explanation_en": "Count means determine a total by adding items or saying numbers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "country",
+      "word": "country",
+      "level": "A1",
+      "source_definition": "A nation with its own government and borders, or land outside cities and towns.",
+      "source_ar": "دولة",
+      "collocations": [
+        {
+          "en": "foreign country",
+          "ar": "دولة أجنبية"
+        },
+        {
+          "en": "country of origin",
+          "ar": "بلد المنشأ"
+        }
+      ],
+      "additional_example": {
+        "en": "My cousin lives in a different country.",
+        "ar": "يعيش ابن عمي في دولة أخرى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What makes a country a country in the political sense?",
+        "answer": "it has its own territory and government",
+        "options": [
+          "it has its own territory and government",
+          "it has only one large city",
+          "everyone speaks the same language",
+          "it has no borders"
+        ],
+        "explanation_en": "A country is a nation with its own territory and government."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "countryside",
+      "word": "countryside",
+      "level": "B1",
+      "source_definition": "Land outside cities and towns, with fields, farms, and woods.",
+      "source_ar": "الريف",
+      "collocations": [
+        {
+          "en": "quiet countryside",
+          "ar": "ريف هادئ"
+        },
+        {
+          "en": "the surrounding countryside",
+          "ar": "الريف المحيط"
+        }
+      ],
+      "additional_example": {
+        "en": "They spent the weekend walking in the countryside.",
+        "ar": "قضوا عطلة نهاية الأسبوع في التنزه بالريف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which place is most likely to be in the countryside?",
+        "answer": "an area with farms and open fields",
+        "options": [
+          "an area with farms and open fields",
+          "a crowded city shopping mall",
+          "an underground train station",
+          "a busy airport terminal"
+        ],
+        "explanation_en": "The countryside refers to rural areas outside towns and cities."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "county",
+      "word": "county",
+      "level": "B2",
+      "source_definition": "A smaller local area within a state or country that has its own local government.",
+      "source_ar": "مقاطعة",
+      "collocations": [
+        {
+          "en": "county government",
+          "ar": "حكومة المقاطعة"
+        },
+        {
+          "en": "county border",
+          "ar": "حدود المقاطعة"
+        }
+      ],
+      "additional_example": {
+        "en": "The county provides public services to several small towns.",
+        "ar": "تقدم المقاطعة خدمات عامة لعدة بلدات صغيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In some countries, a county is…",
+        "answer": "a local administrative area",
+        "options": [
+          "a local administrative area",
+          "a national language",
+          "a type of national election",
+          "a private company"
+        ],
+        "explanation_en": "A county is an administrative division used in some countries."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "couple",
+      "word": "couple",
+      "level": "A2",
+      "source_definition": "Two people who are married or in a romantic relationship, or two or a small number of things.",
+      "source_ar": "زوجان / اثنان",
+      "collocations": [
+        {
+          "en": "a married couple",
+          "ar": "زوجان"
+        },
+        {
+          "en": "a couple of days",
+          "ar": "يومان تقريبًا"
+        }
+      ],
+      "additional_example": {
+        "en": "I need a couple of minutes to finish this.",
+        "ar": "أحتاج إلى بضع دقائق لإنهاء هذا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “a couple of days,” couple usually means…",
+        "answer": "two days",
+        "options": [
+          "two days",
+          "ten days",
+          "one month",
+          "the whole year"
+        ],
+        "explanation_en": "Couple often means two, and informally can mean a small number."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "courage",
+      "word": "courage",
+      "level": "B2",
+      "source_definition": "The ability to face danger, pain, or difficulty without letting fear stop you.",
+      "source_ar": "شجاعة",
+      "collocations": [
+        {
+          "en": "show courage",
+          "ar": "يُظهر شجاعة"
+        },
+        {
+          "en": "the courage to speak",
+          "ar": "الشجاعة للتحدث"
+        }
+      ],
+      "additional_example": {
+        "en": "It takes courage to ask for help when you need it.",
+        "ar": "يتطلب طلب المساعدة عندما تحتاج إليها شجاعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A person shows courage when they…",
+        "answer": "face a difficult situation despite fear",
+        "options": [
+          "face a difficult situation despite fear",
+          "avoid every new experience",
+          "pretend that problems do not exist",
+          "give up before trying"
+        ],
+        "explanation_en": "Courage is the ability to act despite fear or difficulty."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "course",
+      "word": "course",
+      "level": "A1",
+      "source_definition": "A series of lessons on a subject, a direction or path, or one part of a meal.",
+      "source_ar": "دورة تدريبية",
+      "collocations": [
+        {
+          "en": "English course",
+          "ar": "دورة لغة إنجليزية"
+        },
+        {
+          "en": "take a course",
+          "ar": "يلتحق بدورة"
+        }
+      ],
+      "additional_example": {
+        "en": "I'm taking an online course in computer skills.",
+        "ar": "ألتحق بدورة عبر الإنترنت في مهارات الكمبيوتر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an English course?",
+        "answer": "a series of lessons for learning English",
+        "options": [
+          "a series of lessons for learning English",
+          "a single word in a dictionary",
+          "a type of school building",
+          "a list of student names"
+        ],
+        "explanation_en": "A course is an organized series of lessons or classes."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "court",
+      "word": "court",
+      "level": "B1",
+      "source_definition": "A place where legal trials take place and judges make decisions, or a marked area for sports like tennis or basketball.",
+      "source_ar": "محكمة / ملعب",
+      "collocations": [
+        {
+          "en": "in court",
+          "ar": "في المحكمة"
+        },
+        {
+          "en": "tennis court",
+          "ar": "ملعب تنس"
+        }
+      ],
+      "additional_example": {
+        "en": "The case will be heard in court next month.",
+        "ar": "ستنظر المحكمة في القضية الشهر المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where does a judge usually hear a legal case?",
+        "answer": "in a court",
+        "options": [
+          "in a court",
+          "in a sports shop",
+          "at a train station",
+          "in a public garden"
+        ],
+        "explanation_en": "Court can mean a place for legal cases or a marked sports area."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
