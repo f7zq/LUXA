@@ -20,9 +20,9 @@ function Orbit() {
 
   return (
     <div className="relative mx-auto mt-5 h-[244px] w-full max-w-[400px] lg:mt-0 lg:h-[340px] lg:max-w-[460px]">
-      <span className="orbit-ring orbit-ring--1 absolute inset-0 m-auto h-[156px] w-[156px] rounded-full border border-line lg:h-[230px] lg:w-[230px]" aria-hidden="true" />
-      <span className="orbit-ring orbit-ring--2 absolute inset-0 m-auto h-[200px] w-[200px] rounded-full border border-gold/20 lg:h-[300px] lg:w-[300px]" aria-hidden="true" />
-      <span className="orbit-ring orbit-ring--3 absolute inset-0 m-auto h-[244px] w-[244px] rounded-full border border-line/70 lg:h-[360px] lg:w-[360px]" aria-hidden="true" />
+      <span className="orbit-ring orbit-ring--1 absolute inset-0 m-auto h-[156px] w-[156px] rounded-full border border-gold/25 lg:h-[230px] lg:w-[230px]" aria-hidden="true" />
+      <span className="orbit-ring orbit-ring--2 absolute inset-0 m-auto h-[200px] w-[200px] rounded-full border border-gold/30 lg:h-[300px] lg:w-[300px]" aria-hidden="true" />
+      <span className="orbit-ring orbit-ring--3 absolute inset-0 m-auto h-[244px] w-[244px] rounded-full border border-gold/15 lg:h-[360px] lg:w-[360px]" aria-hidden="true" />
 
       <div className="absolute left-1/2 top-1/2 flex h-[96px] w-[96px] lg:h-[112px] lg:w-[112px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.06] text-gold [&_svg]:h-7 [&_svg]:w-7 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.8]">
         <span className="orbit-glow pointer-events-none absolute inset-0 rounded-full" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function Landing() {
       <main className="mx-auto w-full max-w-[1260px] flex-1 px-4 pb-10 lg:px-8 lg:pb-7">
         <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:pt-5">
           <div className="text-start">
-            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.hero.eyebrow}</span>
+            <span className="text-[11px] font-bold text-gold">{l.hero.eyebrow}</span>
             <h1 className="mb-0 mt-2 text-[30px] font-bold leading-[1.35] lg:text-[42px] lg:leading-[1.45]">
               {l.hero.titleA}
               <br />
@@ -148,7 +148,7 @@ export function Landing() {
 
         <section className="mt-7 lg:mt-6 lg:mx-auto lg:max-w-[720px]">
           <div className="text-start">
-            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.section.eyebrow}</span>
+            <span className="text-[11px] font-bold text-gold">{l.section.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-title font-bold">{l.section.title}</h2>
             <p className="mb-0 mt-1.5 text-meta text-ink3">{l.section.sub}</p>
           </div>
@@ -176,7 +176,7 @@ export function Landing() {
 
         <section className="land-band mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-6 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-5">
           <div className="text-start">
-            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.band.eyebrow}</span>
+            <span className="text-[11px] font-bold text-gold">{l.band.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-[20px] font-bold lg:text-title">{l.band.title}</h2>
           </div>
           <Link

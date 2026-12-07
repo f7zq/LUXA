@@ -144,27 +144,28 @@ export function Notifications() {
           <span className="ms-auto hidden flex-none text-[11px] text-ink3 sm:inline">
             {unread} {n.unreadUnit}
           </span>
-          <button
-            type="button"
-            disabled={unread === 0}
-            onClick={() => {
-              readNotifs(n.items.map((i) => i.id));
-              say(n.markedAll);
-            }}
-            className={
-              'h-8 flex-none rounded-full border px-3 text-[11px] font-semibold ' +
-              (unread === 0 ? 'cursor-not-allowed border-line text-ink3' : 'border-gold/45 text-goldBright')
-            }
-          >
-            {n.markAll}
-          </button>
         </>
       }
     >
       <div className="flex flex-col gap-3">
 
 
-        <div className="flex gap-1.5 rounded-full border border-line bg-surface2 p-1 lg:w-[230px] lg:self-end">
+        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          disabled={unread === 0}
+          onClick={() => {
+            readNotifs(n.items.map((i) => i.id));
+            say(n.markedAll);
+          }}
+          className={
+            'h-8 flex-none rounded-full border px-3 text-[11px] font-semibold ' +
+            (unread === 0 ? 'cursor-not-allowed border-line text-ink3' : 'border-gold/45 text-goldBright')
+          }
+        >
+          {n.markAll}
+        </button>
+        <div className="flex flex-1 gap-1.5 rounded-full border border-line bg-surface2 p-1 lg:w-[230px] lg:flex-none lg:self-end">
           {(['activity', 'prefs'] as const).map((k) => (
             <button
               key={k}
@@ -178,6 +179,7 @@ export function Notifications() {
               {n.tabs[k]}
             </button>
           ))}
+        </div>
         </div>
 
         {tab === 'activity' ? (

@@ -43,17 +43,7 @@ export function Communities() {
   const posts = c.activity.items.filter(() => filter !== 'comments');
 
   return (
-    <Shell path="/communities">
-      <div className="flex items-center justify-between gap-2 pb-1">
-        <h1 className="m-0 text-title font-bold text-ink">{c.title}</h1>
-        <button
-          type="button"
-          onClick={() => setSheet(true)}
-          className="h-9 rounded-full border border-gold/45 bg-surface2 px-3.5 text-meta font-semibold text-goldBright"
-        >
-          {c.create}
-        </button>
-      </div>
+    <Shell path="/communities" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{c.title}</h1>}>
 
       <div className="mt-3 flex items-baseline justify-between gap-2">
         <h2 className="m-0 text-base2 font-bold text-ink">{c.yourTitle}</h2>
@@ -81,6 +71,17 @@ export function Communities() {
             <span className="sr-only">{i}</span>
           </Link>
         ))}
+      </div>
+
+      <div className="mt-2.5 flex justify-start">
+        <button
+          type="button"
+          onClick={() => setSheet(true)}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/45 bg-surface2 px-3.5 text-meta font-semibold text-goldBright"
+        >
+          <Icon name="plus" size={13} />
+          {c.create}
+        </button>
       </div>
 
       <section className="card mt-3 overflow-hidden">
