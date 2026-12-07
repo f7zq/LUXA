@@ -879,8 +879,8 @@ export const adminReports = {
   empty: 'لا توجد بلاغات في هذا الفلتر.',
   items: [
     { id: 'post', state: 'open', title: 'بلاغ منشور', tag: 'إساءة', place: 'نادي القراءة', time: 'قبل 3 دقائق', body: 'يحتوي المنشور على إساءة لطالب بالاسم.' },
-    { id: 'comment', state: 'review', title: 'بلاغ تعليق', tag: 'تحديد', place: 'مجتمع المتعلمين', time: 'قبل 22 دقيقة', body: 'تعليق بيحدد عضو تاني في نفس الموضوع.' },
-    { id: 'account', state: 'review', title: 'بلاغ حساب', tag: 'سبام', place: 'رسائل', time: 'قبل 51 دقيقة', body: 'حساب بيبعت روابط مدفوعة في الخاص.' },
+    { id: 'comment', state: 'review', title: 'بلاغ تعليق', tag: 'تحديد', place: 'مجتمع المتعلمين', time: 'قبل 22 دقيقة', body: 'تعليق يذكر عضوًا آخر في الموضوع نفسه.' },
+    { id: 'account', state: 'review', title: 'بلاغ حساب', tag: 'سبام', place: 'رسائل', time: 'قبل 51 دقيقة', body: 'حساب يرسل روابط مدفوعة في الرسائل الخاصة.' },
   ],
 };
 
@@ -1742,7 +1742,7 @@ export const learn = {
     },
     {
       id: 't5',
-      label: 'استماع تاني',
+      label: 'استماع مرة أخرى',
       done: false,
     },
     {
@@ -2065,7 +2065,7 @@ export const profile = {
       en: 'English',
       pick: '⟦اختر|اختاري⟧ اللغة',
       popular: 'الأكثر استخدامًا',
-      other: 'لغات تانية',
+      other: 'لغات أخرى',
       search: '⟦ابحث|ابحثي⟧ عن لغة',
       noMatch: 'لا توجد لغة بهذا الاسم.',
       close: 'إغلاق',
@@ -3028,8 +3028,8 @@ export const accountCard = {
    refused to copy. Each one says what happened, and the save one offers the write again. */
 export const failure = {
   saveText: 'التغيير غير محفوظ على جهازك.',
-  saveRetry: 'حاول تاني',
-  copyText: 'مقدرناش ننسخ الرابط. حاول تاني.',
+  saveRetry: 'حاول مرة أخرى',
+  copyText: 'لم نتمكن من نسخ الرابط. حاول مرة أخرى.',
 };
 
 /* The fold on a long post: three lines, then one line to open the rest and the same line to close it. */
