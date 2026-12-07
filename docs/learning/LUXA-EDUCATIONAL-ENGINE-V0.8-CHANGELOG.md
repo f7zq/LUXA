@@ -41,3 +41,6 @@ See [v0.8 verification report](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md). Th
 - Added a separate five-question repair patch for the five existing stories with only three questions. It is not merged into the canonical 3.78 MB content file.
 - Added a first vocabulary enrichment patch for 20 exact sense IDs: two collocations with Arabic meanings, a second bilingual example, and one retrieval question per entry.
 - Added verification reports and index links. All new content remains draft pending editorial review and safe merge.
+
+- Added vocabulary enrichment batch 02: 20 additional exact sense IDs, with 40 total vocabulary entries across batches 01–02. Both batches are separate draft patches; neither is merged into the canonical content file.
+- Added per-batch structural verification reports and index links.
