@@ -364,11 +364,9 @@ function useMoreSlot(path: string) {
     /* the list belongs to the phone; on desktop the side column carries it, and an empty grid item would
        push the next block onto a new row */
     host.className = 'lg:hidden';
-    /* the phone shows the card straight under the screen title, where the reader sees it without scrolling to
-       the end; a screen with no header of its own gets it at the top */
-    const head = main.querySelector('header');
-    if (head) head.insertAdjacentElement('afterend', host);
-    else main.prepend(host);
+    /* the phone gets the card after the screen's own content, never in front of it: a card above the first block
+       made the reader scroll past a menu before reaching the page they asked for */
+    main.appendChild(host);
     setSlot(host);
     return () => {
       host.remove();
@@ -428,7 +426,7 @@ export function Shell({
         {bare ? null : <SideNav path={p} flush={panes} />}
         <main className={'px-page pb-[84px] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
           {head ? (
-            <div className="flex items-center gap-3 pt-1 pb-2">
+            <div className="flex items-center gap-3 pb-1">
               {showBack ? (
                 <button
                   type="button"
@@ -444,7 +442,7 @@ export function Shell({
               {head}
             </div>
           ) : showBack ? (
-            <div className="pt-1 pb-2">
+            <div className="pb-1">
               <button
                 type="button"
                 onClick={goBack}

@@ -49,11 +49,13 @@ export function CommunityHub() {
   const options = [d.opt1, d.opt2, d.opt3, d.opt4];
 
   return (
-    <Shell path="/community/hub">
+    <Shell
+      path="/community/hub"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}
+    >
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1">
-          <div className="flex flex-col items-end gap-1 md:flex-row-reverse md:items-baseline md:justify-between">
-            <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
+          <div className="flex items-center justify-between gap-2">
             <Eyebrow ar="" en={d.kicker} />
           </div>
           <span className="text-end text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>

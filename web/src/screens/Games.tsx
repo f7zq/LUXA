@@ -52,11 +52,11 @@ export function Games() {
   const top3 = g.board.slice(0, 3);
 
   return (
-    <Shell path="/games">
+    <Shell
+      path="/games"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{g.title}</h1>}
+    >
       <div className="flex flex-col gap-3">
-        <header className="flex items-start justify-between gap-2 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{g.title}</h1>
-        </header>
 
         <section className="card p-3.5">
           <div className="flex items-start justify-between gap-2">
