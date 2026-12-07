@@ -2588,7 +2588,10 @@ export const zh = {
     "noImage": "未选择图像",
     "continue": "继续",
     "notEgyptNote": "电子钱包付款仅适用于埃及。选择一个计划，我们将继续卡付款。",
-    "subPlain": "选择一个计划，然后我们继续付款。"
+    "subPlain": "选择一个计划，然后我们继续付款。",
+    "best": "最多选择",
+    "chosen": "被选中的",
+    "choose": "选择此计划"
   },
   "subscriptionDone": {
     "statusLabel": "地位",
@@ -2767,7 +2770,6 @@ export const zh = {
     "busy": "保存…",
     "codeExpiry": "十分钟后过期。",
     "codeNote": "这是本地模拟。未发送任何消息，并且未验证电子邮件或电话的所有权。输入显示的代码以继续演示。",
-    "local": "仅此浏览器中的本地模拟帐户。没有服务器或真正的登录安全性。请勿使用您在其他帐户上使用的密码。",
     "invalidPassword": "密码不符合规则。",
     "exists": "该浏览器中已存在本地帐户。登录它。",
     "avatarError": "选择不大于 2 MB 的 PNG、JPEG 或 WebP 图像。",

@@ -61,7 +61,6 @@ export function Signin() {
         <div className="w-full rounded-[18px] border border-line bg-surface p-6 shadow-pop">
           <h1 className="m-0 text-center text-title font-bold text-ink">{a.title}</h1>
           <p className="m-0 mt-1.5 text-center text-[11.5px] leading-[1.8] text-ink3">{a.sub}</p>
-          <p className="mt-3 rounded-[10px] border border-line bg-surface2 p-2.5 text-[10.5px] leading-[1.8] text-ink3">{d.local}</p>
 
           <form onSubmit={submit} className="mt-4 flex flex-col gap-3.5" noValidate>
             <label className="flex flex-col gap-1.5 text-[11px] text-ink2">

@@ -2588,7 +2588,10 @@ export const it = {
     "refPlaceholder": "RIF-0000",
     "continue": "Continuare",
     "notEgyptNote": "Il pagamento tramite Wallet è disponibile solo in Egitto. Scegli un piano e continueremo con il pagamento con carta.",
-    "subPlain": "Scegli un piano, quindi continuiamo con il pagamento."
+    "subPlain": "Scegli un piano, quindi continuiamo con il pagamento.",
+    "chosen": "Scelto",
+    "best": "I più scelti",
+    "choose": "Scegli questo piano"
   },
   "subscriptionDone": {
     "planLabel": "Piano",
@@ -2762,7 +2765,6 @@ export const it = {
     "mismatch": "I dettagli non corrispondono oppure non esiste alcun account locale.",
     "rules": "Almeno 12 caratteri, una lettera maiuscola e minuscola, un numero e un simbolo.",
     "continue": "Continuare",
-    "local": "Conto demo locale solo in questo browser. Non esiste un server o una reale sicurezza di accesso. Non utilizzare una password che utilizzi su un altro account.",
     "codeNote": "Questa è una simulazione locale. Non è stato inviato alcun messaggio e la proprietà dell'e-mail o del telefono non è stata verificata. Inserisci il codice visualizzato per continuare la demo.",
     "invalidPassword": "La password non soddisfa le regole.",
     "busy": "Risparmio…",

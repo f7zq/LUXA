@@ -2588,7 +2588,10 @@ export const nl = {
     "needProof": "Voeg de overdrachtsafbeelding toe of typ eerst het transactienummer.",
     "continue": "Doorgaan",
     "notEgyptNote": "Wallet-betalingen zijn alleen beschikbaar in Egypte. Kies een abonnement en we gaan verder met kaartbetaling.",
-    "subPlain": "Kies je voor een plan, dan gaan wij verder met betalen."
+    "subPlain": "Kies je voor een plan, dan gaan wij verder met betalen.",
+    "best": "Meest gekozen",
+    "choose": "Kies dit abonnement",
+    "chosen": "Gekozen"
   },
   "subscriptionDone": {
     "planLabel": "Plan",
@@ -2769,7 +2772,6 @@ export const nl = {
     "codeNote": "Dit is een lokale simulatie. Er is geen bericht verzonden en het eigendom van de e-mail of telefoon is niet geverifieerd. Voer de weergegeven code in om door te gaan met de demo.",
     "mismatch": "De gegevens komen niet overeen, of er bestaat geen lokaal account.",
     "phoneHint": "Internationaal nummer beginnend met + en landcode",
-    "local": "Lokaal demo-account alleen in deze browser. Er is geen server of echte inlogbeveiliging. Gebruik geen wachtwoord dat u voor een ander account gebruikt.",
     "rules": "Minimaal 12 tekens, een hoofd- en kleine letter, een cijfer en een symbool.",
     "unverified": "Niet geverifieerd",
     "pending": "In behandeling",

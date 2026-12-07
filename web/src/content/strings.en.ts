@@ -16,7 +16,6 @@ export type Dict = DeepWiden<typeof ar>;
 
 export const en: Dict = {
   accountFlow: {
-    "local": "Local demo account in this browser only. There is no server or real sign-in security. Do not use a password you use on another account.",
     "email": "Email",
     "phone": "Phone",
     "contact": "Email or phone number",
@@ -2603,6 +2602,9 @@ export const en: Dict = {
       perTwoMonths: 'Two months',
       perYear: 'One year',
       off: '{n}% off',
+      best: 'Most chosen',
+      choose: 'Choose this plan',
+      chosen: 'Chosen',
       currency: 'EGP',
       pricesNote: 'Final prices come from the server, in Egyptian pounds.',
       step2: 'Send to the wallet',

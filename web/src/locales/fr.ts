@@ -2588,7 +2588,10 @@ export const fr = {
     "refPlaceholder": "RÉF-0000",
     "continue": "Continuer",
     "notEgyptNote": "Le paiement par portefeuille n'est disponible qu'en Égypte. Choisissez un forfait et nous continuerons avec le paiement par carte.",
-    "subPlain": "Choisissez un forfait, puis nous continuons le paiement."
+    "subPlain": "Choisissez un forfait, puis nous continuons le paiement.",
+    "chosen": "Choisi",
+    "best": "Les plus choisis",
+    "choose": "Choisissez ce forfait"
   },
   "subscriptionDone": {
     "planLabel": "Plan",
@@ -2761,7 +2764,6 @@ export const fr = {
     "phoneHint": "Numéro international commençant par + et code pays",
     "rules": "Au moins 12 caractères, une lettre majuscule et minuscule, un chiffre et un symbole.",
     "codeNote": "Il s'agit d'une simulation locale. Aucun message n'a été envoyé et la propriété de l'e-mail ou du téléphone n'a pas été vérifiée. Entrez le code affiché pour continuer la démo.",
-    "local": "Compte de démonstration local dans ce navigateur uniquement. Il n’y a pas de serveur ni de véritable sécurité de connexion. N'utilisez pas un mot de passe que vous utilisez sur un autre compte.",
     "mismatch": "Les détails ne correspondent pas ou aucun compte local n'existe.",
     "invalidContact": "Entrez une adresse e-mail ou un numéro de téléphone international valide.",
     "busy": "Économie…",

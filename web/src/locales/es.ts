@@ -2588,7 +2588,10 @@ export const es = {
     "refPlaceholder": "REF-0000",
     "continue": "Continuar",
     "notEgyptNote": "El pago con billetera solo está disponible en Egipto. Elige un plan y continuaremos con el pago con tarjeta.",
-    "subPlain": "Elija un plan, luego continuamos con el pago."
+    "subPlain": "Elija un plan, luego continuamos con el pago.",
+    "chosen": "Preferido",
+    "choose": "Elige este plan",
+    "best": "Los más elegidos"
   },
   "subscriptionDone": {
     "moreTitle": "¿Necesitas más?",
@@ -2779,7 +2782,6 @@ export const es = {
     "invalidContact": "Ingrese un correo electrónico válido o un número de teléfono internacional.",
     "avatarError": "Elija una imagen PNG, JPEG o WebP que no supere los 2 MB.",
     "phoneHint": "Número internacional que comienza con + y código de país",
-    "local": "Cuenta de demostración local solo en este navegador. No hay servidor ni seguridad de inicio de sesión real. No utilice una contraseña que utilice en otra cuenta.",
     "profileDetails": "Detalles de la cuenta",
     "signout": "desconectar",
     "missing": "Primero crea una cuenta.",

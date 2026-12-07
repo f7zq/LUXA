@@ -2588,7 +2588,10 @@ export const pl = {
     "imageChosen": "Wybrany obraz: {name}",
     "continue": "Kontynuować",
     "notEgyptNote": "Płatności portfelem są dostępne wyłącznie w Egipcie. Wybierz plan, a my będziemy kontynuować płatność kartą.",
-    "subPlain": "Wybierz plan, następnie kontynuujemy płatność."
+    "subPlain": "Wybierz plan, następnie kontynuujemy płatność.",
+    "chosen": "Wybrany",
+    "best": "Najczęściej wybierane",
+    "choose": "Wybierz ten plan"
   },
   "subscriptionDone": {
     "planLabel": "Plan",
@@ -2769,7 +2772,6 @@ export const pl = {
     "codeLabel": "Sześciocyfrowy kod",
     "unverified": "Nie zweryfikowano",
     "pending": "Aż do",
-    "local": "Lokalne konto demo tylko w tej przeglądarce. Nie ma serwera ani prawdziwego bezpieczeństwa logowania. Nie używaj hasła, którego używasz na innym koncie.",
     "codeExpiry": "Wygasa po dziesięciu minutach.",
     "invalidPassword": "Hasło nie spełnia zasad.",
     "codeNote": "To jest lokalna symulacja. Żadna wiadomość nie została wysłana, a własność wiadomości e-mail lub telefonu nie została zweryfikowana. Wpisz wyświetlony kod, aby kontynuować demo.",

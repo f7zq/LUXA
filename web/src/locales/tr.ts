@@ -2588,7 +2588,10 @@ export const tr = {
     "needProof": "Aktarım görüntüsünü ekleyin veya önce işlem numarasını yazın.",
     "continue": "Devam etmek",
     "notEgyptNote": "Cüzdanla ödeme yalnızca Mısır'da yapılabilmektedir. Bir plan seçin ve kartla ödemeye devam edelim.",
-    "subPlain": "Bir plan seçin, ardından ödemeye devam edelim."
+    "subPlain": "Bir plan seçin, ardından ödemeye devam edelim.",
+    "chosen": "seçilmiş",
+    "best": "En çok seçilen",
+    "choose": "Bu planı seç"
   },
   "subscriptionDone": {
     "home": "Eve dön",
@@ -2766,7 +2769,6 @@ export const tr = {
     "busy": "Kaydediliyor…",
     "codeNote": "Bu yerel bir simülasyon. Hiçbir mesaj gönderilmedi ve e-postanın veya telefonun sahipliği doğrulanmadı. Demoya devam etmek için görüntülenen kodu girin.",
     "invalidPassword": "Şifre kurallara uygun değil.",
-    "local": "Yalnızca bu tarayıcıdaki yerel demo hesabı. Sunucu veya gerçek oturum açma güvenliği yoktur. Kullandığınız şifreyi başka bir hesapta kullanmayın.",
     "verificationTitle": "Hesap doğrulama",
     "unverified": "Doğrulanmadı",
     "verified": "Doğrulanmış hesap",

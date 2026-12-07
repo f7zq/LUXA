@@ -2588,7 +2588,10 @@ export const de = {
     "uploadHint": "webp/png/jpg, bis zu 5 MB. Das Bild wird entfernt, nachdem die Anfrage überprüft wurde.",
     "continue": "Weitermachen",
     "notEgyptNote": "Die Zahlung per Brieftasche ist nur in Ägypten möglich. Wählen Sie einen Plan und wir fahren mit der Kartenzahlung fort.",
-    "subPlain": "Wählen Sie einen Plan, dann fahren wir mit der Zahlung fort."
+    "subPlain": "Wählen Sie einen Plan, dann fahren wir mit der Zahlung fort.",
+    "chosen": "Gewählt",
+    "choose": "Wählen Sie diesen Plan",
+    "best": "Am meisten ausgewählt"
   },
   "subscriptionDone": {
     "statusValue": "Wird überprüft",
@@ -2766,7 +2769,6 @@ export const de = {
     "busy": "Sparen…",
     "codeNote": "Dies ist eine lokale Simulation. Es wurde keine Nachricht gesendet und der Besitz der E-Mail oder des Telefons wurde nicht bestätigt. Geben Sie den angezeigten Code ein, um die Demo fortzusetzen.",
     "invalidPassword": "Das Passwort entspricht nicht den Regeln.",
-    "local": "Nur lokales Demokonto in diesem Browser. Es gibt keinen Server oder echte Anmeldesicherheit. Verwenden Sie kein Passwort, das Sie für ein anderes Konto verwenden.",
     "unverified": "Nicht verifiziert",
     "pending": "Ausstehend",
     "codeTitle": "Kontaktdaten bestätigen",

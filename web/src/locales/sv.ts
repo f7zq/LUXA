@@ -2588,7 +2588,10 @@ export const sv = {
     "refLabel": "Eller skriv in transaktionsnumret",
     "continue": "Fortsätta",
     "notEgyptNote": "Plånboksbetalning är endast tillgänglig i Egypten. Välj en plan så fortsätter vi med kortbetalning.",
-    "subPlain": "Välj en plan, sedan fortsätter vi att betala."
+    "subPlain": "Välj en plan, sedan fortsätter vi att betala.",
+    "choose": "Välj denna plan",
+    "best": "Mest utvalda",
+    "chosen": "Vald"
   },
   "subscriptionDone": {
     "home": "Tillbaka till hemmet",
@@ -2775,7 +2778,6 @@ export const sv = {
     "avatarError": "Välj en PNG-, JPEG- eller WebP-bild som inte är större än 2 MB.",
     "phoneHint": "Internationellt nummer som börjar med + och landskod",
     "invalidContact": "Ange ett giltigt e-postnummer eller internationellt telefonnummer.",
-    "local": "Lokalt demokonto endast i den här webbläsaren. Det finns ingen server eller riktig inloggningssäkerhet. Använd inte ett lösenord som du använder på ett annat konto.",
     "rules": "Minst 12 tecken, en stor och liten bokstäver, en siffra och en symbol.",
     "required": "Fyll i ditt namn, födelseår, land och guvernement.",
     "signout": "Logga ut",

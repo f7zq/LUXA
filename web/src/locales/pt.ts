@@ -2588,7 +2588,10 @@ export const pt = {
     "footnote": "A solicitação é verificada e resolvida manualmente e a ativação ocorre em até 24 horas.",
     "continue": "Continuar",
     "notEgyptNote": "O pagamento com carteira está disponível apenas no Egito. Escolha um plano e continuaremos com o pagamento com cartão.",
-    "subPlain": "Escolha um plano e depois continuamos com o pagamento."
+    "subPlain": "Escolha um plano e depois continuamos com o pagamento.",
+    "chosen": "Escolhido",
+    "best": "Mais escolhido",
+    "choose": "Escolha este plano"
   },
   "subscriptionDone": {
     "statusLabel": "Status",
@@ -2764,7 +2767,6 @@ export const pt = {
     "phoneHint": "Número internacional começando com + e código do país",
     "busy": "Salvando…",
     "continue": "Continuar",
-    "local": "Conta de demonstração local apenas neste navegador. Não há servidor ou segurança de login real. Não use uma senha que você usa em outra conta.",
     "invalidPassword": "A senha não atende às regras.",
     "codeNote": "Esta é uma simulação local. Nenhuma mensagem foi enviada e a propriedade do e-mail ou telefone não foi verificada. Digite o código exibido para continuar a demonstração.",
     "codeExpiry": "Expira após dez minutos.",

@@ -2588,7 +2588,10 @@ export const id = {
     "uploadHint": "webp / png / jpg, hingga 5 MB. Gambar dihapus setelah permintaan ditinjau.",
     "continue": "Melanjutkan",
     "notEgyptNote": "Pembayaran dompet hanya tersedia di Mesir. Pilih paket dan kami akan melanjutkan pembayaran kartu.",
-    "subPlain": "Pilih paket, lalu kita lanjutkan pembayaran."
+    "subPlain": "Pilih paket, lalu kita lanjutkan pembayaran.",
+    "chosen": "Terpilih",
+    "choose": "Pilih paket ini",
+    "best": "Paling banyak dipilih"
   },
   "subscriptionDone": {
     "home": "Kembali ke rumah",
@@ -2761,7 +2764,6 @@ export const id = {
     "invalidContact": "Masukkan email atau nomor telepon internasional yang valid.",
     "codeExpiry": "Kedaluwarsa setelah sepuluh menit.",
     "invalidPassword": "Kata sandi tidak memenuhi aturan.",
-    "local": "Akun demo lokal hanya di browser ini. Tidak ada server atau keamanan masuk yang sebenarnya. Jangan gunakan kata sandi yang Anda gunakan pada akun lain.",
     "codeNote": "Ini adalah simulasi lokal. Tidak ada pesan yang terkirim dan kepemilikan email atau telepon tidak diverifikasi. Masukkan kode yang ditampilkan untuk melanjutkan demo.",
     "busy": "Penghematan…",
     "continue": "Melanjutkan",

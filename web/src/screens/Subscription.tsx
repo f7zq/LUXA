@@ -105,38 +105,47 @@ export function Subscription() {
             ))}
           </div>
 
-          {PLANS.map((p) => {
-            const on = plan === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setPlan(p.id)}
-                className={
-                  'flex min-h-11 items-center gap-2 rounded-[9px] border px-3 ' +
-                  (on ? 'border-gold/60 bg-gold/[0.06]' : 'border-line bg-surface2')
-                }
-              >
-                <b className="flex-none text-[11.5px] font-bold text-ink">{d[p.months]}</b>
-                {p.off ? (
-                  <span className="flex-none rounded-full border border-gold/40 px-1.5 py-0.5 text-[9px] font-semibold text-goldBright">
-                    {fill(d.off, { n: p.off })}
-                  </span>
-                ) : null}
-                <span className="flex-1" />
-                <b className="flex-none text-[12px] font-bold text-ink">{p.price.toLocaleString('en-US')}</b>
-                <span className="flex-none text-[9.5px] text-ink3">{d.currency}</span>
-                <span
+          {/* Three cards side by side, so the plans are compared at a glance instead of read as a list of rows. */}
+          <div className="grid gap-4 sm:grid-cols-3 sm:gap-2.5">
+            {PLANS.map((p) => {
+              const on = plan === p.id;
+              const best = p.id === 'y1';
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPlan(p.id)}
+                  aria-pressed={on}
                   className={
-                    'grid h-4 w-4 flex-none place-items-center rounded-full border ' +
-                    (on ? 'border-gold' : 'border-line')
+                    'relative flex flex-col gap-1.5 rounded-[12px] border p-3 text-start ' +
+                    (on ? 'border-gold bg-gold/[0.07]' : best ? 'border-gold/45 bg-surface2' : 'border-line bg-surface2')
                   }
                 >
-                  {on ? <span className="h-2 w-2 rounded-full bg-gold" /> : null}
-                </span>
-              </button>
-            );
-          })}
+                  {best ? (
+                    <span className="absolute -top-2 start-3 rounded-full bg-goldgrad px-2 py-0.5 text-[9px] font-bold text-goldInk">
+                      {d.best}
+                    </span>
+                  ) : null}
+                  <b className="text-[12px] font-bold text-ink">{d[p.months]}</b>
+                  <span className="flex items-baseline gap-1">
+                    <b className="font-en text-[19px] font-bold leading-none text-ink">{p.price.toLocaleString('en-US')}</b>
+                    <span className="text-[10px] text-ink3">{d.currency}</span>
+                  </span>
+                  <span className="min-h-4 text-[10px] font-semibold text-goldBright">
+                    {p.off ? fill(d.off, { n: p.off }) : ''}
+                  </span>
+                  <span
+                    className={
+                      'mt-0.5 h-8 rounded-[8px] text-center text-[11px] font-bold leading-8 ' +
+                      (on ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink2')
+                    }
+                  >
+                    {on ? d.chosen : d.choose}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
           <span className="text-[9.5px] text-ink3">{d.pricesNote}</span>
         </section>
 

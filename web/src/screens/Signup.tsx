@@ -131,7 +131,6 @@ export function Signup() {
           <AccountSteps current={1} />
           <h1 className="m-0 mt-4 text-center text-title font-bold text-ink">{t.auth.register.title}</h1>
           <p className="m-0 mt-1.5 text-center text-[11.5px] leading-[1.8] text-ink3">{d.signupSub}</p>
-          <p className="mt-3 rounded-[10px] border border-line bg-surface2 p-2.5 text-[10.5px] leading-[1.8] text-ink3">{d.local}</p>
 
           <form onSubmit={submit} className="mt-4 flex flex-col gap-3.5" noValidate>
             <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
