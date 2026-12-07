@@ -134,7 +134,7 @@ export function LessonWord() {
       head={
         <>
           <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">
-            {l.title} · {unit}
+            {unit}
           </h1>
           <span className="ms-auto flex-none text-[11px] font-semibold text-ink2" dir="ltr">
             3 / 6

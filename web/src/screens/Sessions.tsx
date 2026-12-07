@@ -15,9 +15,9 @@ const fill = (s: string, v: Record<string, string | number>) =>
 type Session = { id: string; nameAr: string; nameEn: string; whenAr: string; whenEn: string; current?: boolean };
 
 const START: Session[] = [
-  { id: 'x1', nameAr: 'آيفون · سفاري', nameEn: 'iPhone · Safari', whenAr: 'النهاردة 2:40 م', whenEn: 'today 2:40 pm', current: true },
-  { id: 'x2', nameAr: 'كمبيوتر · ويندوز · كروم', nameEn: 'Computer · Windows · Chrome', whenAr: 'امبارح 11:12 م', whenEn: 'yesterday 11:12 pm' },
-  { id: 'x3', nameAr: 'أندرويد · كروم', nameEn: 'Android · Chrome', whenAr: 'النهاردة 6:05 ص', whenEn: 'today 6:05 am' },
+  { id: 'x1', nameAr: 'آيفون · سفاري', nameEn: 'iPhone · Safari', whenAr: 'اليوم 2:40 م', whenEn: 'today 2:40 pm', current: true },
+  { id: 'x2', nameAr: 'كمبيوتر · ويندوز · كروم', nameEn: 'Computer · Windows · Chrome', whenAr: 'أمس 11:12 م', whenEn: 'yesterday 11:12 pm' },
+  { id: 'x3', nameAr: 'أندرويد · كروم', nameEn: 'Android · Chrome', whenAr: 'اليوم 6:05 ص', whenEn: 'today 6:05 am' },
 ];
 
 export function Sessions() {

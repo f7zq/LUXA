@@ -2208,7 +2208,7 @@ export const lesson = {
 export const unit = {
   kicker: 'UNIT 3 · A2',
   kickerAr: 'الوحدة ٣ · A2',
-  title: 'الوحدة ٣ · الحياة اليومية',
+  title: 'الوحدة ٣',
   lessons: [
     { id: 'l1', title: 'الشرح · أدوات الربط', meta: 'أساسي · شرح', state: 'done', chip: 'مكتمل' },
     { id: 'l2', title: 'التدريب · ⟦اختر|اختاري⟧ أداة الربط', meta: 'أساسي · تدريب', state: 'next', chip: '⟦ابدأ|ابدئي⟧ الدرس' },
@@ -2521,15 +2521,15 @@ export const story = {
 };
 
 export const sessions = {
-  title: 'الأجهزة المسجّل دخولها',
+  title: 'الأجهزة المسجّلة',
   kicker: 'SESSIONS',
   kickerAr: 'الجلسات',
-  thisDevice: 'الجهاز ده',
+  thisDevice: 'هذا الجهاز',
   lastActive: 'آخر نشاط: {when}',
   endSession: 'إنهاء الجلسة',
-  endOthers: 'إنهاء كل الجلسات التانية',
+  endOthers: 'إنهاء كل الجلسات الأخرى',
   ended: 'تم إنهاء الجلسة',
-  endedAll: 'تم إنهاء كل الجلسات التانية',
+  endedAll: 'تم إنهاء كل الجلسات الأخرى',
 };
 
 export const security = {
@@ -2542,10 +2542,10 @@ export const security = {
   recoveryTitle: 'أكواد الاسترجاع',
   recoverySub: '⟦احفظها|احفظيها⟧ في مكان آمن؛ كل رمز يعمل مرة واحدة.',
   codesLeft: '{n} أكواد متبقية',
-  turnOff: 'قفل التحقق بخطوتين',
+  turnOff: 'إيقاف التحقق بخطوتين',
   turnOn: '⟦فعّل|فعّلي⟧ التحقق بخطوتين',
   regen: '⟦أنشئ|أنشئي⟧ أكواد استرجاع جديدة',
-  offDone: 'تم قفل التحقق بخطوتين',
+  offDone: 'تم إيقاف التحقق بخطوتين',
   onDone: 'تم تفعيل التحقق بخطوتين',
   regenDone: 'تم إنشاء {n} أكواد جديدة',
 };
