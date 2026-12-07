@@ -8,6 +8,7 @@ import { isEgyptVisitor } from '../lib/egypt';
 import { useStore } from '../store';
 import { KIDS_TIER } from '../lib/kidsPlan';
 import { discountOf, monthsOf, priceText, usePrices, type PlanId } from '../lib/prices';
+import { FREE_LIMITS, LIMIT_KEYS, useLimits } from '../lib/limits';
 import { SettingsTabs } from '../ui/ScreenLinks';
 
 /* 50 · 51 — /subscription. اختيار الباقة، رقم المحفظة، وإثبات التحويل.
@@ -40,6 +41,7 @@ export function Subscription() {
   const [tier, setTier] = useState<(typeof TIERS)[number]>(params.get('tier') === KIDS_TIER ? 'tierTeen' : 'tierAdult');
   const [plan, setPlan] = useState(params.get('tier') === KIDS_TIER ? 'm1' : 'y1');
   const [prices] = usePrices();
+  const [limits] = useLimits();
   const PLANS: Plan[] = TERMS.map((x) => ({
     ...x,
     price: prices[x.id],
@@ -84,6 +86,15 @@ export function Subscription() {
     }
     choosePlan(d[chosen.months], priceText(chosen.price) + ' ' + d.currency, chosen.price);
     go('/subscription/done');
+  };
+
+  const cell = (id: PlanId | 'free', k: (typeof LIMIT_KEYS)[number]) => {
+    if (id === 'free') {
+      const v = FREE_LIMITS[k];
+      return v === 'firstUnit' ? d.firstUnit : String(v);
+    }
+    const v = limits[id][k];
+    return v === null ? d.noLimit : String(v);
   };
 
   return (
@@ -161,6 +172,54 @@ export function Subscription() {
             })}
           </div>
           <span className="text-[9.5px] text-ink3">{d.pricesNote}</span>
+        </section>
+
+        <section className="card flex flex-col gap-2 p-3.5">
+          <b className="text-[12px] font-bold text-ink">{d.limitsTitle}</b>
+          <div className="-mx-1 hidden overflow-x-auto sm:block">
+            <table className="w-full min-w-[520px] border-collapse">
+              <thead>
+                <tr className="border-b border-line text-[10px] text-ink3">
+                  <th className="p-1.5 text-start font-semibold">{d.limitsRow}</th>
+                  <th className="p-1.5 text-start font-semibold">{d.freePlan}</th>
+                  <th className="p-1.5 text-start font-semibold">{d.perMonth}</th>
+                  <th className="p-1.5 text-start font-semibold">{d.perTwoMonths}</th>
+                  <th className="p-1.5 text-start font-semibold">{d.perYear}</th>
+                  <th className="p-1.5 text-start font-semibold">{d.kidsPlan}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LIMIT_KEYS.map((k) => (
+                  <tr key={k} className="border-b border-line last:border-0">
+                    <td className="whitespace-nowrap p-1.5 text-[10.5px] text-ink3">{d.limitRows[k]}</td>
+                    {(['free', 'm1', 'm2', 'y1', 'kids'] as const).map((id) => (
+                      <td key={id} className="whitespace-nowrap p-1.5 text-[11px] font-semibold text-ink2">
+                        {cell(id, k)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="flex flex-col gap-2 sm:hidden">
+            {LIMIT_KEYS.map((k) => (
+              <div key={k} className="rounded-[10px] border border-line bg-surface2 p-2.5">
+                <b className="text-[11px] font-bold text-ink2">{d.limitRows[k]}</b>
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {(['free', 'm1', 'm2', 'y1', 'kids'] as const).map((id) => (
+                    <span key={id} className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink3">
+                      {id === 'free' ? d.freePlan : id === 'kids' ? d.kidsPlan : d[id === 'm1' ? 'perMonth' : id === 'm2' ? 'perTwoMonths' : 'perYear']}
+                      <span className="mx-1 text-line">|</span>
+                      <b className="font-semibold text-ink2">{cell(id, k)}</b>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <span className="text-[9.5px] leading-[1.7] text-ink3">{d.kidsLimits}</span>
+          <span className="text-[9.5px] leading-[1.7] text-ink3">{d.limitsServer}</span>
         </section>
 
         {egypt ? (
