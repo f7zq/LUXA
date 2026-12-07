@@ -13,7 +13,7 @@
 5. Separated transport segment completion from logical pack completion and learner mastery.
 6. Added explicit legacy-consumer compatibility gating and fail-closed reason codes.
 7. Added 19 golden reference vectors, including the largest observed 62-child pack, duplicate/missing references, count mismatch, order preservation, checksum acknowledgement, and idempotent retries.
-8. Added an offline Node.js manifest builder and 10 unit-test cases. The tool reads the 90-day packs, canonical learning content, and 23 additional story records; it writes only to an explicitly requested output path and refuses to overwrite source inputs.
+8. Added an offline Node.js manifest builder and 12 unit-test cases. The tool reads the 90-day packs, canonical learning content, and 23 additional story records; it writes only to an explicitly requested output path and refuses to overwrite source inputs.
 9. Preserved vocabulary checkpoint boundaries and embedded B2 project metadata in the generated manifest.
 
 ## Design constraints retained
@@ -25,7 +25,7 @@
 
 ## CI execution
 
-A GitHub Actions workflow now runs the 12 Node.js unit tests, builds a manifest from the exact triggering commit, fails on structural findings, and uploads the derived manifest as a short-lived artifact. The first run is pending verification.
+The active Phase 0 GitHub Actions workflow now runs the 12 Node.js unit tests, builds a manifest from the exact triggering commit, fails on structural findings, and uploads the derived manifest as a short-lived artifact. An initial run passed 11/12 tests; the optional-checkpoint bug was corrected and the complete rerun is in progress.
 
 ## Current readiness
 
