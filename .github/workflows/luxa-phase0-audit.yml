@@ -331,3 +331,21 @@ jobs:
 
       - name: Run listening comprehension engine tests
         run: node --test content/tools/listening-comprehension-engine.test.mjs
+
+  writing-performance-engine:
+    name: Writing performance engine tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run writing performance engine tests
+        run: node --test content/tools/writing-performance-engine.test.mjs

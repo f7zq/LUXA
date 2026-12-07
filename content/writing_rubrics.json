@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-not-calibrated",
+  "rubrics": [
+    {
+      "rubric_id": "writing-core-v1",
+      "name": "Core writing performance rubric",
+      "criteria": [
+        {
+          "id": "task_achievement",
+          "weight_percent": 25,
+          "description": "Fulfills the purpose, audience, and required content."
+        },
+        {
+          "id": "organization",
+          "weight_percent": 20,
+          "description": "Orders ideas clearly and connects sentences or paragraphs appropriately."
+        },
+        {
+          "id": "vocabulary",
+          "weight_percent": 20,
+          "description": "Uses suitable words and expressions with enough range for the level."
+        },
+        {
+          "id": "grammar",
+          "weight_percent": 20,
+          "description": "Uses structures with accuracy and variety appropriate to the level."
+        },
+        {
+          "id": "mechanics",
+          "weight_percent": 15,
+          "description": "Controls spelling, capitalization, punctuation, and paragraph formatting."
+        }
+      ],
+      "scale": [
+        {
+          "score": 0,
+          "descriptor": "No assessable response or entirely off task."
+        },
+        {
+          "score": 1,
+          "descriptor": "Very limited control; substantial support needed; meaning is frequently unclear."
+        },
+        {
+          "score": 2,
+          "descriptor": "Partly successful; recurring weaknesses sometimes interfere with meaning."
+        },
+        {
+          "score": 3,
+          "descriptor": "Task is clear and mostly controlled; errors do not usually block understanding."
+        },
+        {
+          "score": 4,
+          "descriptor": "Independent, clear, flexible, and well suited to the purpose and level."
+        }
+      ],
+      "level_calibration": {
+        "Foundation": "Prioritize readable words, labels, and simple sentence formation.",
+        "A1": "Prioritize simple connected sentences and familiar everyday purposes.",
+        "A2": "Prioritize short connected paragraphs, past/future meaning, and practical messages.",
+        "B1": "Prioritize organization, explanation, reasons, and coherent paragraph development.",
+        "B2": "Prioritize nuance, register, synthesis, counterargument, and precise cohesion."
+      },
+      "review_policy": {
+        "human_review_required": true,
+        "low_scores_require_evidence_note": true,
+        "word_count_is_guidance_only": true,
+        "do_not_penalize_accent": true,
+        "do_not_use_ai_authorship_detection": true
+      }
+    }
+  ]
+}

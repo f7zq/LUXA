@@ -1,0 +1,746 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "editorial_review_required": true,
+  "warning": "All tasks are original draft prompts. Word-count ranges are guidance, not automatic quality scores. Human review is required before use.",
+  "tasks": [
+    {
+      "task_id": "writing-foundation-01",
+      "level": "Foundation",
+      "task_type": "guided_sentences",
+      "title": "Write your name and introduce yourself",
+      "purpose": "Write your name and three simple facts about yourself.",
+      "audience": "A teacher",
+      "prompt": "Write your name and three simple facts about yourself.",
+      "instructions": [
+        "Write one fact per sentence. You may use a word bank."
+      ],
+      "word_count_min": 5,
+      "word_count_max": 35,
+      "language_targets": [
+        "name",
+        "age",
+        "hometown"
+      ],
+      "self_check": [
+        "Write my name correctly",
+        "Start each sentence with a capital letter."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-foundation-02",
+      "level": "Foundation",
+      "task_type": "guided_sentences",
+      "title": "Describe your classroom",
+      "purpose": "Write three sentences about things you can see in a classroom.",
+      "audience": "A classmate",
+      "prompt": "Write three sentences about things you can see in a classroom.",
+      "instructions": [
+        "Use This is... and I can see..."
+      ],
+      "word_count_min": 5,
+      "word_count_max": 35,
+      "language_targets": [
+        "classroom objects",
+        "this is",
+        "I can see"
+      ],
+      "self_check": [
+        "Name three objects",
+        "Check this/these."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-foundation-03",
+      "level": "Foundation",
+      "task_type": "short_message",
+      "title": "Write a simple greeting",
+      "purpose": "Write a greeting and one friendly question to a classmate.",
+      "audience": "A friend",
+      "prompt": "Write a greeting and one friendly question to a classmate.",
+      "instructions": [
+        "Use Hello or Hi, then ask How are you?"
+      ],
+      "word_count_min": 5,
+      "word_count_max": 35,
+      "language_targets": [
+        "greetings",
+        "question form"
+      ],
+      "self_check": [
+        "Include a greeting",
+        "Include one question."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-foundation-04",
+      "level": "Foundation",
+      "task_type": "guided_sentences",
+      "title": "Describe your daily routine",
+      "purpose": "Write three short sentences about your morning.",
+      "audience": "A teacher",
+      "prompt": "Write three short sentences about your morning.",
+      "instructions": [
+        "Use simple present verbs and time words."
+      ],
+      "word_count_min": 5,
+      "word_count_max": 35,
+      "language_targets": [
+        "wake up",
+        "eat",
+        "go",
+        "morning"
+      ],
+      "self_check": [
+        "Use a verb in every sentence",
+        "Check word order."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-foundation-05",
+      "level": "Foundation",
+      "task_type": "description",
+      "title": "Label and describe familiar objects",
+      "purpose": "Choose five objects around you. Write each object's name and one short sentence.",
+      "audience": "A learning partner",
+      "prompt": "Choose five objects around you. Write each object's name and one short sentence.",
+      "instructions": [
+        "Use It is a... or This is my..."
+      ],
+      "word_count_min": 5,
+      "word_count_max": 35,
+      "language_targets": [
+        "common objects",
+        "a/an",
+        "colors"
+      ],
+      "self_check": [
+        "Write five labels",
+        "Add one sentence for each."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a1-01",
+      "level": "A1",
+      "task_type": "paragraph",
+      "title": "My typical day",
+      "purpose": "Write a short paragraph about your weekday routine.",
+      "audience": "A new friend",
+      "prompt": "Write a short paragraph about your weekday routine.",
+      "instructions": [
+        "Use time expressions and the present simple."
+      ],
+      "word_count_min": 35,
+      "word_count_max": 80,
+      "language_targets": [
+        "present simple",
+        "time expressions",
+        "routine verbs"
+      ],
+      "self_check": [
+        "Keep ideas in time order",
+        "Check third-person -s if needed."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a1-02",
+      "level": "A1",
+      "task_type": "short_message",
+      "title": "Invite a friend",
+      "purpose": "Write a message inviting a friend to do something this weekend.",
+      "audience": "A friend",
+      "prompt": "Write a message inviting a friend to do something this weekend.",
+      "instructions": [
+        "Say what, when, and where. Ask a question."
+      ],
+      "word_count_min": 35,
+      "word_count_max": 80,
+      "language_targets": [
+        "invitation phrases",
+        "days",
+        "can/would like"
+      ],
+      "self_check": [
+        "Include all three details",
+        "End with a question."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a1-03",
+      "level": "A1",
+      "task_type": "description",
+      "title": "Describe someone in your family",
+      "purpose": "Describe one family member and give two details about their daily life.",
+      "audience": "A classmate",
+      "prompt": "Describe one family member and give two details about their daily life.",
+      "instructions": [
+        "Use be, have/has, and simple adjectives."
+      ],
+      "word_count_min": 35,
+      "word_count_max": 80,
+      "language_targets": [
+        "family",
+        "be",
+        "have/has",
+        "adjectives"
+      ],
+      "self_check": [
+        "Use at least two describing words",
+        "Check he/she."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a1-04",
+      "level": "A1",
+      "task_type": "email",
+      "title": "A short email about your home",
+      "purpose": "Write a short email describing your home and one favorite place in it.",
+      "audience": "A pen pal",
+      "prompt": "Write a short email describing your home and one favorite place in it.",
+      "instructions": [
+        "Use there is/there are and place words."
+      ],
+      "word_count_min": 35,
+      "word_count_max": 80,
+      "language_targets": [
+        "rooms",
+        "furniture",
+        "there is/are",
+        "prepositions"
+      ],
+      "self_check": [
+        "Mention two rooms",
+        "Explain why one place is your favorite."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a1-05",
+      "level": "A1",
+      "task_type": "paragraph",
+      "title": "A meal I like",
+      "purpose": "Write a paragraph about a meal you enjoy and when you usually eat it.",
+      "audience": "A friend",
+      "prompt": "Write a paragraph about a meal you enjoy and when you usually eat it.",
+      "instructions": [
+        "Use food words and frequency expressions."
+      ],
+      "word_count_min": 35,
+      "word_count_max": 80,
+      "language_targets": [
+        "food",
+        "countable nouns",
+        "usually/sometimes"
+      ],
+      "self_check": [
+        "Name the meal",
+        "Give one reason you like it."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a2-01",
+      "level": "A2",
+      "task_type": "narrative",
+      "title": "A memorable weekend",
+      "purpose": "Describe something interesting that happened last weekend.",
+      "audience": "A friend",
+      "prompt": "Describe something interesting that happened last weekend.",
+      "instructions": [
+        "Use past simple and sequence words."
+      ],
+      "word_count_min": 70,
+      "word_count_max": 130,
+      "language_targets": [
+        "past simple",
+        "first",
+        "then",
+        "after that"
+      ],
+      "self_check": [
+        "Keep events in order",
+        "Include how you felt."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a2-02",
+      "level": "A2",
+      "task_type": "email",
+      "title": "Give a friend travel advice",
+      "purpose": "Write an email with three useful suggestions for a short trip.",
+      "audience": "A friend planning a trip",
+      "prompt": "Write an email with three useful suggestions for a short trip.",
+      "instructions": [
+        "Use should, could, and practical reasons."
+      ],
+      "word_count_min": 70,
+      "word_count_max": 130,
+      "language_targets": [
+        "advice",
+        "travel",
+        "should/could",
+        "because"
+      ],
+      "self_check": [
+        "Give three suggestions",
+        "Explain at least two."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a2-03",
+      "level": "A2",
+      "task_type": "paragraph",
+      "title": "Compare two ways to travel",
+      "purpose": "Compare traveling by bus and train, then state your preference.",
+      "audience": "A class discussion",
+      "prompt": "Compare traveling by bus and train, then state your preference.",
+      "instructions": [
+        "Use comparative forms and linking words."
+      ],
+      "word_count_min": 70,
+      "word_count_max": 130,
+      "language_targets": [
+        "comparatives",
+        "transport",
+        "however",
+        "because"
+      ],
+      "self_check": [
+        "Compare both options",
+        "Support your choice."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a2-04",
+      "level": "A2",
+      "task_type": "short_message",
+      "title": "Explain a change of plans",
+      "purpose": "Write a message explaining why you need to change a meeting time.",
+      "audience": "A friend",
+      "prompt": "Write a message explaining why you need to change a meeting time.",
+      "instructions": [
+        "Apologize, explain briefly, and suggest another time."
+      ],
+      "word_count_min": 70,
+      "word_count_max": 130,
+      "language_targets": [
+        "polite requests",
+        "future plans",
+        "time phrases"
+      ],
+      "self_check": [
+        "Explain the change",
+        "Offer a new time."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-a2-05",
+      "level": "A2",
+      "task_type": "review",
+      "title": "Review a film or book",
+      "purpose": "Write a short review describing the story and saying who might enjoy it.",
+      "audience": "A reading club",
+      "prompt": "Write a short review describing the story and saying who might enjoy it.",
+      "instructions": [
+        "Use past forms and opinion language."
+      ],
+      "word_count_min": 70,
+      "word_count_max": 130,
+      "language_targets": [
+        "opinions",
+        "adjectives",
+        "past simple",
+        "recommendations"
+      ],
+      "self_check": [
+        "Give a clear opinion",
+        "Include one specific reason."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b1-01",
+      "level": "B1",
+      "task_type": "opinion",
+      "title": "Should students study online?",
+      "purpose": "Write an opinion text with reasons and one example.",
+      "audience": "A class blog",
+      "prompt": "Write an opinion text with reasons and one example.",
+      "instructions": [
+        "State your position, support it, and acknowledge another view."
+      ],
+      "word_count_min": 120,
+      "word_count_max": 200,
+      "language_targets": [
+        "opinion phrases",
+        "linking",
+        "modal verbs"
+      ],
+      "self_check": [
+        "Make your position clear",
+        "Include a relevant example."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b1-02",
+      "level": "B1",
+      "task_type": "email",
+      "title": "Solve a problem with a service",
+      "purpose": "Write a polite email explaining a problem and requesting a reasonable solution.",
+      "audience": "Customer support",
+      "prompt": "Write a polite email explaining a problem and requesting a reasonable solution.",
+      "instructions": [
+        "Describe what happened and what outcome you want."
+      ],
+      "word_count_min": 120,
+      "word_count_max": 200,
+      "language_targets": [
+        "formal tone",
+        "past forms",
+        "polite requests"
+      ],
+      "self_check": [
+        "Give key facts",
+        "State a clear request."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b1-03",
+      "level": "B1",
+      "task_type": "summary",
+      "title": "Summarize a short article supplied by the teacher",
+      "purpose": "Read the supplied article and summarize its main idea and two supporting points.",
+      "audience": "A study partner",
+      "prompt": "Read the supplied article and summarize its main idea and two supporting points.",
+      "instructions": [
+        "Use your own words",
+        "do not copy full sentences."
+      ],
+      "word_count_min": 120,
+      "word_count_max": 200,
+      "language_targets": [
+        "paraphrasing",
+        "main idea",
+        "supporting detail"
+      ],
+      "self_check": [
+        "Include the main idea",
+        "Avoid personal opinion in the summary."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b1-04",
+      "level": "B1",
+      "task_type": "narrative",
+      "title": "A challenge I learned from",
+      "purpose": "Write about a challenge, what you did, and what you learned.",
+      "audience": "A personal blog",
+      "prompt": "Write about a challenge, what you did, and what you learned.",
+      "instructions": [
+        "Use past tenses and reflection language."
+      ],
+      "word_count_min": 120,
+      "word_count_max": 200,
+      "language_targets": [
+        "narrative sequence",
+        "past continuous",
+        "reflection"
+      ],
+      "self_check": [
+        "Explain the challenge",
+        "Show what changed."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b1-05",
+      "level": "B1",
+      "task_type": "report",
+      "title": "Suggest an improvement at school or work",
+      "purpose": "Write a short report describing one problem and recommending a practical improvement.",
+      "audience": "A manager or teacher",
+      "prompt": "Write a short report describing one problem and recommending a practical improvement.",
+      "instructions": [
+        "Use headings and evidence from a realistic example."
+      ],
+      "word_count_min": 120,
+      "word_count_max": 200,
+      "language_targets": [
+        "report structure",
+        "recommendations",
+        "cause and effect"
+      ],
+      "self_check": [
+        "Separate problem from recommendation",
+        "Explain likely benefits."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b2-01",
+      "level": "B2",
+      "task_type": "argument",
+      "title": "Is convenience making people less independent?",
+      "purpose": "Write a balanced argument considering more than one perspective before reaching a conclusion.",
+      "audience": "An online magazine",
+      "prompt": "Write a balanced argument considering more than one perspective before reaching a conclusion.",
+      "instructions": [
+        "Develop claims, counterarguments, and a reasoned conclusion."
+      ],
+      "word_count_min": 180,
+      "word_count_max": 300,
+      "language_targets": [
+        "argument structure",
+        "concession",
+        "hedging",
+        "precise vocabulary"
+      ],
+      "self_check": [
+        "Address a counterargument",
+        "Support claims with examples."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b2-02",
+      "level": "B2",
+      "task_type": "proposal",
+      "title": "Propose a community learning project",
+      "purpose": "Prepare a proposal explaining the need, plan, resources, and expected impact.",
+      "audience": "A local committee",
+      "prompt": "Prepare a proposal explaining the need, plan, resources, and expected impact.",
+      "instructions": [
+        "Use clear sections and realistic conditions."
+      ],
+      "word_count_min": 180,
+      "word_count_max": 300,
+      "language_targets": [
+        "proposal language",
+        "future forms",
+        "conditionals",
+        "cohesion"
+      ],
+      "self_check": [
+        "Define the need",
+        "Make the plan feasible",
+        "Explain impact."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b2-03",
+      "level": "B2",
+      "task_type": "formal_email",
+      "title": "Make a formal complaint and request action",
+      "purpose": "Write a formal complaint about a service failure and request a proportionate remedy.",
+      "audience": "A service provider",
+      "prompt": "Write a formal complaint about a service failure and request a proportionate remedy.",
+      "instructions": [
+        "Be firm but professional",
+        "distinguish facts from opinion."
+      ],
+      "word_count_min": 180,
+      "word_count_max": 300,
+      "language_targets": [
+        "formal register",
+        "precise chronology",
+        "modal requests"
+      ],
+      "self_check": [
+        "Provide evidence",
+        "State the remedy you expect."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b2-04",
+      "level": "B2",
+      "task_type": "review",
+      "title": "Evaluate two possible solutions to a public problem",
+      "purpose": "Compare two solutions, assess trade-offs, and recommend one.",
+      "audience": "A professional newsletter",
+      "prompt": "Compare two solutions, assess trade-offs, and recommend one.",
+      "instructions": [
+        "Discuss limitations as well as benefits."
+      ],
+      "word_count_min": 180,
+      "word_count_max": 300,
+      "language_targets": [
+        "evaluation",
+        "comparison",
+        "qualification",
+        "recommendation"
+      ],
+      "self_check": [
+        "Compare on consistent criteria",
+        "Explain trade-offs."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    },
+    {
+      "task_id": "writing-b2-05",
+      "level": "B2",
+      "task_type": "summary",
+      "title": "Synthesize two short texts supplied by the teacher",
+      "purpose": "Combine the main claims from two supplied texts and explain where they agree or differ.",
+      "audience": "A project team",
+      "prompt": "Combine the main claims from two supplied texts and explain where they agree or differ.",
+      "instructions": [
+        "Paraphrase accurately and attribute ideas clearly."
+      ],
+      "word_count_min": 180,
+      "word_count_max": 300,
+      "language_targets": [
+        "synthesis",
+        "attribution",
+        "contrast",
+        "complex sentences"
+      ],
+      "self_check": [
+        "Represent both texts fairly",
+        "Distinguish source claims from your conclusion."
+      ],
+      "rubric_id": "writing-core-v1",
+      "status": "draft",
+      "editorial_review": {
+        "status": "pending",
+        "reviewer": null
+      }
+    }
+  ]
+}

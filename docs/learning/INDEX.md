@@ -204,3 +204,13 @@
 - [سياسة محرك فهم الاستماع](../../content/listening_comprehension_policy.json)
 
 **حالة الوسائط:** التسجيلات الخاصة بـMouth Coach ومهام الاستماع الجديدة غير معتمدة بعد. وجود نص أو مهمة لا يعني وجود ملف صوتي جاهز.
+
+
+## 5. مهام الكتابة
+
+- [مواصفة محرك أداء الكتابة](LUXA-WRITING-PERFORMANCE-ENGINE-SPEC.md)
+- [بنك 25 مهمة كتابة من Foundation إلى B2](../../content/writing_task_bank.json)
+- [Rubric تقييم الكتابة](../../content/writing_rubrics.json)
+- [سياسة محرك الكتابة](../../content/writing_performance_policy.json)
+
+**ملاحظة:** المهام مسودات، وتقييم الإنتاج الكتابي يعتمد على مراجعة بشرية بمعايير معلنة، وليس تصحيحًا آليًا مزعومًا.

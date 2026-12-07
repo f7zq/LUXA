@@ -1,0 +1,11 @@
+{
+  "schema_version":"1.0",
+  "status":"draft-reference-engine",
+  "task_inventory":{"total":25,"per_level":5},
+  "skills":["task_achievement","organization","vocabulary","grammar","mechanics"],
+  "rubric_weights":{"task_achievement":25,"organization":20,"vocabulary":20,"grammar":20,"mechanics":15},
+  "scoring":{"scale_min":0,"scale_max":4,"human_reviewer_required":true,"low_score_requires_evidence_note":true,"word_count_affects_quality_score":false},
+  "privacy":{"learner_text_persisted_by_engine":false},
+  "authority":{"automated_grammar_correction":false,"ai_authorship_detection":false,"mastery_awarded":false,"progression_unlocked":false},
+  "release_gates":["editorial review of prompts","level and word-count calibration","rubric reviewer training","accessibility review","human scoring agreement pilot","approved task status"]
+}
