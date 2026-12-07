@@ -112,7 +112,7 @@ function orderedChildren(pack) {
   const projectFindings = [];
   if (pack.b2_project) {
     const project = pack.b2_project;
-    for (const field of ["id", "title", "output", "skill"]) {
+    for (const field of ["id", "title", "output"]) {
       if (typeof project[field] !== "string" || !project[field].trim()) {
         projectFindings.push({ code: "B2_PROJECT_REQUIRED_FIELD_MISSING", field });
       }
