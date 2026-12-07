@@ -1,0 +1,864 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-25",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-24",
+    "source_order_start": 440,
+    "source_order_end": 459
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Next 20 uncovered B2 source records in canonical alphabetical item_id order after batch 24.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged in the source.",
+    "Each entry adds four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "Arabic supplemental content and examples require editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-441",
+      "source_item_id": "regional",
+      "word": "regional",
+      "level": "B2",
+      "meaning_ar": "إقليمي",
+      "definition_en": "Relating to a particular region or area rather than the entire country.",
+      "ipa": "/ˈriːdʒənəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "regional dishes",
+        "regional differences",
+        "regional office",
+        "regional economy"
+      ],
+      "examples": [
+        {
+          "en": "Every town has its own regional dishes and cooking traditions.",
+          "ar": "لكل بلدة أطباقها الإقليمية الخاصة وتقاليدها في الطبخ."
+        },
+        {
+          "en": "The company opened a regional office in the north.",
+          "ar": "افتتحت الشركة مكتبًا إقليميًا في الشمال."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The festival celebrates regional music and food.",
+        "options": [
+          "regional",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Regional is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-442",
+      "source_item_id": "register",
+      "word": "register",
+      "level": "B2",
+      "meaning_ar": "يسجل؛ تسجيل",
+      "definition_en": "To put your name on an official list to join a course, vote, or use a website; an official list or record.",
+      "ipa": "/ˈredʒɪstɚ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "register online",
+        "register for a course",
+        "birth register",
+        "register a complaint"
+      ],
+      "examples": [
+        {
+          "en": "Remember to register online before Friday to save your seat.",
+          "ar": "تذكر التسجيل عبر الإنترنت قبل يوم الجمعة لحجز مقعدك."
+        },
+        {
+          "en": "You must register for the exam at least one week early.",
+          "ar": "يجب أن تسجل للامتحان قبل موعده بأسبوع على الأقل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You need to ___ for the course before Monday.",
+        "options": [
+          "register",
+          "remove",
+          "registration"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Register is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-443",
+      "source_item_id": "regret",
+      "word": "regret",
+      "level": "B2",
+      "meaning_ar": "يندم على؛ ندم",
+      "definition_en": "To feel sorry about something you did or did not do; a feeling of sadness or disappointment over a past action.",
+      "ipa": "/rɪˈɡret/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "deep regret",
+        "regret a decision",
+        "regret doing something",
+        "express regret"
+      ],
+      "examples": [
+        {
+          "en": "Don't waste energy on regret; learn from the mistake and move on.",
+          "ar": "لا تهدر طاقتك في الندم؛ تعلّم من الخطأ وامضِ قدمًا."
+        },
+        {
+          "en": "She may regret leaving the job without another offer.",
+          "ar": "قد تندم على ترك الوظيفة دون الحصول على عرض آخر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He began to ___ his decision to sell the car.",
+        "options": [
+          "regret",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Regret is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-444",
+      "source_item_id": "regulation",
+      "word": "regulation",
+      "level": "B2",
+      "meaning_ar": "لائحة تنظيمية؛ قاعدة",
+      "definition_en": "An official rule or law made by a government or organization to control how something is done.",
+      "ipa": "/ˌreɡjəˈleɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "safety regulations",
+        "government regulation",
+        "follow regulations",
+        "strict regulation"
+      ],
+      "examples": [
+        {
+          "en": "All restaurants must follow strict food safety regulations.",
+          "ar": "يجب على جميع المطاعم اتباع لوائح صارمة لسلامة الغذاء."
+        },
+        {
+          "en": "The new regulation limits the use of plastic bags.",
+          "ar": "تحد اللائحة الجديدة من استخدام الأكياس البلاستيكية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Every business must follow the safety ___.",
+        "options": [
+          "regulations",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Regulation is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-445",
+      "source_item_id": "relatively",
+      "word": "relatively",
+      "level": "B2",
+      "meaning_ar": "نسبيًا؛ إلى حد ما",
+      "definition_en": "Quite or fairly, especially when compared with other similar things.",
+      "ipa": "/ˈrelətɪvli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "relatively easy",
+        "relatively small",
+        "relatively speaking",
+        "relatively recent"
+      ],
+      "examples": [
+        {
+          "en": "This beginner grammar guide is relatively short and easy to finish.",
+          "ar": "دليل القواعد هذا قصير نسبيًا وسهل الإتمام."
+        },
+        {
+          "en": "The town is relatively quiet during the winter.",
+          "ar": "تكون البلدة هادئة نسبيًا خلال الشتاء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The second task was ___ simple.",
+        "options": [
+          "relatively",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Relatively is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-446",
+      "source_item_id": "relevant",
+      "word": "relevant",
+      "level": "B2",
+      "meaning_ar": "ذو صلة؛ مرتبط بالموضوع",
+      "definition_en": "Directly connected with what is being discussed or important to the current situation.",
+      "ipa": "/ˈreləvənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "relevant information",
+        "relevant experience",
+        "highly relevant",
+        "relevant to the topic"
+      ],
+      "examples": [
+        {
+          "en": "Include only relevant work experience when writing a one-page resume.",
+          "ar": "أدرج فقط الخبرة العملية ذات الصلة عند كتابة سيرة ذاتية من صفحة واحدة."
+        },
+        {
+          "en": "Please bring any documents relevant to your application.",
+          "ar": "يرجى إحضار أي مستندات ذات صلة بطلبك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please provide information that is ___ to the question.",
+        "options": [
+          "relevant",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Relevant is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-447",
+      "source_item_id": "relief",
+      "word": "relief",
+      "level": "B2",
+      "meaning_ar": "ارتياح؛ إغاثة",
+      "definition_en": "A happy feeling when worry or pain stops, or help such as food, money, and medicine sent to people in trouble.",
+      "ipa": "/rɪˈliːf/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "a sense of relief",
+        "great relief",
+        "relief effort",
+        "emergency relief"
+      ],
+      "examples": [
+        {
+          "en": "It was a huge relief to hear that everyone arrived home safely.",
+          "ar": "كان سماع أن الجميع وصلوا إلى المنزل بأمان مصدر ارتياح كبير."
+        },
+        {
+          "en": "Volunteers delivered food as part of the relief effort.",
+          "ar": "قدم المتطوعون الطعام ضمن جهود الإغاثة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She felt a sense of ___ after the exam ended.",
+        "options": [
+          "relief",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Relief is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-448",
+      "source_item_id": "rely",
+      "word": "rely",
+      "level": "B2",
+      "meaning_ar": "يعتمد على؛ يثق في",
+      "definition_en": "To need or depend on someone or something, or trust them to help or work properly; commonly followed by on.",
+      "ipa": "/rɪˈlaɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "rely on someone",
+        "rely heavily on",
+        "rely on evidence",
+        "rely on technology"
+      ],
+      "examples": [
+        {
+          "en": "You can always rely on your older brother for honest advice.",
+          "ar": "يمكنك دائمًا الاعتماد على أخيك الأكبر للحصول على نصيحة صادقة."
+        },
+        {
+          "en": "Small businesses often rely on local customers.",
+          "ar": "تعتمد الشركات الصغيرة غالبًا على العملاء المحليين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You can ___ on this map to find the station.",
+        "options": [
+          "rely",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rely is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-449",
+      "source_item_id": "remark",
+      "word": "remark",
+      "level": "B2",
+      "meaning_ar": "ملاحظة؛ تعليق؛ يعلّق",
+      "definition_en": "Something you say as a comment or opinion; to say something as a comment or notice something.",
+      "ipa": "/rɪˈmɑːrk/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "make a remark",
+        "casual remark",
+        "remark on something",
+        "opening remarks"
+      ],
+      "examples": [
+        {
+          "en": "The speaker began with a humorous remark that made everyone smile.",
+          "ar": "بدأ المتحدث بملاحظة فكاهية جعلت الجميع يبتسمون."
+        },
+        {
+          "en": "She remarked that the room looked much brighter.",
+          "ar": "علّقت قائلة إن الغرفة تبدو أكثر إشراقًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "His brief ___ made the audience laugh.",
+        "options": [
+          "remark",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Remark is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-450",
+      "source_item_id": "representative",
+      "word": "representative",
+      "level": "B2",
+      "meaning_ar": "ممثل؛ مندوب؛ نموذجي",
+      "definition_en": "Someone chosen to speak or act for others, or a customer service or sales worker; also typical of a larger group.",
+      "ipa": "/ˌreprɪˈzentətɪv/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "customer service representative",
+        "elected representative",
+        "sales representative",
+        "representative sample"
+      ],
+      "examples": [
+        {
+          "en": "A customer service representative answered my call within two minutes.",
+          "ar": "ردّ ممثل خدمة العملاء على مكالمتي خلال دقيقتين."
+        },
+        {
+          "en": "Each class chose a representative for the school council.",
+          "ar": "اختار كل فصل ممثلًا له في مجلس المدرسة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A sales ___ explained the different plans.",
+        "options": [
+          "representative",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Representative is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-451",
+      "source_item_id": "reputation",
+      "word": "reputation",
+      "level": "B2",
+      "meaning_ar": "سمعة",
+      "definition_en": "The opinion that people generally have about someone or something based on past behavior or quality.",
+      "ipa": "/ˌrepjəˈteɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "good reputation",
+        "build a reputation",
+        "damage a reputation",
+        "reputation for quality"
+      ],
+      "examples": [
+        {
+          "en": "That family bakery has a great reputation for fresh bread and service.",
+          "ar": "يتمتع ذلك المخبز العائلي بسمعة رائعة في الخبز الطازج والخدمة."
+        },
+        {
+          "en": "The school has a reputation for excellent teaching.",
+          "ar": "تشتهر المدرسة بجودة التدريس الممتازة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The restaurant has a strong ___ for friendly service.",
+        "options": [
+          "reputation",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Reputation is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-452",
+      "source_item_id": "requirement",
+      "word": "requirement",
+      "level": "B2",
+      "meaning_ar": "متطلب؛ شرط",
+      "definition_en": "Something that you must have or do in order to qualify for or complete something.",
+      "ipa": "/rɪˈkwaɪɚmənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "entry requirements",
+        "minimum requirement",
+        "meet a requirement",
+        "legal requirement"
+      ],
+      "examples": [
+        {
+          "en": "Fluent English is a key requirement for this international job.",
+          "ar": "إتقان الإنجليزية شرط أساسي لهذه الوظيفة الدولية."
+        },
+        {
+          "en": "Previous experience is not a requirement for this position.",
+          "ar": "الخبرة السابقة ليست شرطًا لهذه الوظيفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A valid passport is an important travel ___.",
+        "options": [
+          "requirement",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Requirement is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-453",
+      "source_item_id": "rescue",
+      "word": "rescue",
+      "level": "B2",
+      "meaning_ar": "ينقذ؛ إنقاذ",
+      "definition_en": "To save someone or something from danger, harm, or a trapped situation; the act of saving someone.",
+      "ipa": "/ˈreskjuː/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "rescue operation",
+        "rescue team",
+        "rescue someone from danger",
+        "mountain rescue"
+      ],
+      "examples": [
+        {
+          "en": "Firefighters worked quickly to rescue the cat stuck on the roof.",
+          "ar": "عمل رجال الإطفاء بسرعة لإنقاذ القطة العالقة على السطح."
+        },
+        {
+          "en": "The rescue team reached the hikers before sunset.",
+          "ar": "وصل فريق الإنقاذ إلى المتنزهين قبل غروب الشمس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The lifeguard jumped into the water to ___ the swimmer.",
+        "options": [
+          "rescue",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rescue is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-454",
+      "source_item_id": "reserve",
+      "word": "reserve",
+      "level": "B2",
+      "meaning_ar": "يحجز؛ احتياطي؛ محمية",
+      "definition_en": "A supply kept for future use or a protected area; to book something in advance or keep it for a special purpose.",
+      "ipa": "/rɪˈzɝv/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "reserve a table",
+        "make a reservation",
+        "reserve funds",
+        "nature reserve"
+      ],
+      "examples": [
+        {
+          "en": "Let's reserve our train seats early before the holiday rush.",
+          "ar": "لنحجز مقاعد القطار مبكرًا قبل زحام العطلة."
+        },
+        {
+          "en": "The company keeps a reserve of money for emergencies.",
+          "ar": "تحتفظ الشركة باحتياطي من المال لحالات الطوارئ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We should ___ a table before the restaurant gets busy.",
+        "options": [
+          "reserve",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Reserve is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-455",
+      "source_item_id": "resident",
+      "word": "resident",
+      "level": "B2",
+      "meaning_ar": "مقيم؛ ساكن",
+      "definition_en": "A person who lives in a particular place, building, or country; living in a place rather than just visiting.",
+      "ipa": "/ˈrezɪdənt/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "local resident",
+        "permanent resident",
+        "resident population",
+        "resident doctor"
+      ],
+      "examples": [
+        {
+          "en": "Local residents asked the city to add more streetlights on this road.",
+          "ar": "طلب السكان المحليون من المدينة إضافة المزيد من أعمدة الإنارة في هذا الطريق."
+        },
+        {
+          "en": "Every resident received a letter about the building repairs.",
+          "ar": "تلقى كل مقيم خطابًا بشأن إصلاحات المبنى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Only ___ of the building can use this entrance.",
+        "options": [
+          "residents",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Resident is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-456",
+      "source_item_id": "resist",
+      "word": "resist",
+      "level": "B2",
+      "meaning_ar": "يقاوم؛ يمتنع عن",
+      "definition_en": "To fight against something, stop yourself from doing something tempting, or not be harmed by something.",
+      "ipa": "/rɪˈzɪst/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "resist pressure",
+        "resist change",
+        "resist temptation",
+        "resist an attack"
+      ],
+      "examples": [
+        {
+          "en": "It is hard to resist the smell of freshly baked chocolate cookies.",
+          "ar": "من الصعب مقاومة رائحة بسكويت الشوكولاتة المخبوز طازجًا."
+        },
+        {
+          "en": "The material can resist heat and water.",
+          "ar": "يمكن للمادة مقاومة الحرارة والماء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She tried to ___ the temptation to check her phone.",
+        "options": [
+          "resist",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Resist is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-457",
+      "source_item_id": "resolve",
+      "word": "resolve",
+      "level": "B2",
+      "meaning_ar": "يحل؛ يحسم؛ يقرر",
+      "definition_en": "To find a successful solution to a problem or disagreement, or make a firm decision to do something.",
+      "ipa": "/rɪˈzɑːlv/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "resolve a problem",
+        "resolve a conflict",
+        "resolve an issue",
+        "resolve to do something"
+      ],
+      "examples": [
+        {
+          "en": "Honest talk is the best way to resolve any disagreement quickly.",
+          "ar": "الحديث الصادق هو أفضل طريقة لحل أي خلاف بسرعة."
+        },
+        {
+          "en": "The team met to resolve the technical problem.",
+          "ar": "اجتمع الفريق لحل المشكلة التقنية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need to ___ this issue before the meeting.",
+        "options": [
+          "resolve",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Resolve is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-458",
+      "source_item_id": "resort",
+      "word": "resort",
+      "level": "B2",
+      "meaning_ar": "منتجع؛ يلجأ إلى",
+      "definition_en": "A popular vacation place with hotels and activities for relaxing; also a course of action used when other options fail.",
+      "ipa": "/rɪˈzɔːrt/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "beach resort",
+        "holiday resort",
+        "resort to violence",
+        "last resort"
+      ],
+      "examples": [
+        {
+          "en": "They stayed at a quiet beach resort by the Red Sea for five days.",
+          "ar": "أقاموا في منتجع شاطئي هادئ على البحر الأحمر لمدة خمسة أيام."
+        },
+        {
+          "en": "As a last resort, the manager called a specialist.",
+          "ar": "كحل أخير، اتصل المدير بأحد المتخصصين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The family booked a seaside ___ for their holiday.",
+        "options": [
+          "resort",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Resort is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-459",
+      "source_item_id": "retain",
+      "word": "retain",
+      "level": "B2",
+      "meaning_ar": "يحتفظ بـ؛ يبقي",
+      "definition_en": "To keep something or continue to have it; a more formal word than keep.",
+      "ipa": "/rɪˈteɪn/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "retain information",
+        "retain control",
+        "retain customers",
+        "retain ownership"
+      ],
+      "examples": [
+        {
+          "en": "Reviewing words aloud helps your brain retain new vocabulary longer.",
+          "ar": "تساعد مراجعة الكلمات بصوت عالٍ دماغك على الاحتفاظ بالمفردات الجديدة لفترة أطول."
+        },
+        {
+          "en": "The company hopes to retain its experienced staff.",
+          "ar": "تأمل الشركة في الاحتفاظ بموظفيها ذوي الخبرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Taking notes can help you ___ important information.",
+        "options": [
+          "retain",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Retain is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-460",
+      "source_item_id": "reveal",
+      "word": "reveal",
+      "level": "B2",
+      "meaning_ar": "يكشف؛ يفصح عن",
+      "definition_en": "To make known something that was previously hidden, secret, or unknown.",
+      "ipa": "/rɪˈviːl/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "reveal the truth",
+        "reveal information",
+        "reveal a secret",
+        "reveal details"
+      ],
+      "examples": [
+        {
+          "en": "The new report revealed several interesting facts about sleep habits.",
+          "ar": "كشف التقرير الجديد عن عدة حقائق مثيرة للاهتمام حول عادات النوم."
+        },
+        {
+          "en": "The letter revealed why she had left the company.",
+          "ar": "كشفت الرسالة سبب مغادرتها الشركة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The investigation may ___ the cause of the problem.",
+        "options": [
+          "reveal",
+          "remove",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Reveal is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-461",
+      "source_item_id": "review",
+      "word": "review",
+      "level": "B2",
+      "meaning_ar": "يراجع؛ مراجعة؛ تقييم",
+      "definition_en": "To examine something again or write an assessment of it; a report giving an opinion about a product, service, or performance.",
+      "ipa": "/rɪˈvjuː/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "review a document",
+        "annual review",
+        "customer review",
+        "review for an exam"
+      ],
+      "examples": [
+        {
+          "en": "I review new vocabulary every evening to remember it better.",
+          "ar": "أراجع المفردات الجديدة كل مساء حتى أتذكرها بشكل أفضل."
+        },
+        {
+          "en": "The manager will review the results at the end of the month.",
+          "ar": "سيراجع المدير النتائج في نهاية الشهر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Let's ___ the main points before the test.",
+        "options": [
+          "review",
+          "revise",
+          "refuse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Review is the correct form and meaning in this sentence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
