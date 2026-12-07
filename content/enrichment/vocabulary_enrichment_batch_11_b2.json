@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-11",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-10",
+    "source_order_start": 160,
+    "source_order_end": 179
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-161",
+      "source_item_id": "depressed",
+      "word": "depressed",
+      "level": "B2",
+      "meaning_ar": "يشعر بحزن شديد وفقدان الأمل والطاقة لفترة",
+      "definition_en": "Feeling very sad, hopeless, and low in energy for a period of time.",
+      "ipa": "/dɪˈprest/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "feel depressed",
+        "become depressed",
+        "deeply depressed",
+        "depressed mood"
+      ],
+      "examples": [
+        {
+          "en": "He felt depressed after losing his job.",
+          "ar": "شعر بالاكتئاب بعد فقدان وظيفته."
+        },
+        {
+          "en": "Talking to a friend can help when you feel depressed.",
+          "ar": "قد يساعدك التحدث إلى صديق عندما تشعر بالاكتئاب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He felt ___ for several weeks and decided to seek support.",
+        "options": [
+          "depressed",
+          "depressing",
+          "desperate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Depressed describes a person feeling very sad and low for a period."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-162",
+      "source_item_id": "depressing",
+      "word": "depressing",
+      "level": "B2",
+      "meaning_ar": "يسبب الحزن أو الإحباط وفقدان الأمل",
+      "definition_en": "Making you feel very sad and without hope.",
+      "ipa": "/dɪˈpresɪŋ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "depressing news",
+        "depressing situation",
+        "rather depressing",
+        "find something depressing"
+      ],
+      "examples": [
+        {
+          "en": "The documentary was informative but quite depressing.",
+          "ar": "كان الفيلم الوثائقي مفيدًا لكنه كان كئيبًا إلى حد كبير."
+        },
+        {
+          "en": "It is depressing to see so many buildings left empty.",
+          "ar": "من المحزن رؤية هذا العدد الكبير من المباني المهجورة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The film was so ___ that nobody wanted to watch it again.",
+        "options": [
+          "depressing",
+          "depressed",
+          "detailed"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Depressing describes something that makes people feel sad or hopeless."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-163",
+      "source_item_id": "depth",
+      "word": "depth",
+      "level": "B2",
+      "meaning_ar": "عمق مادي أو مدى التعمق في موضوع",
+      "definition_en": "The distance from the top or surface down to the bottom, or seriousness and detail.",
+      "ipa": "/depθ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "in depth",
+        "depth of water",
+        "depth of knowledge",
+        "at a depth of"
+      ],
+      "examples": [
+        {
+          "en": "The researchers studied the issue in depth.",
+          "ar": "درس الباحثون القضية بعمق."
+        },
+        {
+          "en": "The pool has a depth of two meters.",
+          "ar": "يبلغ عمق حمام السباحة مترين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report examines the ___ of the problem.",
+        "options": [
+          "depth",
+          "desire",
+          "detail"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Depth is the distance downward or the level of detail and seriousness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-164",
+      "source_item_id": "deserve",
+      "word": "deserve",
+      "level": "B2",
+      "meaning_ar": "يستحق شيئًا بسبب أفعاله أو جهده",
+      "definition_en": "To earn something good or bad because of how you acted or worked.",
+      "ipa": "/dɪˈzɝv/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "deserve respect",
+        "deserve a chance",
+        "richly deserve",
+        "deserve to win"
+      ],
+      "examples": [
+        {
+          "en": "Everyone deserves a fair chance.",
+          "ar": "يستحق الجميع فرصة عادلة."
+        },
+        {
+          "en": "You deserve credit for all the work you have done.",
+          "ar": "تستحق التقدير على كل العمل الذي قمت به."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "After months of hard work, she ___ a break.",
+        "options": [
+          "deserves",
+          "detects",
+          "dismisses"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Deserve means earn something through your actions or qualities."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-165",
+      "source_item_id": "desire",
+      "word": "desire",
+      "level": "B2",
+      "meaning_ar": "رغبة قوية؛ يرغب بشدة في شيء",
+      "definition_en": "A strong wish or feeling of wanting something; to want something very much.",
+      "ipa": "/dɪˈzaɪr/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "strong desire",
+        "desire to learn",
+        "desire for change",
+        "fulfil a desire"
+      ],
+      "examples": [
+        {
+          "en": "He has a strong desire to improve his English.",
+          "ar": "لديه رغبة قوية في تحسين لغته الإنجليزية."
+        },
+        {
+          "en": "The desire for a better life motivates many people.",
+          "ar": "الرغبة في حياة أفضل تحفّز كثيرًا من الناس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Her greatest ___ is to become a doctor.",
+        "options": [
+          "desire",
+          "depth",
+          "discipline"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Desire is a strong wish; as a verb, it means want something very much."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-166",
+      "source_item_id": "desperate",
+      "word": "desperate",
+      "level": "B2",
+      "meaning_ar": "يائس أو في حاجة شديدة إلى شيء",
+      "definition_en": "Feeling that you have little hope and are ready to try anything, or needing something very badly.",
+      "ipa": "/ˈdespɚət/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "desperate attempt",
+        "desperate need",
+        "feel desperate",
+        "desperate situation"
+      ],
+      "examples": [
+        {
+          "en": "The family was desperate for help after the flood.",
+          "ar": "كانت الأسرة في حاجة ماسة إلى المساعدة بعد الفيضان."
+        },
+        {
+          "en": "He made a desperate attempt to save the project.",
+          "ar": "قام بمحاولة يائسة لإنقاذ المشروع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They were ___ to find a safe place to stay.",
+        "options": [
+          "desperate",
+          "depressed",
+          "decent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Desperate describes extreme need or a feeling of having little hope."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-167",
+      "source_item_id": "detailed",
+      "word": "detailed",
+      "level": "B2",
+      "meaning_ar": "مفصل ويحتوي على معلومات كثيرة ودقيقة",
+      "definition_en": "Giving a lot of facts and small pieces of information.",
+      "ipa": "/ˈdiːteɪld/ (or /dɪˈteɪld/)",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "detailed report",
+        "detailed description",
+        "detailed explanation",
+        "highly detailed"
+      ],
+      "examples": [
+        {
+          "en": "Please send me a detailed report by Friday.",
+          "ar": "من فضلك أرسل لي تقريرًا مفصلًا بحلول الجمعة."
+        },
+        {
+          "en": "The guide provides detailed instructions for each step.",
+          "ar": "يقدم الدليل تعليمات مفصلة لكل خطوة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The police asked for a ___ description of the car.",
+        "options": [
+          "detailed",
+          "deliberate",
+          "domestic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Detailed means including many facts and specific pieces of information."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-168",
+      "source_item_id": "detect",
+      "word": "detect",
+      "level": "B2",
+      "meaning_ar": "يكتشف أو يلاحظ شيئًا خفيًا أو يصعب ملاحظته",
+      "definition_en": "To notice or discover something that is hidden, small, or hard to see or hear.",
+      "ipa": "/dɪˈtekt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "detect a problem",
+        "detect a signal",
+        "early detection",
+        "detect changes"
+      ],
+      "examples": [
+        {
+          "en": "The test can detect small amounts of the substance.",
+          "ar": "يمكن للاختبار اكتشاف كميات صغيرة من المادة."
+        },
+        {
+          "en": "The software detects errors before the file is saved.",
+          "ar": "يكتشف البرنامج الأخطاء قبل حفظ الملف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The sensor can ___ movement in the room.",
+        "options": [
+          "detect",
+          "display",
+          "distribute"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Detect means discover or notice something that is hidden or difficult to see."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-169",
+      "source_item_id": "dig",
+      "word": "dig",
+      "level": "B2",
+      "meaning_ar": "يحفر حفرة أو يبحث بين الأشياء",
+      "definition_en": "To make a hole in the ground using a tool, hands, or a machine, or to search through something.",
+      "ipa": "/dɪɡ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "dig a hole",
+        "dig a garden",
+        "dig deep",
+        "dig through documents"
+      ],
+      "examples": [
+        {
+          "en": "They plan to dig a hole for the new tree.",
+          "ar": "يخططون لحفر حفرة للشجرة الجديدة."
+        },
+        {
+          "en": "I had to dig through old files to find the letter.",
+          "ar": "اضطررت إلى البحث بين الملفات القديمة للعثور على الخطاب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The children used small tools to ___ in the sand.",
+        "options": [
+          "dig",
+          "deny",
+          "defend"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Dig means make a hole or search through something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-170",
+      "source_item_id": "discipline",
+      "word": "discipline",
+      "level": "B2",
+      "meaning_ar": "الانضباط وضبط النفس؛ مجال دراسي أو تدريب",
+      "definition_en": "The ability to control your behavior and follow rules, training to obey rules, or a subject of study.",
+      "ipa": "/ˈdɪsəplɪn/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "self-discipline",
+        "maintain discipline",
+        "strict discipline",
+        "academic discipline"
+      ],
+      "examples": [
+        {
+          "en": "Learning a language requires patience and discipline.",
+          "ar": "يتطلب تعلم اللغة الصبر والانضباط."
+        },
+        {
+          "en": "The school introduced new rules to improve classroom discipline.",
+          "ar": "وضعت المدرسة قواعد جديدة لتحسين الانضباط داخل الفصل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Daily practice takes a lot of self-___.",
+        "options": [
+          "discipline",
+          "desire",
+          "division"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Discipline is self-control, training to follow rules, or a field of study."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-171",
+      "source_item_id": "dishonest",
+      "word": "dishonest",
+      "level": "B2",
+      "meaning_ar": "غير صادق أو يميل إلى الكذب والغش",
+      "definition_en": "Not truthful; likely to lie, cheat, or steal.",
+      "ipa": "/dɪsˈɑːnɪst/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "dishonest behavior",
+        "dishonest person",
+        "dishonest answer",
+        "completely dishonest"
+      ],
+      "examples": [
+        {
+          "en": "It is dishonest to copy someone else's work.",
+          "ar": "من غير الأمين نسخ عمل شخص آخر."
+        },
+        {
+          "en": "The report exposed several dishonest business practices.",
+          "ar": "كشف التقرير عدة ممارسات تجارية غير نزيهة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A person who lies regularly is ___.",
+        "options": [
+          "dishonest",
+          "decent",
+          "detailed"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Dishonest means not truthful or likely to cheat or lie."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-172",
+      "source_item_id": "dismiss",
+      "word": "dismiss",
+      "level": "B2",
+      "meaning_ar": "يرفض فكرة باعتبارها غير مهمة؛ يصرف شخصًا أو يفصله",
+      "definition_en": "To decide an idea is not worth considering, to allow a group to leave, or to remove someone from a job.",
+      "ipa": "/dɪsˈmɪs/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "dismiss an idea",
+        "dismiss a claim",
+        "dismiss an employee",
+        "dismiss the class"
+      ],
+      "examples": [
+        {
+          "en": "We should not dismiss an idea without examining it.",
+          "ar": "ينبغي ألا نرفض فكرة دون فحصها."
+        },
+        {
+          "en": "The manager decided to dismiss the employee for repeated misconduct.",
+          "ar": "قرر المدير فصل الموظف بسبب سوء السلوك المتكرر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The judge may ___ the case if there is not enough evidence.",
+        "options": [
+          "dismiss",
+          "deny",
+          "demonstrate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Dismiss can mean reject an idea, send people away, or remove someone from a job."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-173",
+      "source_item_id": "display",
+      "word": "display",
+      "level": "B2",
+      "meaning_ar": "يعرض شيئًا للناس أو على شاشة؛ عرض أو شاشة",
+      "definition_en": "To put something in a place where people can see it, or show information on a screen; an arrangement of things to look at, or a screen.",
+      "ipa": "/dɪˈspleɪ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "display information",
+        "on display",
+        "display a product",
+        "large display"
+      ],
+      "examples": [
+        {
+          "en": "The museum will display local artists' work.",
+          "ar": "سيعرض المتحف أعمال الفنانين المحليين."
+        },
+        {
+          "en": "The screen displays the current temperature.",
+          "ar": "تعرض الشاشة درجة الحرارة الحالية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The shop will ___ its new products in the window.",
+        "options": [
+          "display",
+          "distribute",
+          "detect"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Display means show something; it can also refer to an arrangement or screen."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-174",
+      "source_item_id": "distribute",
+      "word": "distribute",
+      "level": "B2",
+      "meaning_ar": "يوزع أشياء على أشخاص أو أماكن",
+      "definition_en": "To give or deliver things out to a number of people or places, or to spread something over an area.",
+      "ipa": "/dɪˈstrɪbjuːt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "distribute food",
+        "distribute copies",
+        "widely distributed",
+        "distribute equally"
+      ],
+      "examples": [
+        {
+          "en": "Volunteers will distribute food to families.",
+          "ar": "سيوزع المتطوعون الطعام على الأسر."
+        },
+        {
+          "en": "The teacher distributed the worksheets before the lesson.",
+          "ar": "وزع المعلم أوراق العمل قبل الدرس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The charity plans to ___ blankets during winter.",
+        "options": [
+          "distribute",
+          "display",
+          "dismiss"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Distribute means give or deliver items to different people or places."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-175",
+      "source_item_id": "distribution",
+      "word": "distribution",
+      "level": "B2",
+      "meaning_ar": "عملية توزيع الأشياء أو طريقة انتشارها",
+      "definition_en": "The act of giving or delivering things to people or stores, or the way something is spread across an area.",
+      "ipa": "/ˌdɪstrəˈbjuːʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "income distribution",
+        "distribution network",
+        "wide distribution",
+        "distribution center"
+      ],
+      "examples": [
+        {
+          "en": "The company improved its distribution network.",
+          "ar": "حسّنت الشركة شبكة التوزيع الخاصة بها."
+        },
+        {
+          "en": "The distribution of rainfall varies across the region.",
+          "ar": "يختلف توزيع الأمطار في أنحاء المنطقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The warehouse is an important part of the product ___.",
+        "options": [
+          "distribution",
+          "division",
+          "delivery"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Distribution is the process of delivering things or the way they are spread."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-176",
+      "source_item_id": "division",
+      "word": "division",
+      "level": "B2",
+      "meaning_ar": "تقسيم إلى أجزاء؛ قسمة رياضية؛ قسم داخل مؤسسة",
+      "definition_en": "The act of separating something into parts, the math operation of dividing, or one large section of a company or sports league.",
+      "ipa": "/dɪˈvɪʒən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "division of labor",
+        "sales division",
+        "long division",
+        "division between"
+      ],
+      "examples": [
+        {
+          "en": "The division of tasks made the project easier.",
+          "ar": "جعل تقسيم المهام المشروع أسهل."
+        },
+        {
+          "en": "The company created a new research division.",
+          "ar": "أنشأت الشركة قسمًا جديدًا للأبحاث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "In mathematics, ___ is the opposite of multiplication.",
+        "options": [
+          "division",
+          "distribution",
+          "depth"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Division can mean separating into parts, the math operation, or an organizational department."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-177",
+      "source_item_id": "domestic",
+      "word": "domestic",
+      "level": "B2",
+      "meaning_ar": "محلي أو متعلق بالمنزل والأسرة؛ أليف",
+      "definition_en": "Inside one's own country rather than foreign, or related to home and family life, or tame and kept by humans.",
+      "ipa": "/dəˈmestɪk/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "domestic market",
+        "domestic violence",
+        "domestic animals",
+        "domestic policy"
+      ],
+      "examples": [
+        {
+          "en": "The company focuses on the domestic market.",
+          "ar": "تركز الشركة على السوق المحلي."
+        },
+        {
+          "en": "Domestic animals often depend on people for food and care.",
+          "ar": "تعتمد الحيوانات الأليفة غالبًا على الناس في الطعام والرعاية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The government introduced a new ___ policy.",
+        "options": [
+          "domestic",
+          "corporate",
+          "downward"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Domestic can mean within one's own country, related to home, or kept by humans."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-178",
+      "source_item_id": "dominate",
+      "word": "dominate",
+      "level": "B2",
+      "meaning_ar": "يسيطر أو يهيمن على شخص أو مجال",
+      "definition_en": "To have control or strong influence over someone or something, or to be the biggest or most important part.",
+      "ipa": "/ˈdɑːməneɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "dominate the market",
+        "dominate a discussion",
+        "completely dominate",
+        "dominate a sport"
+      ],
+      "examples": [
+        {
+          "en": "One company continues to dominate the market.",
+          "ar": "تواصل شركة واحدة الهيمنة على السوق."
+        },
+        {
+          "en": "She did not want to dominate the conversation.",
+          "ar": "لم ترغب في السيطرة على المحادثة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Large firms often ___ the industry.",
+        "options": [
+          "dominate",
+          "distribute",
+          "demonstrate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Dominate means control or strongly influence something, or be the largest part."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-179",
+      "source_item_id": "downward",
+      "word": "downward",
+      "level": "B2",
+      "meaning_ar": "إلى أسفل أو في اتجاه مستوى أقل",
+      "definition_en": "Moving or pointing toward a lower place, position, or level.",
+      "ipa": "/ˈdaʊnwɚd/",
+      "part_of_speech": "Adjective, Adverb",
+      "collocations": [
+        "downward movement",
+        "downward trend",
+        "move downward",
+        "downward pressure"
+      ],
+      "examples": [
+        {
+          "en": "The path slopes downward toward the river.",
+          "ar": "ينحدر الطريق إلى أسفل باتجاه النهر."
+        },
+        {
+          "en": "The chart shows a downward trend in costs.",
+          "ar": "يوضح الرسم البياني اتجاهًا هبوطيًا في التكاليف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The elevator began to move ___.",
+        "options": [
+          "downward",
+          "domestic",
+          "detailed"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Downward describes movement or direction toward a lower position or level."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-180",
+      "source_item_id": "dozen",
+      "word": "dozen",
+      "level": "B2",
+      "meaning_ar": "دزينة؛ مجموعة مكونة من اثني عشر",
+      "definition_en": "A group of twelve things or people.",
+      "ipa": "/ˈdʌzən/",
+      "part_of_speech": "Noun, Determiner",
+      "collocations": [
+        "a dozen eggs",
+        "half a dozen",
+        "two dozen",
+        "dozens of"
+      ],
+      "examples": [
+        {
+          "en": "I bought a dozen eggs from the supermarket.",
+          "ar": "اشتريت دزينة من البيض من السوبرماركت."
+        },
+        {
+          "en": "Dozens of people attended the public meeting.",
+          "ar": "حضر عشرات الأشخاص الاجتماع العام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A ___ means twelve items.",
+        "options": [
+          "dozen",
+          "division",
+          "depth"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A dozen is a group of twelve; dozens of means a large number."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
