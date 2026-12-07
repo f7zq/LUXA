@@ -3163,7 +3163,8 @@ export const id = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "Anda"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const id = {
     "interestsTitle": "Apa yang paling menarik minat Anda?",
     "sub": "Tiga pilihan cepat, dan Anda dapat mengubahnya kapan saja di pengaturan.",
     "title": "Biarkan kami mengatur pengalaman Anda"
+  },
+  "accountCard": {
+    "points": "Poin",
+    "close": "Menutup",
+    "noPlan": "Tidak ada rencana",
+    "open": "Buka akun",
+    "level": "Tingkat",
+    "plan": "Rencana"
   }
 };

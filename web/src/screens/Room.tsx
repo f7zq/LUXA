@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { InviteDialog } from '../ui/InviteDialog';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 type Line = { id: string; from: string; text: string; time: string };
 
@@ -39,6 +40,7 @@ function Glyph({ name, size = 20 }: { name: 'mic' | 'micOff' | 'phoneOff' | 'sen
    build without a server can honestly do. */
 export function Room() {
   const { t, lang } = useI18n();
+  const { s } = useStore();
   const r = t.room;
   const { id } = useParams();
   const room = t.rooms.list.find((x) => x.id === id);
@@ -90,8 +92,14 @@ export function Room() {
   }
 
   const listeners: readonly string[] = room.listeners;
-  const name = (key: string) => t.members[key as keyof typeof t.members]?.name ?? key;
-  const initials = (key: string) => t.members[key as keyof typeof t.members]?.initials ?? '';
+  /* A seat is a speaker's place, and the member holds one only in a room whose speakers name them. Without a
+     seat there is nothing to speak into, so the room gives them the chat and keeps the microphone off the row
+     entirely rather than showing a control that could not work. */
+  const seated = room.speakers.includes('you');
+  const selfName = s.profile.name || s.profile.firstName || r.you;
+  const selfInitials = (s.profile.firstName || s.profile.name || r.you).slice(0, 1);
+  const name = (key: string) => (key === 'you' ? selfName : (t.members[key as keyof typeof t.members]?.name ?? key));
+  const initials = (key: string) => (key === 'you' ? selfInitials : (t.members[key as keyof typeof t.members]?.initials ?? ''));
   const clock = () => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date());
 
   const send = () => {
@@ -184,8 +192,13 @@ export function Room() {
                     <div key={key} className="flex w-[96px] flex-col items-center gap-1.5 lg:w-[124px] lg:gap-2.5">
                       <span className="stage-avatar relative grid place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] font-bold text-goldBright shadow-[0_0_0_5px_rgba(212,175,55,0.06)] lg:shadow-[0_0_0_7px_rgba(212,175,55,0.07)]">
                         {initials(key)}
-                        <span className="absolute -bottom-1 end-0 grid h-5 w-5 place-items-center rounded-full border border-gold/50 bg-[#12100e] text-goldBright lg:h-7 lg:w-7">
-                          <Glyph name="mic" size={13} />
+                        <span
+                          className={
+                            'absolute -bottom-1 end-0 grid h-5 w-5 place-items-center rounded-full border bg-[#12100e] lg:h-7 lg:w-7 ' +
+                            (key === 'you' && !mic ? 'border-line text-ink3' : 'border-gold/50 text-goldBright')
+                          }
+                        >
+                          <Glyph name={key === 'you' && !mic ? 'micOff' : 'mic'} size={13} />
                         </span>
                       </span>
                       <span className="stage-name w-full break-words text-center font-semibold leading-[1.5] text-ink">{name(key)}</span>
@@ -213,19 +226,21 @@ export function Room() {
 
               {/* one row of round controls, at the card's foot */}
               <div className="relative mt-3 flex flex-none items-center justify-center gap-2.5 border-t border-line pt-3">
-                <button
-                  type="button"
-                  onClick={() => setMic((v) => !v)}
-                  aria-pressed={mic}
-                  aria-label={mic ? r.micOn : r.micOff}
-                  title={mic ? r.micOn : r.micOff}
-                  className={
-                    'grid h-11 w-11 place-items-center rounded-full border lg:h-12 lg:w-12 ' +
-                    (mic ? 'border-gold/45 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink3')
-                  }
-                >
-                  <Glyph name={mic ? 'mic' : 'micOff'} />
-                </button>
+                {seated ? (
+                  <button
+                    type="button"
+                    onClick={() => setMic((v) => !v)}
+                    aria-pressed={mic}
+                    aria-label={mic ? r.micOn : r.micOff}
+                    title={mic ? r.micOn : r.micOff}
+                    className={
+                      'grid h-11 w-11 place-items-center rounded-full border lg:h-12 lg:w-12 ' +
+                      (mic ? 'border-gold/45 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink3')
+                    }
+                  >
+                    <Glyph name={mic ? 'mic' : 'micOff'} />
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => setInvite(true)}

@@ -3159,7 +3159,8 @@ export const hi = {
         "name": "शुरुआती कमरा",
         "speakers": [
           "hoda_samir",
-          "उमर_ज़की"
+          "उमर_ज़की",
+          "आप"
         ],
         "listeners": [
           "सलमा_एडेल",
@@ -3249,5 +3250,13 @@ export const hi = {
     "levelTitle": "आपका अंग्रेजी स्तर",
     "interestsTitle": "आपकी सबसे अधिक रुचि किसमें है?",
     "title": "आइए हम आपका अनुभव सेट करें"
+  },
+  "accountCard": {
+    "level": "स्तर",
+    "open": "खुला खाता",
+    "plan": "योजना",
+    "points": "अंक",
+    "close": "बंद करना",
+    "noPlan": "कोई योजना नहीं"
   }
 };

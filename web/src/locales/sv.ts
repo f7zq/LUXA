@@ -3159,7 +3159,8 @@ export const sv = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "du"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const sv = {
     "sub": "Tre snabba val, och du kan ändra dem när som helst i inställningarna.",
     "interestsTitle": "Vad intresserar dig mest?",
     "levelTitle": "Din engelska nivå"
+  },
+  "accountCard": {
+    "points": "Poäng",
+    "level": "Nivå",
+    "close": "Nära",
+    "plan": "Planera",
+    "noPlan": "Ingen plan",
+    "open": "Öppna konto"
   }
 };

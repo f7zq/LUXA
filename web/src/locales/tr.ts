@@ -3162,7 +3162,8 @@ export const tr = {
         ],
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "Sen"
         ],
         "topic": "İlk 300 kelimeniz: nereden başlamalı"
       },
@@ -3249,5 +3250,13 @@ export const tr = {
     "interestsTitle": "Seni en çok ne ilgilendiriyor?",
     "title": "Deneyiminizi ayarlayalım",
     "sub": "Üç hızlı seçenek; bunları istediğiniz zaman ayarlardan değiştirebilirsiniz."
+  },
+  "accountCard": {
+    "plan": "Planı",
+    "points": "Puanlar",
+    "open": "Hesap aç",
+    "close": "Kapalı",
+    "level": "Seviye",
+    "noPlan": "Plan yok"
   }
 };

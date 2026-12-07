@@ -3157,7 +3157,8 @@ export const it = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "Voi"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const it = {
     "interestsTitle": "Cosa ti interessa di più?",
     "levelTitle": "Il tuo livello di inglese",
     "title": "Organizziamo la tua esperienza"
+  },
+  "accountCard": {
+    "level": "Livello",
+    "open": "Apri conto",
+    "plan": "Piano",
+    "close": "Vicino",
+    "points": "Punti",
+    "noPlan": "Nessun piano"
   }
 };

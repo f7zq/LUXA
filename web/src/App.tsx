@@ -1,57 +1,69 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
-import type { ComponentType } from 'react';
+import { Suspense, lazy, type ComponentType } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MOCKUPS } from './mockups';
-import { Home } from './screens/Home';
-import { Privacy, Support, Terms } from './screens/Legal';
-import { Sitemap } from './screens/Sitemap';
-import { Rooms } from './screens/Rooms';
-import { Room } from './screens/Room';
-import { Signup } from './screens/Signup';
-import { Signin } from './screens/Signin';
-import { Verify } from './screens/Verify';
-import { Reset } from './screens/Reset';
-import { ResetNew } from './screens/ResetNew';
-import { Landing } from './screens/Landing';
-import { Lesson } from './screens/Lesson';
-import { Unit3 } from './screens/Unit3';
-import { Review } from './screens/Review';
-import { Flashcards } from './screens/Flashcards';
-import { Speed } from './screens/Speed';
-import { Practice } from './screens/Practice';
-import { Questions } from './screens/Questions';
-import { Mistakes } from './screens/Mistakes';
-import { Placement } from './screens/Placement';
-import { LevelTest } from './screens/LevelTest';
-import { DailyAssessment } from './screens/DailyAssessment';
-import { Dictionary } from './screens/Dictionary';
-import { Library } from './screens/Library';
-import { LibraryStory } from './screens/LibraryStory';
-import { Sessions } from './screens/Sessions';
-import { Security } from './screens/Security';
-import { YourData } from './screens/YourData';
-import { Subscription } from './screens/Subscription';
-import { SubscriptionDone } from './screens/SubscriptionDone';
-import { Orders } from './screens/Orders';
-import { Welcome } from './screens/Welcome';
-import { Onboarding } from './screens/Onboarding';
-import { Search } from './screens/Search';
-import { CommunityHub } from './screens/CommunityHub';
-import { LessonWord } from './screens/LessonWord';
-import { Messages, Thread } from './screens/Messages';
-import { Communities } from './screens/Communities';
-import { Games } from './screens/Games';
-import { Learn } from './screens/Learn';
-import { Profile } from './screens/Profile';
-import { ProfileAchievements } from './screens/ProfileAchievements';
-import { ProfileSettings } from './screens/ProfileSettings';
-import { Notifications } from './screens/Notifications';
-import { Admin, AdminReports } from './screens/Admin';
-import { MemberProfile } from './screens/MemberProfile';
-import { NotFound } from './screens/NotFound';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
+import { PageSkeleton } from './ui/Skeleton';
 import { useI18n } from './i18n';
 import { useStore } from './store';
+
+/* Every screen is its own file, fetched when its address is opened, so the first page a visitor loads carries
+   the frame and the front door only. While a screen is on its way the shell stays up and its middle column
+   holds the loading shapes, so nothing stands empty and nothing jumps when the screen arrives. */
+const screen = (load: () => Promise<Record<string, unknown>>, name: string) =>
+  lazy(async () => ({ default: (await load())[name] as ComponentType<any> }));
+
+const Signup = screen(() => import('./screens/Signup'), 'Signup');
+const Signin = screen(() => import('./screens/Signin'), 'Signin');
+const Verify = screen(() => import('./screens/Verify'), 'Verify');
+const Reset = screen(() => import('./screens/Reset'), 'Reset');
+const ResetNew = screen(() => import('./screens/ResetNew'), 'ResetNew');
+const Landing = screen(() => import('./screens/Landing'), 'Landing');
+const Home = screen(() => import('./screens/Home'), 'Home');
+const Lesson = screen(() => import('./screens/Lesson'), 'Lesson');
+const Unit3 = screen(() => import('./screens/Unit3'), 'Unit3');
+const Review = screen(() => import('./screens/Review'), 'Review');
+const Flashcards = screen(() => import('./screens/Flashcards'), 'Flashcards');
+const Speed = screen(() => import('./screens/Speed'), 'Speed');
+const Practice = screen(() => import('./screens/Practice'), 'Practice');
+const Questions = screen(() => import('./screens/Questions'), 'Questions');
+const Mistakes = screen(() => import('./screens/Mistakes'), 'Mistakes');
+const Placement = screen(() => import('./screens/Placement'), 'Placement');
+const LevelTest = screen(() => import('./screens/LevelTest'), 'LevelTest');
+const DailyAssessment = screen(() => import('./screens/DailyAssessment'), 'DailyAssessment');
+const Dictionary = screen(() => import('./screens/Dictionary'), 'Dictionary');
+const Library = screen(() => import('./screens/Library'), 'Library');
+const LibraryStory = screen(() => import('./screens/LibraryStory'), 'LibraryStory');
+const Sessions = screen(() => import('./screens/Sessions'), 'Sessions');
+const Security = screen(() => import('./screens/Security'), 'Security');
+const YourData = screen(() => import('./screens/YourData'), 'YourData');
+const Subscription = screen(() => import('./screens/Subscription'), 'Subscription');
+const SubscriptionDone = screen(() => import('./screens/SubscriptionDone'), 'SubscriptionDone');
+const Orders = screen(() => import('./screens/Orders'), 'Orders');
+const Welcome = screen(() => import('./screens/Welcome'), 'Welcome');
+const Onboarding = screen(() => import('./screens/Onboarding'), 'Onboarding');
+const Search = screen(() => import('./screens/Search'), 'Search');
+const CommunityHub = screen(() => import('./screens/CommunityHub'), 'CommunityHub');
+const LessonWord = screen(() => import('./screens/LessonWord'), 'LessonWord');
+const Messages = screen(() => import('./screens/Messages'), 'Messages');
+const Thread = screen(() => import('./screens/Messages'), 'Thread');
+const Communities = screen(() => import('./screens/Communities'), 'Communities');
+const Games = screen(() => import('./screens/Games'), 'Games');
+const Learn = screen(() => import('./screens/Learn'), 'Learn');
+const Profile = screen(() => import('./screens/Profile'), 'Profile');
+const ProfileAchievements = screen(() => import('./screens/ProfileAchievements'), 'ProfileAchievements');
+const ProfileSettings = screen(() => import('./screens/ProfileSettings'), 'ProfileSettings');
+const Notifications = screen(() => import('./screens/Notifications'), 'Notifications');
+const Admin = screen(() => import('./screens/Admin'), 'Admin');
+const AdminReports = screen(() => import('./screens/Admin'), 'AdminReports');
+const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
+const NotFound = screen(() => import('./screens/NotFound'), 'NotFound');
+const Rooms = screen(() => import('./screens/Rooms'), 'Rooms');
+const Room = screen(() => import('./screens/Room'), 'Room');
+const Sitemap = screen(() => import('./screens/Sitemap'), 'Sitemap');
+const Privacy = screen(() => import('./screens/Legal'), 'Privacy');
+const Support = screen(() => import('./screens/Legal'), 'Support');
+const Terms = screen(() => import('./screens/Legal'), 'Terms');
 
 /* One route per approved screen. A screen that is not drawn yet keeps its route and says so, so the set of
    addresses always matches the mockup index. */
@@ -136,22 +148,45 @@ function Pending({ route }: { route: string }) {
   );
 }
 
+/* Held while a screen's file arrives: the frame for a member, a plain column for a visitor who has no
+   columns yet. */
+function Loading() {
+  const { pathname } = useLocation();
+  const { s } = useStore();
+  if (!s.signedIn) {
+    return (
+      <div className="min-h-screen bg-page">
+        <main className="mx-auto w-full max-w-[400px] px-5 pb-14 pt-20">
+          <PageSkeleton />
+        </main>
+      </div>
+    );
+  }
+  return (
+    <Shell path={pathname}>
+      <PageSkeleton />
+    </Shell>
+  );
+}
+
 export function App() {
   const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)]));
   return (
     <RequireAuth>
-    <Routes>
-      <Route path="/terms" element={<Terms />} />
-      <Route path="/privacy" element={<Privacy />} />
-      <Route path="/support" element={<Support />} />
-      <Route path="/rooms/:id" element={<Room />} />
-      <Route path="/u/:handle" element={<MemberProfile />} />
-      {routes.map((r) => {
-        const Screen = BUILT[r];
-        return <Route key={r} path={r} element={Screen ? <Screen /> : <Pending route={r} />} />;
-      })}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/support" element={<Support />} />
+          <Route path="/rooms/:id" element={<Room />} />
+          <Route path="/u/:handle" element={<MemberProfile />} />
+          {routes.map((r) => {
+            const Screen = BUILT[r];
+            return <Route key={r} path={r} element={Screen ? <Screen /> : <Pending route={r} />} />;
+          })}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </RequireAuth>
   );
 }

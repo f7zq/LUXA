@@ -3163,7 +3163,8 @@ export const nl = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "Jij"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const nl = {
     "title": "Laten we uw ervaring opzetten",
     "interestsTitle": "Wat interesseert u het meest?",
     "levelTitle": "Jouw Engelse niveau"
+  },
+  "accountCard": {
+    "level": "Niveau",
+    "noPlan": "Geen plan",
+    "points": "Punten",
+    "plan": "Plan",
+    "close": "Dichtbij",
+    "open": "Rekening openen"
   }
 };

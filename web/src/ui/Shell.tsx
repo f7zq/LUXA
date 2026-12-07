@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
-import { UserAvatar } from './UserAvatar';
+import { AccountMenu } from './AccountCard';
 import { useI18n } from '../i18n';
 import { MoreProvider, MoreRows } from './ScreenLinks';
 import { NotifyHost } from './NotifyHost';
@@ -95,9 +95,7 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
             line at 320, and the sign-up button is the one gold mark the bar carries. */}
         {s.signedIn ? (
           <>
-            <Link to="/profile" aria-label={t.app.account} className="order-2 flex-none lg:order-3">
-              <UserAvatar className="h-9 w-9 rounded-full" />
-            </Link>
+            <AccountMenu />
             {/* Private messages sit beside the account so they are one tap away from any screen. The phone
                 bar already carries الرسائل in its tabs, so this one only draws from lg up and never doubles it. */}
             <Link

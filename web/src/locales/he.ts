@@ -3158,7 +3158,8 @@ export const he = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "אַתָה"
         ],
         "listeners": [
           "סלמה_אדל",
@@ -3249,5 +3250,13 @@ export const he = {
     "interestsTitle": "מה הכי מעניין אותך?",
     "sub": "שלוש אפשרויות מהירות, ואתה יכול לשנות אותן בכל עת בהגדרות.",
     "title": "תן לנו להגדיר את החוויה שלך"
+  },
+  "accountCard": {
+    "close": "לִסְגוֹר",
+    "plan": "לְתַכְנֵן",
+    "level": "רָמָה",
+    "open": "פתח חשבון",
+    "points": "נקודות",
+    "noPlan": "אין תוכנית"
   }
 };

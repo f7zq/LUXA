@@ -3161,7 +3161,8 @@ export const ja = {
         ],
         "speakers": [
           "ホダ・サミル",
-          "オマール崎"
+          "オマール崎",
+          "あなた"
         ],
         "topic": "最初の 300 単語: どこから始めるべきか",
         "name": "初心者ルーム"
@@ -3249,5 +3250,13 @@ export const ja = {
     "sub": "3 つの簡単な選択肢があり、設定でいつでも変更できます。",
     "levelTitle": "あなたの英語レベル",
     "interestsTitle": "一番興味のあることは何ですか?"
+  },
+  "accountCard": {
+    "plan": "プラン",
+    "open": "口座開設",
+    "level": "レベル",
+    "close": "近い",
+    "points": "ポイント",
+    "noPlan": "計画なし"
   }
 };

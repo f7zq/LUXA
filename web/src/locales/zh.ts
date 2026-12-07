@@ -3161,7 +3161,8 @@ export const zh = {
       {
         "speakers": [
           "霍达萨米尔",
-          "奥马尔扎基"
+          "奥马尔扎基",
+          "你"
         ],
         "listeners": [
           "萨尔玛阿德尔",
@@ -3249,5 +3250,13 @@ export const zh = {
     "sub": "三个快速选择，您可以随时在设置中更改它们。",
     "interestsTitle": "你最感兴趣的是什么？",
     "levelTitle": "你的英语水平"
+  },
+  "accountCard": {
+    "open": "开设账户",
+    "plan": "计划",
+    "noPlan": "没有计划",
+    "close": "关闭",
+    "level": "等级",
+    "points": "积分"
   }
 };

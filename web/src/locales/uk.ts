@@ -3163,7 +3163,8 @@ export const uk = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "ви"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const uk = {
     "title": "Дозвольте нам налаштувати ваш досвід",
     "interestsTitle": "Що вас найбільше цікавить?",
     "levelTitle": "Ваш рівень англійської"
+  },
+  "accountCard": {
+    "points": "Очки",
+    "close": "Закрити",
+    "plan": "План",
+    "open": "Відкрити рахунок",
+    "level": "Рівень",
+    "noPlan": "Без плану"
   }
 };

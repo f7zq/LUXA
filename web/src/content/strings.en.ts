@@ -558,7 +558,7 @@ export const en: Dict = {
         topic: 'Your first 300 words: where to start',
         state: 'live',
         when: '',
-        speakers: ['hoda_samir', 'omar_zaki'],
+        speakers: ['hoda_samir', 'omar_zaki', 'you'],
         listeners: ['salma_adel', 'yasser_mounir'],
       },
       {
@@ -2892,6 +2892,14 @@ export const en: Dict = {
     interests: ['Reading', 'Listening', 'Speaking', 'Vocabulary', 'Games', 'Community'],
     start: "Let's start",
     skip: 'Skip',
+  },
+  accountCard: {
+    open: 'Open account',
+    close: 'Close',
+    plan: 'Plan',
+    noPlan: 'No plan',
+    points: 'Points',
+    level: 'Level',
   },
   errorPage: {
     mark: '!',

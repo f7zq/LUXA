@@ -3162,7 +3162,8 @@ export const pl = {
         ],
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "Ty"
         ],
         "topic": "Twoje pierwsze 300 słów: od czego zacząć"
       },
@@ -3249,5 +3250,13 @@ export const pl = {
     "levelTitle": "Twój poziom angielskiego",
     "title": "Pozwól nam skonfigurować Twoje doświadczenie",
     "sub": "Trzy szybkie opcje, które w każdej chwili możesz zmienić w ustawieniach."
+  },
+  "accountCard": {
+    "level": "Poziom",
+    "close": "Zamknąć",
+    "points": "Zwrotnica",
+    "plan": "Plan",
+    "open": "Otwórz konto",
+    "noPlan": "Bez planu"
   }
 };

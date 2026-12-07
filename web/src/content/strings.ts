@@ -458,7 +458,7 @@ export const rooms = {
       topic: 'أول ٣٠٠ كلمة: من فين تبدأ',
       state: 'live',
       when: '',
-      speakers: ['hoda_samir', 'omar_zaki'],
+      speakers: ['hoda_samir', 'omar_zaki', 'you'],
       listeners: ['salma_adel', 'yasser_mounir'],
     },
     {
@@ -2959,4 +2959,15 @@ export const onboarding = {
   interests: ['القراءة', 'الاستماع', 'المحادثة', 'المفردات', 'الألعاب', 'المجتمع'],
   start: 'يلا نبدأ',
   skip: 'تخطّي',
+};
+
+/* The card that opens under the account mark in the top bar: who is signed in, the handle, the plan, the
+   points and the level, and one way into the account. Every value on it comes from the store. */
+export const accountCard = {
+  open: 'افتح الحساب',
+  close: 'إغلاق',
+  plan: 'الباقة',
+  noPlan: 'لا توجد باقة',
+  points: 'النقاط',
+  level: 'المستوى',
 };

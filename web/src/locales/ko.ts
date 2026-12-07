@@ -3157,7 +3157,8 @@ export const ko = {
       {
         "speakers": [
           "호다사미르",
-          "omar_zaki"
+          "omar_zaki",
+          "너"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const ko = {
     "interestsTitle": "당신이 가장 관심을 갖는 것은 무엇입니까?",
     "levelTitle": "당신의 영어 수준",
     "sub": "세 가지 빠른 선택이 가능하며 설정에서 언제든지 변경할 수 있습니다."
+  },
+  "accountCard": {
+    "close": "닫다",
+    "open": "계좌 개설",
+    "points": "전철기",
+    "level": "수준",
+    "plan": "계획",
+    "noPlan": "계획 없음"
   }
 };

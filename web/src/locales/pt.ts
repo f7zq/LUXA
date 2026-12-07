@@ -3159,7 +3159,8 @@ export const pt = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "você"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const pt = {
     "levelTitle": "Seu nível de inglês",
     "title": "Deixe-nos configurar sua experiência",
     "sub": "Três opções rápidas e você pode alterá-las a qualquer momento nas configurações."
+  },
+  "accountCard": {
+    "points": "Pontos",
+    "close": "Fechar",
+    "plan": "Plano",
+    "level": "Nível",
+    "open": "Abrir conta",
+    "noPlan": "Sem plano"
   }
 };

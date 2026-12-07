@@ -3158,7 +3158,8 @@ export const es = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "tú"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const es = {
     "interestsTitle": "¿Qué te interesa más?",
     "title": "Configuramos tu experiencia",
     "sub": "Tres opciones rápidas y puedes cambiarlas en cualquier momento en la configuración."
+  },
+  "accountCard": {
+    "close": "Cerca",
+    "noPlan": "Sin plan",
+    "plan": "Plan",
+    "open": "abrir cuenta",
+    "level": "Nivel",
+    "points": "Agujas"
   }
 };

@@ -3159,7 +3159,8 @@ export const fa = {
       {
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "شما"
         ],
         "listeners": [
           "salma_adel",
@@ -3249,5 +3250,13 @@ export const fa = {
     "interestsTitle": "چه چیزی بیشتر به شما علاقه دارد؟",
     "levelTitle": "سطح زبان انگلیسی شما",
     "sub": "سه انتخاب سریع، و هر زمان که بخواهید می توانید آنها را در تنظیمات تغییر دهید."
+  },
+  "accountCard": {
+    "open": "حساب باز کنید",
+    "plan": "برنامه ریزی کنید",
+    "points": "امتیاز",
+    "level": "سطح",
+    "noPlan": "بدون برنامه",
+    "close": "بستن"
   }
 };

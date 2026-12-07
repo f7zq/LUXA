@@ -3162,7 +3162,8 @@ export const fr = {
         ],
         "speakers": [
           "hoda_samir",
-          "omar_zaki"
+          "omar_zaki",
+          "toi"
         ],
         "topic": "Vos 300 premiers mots : par où commencer",
         "name": "Salle pour débutants"
@@ -3249,5 +3250,13 @@ export const fr = {
     "interestsTitle": "Qu'est-ce qui vous intéresse le plus ?",
     "sub": "Trois choix rapides, et vous pouvez les modifier à tout moment dans les paramètres.",
     "title": "Laissez-nous organiser votre expérience"
+  },
+  "accountCard": {
+    "open": "Ouvrir un compte",
+    "points": "Points",
+    "level": "Niveau",
+    "noPlan": "Aucun plan",
+    "close": "Fermer",
+    "plan": "Plan"
   }
 };
