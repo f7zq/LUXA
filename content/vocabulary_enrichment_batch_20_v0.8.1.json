@@ -552,32 +552,34 @@
     {
       "item_id": "cartoon",
       "word": "cartoon",
-      "level": "A funny drawing in a newspaper or magazine, or a TV show or movie made with animated drawings.",
-      "source_definition": "فيلم كرتون",
-      "source_ar": "watch a cartoon|يشاهد فيلم كرتون",
+      "level": "A2",
+      "source_definition": "A funny drawing in a newspaper or magazine, or a TV show or movie made with animated drawings.",
+      "source_ar": "فيلم كرتون",
       "collocations": [
+        {
+          "en": "watch a cartoon",
+          "ar": "يشاهد فيلم كرتون"
+        },
         {
           "en": "cartoon character",
           "ar": "شخصية كرتونية"
-        },
-        {
-          "en": "My little brother watches a cartoon after breakfast."
         }
       ],
       "additional_example": {
-        "en": "يشاهد أخي الصغير فيلم كرتون بعد الإفطار.",
-        "ar": "What is an animated cartoon?"
+        "en": "My little brother watches a cartoon after breakfast.",
+        "ar": "يشاهد أخي الصغير فيلم كرتون بعد الإفطار."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "A show or movie made with moving drawings or images.",
-        "answer": [
+        "prompt_en": "What is an animated cartoon?",
+        "answer": "A show or movie made with moving drawings or images.",
+        "options": [
           "A show or movie made with moving drawings or images.",
           "A live weather report.",
           "A printed bank statement.",
           "A documentary with no images."
         ],
-        "options": "A cartoon can be a humorous drawing or an animated show or film."
+        "explanation_en": "A cartoon can be a humorous drawing or an animated show or film."
       },
       "review_status": "draft-needs-editorial-review"
     },
