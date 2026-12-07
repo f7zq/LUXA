@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Nineteenth controlled batch enriching the next 20 uncovered vocabulary sense IDs after buy in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "by",
+      "word": "by",
+      "level": "A1",
+      "source_definition": "Near or next to, through the action of someone or something, not later than a time, or moving past.",
+      "source_ar": "بواسطة؛ بجانب؛ بحلول",
+      "collocations": [
+        {
+          "en": "written by hand",
+          "ar": "مكتوب باليد"
+        },
+        {
+          "en": "by the door",
+          "ar": "بجوار الباب"
+        }
+      ],
+      "additional_example": {
+        "en": "The book was written by a young Egyptian author.",
+        "ar": "كُتب الكتاب بواسطة مؤلف مصري شاب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “The picture was painted by Sara,” what does “by” introduce?",
+        "answer": "The person who did the action.",
+        "options": [
+          "The person who did the action.",
+          "The place where the picture is kept.",
+          "The time the picture was sold.",
+          "The reason the picture was painted."
+        ],
+        "explanation_en": "“By” has several common uses: it can identify who did an action, mean next to, or set a deadline."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bye",
+      "word": "bye",
+      "level": "A1",
+      "source_definition": "A friendly, informal way to say goodbye.",
+      "source_ar": "مع السلامة؛ إلى اللقاء",
+      "collocations": [
+        {
+          "en": "say bye",
+          "ar": "يقول مع السلامة"
+        },
+        {
+          "en": "bye for now",
+          "ar": "إلى اللقاء الآن"
+        }
+      ],
+      "additional_example": {
+        "en": "I have to go now. Bye!",
+        "ar": "يجب أن أذهب الآن. مع السلامة!"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When do people usually say “bye”?",
+        "answer": "When they are leaving or ending a conversation.",
+        "options": [
+          "When they are leaving or ending a conversation.",
+          "When they first meet someone.",
+          "When they ask for directions.",
+          "When they introduce a new topic."
+        ],
+        "explanation_en": "“Bye” is an informal way to say goodbye; “goodbye” is more neutral."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cable",
+      "word": "cable",
+      "level": "B1",
+      "source_definition": "A thick wire or group of wires covered in plastic that carries electricity or signals, or TV service sent through wires.",
+      "source_ar": "كابل؛ سلك؛ خدمة تلفزيونية عبر الكابل",
+      "collocations": [
+        {
+          "en": "USB cable",
+          "ar": "كابل USB"
+        },
+        {
+          "en": "charging cable",
+          "ar": "كابل شحن"
+        }
+      ],
+      "additional_example": {
+        "en": "I need a longer cable to connect the monitor to my computer.",
+        "ar": "أحتاج إلى كابل أطول لتوصيل الشاشة بجهاز الكمبيوتر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a cable commonly used for?",
+        "answer": "Carrying electricity or electronic signals.",
+        "options": [
+          "Carrying electricity or electronic signals.",
+          "Holding liquid like a bottle.",
+          "Cutting paper into shapes.",
+          "Measuring the temperature of food."
+        ],
+        "explanation_en": "A “cable” is a covered wire or group of wires that carries power or signals."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cafe",
+      "word": "cafe",
+      "level": "A1",
+      "source_definition": "A small restaurant where people buy coffee, tea, and simple meals or snacks.",
+      "source_ar": "مقهى",
+      "collocations": [
+        {
+          "en": "small cafe",
+          "ar": "مقهى صغير"
+        },
+        {
+          "en": "cafe owner",
+          "ar": "صاحب مقهى"
+        }
+      ],
+      "additional_example": {
+        "en": "We met at a cafe near the train station.",
+        "ar": "التقينا في مقهى بالقرب من محطة القطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What can you usually order at a cafe?",
+        "answer": "Coffee, tea, and light food.",
+        "options": [
+          "Coffee, tea, and light food.",
+          "Car tires and engine parts.",
+          "Medicine that requires a prescription.",
+          "Furniture for an office."
+        ],
+        "explanation_en": "A “cafe” is a casual place where people buy drinks and often simple food."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cake",
+      "word": "cake",
+      "level": "A1",
+      "source_definition": "A sweet baked food made from flour, sugar, eggs, and butter.",
+      "source_ar": "كعكة؛ كيك",
+      "collocations": [
+        {
+          "en": "chocolate cake",
+          "ar": "كعكة الشوكولاتة"
+        },
+        {
+          "en": "birthday cake",
+          "ar": "كعكة عيد الميلاد"
+        }
+      ],
+      "additional_example": {
+        "en": "She made a chocolate cake for her son's birthday.",
+        "ar": "أعدت كعكة بالشوكولاتة لعيد ميلاد ابنها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which occasion often includes a birthday cake?",
+        "answer": "A birthday celebration.",
+        "options": [
+          "A birthday celebration.",
+          "A routine bus journey.",
+          "A visit to the dentist.",
+          "A computer repair."
+        ],
+        "explanation_en": "A “cake” is a sweet baked food, often served for celebrations."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "calculate",
+      "word": "calculate",
+      "level": "B2",
+      "source_definition": "To find a number or answer using mathematics, or to estimate something carefully.",
+      "source_ar": "يحسب؛ يجري حسابًا",
+      "collocations": [
+        {
+          "en": "calculate the cost",
+          "ar": "يحسب التكلفة"
+        },
+        {
+          "en": "calculate the total",
+          "ar": "يحسب المجموع"
+        }
+      ],
+      "additional_example": {
+        "en": "We need to calculate the total cost before we place the order.",
+        "ar": "نحتاج إلى حساب التكلفة الإجمالية قبل تقديم الطلب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you calculate the total, what are you doing?",
+        "answer": "Working out the final amount using numbers.",
+        "options": [
+          "Working out the final amount using numbers.",
+          "Guessing without looking at any information.",
+          "Changing the color of an object.",
+          "Writing a story about the future."
+        ],
+        "explanation_en": "“Calculate” means work out an answer or amount, usually using numbers or careful reasoning."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "call",
+      "word": "call",
+      "level": "A1",
+      "source_definition": "To telephone someone, to shout or ask someone to come, or to give someone a name; a phone conversation or shout.",
+      "source_ar": "يتصل؛ ينادي؛ يسمي؛ مكالمة",
+      "collocations": [
+        {
+          "en": "call a friend",
+          "ar": "يتصل بصديق"
+        },
+        {
+          "en": "phone call",
+          "ar": "مكالمة هاتفية"
+        }
+      ],
+      "additional_example": {
+        "en": "I'll call you when I arrive at the station.",
+        "ar": "سأتصل بك عندما أصل إلى المحطة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “I'll call you tonight,” what does “call” mean?",
+        "answer": "Telephone you.",
+        "options": [
+          "Telephone you.",
+          "Visit your house without warning.",
+          "Send you a printed letter.",
+          "Wait for you at the station."
+        ],
+        "explanation_en": "“Call” can mean telephone, shout to someone, give something a name, or a phone conversation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "calm",
+      "word": "calm",
+      "level": "B1",
+      "source_definition": "Quiet and not worried, excited, or angry; to make someone or yourself feel less upset; a peaceful, quiet state.",
+      "source_ar": "هادئ؛ يهدئ؛ هدوء",
+      "collocations": [
+        {
+          "en": "stay calm",
+          "ar": "يبقى هادئًا"
+        },
+        {
+          "en": "calm voice",
+          "ar": "صوت هادئ"
+        }
+      ],
+      "additional_example": {
+        "en": "Take a deep breath and try to stay calm.",
+        "ar": "خذ نفسًا عميقًا وحاول أن تبقى هادئًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone stays calm during a problem, how do they behave?",
+        "answer": "They remain peaceful and do not become upset.",
+        "options": [
+          "They remain peaceful and do not become upset.",
+          "They become louder and angrier.",
+          "They run away immediately.",
+          "They stop listening to everyone."
+        ],
+        "explanation_en": "“Calm” can describe a peaceful state or the act of making someone less worried or upset."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "camera",
+      "word": "camera",
+      "level": "A1",
+      "source_definition": "A device used for taking photographs or recording videos.",
+      "source_ar": "كاميرا",
+      "collocations": [
+        {
+          "en": "digital camera",
+          "ar": "كاميرا رقمية"
+        },
+        {
+          "en": "camera lens",
+          "ar": "عدسة كاميرا"
+        }
+      ],
+      "additional_example": {
+        "en": "She used her camera to take pictures of the mountains.",
+        "ar": "استخدمت كاميرتها لالتقاط صور للجبال."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a camera mainly used for?",
+        "answer": "Taking photographs or recording videos.",
+        "options": [
+          "Taking photographs or recording videos.",
+          "Printing money.",
+          "Measuring distance between cities.",
+          "Cooking food."
+        ],
+        "explanation_en": "A “camera” captures photographs or video."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "camp",
+      "word": "camp",
+      "level": "A2",
+      "source_definition": "A place where people live in tents or temporary cabins for a short time; to stay in a tent outdoors.",
+      "source_ar": "مخيم؛ يخيم",
+      "collocations": [
+        {
+          "en": "summer camp",
+          "ar": "مخيم صيفي"
+        },
+        {
+          "en": "camp outdoors",
+          "ar": "يخيم في الهواء الطلق"
+        }
+      ],
+      "additional_example": {
+        "en": "The children spent three nights at a camp near the lake.",
+        "ar": "قضى الأطفال ثلاث ليالٍ في مخيم بالقرب من البحيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where might people sleep at a campsite?",
+        "answer": "In tents or temporary shelters.",
+        "options": [
+          "In tents or temporary shelters.",
+          "In office elevators.",
+          "On a moving train every night.",
+          "Inside a shopping cart."
+        ],
+        "explanation_en": "A “camp” can be a temporary place to stay outdoors, and “to camp” means stay there."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "campaign",
+      "word": "campaign",
+      "level": "B1",
+      "source_definition": "A series of planned activities to reach a goal, such as in politics, business, or charity; to organize activities to support or oppose something.",
+      "source_ar": "حملة؛ ينظم حملة",
+      "collocations": [
+        {
+          "en": "advertising campaign",
+          "ar": "حملة إعلانية"
+        },
+        {
+          "en": "campaign for change",
+          "ar": "حملة من أجل التغيير"
+        }
+      ],
+      "additional_example": {
+        "en": "The school started a campaign to encourage students to read more.",
+        "ar": "بدأت المدرسة حملة لتشجيع الطلاب على القراءة أكثر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is the main purpose of a campaign?",
+        "answer": "To organize activities around a particular goal.",
+        "options": [
+          "To organize activities around a particular goal.",
+          "To describe one random event with no purpose.",
+          "To replace every school subject.",
+          "To keep all plans secret forever."
+        ],
+        "explanation_en": "A “campaign” is an organized set of actions designed to achieve a specific goal."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "camping",
+      "word": "camping",
+      "level": "A2",
+      "source_definition": "The activity of staying outdoors, usually in a tent or temporary shelter.",
+      "source_ar": "التخييم",
+      "collocations": [
+        {
+          "en": "go camping",
+          "ar": "يذهب للتخييم"
+        },
+        {
+          "en": "camping trip",
+          "ar": "رحلة تخييم"
+        }
+      ],
+      "additional_example": {
+        "en": "We're going camping in the mountains this weekend.",
+        "ar": "سنذهب للتخييم في الجبال في نهاية هذا الأسبوع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What activity does “camping” describe?",
+        "answer": "Staying outdoors, often in a tent.",
+        "options": [
+          "Staying outdoors, often in a tent.",
+          "Staying in a luxury hotel in a city.",
+          "Traveling by airplane for work.",
+          "Shopping in a large mall."
+        ],
+        "explanation_en": "“Camping” is the activity of spending time outdoors, often sleeping in a tent."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "campus",
+      "word": "campus",
+      "level": "A2",
+      "source_definition": "The land and buildings of a university, college, or large school.",
+      "source_ar": "الحرم الجامعي",
+      "collocations": [
+        {
+          "en": "college campus",
+          "ar": "حرم الكلية"
+        },
+        {
+          "en": "campus library",
+          "ar": "مكتبة الحرم الجامعي"
+        }
+      ],
+      "additional_example": {
+        "en": "The university campus has a library, a gym, and several classrooms.",
+        "ar": "يضم الحرم الجامعي مكتبة وصالة رياضية وعدة قاعات دراسية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What can you usually find on a university campus?",
+        "answer": "University buildings and facilities.",
+        "options": [
+          "University buildings and facilities.",
+          "Only private houses unrelated to the university.",
+          "A national airport terminal.",
+          "A factory production line."
+        ],
+        "explanation_en": "A “campus” is the area and buildings belonging to a college or university."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "can-be-able-to",
+      "word": "can",
+      "level": "A1",
+      "source_definition": "Used to show ability, possibility, or permission.",
+      "source_ar": "يستطيع؛ يمكنه",
+      "collocations": [
+        {
+          "en": "can swim",
+          "ar": "يستطيع السباحة"
+        },
+        {
+          "en": "can I...?",
+          "ar": "هل يمكنني...؟"
+        }
+      ],
+      "additional_example": {
+        "en": "I can speak a little English.",
+        "ar": "أستطيع التحدث باللغة الإنجليزية قليلًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “She can drive,” what does “can” express?",
+        "answer": "Ability.",
+        "options": [
+          "Ability.",
+          "A past habit that no longer exists.",
+          "A completed action yesterday.",
+          "A strong obligation."
+        ],
+        "explanation_en": "The modal verb “can” commonly expresses ability, possibility, or permission."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "can-container",
+      "word": "can",
+      "level": "A2",
+      "source_definition": "A closed metal container used to hold drinks or food.",
+      "source_ar": "علبة معدنية؛ صفيحة",
+      "collocations": [
+        {
+          "en": "a can of soda",
+          "ar": "علبة صودا"
+        },
+        {
+          "en": "tin can",
+          "ar": "علبة صفيح"
+        }
+      ],
+      "additional_example": {
+        "en": "He opened a can of beans for lunch.",
+        "ar": "فتح علبة فاصوليا لتناول الغداء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a food can usually made of?",
+        "answer": "Metal.",
+        "options": [
+          "Metal.",
+          "Paper fabric.",
+          "Soft wool.",
+          "Clear cloth."
+        ],
+        "explanation_en": "As a noun, “can” can mean a metal container for food or drinks."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cancel",
+      "word": "cancel",
+      "level": "B2",
+      "source_definition": "To decide that a planned event will not happen, or to stop an order or service.",
+      "source_ar": "يلغي؛ يبطل",
+      "collocations": [
+        {
+          "en": "cancel a meeting",
+          "ar": "يلغي اجتماعًا"
+        },
+        {
+          "en": "cancel an order",
+          "ar": "يلغي طلبًا"
+        }
+      ],
+      "additional_example": {
+        "en": "They had to cancel the match because of the heavy rain.",
+        "ar": "اضطروا إلى إلغاء المباراة بسبب الأمطار الغزيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If an event is canceled, what happens?",
+        "answer": "It will not take place as planned.",
+        "options": [
+          "It will not take place as planned.",
+          "It starts earlier than expected.",
+          "It becomes more expensive.",
+          "It moves to a larger building automatically."
+        ],
+        "explanation_en": "“Cancel” means decide that a planned event, order, or service will not go ahead."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cancer",
+      "word": "cancer",
+      "level": "B2",
+      "source_definition": "A serious disease in which abnormal cells grow uncontrollably in the body.",
+      "source_ar": "سرطان",
+      "collocations": [
+        {
+          "en": "cancer treatment",
+          "ar": "علاج السرطان"
+        },
+        {
+          "en": "cancer research",
+          "ar": "أبحاث السرطان"
+        }
+      ],
+      "additional_example": {
+        "en": "The hospital supports research into better cancer treatments.",
+        "ar": "يدعم المستشفى الأبحاث المتعلقة بعلاجات أفضل للسرطان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is cancer, in general terms?",
+        "answer": "A disease involving uncontrolled growth of abnormal cells.",
+        "options": [
+          "A disease involving uncontrolled growth of abnormal cells.",
+          "A normal stage of digestion.",
+          "A type of seasonal allergy only.",
+          "A minor injury caused by exercise."
+        ],
+        "explanation_en": "Cancer is a group of diseases in which abnormal cells grow and may spread; diagnosis and treatment require medical professionals."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "candidate",
+      "word": "candidate",
+      "level": "B1",
+      "source_definition": "A person who applies for a job, runs in an election, or takes an exam.",
+      "source_ar": "مرشح؛ متقدم",
+      "collocations": [
+        {
+          "en": "job candidate",
+          "ar": "مرشح لوظيفة"
+        },
+        {
+          "en": "presidential candidate",
+          "ar": "مرشح رئاسي"
+        }
+      ],
+      "additional_example": {
+        "en": "Each candidate must submit an application before Friday.",
+        "ar": "يجب على كل مرشح تقديم طلب قبل يوم الجمعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is a job candidate?",
+        "answer": "A person applying for a position.",
+        "options": [
+          "A person applying for a position.",
+          "A person who has already retired from every job.",
+          "A customer buying a product.",
+          "A manager interviewing nobody."
+        ],
+        "explanation_en": "A “candidate” is someone being considered for a job, election, or examination."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "candy",
+      "word": "candy",
+      "level": "A2",
+      "source_definition": "Sweet food made with sugar or chocolate, eaten as a treat or snack.",
+      "source_ar": "حلوى؛ سكاكر",
+      "collocations": [
+        {
+          "en": "hard candy",
+          "ar": "حلوى صلبة"
+        },
+        {
+          "en": "candy store",
+          "ar": "متجر حلوى"
+        }
+      ],
+      "additional_example": {
+        "en": "The children bought some candy after school.",
+        "ar": "اشترى الأطفال بعض الحلوى بعد المدرسة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which food is usually called candy in American English?",
+        "answer": "A sweet treat made mainly with sugar or chocolate.",
+        "options": [
+          "A sweet treat made mainly with sugar or chocolate.",
+          "A bowl of vegetable soup.",
+          "A slice of plain bread.",
+          "A glass of drinking water."
+        ],
+        "explanation_en": "In American English, “candy” is a general word for sweet treats."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cannot",
+      "word": "cannot",
+      "level": "A1",
+      "source_definition": "The negative form of the modal verb \"can,\" meaning unable to do something or not allowed.",
+      "source_ar": "لا يستطيع؛ لا يمكنه",
+      "collocations": [
+        {
+          "en": "cannot swim",
+          "ar": "لا يستطيع السباحة"
+        },
+        {
+          "en": "cannot attend",
+          "ar": "لا يستطيع الحضور"
+        }
+      ],
+      "additional_example": {
+        "en": "I cannot come to the meeting tomorrow.",
+        "ar": "لا أستطيع الحضور إلى الاجتماع غدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “cannot” mean in “He cannot drive”?",
+        "answer": "He is unable or not allowed to drive.",
+        "options": [
+          "He is unable or not allowed to drive.",
+          "He drives very carefully.",
+          "He drove yesterday.",
+          "He wants to buy a car."
+        ],
+        "explanation_en": "“Cannot” is the negative form of “can”; the contraction is “can't.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
