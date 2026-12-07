@@ -172,6 +172,11 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
   /* Every sheet on this screen holds the keyboard while it is open, and Escape closes it: the password, sign-out
      and delete confirmations are exactly where a stray Tab must not reach the page behind. */
   const trap = useFocusTrap(dialog !== null, () => setDialog(null));
+  /* The photo confirmation is its own sheet, keyed on the picture rather than on the dialog name. */
+  const photoTrap = useFocusTrap(picked !== null, () => {
+    if (picked) URL.revokeObjectURL(picked.url);
+    setPicked(null);
+  });
   const [langQuery, setLangQuery] = useState('');
   const [typed, setTyped] = useState('');
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
@@ -860,6 +865,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
 
       {picked ? (
         <div
+          ref={photoTrap}
           className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
           role="dialog"
           aria-modal="true"
