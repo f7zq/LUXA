@@ -84,7 +84,7 @@ function orderedChildren(pack) {
   const appendSingles = (group, field) => {
     const ids = pack[field] ?? [];
     if (!Array.isArray(ids)) throw new Error(`${pack.pack_id}.${field} must be an array`);
-    ids.forEach((id, groupIndex) => children.push({ id, group, groupIndex, atomic_group_id: null }));
+    ids.forEach((id, groupIndex) => children.push({ id, group, groupIndex, atomic_group_id: null, source_type: "canonical-reference" }));
   };
   appendSingles("foundation", "foundation_item_ids");
 
@@ -99,17 +99,33 @@ function orderedChildren(pack) {
     checkpoints.forEach((checkpoint, checkpointIndex) => {
       if (!Array.isArray(checkpoint)) throw new Error(`${pack.pack_id}.vocabulary_checkpoints[${checkpointIndex}] must be an array`);
       checkpoint.forEach((id, groupIndex) => children.push({
-        id, group: "vocabulary", groupIndex,
+        id, group: "vocabulary", groupIndex, source_type: "canonical-reference",
         atomic_group_id: `${pack.pack_id}:VOCAB-CHECKPOINT-${String(checkpointIndex + 1).padStart(2, "0")}`,
       }));
     });
   } else {
-    vocabulary.forEach((id, groupIndex) => children.push({ id, group: "vocabulary", groupIndex, atomic_group_id: null }));
+    vocabulary.forEach((id, groupIndex) => children.push({ id, group: "vocabulary", groupIndex, atomic_group_id: null, source_type: "canonical-reference" }));
   }
 
   appendSingles("grammar", "grammar_item_ids");
   appendSingles("story", "story_item_ids");
-  return { children, checkpointsMatch: vocabulary.length === 0 || checkpointsMatch };
+  const projectFindings = [];
+  if (pack.b2_project) {
+    const project = pack.b2_project;
+    for (const field of ["id", "title", "output", "skill"]) {
+      if (typeof project[field] !== "string" || !project[field].trim()) {
+        projectFindings.push({ code: "B2_PROJECT_REQUIRED_FIELD_MISSING", field });
+      }
+    }
+    if (project.id) children.push({
+      id: project.id,
+      group: "project",
+      groupIndex: 0,
+      atomic_group_id: null,
+      source_type: "inline-project",
+    });
+  }
+  return { children, checkpointsMatch: vocabulary.length === 0 || checkpointsMatch, projectFindings };
 }
 
 function segmentChildren(packId, children, maxChildren) {
@@ -171,13 +187,14 @@ export function buildPackManifest(pack, knownIds, { maxChildren = 20, sourceComm
   if (!Number.isInteger(pack?.day) || pack.day < 1 || pack.day > 90) findings.push({ code: "PACK_DAY_OUT_OF_RANGE" });
   if (!sourceCommit) findings.push({ code: "SOURCE_SNAPSHOT_UNPINNED" });
 
-  const { children, checkpointsMatch } = orderedChildren(pack);
+  const { children, checkpointsMatch, projectFindings } = orderedChildren(pack);
   const ids = children.map((child) => child.id);
+  findings.push(...projectFindings);
   if (!checkpointsMatch) findings.push({ code: "VOCABULARY_CHECKPOINT_MISMATCH" });
   if (ids.some((id) => typeof id !== "string" || !id.trim())) findings.push({ code: "CHILD_ID_EMPTY" });
   if (new Set(ids).size !== ids.length) findings.push({ code: "CHILD_ID_DUPLICATE" });
 
-  const missing = [...new Set(ids.filter((id) => !knownIds.has(id)))];
+  const missing = [...new Set(children.filter((child) => child.source_type === "canonical-reference" && !knownIds.has(child.id)).map((child) => child.id))];
   if (missing.length) findings.push({ code: "CHILD_REFERENCE_MISSING", ids: missing });
 
   const declared = pack.expected_child_count ?? pack.direct_activity_count;
