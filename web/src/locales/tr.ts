@@ -29,6 +29,9 @@ export const tr = {
           },
           {
             "label": "Mesajlar"
+          },
+          {
+            "label": "Mesajlar"
           }
         ],
         "title": "Bağlanın ve keşfedin"
@@ -3052,6 +3055,9 @@ export const tr = {
           },
           {
             "label": "Aramak"
+          },
+          {
+            "label": "Aramak"
           }
         ],
         "label": "Topluluk ve oyunlar"
@@ -3109,5 +3115,93 @@ export const tr = {
     "linkLabel": "Bağlantıyı davet et",
     "gameHeading": "Bir oyun daveti gönderin. Bağlantı, oyunlar sayfasını açar ve hesabı olan herkes daveti beklerken bulur.",
     "voiceHeading": "Sesli oda daveti gönderin. Bağlantı tartışma odasını açar."
+  },
+  "rooms": {
+    "speakers": "Hoparlörler",
+    "scheduled": "planlanmış",
+    "join": "Katılmak",
+    "list": [
+      {
+        "topic": "Her gün için araçları kaydetme ve gözden geçirme",
+        "name": "Bu hafta: yeni bir kelimeyi kalıcı hale getirmek",
+        "speakers": [
+          "salma",
+          "Yusuf",
+          "Meryem"
+        ],
+        "listeners": [
+          "Nurhan",
+          "karim",
+          "Muhammed",
+          "Nur",
+          "Ahmet"
+        ],
+        "when": "Perşembe 20:00"
+      },
+      {
+        "name": "Yeni başlayanlar odası",
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "topic": "İlk 300 kelimeniz: nereden başlamalı"
+      },
+      {
+        "speakers": [
+          "Nur"
+        ],
+        "listeners": [
+          "salma",
+          "Yusuf"
+        ],
+        "name": "İngilizce telaffuzu: kısa atölye",
+        "topic": "Birbirine karışan sesler",
+        "when": "Cumartesi 19:00"
+      }
+    ],
+    "createNote": "Bu versiyonda kendi cihazınızda yeni bir oda açılır ve sunucu bağlanana kadar başka kimseye görünmez.",
+    "sub": "Sesli odalar: birkaç kişi konuşur, geri kalan herkes dinler ve sohbete katılır.",
+    "title": "Ses odaları",
+    "open": "Odayı aç",
+    "empty": "Şu anda açık oda yok.",
+    "listeners": "Dinleyiciler",
+    "live": "Şimdi yaşa",
+    "create": "Bir oda oluştur"
+  },
+  "room": {
+    "back": "Tüm odalar",
+    "listenersTitle": "Dinleyiciler",
+    "speakersTitle": "Hoparlörler",
+    "chatTitle": "Sohbet",
+    "leave": "Ayrılmak",
+    "send": "Göndermek",
+    "camera": "Kamera",
+    "mic": "Mikrofon",
+    "you": "Sen",
+    "cameraOff": "Kamera kapalı",
+    "cameraOn": "Kamera açık",
+    "chat": [
+      {
+        "from": "Meryem",
+        "text": "Hoş geldiniz, bir dakika içinde başlıyoruz."
+      },
+      {
+        "from": "Yusuf",
+        "text": "Bugün incelemem gereken 18 kelime var."
+      },
+      {
+        "from": "salma",
+        "text": "Benim için işe yarayan şey: yatmadan önce on dakikalık inceleme."
+      }
+    ],
+    "missing": "O oda mevcut değil.",
+    "micOff": "Mikrofon kapalı",
+    "micOn": "Mikrofon açık",
+    "sendPlaceholder": "Bir mesaj yaz",
+    "chatEmpty": "Henüz mesaj yok. Başlayın."
   }
 };

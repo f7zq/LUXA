@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
@@ -122,6 +123,12 @@ export function CommunityHub() {
               <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2">{d.day}</span>
               <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2">{d.time}</span>
             </div>
+            <Link
+              to="/rooms"
+              className="flex h-8 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[10.5px] font-semibold text-goldBright"
+            >
+              {t.rooms.open}
+            </Link>
           </section>
           <section className="card flex flex-col gap-2 p-3.5">
             <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.memberTitle}</h2>

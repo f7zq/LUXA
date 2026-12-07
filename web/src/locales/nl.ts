@@ -29,6 +29,9 @@ export const nl = {
           },
           {
             "label": "Berichten"
+          },
+          {
+            "label": "Berichten"
           }
         ],
         "title": "Verbind en ontdek"
@@ -3052,6 +3055,9 @@ export const nl = {
           },
           {
             "label": "Zoekopdracht"
+          },
+          {
+            "label": "Zoekopdracht"
           }
         ],
         "label": "Gemeenschap en games"
@@ -3109,5 +3115,93 @@ export const nl = {
     "friends": "Je vrienden",
     "linkLabel": "Uitnodigingslink",
     "voiceHeading": "Stuur een uitnodiging voor een stemkamer. De link opent de discussieruimte."
+  },
+  "rooms": {
+    "scheduled": "Gepland",
+    "join": "Meedoen",
+    "speakers": "Luidsprekers",
+    "listeners": "Luisteraars",
+    "open": "Open de kamer",
+    "create": "Maak een kamer",
+    "live": "Leef nu",
+    "empty": "Er zijn momenteel geen kamers geopend.",
+    "title": "Stemkamers",
+    "list": [
+      {
+        "when": "Donderdag 20.00 uur",
+        "speakers": [
+          "salma",
+          "jijzelf",
+          "Mariam"
+        ],
+        "listeners": [
+          "nourhan",
+          "Karim",
+          "Mohammed",
+          "Nour",
+          "ahmed"
+        ],
+        "topic": "Tools voor elke dag opslaan en bekijken",
+        "name": "Deze week: een nieuwe woordstok maken"
+      },
+      {
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "topic": "Je eerste 300 woorden: waar te beginnen",
+        "name": "Beginners kamer"
+      },
+      {
+        "speakers": [
+          "Nour"
+        ],
+        "listeners": [
+          "salma",
+          "jijzelf"
+        ],
+        "topic": "De geluiden die door elkaar lopen",
+        "name": "Engelse uitspraak: korte workshop",
+        "when": "Zaterdag 19.00 uur"
+      }
+    ],
+    "sub": "Voice rooms: een paar mensen praten, alle anderen luisteren en nemen deel aan de chat.",
+    "createNote": "In deze versie wordt een nieuwe kamer geopend op uw eigen apparaat en verschijnt deze voor niemand anders totdat de server is verbonden."
+  },
+  "room": {
+    "back": "Alle kamers",
+    "speakersTitle": "Luidsprekers",
+    "listenersTitle": "Luisteraars",
+    "chatTitle": "Chatten",
+    "send": "Versturen",
+    "mic": "Microfoon",
+    "camera": "Camera",
+    "leave": "Vertrekken",
+    "you": "Jij",
+    "cameraOn": "Camera aan",
+    "cameraOff": "Camera uit",
+    "chat": [
+      {
+        "from": "Mariam",
+        "text": "Welkom binnen, we beginnen zo."
+      },
+      {
+        "from": "jijzelf",
+        "text": "Ik heb vandaag 18 woorden die moeten worden beoordeeld."
+      },
+      {
+        "from": "salma",
+        "text": "Wat voor mij werkte: tien minuten terugkijken voordat ik naar bed ging."
+      }
+    ],
+    "micOn": "Microfoon aan",
+    "micOff": "Microfoon uit",
+    "chatEmpty": "Nog geen berichten. Begin ermee.",
+    "sendPlaceholder": "Schrijf een bericht",
+    "missing": "Die kamer bestaat niet."
   }
 };

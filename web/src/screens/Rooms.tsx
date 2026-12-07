@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Shell, PageHead } from '../ui/Shell';
+import { useI18n } from '../i18n';
+
+/* The voice rooms list. The speaker and listener counts are the length of the member lists the build already
+   carries, so nothing here is a number someone made up. */
+export function Rooms() {
+  const { t } = useI18n();
+  const r = t.rooms;
+  const [note, setNote] = useState(false);
+
+  return (
+    <Shell path="/rooms">
+      <div className="flex flex-col gap-3">
+        <PageHead
+          title={r.title}
+          aside={
+            <button
+              type="button"
+              onClick={() => setNote((v) => !v)}
+              className="h-9 rounded-full border border-gold/45 bg-gold/[0.08] px-4 text-[11px] font-semibold text-goldBright"
+            >
+              {r.create}
+            </button>
+          }
+        />
+        <p className="m-0 text-meta leading-[1.9] text-ink3">{r.sub}</p>
+        {note ? (
+          <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[10.5px] leading-[1.8] text-ink3">
+            {r.createNote}
+          </p>
+        ) : null}
+
+        {(r.list as readonly unknown[]).length === 0 ? (
+          <p className="m-0 text-meta text-ink3">{r.empty}</p>
+        ) : (
+          <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:grid lg:grid-cols-2">
+            {r.list.map((room) => (
+              <li key={room.id} className="card flex flex-col gap-2 p-3.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <b className="block text-[12.5px] font-bold text-ink">{room.name}</b>
+                    <span className="block text-[10.5px] leading-[1.7] text-ink3">{room.topic}</span>
+                  </div>
+                  <span
+                    className={
+                      'flex-none rounded-full border px-2 py-0.5 text-[9px] font-semibold ' +
+                      (room.state === 'live'
+                        ? 'border-gold/45 bg-gold/[0.08] text-goldBright'
+                        : 'border-line text-ink3')
+                    }
+                  >
+                    {room.state === 'live' ? r.live : r.scheduled}
+                  </span>
+                </div>
+
+                {room.when ? <span className="text-[10px] text-ink3">{room.when}</span> : null}
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink3">
+                  <span>
+                    {r.speakers} <b className="text-ink2">{room.speakers.length}</b>
+                  </span>
+                  <span>
+                    {r.listeners} <b className="text-ink2">{room.listeners.length}</b>
+                  </span>
+                </div>
+
+                <Link
+                  to={`/rooms/${room.id}`}
+                  className="mt-0.5 flex h-9 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[11px] font-semibold text-goldBright"
+                >
+                  {r.join}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Shell>
+  );
+}

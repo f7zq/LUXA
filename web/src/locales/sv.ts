@@ -29,6 +29,9 @@ export const sv = {
           },
           {
             "label": "Meddelanden"
+          },
+          {
+            "label": "Meddelanden"
           }
         ],
         "title": "Anslut och utforska"
@@ -3052,6 +3055,9 @@ export const sv = {
           },
           {
             "label": "Söka"
+          },
+          {
+            "label": "Söka"
           }
         ],
         "label": "Gemenskap och spel"
@@ -3109,5 +3115,93 @@ export const sv = {
     "friends": "Dina vänner",
     "linkLabel": "Inbjudningslänk",
     "gameHeading": "Skicka en spelinbjudan. Länken öppnar spelsidan och alla som har ett konto ser att inbjudan väntar."
+  },
+  "rooms": {
+    "join": "Ansluta sig till",
+    "live": "Lev nu",
+    "scheduled": "Schemalagt",
+    "sub": "Röstrum: några personer pratar, alla andra lyssnar och går med i chatten.",
+    "createNote": "I den här versionen öppnas ett nytt rum på din egen enhet och visas inte för någon annan förrän servern är ansluten.",
+    "list": [
+      {
+        "speakers": [
+          "salma",
+          "yousef",
+          "mariam"
+        ],
+        "listeners": [
+          "nourhan",
+          "karim",
+          "mohamed",
+          "nour",
+          "Ahmed"
+        ],
+        "when": "Torsdag 20.00",
+        "topic": "Spara och granska verktyg för varje dag",
+        "name": "Den här veckan: att göra ett nytt ord fast"
+      },
+      {
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "name": "Nybörjarrum",
+        "topic": "Dina första 300 ord: var ska du börja"
+      },
+      {
+        "when": "Lördag 19.00",
+        "speakers": [
+          "nour"
+        ],
+        "listeners": [
+          "salma",
+          "yousef"
+        ],
+        "name": "Engelskt uttal: kort workshop",
+        "topic": "Ljuden som blandas ihop"
+      }
+    ],
+    "empty": "Inga rum är öppna just nu.",
+    "open": "Öppna rummet",
+    "title": "Röst rum",
+    "listeners": "Lyssnare",
+    "speakers": "Högtalare",
+    "create": "Skapa ett rum"
+  },
+  "room": {
+    "speakersTitle": "Högtalare",
+    "listenersTitle": "Lyssnare",
+    "send": "Skicka",
+    "camera": "Kamera",
+    "leave": "Lämna",
+    "you": "Du",
+    "chatTitle": "Chatta",
+    "mic": "Mic",
+    "sendPlaceholder": "Skriv ett meddelande",
+    "chatEmpty": "Inga meddelanden än. Börja med det.",
+    "micOff": "Mikrofon av",
+    "back": "Alla rum",
+    "micOn": "Mic på",
+    "chat": [
+      {
+        "from": "mariam",
+        "text": "Välkommen in, vi börjar om en minut."
+      },
+      {
+        "from": "yousef",
+        "text": "Jag har 18 ord som ska granskas idag."
+      },
+      {
+        "from": "salma",
+        "text": "Det som fungerade för mig: tio minuters genomgång före sänggåendet."
+      }
+    ],
+    "cameraOff": "Kameran avstängd",
+    "cameraOn": "Kamera på",
+    "missing": "Det rummet finns inte."
   }
 };

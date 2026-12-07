@@ -29,6 +29,9 @@ export const pl = {
           },
           {
             "label": "Wiadomości"
+          },
+          {
+            "label": "Wiadomości"
           }
         ],
         "title": "Połącz się i odkrywaj"
@@ -3052,6 +3055,9 @@ export const pl = {
           },
           {
             "label": "Szukaj"
+          },
+          {
+            "label": "Szukaj"
           }
         ],
         "label": "Społeczność i gry"
@@ -3109,5 +3115,93 @@ export const pl = {
     "friends": "Twoi przyjaciele",
     "voiceHeading": "Wyślij zaproszenie do pokoju głosowego. Link otwiera pokój dyskusyjny.",
     "gameHeading": "Wyślij zaproszenie do gry. Link otwiera stronę gier, a każdy posiadacz konta widzi zaproszenie oczekujące."
+  },
+  "rooms": {
+    "join": "Dołączyć",
+    "scheduled": "Zaplanowany",
+    "speakers": "Głośniki",
+    "list": [
+      {
+        "speakers": [
+          "salma",
+          "ty",
+          "Mariam"
+        ],
+        "listeners": [
+          "Nourhan",
+          "karim",
+          "mahomet",
+          "nie",
+          "Ahmed"
+        ],
+        "name": "W tym tygodniu: tworzenie nowego słowa",
+        "topic": "Zapisywanie i przeglądanie narzędzi na każdy dzień",
+        "when": "Czwartek 20:00"
+      },
+      {
+        "name": "Pokój dla początkujących",
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "topic": "Twoje pierwsze 300 słów: od czego zacząć"
+      },
+      {
+        "speakers": [
+          "nie"
+        ],
+        "listeners": [
+          "salma",
+          "ty"
+        ],
+        "topic": "Dźwięki, które się mieszają",
+        "name": "Wymowa angielska: krótki warsztat",
+        "when": "Sobota 19:00"
+      }
+    ],
+    "live": "Żyj teraz",
+    "create": "Utwórz pokój",
+    "title": "Pokoje głosowe",
+    "open": "Otwórz pokój",
+    "listeners": "Słuchacze",
+    "empty": "Żadne pokoje nie są obecnie otwarte.",
+    "createNote": "W tej wersji nowy pokój otwiera się na Twoim urządzeniu i nie pojawia się nikomu innemu, dopóki serwer nie zostanie podłączony.",
+    "sub": "Pokoje głosowe: kilka osób rozmawia, wszyscy inni słuchają i przyłączają się do czatu."
+  },
+  "room": {
+    "speakersTitle": "Głośniki",
+    "listenersTitle": "Słuchacze",
+    "chatTitle": "Pogawędzić",
+    "sendPlaceholder": "Napisz wiadomość",
+    "send": "Wysłać",
+    "mic": "Mikrofon",
+    "leave": "Wyjechać",
+    "camera": "Kamera",
+    "you": "Ty",
+    "cameraOn": "Kamera włączona",
+    "cameraOff": "Kamera wyłączona",
+    "chat": [
+      {
+        "from": "Mariam",
+        "text": "Witamy, zaczynamy za chwilę."
+      },
+      {
+        "from": "ty",
+        "text": "Mam dzisiaj do recenzji 18 słów."
+      },
+      {
+        "from": "salma",
+        "text": "Co zadziałało w moim przypadku: dziesięć minut recenzji przed snem."
+      }
+    ],
+    "missing": "Ten pokój nie istnieje.",
+    "micOff": "Mikrofon wyłączony",
+    "chatEmpty": "Nie ma jeszcze żadnych wiadomości. Zacznij to.",
+    "back": "Wszystkie pokoje",
+    "micOn": "Mikrofon włączony"
   }
 };

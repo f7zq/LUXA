@@ -4,6 +4,8 @@ import { MOCKUPS } from './mockups';
 import { Home } from './screens/Home';
 import { Privacy, Support, Terms } from './screens/Legal';
 import { Sitemap } from './screens/Sitemap';
+import { Rooms } from './screens/Rooms';
+import { Room } from './screens/Room';
 import { Signup } from './screens/Signup';
 import { Signin } from './screens/Signin';
 import { Verify } from './screens/Verify';
@@ -91,6 +93,7 @@ const BUILT: Record<string, ComponentType> = {
   '/subscription': Subscription,
   '/subscription/done': SubscriptionDone,
   '/sitemap': Sitemap,
+  '/rooms': Rooms,
   '/orders': Orders,
   '/welcome': Welcome,
   '/search': Search,
@@ -139,6 +142,7 @@ export function App() {
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/support" element={<Support />} />
+      <Route path="/rooms/:id" element={<Room />} />
       <Route path="/u/:handle" element={<MemberProfile />} />
       {routes.map((r) => {
         const Screen = BUILT[r];

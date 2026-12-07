@@ -35,6 +35,9 @@ export const fr = {
           },
           {
             "label": "Messages"
+          },
+          {
+            "label": "Messages"
           }
         ],
         "title": "Connectez-vous et explorez"
@@ -3052,6 +3055,9 @@ export const fr = {
           },
           {
             "label": "Recherche"
+          },
+          {
+            "label": "Recherche"
           }
         ],
         "label": "Communauté et jeux"
@@ -3109,5 +3115,93 @@ export const fr = {
     "linkLabel": "Lien d'invitation",
     "gameHeading": "Envoyez une invitation à un jeu. Le lien ouvre la page des jeux et toute personne possédant un compte trouve l'invitation en attente.",
     "friends": "Vos amis"
+  },
+  "rooms": {
+    "live": "Vivez maintenant",
+    "speakers": "Haut-parleurs",
+    "scheduled": "Programmé",
+    "join": "Rejoindre",
+    "list": [
+      {
+        "speakers": [
+          "Salma",
+          "Yousef",
+          "mariam"
+        ],
+        "listeners": [
+          "nourhan",
+          "Karim",
+          "Mohamed",
+          "nour",
+          "ahmed"
+        ],
+        "topic": "Outils de sauvegarde et de révision pour tous les jours",
+        "name": "Cette semaine : faire adhérer un nouveau mot",
+        "when": "jeudi 20h00"
+      },
+      {
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "topic": "Vos 300 premiers mots : par où commencer",
+        "name": "Salle pour débutants"
+      },
+      {
+        "speakers": [
+          "nour"
+        ],
+        "listeners": [
+          "Salma",
+          "Yousef"
+        ],
+        "topic": "Les sons qui se mélangent",
+        "name": "Prononciation anglaise : atelier court",
+        "when": "samedi 19h00"
+      }
+    ],
+    "createNote": "Dans cette version, une nouvelle salle s'ouvre sur votre propre appareil et n'apparaît à personne d'autre tant que le serveur n'est pas connecté.",
+    "sub": "Salles vocales : quelques personnes parlent, tout le monde écoute et rejoint le chat.",
+    "listeners": "Auditeurs",
+    "empty": "Aucune salle n'est ouverte pour le moment.",
+    "create": "Créer une pièce",
+    "open": "Ouvrir la pièce",
+    "title": "Salles de voix"
+  },
+  "room": {
+    "back": "Toutes les chambres",
+    "speakersTitle": "Haut-parleurs",
+    "listenersTitle": "Auditeurs",
+    "chatTitle": "Chat",
+    "sendPlaceholder": "Écrire un message",
+    "camera": "Caméra",
+    "send": "Envoyer",
+    "mic": "Micro",
+    "leave": "Partir",
+    "chatEmpty": "Aucun message pour l'instant. Commencez-le.",
+    "you": "Toi",
+    "chat": [
+      {
+        "from": "mariam",
+        "text": "Bienvenue, nous commençons dans une minute."
+      },
+      {
+        "from": "Yousef",
+        "text": "J'ai 18 mots à réviser aujourd'hui."
+      },
+      {
+        "from": "Salma",
+        "text": "Ce qui a fonctionné pour moi : dix minutes de révision avant de me coucher."
+      }
+    ],
+    "micOn": "Micro activé",
+    "micOff": "Micro éteint",
+    "cameraOn": "Caméra allumée",
+    "cameraOff": "Caméra éteinte",
+    "missing": "Cette pièce n'existe pas."
   }
 };

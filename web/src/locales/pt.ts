@@ -29,6 +29,9 @@ export const pt = {
           },
           {
             "label": "Mensagens"
+          },
+          {
+            "label": "Mensagens"
           }
         ],
         "title": "Conecte-se e explore"
@@ -3053,6 +3056,9 @@ export const pt = {
           },
           {
             "label": "Procurar"
+          },
+          {
+            "label": "Procurar"
           }
         ],
         "label": "Comunidade e jogos"
@@ -3109,5 +3115,93 @@ export const pt = {
     "linkLabel": "Link de convite",
     "voiceHeading": "Envie um convite para a sala de voz. O link abre a sala de discussão.",
     "gameHeading": "Envie um convite para o jogo. O link abre a página do jogo e qualquer pessoa com conta encontra o convite aguardando."
+  },
+  "rooms": {
+    "speakers": "Alto-falantes",
+    "join": "Juntar",
+    "scheduled": "Agendado",
+    "createNote": "Nesta versão uma nova sala é aberta no seu próprio dispositivo e não aparece para mais ninguém até que o servidor esteja conectado.",
+    "sub": "Salas de voz: algumas pessoas falam, todos os outros ouvem e entram no chat.",
+    "list": [
+      {
+        "speakers": [
+          "salma",
+          "Youssef",
+          "Maria"
+        ],
+        "listeners": [
+          "Nourhan",
+          "Karim",
+          "Mohamed",
+          "agora",
+          "Ahmed"
+        ],
+        "when": "Quinta-feira, 20h",
+        "name": "Esta semana: fazendo uma nova palavra aderir",
+        "topic": "Salvando e revisando ferramentas para todos os dias"
+      },
+      {
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "name": "Sala para iniciantes",
+        "topic": "Suas primeiras 300 palavras: por onde começar"
+      },
+      {
+        "speakers": [
+          "agora"
+        ],
+        "listeners": [
+          "salma",
+          "Youssef"
+        ],
+        "when": "Sábado 19:00",
+        "name": "Pronúncia em inglês: breve workshop",
+        "topic": "Os sons que se misturam"
+      }
+    ],
+    "live": "Viva agora",
+    "create": "Crie uma sala",
+    "listeners": "Ouvintes",
+    "empty": "Nenhuma sala aberta no momento.",
+    "title": "Salas de voz",
+    "open": "Abra a sala"
+  },
+  "room": {
+    "back": "Todos os quartos",
+    "speakersTitle": "Alto-falantes",
+    "chatTitle": "Bater papo",
+    "listenersTitle": "Ouvintes",
+    "mic": "Microfone",
+    "send": "Enviar",
+    "sendPlaceholder": "Escreva uma mensagem",
+    "leave": "Deixar",
+    "camera": "Câmera",
+    "you": "Você",
+    "cameraOn": "Câmera ligada",
+    "cameraOff": "Câmera desligada",
+    "chat": [
+      {
+        "from": "Maria",
+        "text": "Bem-vindo, começaremos em um minuto."
+      },
+      {
+        "from": "Youssef",
+        "text": "Tenho 18 palavras para revisão hoje."
+      },
+      {
+        "from": "salma",
+        "text": "O que funcionou para mim: dez minutos de revisão antes de dormir."
+      }
+    ],
+    "micOn": "Microfone ligado",
+    "micOff": "Microfone desligado",
+    "chatEmpty": "Nenhuma mensagem ainda. Comece.",
+    "missing": "Essa sala não existe."
   }
 };

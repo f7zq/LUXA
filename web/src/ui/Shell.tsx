@@ -24,6 +24,7 @@ const ICONS: Record<string, IconName> = {
   '/communities': 'users',
   '/games': 'gamepad',
   '/messages': 'message',
+  '/rooms': 'users',
   '/profile': 'user',
   '/settings': 'settings',
   '/profile/settings': 'settings',

@@ -35,6 +35,9 @@ export const de = {
           },
           {
             "label": "Nachrichten"
+          },
+          {
+            "label": "Nachrichten"
           }
         ],
         "title": "Verbinden und erkunden"
@@ -3052,6 +3055,9 @@ export const de = {
           },
           {
             "label": "Suchen"
+          },
+          {
+            "label": "Suchen"
           }
         ],
         "label": "Gemeinschaft und Spiele"
@@ -3109,5 +3115,93 @@ export const de = {
     "gameHeading": "Senden Sie eine Spieleinladung. Der Link öffnet die Spieleseite und jeder mit einem Konto wartet auf die Einladung.",
     "friends": "Deine Freunde",
     "linkLabel": "Einladungslink"
+  },
+  "rooms": {
+    "join": "Verbinden",
+    "listeners": "Zuhörer",
+    "scheduled": "Geplant",
+    "sub": "Sprachräume: Ein paar Leute reden, alle anderen hören zu und nehmen am Chat teil.",
+    "createNote": "In dieser Version öffnet sich auf Ihrem eigenen Gerät ein neuer Raum, der für niemanden sichtbar ist, bis der Server verbunden ist.",
+    "list": [
+      {
+        "speakers": [
+          "Salma",
+          "yousef",
+          "Mariam"
+        ],
+        "listeners": [
+          "Nurhan",
+          "karim",
+          "mohamed",
+          "nein",
+          "Ahmed"
+        ],
+        "when": "Donnerstag 20:00 Uhr",
+        "name": "Diese Woche: Einen neuen Wortstab basteln",
+        "topic": "Speichern und Überprüfen von Tools für jeden Tag"
+      },
+      {
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "topic": "Ihre ersten 300 Wörter: Wo soll ich anfangen?",
+        "name": "Anfängerraum"
+      },
+      {
+        "listeners": [
+          "Salma",
+          "yousef"
+        ],
+        "speakers": [
+          "nein"
+        ],
+        "name": "Englische Aussprache: kurzer Workshop",
+        "topic": "Die Geräusche, die durcheinander geraten",
+        "when": "Samstag 19:00 Uhr"
+      }
+    ],
+    "empty": "Im Moment sind keine Zimmer geöffnet.",
+    "open": "Öffne den Raum",
+    "create": "Erstelle einen Raum",
+    "live": "Lebe jetzt",
+    "title": "Sprachräume",
+    "speakers": "Lautsprecher"
+  },
+  "room": {
+    "speakersTitle": "Lautsprecher",
+    "back": "Alle Zimmer",
+    "listenersTitle": "Zuhörer",
+    "chatTitle": "Chatten",
+    "sendPlaceholder": "Nachricht schreiben",
+    "mic": "Mikrofon",
+    "send": "Schicken",
+    "camera": "Kamera",
+    "leave": "Verlassen",
+    "you": "Du",
+    "missing": "Dieser Raum existiert nicht.",
+    "chat": [
+      {
+        "from": "Mariam",
+        "text": "Willkommen, wir fangen gleich an."
+      },
+      {
+        "from": "yousef",
+        "text": "Ich habe heute 18 Wörter zur Überprüfung an."
+      },
+      {
+        "from": "Salma",
+        "text": "Was bei mir funktioniert hat: zehn Minuten Rückblick vor dem Schlafengehen."
+      }
+    ],
+    "micOn": "Mikrofon an",
+    "chatEmpty": "Noch keine Nachrichten. Fangen Sie damit an.",
+    "cameraOff": "Kamera aus",
+    "cameraOn": "Kamera an",
+    "micOff": "Mikrofon aus"
   }
 };

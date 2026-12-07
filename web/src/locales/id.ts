@@ -29,6 +29,9 @@ export const id = {
           },
           {
             "label": "Pesan"
+          },
+          {
+            "label": "Pesan"
           }
         ],
         "title": "Hubungkan dan jelajahi"
@@ -3052,6 +3055,9 @@ export const id = {
           },
           {
             "label": "Mencari"
+          },
+          {
+            "label": "Mencari"
           }
         ],
         "label": "Komunitas dan permainan"
@@ -3109,5 +3115,93 @@ export const id = {
     "linkLabel": "Tautan undangan",
     "friends": "Temanmu",
     "gameHeading": "Kirim undangan permainan. Tautan tersebut membuka halaman permainan, dan siapa pun yang memiliki akun akan menemukan undangannya menunggu."
+  },
+  "rooms": {
+    "scheduled": "Dijadwalkan",
+    "join": "Bergabung",
+    "speakers": "Pembicara",
+    "create": "Buat sebuah ruangan",
+    "live": "Hiduplah sekarang",
+    "open": "Buka ruangan",
+    "listeners": "Pendengar",
+    "empty": "Tidak ada ruangan yang buka saat ini.",
+    "title": "Ruang suara",
+    "list": [
+      {
+        "speakers": [
+          "salma",
+          "kamusef",
+          "mariam"
+        ],
+        "listeners": [
+          "nourhan",
+          "karim",
+          "Muhammad",
+          "kami",
+          "ahmed"
+        ],
+        "topic": "Menyimpan dan meninjau alat untuk setiap hari",
+        "name": "Minggu ini: membuat kata baru melekat",
+        "when": "Kamis 20:00"
+      },
+      {
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "topic": "300 kata pertama Anda: mulai dari mana",
+        "name": "Kamar pemula"
+      },
+      {
+        "speakers": [
+          "kami"
+        ],
+        "listeners": [
+          "salma",
+          "kamusef"
+        ],
+        "topic": "Suara-suara yang tercampur aduk",
+        "name": "Pengucapan bahasa Inggris: lokakarya singkat",
+        "when": "Sabtu pukul 19.00"
+      }
+    ],
+    "sub": "Ruang suara: beberapa orang berbicara, semua orang mendengarkan dan bergabung dalam obrolan.",
+    "createNote": "Dalam versi ini ruangan baru terbuka di perangkat Anda sendiri dan tidak terlihat oleh orang lain hingga server terhubung."
+  },
+  "room": {
+    "back": "Semua kamar",
+    "speakersTitle": "Pembicara",
+    "listenersTitle": "Pendengar",
+    "chatTitle": "Mengobrol",
+    "send": "Mengirim",
+    "mic": "Mikrofon",
+    "camera": "Kamera",
+    "leave": "Meninggalkan",
+    "you": "Anda",
+    "cameraOn": "Kamera menyala",
+    "cameraOff": "Kamera mati",
+    "chat": [
+      {
+        "from": "mariam",
+        "text": "Selamat datang, kita mulai sebentar lagi."
+      },
+      {
+        "from": "kamusef",
+        "text": "Saya memiliki 18 kata yang harus ditinjau hari ini."
+      },
+      {
+        "from": "salma",
+        "text": "Apa yang berhasil bagi saya: ulasan sepuluh menit sebelum tidur."
+      }
+    ],
+    "sendPlaceholder": "Tulis pesan",
+    "chatEmpty": "Belum ada pesan. Mulailah.",
+    "micOn": "Mikrofon aktif",
+    "micOff": "Mikrofon mati",
+    "missing": "Ruangan itu tidak ada."
   }
 };

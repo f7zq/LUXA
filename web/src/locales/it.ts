@@ -35,6 +35,9 @@ export const it = {
           },
           {
             "label": "Messaggi"
+          },
+          {
+            "label": "Messaggi"
           }
         ],
         "title": "Connettiti ed esplora"
@@ -3052,6 +3055,9 @@ export const it = {
           },
           {
             "label": "Ricerca"
+          },
+          {
+            "label": "Ricerca"
           }
         ],
         "label": "Comunità e giochi"
@@ -3109,5 +3115,93 @@ export const it = {
     "friends": "I tuoi amici",
     "linkLabel": "Collegamento di invito",
     "voiceHeading": "Invia un invito alla stanza vocale. Il collegamento apre la stanza di discussione."
+  },
+  "rooms": {
+    "speakers": "Altoparlanti",
+    "join": "Giuntura",
+    "scheduled": "Programmato",
+    "list": [
+      {
+        "speakers": [
+          "Salma",
+          "Yousef",
+          "Mariam"
+        ],
+        "listeners": [
+          "Nourhan",
+          "Karim",
+          "Mohamed",
+          "nour",
+          "ahmed"
+        ],
+        "when": "Giovedì 20:00",
+        "topic": "Strumenti di salvataggio e revisione per tutti i giorni",
+        "name": "Questa settimana: creare una nuova parola stick"
+      },
+      {
+        "speakers": [
+          "hoda_samir",
+          "omar_zaki"
+        ],
+        "listeners": [
+          "salma_adel",
+          "yasser_mounir"
+        ],
+        "topic": "Le tue prime 300 parole: da dove cominciare",
+        "name": "Sala principianti"
+      },
+      {
+        "speakers": [
+          "nour"
+        ],
+        "listeners": [
+          "Salma",
+          "Yousef"
+        ],
+        "name": "Pronuncia inglese: breve workshop",
+        "topic": "I suoni che si confondono",
+        "when": "Sabato 19:00"
+      }
+    ],
+    "create": "Crea una stanza",
+    "open": "Apri la stanza",
+    "empty": "Nessuna stanza aperta al momento.",
+    "live": "Vivi adesso",
+    "title": "Stanze della voce",
+    "listeners": "Ascoltatori",
+    "createNote": "In questa versione una nuova stanza si apre sul tuo dispositivo e non appare a nessun altro finché il server non è connesso.",
+    "sub": "Stanze vocali: alcune persone parlano, tutti gli altri ascoltano e si uniscono alla chat."
+  },
+  "room": {
+    "back": "Tutte le stanze",
+    "speakersTitle": "Altoparlanti",
+    "listenersTitle": "Ascoltatori",
+    "chatTitle": "Chiacchierata",
+    "sendPlaceholder": "Scrivi un messaggio",
+    "send": "Inviare",
+    "mic": "microfono",
+    "camera": "Telecamera",
+    "you": "Voi",
+    "leave": "Partire",
+    "cameraOn": "Fotocamera accesa",
+    "chat": [
+      {
+        "from": "Mariam",
+        "text": "Benvenuti, iniziamo tra un minuto."
+      },
+      {
+        "from": "Yousef",
+        "text": "Ho 18 parole da rivedere oggi."
+      },
+      {
+        "from": "Salma",
+        "text": "Cosa ha funzionato per me: dieci minuti di ripasso prima di andare a letto."
+      }
+    ],
+    "cameraOff": "Fotocamera spenta",
+    "micOff": "Microfono spento",
+    "micOn": "Microfono acceso",
+    "chatEmpty": "Nessun messaggio ancora. Inizialo.",
+    "missing": "Quella stanza non esiste."
   }
 };

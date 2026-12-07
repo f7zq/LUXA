@@ -26,6 +26,7 @@ export const nav = {
       items: [
         { label: 'المجتمع', to: '/communities' },
         { label: 'الألعاب', to: '/games' },
+        { label: 'غرف الصوت', to: '/rooms' },
         { label: 'الرسائل', to: '/messages' },
       ],
     },
@@ -427,6 +428,73 @@ export const legal = {
   },
 } as const;
 
+export const rooms = {
+  title: 'غرف الصوت',
+  sub: 'غرف محادثة صوتية: ناس بتتكلم، والباقي بيسمع وبيشارك في الشات.',
+  live: 'مباشر الآن',
+  scheduled: 'مجدول',
+  speakers: 'متحدثون',
+  listeners: 'مستمعون',
+  create: 'إنشاء غرفة',
+  join: 'انضم',
+  open: 'افتح الغرفة',
+  createNote: 'الغرفة الجديدة بتتفتح على جهازك في النسخة دي، ومش بتظهر لباقي الناس قبل ما السيرفر يتوصل.',
+  empty: 'مفيش غرف مفتوحة دلوقتي.',
+  list: [
+    {
+      id: 'r1',
+      name: 'نقاش الأسبوع: تثبيت الكلمة الجديدة',
+      topic: 'أدوات الحفظ والمراجعة اليومية',
+      state: 'live',
+      when: 'الخميس 8:00 مساء',
+      speakers: ['salma', 'yousef', 'mariam'],
+      listeners: ['nourhan', 'karim', 'mohamed', 'nour', 'ahmed'],
+    },
+    {
+      id: 'r2',
+      name: 'غرفة المبتدئين',
+      topic: 'أول ٣٠٠ كلمة: من فين تبدأ',
+      state: 'live',
+      when: '',
+      speakers: ['hoda_samir', 'omar_zaki'],
+      listeners: ['salma_adel', 'yasser_mounir'],
+    },
+    {
+      id: 'r3',
+      name: 'نطق إنجليزي: ورشة قصيرة',
+      topic: 'الأصوات اللي بتتلخبط',
+      state: 'scheduled',
+      when: 'السبت 7:00 مساء',
+      speakers: ['nour'],
+      listeners: ['salma', 'yousef'],
+    },
+  ],
+} as const;
+
+export const room = {
+  back: 'كل الغرف',
+  speakersTitle: 'المتحدثون',
+  listenersTitle: 'المستمعون',
+  chatTitle: 'الشات',
+  chatEmpty: 'مفيش رسايل لسه. ابدأ إنت.',
+  sendPlaceholder: 'اكتب رسالة',
+  send: 'ابعت',
+  mic: 'الميك',
+  camera: 'الكاميرا',
+  leave: 'خروج',
+  you: 'إنت',
+  micOn: 'الميك مفتوح',
+  micOff: 'الميك مقفول',
+  cameraOn: 'الكاميرا مفتوحة',
+  cameraOff: 'الكاميرا مقفولة',
+  missing: 'الغرفة دي مش موجودة.',
+  chat: [
+    { id: 'm1', from: 'mariam', text: 'أهلاً بيكم، هنبدأ بعد دقيقة.' },
+    { id: 'm2', from: 'yousef', text: 'أنا معايا ١٨ كلمة مستحقة للمراجعة النهاردة.' },
+    { id: 'm3', from: 'salma', text: 'الطريقة اللي نفعت معايا: أراجع قبل النوم بـ ١٠ دقايق بس.' },
+  ],
+} as const;
+
 export const invite = {
   title: 'دعوة',
   close: 'إغلاق',
@@ -465,6 +533,7 @@ export const sitemap = {
         label: 'المجتمع والألعاب',
         links: [
           { label: 'الألعاب والتحديات', to: '/games' },
+          { label: 'غرف الصوت', to: '/rooms' },
           { label: 'مركز المجتمع', to: '/community/hub' },
           { label: 'المجتمعات', to: '/communities' },
           { label: 'الرسايل', to: '/messages' },
