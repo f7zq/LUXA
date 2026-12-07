@@ -14,26 +14,28 @@
       "collocations": [
         {
           "en": "constructively criticize",
-          "ar": "ينتقد بشكل بنّاء; criticize a decision"
+          "ar": "ينتقد بشكل بنّاء"
         },
         {
-          "en": "Try not to criticize people without understanding their situation."
+          "en": "criticize a decision",
+          "ar": "ينتقد قرارًا"
         }
       ],
       "additional_example": {
-        "en": "حاول ألا تنتقد الناس دون فهم ظروفهم.",
-        "ar": "What does it mean to criticize an idea?"
+        "en": "It is easy to criticize others, but harder to offer solutions.",
+        "ar": "من السهل انتقاد الآخرين، لكن الأصعب تقديم الحلول."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "to point out problems or give a judgment",
-        "answer": [
+        "prompt_en": "What does it mean to criticize an idea?",
+        "answer": "to point out problems or give a judgment",
+        "options": [
           "to point out problems or give a judgment",
           "to make something more expensive",
           "to agree with every detail",
           "to hide it from everyone"
         ],
-        "options": "Criticize means express disapproval or give a careful judgment."
+        "explanation_en": "Criticize means express disapproval or give a careful judgment."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -46,26 +48,28 @@
       "collocations": [
         {
           "en": "rice crop",
-          "ar": "محصول الأرز; crop failure"
+          "ar": "محصول الأرز"
         },
         {
-          "en": "The farmers hope the warm weather will improve this year's crop."
+          "en": "crop failure",
+          "ar": "فشل المحصول"
         }
       ],
       "additional_example": {
-        "en": "يأمل المزارعون أن يحسن الطقس الدافئ محصول هذا العام.",
-        "ar": "What is a crop?"
+        "en": "Heavy rain damaged the corn crop this summer.",
+        "ar": "ألحق المطر الغزير ضررًا بمحصول الذرة هذا الصيف."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "a plant grown for food or sale",
-        "answer": [
+        "prompt_en": "What is a crop?",
+        "answer": "a plant grown for food or sale",
+        "options": [
           "a plant grown for food or sale",
           "a machine used to cook food",
           "a building for storing cars",
           "a tool for measuring distance"
         ],
-        "options": "A crop is a plant grown and harvested, often for food."
+        "explanation_en": "A crop is a plant grown and harvested, often for food."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -78,26 +82,28 @@
       "collocations": [
         {
           "en": "cross the street",
-          "ar": "يعبر الشارع; cross your arms"
+          "ar": "يعبر الشارع"
         },
         {
-          "en": "Wait for the green light before you cross the road."
+          "en": "cross your arms",
+          "ar": "يضع ذراعيه متقاطعتين"
         }
       ],
       "additional_example": {
-        "en": "انتظر الإشارة الخضراء قبل أن تعبر الطريق.",
-        "ar": "If you cross a bridge, you…"
+        "en": "Look left and right before you cross the road.",
+        "ar": "انظر يسارًا ويمينًا قبل أن تعبر الطريق."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "go from one side to the other",
-        "answer": [
+        "prompt_en": "If you cross a bridge, you…",
+        "answer": "go from one side to the other",
+        "options": [
           "go from one side to the other",
           "stay in the same place",
           "build a new road",
           "close the bridge"
         ],
-        "options": "Cross as a verb often means move from one side to the other."
+        "explanation_en": "Cross as a verb often means move from one side to the other."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -110,26 +116,28 @@
       "collocations": [
         {
           "en": "a large crowd",
-          "ar": "حشد كبير; crowd of people"
+          "ar": "حشد كبير"
         },
         {
-          "en": "A crowd gathered outside the stadium before the match."
+          "en": "crowd of people",
+          "ar": "حشد من الناس"
         }
       ],
       "additional_example": {
-        "en": "تجمع حشد خارج الاستاد قبل المباراة.",
-        "ar": "A crowd is…"
+        "en": "A large crowd gathered in the square for the festival.",
+        "ar": "تجمع حشد كبير في الساحة لحضور المهرجان."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "a large group of people in one place",
-        "answer": [
+        "prompt_en": "A crowd is…",
+        "answer": "a large group of people in one place",
+        "options": [
           "a large group of people in one place",
           "a small piece of furniture",
           "a kind of weather",
           "a single person"
         ],
-        "options": "Crowd is a large group of people gathered together."
+        "explanation_en": "Crowd is a large group of people gathered together."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -142,26 +150,28 @@
       "collocations": [
         {
           "en": "crowded bus",
-          "ar": "حافلة مزدحمة; crowded place"
+          "ar": "حافلة مزدحمة"
         },
         {
-          "en": "The train was so crowded that we had to stand."
+          "en": "crowded place",
+          "ar": "مكان مزدحم"
         }
       ],
       "additional_example": {
-        "en": "كان القطار مزدحمًا لدرجة أننا اضطررنا إلى الوقوف.",
-        "ar": "A crowded room has…"
+        "en": "The subway is always crowded during rush hour.",
+        "ar": "يكون مترو الأنفاق مزدحمًا دائمًا خلال ساعة الذروة."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "many people and little free space",
-        "answer": [
+        "prompt_en": "A crowded room has…",
+        "answer": "many people and little free space",
+        "options": [
           "many people and little free space",
           "no people at all",
           "only one chair",
           "a lot of empty space"
         ],
-        "options": "Crowded describes a place with many people and little space."
+        "explanation_en": "Crowded describes a place with many people and little space."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -174,26 +184,28 @@
       "collocations": [
         {
           "en": "crucial role",
-          "ar": "دور حاسم; crucial decision"
+          "ar": "دور حاسم"
         },
         {
-          "en": "Good communication is crucial to a successful team."
+          "en": "crucial decision",
+          "ar": "قرار بالغ الأهمية"
         }
       ],
       "additional_example": {
-        "en": "التواصل الجيد ضروري لنجاح الفريق.",
-        "ar": "If a detail is crucial, it is…"
+        "en": "Getting enough sleep is crucial for good health.",
+        "ar": "الحصول على قسط كافٍ من النوم بالغ الأهمية للصحة الجيدة."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "extremely important",
-        "answer": [
+        "prompt_en": "If a detail is crucial, it is…",
+        "answer": "extremely important",
+        "options": [
           "extremely important",
           "easy to forget",
           "not connected to the result",
           "only interesting"
         ],
-        "options": "Crucial means extremely important to an outcome."
+        "explanation_en": "Crucial means extremely important to an outcome."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -206,26 +218,28 @@
       "collocations": [
         {
           "en": "cruel treatment",
-          "ar": "معاملة قاسية; cruel to animals"
+          "ar": "معاملة قاسية"
         },
         {
-          "en": "It is cruel to leave an animal without food or water."
+          "en": "cruel to animals",
+          "ar": "قاسٍ مع الحيوانات"
         }
       ],
       "additional_example": {
-        "en": "من القسوة ترك حيوان دون طعام أو ماء.",
-        "ar": "A cruel action is one that…"
+        "en": "It is cruel to leave a pet outside in freezing weather.",
+        "ar": "من القسوة ترك حيوان أليف في الخارج في طقس متجمد."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "causes suffering without kindness",
-        "answer": [
+        "prompt_en": "A cruel action is one that…",
+        "answer": "causes suffering without kindness",
+        "options": [
           "causes suffering without kindness",
           "helps someone feel safe",
           "solves a problem fairly",
           "shows patience and care"
         ],
-        "options": "Cruel describes behavior that causes pain or shows no pity."
+        "explanation_en": "Cruel describes behavior that causes pain or shows no pity."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -238,26 +252,28 @@
       "collocations": [
         {
           "en": "cry with joy",
-          "ar": "يبكي من الفرح; cry for help"
+          "ar": "يبكي من الفرح"
         },
         {
-          "en": "The baby began to cry when the room became quiet."
+          "en": "cry for help",
+          "ar": "يصرخ طلبًا للمساعدة"
         }
       ],
       "additional_example": {
-        "en": "بدأ الطفل يبكي عندما أصبحت الغرفة هادئة.",
-        "ar": "If a child begins to cry, the child…"
+        "en": "The little girl began to cry when she lost her toy.",
+        "ar": "بدأت الفتاة الصغيرة تبكي عندما فقدت لعبتها."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "starts producing tears",
-        "answer": [
+        "prompt_en": "If a child begins to cry, the child…",
+        "answer": "starts producing tears",
+        "options": [
           "starts producing tears",
           "starts cooking dinner",
           "falls asleep immediately",
           "runs a race"
         ],
-        "options": "Cry commonly means produce tears; it can also mean shout."
+        "explanation_en": "Cry commonly means produce tears; it can also mean shout."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -270,26 +286,28 @@
       "collocations": [
         {
           "en": "cultural differences",
-          "ar": "اختلافات ثقافية; cultural event"
+          "ar": "اختلافات ثقافية"
         },
         {
-          "en": "The festival celebrates the cultural traditions of the region."
+          "en": "cultural event",
+          "ar": "فعالية ثقافية"
         }
       ],
       "additional_example": {
-        "en": "يحتفل المهرجان بالتقاليد الثقافية للمنطقة.",
-        "ar": "A cultural event is connected with…"
+        "en": "Traveling teaches you about cultural differences around the world.",
+        "ar": "يعلّمك السفر عن الاختلافات الثقافية حول العالم."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "the traditions and arts of a group",
-        "answer": [
+        "prompt_en": "A cultural event is connected with…",
+        "answer": "the traditions and arts of a group",
+        "options": [
           "the traditions and arts of a group",
           "the repair of machines",
           "the price of houses",
           "the study of planets only"
         ],
-        "options": "Cultural describes things related to a group's culture."
+        "explanation_en": "Cultural describes things related to a group's culture."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -302,7 +320,7 @@
       "collocations": [
         {
           "en": "local culture",
-          "ar": "الثقافة المحلية; cultural culture"
+          "ar": "الثقافة المحلية"
         },
         {
           "en": "popular culture",
@@ -310,19 +328,20 @@
         }
       ],
       "additional_example": {
-        "en": "الطعام جزء مهم من ثقافات كثيرة.",
-        "ar": "Culture includes a group's…"
+        "en": "Food is an important part of every country's culture.",
+        "ar": "الطعام جزء مهم من ثقافة كل بلد."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "customs, art, language, and way of life",
-        "answer": [
+        "prompt_en": "Culture includes a group's…",
+        "answer": "customs, art, language, and way of life",
+        "options": [
           "customs, art, language, and way of life",
           "weather forecast only",
           "roads and traffic lights",
           "personal bank accounts"
         ],
-        "options": "Culture refers to the shared way of life of a group."
+        "explanation_en": "Culture refers to the shared way of life of a group."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -335,26 +354,28 @@
       "collocations": [
         {
           "en": "a cup of tea",
-          "ar": "كوب شاي; win the cup"
+          "ar": "كوب شاي"
         },
         {
-          "en": "Would you like a cup of coffee?"
+          "en": "win the cup",
+          "ar": "يفوز بالكأس"
         }
       ],
       "additional_example": {
-        "en": "هل ترغب في فنجان من القهوة؟",
-        "ar": "Which item is usually used for drinking tea?"
+        "en": "I always drink a cup of warm tea after lunch.",
+        "ar": "أشرب دائمًا كوبًا من الشاي الدافئ بعد الغداء."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "a cup",
-        "answer": [
+        "prompt_en": "Which item is usually used for drinking tea?",
+        "answer": "a cup",
+        "options": [
           "a cup",
           "a ladder",
           "a pillow",
           "a key"
         ],
-        "options": "A cup is a drinking container; it can also mean a sports trophy."
+        "explanation_en": "A cup is a drinking container; it can also mean a sports trophy."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -367,26 +388,28 @@
       "collocations": [
         {
           "en": "kitchen cupboard",
-          "ar": "خزانة المطبخ; cupboard door"
+          "ar": "خزانة المطبخ"
         },
         {
-          "en": "Please put the clean plates in the kitchen cupboard."
+          "en": "cupboard door",
+          "ar": "باب الخزانة"
         }
       ],
       "additional_example": {
-        "en": "من فضلك ضع الأطباق النظيفة في خزانة المطبخ.",
-        "ar": "Where would you usually keep plates at home?"
+        "en": "The plates and glasses are in the top kitchen cupboard.",
+        "ar": "الأطباق والأكواب موجودة في خزانة المطبخ العلوية."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "in a cupboard",
-        "answer": [
+        "prompt_en": "Where would you usually keep plates at home?",
+        "answer": "in a cupboard",
+        "options": [
           "in a cupboard",
           "under the shower",
           "inside a shoe",
           "on a window"
         ],
-        "options": "A cupboard is a storage cabinet, often with shelves and doors."
+        "explanation_en": "A cupboard is a storage cabinet, often with shelves and doors."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -399,26 +422,28 @@
       "collocations": [
         {
           "en": "cure a disease",
-          "ar": "يشفي من مرض; a possible cure"
+          "ar": "يشفي من مرض"
         },
         {
-          "en": "Scientists are working to find a cure for the disease."
+          "en": "a possible cure",
+          "ar": "علاج محتمل"
         }
       ],
       "additional_example": {
-        "en": "يعمل العلماء على إيجاد علاج للمرض.",
-        "ar": "A cure is…"
+        "en": "Doctors hope to find a cure for this rare disease soon.",
+        "ar": "يأمل الأطباء في إيجاد علاج شافٍ لهذا المرض النادر قريبًا."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "a treatment that makes an illness go away",
-        "answer": [
+        "prompt_en": "A cure is…",
+        "answer": "a treatment that makes an illness go away",
+        "options": [
           "a treatment that makes an illness go away",
           "a symptom of an illness",
           "a place to buy clothes",
           "a type of exercise"
         ],
-        "options": "Cure can be a verb meaning make healthy or a noun meaning a successful treatment."
+        "explanation_en": "Cure can be a verb meaning make healthy or a noun meaning a successful treatment."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -431,26 +456,28 @@
       "collocations": [
         {
           "en": "curly hair",
-          "ar": "شعر مجعد; naturally curly"
+          "ar": "شعر مجعد"
         },
         {
-          "en": "She has short, curly hair."
+          "en": "naturally curly",
+          "ar": "مجعد بطبيعته"
         }
       ],
       "additional_example": {
-        "en": "لديها شعر قصير ومجعد.",
-        "ar": "Curly hair is…"
+        "en": "Her daughter has thick, dark curly hair.",
+        "ar": "ابنتها لديها شعر مجعد داكن وكثيف."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "hair with curls or bends",
-        "answer": [
+        "prompt_en": "Curly hair is…",
+        "answer": "hair with curls or bends",
+        "options": [
           "hair with curls or bends",
           "hair that is always wet",
           "hair with no color",
           "hair that grows very slowly"
         ],
-        "options": "Curly describes hair or shapes that form curls."
+        "explanation_en": "Curly describes hair or shapes that form curls."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -463,26 +490,28 @@
       "collocations": [
         {
           "en": "foreign currency",
-          "ar": "عملة أجنبية; currency exchange"
+          "ar": "عملة أجنبية"
         },
         {
-          "en": "The shop accepts payment in the local currency."
+          "en": "currency exchange",
+          "ar": "صرف العملات"
         }
       ],
       "additional_example": {
-        "en": "يقبل المتجر الدفع بالعملة المحلية.",
-        "ar": "The currency of a country is its…"
+        "en": "You can exchange your currency at the airport counter.",
+        "ar": "يمكنك تحويل عملتك عند مكتب الصرافة في المطار."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "official type of money",
-        "answer": [
+        "prompt_en": "The currency of a country is its…",
+        "answer": "official type of money",
+        "options": [
           "official type of money",
           "national language",
           "main export product",
           "largest city"
         ],
-        "options": "Currency is the money used in a country or region."
+        "explanation_en": "Currency is the money used in a country or region."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -495,26 +524,28 @@
       "collocations": [
         {
           "en": "current situation",
-          "ar": "الوضع الحالي; electric current"
+          "ar": "الوضع الحالي"
         },
         {
-          "en": "Please check that your contact details are current."
+          "en": "electric current",
+          "ar": "تيار كهربائي"
         }
       ],
       "additional_example": {
-        "en": "يرجى التأكد من أن بيانات الاتصال الخاصة بك حديثة.",
-        "ar": "In 'current information', current means…"
+        "en": "Please update your current address in your online profile.",
+        "ar": "من فضلك حدّث عنوانك الحالي في ملفك على الإنترنت."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "up to date or existing now",
-        "answer": [
+        "prompt_en": "In 'current information', current means…",
+        "answer": "up to date or existing now",
+        "options": [
           "up to date or existing now",
           "from a distant past",
           "not correct",
           "difficult to understand"
         ],
-        "options": "As an adjective, current means happening or existing now; as a noun, it can mean a flow."
+        "explanation_en": "As an adjective, current means happening or existing now; as a noun, it can mean a flow."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -527,26 +558,28 @@
       "collocations": [
         {
           "en": "currently available",
-          "ar": "متاح حاليًا; currently working"
+          "ar": "متاح حاليًا"
         },
         {
-          "en": "I am currently learning how to use this software."
+          "en": "currently working",
+          "ar": "يعمل حاليًا"
         }
       ],
       "additional_example": {
-        "en": "أنا أتعلم حاليًا كيفية استخدام هذا البرنامج.",
-        "ar": "Currently means…"
+        "en": "She is currently studying engineering at a university in Texas.",
+        "ar": "هي تدرس الهندسة حاليًا في جامعة بولاية تكساس."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "at the present time",
-        "answer": [
+        "prompt_en": "Currently means…",
+        "answer": "at the present time",
+        "options": [
           "at the present time",
           "once a long time ago",
           "at an unknown future date",
           "every other year"
         ],
-        "options": "Currently is an adverb meaning now or at this time."
+        "explanation_en": "Currently is an adverb meaning now or at this time."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -559,26 +592,28 @@
       "collocations": [
         {
           "en": "close the curtains",
-          "ar": "يغلق الستائر; shower curtain"
+          "ar": "يغلق الستائر"
         },
         {
-          "en": "She opened the curtains to let the morning light in."
+          "en": "shower curtain",
+          "ar": "ستارة الحمام"
         }
       ],
       "additional_example": {
-        "en": "فتحت الستائر لتسمح بدخول ضوء الصباح.",
-        "ar": "What do curtains usually cover?"
+        "en": "Close the curtains before turning on the lights at night.",
+        "ar": "أغلق الستائر قبل إشعال الأنوار ليلًا."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "windows or a stage",
-        "answer": [
+        "prompt_en": "What do curtains usually cover?",
+        "answer": "windows or a stage",
+        "options": [
           "windows or a stage",
           "the floor under a carpet",
           "the wheels of a car",
           "the pages of a book"
         ],
-        "options": "A curtain is a piece of hanging cloth used for covering a window or stage."
+        "explanation_en": "A curtain is a piece of hanging cloth used for covering a window or stage."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -591,26 +626,28 @@
       "collocations": [
         {
           "en": "sharp curve",
-          "ar": "منحنى حاد; curve around"
+          "ar": "منحنى حاد"
         },
         {
-          "en": "The road follows a wide curve around the hill."
+          "en": "curve around",
+          "ar": "يلتف حول"
         }
       ],
       "additional_example": {
-        "en": "يتبع الطريق منحنى واسعًا حول التل.",
-        "ar": "A curve is a line that…"
+        "en": "Slow down because there is a sharp curve ahead.",
+        "ar": "خفّف السرعة لأن هناك منعطفًا حادًا في الأمام."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "bends smoothly instead of staying straight",
-        "answer": [
+        "prompt_en": "A curve is a line that…",
+        "answer": "bends smoothly instead of staying straight",
+        "options": [
           "bends smoothly instead of staying straight",
           "has only right angles",
           "is always perfectly vertical",
           "has no direction"
         ],
-        "options": "Curve can name a rounded line or describe bending."
+        "explanation_en": "Curve can name a rounded line or describe bending."
       },
       "review_status": "draft-needs-editorial-review"
     },
@@ -623,26 +660,28 @@
       "collocations": [
         {
           "en": "curved line",
-          "ar": "خط منحني; curved surface"
+          "ar": "خط منحني"
         },
         {
-          "en": "The designer chose a table with curved edges."
+          "en": "curved surface",
+          "ar": "سطح مقوس"
         }
       ],
       "additional_example": {
-        "en": "اختار المصمم طاولة ذات حواف منحنية.",
-        "ar": "A curved object is…"
+        "en": "The modern building has a beautiful curved glass roof.",
+        "ar": "يتميز المبنى الحديث بسقف زجاجي منحنٍ جميل."
       },
       "retrieval_question": {
         "type": "multiple_choice",
-        "prompt_en": "bent or rounded, not straight",
-        "answer": [
+        "prompt_en": "A curved object is…",
+        "answer": "bent or rounded, not straight",
+        "options": [
           "bent or rounded, not straight",
           "completely flat and straight",
           "broken into tiny pieces",
           "covered with sharp points"
         ],
-        "options": "Curved is an adjective describing something with a bend or rounded shape."
+        "explanation_en": "Curved is an adjective describing something with a bend or rounded shape."
       },
       "review_status": "draft-needs-editorial-review"
     }
