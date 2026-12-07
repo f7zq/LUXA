@@ -766,3 +766,29 @@
 @media (prefers-reduced-motion: reduce) {
   .sk::after { animation: none; opacity: 0.4; }
 }
+
+/* The welcome page on the light palette. The cream page needs a line you can see and a soft lift under every
+   card, a gold deep enough to read on cream, and grey that still clears 4.5:1 against it. These tokens only
+   apply inside the welcome page, so the rest of the light theme keeps the values it was reviewed with. */
+[data-theme='light'] .landing {
+  --luxa-line: 209 199 179;
+  --luxa-line-warm: 196 176 136;
+  --luxa-ink2: 72 66 56;
+  --luxa-ink3: 92 85 74;
+  --luxa-gold: 148 108 26;
+  --luxa-gold-bright: 122 88 16;
+}
+[data-theme='light'] .landing .land-card,
+[data-theme='light'] .landing .land-band,
+[data-theme='light'] .landing .orbit-card {
+  box-shadow: 0 1px 2px rgba(60, 46, 20, 0.07), 0 12px 24px -18px rgba(60, 46, 20, 0.4);
+}
+[data-theme='light'] .landing .land-card:hover {
+  border-color: rgb(var(--luxa-gold) / 0.55);
+}
+/* The orbit's own cards sit on the cream as well, so they take a solid surface and a line of their own instead of
+   the near-white on cream that made them look ghosted. */
+[data-theme='light'] .landing .orbit-card {
+  background: rgb(var(--luxa-surface));
+  border-color: rgb(var(--luxa-line));
+}

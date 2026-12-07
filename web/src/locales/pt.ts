@@ -1943,7 +1943,8 @@ export const pt = {
             "sub": "anúncios de plataforma e workshop"
           }
         ],
-        "title": "Tipos de notificação"
+        "title": "Tipos de notificação",
+        "note": "Essas escolhas são mantidas apenas neste dispositivo e decidem o que será exibido na página de notificações."
       },
       "privacy": {
         "options": {
@@ -2048,7 +2049,8 @@ export const pt = {
       "sub": "Escolha o horário em que deseja o lembrete da lição, uma vez por dia.",
       "saved": "Tempo de lembrete economizado",
       "title": "Lembrete de estudo"
-    }
+    },
+    "filtered": "Nenhuma notificação dos tipos que você ativou. Você pode alterá-los nas configurações."
   },
   "lesson": {
     "title": "Seu caminho de aprendizagem",

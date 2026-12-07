@@ -1931,7 +1931,8 @@ export const es = {
             "sub": "anuncios de plataformas y talleres"
           }
         ],
-        "title": "Tipos de notificación"
+        "title": "Tipos de notificación",
+        "note": "Estas opciones se mantienen únicamente en este dispositivo y deciden qué se muestra en la página de notificaciones."
       },
       "privacy": {
         "options": {
@@ -2048,7 +2049,8 @@ export const es = {
       "title": "Recordatorio de estudio",
       "sub": "Elija la hora a la que desea recibir el recordatorio de la lección, una vez al día.",
       "saved": "Tiempo de recordatorio guardado"
-    }
+    },
+    "filtered": "No hay notificaciones de los tipos que activaste. Puedes cambiarlos en la configuración."
   },
   "lesson": {
     "title": "Tu camino de aprendizaje",

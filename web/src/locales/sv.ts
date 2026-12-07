@@ -1943,7 +1943,8 @@ export const sv = {
             "label": "Meddelanden",
             "sub": "plattforms- och verkstadsmeddelanden"
           }
-        ]
+        ],
+        "note": "Dessa val sparas endast på den här enheten och de bestämmer vad som visas på meddelandesidan."
       },
       "privacy": {
         "profile": {
@@ -2048,7 +2049,8 @@ export const sv = {
       "title": "Studiepåminnelse",
       "saved": "Påminnelsetid sparad",
       "sub": "Välj den tid du vill ha lektionspåminnelsen, en gång om dagen."
-    }
+    },
+    "filtered": "Inga aviseringar från de typer du har aktiverat. Du kan ändra dem i inställningarna."
   },
   "lesson": {
     "title": "Din inlärningsväg",

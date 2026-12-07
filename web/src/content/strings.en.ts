@@ -2139,6 +2139,7 @@ export const en: Dict = {
       },
       notifPrefs: {
         title: 'Notification types',
+        note: 'These choices are kept on this device only, and they decide what shows on the notifications page.',
         rows: [
           { id: 'comments', label: 'Comments', sub: 'when someone comments on your post' },
           { id: 'followers', label: 'Followers', sub: 'when someone starts following you' },
@@ -2169,6 +2170,7 @@ export const en: Dict = {
     unreadUnit: 'unread',
     markAll: 'Mark all read',
     tabs: { activity: 'Activity', prefs: 'Preferences' },
+  filtered: 'No notifications from the kinds you turned on. You can change them in settings.',
     markedAll: 'All notifications marked read',
     markedOne: 'Notification marked read',
     items: [

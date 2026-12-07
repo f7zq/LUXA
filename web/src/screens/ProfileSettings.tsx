@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
@@ -9,6 +9,7 @@ import { ProfileHeader, ProfileTabs } from './profileParts';
 import { askPermission, permissionState, pushNotification } from '../notify';
 import { LANGS } from '../locales';
 import { useStore } from '../store';
+import { useStored } from '../lib/useStored';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { loadPhoto, renderAvatar } from '../avatar';
@@ -17,20 +18,6 @@ import { SettingsTabs } from '../ui/ScreenLinks';
 /* 09 · 22 — إعدادات الموقع. أقسام بعناوين: الحساب، المظهر، الإشعارات، الخصوصية، الصوت والاهتزاز.
    كل مفتاح وكل اختيار بيتحفظ في localStorage وبيفضل بعد الريفريش، والثيم واللغة بيغيّروا الموقع كله. */
 
-function useStored<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      return raw ? (JSON.parse(raw) as T) : initial;
-    } catch {
-      return initial;
-    }
-  });
-  useEffect(() => {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  }, [key, value]);
-  return [value, setValue] as const;
-}
 
 function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: () => void }) {
   return (
@@ -644,6 +631,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               </button>
             </div>
           ) : null}
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{s.notifPrefs.note}</p>
           {s.notifPrefs.rows.map((row) => (
             <ToggleRow
               key={row.id}

@@ -1943,7 +1943,8 @@ export const de = {
             "sub": "Plattform- und Workshop-Ankündigungen"
           }
         ],
-        "title": "Benachrichtigungstypen"
+        "title": "Benachrichtigungstypen",
+        "note": "Diese Auswahlmöglichkeiten bleiben nur auf diesem Gerät erhalten und entscheiden darüber, was auf der Benachrichtigungsseite angezeigt wird."
       },
       "privacy": {
         "posts": {
@@ -2048,7 +2049,8 @@ export const de = {
       "sub": "Wählen Sie einmal am Tag die Zeit aus, zu der Sie die Unterrichtserinnerung erhalten möchten.",
       "title": "Lernerinnerung",
       "saved": "Erinnerungszeit gespart"
-    }
+    },
+    "filtered": "Keine Benachrichtigungen von den Arten, die Sie aktiviert haben. Sie können sie in den Einstellungen ändern."
   },
   "lesson": {
     "title": "Ihr Lernpfad",

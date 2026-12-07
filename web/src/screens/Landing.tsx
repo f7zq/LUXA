@@ -3,6 +3,7 @@ import { Brand } from '../ui/Brand';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
 import { Icon, LogoMark, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 12 · signed-out landing (390) and 27 · signed-out landing (1440).
    The marketing page for someone who is not signed in: the hero and its orbit, the three reasons, and the closing
@@ -18,7 +19,7 @@ function Orbit() {
   const o = t.landing.hero;
 
   return (
-    <div className="relative mx-auto mt-5 h-[244px] w-full max-w-[400px] lg:mt-0 lg:h-[360px] lg:max-w-none">
+    <div className="relative mx-auto mt-5 h-[244px] w-full max-w-[400px] lg:mt-0 lg:h-[340px] lg:max-w-[460px]">
       <span className="orbit-ring orbit-ring--1 absolute inset-0 m-auto h-[156px] w-[156px] rounded-full border border-line lg:h-[230px] lg:w-[230px]" aria-hidden="true" />
       <span className="orbit-ring orbit-ring--2 absolute inset-0 m-auto h-[200px] w-[200px] rounded-full border border-gold/20 lg:h-[300px] lg:w-[300px]" aria-hidden="true" />
       <span className="orbit-ring orbit-ring--3 absolute inset-0 m-auto h-[244px] w-[244px] rounded-full border border-line/70 lg:h-[360px] lg:w-[360px]" aria-hidden="true" />
@@ -79,11 +80,15 @@ function Face() {
 export function Landing() {
   const { t } = useI18n();
   const l = t.landing;
+  const { s } = useStore();
+  /* the three cards under the hero describe screens only a member can open, so a visitor is sent to the sign-up
+     instead of a page that would bounce them back here */
+  const signedIn = s.signedIn;
 
   return (
     /* The orbit's cards are rotated, so their bounding box reaches a few pixels past the column at some points of
        the sweep. Clipping the horizontal axis keeps that decoration from widening the page on a phone. */
-    <div className="flex min-h-screen flex-col bg-page" style={{ overflowX: 'clip' }}>
+    <div className="landing flex min-h-screen flex-col bg-page" style={{ overflowX: 'clip' }}>
       <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex h-topbar max-w-none items-center gap-3 px-4 lg:h-[72px] lg:px-8">
           <Brand gold />
@@ -102,8 +107,8 @@ export function Landing() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-none flex-1 px-4 pb-10 lg:px-8 lg:pb-7">
-        <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-6 lg:pt-6 xl:mx-auto xl:max-w-[1260px]">
+      <main className="mx-auto w-full max-w-[1260px] flex-1 px-4 pb-10 lg:px-8 lg:pb-7">
+        <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:pt-5">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.hero.eyebrow}</span>
             <h1 className="mb-0 mt-2 text-[30px] font-bold leading-[1.35] lg:text-[42px] lg:leading-[1.45]">
@@ -141,19 +146,19 @@ export function Landing() {
           <Orbit />
         </section>
 
-        <section className="mt-7 lg:mt-8">
+        <section className="mt-7 lg:mt-6 lg:mx-auto lg:max-w-[720px]">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.section.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-title font-bold">{l.section.title}</h2>
             <p className="mb-0 mt-1.5 text-meta text-ink3">{l.section.sub}</p>
           </div>
 
-          <div className="mt-4 flex flex-col gap-2.5 lg:mt-5 lg:grid lg:grid-cols-3 lg:gap-4">
+          <div className="mt-4 flex flex-col gap-2.5 lg:mt-5 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-4">
             {l.section.cards.map((card, i) => (
               <Link
                 key={card.title}
-                to={SECTION_LINKS[i]}
-                className="rounded-xl border border-line bg-surface px-3.5 py-3 transition-colors hover:border-gold/40 lg:px-5 lg:py-5"
+                to={signedIn ? SECTION_LINKS[i] : '/register'}
+                className="land-card flex flex-col rounded-xl border border-line bg-surface px-3.5 py-3 transition-colors hover:border-gold/40 lg:px-5 lg:py-5"
               >
                 <div className="flex items-start gap-2.5 lg:flex-col lg:gap-3">
                   <span className="grid h-8 w-8 flex-none place-items-center rounded-lg border border-gold/30 bg-gold/[0.07] text-goldBright lg:me-auto [&_svg]:h-4 [&_svg]:w-4">
@@ -169,7 +174,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-7 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-5">
+        <section className="land-band mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-6 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-5">
           <div className="text-start">
             <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.band.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-[20px] font-bold lg:text-title">{l.band.title}</h2>

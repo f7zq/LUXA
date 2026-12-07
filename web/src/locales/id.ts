@@ -1943,7 +1943,8 @@ export const id = {
             "label": "Pengumuman"
           }
         ],
-        "title": "Jenis pemberitahuan"
+        "title": "Jenis pemberitahuan",
+        "note": "Pilihan ini disimpan di perangkat ini saja, dan menentukan apa yang ditampilkan di halaman notifikasi."
       },
       "privacy": {
         "posts": {
@@ -2048,7 +2049,8 @@ export const id = {
       "sub": "Pilih waktu yang Anda inginkan untuk pengingat pelajaran, sekali sehari.",
       "title": "Pengingat belajar",
       "saved": "Waktu pengingat dihemat"
-    }
+    },
+    "filtered": "Tidak ada notifikasi dari jenis yang Anda aktifkan. Anda dapat mengubahnya di pengaturan."
   },
   "lesson": {
     "title": "Jalur pembelajaran Anda",

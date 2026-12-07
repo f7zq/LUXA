@@ -1931,7 +1931,8 @@ export const fr = {
             "sub": "annonces de plateforme et d'atelier"
           }
         ],
-        "title": "Types de notifications"
+        "title": "Types de notifications",
+        "note": "Ces choix sont conservés sur cet appareil uniquement et déterminent ce qui s'affiche sur la page de notifications."
       },
       "privacy": {
         "profile": {
@@ -2048,7 +2049,8 @@ export const fr = {
       "sub": "Choisissez l'heure à laquelle vous souhaitez le rappel de cours, une fois par jour.",
       "title": "Rappel d'étude",
       "saved": "Temps de rappel économisé"
-    }
+    },
+    "filtered": "Aucune notification des types que vous avez activés. Vous pouvez les modifier dans les paramètres."
   },
   "lesson": {
     "title": "Votre parcours d'apprentissage",

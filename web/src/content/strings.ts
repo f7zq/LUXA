@@ -2049,6 +2049,7 @@ export const profile = {
     },
     notifPrefs: {
       title: 'أنواع الإشعارات',
+      note: 'الاختيارات دي محفوظة على الجهاز ده بس، وبتحكم في اللي بيظهر في صفحة الإشعارات.',
       rows: [
         { id: 'comments', label: 'التعليقات', sub: 'لما حد يعلّق على منشورك' },
         { id: 'followers', label: 'المتابعين', sub: 'لما حد يبدأ يتتابعك' },
@@ -2080,6 +2081,7 @@ export const notifications = {
   unreadUnit: 'غير مقروء',
   markAll: 'علّم الكل مقروء',
   tabs: { activity: 'النشاط', prefs: 'التفضيلات' },
+  filtered: 'مفيش إشعارات من الأنواع اللي مفعّلة. تقدر تظبّطها من الإعدادات.',
   markedAll: 'تم تعليم كل الإشعارات كمقروءة',
   markedOne: 'تم تعليم الإشعار كمقروء',
   items: [

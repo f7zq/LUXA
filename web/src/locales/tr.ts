@@ -1943,7 +1943,8 @@ export const tr = {
             "sub": "platform ve atölye duyuruları"
           }
         ],
-        "title": "Bildirim türleri"
+        "title": "Bildirim türleri",
+        "note": "Bu seçimler yalnızca bu cihazda tutulur ve bildirimler sayfasında nelerin gösterileceğini belirler."
       },
       "privacy": {
         "options": {
@@ -2048,7 +2049,8 @@ export const tr = {
       "title": "Çalışma hatırlatıcısı",
       "sub": "Ders hatırlatıcısının günde bir kez olmasını istediğiniz saati seçin.",
       "saved": "Hatırlatma süresi kaydedildi"
-    }
+    },
+    "filtered": "Açtığınız türlerden bildirim yok. Bunları ayarlardan değiştirebilirsiniz."
   },
   "lesson": {
     "title": "Öğrenme yolunuz",

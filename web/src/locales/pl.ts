@@ -1943,7 +1943,8 @@ export const pl = {
             "sub": "ogłoszenia na platformie i warsztatach"
           }
         ],
-        "title": "Typy powiadomień"
+        "title": "Typy powiadomień",
+        "note": "Te wybory są zachowywane tylko na tym urządzeniu i decydują o tym, co będzie wyświetlane na stronie powiadomień."
       },
       "privacy": {
         "options": {
@@ -2048,7 +2049,8 @@ export const pl = {
       "title": "Przypomnienie o nauce",
       "saved": "Zapisano czas przypomnienia",
       "sub": "Wybierz godzinę, o której chcesz otrzymać przypomnienie o lekcji – raz dziennie."
-    }
+    },
+    "filtered": "Brak powiadomień z rodzajów, które włączyłeś. Możesz je zmienić w ustawieniach."
   },
   "lesson": {
     "title": "Twoja ścieżka edukacyjna",

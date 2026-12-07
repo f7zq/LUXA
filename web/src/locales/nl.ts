@@ -1943,7 +1943,8 @@ export const nl = {
             "sub": "platform- en workshopaankondigingen"
           }
         ],
-        "title": "Meldingstypen"
+        "title": "Meldingstypen",
+        "note": "Deze keuzes worden alleen op dit apparaat bewaard en bepalen wat er op de meldingenpagina wordt weergegeven."
       },
       "privacy": {
         "options": {
@@ -2048,7 +2049,8 @@ export const nl = {
       "sub": "Kies het tijdstip waarop u de lesherinnering wilt ontvangen, één keer per dag.",
       "title": "Studieherinnering",
       "saved": "Herinneringstijd bespaard"
-    }
+    },
+    "filtered": "Geen meldingen van de typen die je hebt ingeschakeld. Je kunt ze wijzigen in de instellingen."
   },
   "lesson": {
     "title": "Jouw leertraject",

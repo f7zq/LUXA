@@ -1943,7 +1943,8 @@ export const it = {
             "sub": "annunci sulla piattaforma e sui workshop"
           }
         ],
-        "title": "Tipi di notifica"
+        "title": "Tipi di notifica",
+        "note": "Queste scelte vengono mantenute solo su questo dispositivo e decidono cosa mostrare nella pagina delle notifiche."
       },
       "privacy": {
         "profile": {
@@ -2048,7 +2049,8 @@ export const it = {
       "sub": "Scegli l'orario in cui desideri ricevere il promemoria della lezione, una volta al giorno.",
       "title": "Promemoria di studio",
       "saved": "Tempo di promemoria risparmiato"
-    }
+    },
+    "filtered": "Nessuna notifica dai tipi che hai attivato. Puoi modificarli nelle impostazioni."
   },
   "lesson": {
     "title": "Il tuo percorso di apprendimento",
