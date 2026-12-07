@@ -5,6 +5,7 @@ import { InviteDialog } from '../ui/InviteDialog';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { handleOf } from '../content/members';
 
 type Line = { id: string; from: string; text: string; time: string };
 
@@ -166,16 +167,30 @@ export function Room() {
                           <p className="m-0 mt-2 text-[10.5px] leading-[1.8] text-ink3">{r.noListeners}</p>
                         ) : (
                           <ul className="m-0 mt-3.5 grid list-none grid-cols-4 gap-x-2 gap-y-4 p-0">
-                            {listeners.map((key) => (
-                              <li key={key} className="flex flex-col items-center gap-1">
-                                <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-[11.5px] font-bold text-ink2">
-                                  {initials(key)}
-                                </span>
-                                <span className="w-full break-words text-center text-[10.5px] leading-[1.5] text-ink3">
-                                  {name(key).split(' ')[0]}
-                                </span>
-                              </li>
-                            ))}
+                            {listeners.map((key) => {
+                              const href = key === 'you' ? '' : handleOf(key);
+                              const body = (
+                                <>
+                                  <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-[11.5px] font-bold text-ink2">
+                                    {initials(key)}
+                                  </span>
+                                  <span className="w-full break-words text-center text-[10.5px] leading-[1.5] text-ink3">
+                                    {name(key).split(' ')[0]}
+                                  </span>
+                                </>
+                              );
+                              return (
+                                <li key={key} className="flex flex-col items-center gap-1">
+                                  {href ? (
+                                    <Link to={'/u/' + href} aria-label={name(key)} className="flex flex-col items-center gap-1">
+                                      {body}
+                                    </Link>
+                                  ) : (
+                                    body
+                                  )}
+                                </li>
+                              );
+                            })}
                           </ul>
                         )}
                       </div>
@@ -188,22 +203,36 @@ export function Room() {
                   {r.speakersLabel}
                 </span>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-evenly lg:gap-x-4">
-                  {room.speakers.map((key) => (
-                    <div key={key} className="flex w-[96px] flex-col items-center gap-1.5 lg:w-[124px] lg:gap-2.5">
-                      <span className="stage-avatar relative grid place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] font-bold text-goldBright shadow-[0_0_0_5px_rgba(212,175,55,0.06)] lg:shadow-[0_0_0_7px_rgba(212,175,55,0.07)]">
-                        {initials(key)}
-                        <span
-                          className={
-                            'absolute -bottom-1 end-0 grid h-5 w-5 place-items-center rounded-full border bg-[#12100e] lg:h-7 lg:w-7 ' +
-                            (key === 'you' && !mic ? 'border-line text-ink3' : 'border-gold/50 text-goldBright')
-                          }
-                        >
-                          <Glyph name={key === 'you' && !mic ? 'micOff' : 'mic'} size={13} />
-                        </span>
-                      </span>
-                      <span className="stage-name w-full break-words text-center font-semibold leading-[1.5] text-ink">{name(key)}</span>
-                    </div>
-                  ))}
+                  {room.speakers.map((key) => {
+                      const href = key === 'you' ? '' : handleOf(key);
+                      const body = (
+                        <>
+                          <span className="stage-avatar relative grid place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] font-bold text-goldBright shadow-[0_0_0_5px_rgba(212,175,55,0.06)] lg:shadow-[0_0_0_7px_rgba(212,175,55,0.07)]">
+                            {initials(key)}
+                            <span
+                              className={
+                                'absolute -bottom-1 end-0 grid h-5 w-5 place-items-center rounded-full border bg-[#12100e] lg:h-7 lg:w-7 ' +
+                                (key === 'you' && !mic ? 'border-line text-ink3' : 'border-gold/50 text-goldBright')
+                              }
+                            >
+                              <Glyph name={key === 'you' && !mic ? 'micOff' : 'mic'} size={13} />
+                            </span>
+                          </span>
+                          <span className="stage-name w-full break-words text-center font-semibold leading-[1.5] text-ink">{name(key)}</span>
+                        </>
+                      );
+                      return (
+                        <div key={key} className="flex w-[96px] flex-col items-center gap-1.5 lg:w-[124px] lg:gap-2.5">
+                          {href ? (
+                            <Link to={'/u/' + href} aria-label={name(key)} className="flex w-full flex-col items-center gap-1.5 lg:gap-2.5">
+                              {body}
+                            </Link>
+                          ) : (
+                            body
+                          )}
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
 
