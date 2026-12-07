@@ -78,17 +78,22 @@ export function Security() {
 
         <button
           type="button"
-          onClick={toggle}
+          onClick={regen}
           className="min-h-11 rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
         >
-          {on ? d.turnOff : d.turnOn}
+          {d.regen}
         </button>
+        {/* Turning protection off is never the primary action on this screen: it sits under the primary and
+            keeps a quiet danger outline only while it is the button that removes something. */}
         <button
           type="button"
-          onClick={regen}
-          className="min-h-11 rounded-[10px] border border-line bg-surface px-4 text-[11.5px] font-bold text-ink"
+          onClick={toggle}
+          className={
+            'min-h-11 rounded-[10px] border px-4 text-[11.5px] font-bold ' +
+            (on ? 'border-danger/50 bg-danger/[0.06] text-danger' : 'border-line bg-surface2 text-ink')
+          }
         >
-          {d.regen}
+          {on ? d.turnOff : d.turnOn}
         </button>
       </div>
       {toast ? <Toast text={toast} /> : null}

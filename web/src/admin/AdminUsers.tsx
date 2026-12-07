@@ -196,7 +196,17 @@ export function AdminUsers() {
               <table className="w-full border-collapse text-start">
                 <thead>
                   <tr className="border-b border-line text-[10px] text-ink3">
-                    <th className="w-8 p-2" />
+                    <th className="w-8 p-2">
+                      <input
+                        type="checkbox"
+                        aria-label={u.selectAll}
+                        checked={list.length > 0 && list.every((r) => picked.includes(r.id))}
+                        ref={(el) => {
+                          if (el) el.indeterminate = picked.length > 0 && !list.every((r) => picked.includes(r.id));
+                        }}
+                        onChange={(e) => setPicked(e.target.checked ? list.map((r) => r.id) : [])}
+                      />
+                    </th>
                     <th className="p-2 text-start font-semibold">{u.cols.name}</th>
                     <th className="p-2 text-start font-semibold">{u.cols.role}</th>
                     <th className="p-2 text-start font-semibold">{u.cols.plan}</th>
