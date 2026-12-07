@@ -19,10 +19,10 @@ function Orbit() {
   const o = t.landing.hero;
 
   return (
-    <div className="relative mx-auto mt-5 h-[244px] w-full max-w-[400px] lg:mt-0 lg:h-[340px] lg:max-w-[460px]">
-      <span className="orbit-ring orbit-ring--1 absolute inset-0 m-auto h-[156px] w-[156px] rounded-full border border-gold/25 lg:h-[230px] lg:w-[230px]" aria-hidden="true" />
-      <span className="orbit-ring orbit-ring--2 absolute inset-0 m-auto h-[200px] w-[200px] rounded-full border border-gold/30 lg:h-[300px] lg:w-[300px]" aria-hidden="true" />
-      <span className="orbit-ring orbit-ring--3 absolute inset-0 m-auto h-[244px] w-[244px] rounded-full border border-gold/15 lg:h-[360px] lg:w-[360px]" aria-hidden="true" />
+    <div className="relative mx-auto mt-4 h-[212px] w-full max-w-[360px] lg:mt-0 lg:h-[340px] lg:max-w-[460px]">
+      <span className="orbit-ring orbit-ring--1 absolute inset-0 m-auto h-[132px] w-[132px] rounded-full border border-gold/25 lg:h-[230px] lg:w-[230px]" aria-hidden="true" />
+      <span className="orbit-ring orbit-ring--2 absolute inset-0 m-auto h-[172px] w-[172px] rounded-full border border-gold/30 lg:h-[300px] lg:w-[300px]" aria-hidden="true" />
+      <span className="orbit-ring orbit-ring--3 absolute inset-0 m-auto h-[212px] w-[212px] rounded-full border border-gold/15 lg:h-[360px] lg:w-[360px]" aria-hidden="true" />
 
       <div className="absolute left-1/2 top-1/2 flex h-[96px] w-[96px] lg:h-[112px] lg:w-[112px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.06] text-gold [&_svg]:h-7 [&_svg]:w-7 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.8]">
         <span className="orbit-glow pointer-events-none absolute inset-0 rounded-full" aria-hidden="true" />

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
-import { handleOf, type MemberKey } from '../content/members';
+import { handleOf, members, type MemberKey } from '../content/members';
 
 /* The faces on the featured community are four of the members the app already shows, so each one opens that
    member's page instead of being a decoration. */
@@ -37,6 +37,10 @@ export function Communities() {
   const [name, setName] = useState('');
   const [made, setMade] = useState<string[]>([]);
   const [toast, setToast] = useState('');
+
+  /* an activity row names a person the member directory already knows, so the row can open that person's page
+     without the copy file carrying a second list */
+  const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
 
   const say = (text: string) => {
     setToast(text);
@@ -173,12 +177,29 @@ export function Communities() {
         {posts.map((it, idx) => (
           <article key={it.name} className="card p-3.5">
             <header className="flex items-start gap-2.5">
-              <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[11px] font-bold text-goldBright">
-                {it.name.slice(0, 1)}
-              </span>
+              {handleByName[it.name] ? (
+                <Link
+                  to={'/u/' + handleByName[it.name]}
+                  aria-label={it.name}
+                  className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[11px] font-bold text-goldBright"
+                >
+                  {it.name.slice(0, 1)}
+                </Link>
+              ) : (
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[11px] font-bold text-goldBright">
+                  {it.name.slice(0, 1)}
+                </span>
+              )}
               <span className="flex min-w-0 flex-1 flex-col">
                 <b className="truncate text-sm2 font-bold text-ink">
-                  {it.name} <span className="font-normal text-ink3">{it.place}</span>
+                  {handleByName[it.name] ? (
+                    <Link to={'/u/' + handleByName[it.name]} className="hover:underline">
+                      {it.name}
+                    </Link>
+                  ) : (
+                    it.name
+                  )}{' '}
+                  <span className="font-normal text-ink3">{it.place}</span>
                 </b>
                 <span className="text-[10.5px] text-ink3">{it.time}</span>
               </span>
