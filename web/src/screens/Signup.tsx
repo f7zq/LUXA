@@ -449,6 +449,9 @@ export function Signup() {
                 </span>
               </label>
               {errText('terms')}
+              {/* the button below stays locked until this box is ticked, so the page says why instead of
+                  leaving a dead control */}
+              {!agreed ? <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{d.termsRequired}</p> : null}
             </div>
 
             {minor ? (
@@ -474,7 +477,7 @@ export function Signup() {
             {errText('account')}
             <button
               type="submit"
-              disabled={busy}
+              disabled={busy || !agreed || (minor && !guardian)}
               className="h-12 rounded-[10px] bg-goldgrad text-[13px] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"
             >
               {busy ? d.busy : t.auth.register.submit}

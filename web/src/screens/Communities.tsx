@@ -3,6 +3,11 @@ import { Link } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
+import { handleOf, type MemberKey } from '../content/members';
+
+/* The faces on the featured community are four of the members the app already shows, so each one opens that
+   member's page instead of being a decoration. */
+const FEATURED_MEMBERS: MemberKey[] = ['mariam', 'karim', 'nourhan', 'salma'];
 import { useI18n } from '../i18n';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
@@ -105,10 +110,15 @@ export function Communities() {
           <ClampText text={c.featured.body} className="text-sm2 leading-[1.8] text-ink2" />
           <div className="flex items-center gap-2">
             <span className="flex -space-x-1.5 rtl:space-x-reverse">
-              {['م', 'ك', 'ن', 'س'].map((ch) => (
-                <span key={ch} className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
-                  {ch}
-                </span>
+              {FEATURED_MEMBERS.map((key) => (
+                <Link
+                  key={key}
+                  to={'/u/' + handleOf(key)}
+                  aria-label={t.members[key].name}
+                  className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2"
+                >
+                  {t.members[key].initials}
+                </Link>
               ))}
             </span>
             <span className="text-[10.5px] text-ink3">{c.featured.moreMembers}</span>
