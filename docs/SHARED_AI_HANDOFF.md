@@ -1273,3 +1273,16 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Important limitation: these are proposed reference rules only. They have not been executed against a runtime implementation or compared exhaustively with the existing backend scheduler. The report explicitly records that no runtime test was run.
 - No frontend, backend, SQL, migration, RLS, API, database, learner-progress, or deployment files were changed. No production behavior was altered.
 - Next safe step: inspect the existing backend review ladder and test contract read-only, then reconcile the proposal and add executable pure-function tests in the content/algorithm scope only if the current ownership boundary permits it.
+
+
+## 2026-12-07 — Adaptive Mentor and Mastery Engine specifications
+
+- Added `docs/learning/LUXA-ADAPTIVE-MENTOR-ENGINE-SPEC.md` and `content/adaptive_mentor_test_vectors.json` (15 diagnostic cases). Defines evidence-first error diagnosis, confidence levels, distinct teaching routes, approved-asset safeguards, three-rescue limit, fresh-context transfer, and strict separation from scheduler/mastery authority.
+- Added `docs/learning/LUXA-ADAPTIVE-MENTOR-ENGINE-REPORT.md`.
+- Added `docs/learning/LUXA-MASTERY-EVIDENCE-ENGINE-SPEC.md` and `content/mastery_engine_test_vectors.json` (15 mastery cases). Defines target-version-scoped evidence, skill-specific dimensions, production rubric gates, two delayed reviews with at least one success, and protection against false mastery from duplicates, technical failures, or cross-skill substitution.
+- Added `docs/learning/LUXA-MASTERY-EVIDENCE-ENGINE-REPORT.md`.
+- Indexed both engines and their test vectors in `docs/learning/INDEX.md`.
+- Read back all six artifacts and parsed both vector JSON files; confirmed 15 unique test cases in each and both index links.
+- Important limitation: specifications and vectors are reference artifacts only; no executable engine or runtime tests were created. Existing `adaptive_mentor_rules.json`, `learning_review_policy.json`, and `learning_assessment_blueprint.json` remain unchanged and proposed/not connected.
+- No frontend, backend, SQL, migrations, RLS, APIs, database, learner progress, or deployment settings were changed.
+- Next safe phase: define the assessment item-selection/scoring reference engine, then reconcile all algorithm contracts before any runtime integration.
