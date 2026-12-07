@@ -785,8 +785,11 @@ export const fr = {
       "closeReply": "Annuler la réponse",
       "menuBlocked": "Utilisateur bloqué",
       "menuDelete": "Supprimer la conversation",
-      "menuBlock": "Bloquer l'utilisateur"
-    }
+      "menuBlock": "Bloquer l'utilisateur",
+      "newMessages": "Nouveaux messages"
+    },
+    "pickSub": "La conversation que vous ouvrez apparaît ici.",
+    "pick": "Choisissez une conversation dans la liste"
   },
   "adminHub": {
     "placeholder": "Espace réservé",

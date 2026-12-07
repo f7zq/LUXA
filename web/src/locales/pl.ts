@@ -785,8 +785,11 @@ export const pl = {
       "menuDeleted": "Rozmowa została usunięta",
       "menuUnmuted": "Powiadomienia wyłączone",
       "menuUnblocked": "Użytkownik odblokowany",
-      "menuBlocked": "Użytkownik zablokowany"
-    }
+      "menuBlocked": "Użytkownik zablokowany",
+      "newMessages": "Nowe wiadomości"
+    },
+    "pick": "Wybierz rozmowę z listy",
+    "pickSub": "Tutaj pojawi się otwarta rozmowa."
   },
   "adminHub": {
     "search": "Szukaj",

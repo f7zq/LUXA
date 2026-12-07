@@ -785,8 +785,11 @@ export const it = {
         }
       ],
       "youInitial": "Y",
-      "menuDeleted": "Conversazione eliminata"
-    }
+      "menuDeleted": "Conversazione eliminata",
+      "newMessages": "Nuovi messaggi"
+    },
+    "pickSub": "La conversazione che apri viene visualizzata qui.",
+    "pick": "Scegli una conversazione dall'elenco"
   },
   "adminHub": {
     "navTitle": "Moduli",

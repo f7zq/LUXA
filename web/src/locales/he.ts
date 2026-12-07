@@ -785,8 +785,11 @@ export const he = {
       "emoji": "אימוג'י",
       "menuMuted": "ההתראות הושתקו",
       "menuDeleted": "השיחה נמחקה",
-      "menuBlocked": "המשתמש נחסם"
-    }
+      "menuBlocked": "המשתמש נחסם",
+      "newMessages": "הודעות חדשות"
+    },
+    "pickSub": "השיחה שאתה פותח מופיעה כאן.",
+    "pick": "בחר שיחה מהרשימה"
   },
   "adminHub": {
     "placeholder": "מציין מקום",

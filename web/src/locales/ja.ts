@@ -785,8 +785,11 @@ export const ja = {
       "menuDeleted": "会話が削除されました",
       "menuMuted": "通知をミュートしました",
       "menuUnblocked": "ユーザーのブロックが解除されました",
-      "menuUnmuted": "通知のミュートが解除されました"
-    }
+      "menuUnmuted": "通知のミュートが解除されました",
+      "newMessages": "新しいメッセージ"
+    },
+    "pickSub": "開いた会話がここに表示されます。",
+    "pick": "リストから会話を選択します"
   },
   "adminHub": {
     "navTitle": "モジュール",

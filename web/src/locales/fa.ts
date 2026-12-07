@@ -785,8 +785,11 @@ export const fa = {
       "menuMuted": "اعلان‌ها بی‌صدا شدند",
       "menuDelete": "مکالمه را حذف کنید",
       "menuUnmuted": "اعلان‌ها لغو شد",
-      "menuUnblocked": "کاربر رفع انسداد شد"
-    }
+      "menuUnblocked": "کاربر رفع انسداد شد",
+      "newMessages": "پیام های جدید"
+    },
+    "pickSub": "مکالمه ای که باز می کنید اینجا نشان داده می شود.",
+    "pick": "یک مکالمه را از لیست انتخاب کنید"
   },
   "adminHub": {
     "navTitle": "ماژول ها",

@@ -785,8 +785,11 @@ export const ko = {
       "menuBlocked": "사용자가 차단됨",
       "menu": "대화 옵션",
       "menuUnblocked": "사용자가 차단 해제되었습니다.",
-      "menuMute": "알림 음소거"
-    }
+      "menuMute": "알림 음소거",
+      "newMessages": "새 메시지"
+    },
+    "pickSub": "내가 여는 대화가 여기에 표시됩니다.",
+    "pick": "목록에서 대화를 선택하세요."
   },
   "adminHub": {
     "navTitle": "모듈",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
@@ -76,7 +76,7 @@ function Conversations() {
     .filter((r) => (q.trim() ? r.name.includes(q.trim()) || r.preview.includes(q.trim()) : true));
 
   return (
-    <section className="card flex flex-col gap-3 p-3">
+    <section className="card flex flex-col gap-3 p-3 lg:h-full lg:min-h-0">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h1 className="m-0 text-title font-bold">{m.title}</h1>
@@ -153,7 +153,7 @@ function Conversations() {
         </div>
       ) : null}
 
-      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+      <ul className="m-0 flex list-none flex-col gap-1 p-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
         {shown
           .map((c) => (
           <li key={c.id}>
@@ -196,9 +196,20 @@ function Conversations() {
 }
 
 export function Messages() {
+  const { t } = useI18n();
+  const m = t.messages;
   return (
-    <Shell path="/messages" wide>
-      <Conversations />
+    <Shell path="/messages" wide panes>
+      <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
+        <Conversations />
+        <section className="card hidden flex-col items-center justify-center gap-2 p-6 text-center lg:flex lg:h-full lg:min-h-0">
+          <span className="grid h-12 w-12 place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright">
+            <Icon name="message" size={20} />
+          </span>
+          <b className="text-base2">{m.pick}</b>
+          <p className="m-0 max-w-[34ch] text-meta leading-[1.9] text-ink3">{m.pickSub}</p>
+        </section>
+      </div>
     </Shell>
   );
 }
@@ -258,11 +269,55 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
   const [toastIcon, setToastIcon] = useState<IconName>('check');
   const nav = useNavigate();
 
+  /* The thread follows its own end: it opens on the last message, follows new ones when the reader is already
+     there, and waits with a «new messages» mark when they are up the thread reading. */
+  const scroller = useRef<HTMLDivElement>(null);
+  const [atBottom, setAtBottom] = useState(true);
+  const [fresh, setFresh] = useState(0);
+  const seen = useRef(list.length);
+
+  const toBottom = (smooth: boolean) => {
+    const el = scroller.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+    setFresh(0);
+    setAtBottom(true);
+  };
+
+  const onScroll = () => {
+    const el = scroller.current;
+    if (!el) return;
+    const near = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+    setAtBottom(near);
+    if (near) setFresh(0);
+  };
+
   useEffect(() => {
     if (!toast) return;
     const id = window.setTimeout(() => setToast(''), 2400);
     return () => window.clearTimeout(id);
   }, [toast]);
+
+  /* Opening a conversation lands on its last message. */
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+    setAtBottom(true);
+    setFresh(0);
+    seen.current = list.length;
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+  }, [convId]);
+
+  /* A new message follows itself when the reader is at the end; otherwise it waits behind the mark. */
+  useEffect(() => {
+    const added = list.length - seen.current;
+    seen.current = list.length;
+    if (added <= 0) return;
+    if (atBottom) toBottom(true);
+    else setFresh((n) => n + added);
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+  }, [list.length, atBottom]);
 
   const menuItems = [
     { label: th.menuProfile, icon: 'user' as const, run: () => nav('/profile') },
@@ -315,18 +370,20 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
     setDraft('');
     setReply(null);
     setPicker(false);
+    /* the reader's own message always takes the thread to the end */
+    toBottom(true);
   };
 
   const target = reply === null ? null : list[reply];
 
   return (
-    <Shell path="/messages" wide>
-      <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
-        <div className="hidden lg:block">
+    <Shell path="/messages" wide panes>
+      <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
+        <div className="hidden lg:block lg:h-full lg:min-h-0">
           <Conversations />
         </div>
 
-        <section className="card flex h-[calc(100dvh-176px)] flex-col overflow-hidden p-0 lg:h-auto lg:min-h-[560px]">
+        <section className="card relative flex h-[calc(100dvh-176px)] flex-col overflow-hidden p-0 lg:h-full lg:min-h-0">
           <header className="relative flex items-center gap-2.5 border-b border-line px-3 py-2.5">
             <span className="relative flex-none">
               <button
@@ -379,7 +436,7 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
             </Link>
           </header>
 
-          <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 py-3">
+          <div ref={scroller} onScroll={onScroll} className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 pb-6 pt-3">
             <span className="mx-auto rounded-full border border-line bg-surface2 px-3 py-1 text-[11px] text-ink3">{th.today}</span>
             {list.map((m, i) => {
               const prev = list[i - 1];
@@ -452,6 +509,18 @@ export function Thread({ mode = 'base' }: { mode?: Mode }) {
               <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold">{th.initials}</span>
               {th.typing}
             </div>
+            {fresh > 0 ? (
+              <button
+                type="button"
+                onClick={() => toBottom(true)}
+                className="sticky bottom-1 z-10 mx-auto flex items-center gap-1.5 rounded-full border border-gold/50 bg-surface2 px-3 py-1.5 text-[11px] font-semibold text-goldBright shadow-pop"
+              >
+                <span className="rotate-90">
+                  <Icon name="chevron" size={12} />
+                </span>
+                {th.newMessages} · <span className="font-en">{fresh}</span>
+              </button>
+            ) : null}
           </div>
 
           {target ? (

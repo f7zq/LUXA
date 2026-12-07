@@ -618,6 +618,8 @@ export const en: Dict = {
     search: 'Search conversations...',
     tabs: { all: 'All', unread: 'Unread', groups: 'Groups' },
     note: 'Private messages between two people only.',
+    pick: 'Pick a conversation from the list',
+    pickSub: 'The conversation you open shows up here.',
     conversations: [
       { initials: 'S', name: 'Salwa Abdelrahman', preview: 'The listening club link I sent you', time: '2:40 PM', unread: 2, online: false, active: true },
       { initials: 'Y', name: 'Youssef Kamel', preview: 'Typing...', time: '2:36 PM', unread: 0, online: true, active: false },
@@ -630,6 +632,7 @@ export const en: Dict = {
       initials: 'S',
       name: 'Salwa Abdelrahman',
       pinned: 'Pinned',
+      newMessages: 'New messages',
       back: 'Back',
       menu: 'Conversation options',
       today: 'Today',

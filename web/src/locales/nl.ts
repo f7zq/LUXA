@@ -785,8 +785,11 @@ export const nl = {
       "menuDelete": "Gesprek verwijderen",
       "menuUnblocked": "Gebruiker gedeblokkeerd",
       "menuMuted": "Meldingen gedempt",
-      "menuBlocked": "Gebruiker geblokkeerd"
-    }
+      "menuBlocked": "Gebruiker geblokkeerd",
+      "newMessages": "Nieuwe berichten"
+    },
+    "pickSub": "Het gesprek dat je opent, wordt hier weergegeven.",
+    "pick": "Kies een gesprek uit de lijst"
   },
   "adminHub": {
     "navTitle": "Modules",

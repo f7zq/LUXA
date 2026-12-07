@@ -399,6 +399,8 @@ export const messages = {
   search: '⟦ابحث|ابحثي⟧ في المحادثات...',
   tabs: { all: 'الكل', unread: 'غير مقروءة', groups: 'مجموعات' },
   note: 'الرسائل الخاصة بين طرفين اثنين فقط.',
+  pick: 'اختر محادثة من القائمة',
+  pickSub: 'تظهر المحادثة المفتوحة هنا.',
   conversations: [
     { initials: 'س', name: 'سلوى عبد الرحمن', preview: 'الرابط اللي بعته لك عن نادي الاستماع', time: '٢:٤٠ م', unread: 2, online: false, active: true },
     { initials: 'ي', name: 'يوسف كامل', preview: 'يكتب الآن...', time: '٢:٣٦ م', unread: 0, online: true, active: false },
@@ -414,6 +416,7 @@ export const messages = {
     back: 'رجوع',
     menu: 'خيارات المحادثة',
     today: 'اليوم',
+    newMessages: 'رسائل جديدة',
     typing: 'يكتب الآن...',
     placeholder: '⟦اكتب|اكتبي⟧ رسالة...',
     send: 'إرسال',

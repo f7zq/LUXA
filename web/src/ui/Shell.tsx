@@ -242,10 +242,15 @@ function PlusCard() {
   );
 }
 
-export function SideNav({ path }: { path: string }) {
+export function SideNav({ path, flush = false }: { path: string; flush?: boolean }) {
   const { t } = useI18n();
   return (
-    <aside className="sticky top-[92px] hidden flex-col gap-[18px] lg:flex">
+    <aside
+      className={
+        'hidden flex-col gap-[18px] lg:flex ' +
+        (flush ? 'relative h-full min-h-0 overflow-y-auto pe-1' : 'sticky top-[92px]')
+      }
+    >
       <nav className="flex flex-col gap-[18px]" aria-label={t.nav.aria}>
         {t.nav.groups.map((g) => (
           <div key={g.title} className="flex flex-col gap-1">
@@ -342,6 +347,9 @@ function useMoreSlot(path: string) {
     while (block && block.parentElement && block.parentElement.parentElement !== main) block = block.parentElement;
     const host = document.createElement('div');
     host.setAttribute('data-more-slot', 'mobile');
+    /* the list belongs to the phone; on desktop the side column carries it, and an empty grid item would
+       push the next block onto a new row */
+    host.className = 'lg:hidden';
     if (block && block.parentElement) block.insertAdjacentElement('afterend', host);
     else main.prepend(host);
     setSlot(host);
@@ -359,36 +367,45 @@ export function Shell({
   path,
   bare = false,
   wide = false,
+  panes = false,
 }: {
   children: React.ReactNode;
   path: string;
   bare?: boolean;
   wide?: boolean;
+  /* `panes` hands the whole content area to the screen and stops the page itself from scrolling: the middle
+     column takes the width the side column would have used, and whatever the screen puts inside scrolls in its
+     own box. The messages screen is the one that needs it. */
+  panes?: boolean;
 }) {
   const loc = useLocation();
   const p = path || loc.pathname;
   const moreSlot = useMoreSlot(p);
   return (
     <MoreProvider>
-    <div className="min-h-screen bg-page">
+    <div className={'min-h-screen bg-page' + (panes && !bare ? ' lg:flex lg:h-screen lg:flex-col lg:overflow-hidden' : '')}>
       <TopBar wide={wide} />
       <div
         className={
-          'mx-auto lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 ' +
+          (panes ? '' : 'mx-auto ') +
           /* The three columns fill the window instead of sitting in a capped box: the two sides keep the width the
              mockups gave them and the middle takes whatever is left, so a wide screen grows the feed rather than
              leaving an empty band at either edge. Only the page's own padding stays at the sides. */
           (bare
             ? 'block'
-            : 'lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)] ' + (wide ? 'xl:px-10' : 'xl:px-8'))
+            : panes
+              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 ' +
+                (wide ? 'xl:px-10' : 'xl:px-8')
+              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(220px,252px)_minmax(0,1fr)_minmax(220px,248px)] ' +
+                (wide ? 'xl:px-10' : 'xl:px-8'))
         }
       >
-        {bare ? null : <SideNav path={p} />}
-        <main className="px-page pb-[84px] lg:px-0 lg:pb-0">
+        {bare ? null : <SideNav path={p} flush={panes} />}
+        <main className={'px-page pb-[84px] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
           {children}
           {moreSlot ? createPortal(<MoreRows compact />, moreSlot) : null}
         </main>
-        {bare ? null : <SideColumn />}
+        {bare || panes ? null : <SideColumn />}
       </div>
       <TabBar path={p} />
       <NotifyHost />

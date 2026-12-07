@@ -785,8 +785,11 @@ export const es = {
           "text": "Lo miraré y te responderé."
         }
       ],
-      "menuDeleted": "Conversación eliminada"
-    }
+      "menuDeleted": "Conversación eliminada",
+      "newMessages": "Nuevos mensajes"
+    },
+    "pick": "Elija una conversación de la lista",
+    "pickSub": "La conversación que abres aparece aquí."
   },
   "adminHub": {
     "navTitle": "Módulos",

@@ -785,8 +785,11 @@ export const de = {
       "menuDeleted": "Konversation gelöscht",
       "menuBlocked": "Benutzer blockiert",
       "badgeBlocked": "Blockiert",
-      "menuUnblocked": "Benutzer entsperrt"
-    }
+      "menuUnblocked": "Benutzer entsperrt",
+      "newMessages": "Neue Nachrichten"
+    },
+    "pickSub": "Die Konversation, die Sie öffnen, wird hier angezeigt.",
+    "pick": "Wählen Sie eine Konversation aus der Liste aus"
   },
   "adminHub": {
     "navTitle": "Module",

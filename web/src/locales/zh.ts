@@ -785,8 +785,11 @@ export const zh = {
         }
       ],
       "menuUnblocked": "用户已解锁",
-      "menuDeleted": "对话已删除"
-    }
+      "menuDeleted": "对话已删除",
+      "newMessages": "新消息"
+    },
+    "pick": "从列表中选择一个对话",
+    "pickSub": "您打开的对话将显示在此处。"
   },
   "adminHub": {
     "placeholder": "占位符",

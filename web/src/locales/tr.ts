@@ -785,8 +785,11 @@ export const tr = {
           "time": "14:41"
         }
       ],
-      "emoji": "Emoji"
-    }
+      "emoji": "Emoji",
+      "newMessages": "Yeni mesajlar"
+    },
+    "pick": "Listeden bir konuşma seçin",
+    "pickSub": "Açtığınız görüşme burada görünür."
   },
   "adminHub": {
     "search": "Aramak",

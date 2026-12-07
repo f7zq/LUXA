@@ -785,8 +785,11 @@ export const sv = {
       "menuUnblocked": "Användare avblockerad",
       "emoji": "Emoji",
       "menuBlocked": "Användare blockerad",
-      "menuDeleted": "Konversationen raderades"
-    }
+      "menuDeleted": "Konversationen raderades",
+      "newMessages": "Nya meddelanden"
+    },
+    "pick": "Välj en konversation från listan",
+    "pickSub": "Konversationen du öppnar visas här."
   },
   "adminHub": {
     "all": "Alla",

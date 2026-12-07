@@ -785,8 +785,11 @@ export const pt = {
           "time": "14h41"
         }
       ],
-      "menuDeleted": "Conversa excluída"
-    }
+      "menuDeleted": "Conversa excluída",
+      "newMessages": "Novas mensagens"
+    },
+    "pickSub": "A conversa que você abre aparece aqui.",
+    "pick": "Escolha uma conversa na lista"
   },
   "adminHub": {
     "navTitle": "Módulos",

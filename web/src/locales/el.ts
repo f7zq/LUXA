@@ -785,8 +785,11 @@ export const el = {
       "badgeBlocked": "Αποκλεισμένος",
       "menuUnblocked": "Ο χρήστης ξεμπλοκαρίστηκε",
       "menuDeleted": "Η συνομιλία διαγράφηκε",
-      "emoji": "Emoji"
-    }
+      "emoji": "Emoji",
+      "newMessages": "Νέα μηνύματα"
+    },
+    "pickSub": "Η συνομιλία που ανοίγετε εμφανίζεται εδώ.",
+    "pick": "Επιλέξτε μια συνομιλία από τη λίστα"
   },
   "adminHub": {
     "navTitle": "Ενότητες",

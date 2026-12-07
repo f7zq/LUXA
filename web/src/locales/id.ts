@@ -785,8 +785,11 @@ export const id = {
       "menuBlocked": "Pengguna diblokir",
       "menuUnmuted": "Notifikasi dibunyikan",
       "menuMuted": "Notifikasi dibisukan",
-      "menuMute": "Bisukan notifikasi"
-    }
+      "menuMute": "Bisukan notifikasi",
+      "newMessages": "Pesan baru"
+    },
+    "pickSub": "Percakapan yang Anda buka muncul di sini.",
+    "pick": "Pilih percakapan dari daftar"
   },
   "adminHub": {
     "navTitle": "Modul",
