@@ -65,6 +65,11 @@ export function Room() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [lines.length]);
 
+  /* the room always opens at the top of the page, not wherever the chat pushed it */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   if (!room) {
     return (
       <Shell path="/rooms">
@@ -91,7 +96,7 @@ export function Room() {
 
   return (
     <Shell path="/rooms" panes>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 pt-4 lg:pt-1">
         {/* the room header: name, topic, live chip with the real head count, and the two actions */}
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
@@ -131,14 +136,14 @@ export function Room() {
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
               <div className="relative flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
                 {room.speakers.map((key) => (
-                  <div key={key} className="flex w-[100px] flex-col items-center gap-2">
+                  <div key={key} className="flex w-[112px] flex-col items-center gap-2">
                     <span className="relative grid h-[76px] w-[76px] place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] text-[19px] font-bold text-goldBright shadow-[0_0_0_6px_rgba(212,175,55,0.06)]">
                       {initials(key)}
                       <span className="absolute -bottom-1 end-0 grid h-6 w-6 place-items-center rounded-full border border-gold/50 bg-[#12100e] text-goldBright">
                         <Glyph name="mic" size={12} />
                       </span>
                     </span>
-                    <span className="text-center text-[11.5px] font-semibold leading-tight text-ink">{name(key)}</span>
+                    <span className="w-full break-words text-center text-[11.5px] font-semibold leading-[1.6] text-ink">{name(key)}</span>
                   </div>
                 ))}
               </div>
@@ -149,13 +154,13 @@ export function Room() {
               <h2 className="m-0 text-[11px] font-bold text-ink">
                 {r.listenersTitle} · {room.listeners.length}
               </h2>
-              <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-4 gap-y-3 p-0">
+              <ul className="m-0 mt-3 flex list-none flex-wrap justify-center gap-x-4 gap-y-4 p-0 lg:gap-x-8">
                 {room.listeners.map((key) => (
-                  <li key={key} className="flex w-[54px] flex-col items-center gap-1.5">
+                  <li key={key} className="flex w-[64px] flex-col items-center gap-1.5">
                     <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-ink2">
                       {initials(key)}
                     </span>
-                    <span className="text-center text-[9.5px] leading-tight text-ink3">{name(key).split(' ')[0]}</span>
+                    <span className="w-full break-words text-center text-[9.5px] leading-[1.5] text-ink3">{name(key).split(' ')[0]}</span>
                   </li>
                 ))}
               </ul>
