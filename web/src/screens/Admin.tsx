@@ -148,12 +148,9 @@ export function Admin() {
   const [backupAt, setBackupAt] = useState<string | null>(null);
 
   return (
-    <Shell path="/admin">
+    <Shell path="/admin" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{a.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{a.title}</h1>
-          <p className="m-0 mt-2 text-meta leading-[1.9] text-ink2">{a.sub}</p>
-        </header>
+        <p className="m-0 text-meta leading-[1.9] text-ink2">{a.sub}</p>
 
         {/* the modules are grouped instead of running as one long row: related screens sit under their own
             caption, so eleven destinations read as four clusters at any width */}
@@ -1147,11 +1144,12 @@ export function AdminReports() {
   const list = r.items.filter((it) => (filter === 'all' ? true : state[it.id] === filter));
 
   return (
-    <Shell path="/admin/reports">
+    <Shell
+      path="/admin/reports"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{r.title}</h1>}
+    >
       <div className="flex flex-col gap-3">
-        <header className="pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{r.title}</h1>
-        </header>
+
 
         <div className="flex items-center gap-2">
           {(['open', 'review', 'closed'] as const).map((k) => (

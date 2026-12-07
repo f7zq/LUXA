@@ -70,6 +70,9 @@ const isOn = (path: string, to: string) => {
 export function TopBar({ wide = false }: { wide?: boolean }) {
   const { t } = useI18n();
   const { s } = useStore();
+  /* the search screen draws the field the reader types in, so the bar keeps its own search control off that
+     screen instead of stacking a second, dead one above it */
+  const onSearch = useLocation().pathname === '/search';
   const unread = t.notifications.items.filter((n) => n.unread && !s.notifRead.includes(n.id)).length;
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
@@ -133,6 +136,7 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
             </Link>
           </>
         )}
+        {onSearch ? null : (
         <Link
           to="/search"
           aria-label={t.app.search}
@@ -142,6 +146,7 @@ export function TopBar({ wide = false }: { wide?: boolean }) {
           <span className="hidden truncate lg:inline">{t.app.search}</span>
           <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
         </Link>
+        )}
         </div>
       </div>
     </header>
@@ -362,7 +367,9 @@ function useMoreSlot(path: string) {
     host.setAttribute('data-more-slot', 'mobile');
     /* the list belongs to the phone; on desktop the side column carries it, and an empty grid item would
        push the next block onto a new row */
-    host.className = 'lg:hidden';
+    /* the list is a block of its own at the foot of the screen, so it carries the same gap the screen's own
+       blocks use: without it the card sat flush against whatever block ended the page */
+    host.className = 'lg:hidden mt-3.5';
     /* the phone gets the card after the screen's own content, never in front of it: a card above the first block
        made the reader scroll past a menu before reaching the page they asked for */
     main.appendChild(host);
@@ -425,7 +432,7 @@ export function Shell({
         {bare ? null : <SideNav path={p} flush={panes} />}
         <main className={'px-page pb-[calc(96px+env(safe-area-inset-bottom))] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
           {head ? (
-            <div className="flex items-center gap-3 pb-1">
+            <div className="flex items-center gap-3 pb-3">
               {showBack ? (
                 <button
                   type="button"
@@ -441,7 +448,7 @@ export function Shell({
               {head}
             </div>
           ) : showBack ? (
-            <div className="pb-1">
+            <div className="pb-3">
               <button
                 type="button"
                 onClick={goBack}

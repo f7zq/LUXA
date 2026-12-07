@@ -235,11 +235,14 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
   };
 
   return (
-    <Shell path={standalone ? '/settings' : '/profile/settings'}>
+    <Shell
+      path={standalone ? '/settings' : '/profile/settings'}
+      head={
+        <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{standalone ? s.title : p.title}</h1>
+      }
+    >
       <div className="flex flex-col gap-3">
-        <header className="flex items-start justify-between gap-2 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{standalone ? s.title : p.title}</h1>
-        </header>
+
 
         {standalone ? null : <ProfileHeader say={say} />}
 

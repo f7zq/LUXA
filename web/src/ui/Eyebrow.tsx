@@ -1,13 +1,10 @@
-/* The English label that rides with an Arabic line. Arabic reads first; the English sits under it small and
-   quiet, so the interface speaks Arabic while the English term stays visible where the mockups show it. In
-   English the Arabic line is empty and only the label renders. */
-export function Eyebrow({ ar, en, className = '' }: { ar: string; en: string; className?: string }) {
-  return (
-    <span className={`flex flex-col gap-[3px] ${className}`}>
-      {ar ? <b className="text-[11px] font-bold leading-tight text-goldBright">{ar}</b> : null}
-      <span dir="ltr" className="font-en text-[8.5px] font-semibold uppercase leading-none tracking-[0.16em] text-ink3">
-        {en}
-      </span>
-    </span>
-  );
+import { useI18n } from '../i18n';
+
+/* The label that rides above a line. The interface speaks Arabic, so in Arabic the label is the Arabic term and
+   the English caps kicker the mockups carried is gone; in English the same place carries the English wording. */
+export function Eyebrow({ ar, en, className = '' }: { ar: string; en?: string; className?: string }) {
+  const { lang } = useI18n();
+  const label = lang === 'ar' ? ar : (en ?? '');
+  if (!label) return null;
+  return <b className={'block text-[11px] font-bold leading-tight text-goldBright ' + className}>{label}</b>;
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Shell, PageHead } from '../ui/Shell';
+import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 
 /* The voice rooms list. The speaker and listener counts are the length of the member lists the build already
@@ -11,20 +11,22 @@ export function Rooms() {
   const [note, setNote] = useState(false);
 
   return (
-    <Shell path="/rooms">
+    <Shell
+      path="/rooms"
+      head={
+        <>
+          <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{r.title}</h1>
+          <button
+            type="button"
+            onClick={() => setNote((v) => !v)}
+            className="ms-auto h-8 flex-none rounded-full border border-gold/45 bg-gold/[0.08] px-3.5 text-[11px] font-semibold text-goldBright"
+          >
+            {r.create}
+          </button>
+        </>
+      }
+    >
       <div className="flex flex-col gap-3">
-        <PageHead
-          title={r.title}
-          aside={
-            <button
-              type="button"
-              onClick={() => setNote((v) => !v)}
-              className="h-9 rounded-full border border-gold/45 bg-gold/[0.08] px-4 text-[11px] font-semibold text-goldBright"
-            >
-              {r.create}
-            </button>
-          }
-        />
         <p className="m-0 text-meta leading-[1.9] text-ink3">{r.sub}</p>
         {note ? (
           <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[10.5px] leading-[1.8] text-ink3">

@@ -8,7 +8,6 @@ import { isEgyptVisitor } from '../lib/egypt';
 import { useStore } from '../store';
 import { KIDS_TIER } from '../lib/kidsPlan';
 import { SettingsTabs } from '../ui/ScreenLinks';
-import { Eyebrow } from '../ui/Eyebrow';
 
 /* 50 · 51 — /subscription. اختيار الباقة، رقم المحفظة، وإثبات التحويل.
    الأسعار أرقام بيانات مش نصوص مترجمة. الزرار الذهبي الوحيد في الشاشة هو "أرسل الطلب". */
@@ -74,13 +73,9 @@ export function Subscription() {
   };
 
   return (
-    <Shell path="/subscription">
+    <Shell path="/subscription" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="flex flex-col items-end gap-1 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-          <Eyebrow ar="" en={d.kicker} />
-          <span className="text-[10.5px] leading-[1.7] text-ink3">{egypt ? d.sub : d.subPlain}</span>
-        </header>
+        <p className="m-0 text-[10.5px] leading-[1.7] text-ink3">{egypt ? d.sub : d.subPlain}</p>
 
         <SettingsTabs path="/subscription" />
 

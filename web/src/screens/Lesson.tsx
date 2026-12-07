@@ -16,11 +16,9 @@ export function Lesson() {
   const [open, setOpen] = useState<string | null>('u3');
 
   return (
-    <Shell path="/lesson">
+    <Shell path="/lesson" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{l.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{l.title}</h1>
-        </header>
+
         <section className="card overflow-hidden p-0">
           <div className="flex flex-col gap-2 p-3.5">
             <Eyebrow ar="" en={l.hero.kicker} />

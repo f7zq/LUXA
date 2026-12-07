@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import * as Tabs from '@radix-ui/react-tabs';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { motion, useReducedMotion } from 'framer-motion';
-import { PageHead, Shell } from '../ui/Shell';
+import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
@@ -918,8 +918,7 @@ export function Home() {
   }, [toast]);
 
   return (
-    <Shell path="/">
-      <PageHead title={t.home.title} />
+    <Shell path="/" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.home.title}</h1>}>
       <div className="flex flex-col gap-3.5">
         <Stories onOpen={(index, mine) => setStory({ index, mine })} />
         <WordCard />

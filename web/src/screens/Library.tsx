@@ -73,13 +73,9 @@ export function Library() {
   );
 
   return (
-    <Shell path="/library">
+    <Shell path="/library" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{L.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="flex flex-col items-end gap-1 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{L.title}</h1>
-          <Eyebrow ar="" en={L.kicker} />
-          <span className="mt-0.5 text-end text-[10.5px] leading-[1.9] text-ink3">{L.subtitle}</span>
-        </header>
+        <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{L.subtitle}</p>
 
         <section className="card-warm hidden items-center gap-4 px-4 py-3.5 lg:flex">
           <div className="min-w-0 flex-1">

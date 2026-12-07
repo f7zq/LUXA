@@ -5,7 +5,6 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
-import { Eyebrow } from '../ui/Eyebrow';
 
 /* 26 · 89 — /search. بحث واحد على كل المحتوى: كلمات ودرس ومكتبة.
    الكتابة بترشّح فعلًا، وشرائح النوع بترشّح بالتصنيف، والعدّاد بيتحرّك معاهم. */
@@ -69,15 +68,9 @@ export function Search() {
   }, [matched]);
 
   return (
-    <Shell path="/search">
+    <Shell path="/search" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="flex flex-col gap-1 pt-1">
-          <div className="flex flex-col items-end gap-1 md:flex-row-reverse md:items-baseline md:justify-between">
-            <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-            <Eyebrow ar="" en={d.kicker} />
-          </div>
-          <span className="text-end text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
-        </header>
+
 
         <div className="flex items-center gap-2">
           <button

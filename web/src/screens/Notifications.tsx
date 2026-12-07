@@ -136,15 +136,14 @@ export function Notifications() {
   );
 
   return (
-    <Shell path="/notifications">
-      <div className="flex flex-col gap-3">
-        <header className="flex items-start justify-between gap-2 pt-1">
-          <div className="flex flex-col gap-1">
-            <h1 className="m-0 text-title font-bold text-ink">{n.title}</h1>
-            <span className="text-[11px] text-ink3">
-              {unread} {n.unreadUnit}
-            </span>
-          </div>
+    <Shell
+      path="/notifications"
+      head={
+        <>
+          <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{n.title}</h1>
+          <span className="ms-auto hidden flex-none text-[11px] text-ink3 sm:inline">
+            {unread} {n.unreadUnit}
+          </span>
           <button
             type="button"
             disabled={unread === 0}
@@ -159,7 +158,11 @@ export function Notifications() {
           >
             {n.markAll}
           </button>
-        </header>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-3">
+
 
         <div className="flex gap-1.5 rounded-full border border-line bg-surface2 p-1 lg:w-[230px] lg:self-end">
           {(['activity', 'prefs'] as const).map((k) => (

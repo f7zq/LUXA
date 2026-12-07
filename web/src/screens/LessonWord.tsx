@@ -7,7 +7,6 @@ import { MediaCard } from './trainParts';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
-import { Eyebrow } from '../ui/Eyebrow';
 
 /* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
    والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
@@ -130,27 +129,25 @@ export function LessonWord() {
   );
 
   return (
-    <Shell path="/lesson/new-word">
+    <Shell
+      path="/lesson/new-word"
+      head={
+        <>
+          <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">
+            {l.title} · {unit}
+          </h1>
+          <span className="ms-auto flex-none text-[11px] font-semibold text-ink2" dir="ltr">
+            3 / 6
+          </span>
+        </>
+      }
+    >
       <div className="flex flex-col gap-3">
-        <header className="flex flex-col gap-1.5 pt-1">
-          <div className="flex items-end justify-between gap-3">
-            <h1 className="m-0 text-title font-bold text-ink">
-              {l.title} · {unit}
-            </h1>
-            <span className="text-[11px] font-semibold text-ink2" dir="ltr">
-              3 / 6
-            </span>
-          </div>
-          <Eyebrow ar={l.kickerAr} en={l.kicker} />
-          <div className="mt-0.5 flex gap-1">
-            {STEPS.map((s, k) => (
-              <span
-                key={s}
-                className={'h-1 flex-1 rounded-full ' + (k < 3 ? 'bg-goldgrad' : 'bg-surface2')}
-              />
-            ))}
-          </div>
-        </header>
+        <div className="flex gap-1">
+          {STEPS.map((s, k) => (
+            <span key={s} className={'h-1 flex-1 rounded-full ' + (k < 3 ? 'bg-goldgrad' : 'bg-surface2')} />
+          ))}
+        </div>
 
         <div className="flex flex-wrap items-center justify-center gap-1.5 lg:hidden">
           {STEPS.map((s) => (

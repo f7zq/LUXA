@@ -5,7 +5,6 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { SettingsTabs } from '../ui/ScreenLinks';
-import { Eyebrow } from '../ui/Eyebrow';
 
 /* 54 · 55 — /orders. كل طلب بحالته ورقمه. البحث بيرشّح بالرقم فعلًا، والإلغاء بيغيّر الحالة.
    الأرقام والتواريخ بيانات، مش نصوص مترجمة. */
@@ -68,13 +67,9 @@ export function Orders() {
     s === 'active' ? 'border-gold/50 text-goldBright' : s === 'rejected' ? 'border-line text-ink3/70' : s === 'canceled' ? 'border-line text-ink3' : 'border-line text-ink3';
 
   return (
-    <Shell path="/orders">
+    <Shell path="/orders" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <header className="flex flex-col items-end gap-1 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-          <Eyebrow ar="" en={d.kicker} />
-          <span className="text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
-        </header>
+        <p className="m-0 text-[10.5px] leading-[1.7] text-ink3">{d.sub}</p>
 
         <SettingsTabs path="/orders" />
 
