@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "status": "reference-golden-vectors-not-executed-as-runtime",
+  "policy_ref": "content/composite_learning_pack_policy.json",
+  "cases": [
+    {
+      "id": "empty-pack",
+      "input": {
+        "pack_id": "LP-D01",
+        "day": 1,
+        "child_ids": []
+      },
+      "expected": {
+        "valid": false,
+        "reason": "EXPECTED_COUNT_MISMATCH"
+      }
+    },
+    {
+      "id": "single-segment-exact-limit",
+      "input": {
+        "pack_id": "LP-D01",
+        "day": 1,
+        "child_ids": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6",
+          "a7",
+          "a8",
+          "a9",
+          "a10",
+          "a11",
+          "a12",
+          "a13",
+          "a14",
+          "a15",
+          "a16",
+          "a17",
+          "a18",
+          "a19",
+          "a20"
+        ],
+        "max": 20
+      },
+      "expected": {
+        "valid": true,
+        "segment_count": 1,
+        "child_count": 20
+      }
+    },
+    {
+      "id": "two-segments-no-loss",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6",
+          "v7",
+          "v8",
+          "v9",
+          "v10",
+          "v11",
+          "v12",
+          "v13",
+          "v14",
+          "v15",
+          "v16",
+          "v17",
+          "v18",
+          "v19",
+          "v20",
+          "v21"
+        ],
+        "max": 20
+      },
+      "expected": {
+        "valid": true,
+        "segment_count": 2,
+        "segment_sizes": [
+          20,
+          1
+        ],
+        "reconstructed_count": 21
+      }
+    },
+    {
+      "id": "largest-observed-pack",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v1",
+          "v2",
+          "v3",
+          "v4",
+          "v5",
+          "v6",
+          "v7",
+          "v8",
+          "v9",
+          "v10",
+          "v11",
+          "v12",
+          "v13",
+          "v14",
+          "v15",
+          "v16",
+          "v17",
+          "v18",
+          "v19",
+          "v20",
+          "v21",
+          "v22",
+          "v23",
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31",
+          "v32",
+          "v33",
+          "v34",
+          "v35",
+          "v36",
+          "v37",
+          "v38",
+          "v39",
+          "v40",
+          "v41",
+          "v42",
+          "v43",
+          "v44",
+          "v45",
+          "v46",
+          "v47",
+          "v48",
+          "v49",
+          "v50",
+          "v51",
+          "v52",
+          "v53",
+          "v54",
+          "v55",
+          "v56",
+          "v57",
+          "v58",
+          "v59",
+          "v60",
+          "v61",
+          "v62"
+        ],
+        "max": 20
+      },
+      "expected": {
+        "valid": true,
+        "segment_count": 4,
+        "segment_sizes": [
+          20,
+          20,
+          20,
+          2
+        ],
+        "reconstructed_count": 62
+      }
+    },
+    {
+      "id": "duplicate-child",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v1",
+          "v2",
+          "v1"
+        ],
+        "expected_child_count": 3
+      },
+      "expected": {
+        "valid": false,
+        "reason": "CHILD_ID_DUPLICATE"
+      }
+    },
+    {
+      "id": "missing-child-reference",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v1",
+          "missing"
+        ],
+        "resolved_ids": [
+          "v1"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "reason": "CHILD_REFERENCE_MISSING"
+      }
+    },
+    {
+      "id": "declared-count-mismatch",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v1",
+          "v2"
+        ],
+        "expected_child_count": 3
+      },
+      "expected": {
+        "valid": false,
+        "reason": "EXPECTED_COUNT_MISMATCH"
+      }
+    },
+    {
+      "id": "unPinned-source",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v1"
+        ],
+        "source_commit": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "SOURCE_SNAPSHOT_UNPINNED"
+      }
+    },
+    {
+      "id": "source-order-preserved",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v9",
+          "v2",
+          "v7",
+          "v1"
+        ],
+        "max": 2
+      },
+      "expected": {
+        "valid": true,
+        "segments": [
+          [
+            "v9",
+            "v2"
+          ],
+          [
+            "v7",
+            "v1"
+          ]
+        ],
+        "reconstructed_ids": [
+          "v9",
+          "v2",
+          "v7",
+          "v1"
+        ]
+      }
+    },
+    {
+      "id": "segment-ids-stable",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_ids": [
+          "v1",
+          "v2",
+          "v3"
+        ],
+        "max": 2
+      },
+      "expected": {
+        "segment_ids": [
+          "LP-D11:S01",
+          "LP-D11:S02"
+        ]
+      }
+    },
+    {
+      "id": "legacy-consumer-over-limit",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_count": 62,
+        "legacy_limit": 20,
+        "consumer": "legacy-flat"
+      },
+      "expected": {
+        "import_ready": false,
+        "reason": "LEGACY_CONSUMER_LIMIT_EXCEEDED",
+        "children_preserved": 62
+      }
+    },
+    {
+      "id": "composite-consumer-acknowledged",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_count": 62,
+        "consumer": "composite-aware",
+        "manifest_checksum_valid": true,
+        "acknowledged_checksum": true,
+        "all_children_resolve": true
+      },
+      "expected": {
+        "import_ready": true
+      }
+    },
+    {
+      "id": "composite-consumer-missing-ack",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "child_count": 62,
+        "consumer": "composite-aware",
+        "manifest_checksum_valid": true,
+        "acknowledged_checksum": false,
+        "all_children_resolve": true
+      },
+      "expected": {
+        "import_ready": false,
+        "reason": "MANIFEST_CHECKSUM_MISMATCH"
+      }
+    },
+    {
+      "id": "atomic-group-too-large",
+      "input": {
+        "pack_id": "LP-D11",
+        "day": 11,
+        "atomic_group_size": 22,
+        "max": 20
+      },
+      "expected": {
+        "valid": false,
+        "reason": "ATOMIC_GROUP_EXCEEDS_LIMIT"
+      }
+    },
+    {
+      "id": "segment-completion-not-pack-completion",
+      "input": {
+        "pack_id": "LP-D11",
+        "required_children": 62,
+        "completed_children": 20,
+        "completed_segments": 1
+      },
+      "expected": {
+        "pack_complete": false
+      }
+    },
+    {
+      "id": "pack-completion-all-evidence-present",
+      "input": {
+        "pack_id": "LP-D11",
+        "required_children": 3,
+        "valid_child_evidence": [
+          "v1",
+          "v2",
+          "v3"
+        ]
+      },
+      "expected": {
+        "pack_complete": true
+      }
+    },
+    {
+      "id": "retry-is-idempotent",
+      "input": {
+        "pack_id": "LP-D11",
+        "child_id": "v1",
+        "same_completion_evidence_submitted_twice": true
+      },
+      "expected": {
+        "unique_evidence_count": 1
+      }
+    },
+    {
+      "id": "changed-order-changes-checksum",
+      "input": {
+        "pack_id": "LP-D11",
+        "first_order": [
+          "v1",
+          "v2"
+        ],
+        "second_order": [
+          "v2",
+          "v1"
+        ]
+      },
+      "expected": {
+        "checksums_equal": false
+      }
+    },
+    {
+      "id": "catchup-day-remains-review-only",
+      "input": {
+        "pack_id": "LP-D14",
+        "day": 14,
+        "type": "catch-up-review",
+        "new_child_count": 1
+      },
+      "expected": {
+        "valid": false,
+        "reason": "new-content-on-catchup-day"
+      }
+    }
+  ],
+  "invariants": [
+    "Flattening the segments reproduces the exact original ordered child-ID stream.",
+    "No canonical child activity is created, copied, dropped, or renamed.",
+    "Segment completion is not logical-pack completion.",
+    "Mastery, review scheduling, and assessment scoring remain owned by their respective engines.",
+    "Legacy consumers never receive an oversized flat list.",
+    "Identical pinned inputs and policy version produce an identical manifest checksum."
+  ]
+}
