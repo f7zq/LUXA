@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
+import { speak } from '../lib/speech';
 
 /* 80 · 81 — /library/story. صفحة القراءة: الغلاف بصوته، نص القصة، كلمات القصة بمعانيها،
    وجملة نموذجية تتقرأ. «شارك» بينسخ الرابط، و«احفظ PDF» بيفتح نافذة الطباعة للحفظ كـ PDF.
@@ -84,15 +85,6 @@ export function LibraryStory() {
     window.setTimeout(() => setToast(''), 2200);
   };
 
-  const speak = (text: string) => {
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB';
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* no speech in this browser */
-    }
-  };
 
   const body = lang === 'ar' ? STORY.bodyAr : STORY.bodyEn;
   const title = lang === 'ar' ? STORY.titleAr : STORY.titleEn;

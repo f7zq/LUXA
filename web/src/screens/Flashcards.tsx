@@ -6,6 +6,7 @@ import { Toast } from '../ui/Toast';
 import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { speak } from '../lib/speech';
 
 /* 58 · 59 — /flashcards. البطاقة والكلمة، المعنى والمثال، وحالة المجموعة، وزرارين.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -32,15 +33,6 @@ export function Flashcards() {
     window.setTimeout(() => setToast(null), 2000);
   };
 
-  const speak = (text: string) => {
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB';
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* no speech in this browser */
-    }
-  };
 
   return (
     <Shell path="/flashcards" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{f.title}</h1>}>

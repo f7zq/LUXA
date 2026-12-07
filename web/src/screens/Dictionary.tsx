@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
+import { canSpeak, speak } from '../lib/speech';
 
 /* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
    وأنت بتكتب، وكارت الأكثر بحثًا على الديسكتوب. الكلمات والنطق والجمل بيانات في الملف، مش في القاموس. */
@@ -85,29 +86,27 @@ export function Dictionary() {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
   };
-  const speak = (text: string) => {
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB';
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* no speech in this browser */
-    }
-  };
 
   const query = q.trim().toLowerCase();
   const shown = query.length >= 2 ? WORDS.filter((w) => w.word.toLowerCase().includes(query)) : WORDS;
 
+  /* Asked once per render: whether this browser can read a word aloud at all. */
+  const speechOk = canSpeak();
   const playButton = (text: string, tone: 'plain' | 'solid') => (
     <button
       type="button"
       onClick={() => speak(text)}
-      aria-label={d.listen}
+      /* A browser without speech synthesis gets a disabled button that says why, instead of a tap that does
+         nothing. */
+      disabled={!speechOk}
+      title={speechOk ? undefined : d.noAudio}
+      aria-label={speechOk ? d.listen : d.noAudio}
       className={
         'grid flex-none place-items-center rounded-full ' +
         (tone === 'solid'
           ? 'h-9 w-9 border border-gold/60 bg-bg/70 text-goldBright'
-          : 'h-8 w-8 border border-line bg-surface2 text-ink2')
+          : 'h-8 w-8 border border-line bg-surface2 text-ink2') +
+        (speechOk ? '' : ' cursor-not-allowed opacity-45')
       }
     >
       <Icon name="play" size={13} />

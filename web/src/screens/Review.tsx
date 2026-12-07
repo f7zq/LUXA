@@ -5,6 +5,7 @@ import { Toast } from '../ui/Toast';
 import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { REWARD, useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
+import { speak } from '../lib/speech';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -41,22 +42,13 @@ export function Review() {
     setI((v) => (v + 1) % cards.length);
   };
 
-  const speak = () => {
-    try {
-      const u = new SpeechSynthesisUtterance(card.word);
-      u.lang = 'en-GB';
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* no speech in this browser */
-    }
-  };
 
   return (
     <Shell path="/review" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{r.title}</h1>}>
       <div className="flex flex-col gap-3">
         <TrainHead kicker={r.kicker} index={i + 1} total={cards.length} />
 
-        <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={speak} playLabel={r.title} />
+        <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={() => speak(card.word)} playLabel={r.title} />
         <p className="m-0 text-center text-[11.5px] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>
 
         <RowsCard title={r.question} kicker={`${cards.length}`} rows={r.rows} />

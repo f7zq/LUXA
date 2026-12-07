@@ -8,6 +8,7 @@ import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
+import { speak } from '../lib/speech';
 
 /* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
    والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
@@ -79,15 +80,6 @@ export function LessonWord() {
   const ahead = AHEAD.filter((a) => a.word !== w.word);
   const unit = lang === 'ar' ? UNIT.ar : UNIT.en;
 
-  const speak = (text: string) => {
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB';
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* no speech in this browser */
-    }
-  };
 
   const skip = () => {
     skipWord(rec);

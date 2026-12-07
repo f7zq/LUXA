@@ -2551,6 +2551,7 @@ export const en: Dict = {
       top: 'Most searched this week',
       topKicker: '{n} words',
       listen: 'Hear the word',
+      noAudio: 'Audio is not available in this browser.',
       saveTo: 'Save to library',
       savedTo: 'In your library',
     },

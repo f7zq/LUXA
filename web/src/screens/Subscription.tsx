@@ -118,6 +118,9 @@ export function Subscription() {
                 key={k}
                 type="button"
                 onClick={() => setTier(k)}
+                /* The chosen tier is drawn in gold; the same choice is told to a screen reader, which cannot see the
+                   colour. The plan cards below carry aria-pressed for the same reason. */
+                aria-pressed={tier === k}
                 className={
                   'min-h-8 flex-1 rounded-[7px] px-2 text-[10.5px] font-semibold ' +
                   (tier === k ? 'bg-surface text-goldBright' : 'text-ink3')
