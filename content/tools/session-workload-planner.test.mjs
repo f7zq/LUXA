@@ -89,7 +89,8 @@ test("duplicate targets are selected at most once", () => {
     task("m", "required-remediation", 5, { target_id: "same" }),
   ]);
   assert.equal(result.selected.length, 1);
-  assert.equal(result.deferred[0].reason, "target-already-selected");
+  assert.equal(result.selected[0].task_id, "r");
+  assert.ok(result.excluded.some((item) => item.task_id === "m" && item.reason === "duplicate-task-or-target"));
 });
 
 test("unapproved, prerequisite-blocked and non-atomic tasks are excluded", () => {
