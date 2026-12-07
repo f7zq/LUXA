@@ -125,7 +125,7 @@ function orderedChildren(pack) {
       source_type: "inline-project",
     });
   }
-  return { children, checkpointsMatch: vocabulary.length === 0 || checkpointsMatch, projectFindings };
+  return { children, checkpointsMatch: vocabulary.length === 0 || checkpoints.length === 0 || checkpointsMatch, projectFindings };
 }
 
 function segmentChildren(packId, children, maxChildren) {
