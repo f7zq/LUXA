@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { handleOf, members } from '../content/members';
@@ -363,12 +363,26 @@ export function CommentThread({
       >
         <div className="flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-1.5">
-            {row.initials ? (
-              <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
-                {row.initials}
-              </span>
-            ) : null}
-            <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
+            {/* a comment author opens that member's own profile page, like their name anywhere else */}
+            {(() => {
+              const face = (
+                <>
+                  {row.initials ? (
+                    <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
+                      {row.initials}
+                    </span>
+                  ) : null}
+                  <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
+                </>
+              );
+              return row.handle ? (
+                <Link to={'/u/' + row.handle} className="flex min-w-0 items-center gap-1.5">
+                  {face}
+                </Link>
+              ) : (
+                <span className="flex min-w-0 items-center gap-1.5">{face}</span>
+              );
+            })()}
             {isPinned ? (
               <span className="flex-none rounded-full border border-gold/45 bg-gold/10 px-1.5 py-px text-[8.5px] font-semibold text-goldBright">
                 {pinnedLabel}
