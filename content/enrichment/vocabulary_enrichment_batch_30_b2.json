@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-30",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-29",
+    "source_order_start": 540,
+    "source_order_end": 559
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Next 20 B2 vocabulary source records after batch 29, preserving distinct source IDs for the two homographs of tear.",
+    "Each record includes four collocations, two bilingual examples, and one three-option multiple-choice question.",
+    "The two tear entries are explicitly distinguished by meaning and pronunciation; tear-rip includes irregular forms tore and torn in its explanation.",
+    "Formal connectors and polysemous entries are illustrated in natural contexts.",
+    "Draft editorial content only; all translations and examples require human review before publication.",
+    "No audio or image assets are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-541",
+      "source_item_id": "tear-from-eye",
+      "word": "tear",
+      "level": "B2",
+      "meaning_ar": "دمعة؛ دمع",
+      "definition_en": "A drop of salty liquid produced by the eyes, especially when someone cries or when the eyes are irritated.",
+      "ipa": "/tɪr/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "tears of joy",
+        "burst into tears",
+        "bring tears to someone's eyes",
+        "wipe away tears"
+      ],
+      "examples": [
+        {
+          "en": "Chopping raw onions always brings tears to my eyes.",
+          "ar": "تقطيع البصل النيء يدمع عينيّ دائمًا."
+        },
+        {
+          "en": "She had tears in her eyes when she heard the good news.",
+          "ar": "كانت الدموع في عينيها عندما سمعت الخبر السار."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The moving film brought ___ to her eyes.",
+        "options": [
+          "tears",
+          "tunnels",
+          "tones"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Tears are drops of liquid from the eyes, often caused by strong feelings."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-542",
+      "source_item_id": "tear-rip",
+      "word": "tear",
+      "level": "B2",
+      "meaning_ar": "يمزّق؛ تمزّق؛ شق",
+      "definition_en": "To pull paper, cloth, or another material apart, accidentally or deliberately; also a hole or split caused by this action.",
+      "ipa": "/ter/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "tear a page",
+        "tear up a letter",
+        "tear a hole",
+        "tear something apart"
+      ],
+      "examples": [
+        {
+          "en": "Be careful not to tear the thin pages of that old dictionary.",
+          "ar": "انتبه ألا تمزّق الصفحات الرقيقة لذلك القاموس القديم."
+        },
+        {
+          "en": "I accidentally tore my jacket on a sharp corner.",
+          "ar": "مزّقت سترتي عن طريق الخطأ عند زاوية حادة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please don't ___ the paper while opening the envelope.",
+        "options": [
+          "tear",
+          "tune",
+          "transfer"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Tear means pull material apart; its past tense is tore and past participle is torn."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-543",
+      "source_item_id": "temporary",
+      "word": "temporary",
+      "level": "B2",
+      "meaning_ar": "مؤقت؛ غير دائم",
+      "definition_en": "Lasting or intended to last for only a limited period, rather than permanently.",
+      "ipa": "/ˈtempəˌreri/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "temporary job",
+        "temporary solution",
+        "temporary address",
+        "temporary arrangement"
+      ],
+      "examples": [
+        {
+          "en": "She took a temporary summer job at the bookstore before college started.",
+          "ar": "عملت في وظيفة صيفية مؤقتة في مكتبة الكتب قبل بدء الجامعة."
+        },
+        {
+          "en": "The road is closed because of temporary repairs.",
+          "ar": "الطريق مغلق بسبب إصلاحات مؤقتة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need a ___ solution until the new system is ready.",
+        "options": [
+          "temporary",
+          "tropical",
+          "tough"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Temporary describes something that lasts only for a limited time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-544",
+      "source_item_id": "therapy",
+      "word": "therapy",
+      "level": "B2",
+      "meaning_ar": "علاج؛ معالجة",
+      "definition_en": "Treatment intended to help someone recover physically or improve their mental or emotional well-being.",
+      "ipa": "/ˈθerəpi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "physical therapy",
+        "speech therapy",
+        "therapy session",
+        "occupational therapy"
+      ],
+      "examples": [
+        {
+          "en": "After his knee surgery, physical therapy helped him walk comfortably again.",
+          "ar": "بعد جراحة ركبته، ساعده العلاج الطبيعي على المشي براحة مجددًا."
+        },
+        {
+          "en": "She attends therapy once a week to manage stress.",
+          "ar": "تحضر جلسة علاج مرة أسبوعيًا للتعامل مع التوتر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "After the injury, he needed physical ___ to regain strength.",
+        "options": [
+          "therapy",
+          "trial",
+          "threat"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Physical therapy helps people improve movement and strength after an injury."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-545",
+      "source_item_id": "threat",
+      "word": "threat",
+      "level": "B2",
+      "meaning_ar": "تهديد؛ خطر",
+      "definition_en": "A statement or sign that someone or something may cause harm, damage, or danger.",
+      "ipa": "/θret/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "serious threat",
+        "pose a threat",
+        "threat to safety",
+        "under threat"
+      ],
+      "examples": [
+        {
+          "en": "Plastic waste in the oceans poses a serious threat to sea turtles.",
+          "ar": "تشكل النفايات البلاستيكية في المحيطات تهديدًا خطيرًا للسلاحف البحرية."
+        },
+        {
+          "en": "Rising costs are a threat to the small business.",
+          "ar": "تشكل التكاليف المتزايدة تهديدًا للشركة الصغيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Pollution poses a serious ___ to wildlife.",
+        "options": [
+          "threat",
+          "therapy",
+          "tone"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Threat is a noun for a possible source of harm or danger."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-546",
+      "source_item_id": "threaten",
+      "word": "threaten",
+      "level": "B2",
+      "meaning_ar": "يهدد؛ ينذر بخطر",
+      "definition_en": "To say that you may cause harm or trouble, or to be likely to cause damage or danger.",
+      "ipa": "/ˈθretən/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "threaten to leave",
+        "threaten someone's safety",
+        "threaten the environment",
+        "be threatened by"
+      ],
+      "examples": [
+        {
+          "en": "Dark gray storm clouds threatened to cancel our afternoon baseball game.",
+          "ar": "هددت سحب العاصفة الرمادية الداكنة بإلغاء مباراة البيسبول بعد الظهر."
+        },
+        {
+          "en": "The drought could threaten the local food supply.",
+          "ar": "قد يهدد الجفاف إمدادات الغذاء المحلية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The storm may ___ the outdoor event.",
+        "options": [
+          "threaten",
+          "transfer",
+          "transform"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Threaten is the verb meaning to create or indicate a risk of harm or trouble."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-547",
+      "source_item_id": "thus",
+      "word": "thus",
+      "level": "B2",
+      "meaning_ar": "وبالتالي؛ وهكذا",
+      "definition_en": "As a result of what has just been stated; in this way. It is relatively formal.",
+      "ipa": "/ðʌs/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "thus far",
+        "and thus",
+        "thus allowing",
+        "thus making"
+      ],
+      "examples": [
+        {
+          "en": "He saved money every month, and thus was able to buy a reliable car.",
+          "ar": "ادخر المال كل شهر، وبالتالي تمكّن من شراء سيارة موثوقة."
+        },
+        {
+          "en": "The road was closed, thus forcing drivers to take another route.",
+          "ar": "أُغلق الطريق، مما اضطر السائقين إلى اتخاذ مسار آخر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The store lowered its prices, ___ attracting more customers.",
+        "options": [
+          "thus",
+          "truly",
+          "tough"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Thus introduces a result: the lower prices led to more customers."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-548",
+      "source_item_id": "tone",
+      "word": "tone",
+      "level": "B2",
+      "meaning_ar": "نبرة؛ أسلوب؛ نغمة",
+      "definition_en": "The quality or character of a voice or writing that shows attitude or feeling; also a musical sound or shade of color.",
+      "ipa": "/toʊn/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "tone of voice",
+        "polite tone",
+        "change your tone",
+        "skin tone"
+      ],
+      "examples": [
+        {
+          "en": "Always keep a calm, polite tone when writing an email to a customer.",
+          "ar": "حافظ دائمًا على نبرة هادئة ومهذبة عند كتابة بريد إلكتروني لعميل."
+        },
+        {
+          "en": "Her friendly tone made the new students feel welcome.",
+          "ar": "جعلت نبرتها الودودة الطلاب الجدد يشعرون بالترحيب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Try to use a respectful ___ when you disagree.",
+        "options": [
+          "tone",
+          "tale",
+          "tank"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Tone describes the attitude or feeling communicated by someone's voice or writing."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-549",
+      "source_item_id": "tough",
+      "word": "tough",
+      "level": "B2",
+      "meaning_ar": "صعب؛ قاسٍ؛ متين",
+      "definition_en": "Difficult to do or deal with; strong and not easily damaged; or difficult to chew.",
+      "ipa": "/tʌf/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "tough decision",
+        "tough competition",
+        "tough material",
+        "tough day"
+      ],
+      "examples": [
+        {
+          "en": "Choosing between two great job offers can be a tough decision.",
+          "ar": "قد يكون الاختيار بين عرضي عمل رائعين قرارًا صعبًا."
+        },
+        {
+          "en": "The company faced a tough year but continued to grow.",
+          "ar": "واجهت الشركة عامًا صعبًا لكنها واصلت النمو."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It was a ___ exam, but she passed it.",
+        "options": [
+          "tough",
+          "temporary",
+          "tropical"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Tough commonly describes something difficult, such as an exam or decision."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-550",
+      "source_item_id": "transfer",
+      "word": "transfer",
+      "level": "B2",
+      "meaning_ar": "ينقل؛ يحوّل؛ تحويل",
+      "definition_en": "To move someone or something from one place, account, job, or situation to another; also the act of doing so.",
+      "ipa": "/trænsˈfɝ/ (verb), /ˈtrænsfɝ/ (noun)",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "transfer money",
+        "bank transfer",
+        "transfer files",
+        "transfer to another school"
+      ],
+      "examples": [
+        {
+          "en": "You can transfer money easily between accounts using the bank app.",
+          "ar": "يمكنك تحويل الأموال بسهولة بين الحسابات باستخدام تطبيق البنك."
+        },
+        {
+          "en": "The university approved her request to transfer to another campus.",
+          "ar": "وافقت الجامعة على طلبها للانتقال إلى حرم جامعي آخر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I need to ___ the photos from my phone to my laptop.",
+        "options": [
+          "transfer",
+          "transform",
+          "submit"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Transfer means move something from one place or system to another."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-551",
+      "source_item_id": "transform",
+      "word": "transform",
+      "level": "B2",
+      "meaning_ar": "يحوّل؛ يغيّر جذريًا",
+      "definition_en": "To change the appearance, form, or character of someone or something completely.",
+      "ipa": "/trænsˈfɔːrm/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "transform a room",
+        "transform into",
+        "completely transform",
+        "transform someone's life"
+      ],
+      "examples": [
+        {
+          "en": "Fresh paint and bright lights can completely transform a dark old room.",
+          "ar": "يمكن للطلاء الجديد والأضواء الساطعة أن تحوّل غرفة قديمة مظلمة بالكامل."
+        },
+        {
+          "en": "The training program helped transform the way the team worked.",
+          "ar": "ساعد البرنامج التدريبي على تغيير طريقة عمل الفريق بشكل جذري."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A little planning can ___ a stressful trip into an enjoyable one.",
+        "options": [
+          "transform",
+          "transfer",
+          "transition"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Transform emphasizes a major change in form or character, not simply moving something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-552",
+      "source_item_id": "transition",
+      "word": "transition",
+      "level": "B2",
+      "meaning_ar": "انتقال؛ مرحلة انتقالية",
+      "definition_en": "The process or period of changing from one state, stage, or situation to another.",
+      "ipa": "/trænˈzɪʃən/ (or /trænˈsɪʃən/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "smooth transition",
+        "transition period",
+        "transition to adulthood",
+        "make a transition"
+      ],
+      "examples": [
+        {
+          "en": "Moving from high school to college is a big transition for many students.",
+          "ar": "الانتقال من المدرسة الثانوية إلى الجامعة مرحلة انتقالية كبيرة لكثير من الطلاب."
+        },
+        {
+          "en": "The company is going through a transition to a new management system.",
+          "ar": "تمر الشركة بمرحلة انتقال إلى نظام إدارة جديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Starting a new job can be a major ___ in someone's life.",
+        "options": [
+          "transition",
+          "tunnel",
+          "trial"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Transition names the process or period of moving from one stage or condition to another."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-553",
+      "source_item_id": "trial",
+      "word": "trial",
+      "level": "B2",
+      "meaning_ar": "محاكمة؛ تجربة؛ فترة تجريبية",
+      "definition_en": "A formal court process, or a test used to discover whether a product, method, or plan works.",
+      "ipa": "/ˈtraɪəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "free trial",
+        "clinical trial",
+        "trial period",
+        "trial and error"
+      ],
+      "examples": [
+        {
+          "en": "The app offers a seven-day free trial before you pay anything.",
+          "ar": "يقدم التطبيق فترة تجريبية مجانية لمدة سبعة أيام قبل أن تدفع أي شيء."
+        },
+        {
+          "en": "The new teaching method was successful in its first trial.",
+          "ar": "نجحت طريقة التدريس الجديدة في تجربتها الأولى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You can use the software during a free 14-day ___.",
+        "options": [
+          "trial",
+          "therapy",
+          "tale"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A free trial is a limited test period before deciding whether to pay."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-554",
+      "source_item_id": "tropical",
+      "word": "tropical",
+      "level": "B2",
+      "meaning_ar": "استوائي؛ مداري",
+      "definition_en": "Coming from or connected with warm, often humid regions near the equator.",
+      "ipa": "/ˈtrɑːpɪkəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "tropical climate",
+        "tropical fruit",
+        "tropical island",
+        "tropical rainforest"
+      ],
+      "examples": [
+        {
+          "en": "Mangoes and pineapples are delicious tropical fruits that grow in warm climates.",
+          "ar": "المانجو والأناناس فواكه استوائية لذيذة تنمو في المناخات الدافئة."
+        },
+        {
+          "en": "They spent their vacation on a tropical island.",
+          "ar": "قضوا عطلتهم على جزيرة استوائية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Bananas and pineapples are common ___ fruits.",
+        "options": [
+          "tropical",
+          "temporary",
+          "tough"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Tropical describes plants, places, and weather associated with warm regions near the equator."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-555",
+      "source_item_id": "truly",
+      "word": "truly",
+      "level": "B2",
+      "meaning_ar": "حقًا؛ بصدق؛ فعلًا",
+      "definition_en": "Really, genuinely, or sincerely; used to emphasize that something is true or deeply felt.",
+      "ipa": "/ˈtruːli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "truly grateful",
+        "truly remarkable",
+        "truly believe",
+        "yours truly"
+      ],
+      "examples": [
+        {
+          "en": "I am truly grateful for your patience and encouragement every day.",
+          "ar": "أنا ممتن حقًا لصبرك وتشجيعك كل يوم."
+        },
+        {
+          "en": "It was a truly unforgettable experience.",
+          "ar": "كانت تجربة لا تُنسى حقًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I am ___ sorry for the mistake.",
+        "options": [
+          "truly",
+          "true",
+          "truth"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Truly is the adverb form of true and modifies the adjective sorry."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-556",
+      "source_item_id": "trust",
+      "word": "trust",
+      "level": "B2",
+      "meaning_ar": "ثقة؛ يثق",
+      "definition_en": "A firm belief that someone is honest and reliable; as a verb, to believe that someone or something is dependable.",
+      "ipa": "/trʌst/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "build trust",
+        "trust someone completely",
+        "earn someone's trust",
+        "trust in yourself"
+      ],
+      "examples": [
+        {
+          "en": "It takes time to build trust, and only one lie to break it.",
+          "ar": "يستغرق بناء الثقة وقتًا، وكذبة واحدة فقط لكسرها."
+        },
+        {
+          "en": "I trust my colleague to finish the report on time.",
+          "ar": "أثق في زميلي لإنهاء التقرير في الموعد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Good friendships are built on ___ and respect.",
+        "options": [
+          "trust",
+          "threat",
+          "tone"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Trust is the confidence that another person is honest and reliable."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-557",
+      "source_item_id": "tune",
+      "word": "tune",
+      "level": "B2",
+      "meaning_ar": "لحن؛ نغمة",
+      "definition_en": "A series of musical notes that form a recognizable melody.",
+      "ipa": "/tuːn/ (also /tjuːn/)",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "catchy tune",
+        "whistle a tune",
+        "in tune",
+        "out of tune"
+      ],
+      "examples": [
+        {
+          "en": "He was whistling a cheerful tune while cooking breakfast in the kitchen.",
+          "ar": "كان يصفّر لحنًا مبهجًا أثناء طهي الإفطار في المطبخ."
+        },
+        {
+          "en": "I recognized the tune as soon as the piano began.",
+          "ar": "تعرفت على اللحن بمجرد أن بدأ العزف على البيانو."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She hummed a familiar ___ on the way home.",
+        "options": [
+          "tune",
+          "tone",
+          "tunnel"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A tune is a melody that can be hummed, whistled, or played."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-558",
+      "source_item_id": "tunnel",
+      "word": "tunnel",
+      "level": "B2",
+      "meaning_ar": "نفق",
+      "definition_en": "A passage built underground or underwater for people, vehicles, trains, or water to pass through.",
+      "ipa": "/ˈtʌnəl/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "road tunnel",
+        "railway tunnel",
+        "underwater tunnel",
+        "drive through a tunnel"
+      ],
+      "examples": [
+        {
+          "en": "Remember to turn on your car headlights before entering the dark tunnel.",
+          "ar": "تذكر تشغيل مصابيح سيارتك الأمامية قبل دخول النفق المظلم."
+        },
+        {
+          "en": "The train disappeared into a long tunnel beneath the mountain.",
+          "ar": "اختفى القطار داخل نفق طويل أسفل الجبل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The highway passes through a mountain ___.",
+        "options": [
+          "tunnel",
+          "tune",
+          "trial"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A tunnel is a passage through or under an obstacle such as a mountain."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-559",
+      "source_item_id": "ultimately",
+      "word": "ultimately",
+      "level": "B2",
+      "meaning_ar": "في نهاية المطاف؛ أخيرًا",
+      "definition_en": "Finally, after a series of events or efforts; also used to identify the most basic or important cause.",
+      "ipa": "/ˈʌltəmətli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "ultimately responsible",
+        "ultimately successful",
+        "ultimately depend on",
+        "ultimately decide"
+      ],
+      "examples": [
+        {
+          "en": "Practice and patience are ultimately what lead to real fluency.",
+          "ar": "الممارسة والصبر هما في نهاية المطاف ما يؤدي إلى الطلاقة الحقيقية."
+        },
+        {
+          "en": "The two teams disagreed at first but ultimately reached an agreement.",
+          "ar": "اختلف الفريقان في البداية لكنهما توصلا في نهاية المطاف إلى اتفاق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "After months of discussion, they ___ decided to move.",
+        "options": [
+          "ultimately",
+          "unconsciously",
+          "usually"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Ultimately signals the final result after a process or period of time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-560",
+      "source_item_id": "unconscious",
+      "word": "unconscious",
+      "level": "B2",
+      "meaning_ar": "فاقد الوعي؛ لا شعوري",
+      "definition_en": "Not awake and unaware of what is happening; also describes thoughts or actions that occur without deliberate awareness.",
+      "ipa": "/ʌnˈkɑːnʃəs/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "unconscious patient",
+        "knocked unconscious",
+        "unconscious mind",
+        "unconscious habit"
+      ],
+      "examples": [
+        {
+          "en": "Calling an ambulance right away is vital if someone is unconscious.",
+          "ar": "الاتصال بالإسعاف فورًا أمر حيوي إذا كان شخص ما فاقدًا للوعي."
+        },
+        {
+          "en": "He was unconscious of how loudly he was speaking.",
+          "ar": "لم يكن مدركًا لمدى ارتفاع صوته أثناء الحديث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The injured man was ___ and needed urgent medical help.",
+        "options": [
+          "unconscious",
+          "uncomfortable",
+          "unusual"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Unconscious means not awake or aware of what is happening."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
