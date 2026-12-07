@@ -77,3 +77,13 @@ Additional patch checks:
 - Story question patch: 5/5 target stories still have exactly three canonical questions; all five proposed answers match exactly one option. The patch remains unapplied.
 
 The full-file update attempt for content/learn_content.json failed before a write; a subsequent fetch confirmed the canonical file was unchanged. Do not treat either patch as merged.
+
+
+## Latest v0.8.1 verification after vocabulary batch 02
+
+Latest comparison against work/luxa-educational-engine-v07:
+- Ahead by 35 commits; behind by 0.
+- 20 changed files; every changed path is under docs/ or content/.
+- Vocabulary patches 01 and 02 contain 40 distinct enrichment records in total. Both batches independently passed source-ID/level matching, two-collocation, bilingual-example, and single-correct-answer structural checks.
+- Both vocabulary patches remain separate from the canonical learn_content.json. No vocabulary record has been merged or published.
+- The five-story question repair patch also remains separate and unapplied.
