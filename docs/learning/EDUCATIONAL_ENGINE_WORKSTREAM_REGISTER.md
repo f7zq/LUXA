@@ -19,16 +19,17 @@
 
 ## 2. Verified vocabulary-enrichment status
 
-The following two files were fetched directly from GitHub on `work/luxa-social-experience`:
+The following three files were fetched directly from GitHub on `work/luxa-social-experience`:
 
 - `content/enrichment/vocabulary_enrichment_batch_03_b2.json` — 20 entries; blob `bc3fc67360dc4f542d5478d18cd531197e664970`.
 - `content/enrichment/vocabulary_enrichment_batch_04_b2.json` — 20 entries; blob `83ac85dabc7de39bd463a1bfc6eb21f93d58445c`.
+- `content/enrichment/vocabulary_enrichment_batch_05_b2.json` — 20 entries; blob `8ff477bd6343afdf6eecfd04e02e41c9b9b8f79a`; commit `100007de361993f18816b21cc07f55c8578f6a28`.
 
-**Verified total: 40 entries across these two files only.** A previously mentioned total of 200 has not been substantiated by the files checked in this audit and must not be reported as verified.
+**Verified total: 60 entries across these three files.** A previously mentioned total of 200 has not been substantiated by the files checked in this audit and must not be reported as verified. Batch 05 covers the next 20 B2 source records in order, from `aside` through `bitter`; it was fetched back from GitHub and validated against the source list.
 
 Both files identify themselves as `draft_not_imported`. Their content is supplemental and has not been imported into the source learning content, dictionary, learning path, database or website. Editorial review is still required. Batch 03 explicitly flags some Arabic example translations for editorial completion; neither batch claims that audio or image assets exist.
 
-Before creating batch 05:
+Before creating batch 06:
 1. Fetch the exact source vocabulary list and current enrichment directory from the intended branch.
 2. Confirm the final source item and source-order position in batch 04.
 3. Check for duplicate source IDs and repeated senses across all existing batches.
