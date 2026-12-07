@@ -1,0 +1,678 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Second controlled batch adding collocations, a second bilingual example, and one retrieval question to 20 existing vocabulary sense IDs.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "across",
+      "word": "across",
+      "level": "A1",
+      "source_definition": "From one side of something to the other side.",
+      "collocations": [
+        {
+          "en": "walk across the street",
+          "ar": "يعبر الشارع سيرًا"
+        },
+        {
+          "en": "across the river",
+          "ar": "عبر النهر"
+        }
+      ],
+      "additional_example": {
+        "en": "We walked across the street to reach the library.",
+        "ar": "عبرنا الشارع سيرًا للوصول إلى المكتبة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means from one side of the street to the other?",
+        "answer": "across the street",
+        "options": [
+          "along the street",
+          "across the street",
+          "under the street",
+          "behind the street"
+        ],
+        "explanation_en": "The correct answer is “across the street.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "act",
+      "word": "act",
+      "level": "A2",
+      "source_definition": "To do something or behave in a certain way; a single action or part of a play.",
+      "collocations": [
+        {
+          "en": "act quickly",
+          "ar": "يتصرف بسرعة"
+        },
+        {
+          "en": "act responsibly",
+          "ar": "يتصرف بمسؤولية"
+        }
+      ],
+      "additional_example": {
+        "en": "You should act quickly when you see an emergency.",
+        "ar": "ينبغي أن تتصرف بسرعة عندما ترى حالة طارئة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the natural phrase.",
+        "answer": "act responsibly",
+        "options": [
+          "do responsibly",
+          "act responsibly",
+          "make responsibly",
+          "behave responsibility"
+        ],
+        "explanation_en": "The correct answer is “act responsibly.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "action",
+      "word": "action",
+      "level": "A1",
+      "source_definition": "Something that someone does, especially to solve a problem or make something happen.",
+      "collocations": [
+        {
+          "en": "take action",
+          "ar": "يتخذ إجراءً"
+        },
+        {
+          "en": "take immediate action",
+          "ar": "يتخذ إجراءً فوريًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The school will take action to keep students safe.",
+        "ar": "ستتخذ المدرسة إجراءً للحفاظ على سلامة الطلاب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to do something to solve a problem?",
+        "answer": "take action",
+        "options": [
+          "make action",
+          "take action",
+          "do an action",
+          "get action"
+        ],
+        "explanation_en": "The correct answer is “take action.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "active",
+      "word": "active",
+      "level": "A2",
+      "source_definition": "Always busy doing things, or moving and working.",
+      "collocations": [
+        {
+          "en": "stay active",
+          "ar": "يحافظ على نشاطه"
+        },
+        {
+          "en": "active member",
+          "ar": "عضو نشط"
+        }
+      ],
+      "additional_example": {
+        "en": "Walking every day helps older people stay active.",
+        "ar": "يساعد المشي يوميًا كبار السن على الحفاظ على نشاطهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to continue moving and doing things?",
+        "answer": "stay active",
+        "options": [
+          "stay activity",
+          "stay actively",
+          "stay active",
+          "make active"
+        ],
+        "explanation_en": "The correct answer is “stay active.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "activity",
+      "word": "activity",
+      "level": "A1",
+      "source_definition": "Something you do for fun, exercise, or a specific purpose.",
+      "collocations": [
+        {
+          "en": "outdoor activity",
+          "ar": "نشاط في الهواء الطلق"
+        },
+        {
+          "en": "daily activity",
+          "ar": "نشاط يومي"
+        }
+      ],
+      "additional_example": {
+        "en": "Swimming is my favorite outdoor activity.",
+        "ar": "السباحة هي نشاطي المفضل في الهواء الطلق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase describes something you do outside?",
+        "answer": "outdoor activity",
+        "options": [
+          "activity outdoor",
+          "outdoor activity",
+          "outside active",
+          "outdoor act"
+        ],
+        "explanation_en": "The correct answer is “outdoor activity.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "actual",
+      "word": "actual",
+      "level": "B2",
+      "source_definition": "Real and existing in fact, not guessed or imagined.",
+      "collocations": [
+        {
+          "en": "actual cost",
+          "ar": "التكلفة الفعلية"
+        },
+        {
+          "en": "actual reason",
+          "ar": "السبب الحقيقي"
+        }
+      ],
+      "additional_example": {
+        "en": "The actual cost was higher than the estimate.",
+        "ar": "كانت التكلفة الفعلية أعلى من التقدير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which adjective means real, not guessed?",
+        "answer": "actual",
+        "options": [
+          "active",
+          "actually",
+          "actual",
+          "action"
+        ],
+        "explanation_en": "The correct answer is “actual.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "actually",
+      "word": "actually",
+      "level": "A2",
+      "source_definition": "Used to tell the truth or to gently correct what someone thinks.",
+      "collocations": [
+        {
+          "en": "actually quite easy",
+          "ar": "سهل في الواقع إلى حد كبير"
+        },
+        {
+          "en": "actually, I agree",
+          "ar": "في الواقع، أنا موافق"
+        }
+      ],
+      "additional_example": {
+        "en": "I thought the test would be difficult, but it was actually quite easy.",
+        "ar": "اعتقدت أن الاختبار سيكون صعبًا، لكنه كان سهلًا في الواقع إلى حد كبير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word can gently correct what someone believes?",
+        "answer": "actually",
+        "options": [
+          "actual",
+          "action",
+          "actually",
+          "active"
+        ],
+        "explanation_en": "The correct answer is “actually.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "add",
+      "word": "add",
+      "level": "A1",
+      "source_definition": "To put one thing with another thing, or to put numbers together.",
+      "collocations": [
+        {
+          "en": "add sugar",
+          "ar": "يضيف السكر"
+        },
+        {
+          "en": "add something to a list",
+          "ar": "يضيف شيئًا إلى قائمة"
+        }
+      ],
+      "additional_example": {
+        "en": "Please add your name to the list.",
+        "ar": "من فضلك أضف اسمك إلى القائمة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct phrase: add sugar ___ the tea.",
+        "answer": "to",
+        "options": [
+          "at",
+          "to",
+          "for",
+          "by"
+        ],
+        "explanation_en": "The correct answer is “to.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "addition",
+      "word": "addition",
+      "level": "B1",
+      "source_definition": "Something new added to something else, or the math process of adding numbers.",
+      "collocations": [
+        {
+          "en": "in addition to",
+          "ar": "بالإضافة إلى"
+        },
+        {
+          "en": "a useful addition",
+          "ar": "إضافة مفيدة"
+        }
+      ],
+      "additional_example": {
+        "en": "In addition to English, she is learning Spanish.",
+        "ar": "بالإضافة إلى الإنجليزية، تتعلم الإسبانية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase introduces another thing?",
+        "answer": "in addition to",
+        "options": [
+          "on addition to",
+          "in addition to",
+          "at addition with",
+          "addition for"
+        ],
+        "explanation_en": "The correct answer is “in addition to.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "address",
+      "word": "address",
+      "level": "A1",
+      "source_definition": "The details of where someone lives or works; to speak to someone or deal with a problem.",
+      "collocations": [
+        {
+          "en": "home address",
+          "ar": "عنوان المنزل"
+        },
+        {
+          "en": "address a problem",
+          "ar": "يعالج مشكلة"
+        }
+      ],
+      "additional_example": {
+        "en": "Please write your home address on this form.",
+        "ar": "من فضلك اكتب عنوان منزلك في هذا النموذج."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means the place where someone lives?",
+        "answer": "home address",
+        "options": [
+          "home address",
+          "house addressing",
+          "address home",
+          "living address"
+        ],
+        "explanation_en": "The correct answer is “home address.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "admire",
+      "word": "admire",
+      "level": "B1",
+      "source_definition": "To respect and like someone or something very much.",
+      "collocations": [
+        {
+          "en": "admire someone's courage",
+          "ar": "يعجب بشجاعة شخص"
+        },
+        {
+          "en": "greatly admire",
+          "ar": "يعجب كثيرًا بـ"
+        }
+      ],
+      "additional_example": {
+        "en": "I admire her courage because she speaks up for others.",
+        "ar": "أُعجب بشجاعتها لأنها تدافع عن الآخرين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which verb means to respect and like someone greatly?",
+        "answer": "admire",
+        "options": [
+          "avoid",
+          "admire",
+          "affect",
+          "admit"
+        ],
+        "explanation_en": "The correct answer is “admire.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "admit",
+      "word": "admit",
+      "level": "B1",
+      "source_definition": "To agree, often unwillingly, that something is true, or to allow someone to enter a place.",
+      "collocations": [
+        {
+          "en": "admit a mistake",
+          "ar": "يعترف بخطأ"
+        },
+        {
+          "en": "admit that something is true",
+          "ar": "يعترف بأن شيئًا ما صحيح"
+        }
+      ],
+      "additional_example": {
+        "en": "He admitted that he had forgotten the appointment.",
+        "ar": "اعترف بأنه نسي الموعد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to accept that something is true?",
+        "answer": "admit that",
+        "options": [
+          "deny that",
+          "admit that",
+          "add that",
+          "act that"
+        ],
+        "explanation_en": "The correct answer is “admit that.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "adopt",
+      "word": "adopt",
+      "level": "B2",
+      "source_definition": "To legally take another person's child into your family, or to start using a new idea or plan.",
+      "collocations": [
+        {
+          "en": "adopt a policy",
+          "ar": "يتبنى سياسة"
+        },
+        {
+          "en": "adopt a child",
+          "ar": "يتبنى طفلًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The company decided to adopt a more flexible policy.",
+        "ar": "قررت الشركة تبني سياسة أكثر مرونة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to start using a new plan or approach?",
+        "answer": "adopt a policy",
+        "options": [
+          "abandon a policy",
+          "adopt a policy",
+          "address a policy",
+          "admire a policy"
+        ],
+        "explanation_en": "The correct answer is “adopt a policy.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "adult",
+      "word": "adult",
+      "level": "A1",
+      "source_definition": "A fully grown person; fully grown and no longer a child.",
+      "collocations": [
+        {
+          "en": "adult learner",
+          "ar": "متعلم بالغ"
+        },
+        {
+          "en": "adult population",
+          "ar": "السكان البالغون"
+        }
+      ],
+      "additional_example": {
+        "en": "The course is designed for adult learners.",
+        "ar": "صُممت الدورة للمتعلمين البالغين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase describes a person who is learning and is not a child?",
+        "answer": "adult learner",
+        "options": [
+          "adult learner",
+          "child learner",
+          "active learner",
+          "actual learner"
+        ],
+        "explanation_en": "The correct answer is “adult learner.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advance",
+      "word": "advance",
+      "level": "B2",
+      "source_definition": "Forward movement or progress; to move forward; done before something happens.",
+      "collocations": [
+        {
+          "en": "in advance",
+          "ar": "مسبقًا"
+        },
+        {
+          "en": "advance warning",
+          "ar": "تحذير مسبق"
+        }
+      ],
+      "additional_example": {
+        "en": "Please book your seat in advance.",
+        "ar": "يرجى حجز مقعدك مسبقًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means before a planned time?",
+        "answer": "in advance",
+        "options": [
+          "at advance",
+          "in advance",
+          "on advance",
+          "by advancing"
+        ],
+        "explanation_en": "The correct answer is “in advance.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advantage",
+      "word": "advantage",
+      "level": "A2",
+      "source_definition": "Something good that helps you succeed or puts you in a better position.",
+      "collocations": [
+        {
+          "en": "have an advantage",
+          "ar": "يمتلك ميزة"
+        },
+        {
+          "en": "take advantage of",
+          "ar": "يستفيد من"
+        }
+      ],
+      "additional_example": {
+        "en": "Knowing two languages can give you an advantage at work.",
+        "ar": "قد تمنحك معرفة لغتين ميزة في العمل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means something that helps you succeed?",
+        "answer": "an advantage",
+        "options": [
+          "an advantage",
+          "an accident",
+          "an advice",
+          "an activity"
+        ],
+        "explanation_en": "The correct answer is “an advantage.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "adventure",
+      "word": "adventure",
+      "level": "A2",
+      "source_definition": "An exciting and sometimes dangerous experience or journey.",
+      "collocations": [
+        {
+          "en": "go on an adventure",
+          "ar": "يخوض مغامرة"
+        },
+        {
+          "en": "adventure story",
+          "ar": "قصة مغامرات"
+        }
+      ],
+      "additional_example": {
+        "en": "The children went on an adventure in the forest.",
+        "ar": "خاض الأطفال مغامرة في الغابة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to have an exciting experience or journey?",
+        "answer": "go on an adventure",
+        "options": [
+          "go on an advice",
+          "go on an adventure",
+          "go on an advantage",
+          "go on an activity"
+        ],
+        "explanation_en": "The correct answer is “go on an adventure.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advertise",
+      "word": "advertise",
+      "level": "A2",
+      "source_definition": "To tell the public about a product, service, or job so they will buy or want it.",
+      "collocations": [
+        {
+          "en": "advertise a job",
+          "ar": "يعلن عن وظيفة"
+        },
+        {
+          "en": "advertise online",
+          "ar": "يعلن عبر الإنترنت"
+        }
+      ],
+      "additional_example": {
+        "en": "The shop will advertise the new job online.",
+        "ar": "سيعلن المتجر عن الوظيفة الجديدة عبر الإنترنت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means to tell the public about an available job?",
+        "answer": "advertise a job",
+        "options": [
+          "apply for a job",
+          "advertise a job",
+          "accept a job",
+          "address a job"
+        ],
+        "explanation_en": "The correct answer is “advertise a job.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advice",
+      "word": "advice",
+      "level": "A1",
+      "source_definition": "An opinion or suggestion you give someone about what they should do.",
+      "collocations": [
+        {
+          "en": "give advice",
+          "ar": "يقدم نصيحة"
+        },
+        {
+          "en": "a piece of advice",
+          "ar": "نصيحة واحدة"
+        }
+      ],
+      "additional_example": {
+        "en": "My teacher gave me useful advice before the exam.",
+        "ar": "قدم لي معلمي نصيحة مفيدة قبل الامتحان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase is correct in English?",
+        "answer": "a piece of advice",
+        "options": [
+          "an advice",
+          "a piece of advice",
+          "many advices",
+          "an advice piece"
+        ],
+        "explanation_en": "The correct answer is “a piece of advice.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "affect",
+      "word": "affect",
+      "level": "A2",
+      "source_definition": "To cause a change in someone or something.",
+      "collocations": [
+        {
+          "en": "affect performance",
+          "ar": "يؤثر على الأداء"
+        },
+        {
+          "en": "adversely affect",
+          "ar": "يؤثر سلبًا على"
+        }
+      ],
+      "additional_example": {
+        "en": "Lack of sleep can affect your concentration.",
+        "ar": "يمكن أن يؤثر نقص النوم على تركيزك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which verb means to cause a change in something?",
+        "answer": "affect",
+        "options": [
+          "effect",
+          "affect",
+          "action",
+          "actual"
+        ],
+        "explanation_en": "The correct answer is “affect.” Review the collocation and its meaning in context."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ],
+  "merge_policy": [
+    "Match exact item_id; do not merge by surface spelling alone.",
+    "Preserve Oxford CEFR and learning_stage fields unchanged.",
+    "Append the additional example; never replace the existing example.",
+    "Store collocations as reviewed structured records; do not flatten them into an ambiguous comma-separated string.",
+    "Append the retrieval question only after editorial review and duplicate-question check.",
+    "Keep multi-sense entries separate and link examples to their exact item_id.",
+    "Do not create audio or image URLs; asset references remain pending production."
+  ]
+}
