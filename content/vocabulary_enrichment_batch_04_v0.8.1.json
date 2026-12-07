@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Fourth controlled batch adding collocations, a second bilingual example, and one retrieval question to 20 existing vocabulary sense IDs.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "aircraft",
+      "word": "aircraft",
+      "level": "B2",
+      "source_definition": "Any vehicle that can fly, such as an airplane or a helicopter.",
+      "collocations": [
+        {
+          "en": "commercial aircraft",
+          "ar": "طائرة تجارية"
+        },
+        {
+          "en": "aircraft engine",
+          "ar": "محرك طائرة"
+        }
+      ],
+      "additional_example": {
+        "en": "The airport has a separate area for private aircraft.",
+        "ar": "يوجد في المطار قسم منفصل للطائرات الخاصة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which is an example of an aircraft?",
+        "answer": "a helicopter",
+        "options": [
+          "a bicycle",
+          "a helicopter",
+          "a train",
+          "a submarine"
+        ],
+        "explanation_en": "The correct answer is “a helicopter.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "airline",
+      "word": "airline",
+      "level": "A2",
+      "source_definition": "A company that owns airplanes and takes people and goods from place to place.",
+      "collocations": [
+        {
+          "en": "airline ticket",
+          "ar": "تذكرة طيران"
+        },
+        {
+          "en": "airline company",
+          "ar": "شركة طيران"
+        }
+      ],
+      "additional_example": {
+        "en": "The airline changed our departure time because of bad weather.",
+        "ar": "غيّرت شركة الطيران موعد مغادرتنا بسبب سوء الأحوال الجوية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does an airline mainly provide?",
+        "answer": "air travel for passengers and goods",
+        "options": [
+          "train journeys",
+          "air travel for passengers and goods",
+          "hotel rooms",
+          "car repairs"
+        ],
+        "explanation_en": "The correct answer is “air travel for passengers and goods.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "airport",
+      "word": "airport",
+      "level": "A1",
+      "source_definition": "A place where airplanes take off and land, and where passengers get on and off.",
+      "collocations": [
+        {
+          "en": "airport terminal",
+          "ar": "مبنى الركاب بالمطار"
+        },
+        {
+          "en": "airport security",
+          "ar": "أمن المطار"
+        }
+      ],
+      "additional_example": {
+        "en": "We met our friends outside the airport terminal.",
+        "ar": "قابلنا أصدقاءنا خارج مبنى الركاب بالمطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where do passengers usually check in before a flight?",
+        "answer": "at the airport",
+        "options": [
+          "at the bus station",
+          "at the airport",
+          "at the library",
+          "at the post office"
+        ],
+        "explanation_en": "The correct answer is “at the airport.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "alarm",
+      "word": "alarm",
+      "level": "B1",
+      "source_definition": "A loud sound or clock that warns you or wakes you up, or a feeling of fear; to make someone worried or afraid.",
+      "collocations": [
+        {
+          "en": "fire alarm",
+          "ar": "إنذار حريق"
+        },
+        {
+          "en": "set an alarm",
+          "ar": "يضبط المنبه"
+        }
+      ],
+      "additional_example": {
+        "en": "The smoke alarm started ringing when it detected smoke.",
+        "ar": "بدأ إنذار الدخان في إصدار صوت عندما اكتشف دخانًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why might you set an alarm on your phone?",
+        "answer": "to remind or wake you at a certain time",
+        "options": [
+          "to make the phone heavier",
+          "to remind or wake you at a certain time",
+          "to turn off the internet forever",
+          "to change your phone number"
+        ],
+        "explanation_en": "The correct answer is “to remind or wake you at a certain time.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "album",
+      "word": "album",
+      "level": "B1",
+      "source_definition": "A collection of songs released together, or a book for keeping photos.",
+      "collocations": [
+        {
+          "en": "photo album",
+          "ar": "ألبوم صور"
+        },
+        {
+          "en": "debut album",
+          "ar": "الألبوم الأول لفنان"
+        }
+      ],
+      "additional_example": {
+        "en": "My grandfather keeps an old photo album on the shelf.",
+        "ar": "يحتفظ جدي بألبوم صور قديم على الرف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which item can contain a singer's collection of songs?",
+        "answer": "an album",
+        "options": [
+          "a calendar",
+          "an album",
+          "a dictionary",
+          "a passport"
+        ],
+        "explanation_en": "The correct answer is “an album.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "alcohol",
+      "word": "alcohol",
+      "level": "B1",
+      "source_definition": "Drinks such as beer and wine that can make people drunk, or a chemical liquid.",
+      "collocations": [
+        {
+          "en": "alcohol content",
+          "ar": "نسبة الكحول"
+        },
+        {
+          "en": "alcohol-free",
+          "ar": "خالٍ من الكحول"
+        }
+      ],
+      "additional_example": {
+        "en": "The label clearly shows that the product contains no alcohol.",
+        "ar": "يوضح الملصق بجلاء أن المنتج لا يحتوي على الكحول."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “alcohol-free” mean?",
+        "answer": "containing no alcohol",
+        "options": [
+          "containing extra sugar",
+          "containing no alcohol",
+          "served only at night",
+          "made from metal"
+        ],
+        "explanation_en": "The correct answer is “containing no alcohol.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "alcoholic",
+      "word": "alcoholic",
+      "level": "B1",
+      "source_definition": "Containing alcohol.",
+      "collocations": [
+        {
+          "en": "alcoholic drink",
+          "ar": "مشروب كحولي"
+        },
+        {
+          "en": "non-alcoholic beverage",
+          "ar": "مشروب غير كحولي"
+        }
+      ],
+      "additional_example": {
+        "en": "The café has several non-alcoholic options on its menu.",
+        "ar": "يقدم المقهى عدة خيارات من المشروبات غير الكحولية في قائمته."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a drink is non-alcoholic, it…",
+        "answer": "does not contain alcohol",
+        "options": [
+          "does not contain alcohol",
+          "must be served hot",
+          "contains no water",
+          "is always expensive"
+        ],
+        "explanation_en": "The correct answer is “does not contain alcohol.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "alive",
+      "word": "alive",
+      "level": "A2",
+      "source_definition": "Living; not dead.",
+      "collocations": [
+        {
+          "en": "stay alive",
+          "ar": "يبقى على قيد الحياة"
+        },
+        {
+          "en": "alive and well",
+          "ar": "بخير وعلى قيد الحياة"
+        }
+      ],
+      "additional_example": {
+        "en": "After the long journey, everyone was happy to be safe and alive.",
+        "ar": "بعد الرحلة الطويلة، كان الجميع سعداء لأنهم بخير وعلى قيد الحياة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word means “not dead”?",
+        "answer": "alive",
+        "options": [
+          "empty",
+          "asleep",
+          "alive",
+          "broken"
+        ],
+        "explanation_en": "The correct answer is “alive.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "all",
+      "word": "all",
+      "level": "A1",
+      "source_definition": "Every one of a group, the whole amount, or completely.",
+      "collocations": [
+        {
+          "en": "all day",
+          "ar": "طوال اليوم"
+        },
+        {
+          "en": "all of them",
+          "ar": "كلهم"
+        }
+      ],
+      "additional_example": {
+        "en": "All of the doors were locked before we left.",
+        "ar": "كانت جميع الأبواب مغلقة قبل أن نغادر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “all the students” mean?",
+        "answer": "every student in the group",
+        "options": [
+          "only one student",
+          "every student in the group",
+          "no students",
+          "some teachers"
+        ],
+        "explanation_en": "The correct answer is “every student in the group.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "all-right",
+      "word": "all right",
+      "level": "A2",
+      "source_definition": "Good enough, safe and healthy, or used to say \"yes\" or \"okay.\"",
+      "collocations": [
+        {
+          "en": "that's all right",
+          "ar": "لا بأس بذلك"
+        },
+        {
+          "en": "are you all right?",
+          "ar": "هل أنت بخير؟"
+        }
+      ],
+      "additional_example": {
+        "en": "It's all right if you need a little more time.",
+        "ar": "لا بأس إذا كنت تحتاج إلى مزيد من الوقت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “Are you all right?”, what does the phrase ask?",
+        "answer": "whether someone is okay",
+        "options": [
+          "where someone lives",
+          "whether someone is okay",
+          "what someone bought",
+          "when someone will arrive"
+        ],
+        "explanation_en": "The correct answer is “whether someone is okay.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "allow",
+      "word": "allow",
+      "level": "A2",
+      "source_definition": "To let someone do something, or to make something possible.",
+      "collocations": [
+        {
+          "en": "allow someone to",
+          "ar": "يسمح لشخص أن"
+        },
+        {
+          "en": "allow access",
+          "ar": "يتيح الوصول"
+        }
+      ],
+      "additional_example": {
+        "en": "This pass allows visitors to enter the museum for free.",
+        "ar": "تسمح هذه البطاقة للزوار بدخول المتحف مجانًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct structure.",
+        "answer": "allow someone to do something",
+        "options": [
+          "allow someone do something",
+          "allow someone to do something",
+          "allow to someone doing",
+          "allow someone for do something"
+        ],
+        "explanation_en": "The correct answer is “allow someone to do something.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "almost",
+      "word": "almost",
+      "level": "A2",
+      "source_definition": "Very nearly, but not completely.",
+      "collocations": [
+        {
+          "en": "almost finished",
+          "ar": "أوشك على الانتهاء"
+        },
+        {
+          "en": "almost certainly",
+          "ar": "على الأرجح الشديد"
+        }
+      ],
+      "additional_example": {
+        "en": "The bus is almost here, so please wait by the entrance.",
+        "ar": "الحافلة على وشك الوصول، لذا يُرجى الانتظار بجوار المدخل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a task is almost finished, it is…",
+        "answer": "very nearly complete",
+        "options": [
+          "just beginning",
+          "very nearly complete",
+          "completely forgotten",
+          "impossible to do"
+        ],
+        "explanation_en": "The correct answer is “very nearly complete.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "alone",
+      "word": "alone",
+      "level": "A2",
+      "source_definition": "Without any other people; by yourself.",
+      "collocations": [
+        {
+          "en": "live alone",
+          "ar": "يعيش بمفرده"
+        },
+        {
+          "en": "leave someone alone",
+          "ar": "يترك شخصًا وشأنه"
+        }
+      ],
+      "additional_example": {
+        "en": "I like spending some quiet time alone after work.",
+        "ar": "أحب قضاء بعض الوقت الهادئ بمفردي بعد العمل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “live alone” mean?",
+        "answer": "live without other people in the home",
+        "options": [
+          "live with a large family",
+          "live without other people in the home",
+          "live in another country",
+          "live near a school"
+        ],
+        "explanation_en": "The correct answer is “live without other people in the home.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "along",
+      "word": "along",
+      "level": "A2",
+      "source_definition": "From one end of a path, road, or river to the other, or together with someone.",
+      "collocations": [
+        {
+          "en": "along the road",
+          "ar": "على طول الطريق"
+        },
+        {
+          "en": "come along",
+          "ar": "يأتي / ينضم"
+        }
+      ],
+      "additional_example": {
+        "en": "We found a small café along the river.",
+        "ar": "وجدنا مقهى صغيرًا على طول النهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “walk along the beach,” what does “along” suggest?",
+        "answer": "moving beside and following the length of it",
+        "options": [
+          "moving under it",
+          "moving beside and following the length of it",
+          "moving far away from it",
+          "stopping before reaching it"
+        ],
+        "explanation_en": "The correct answer is “moving beside and following the length of it.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "already",
+      "word": "already",
+      "level": "A2",
+      "source_definition": "Before now, or earlier than expected.",
+      "collocations": [
+        {
+          "en": "already know",
+          "ar": "يعرف بالفعل"
+        },
+        {
+          "en": "already done",
+          "ar": "تم بالفعل"
+        }
+      ],
+      "additional_example": {
+        "en": "She has already sent the email, so there is no need to send it again.",
+        "ar": "لقد أرسلت البريد الإلكتروني بالفعل، لذلك لا حاجة لإرساله مرة أخرى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone has already eaten, they…",
+        "answer": "ate before now",
+        "options": [
+          "have not eaten yet",
+          "ate before now",
+          "will eat next week",
+          "are still choosing food"
+        ],
+        "explanation_en": "The correct answer is “ate before now.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "also",
+      "word": "also",
+      "level": "A1",
+      "source_definition": "In addition; too.",
+      "collocations": [
+        {
+          "en": "also known as",
+          "ar": "المعروف أيضًا باسم"
+        },
+        {
+          "en": "not only ... but also",
+          "ar": "ليس فقط... بل أيضًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The course is useful and also easy to follow.",
+        "ar": "الدورة مفيدة كما أنها سهلة المتابعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word can replace “too” in “I like it too”?",
+        "answer": "also",
+        "options": [
+          "although",
+          "also",
+          "almost",
+          "alone"
+        ],
+        "explanation_en": "The correct answer is “also.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "alter",
+      "word": "alter",
+      "level": "B2",
+      "source_definition": "To change something slightly, or to make changes to clothes so they fit better.",
+      "collocations": [
+        {
+          "en": "alter a plan",
+          "ar": "يعدّل خطة"
+        },
+        {
+          "en": "slightly alter",
+          "ar": "يغيّر قليلًا"
+        }
+      ],
+      "additional_example": {
+        "en": "We may need to alter the design to make the text easier to read.",
+        "ar": "قد نحتاج إلى تعديل التصميم لجعل النص أسهل في القراءة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you alter a document, you…",
+        "answer": "change it",
+        "options": [
+          "copy it without changes",
+          "change it",
+          "throw it away",
+          "translate it automatically"
+        ],
+        "explanation_en": "The correct answer is “change it.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "alternative",
+      "word": "alternative",
+      "level": "A2",
+      "source_definition": "Something you can choose instead of another thing; different from the usual option.",
+      "collocations": [
+        {
+          "en": "alternative solution",
+          "ar": "حل بديل"
+        },
+        {
+          "en": "alternative option",
+          "ar": "خيار بديل"
+        }
+      ],
+      "additional_example": {
+        "en": "If this route is closed, we will need an alternative way to get there.",
+        "ar": "إذا كان هذا الطريق مغلقًا، فسنحتاج إلى طريق بديل للوصول إلى هناك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an alternative?",
+        "answer": "another choice that can be used instead",
+        "options": [
+          "the same choice repeated",
+          "another choice that can be used instead",
+          "a final result",
+          "a type of schedule"
+        ],
+        "explanation_en": "The correct answer is “another choice that can be used instead.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "although",
+      "word": "although",
+      "level": "A2",
+      "source_definition": "Used to introduce a fact that makes another statement seem surprising; even though.",
+      "collocations": [
+        {
+          "en": "although it seems",
+          "ar": "على الرغم من أنه يبدو"
+        },
+        {
+          "en": "although difficult",
+          "ar": "على الرغم من صعوبته"
+        }
+      ],
+      "additional_example": {
+        "en": "Although the room was small, it felt comfortable.",
+        "ar": "على الرغم من أن الغرفة كانت صغيرة، فإنها بدت مريحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “although” correctly?",
+        "answer": "Although it was late, we continued working.",
+        "options": [
+          "Although it was late, we continued working.",
+          "It was although late we working.",
+          "Although we continued, late it was.",
+          "We continued although because it was late."
+        ],
+        "explanation_en": "The correct answer is “Although it was late, we continued working..” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "always",
+      "word": "always",
+      "level": "A1",
+      "source_definition": "Every time; at all times.",
+      "collocations": [
+        {
+          "en": "almost always",
+          "ar": "دائمًا تقريبًا"
+        },
+        {
+          "en": "as always",
+          "ar": "كالعادة"
+        }
+      ],
+      "additional_example": {
+        "en": "He always checks his work before submitting it.",
+        "ar": "هو يراجع عمله دائمًا قبل تسليمه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you always do something, you do it…",
+        "answer": "every time or on all occasions",
+        "options": [
+          "only once",
+          "every time or on all occasions",
+          "never",
+          "only tomorrow"
+        ],
+        "explanation_en": "The correct answer is “every time or on all occasions.” Review the word in its example and common usage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
