@@ -131,7 +131,9 @@ export function Room() {
 
           <section className="card flex min-h-0 flex-col overflow-hidden p-0">
             <h2 className="m-0 border-b border-line px-3 py-2 text-[11px] font-bold text-ink">{r.chatTitle}</h2>
-            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 py-2.5">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2.5">
+              {/* the stack is pushed to the bottom so the chat reads as open on the newest line */}
+              <div className="mt-auto flex flex-col gap-2">
               {lines.length === 0 ? <p className="m-0 text-[10.5px] text-ink3">{r.chatEmpty}</p> : null}
               {lines.map((l) => (
                 <div key={l.id} className="flex items-start gap-2">
@@ -144,6 +146,7 @@ export function Room() {
                   </div>
                 </div>
               ))}
+              </div>
               <div ref={end} />
             </div>
             <form
