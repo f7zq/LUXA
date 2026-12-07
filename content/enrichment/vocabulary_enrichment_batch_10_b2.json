@@ -24,36 +24,756 @@
       "source_item_id": "curved",
       "word": "curved",
       "level": "B2",
-      "meaning_ar": "منحنٍ أو ذو شكل دائري غير مستقيم",
+      "meaning_ar": "يومئ إلى أو يناقش آراء مختلفة حول موضوع",
       "definition_en": "Having a rounded, bent shape, not straight.",
       "ipa": "/kɝvd/",
       "part_of_speech": "Adjective",
       "collocations": [
-        "curved road",
-        "curved surface",
-        "curved line",
-        "slightly curved"
+        "hold a debate",
+        "public debate",
+        "debate a question",
+        "heated debate"
       ],
       "examples": [
         {
-          "en": "The path follows a curved line through the garden.",
-          "ar": "يتبع المسار خطًا منحنيًا عبر الحديقة."
+          "en": "The students held a debate about online education.",
+          "ar": "عقد الطلاب مناظرة حول التعليم عبر الإنترنت."
         },
         {
-          "en": "The chair has a curved wooden back.",
-          "ar": "للكرسي ظهر خشبي منحني."
+          "en": "Experts continue to debate the best way to reduce traffic.",
+          "ar": "يواصل الخبراء مناقشة أفضل طريقة لتقليل الازدحام."
         }
       ],
       "practice": {
         "type": "multiple_choice",
-        "prompt": "The road is not straight; it is ___.",
+        "prompt": "The candidates will ___ the issue on television.",
         "options": [
-          "curved",
-          "curve",
-          "crucial"
+          "debate",
+          "declare",
+          "deny"
         ],
         "correct_index": 0,
-        "explanation_en": "Curved describes something that bends smoothly rather than being straight."
+        "explanation_en": "Debate is a formal discussion or the act of considering opposing views."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-142",
+      "source_item_id": "debate",
+      "word": "debate",
+      "level": "B2",
+      "meaning_ar": "مبلغ من المال يجب سداده لشخص أو جهة",
+      "definition_en": "A formal discussion where people express different opinions on a topic; to discuss or think carefully about different sides of an issue.",
+      "ipa": "/dɪˈbeɪt/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "pay off a debt",
+        "credit card debt",
+        "government debt",
+        "be in debt"
+      ],
+      "examples": [
+        {
+          "en": "He is trying to pay off his student debt.",
+          "ar": "يحاول سداد دينه الدراسي."
+        },
+        {
+          "en": "The family avoided taking on more debt.",
+          "ar": "تجنبت الأسرة تحمل ديون إضافية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She borrowed money and now has a large ___.",
+        "options": [
+          "debt",
+          "demand",
+          "delay"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Debt is money that someone owes and must repay."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-143",
+      "source_item_id": "debt",
+      "word": "debt",
+      "level": "B2",
+      "meaning_ar": "مقبول أو جيد بما يكفي؛ لائق ومحترم",
+      "definition_en": "An amount of money that you owe to a person, bank, or company.",
+      "ipa": "/det/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "decent job",
+        "decent salary",
+        "decent quality",
+        "decent behavior"
+      ],
+      "examples": [
+        {
+          "en": "They found a decent hotel near the station.",
+          "ar": "وجدوا فندقًا لائقًا بالقرب من المحطة."
+        },
+        {
+          "en": "Everyone deserves a decent standard of living.",
+          "ar": "يستحق الجميع مستوى معيشة لائقًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The restaurant serves good food at a ___ price.",
+        "options": [
+          "decent",
+          "detailed",
+          "deliberate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Decent means acceptable in quality or fair and respectable in behavior."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-144",
+      "source_item_id": "decent",
+      "word": "decent",
+      "level": "B2",
+      "meaning_ar": "يعلن أو يصرّح بشيء بوضوح أو رسميًا",
+      "definition_en": "Good enough and acceptable in quality, or honest, polite, and fair in behavior.",
+      "ipa": "/ˈdiːsənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "declare independence",
+        "declare an interest",
+        "declare war",
+        "declare officially"
+      ],
+      "examples": [
+        {
+          "en": "The company will declare its results next week.",
+          "ar": "ستعلن الشركة نتائجها الأسبوع المقبل."
+        },
+        {
+          "en": "Passengers must declare valuable items at customs.",
+          "ar": "يجب على المسافرين الإفصاح عن الأشياء الثمينة في الجمارك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The government plans to ___ a public holiday.",
+        "options": [
+          "declare",
+          "decline",
+          "demonstrate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Declare means announce or state something clearly, often officially."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-145",
+      "source_item_id": "declare",
+      "word": "declare",
+      "level": "B2",
+      "meaning_ar": "يرفض عرضًا بأدب؛ ينخفض أو يتراجع",
+      "definition_en": "To announce something clearly and officially, especially in public or to officials.",
+      "ipa": "/dɪˈkler/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "decline an offer",
+        "decline an invitation",
+        "sales decline",
+        "in decline"
+      ],
+      "examples": [
+        {
+          "en": "I had to decline the invitation because I was busy.",
+          "ar": "اضطررت إلى رفض الدعوة لأنني كنت مشغولًا."
+        },
+        {
+          "en": "Sales began to decline during the winter.",
+          "ar": "بدأت المبيعات في الانخفاض خلال الشتاء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She politely decided to ___ the offer.",
+        "options": [
+          "decline",
+          "declare",
+          "deny"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Decline can mean politely refuse or become fewer, weaker, or lower."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-146",
+      "source_item_id": "decline",
+      "word": "decline",
+      "level": "B2",
+      "meaning_ar": "يزين مكانًا أو شيئًا",
+      "definition_en": "To politely say no to an offer, or to become smaller, weaker, or fewer; a gradual decrease or drop.",
+      "ipa": "/dɪˈklaɪn/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "decorate a room",
+        "decorate a cake",
+        "decorate for a party",
+        "beautifully decorated"
+      ],
+      "examples": [
+        {
+          "en": "They decorated the room with flowers and lights.",
+          "ar": "زيّنوا الغرفة بالزهور والأضواء."
+        },
+        {
+          "en": "We will decorate the hall before the celebration.",
+          "ar": "سنزيّن القاعة قبل الاحتفال."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We plan to ___ the classroom for the event.",
+        "options": [
+          "decorate",
+          "demonstrate",
+          "decrease"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Decorate means add attractive details to a place or object."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-147",
+      "source_item_id": "decorate",
+      "word": "decorate",
+      "level": "B2",
+      "meaning_ar": "زينة أو شيء يُستخدم لتحسين المظهر؛ عملية التزيين",
+      "definition_en": "To add things to a room or object to make it look more attractive, or to paint and fix up a room.",
+      "ipa": "/ˈdekəreɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "Christmas decorations",
+        "wall decoration",
+        "home decoration",
+        "decorative items"
+      ],
+      "examples": [
+        {
+          "en": "The children made paper decorations for the party.",
+          "ar": "صنع الأطفال زينة ورقية للحفل."
+        },
+        {
+          "en": "The decoration of the hall took two hours.",
+          "ar": "استغرق تزيين القاعة ساعتين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The shop sells handmade home ___.",
+        "options": [
+          "decorations",
+          "delivery",
+          "defenses"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Decoration refers to an attractive object or the act of decorating."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-148",
+      "source_item_id": "decoration",
+      "word": "decoration",
+      "level": "B2",
+      "meaning_ar": "يقل أو يجعل شيئًا أقل؛ انخفاض أو تراجع",
+      "definition_en": "Something pretty put on a place or object to make it look better, or the act of decorating.",
+      "ipa": "/ˌdekəˈreɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "decrease significantly",
+        "decrease in price",
+        "a sharp decrease",
+        "decrease the risk"
+      ],
+      "examples": [
+        {
+          "en": "The new system helped decrease waiting times.",
+          "ar": "ساعد النظام الجديد على تقليل أوقات الانتظار."
+        },
+        {
+          "en": "There was a decrease in energy use last month.",
+          "ar": "حدث انخفاض في استهلاك الطاقة الشهر الماضي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need to ___ the amount of waste we produce.",
+        "options": [
+          "decrease",
+          "defeat",
+          "declare"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Decrease means become or make smaller in amount, size, or number."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-149",
+      "source_item_id": "decrease",
+      "word": "decrease",
+      "level": "B2",
+      "meaning_ar": "بشدة أو بدرجة كبيرة؛ عاطفيًا بعمق",
+      "definition_en": "To become smaller in number, size, or amount, or make something smaller; a reduction in size or amount.",
+      "ipa": "/dɪˈkriːs/ (v.), /ˈdiːkriːs/ (or /dɪˈkriːs/) (n.)",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "deeply concerned",
+        "deeply disappointed",
+        "deeply rooted",
+        "deeply regret"
+      ],
+      "examples": [
+        {
+          "en": "She was deeply disappointed by the result.",
+          "ar": "شعرت بخيبة أمل شديدة بسبب النتيجة."
+        },
+        {
+          "en": "The community was deeply affected by the storm.",
+          "ar": "تأثر المجتمع بشدة بالعاصفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He was ___ moved by their kindness.",
+        "options": [
+          "deeply",
+          "detailed",
+          "deliberately"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Deeply is an adverb meaning very much or with strong emotion."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-150",
+      "source_item_id": "deeply",
+      "word": "deeply",
+      "level": "B2",
+      "meaning_ar": "يهزم منافسًا؛ هزيمة أو خسارة",
+      "definition_en": "Very much; in a strong and serious emotional way.",
+      "ipa": "/ˈdiːpli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "defeat an opponent",
+        "suffer defeat",
+        "narrow defeat",
+        "defeat a team"
+      ],
+      "examples": [
+        {
+          "en": "Our team managed to defeat the champions.",
+          "ar": "تمكن فريقنا من هزيمة الأبطال."
+        },
+        {
+          "en": "The election defeat surprised many supporters.",
+          "ar": "فاجأت الهزيمة الانتخابية كثيرًا من المؤيدين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The team hopes to ___ its strongest rival.",
+        "options": [
+          "defeat",
+          "defend",
+          "delay"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Defeat means win against someone; as a noun, it means the loss itself."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-151",
+      "source_item_id": "defeat",
+      "word": "defeat",
+      "level": "B2",
+      "meaning_ar": "يحمي من هجوم أو خطر؛ يدافع عن رأي أو شخص",
+      "definition_en": "To win against someone in a game, war, or election; the fact of losing or being beaten.",
+      "ipa": "/dɪˈfiːt/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "defend a country",
+        "defend an argument",
+        "defend yourself",
+        "defend human rights"
+      ],
+      "examples": [
+        {
+          "en": "The lawyer worked hard to defend her client.",
+          "ar": "عملت المحامية بجد للدفاع عن موكلتها."
+        },
+        {
+          "en": "You should be ready to defend your ideas with evidence.",
+          "ar": "ينبغي أن تكون مستعدًا للدفاع عن أفكارك بالأدلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The organization exists to ___ children's rights.",
+        "options": [
+          "defend",
+          "defeat",
+          "deny"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Defend means protect someone or support a person, idea, or action."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-152",
+      "source_item_id": "defend",
+      "word": "defend",
+      "level": "B2",
+      "meaning_ar": "حماية من الخطر أو الهجوم؛ حجة للدفاع",
+      "definition_en": "To protect someone or something from attack, or to speak in support of a person, idea, or action.",
+      "ipa": "/dɪˈfend/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "national defense",
+        "self-defense",
+        "defense system",
+        "defense lawyer"
+      ],
+      "examples": [
+        {
+          "en": "The country invested in its national defense.",
+          "ar": "استثمرت الدولة في دفاعها الوطني."
+        },
+        {
+          "en": "Her defense of the proposal was clear and convincing.",
+          "ar": "كان دفاعها عن المقترح واضحًا ومقنعًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The lawyer prepared a strong ___ for his client.",
+        "options": [
+          "defense",
+          "defeat",
+          "demand"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Defense is protection or an argument supporting someone or something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-153",
+      "source_item_id": "defense",
+      "word": "defense",
+      "level": "B2",
+      "meaning_ar": "يؤخر شيئًا؛ فترة انتظار أو تأجيل",
+      "definition_en": "Protection against attack or danger, an argument supporting someone, or the players protecting a goal.",
+      "ipa": "/dɪˈfens/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "cause a delay",
+        "without delay",
+        "flight delay",
+        "delay a decision"
+      ],
+      "examples": [
+        {
+          "en": "Heavy rain may delay the start of the match.",
+          "ar": "قد تؤخر الأمطار الغزيرة بداية المباراة."
+        },
+        {
+          "en": "We apologize for the delay in delivering your order.",
+          "ar": "نعتذر عن التأخير في توصيل طلبك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A technical problem caused a long ___.",
+        "options": [
+          "delay",
+          "debt",
+          "decline"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Delay means make something happen later or the period of waiting."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-154",
+      "source_item_id": "delay",
+      "word": "delay",
+      "level": "B2",
+      "meaning_ar": "متعمد أو مقصود؛ يتم ببطء وحذر",
+      "definition_en": "To make something happen later than planned, or to slow someone down; a period of waiting later than expected.",
+      "ipa": "/dɪˈleɪ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "deliberate action",
+        "deliberate choice",
+        "deliberate attempt",
+        "deliberate decision"
+      ],
+      "examples": [
+        {
+          "en": "The damage was not accidental; it was deliberate.",
+          "ar": "لم يكن الضرر عرضيًا؛ بل كان متعمدًا."
+        },
+        {
+          "en": "They took a deliberate approach to solving the problem.",
+          "ar": "اتبعوا نهجًا متأنيًا لحل المشكلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The change was a ___ attempt to improve safety.",
+        "options": [
+          "deliberate",
+          "decent",
+          "deeply"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Deliberate describes something intentional or carefully considered."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-155",
+      "source_item_id": "deliberate",
+      "word": "deliberate",
+      "level": "B2",
+      "meaning_ar": "عن قصد أو عمدًا؛ بطريقة مخططة",
+      "definition_en": "Done on purpose rather than by accident, or slow and careful.",
+      "ipa": "/dɪˈlɪbɚət/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "deliberately ignore",
+        "deliberately slow",
+        "act deliberately",
+        "deliberately misleading"
+      ],
+      "examples": [
+        {
+          "en": "He deliberately left the door open.",
+          "ar": "ترك الباب مفتوحًا عن قصد."
+        },
+        {
+          "en": "The speaker paused deliberately to emphasize the point.",
+          "ar": "توقف المتحدث عمدًا للتأكيد على النقطة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She did not make the mistake ___; it was accidental.",
+        "options": [
+          "deliberately",
+          "deeply",
+          "decent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Deliberately means on purpose, not by accident."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-156",
+      "source_item_id": "deliberately",
+      "word": "deliberately",
+      "level": "B2",
+      "meaning_ar": "توصيل أو تسليم؛ طريقة الإلقاء أو ولادة طفل",
+      "definition_en": "On purpose; in a planned and intentional way, or slowly and carefully.",
+      "ipa": "/dɪˈlɪbɚətli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "home delivery",
+        "delivery service",
+        "delivery date",
+        "safe delivery"
+      ],
+      "examples": [
+        {
+          "en": "The delivery arrived earlier than expected.",
+          "ar": "وصلت الشحنة قبل الموعد المتوقع."
+        },
+        {
+          "en": "Clear delivery makes a presentation easier to understand.",
+          "ar": "يجعل الإلقاء الواضح العرض أسهل في الفهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The shop offers free home ___ on large orders.",
+        "options": [
+          "delivery",
+          "decoration",
+          "division"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Delivery can mean bringing goods to someone, the way speech is given, or childbirth."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-157",
+      "source_item_id": "delivery",
+      "word": "delivery",
+      "level": "B2",
+      "meaning_ar": "طلب قوي أو حاجة؛ يطلب بحزم",
+      "definition_en": "The act of bringing goods, mail, or food to a place, or the birth of a baby.",
+      "ipa": "/dɪˈlɪvɚi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "meet demand",
+        "high demand",
+        "demand for",
+        "demand an explanation"
+      ],
+      "examples": [
+        {
+          "en": "There is high demand for affordable housing.",
+          "ar": "هناك طلب كبير على الإسكان الميسور التكلفة."
+        },
+        {
+          "en": "The customer demanded a full refund.",
+          "ar": "طالب العميل باسترداد المبلغ كاملًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager will ___ an explanation for the mistake.",
+        "options": [
+          "demand",
+          "debate",
+          "debt"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Demand is a strong request or need; as a verb, it means ask firmly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-158",
+      "source_item_id": "demand",
+      "word": "demand",
+      "level": "B2",
+      "meaning_ar": "يوضح عمليًا أو يثبت؛ يشارك في مظاهرة",
+      "definition_en": "A strong request, or people's desire to buy a product; to ask for something firmly, or to need something.",
+      "ipa": "/dɪˈmænd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "demonstrate how",
+        "demonstrate a skill",
+        "clearly demonstrate",
+        "demonstrate against"
+      ],
+      "examples": [
+        {
+          "en": "The instructor will demonstrate how to use the equipment.",
+          "ar": "سيوضح المدرب كيفية استخدام المعدات عمليًا."
+        },
+        {
+          "en": "The results demonstrate that the method is effective.",
+          "ar": "تُظهر النتائج أن الطريقة فعّالة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Can you ___ how this machine works?",
+        "options": [
+          "demonstrate",
+          "declare",
+          "decorate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Demonstrate means show clearly, prove, or take part in a public protest."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-159",
+      "source_item_id": "demonstrate",
+      "word": "demonstrate",
+      "level": "B2",
+      "meaning_ar": "ينكر صحة شيء أو يرفض السماح به",
+      "definition_en": "To show clearly how something works or prove it is true, or to take part in a public protest.",
+      "ipa": "/ˈdemənstreɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "deny an accusation",
+        "deny access",
+        "strongly deny",
+        "deny responsibility"
+      ],
+      "examples": [
+        {
+          "en": "The manager denied the accusation.",
+          "ar": "أنكر المدير الاتهام."
+        },
+        {
+          "en": "The policy does not deny anyone access to education.",
+          "ar": "لا تحرم السياسة أي شخص من الوصول إلى التعليم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He continues to ___ that he was involved.",
+        "options": [
+          "deny",
+          "declare",
+          "demand"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Deny means say something is not true or refuse to allow something."
       },
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
