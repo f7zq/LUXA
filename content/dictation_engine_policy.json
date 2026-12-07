@@ -1,0 +1,42 @@
+{
+  "schema_version":"1.0",
+  "policy_version":"1.0",
+  "status":"proposed-reference-not-connected",
+  "purpose":"Progressive dictation practice and deterministic transcript evaluation.",
+  "task_types":{
+    "word":{"focus":["letter-order","word-spelling"],"score_weights":{"lexical":1.0,"capitalization":0.0,"punctuation":0.0}},
+    "sentence":{"focus":["word-recognition","word-order","capitalization","punctuation"],"score_weights":{"lexical":0.8,"capitalization":0.1,"punctuation":0.1}},
+    "paragraph":{"focus":["connected-listening","word-boundaries","capitalization","punctuation"],"score_weights":{"lexical":0.8,"capitalization":0.1,"punctuation":0.1}}
+  },
+  "progression":{
+    "Foundation":["letter-sound recognition","letter sequencing","basic word spelling"],
+    "A1":["high-frequency words","short everyday sentences"],
+    "A2":["short conversations","connected sentence groups"],
+    "B1":["longer passages","natural connected speech"],
+    "B2":["extended passages","reduced forms","more natural speaking pace"]
+  },
+  "evaluation":{
+    "unicode_normalization":"NFC",
+    "normalize_apostrophe_and_dash_variants":true,
+    "ignore_case_for_lexical_matching_by_default":true,
+    "score_capitalization_separately":true,
+    "score_punctuation_separately":true,
+    "partial_word_credit":false,
+    "possible_spelling_hint_is_heuristic_only":true,
+    "automatic_spell_correction":false,
+    "empty_transcript":"invalid-attempt",
+    "technical_audio_failure":"unscorable-not-incorrect"
+  },
+  "privacy":{
+    "audio_recording_by_this_engine":false,
+    "speech_recognition_by_this_engine":false,
+    "transcript_persistence_by_this_engine":false,
+    "reveal_target_before_submission":false
+  },
+  "authority_boundaries":{
+    "dictation_does_not_award_mastery":true,
+    "dictation_does_not_unlock_progression":true,
+    "dictation_is_one_evidence_source_for_learning_analytics":true
+  },
+  "release_gates":["human-reviewed transcript","audio asset exists and is playable","level-appropriate pronunciation and pace","transcript hidden before submission","playback failures are unscorable","automated tests pass","human review of learner feedback"]
+}
