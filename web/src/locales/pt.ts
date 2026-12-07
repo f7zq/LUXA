@@ -3205,6 +3205,7 @@ export const pt = {
     "micOn": "Microfone ligado",
     "micOff": "Microfone desligado",
     "chatEmpty": "Nenhuma mensagem ainda. Comece.",
-    "missing": "Essa sala não existe."
+    "missing": "Essa sala não existe.",
+    "noListeners": "Ainda não há ouvintes na sala."
   }
 };

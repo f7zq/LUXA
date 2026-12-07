@@ -3205,6 +3205,7 @@ export const de = {
     "chatEmpty": "Noch keine Nachrichten. Fangen Sie damit an.",
     "cameraOff": "Kamera aus",
     "cameraOn": "Kamera an",
-    "micOff": "Mikrofon aus"
+    "micOff": "Mikrofon aus",
+    "noListeners": "Noch sind keine Zuhörer im Raum."
   }
 };

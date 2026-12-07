@@ -3205,6 +3205,7 @@ export const id = {
     "chatEmpty": "Belum ada pesan. Mulailah.",
     "micOn": "Mikrofon aktif",
     "micOff": "Mikrofon mati",
-    "missing": "Ruangan itu tidak ada."
+    "missing": "Ruangan itu tidak ada.",
+    "noListeners": "Belum ada pendengar di ruangan itu."
   }
 };

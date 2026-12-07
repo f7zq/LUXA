@@ -56,7 +56,8 @@ export function Room() {
   const [draft, setDraft] = useState('');
   const [invite, setInvite] = useState(false);
   const [mic, setMic] = useState(true);
-  const [camera, setCamera] = useState(false);
+  const [people, setPeople] = useState(false);
+  const eye = useRef<HTMLSpanElement | null>(null);
   const box = useRef<HTMLDivElement | null>(null);
 
   /* only the chat scrolls to the newest line; scrolling the window would push the room header off screen */
@@ -64,6 +65,25 @@ export function Room() {
     const el = box.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [lines.length]);
+
+  /* the viewers panel closes on Escape or a click anywhere outside it */
+  useEffect(() => {
+    if (!people) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPeople(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (eye.current?.contains(target) || target.closest('[data-viewers]'))) return;
+      setPeople(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [people]);
 
   /* the room always opens at the top of the page, not wherever the chat pushed it */
   useEffect(() => {
@@ -83,6 +103,7 @@ export function Room() {
     );
   }
 
+  const listeners: readonly string[] = room.listeners;
   const name = (key: string) => t.members[key as keyof typeof t.members]?.name ?? key;
   const initials = (key: string) => t.members[key as keyof typeof t.members]?.initials ?? '';
   const clock = () => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date());
@@ -110,6 +131,57 @@ export function Room() {
                 </span>
                 {t.rooms.live} · {room.speakers.length + room.listeners.length}
               </span>
+              <span ref={eye} className="relative inline-flex">
+                <button
+                  type="button"
+                  onClick={() => setPeople((v) => !v)}
+                  aria-haspopup="dialog"
+                  aria-expanded={people}
+                  aria-label={r.listenersTitle}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface2 px-2.5 py-1 text-[10px] font-semibold text-ink2"
+                >
+                  <Icon name="eye" size={13} />
+                  {listeners.length}
+                </button>
+                {people ? (
+                  <div
+                    data-viewers
+                    role="dialog"
+                    aria-label={r.listenersTitle}
+                    className="absolute start-0 top-full z-30 mt-2 w-[248px] rounded-[14px] border border-line bg-surface2 p-3 shadow-pop"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <b className="text-[11px] font-bold text-ink">
+                        {r.listenersTitle} · {listeners.length}
+                      </b>
+                      <button
+                        type="button"
+                        onClick={() => setPeople(false)}
+                        aria-label={t.invite.close}
+                        className="grid h-6 w-6 place-items-center rounded-full border border-line text-ink3"
+                      >
+                        <Icon name="close" size={12} />
+                      </button>
+                    </div>
+                    {listeners.length === 0 ? (
+                      <p className="m-0 mt-2 text-[10.5px] leading-[1.8] text-ink3">{r.noListeners}</p>
+                    ) : (
+                      <ul className="m-0 mt-3 grid list-none grid-cols-4 gap-y-3 p-0">
+                        {listeners.map((key) => (
+                          <li key={key} className="flex flex-col items-center gap-1">
+                            <span className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-[10px] font-bold text-ink2">
+                              {initials(key)}
+                            </span>
+                            <span className="w-full break-words text-center text-[9px] leading-tight text-ink3">
+                              {name(key).split(' ')[0]}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ) : null}
+              </span>
             </div>
           </div>
           <div className="flex flex-none items-center gap-2">
@@ -130,11 +202,11 @@ export function Room() {
         </div>
 
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-stretch">
-          <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3 lg:h-full">
             {/* the stage: the speakers, each with a mic badge on the edge of the circle */}
-            <section className="card relative overflow-hidden p-4">
+            <section className="card relative overflow-hidden p-4 lg:flex lg:flex-1 lg:items-center">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
-              <div className="relative flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
+              <div className="relative flex w-full flex-wrap items-start justify-center gap-x-6 gap-y-4">
                 {room.speakers.map((key) => (
                   <div key={key} className="flex w-[112px] flex-col items-center gap-2">
                     <span className="relative grid h-[76px] w-[76px] place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] text-[19px] font-bold text-goldBright shadow-[0_0_0_6px_rgba(212,175,55,0.06)]">
@@ -149,25 +221,8 @@ export function Room() {
               </div>
             </section>
 
-            {/* the listeners: small circles with a first name under each, no box around them */}
-            <section className="card p-4">
-              <h2 className="m-0 text-[11px] font-bold text-ink">
-                {r.listenersTitle} · {room.listeners.length}
-              </h2>
-              <ul className="m-0 mt-3 flex list-none flex-wrap justify-center gap-x-4 gap-y-4 p-0 lg:gap-x-8">
-                {room.listeners.map((key) => (
-                  <li key={key} className="flex w-[64px] flex-col items-center gap-1.5">
-                    <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-ink2">
-                      {initials(key)}
-                    </span>
-                    <span className="w-full break-words text-center text-[9.5px] leading-[1.5] text-ink3">{name(key).split(' ')[0]}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {/* one row of round controls */}
-            <div className="flex items-center justify-center gap-2.5">
+            {/* one row of round controls, at the foot of the stage column */}
+            <div className="flex items-center justify-center gap-2.5 lg:mt-auto">
               <button
                 type="button"
                 onClick={() => setMic((v) => !v)}
@@ -180,19 +235,6 @@ export function Room() {
                 }
               >
                 <Glyph name={mic ? 'mic' : 'micOff'} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setCamera((v) => !v)}
-                aria-pressed={camera}
-                aria-label={camera ? r.cameraOn : r.cameraOff}
-                title={camera ? r.cameraOn : r.cameraOff}
-                className={
-                  'grid h-12 w-12 place-items-center rounded-full border ' +
-                  (camera ? 'border-gold/45 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink3')
-                }
-              >
-                <Glyph name={camera ? 'camera' : 'cameraOff'} />
               </button>
               <button
                 type="button"

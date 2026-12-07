@@ -3205,6 +3205,7 @@ export const nl = {
     "micOff": "Microfoon uit",
     "chatEmpty": "Nog geen berichten. Begin ermee.",
     "sendPlaceholder": "Schrijf een bericht",
-    "missing": "Die kamer bestaat niet."
+    "missing": "Die kamer bestaat niet.",
+    "noListeners": "Er zijn nog geen luisteraars in de kamer."
   }
 };

@@ -3205,6 +3205,7 @@ export const es = {
     "cameraOn": "Cámara encendida",
     "cameraOff": "cámara apagada",
     "chatEmpty": "Aún no hay mensajes. Empiece por ello.",
-    "missing": "Esa habitación no existe."
+    "missing": "Esa habitación no existe.",
+    "noListeners": "Aún no hay oyentes en la sala."
   }
 };

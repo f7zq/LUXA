@@ -3205,6 +3205,7 @@ export const it = {
     "micOff": "Microfono spento",
     "micOn": "Microfono acceso",
     "chatEmpty": "Nessun messaggio ancora. Inizialo.",
-    "missing": "Quella stanza non esiste."
+    "missing": "Quella stanza non esiste.",
+    "noListeners": "Nessun ascoltatore nella stanza ancora."
   }
 };

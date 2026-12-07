@@ -3205,6 +3205,7 @@ export const sv = {
     ],
     "cameraOff": "Kameran avstängd",
     "cameraOn": "Kamera på",
-    "missing": "Det rummet finns inte."
+    "missing": "Det rummet finns inte.",
+    "noListeners": "Inga lyssnare i rummet ännu."
   }
 };

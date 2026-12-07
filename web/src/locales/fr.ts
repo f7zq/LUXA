@@ -3205,6 +3205,7 @@ export const fr = {
     "micOff": "Micro éteint",
     "cameraOn": "Caméra allumée",
     "cameraOff": "Caméra éteinte",
-    "missing": "Cette pièce n'existe pas."
+    "missing": "Cette pièce n'existe pas.",
+    "noListeners": "Aucun auditeur dans la salle pour l'instant."
   }
 };

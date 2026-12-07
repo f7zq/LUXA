@@ -3205,6 +3205,7 @@ export const ko = {
     "micOff": "마이크 꺼짐",
     "cameraOn": "카메라 켜짐",
     "chatEmpty": "아직 메시지가 없습니다. 시작해 보세요.",
-    "micOn": "마이크 켜짐"
+    "micOn": "마이크 켜짐",
+    "noListeners": "아직 방에 청취자가 없습니다."
   }
 };

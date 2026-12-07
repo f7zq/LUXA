@@ -3205,6 +3205,7 @@ export const pl = {
     "micOff": "Mikrofon wyłączony",
     "chatEmpty": "Nie ma jeszcze żadnych wiadomości. Zacznij to.",
     "back": "Wszystkie pokoje",
-    "micOn": "Mikrofon włączony"
+    "micOn": "Mikrofon włączony",
+    "noListeners": "Nie ma jeszcze słuchaczy w pokoju."
   }
 };

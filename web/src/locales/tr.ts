@@ -3205,6 +3205,7 @@ export const tr = {
     "micOff": "Mikrofon kapalı",
     "micOn": "Mikrofon açık",
     "sendPlaceholder": "Bir mesaj yaz",
-    "chatEmpty": "Henüz mesaj yok. Başlayın."
+    "chatEmpty": "Henüz mesaj yok. Başlayın.",
+    "noListeners": "Henüz odada dinleyici yok."
   }
 };

@@ -3205,6 +3205,7 @@ export const zh = {
     "back": "所有房间",
     "chatEmpty": "还没有消息。开始吧。",
     "cameraOn": "相机开启",
-    "missing": "那个房间不存在。"
+    "missing": "那个房间不存在。",
+    "noListeners": "房间里还没有听众。"
   }
 };
