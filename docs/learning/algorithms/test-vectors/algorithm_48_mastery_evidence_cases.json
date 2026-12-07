@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "algorithm": "48",
+  "status": "draft_test_vectors_not_executable",
+  "cases": [
+    {
+      "id": "M48-001",
+      "scenario": "exposure_only",
+      "input": {
+        "evidence": [
+          {
+            "kind": "page_view",
+            "valid": true
+          }
+        ]
+      },
+      "expected": {
+        "mastery": "not_mastered",
+        "reason": "NO_ELIGIBLE_EVIDENCE"
+      }
+    },
+    {
+      "id": "M48-002",
+      "scenario": "insufficient_sample",
+      "input": {
+        "evidence": [
+          {
+            "kind": "guided_practice",
+            "valid": true
+          },
+          {
+            "kind": "retrieval",
+            "valid": true
+          }
+        ],
+        "minimum_independent_contexts": 4
+      },
+      "expected": {
+        "mastery": "insufficient_evidence",
+        "reason": "MINIMUM_EVIDENCE_NOT_MET"
+      }
+    },
+    {
+      "id": "M48-003",
+      "scenario": "skill_coverage_missing",
+      "input": {
+        "skill_evidence": {
+          "reading": "sufficient",
+          "writing": "sufficient",
+          "listening": "sufficient",
+          "speaking": "missing",
+          "pronunciation": "sufficient"
+        },
+        "target_stage": "B2"
+      },
+      "expected": {
+        "progression_eligible": false,
+        "reason": "REQUIRED_SKILL_EVIDENCE_MISSING"
+      }
+    },
+    {
+      "id": "M48-004",
+      "scenario": "contradictory_recent_evidence",
+      "input": {
+        "evidence": [
+          {
+            "kind": "transfer",
+            "result": "pass",
+            "recency": "recent"
+          },
+          {
+            "kind": "delayed_retrieval",
+            "result": "fail",
+            "recency": "recent"
+          }
+        ]
+      },
+      "expected": {
+        "mastery": "needs_more_evidence",
+        "confidence": "reduced",
+        "reason": "CONTRADICTORY_EVIDENCE"
+      }
+    },
+    {
+      "id": "M48-005",
+      "scenario": "valid_delayed_transfer",
+      "input": {
+        "evidence": [
+          {
+            "kind": "retrieval",
+            "result": "pass",
+            "context": "A"
+          },
+          {
+            "kind": "productive_use",
+            "result": "pass",
+            "context": "B"
+          },
+          {
+            "kind": "delayed_retention",
+            "result": "pass",
+            "context": "C"
+          },
+          {
+            "kind": "transfer",
+            "result": "pass",
+            "context": "D"
+          }
+        ],
+        "all_evidence_validated": true,
+        "all_required_skills_sufficient": true
+      },
+      "expected": {
+        "mastery": "eligible_for_policy_threshold_evaluation",
+        "progression_eligible": "only_if_all_stage_gates_pass"
+      }
+    }
+  ]
+}
