@@ -64,7 +64,9 @@ export function AdminHome() {
           {c.home.previewNote}
         </p>
 
-        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+        {/* the number of cards depends on what the build can count, so the row fills itself instead of
+            leaving an empty cell at the end */}
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:auto-cols-fr xl:grid-flow-col">
           {stats === null
             ? [0, 1, 2, 3].map((i) => (
                 <div key={i} className="card h-[74px] animate-pulse p-3" aria-hidden="true" />
