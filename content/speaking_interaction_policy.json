@@ -1,0 +1,51 @@
+{
+  "policy_version": "1.0.0",
+  "status": "draft",
+  "delivery": {
+    "allowed": [
+      "text_or_facilitator_led"
+    ],
+    "requires_human_partner_or_facilitator": true,
+    "live_voice": false,
+    "voice_capture": false,
+    "speech_recognition": false,
+    "automated_conversation": false
+  },
+  "assessment": {
+    "assessor": "human",
+    "consent_required": true,
+    "criteria": [
+      {
+        "id": "task_achievement",
+        "weight": 30
+      },
+      {
+        "id": "interaction",
+        "weight": 25
+      },
+      {
+        "id": "clarity",
+        "weight": 20
+      },
+      {
+        "id": "language_range",
+        "weight": 15
+      },
+      {
+        "id": "fluency",
+        "weight": 10
+      }
+    ],
+    "scale": "0-4",
+    "evidence_note_min_chars": 8,
+    "pronunciation_separate": true,
+    "automatic_mastery": false,
+    "progression_authorized": false
+  },
+  "publication": {
+    "default_status": "draft",
+    "requires_editorial_review": true,
+    "requires_native_or_qualified_language_review": true,
+    "requires_audio_rights_review_if_audio_added": true
+  }
+}
