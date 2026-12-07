@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-diagnostic-golden-vectors-not-connected",
+  "generated_on": "2026-12-07",
+  "spec_ref": "docs/learning/LUXA-ADAPTIVE-MENTOR-ENGINE-SPEC.md",
+  "cases": [
+    {
+      "id": "prerequisite-first",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "prerequisite_check_failed"
+        ],
+        "prerequisite_status": "not_mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "prerequisite-gap",
+        "confidence": "high",
+        "route": "prerequisite-microstep",
+        "stop": false
+      }
+    },
+    {
+      "id": "meaning-confusion",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "wrong_contextual_sense"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "meaning",
+        "confidence": "high",
+        "route": "meaning-contrast",
+        "stop": false
+      }
+    },
+    {
+      "id": "audio-load-failure",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "audio_playback_failed"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "unknown",
+        "confidence": "low",
+        "route": "neutral-clarification",
+        "stop": false
+      }
+    },
+    {
+      "id": "phoneme-error-with-approved-audio",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "minimal_pair_discrimination_failed"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [
+          "audio-minimal-pair-01"
+        ],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "sound-or-listening",
+        "confidence": "high",
+        "route": "sound-listening-contrast",
+        "stop": false
+      }
+    },
+    {
+      "id": "speech-to-text-not-pronunciation-proof",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "speech_to_text_mismatch"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "unknown",
+        "confidence": "low",
+        "route": "neutral-clarification",
+        "stop": false
+      }
+    },
+    {
+      "id": "spelling-transposition",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "letter_transposition"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "spelling-or-form",
+        "confidence": "high",
+        "route": "segment-and-recall",
+        "stop": false
+      }
+    },
+    {
+      "id": "grammar-agreement",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "subject_verb_agreement"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "grammar-or-pattern",
+        "confidence": "high",
+        "route": "minimal-grammar-frame",
+        "stop": false
+      }
+    },
+    {
+      "id": "instruction-misread",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "instruction_misunderstood"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "instruction-misread",
+        "confidence": "high",
+        "route": "restate-and-demo",
+        "stop": false
+      }
+    },
+    {
+      "id": "working-memory-evidence",
+      "input": {
+        "response_result": "partially-correct",
+        "error_codes": [
+          "multi_step_failed",
+          "single_step_passed"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "working-memory-load",
+        "confidence": "medium",
+        "route": "split-into-steps",
+        "stop": false
+      }
+    },
+    {
+      "id": "transfer-gap",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "recognition_passed",
+          "independent_transfer_failed"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "transfer-or-production",
+        "confidence": "medium",
+        "route": "scenario-and-fade",
+        "stop": false
+      }
+    },
+    {
+      "id": "unknown-conflicting-evidence",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "meaning_error",
+          "grammar_error"
+        ],
+        "prerequisite_status": "unknown",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": "unknown",
+        "confidence": "low",
+        "route": "neutral-clarification",
+        "stop": false
+      }
+    },
+    {
+      "id": "three-rescues-stop",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "wrong_contextual_sense"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 3
+      },
+      "expected": {
+        "diagnosis": "meaning",
+        "confidence": "high",
+        "route": "stop-and-defer",
+        "stop": true
+      }
+    },
+    {
+      "id": "correct-answer-no-rescue",
+      "input": {
+        "response_result": "correct",
+        "error_codes": [],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0
+      },
+      "expected": {
+        "diagnosis": null,
+        "confidence": null,
+        "route": "no-rescue-forward-evidence",
+        "stop": false
+      }
+    },
+    {
+      "id": "missing-audio-keeps-listening-pending",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "listening_target"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 1
+      },
+      "expected": {
+        "diagnosis": "unknown",
+        "confidence": "low",
+        "route": "neutral-clarification",
+        "listening_evidence": "pending",
+        "stop": false
+      }
+    },
+    {
+      "id": "duplicate-attempt-idempotent",
+      "input": {
+        "response_result": "incorrect",
+        "error_codes": [
+          "letter_transposition"
+        ],
+        "prerequisite_status": "mastered",
+        "available_asset_ids": [],
+        "rescue_count": 0,
+        "duplicate_attempt_id": true
+      },
+      "expected": {
+        "route": "return-prior-decision",
+        "no_new_event": true
+      }
+    }
+  ],
+  "invariants": [
+    "No diagnosis may be based solely on speech-to-text mismatch.",
+    "No learner listening diagnosis may be based on an audio playback failure.",
+    "No fourth rescue action may occur in one session for the same target.",
+    "Rescue success does not directly set mastery or next due_at.",
+    "Every route must preserve target_id and target_version."
+  ]
+}
