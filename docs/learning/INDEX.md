@@ -98,3 +98,6 @@
 
 - [تقرير دفعة إثراء المفردات الخامسة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-05-REPORT.md)
 - [بيانات إثراء المفردات — الدفعة الخامسة](../../content/vocabulary_enrichment_batch_05_v0.8.1.json)
+
+- [تقرير دفعة إثراء المفردات السادسة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-06-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة السادسة](../../content/vocabulary_enrichment_batch_06_v0.8.1.json)

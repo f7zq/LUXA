@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Sixth controlled batch enriching the next 20 uncovered vocabulary sense IDs in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "analyze",
+      "word": "analyze",
+      "level": "A2",
+      "source_definition": "To examine something carefully in order to understand or explain it.",
+      "collocations": [
+        {
+          "en": "analyze data",
+          "ar": "يحلل البيانات"
+        },
+        {
+          "en": "analyze a problem",
+          "ar": "يحلل مشكلة"
+        }
+      ],
+      "additional_example": {
+        "en": "We need to analyze the results before making a decision.",
+        "ar": "نحتاج إلى تحليل النتائج قبل اتخاذ قرار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why do people analyze information?",
+        "answer": "to understand it more carefully",
+        "options": [
+          "to hide it",
+          "to understand it more carefully",
+          "to make it disappear",
+          "to forget it"
+        ],
+        "explanation_en": "“Analyze” means examine details to understand something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ancient",
+      "word": "ancient",
+      "level": "A2",
+      "source_definition": "Very old; from a time long ago in history.",
+      "collocations": [
+        {
+          "en": "ancient history",
+          "ar": "التاريخ القديم"
+        },
+        {
+          "en": "ancient ruins",
+          "ar": "أطلال أثرية قديمة"
+        }
+      ],
+      "additional_example": {
+        "en": "The museum has coins from an ancient city.",
+        "ar": "يضم المتحف عملات من مدينة قديمة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which thing is most likely ancient?",
+        "answer": "a building from thousands of years ago",
+        "options": [
+          "a brand-new phone",
+          "a building from thousands of years ago",
+          "tomorrow's newspaper",
+          "a new pair of shoes"
+        ],
+        "explanation_en": "“Ancient” describes something from a very distant past."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "and",
+      "word": "and",
+      "level": "A1",
+      "source_definition": "Used to join two words, phrases, or sentences together.",
+      "collocations": [
+        {
+          "en": "you and me",
+          "ar": "أنت وأنا"
+        },
+        {
+          "en": "bread and butter",
+          "ar": "الخبز والزبدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Maya and Omar are studying together.",
+        "ar": "مايا وعمر يدرسان معًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “and” usually do?",
+        "answer": "joins words or ideas",
+        "options": [
+          "shows ownership",
+          "joins words or ideas",
+          "asks a question",
+          "marks past time"
+        ],
+        "explanation_en": "“And” is a conjunction used to connect words, phrases, or clauses."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anger",
+      "word": "anger",
+      "level": "B2",
+      "source_definition": "A strong feeling of being very upset or mad at someone or something.",
+      "collocations": [
+        {
+          "en": "feel anger",
+          "ar": "يشعر بالغضب"
+        },
+        {
+          "en": "anger management",
+          "ar": "إدارة الغضب"
+        }
+      ],
+      "additional_example": {
+        "en": "He took a deep breath to control his anger.",
+        "ar": "أخذ نفسًا عميقًا ليسيطر على غضبه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which word is closest in meaning to “anger”?",
+        "answer": "strong displeasure",
+        "options": [
+          "excitement",
+          "strong displeasure",
+          "relaxation",
+          "surprise"
+        ],
+        "explanation_en": "“Anger” is the strong feeling; “angry” describes the person feeling it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "angle",
+      "word": "angle",
+      "level": "B2",
+      "source_definition": "The space between two lines that meet, or a way of looking at a situation.",
+      "collocations": [
+        {
+          "en": "right angle",
+          "ar": "زاوية قائمة"
+        },
+        {
+          "en": "from another angle",
+          "ar": "من زاوية أخرى"
+        }
+      ],
+      "additional_example": {
+        "en": "Try looking at the problem from a different angle.",
+        "ar": "حاول النظر إلى المشكلة من زاوية مختلفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In geometry, what is an angle?",
+        "answer": "the space between two lines that meet",
+        "options": [
+          "the length of a road",
+          "the space between two lines that meet",
+          "the color of a shape",
+          "the weight of an object"
+        ],
+        "explanation_en": "An angle can be a geometric space or a particular way of viewing something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "angry",
+      "word": "angry",
+      "level": "A1",
+      "source_definition": "Feeling upset and mad about something unfair or bad.",
+      "collocations": [
+        {
+          "en": "get angry",
+          "ar": "يغضب"
+        },
+        {
+          "en": "angry with someone",
+          "ar": "غاضب من شخص"
+        }
+      ],
+      "additional_example": {
+        "en": "She was angry with the driver for ignoring the traffic light.",
+        "ar": "كانت غاضبة من السائق لأنه تجاهل إشارة المرور."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the natural phrase.",
+        "answer": "angry with someone",
+        "options": [
+          "angry at someone to",
+          "angry with someone",
+          "angry someone with",
+          "angry for someone"
+        ],
+        "explanation_en": "“Angry with someone” is a common way to describe the person causing the anger."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "animal",
+      "word": "animal",
+      "level": "A1",
+      "source_definition": "A living creature, such as a dog, cat, bird, or fish.",
+      "collocations": [
+        {
+          "en": "wild animal",
+          "ar": "حيوان بري"
+        },
+        {
+          "en": "animal shelter",
+          "ar": "ملجأ للحيوانات"
+        }
+      ],
+      "additional_example": {
+        "en": "The children learned how to care for a small animal.",
+        "ar": "تعلم الأطفال كيفية الاعتناء بحيوان صغير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which is an animal?",
+        "answer": "a dolphin",
+        "options": [
+          "a dolphin",
+          "a desk",
+          "a mountain",
+          "a cloud"
+        ],
+        "explanation_en": "An animal is a living creature, such as a mammal, bird, fish, or insect."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ankle",
+      "word": "ankle",
+      "level": "A2",
+      "source_definition": "The joint that connects your foot to your leg.",
+      "collocations": [
+        {
+          "en": "twist your ankle",
+          "ar": "يلوي كاحله"
+        },
+        {
+          "en": "ankle pain",
+          "ar": "ألم الكاحل"
+        }
+      ],
+      "additional_example": {
+        "en": "He hurt his ankle while playing basketball.",
+        "ar": "أصاب كاحله أثناء لعب كرة السلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is your ankle?",
+        "answer": "between your foot and your leg",
+        "options": [
+          "between your hand and arm",
+          "between your foot and your leg",
+          "between your head and neck",
+          "between your knee and hip"
+        ],
+        "explanation_en": "The ankle is the joint connecting the foot to the leg."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anniversary",
+      "word": "anniversary",
+      "level": "B2",
+      "source_definition": "The date each year when you remember an important event from the past.",
+      "collocations": [
+        {
+          "en": "wedding anniversary",
+          "ar": "ذكرى الزواج السنوية"
+        },
+        {
+          "en": "first anniversary",
+          "ar": "الذكرى السنوية الأولى"
+        }
+      ],
+      "additional_example": {
+        "en": "They are planning a dinner for their tenth wedding anniversary.",
+        "ar": "إنهما يخططان لعشاء بمناسبة ذكرى زواجهما العاشرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When is an anniversary usually remembered?",
+        "answer": "on the same date each year",
+        "options": [
+          "every morning",
+          "on the same date each year",
+          "only once a week",
+          "at the end of every month"
+        ],
+        "explanation_en": "An anniversary marks the yearly return of an important date."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "announce",
+      "word": "announce",
+      "level": "B1",
+      "source_definition": "To tell people something important officially or publicly.",
+      "collocations": [
+        {
+          "en": "announce a decision",
+          "ar": "يعلن قرارًا"
+        },
+        {
+          "en": "officially announce",
+          "ar": "يعلن رسميًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The school will announce the exam dates next week.",
+        "ar": "ستعلن المدرسة مواعيد الامتحانات الأسبوع المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a company announces a change, it…",
+        "answer": "makes the information public",
+        "options": [
+          "keeps the information secret",
+          "makes the information public",
+          "cancels every meeting",
+          "forgets the decision"
+        ],
+        "explanation_en": "To announce something is to tell people about it publicly or officially."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "announcement",
+      "word": "announcement",
+      "level": "B1",
+      "source_definition": "A public statement that gives people important news or information.",
+      "collocations": [
+        {
+          "en": "make an announcement",
+          "ar": "يصدر إعلانًا"
+        },
+        {
+          "en": "public announcement",
+          "ar": "إعلان عام"
+        }
+      ],
+      "additional_example": {
+        "en": "A short announcement appeared on the station's screens.",
+        "ar": "ظهر إعلان قصير على شاشات المحطة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "An announcement is…",
+        "answer": "a statement that gives information",
+        "options": [
+          "a private feeling",
+          "a statement that gives information",
+          "a type of vehicle",
+          "a cooking tool"
+        ],
+        "explanation_en": "An announcement is the statement or message; announce is the verb."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "annoy",
+      "word": "annoy",
+      "level": "B1",
+      "source_definition": "To make someone feel slightly angry or irritated.",
+      "collocations": [
+        {
+          "en": "annoy someone",
+          "ar": "يزعج شخصًا"
+        },
+        {
+          "en": "deeply annoy",
+          "ar": "يزعج بشدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Loud phone calls can annoy people on the train.",
+        "ar": "قد تزعج المكالمات الهاتفية بصوت مرتفع الناس في القطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a noise annoys you, it…",
+        "answer": "makes you feel irritated",
+        "options": [
+          "makes you feel irritated",
+          "helps you fall asleep",
+          "teaches you a skill",
+          "makes you taller"
+        ],
+        "explanation_en": "“Annoy” is a verb describing the action of irritating someone."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "annoyed",
+      "word": "annoyed",
+      "level": "B1",
+      "source_definition": "Feeling slightly angry or irritated.",
+      "collocations": [
+        {
+          "en": "feel annoyed",
+          "ar": "يشعر بالانزعاج"
+        },
+        {
+          "en": "a little annoyed",
+          "ar": "منزعج قليلًا"
+        }
+      ],
+      "additional_example": {
+        "en": "I felt annoyed when the meeting started late again.",
+        "ar": "شعرت بالانزعاج عندما بدأ الاجتماع متأخرًا مرة أخرى."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence is correct?",
+        "answer": "I was annoyed by the constant noise.",
+        "options": [
+          "The noise was annoyed me.",
+          "I was annoyed by the constant noise.",
+          "I annoyed by the noise was.",
+          "I was annoying by the noise."
+        ],
+        "explanation_en": "“Annoyed” describes how a person feels; “annoying” describes what causes the feeling."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "annoying",
+      "word": "annoying",
+      "level": "B1",
+      "source_definition": "Making you feel slightly angry or irritated.",
+      "collocations": [
+        {
+          "en": "annoying habit",
+          "ar": "عادة مزعجة"
+        },
+        {
+          "en": "really annoying",
+          "ar": "مزعج جدًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The repeated pop-up messages are annoying.",
+        "ar": "رسائل النوافذ المنبثقة المتكررة مزعجة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A sound that is annoying…",
+        "answer": "causes irritation",
+        "options": [
+          "causes irritation",
+          "is always beautiful",
+          "cannot be heard",
+          "makes everyone laugh"
+        ],
+        "explanation_en": "“Annoying” describes a person or thing that causes irritation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "annual",
+      "word": "annual",
+      "level": "B2",
+      "source_definition": "Happening once every year.",
+      "collocations": [
+        {
+          "en": "annual report",
+          "ar": "تقرير سنوي"
+        },
+        {
+          "en": "annual meeting",
+          "ar": "اجتماع سنوي"
+        }
+      ],
+      "additional_example": {
+        "en": "The organization publishes an annual report every December.",
+        "ar": "تنشر المؤسسة تقريرًا سنويًا في شهر ديسمبر من كل عام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "An annual event happens…",
+        "answer": "once a year",
+        "options": [
+          "every day",
+          "once a year",
+          "twice a day",
+          "once every ten years"
+        ],
+        "explanation_en": "“Annual” means happening once each year."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "another",
+      "word": "another",
+      "level": "A1",
+      "source_definition": "One more person or thing, or a different one.",
+      "collocations": [
+        {
+          "en": "another chance",
+          "ar": "فرصة أخرى"
+        },
+        {
+          "en": "another one",
+          "ar": "واحد آخر"
+        }
+      ],
+      "additional_example": {
+        "en": "Could I have another cup of tea, please?",
+        "ar": "هل يمكنني الحصول على كوب شاي آخر من فضلك؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means “one more”?",
+        "answer": "another chance",
+        "options": [
+          "the first chance",
+          "another chance",
+          "the same chance",
+          "no chance"
+        ],
+        "explanation_en": "“Another” means one more or a different one; it is used with a singular countable noun."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "answer",
+      "word": "answer",
+      "level": "A1",
+      "source_definition": "Something you say or write in reply to a question; to reply to a question, phone, or door.",
+      "collocations": [
+        {
+          "en": "give an answer",
+          "ar": "يعطي إجابة"
+        },
+        {
+          "en": "answer a question",
+          "ar": "يجيب عن سؤال"
+        }
+      ],
+      "additional_example": {
+        "en": "Please answer the last question in complete sentences.",
+        "ar": "يُرجى الإجابة عن السؤال الأخير بجمل كاملة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “answer” as a verb?",
+        "answer": "Please answer the phone.",
+        "options": [
+          "I wrote an answer.",
+          "Please answer the phone.",
+          "That is the correct answer.",
+          "Her answer was short."
+        ],
+        "explanation_en": "“Answer” can be a noun (a reply) or a verb (to reply)."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anxious",
+      "word": "anxious",
+      "level": "B2",
+      "source_definition": "Feeling worried and nervous about something that might happen.",
+      "collocations": [
+        {
+          "en": "feel anxious",
+          "ar": "يشعر بالقلق"
+        },
+        {
+          "en": "anxious about the future",
+          "ar": "قلق بشأن المستقبل"
+        }
+      ],
+      "additional_example": {
+        "en": "He felt anxious about his first job interview.",
+        "ar": "شعر بالقلق بشأن مقابلة العمل الأولى له."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are anxious about an exam, you feel…",
+        "answer": "worried and nervous",
+        "options": [
+          "proud and relaxed",
+          "worried and nervous",
+          "bored and sleepy",
+          "angry with the teacher"
+        ],
+        "explanation_en": "“Anxious” commonly describes worry or nervousness about something that may happen."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "any",
+      "word": "any",
+      "level": "A1",
+      "source_definition": "Used in questions and negative sentences to mean one or some; or meaning \"it does not matter which.\"",
+      "collocations": [
+        {
+          "en": "any questions",
+          "ar": "أي أسئلة"
+        },
+        {
+          "en": "any time",
+          "ar": "في أي وقت"
+        }
+      ],
+      "additional_example": {
+        "en": "Do you have any questions before we begin?",
+        "ar": "هل لديك أي أسئلة قبل أن نبدأ؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “any” correctly?",
+        "answer": "I don't have any free time today.",
+        "options": [
+          "I have any one book.",
+          "I don't have any free time today.",
+          "She is any happy.",
+          "Any is my brother."
+        ],
+        "explanation_en": "“Any” commonly appears in questions and negative statements."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "anybody",
+      "word": "anybody",
+      "level": "A2",
+      "source_definition": "Any person; used in questions, negative sentences, or to mean it does not matter who.",
+      "collocations": [
+        {
+          "en": "anybody else",
+          "ar": "أي شخص آخر"
+        },
+        {
+          "en": "not anybody",
+          "ar": "لا أحد"
+        }
+      ],
+      "additional_example": {
+        "en": "Is anybody waiting outside the office?",
+        "ar": "هل يوجد أي شخص ينتظر خارج المكتب؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “anybody” mean?",
+        "answer": "any person",
+        "options": [
+          "any place",
+          "any person",
+          "any time",
+          "any amount"
+        ],
+        "explanation_en": "“Anybody” refers to any person and often appears in questions and negative sentences."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
