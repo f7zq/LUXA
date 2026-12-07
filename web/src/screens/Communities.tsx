@@ -16,6 +16,7 @@ import { useStore } from '../store';
 import { ClampText } from '../ui/ClampText';
 import { StressFeed, StressStrip } from './stressParts';
 import { imgFailed } from '../ui/img';
+import { useFocusTrap } from '../ui/FocusTrap';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
    Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
@@ -39,6 +40,8 @@ export function Communities() {
   const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
   const [explore, setExplore] = useState(false);
   const [sheet, setSheet] = useState(false);
+  /* The new-community sheet holds the keyboard while it is open. */
+  const trap = useFocusTrap(sheet, () => setSheet(false));
   const [name, setName] = useState('');
   const [made, setMade] = useState<string[]>([]);
   const [toast, setToast] = useState('');
@@ -319,7 +322,7 @@ export function Communities() {
       ) : null}
 
       {sheet ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={c.sheet.title}>
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={c.sheet.title}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{c.sheet.title}</h2>
             <label className="mt-3 block text-[11px] text-ink3" htmlFor="community-name">
