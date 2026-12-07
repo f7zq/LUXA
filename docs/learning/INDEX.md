@@ -224,3 +224,14 @@
 - [التنفيذ المرجعي واختباراته](../../content/tools/speaking-interaction-engine.mjs)
 
 **ملاحظة:** المهام مسودات. المحرك لا يسجل الصوت ولا يوفر شريك محادثة آليًا أو تقييمًا آليًا للنطق والطلاقة.
+
+
+## 7. مهارات القراءة والفهم
+
+- [مواصفة محرك فهم القراءة](LUXA-READING-COMPREHENSION-ENGINE-SPEC.md)
+- [تقرير تسليم محرك فهم القراءة](LUXA-READING-COMPREHENSION-ENGINE-REPORT.md)
+- [فهرس 23 قصة و92 سؤال فهم](../../content/reading_comprehension_manifest.json)
+- [سياسة محرك فهم القراءة](../../content/reading_comprehension_policy.json)
+- [التنفيذ المرجعي واختباراته](../../content/tools/reading-comprehension-engine.mjs)
+
+**ملاحظة:** المحرك يراجع ويجهز معاينة المحتوى فقط. القصص لا تزال بحاجة إلى مراجعة تحريرية، ولا يوجد حفظ لمحاولات المتعلم أو منح إتقان تلقائي.
