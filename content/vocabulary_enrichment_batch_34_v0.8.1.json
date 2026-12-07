@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Batch 34: next 20 uncovered canonical vocabulary sense IDs after curved in alphabetical item_id order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "custom",
+      "word": "custom",
+      "level": "B1",
+      "source_definition": "A traditional way of behaving or doing something in a society; customs (plural) can also mean the official service that checks goods at a country's border.",
+      "source_ar": "عادة تقليدية / عُرف؛ الجمارك (بالجمع)",
+      "collocations": [
+        {
+          "en": "local custom",
+          "ar": "عادة محلية"
+        },
+        {
+          "en": "customs officer",
+          "ar": "موظف جمارك"
+        }
+      ],
+      "additional_example": {
+        "en": "It is a local custom to greet visitors warmly.",
+        "ar": "من العادات المحلية الترحيب بالزوار بحرارة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A custom is usually…",
+        "answer": "a traditional way of doing something",
+        "options": [
+          "a traditional way of doing something",
+          "a modern computer program",
+          "a type of building material",
+          "a short weather report"
+        ],
+        "explanation_en": "A custom is a traditional practice in a society."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "customer",
+      "word": "customer",
+      "level": "A1",
+      "source_definition": "A person or organization that buys goods or services from a store or business.",
+      "source_ar": "زبون / عميل",
+      "collocations": [
+        {
+          "en": "regular customer",
+          "ar": "زبون دائم"
+        },
+        {
+          "en": "customer service",
+          "ar": "خدمة العملاء"
+        }
+      ],
+      "additional_example": {
+        "en": "The customer asked for a receipt after paying.",
+        "ar": "طلب الزبون إيصالًا بعد الدفع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A customer is someone who…",
+        "answer": "buys goods or services",
+        "options": [
+          "buys goods or services",
+          "teaches a school class",
+          "repairs the road",
+          "writes the weather report"
+        ],
+        "explanation_en": "A customer buys something or uses a service."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cut",
+      "word": "cut",
+      "level": "A1 (verb), B1 (noun)",
+      "source_definition": "To divide or open something with a sharp tool, or reduce something; a wound or a reduction.",
+      "source_ar": "يقطع / يقص / يخفض؛ جرح / تخفيض",
+      "collocations": [
+        {
+          "en": "cut the paper",
+          "ar": "يقطع الورق"
+        },
+        {
+          "en": "a price cut",
+          "ar": "تخفيض في السعر"
+        }
+      ],
+      "additional_example": {
+        "en": "Please cut the bread into four pieces.",
+        "ar": "من فضلك قطّع الخبز إلى أربع قطع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you cut a piece of paper, you…",
+        "answer": "divide it with something sharp",
+        "options": [
+          "divide it with something sharp",
+          "make it heavier",
+          "wash it with soap",
+          "hide it in a box"
+        ],
+        "explanation_en": "Cut often means divide something using a sharp tool."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cycle",
+      "word": "cycle",
+      "level": "A2",
+      "source_definition": "A series of events that repeat in the same order; a bicycle; or to ride a bicycle.",
+      "source_ar": "دورة متكررة / دراجة؛ يركب دراجة",
+      "collocations": [
+        {
+          "en": "life cycle",
+          "ar": "دورة الحياة"
+        },
+        {
+          "en": "cycle to work",
+          "ar": "يذهب إلى العمل بالدراجة"
+        }
+      ],
+      "additional_example": {
+        "en": "The life cycle of a butterfly has several stages.",
+        "ar": "لدورة حياة الفراشة عدة مراحل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A cycle is often…",
+        "answer": "a series of events that repeats",
+        "options": [
+          "a series of events that repeats",
+          "a single random event",
+          "a kind of musical instrument",
+          "a type of meal"
+        ],
+        "explanation_en": "A cycle is a repeating series or sequence."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dad",
+      "word": "dad",
+      "level": "A1",
+      "source_definition": "An informal and familiar word for father.",
+      "source_ar": "أب / أبي / بابا",
+      "collocations": [
+        {
+          "en": "my dad",
+          "ar": "أبي"
+        },
+        {
+          "en": "dad's car",
+          "ar": "سيارة أبي"
+        }
+      ],
+      "additional_example": {
+        "en": "My dad usually makes breakfast on Sundays.",
+        "ar": "عادةً ما يُعد أبي الإفطار أيام الأحد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Dad is an informal word for…",
+        "answer": "father",
+        "options": [
+          "father",
+          "brother",
+          "teacher",
+          "neighbor"
+        ],
+        "explanation_en": "Dad is a familiar, informal word meaning father."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "daily",
+      "word": "daily",
+      "level": "A2 (adjective), B1 (adverb)",
+      "source_definition": "Happening, done, or produced every day; every day.",
+      "source_ar": "يومي؛ يوميًا / كل يوم",
+      "collocations": [
+        {
+          "en": "daily routine",
+          "ar": "روتين يومي"
+        },
+        {
+          "en": "daily newspaper",
+          "ar": "جريدة يومية"
+        }
+      ],
+      "additional_example": {
+        "en": "A short daily walk can help you stay active.",
+        "ar": "يمكن أن يساعدك المشي يوميًا لفترة قصيرة على الحفاظ على نشاطك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A daily activity happens…",
+        "answer": "every day",
+        "options": [
+          "every day",
+          "once a year",
+          "only at night",
+          "every ten years"
+        ],
+        "explanation_en": "Daily means happening or done each day."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "damage",
+      "word": "damage",
+      "level": "B1",
+      "source_definition": "Physical harm that makes something broken or less valuable; to harm or break something.",
+      "source_ar": "ضرر / تلف؛ يُلحق ضررًا بـ / يُتلف",
+      "collocations": [
+        {
+          "en": "serious damage",
+          "ar": "ضرر جسيم"
+        },
+        {
+          "en": "cause damage",
+          "ar": "يسبب ضررًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The storm caused damage to several houses.",
+        "ar": "تسببت العاصفة في أضرار لعدة منازل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Damage means…",
+        "answer": "harm done to something",
+        "options": [
+          "harm done to something",
+          "a reward for good work",
+          "a plan for the future",
+          "a way to save money"
+        ],
+        "explanation_en": "Damage is harm or injury caused to something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dance",
+      "word": "dance",
+      "level": "A1",
+      "source_definition": "A series of movements made to music, a social event for dancing, or to move your body to music.",
+      "source_ar": "رقصة / حفل رقص؛ يرقص",
+      "collocations": [
+        {
+          "en": "dance music",
+          "ar": "موسيقى للرقص"
+        },
+        {
+          "en": "dance together",
+          "ar": "يرقصان معًا"
+        }
+      ],
+      "additional_example": {
+        "en": "They learned a traditional dance at the festival.",
+        "ar": "تعلموا رقصة تقليدية في المهرجان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When people dance, they…",
+        "answer": "move their bodies to music",
+        "options": [
+          "move their bodies to music",
+          "read silently",
+          "paint a wall",
+          "prepare a speech"
+        ],
+        "explanation_en": "Dance means moving rhythmically, often to music."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dancer",
+      "word": "dancer",
+      "level": "A1",
+      "source_definition": "A person who dances, especially as a job or practiced skill.",
+      "source_ar": "راقص / راقصة",
+      "collocations": [
+        {
+          "en": "professional dancer",
+          "ar": "راقص محترف"
+        },
+        {
+          "en": "talented dancer",
+          "ar": "راقص موهوب"
+        }
+      ],
+      "additional_example": {
+        "en": "The dancer performed beautifully on stage.",
+        "ar": "قدم الراقص أداءً رائعًا على المسرح."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A dancer is a person who…",
+        "answer": "dances",
+        "options": [
+          "dances",
+          "designs buildings",
+          "drives a bus",
+          "writes dictionaries"
+        ],
+        "explanation_en": "A dancer is someone who performs or practices dancing."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dancing",
+      "word": "dancing",
+      "level": "A1",
+      "source_definition": "The activity or practice of moving your body to music.",
+      "source_ar": "الرقص",
+      "collocations": [
+        {
+          "en": "go dancing",
+          "ar": "يذهب للرقص"
+        },
+        {
+          "en": "dancing lessons",
+          "ar": "دروس رقص"
+        }
+      ],
+      "additional_example": {
+        "en": "Dancing is a fun way to exercise with friends.",
+        "ar": "الرقص وسيلة ممتعة لممارسة الرياضة مع الأصدقاء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Dancing is…",
+        "answer": "the activity of moving to music",
+        "options": [
+          "the activity of moving to music",
+          "the act of writing a letter",
+          "a kind of cooking",
+          "a way to repair a car"
+        ],
+        "explanation_en": "Dancing is the activity of moving your body, usually to music."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "danger",
+      "word": "danger",
+      "level": "A2",
+      "source_definition": "The possibility that someone may be hurt or that something bad may happen.",
+      "source_ar": "خطر / تهديد",
+      "collocations": [
+        {
+          "en": "in danger",
+          "ar": "في خطر"
+        },
+        {
+          "en": "serious danger",
+          "ar": "خطر جسيم"
+        }
+      ],
+      "additional_example": {
+        "en": "The sign warns drivers of danger ahead.",
+        "ar": "تحذر اللافتة السائقين من وجود خطر أمامهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone is in danger, they…",
+        "answer": "may be harmed",
+        "options": [
+          "may be harmed",
+          "are completely safe",
+          "have won a prize",
+          "are on holiday"
+        ],
+        "explanation_en": "Danger is the possibility of harm or something bad happening."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dangerous",
+      "word": "dangerous",
+      "level": "A1",
+      "source_definition": "Likely to cause harm, injury, or damage; not safe.",
+      "source_ar": "خطير / محفوف بالمخاطر",
+      "collocations": [
+        {
+          "en": "dangerous road",
+          "ar": "طريق خطير"
+        },
+        {
+          "en": "dangerous situation",
+          "ar": "موقف خطير"
+        }
+      ],
+      "additional_example": {
+        "en": "It is dangerous to swim here when the sea is rough.",
+        "ar": "من الخطير السباحة هنا عندما يكون البحر هائجًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Something dangerous is…",
+        "answer": "likely to cause harm",
+        "options": [
+          "likely to cause harm",
+          "always useful",
+          "easy to repair",
+          "very expensive"
+        ],
+        "explanation_en": "Dangerous describes something that may cause harm."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dark",
+      "word": "dark",
+      "level": "A1 (adjective), A2 (noun)",
+      "source_definition": "Having little or no light, or being close to black in color; the absence of light.",
+      "source_ar": "مظلم / داكن اللون؛ الظلام",
+      "collocations": [
+        {
+          "en": "dark room",
+          "ar": "غرفة مظلمة"
+        },
+        {
+          "en": "dark blue",
+          "ar": "أزرق داكن"
+        }
+      ],
+      "additional_example": {
+        "en": "The sky became dark before the storm.",
+        "ar": "أصبحت السماء مظلمة قبل العاصفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A dark room has…",
+        "answer": "very little light",
+        "options": [
+          "very little light",
+          "many bright lamps",
+          "no walls",
+          "a loud sound"
+        ],
+        "explanation_en": "Dark usually describes a place with little or no light."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "data",
+      "word": "data",
+      "level": "A2",
+      "source_definition": "Facts, numbers, or information collected for examination or use, especially by a computer.",
+      "source_ar": "بيانات / معلومات",
+      "collocations": [
+        {
+          "en": "personal data",
+          "ar": "بيانات شخصية"
+        },
+        {
+          "en": "data analysis",
+          "ar": "تحليل البيانات"
+        }
+      ],
+      "additional_example": {
+        "en": "The app stores data about your daily steps.",
+        "ar": "يخزن التطبيق بيانات عن خطواتك اليومية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Data are…",
+        "answer": "facts or information collected for use",
+        "options": [
+          "facts or information collected for use",
+          "a kind of musical performance",
+          "a type of kitchen tool",
+          "a group of buildings"
+        ],
+        "explanation_en": "Data means information or facts that can be examined or used."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "date",
+      "word": "date",
+      "level": "A1 (noun), B2 (verb)",
+      "source_definition": "A particular day of a month or year; a romantic meeting; a sweet fruit; to write a date or have a romantic relationship with someone.",
+      "source_ar": "تاريخ / موعد غرامي / تمرة؛ يؤرخ / يواعد",
+      "collocations": [
+        {
+          "en": "birth date",
+          "ar": "تاريخ الميلاد"
+        },
+        {
+          "en": "go on a date",
+          "ar": "يذهب في موعد غرامي"
+        }
+      ],
+      "additional_example": {
+        "en": "Write today's date at the top of the page.",
+        "ar": "اكتب تاريخ اليوم أعلى الصفحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In 'What is the date today?', date means…",
+        "answer": "the day of the month or year",
+        "options": [
+          "the day of the month or year",
+          "a type of fruit only",
+          "a meeting with a doctor",
+          "a place to buy books"
+        ],
+        "explanation_en": "Date commonly refers to a particular day on the calendar."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "daughter",
+      "word": "daughter",
+      "level": "A1",
+      "source_definition": "A person's female child.",
+      "source_ar": "ابنة",
+      "collocations": [
+        {
+          "en": "young daughter",
+          "ar": "ابنة صغيرة"
+        },
+        {
+          "en": "only daughter",
+          "ar": "الابنة الوحيدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Their daughter starts school next month.",
+        "ar": "ستبدأ ابنتهما الدراسة الشهر المقبل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A daughter is someone's…",
+        "answer": "female child",
+        "options": [
+          "female child",
+          "female cousin",
+          "mother's sister",
+          "grandmother"
+        ],
+        "explanation_en": "Daughter means a person's female child."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "day",
+      "word": "day",
+      "level": "A1",
+      "source_definition": "A period of 24 hours, or the time between sunrise and sunset when it is light.",
+      "source_ar": "يوم / نهار",
+      "collocations": [
+        {
+          "en": "every day",
+          "ar": "كل يوم"
+        },
+        {
+          "en": "day off",
+          "ar": "يوم إجازة"
+        }
+      ],
+      "additional_example": {
+        "en": "We walked for most of the day.",
+        "ar": "مشينا معظم اليوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A day can mean…",
+        "answer": "24 hours",
+        "options": [
+          "24 hours",
+          "60 minutes",
+          "one week",
+          "one month"
+        ],
+        "explanation_en": "A day is a 24-hour period, and can also mean daylight hours."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dead",
+      "word": "dead",
+      "level": "A2",
+      "source_definition": "No longer alive; not working because power has run out; or completely quiet.",
+      "source_ar": "ميت؛ نفدت بطاريته؛ هادئ تمامًا",
+      "collocations": [
+        {
+          "en": "dead battery",
+          "ar": "بطارية فارغة"
+        },
+        {
+          "en": "dead animal",
+          "ar": "حيوان ميت"
+        }
+      ],
+      "additional_example": {
+        "en": "My phone is dead, so I cannot call you.",
+        "ar": "هاتفي نفدت بطاريته، لذلك لا أستطيع الاتصال بك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a phone battery is dead, the phone…",
+        "answer": "has no power left",
+        "options": [
+          "has no power left",
+          "is fully charged",
+          "is making a call",
+          "is connected to a printer"
+        ],
+        "explanation_en": "Dead can describe a battery that has no power remaining."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "deal",
+      "word": "deal",
+      "level": "A2 (verb), B1 (noun)",
+      "source_definition": "To handle a problem or situation, or distribute playing cards; an agreement or business arrangement.",
+      "source_ar": "يتعامل مع / يوزع أوراق اللعب؛ صفقة / اتفاق",
+      "collocations": [
+        {
+          "en": "deal with a problem",
+          "ar": "يتعامل مع مشكلة"
+        },
+        {
+          "en": "business deal",
+          "ar": "صفقة تجارية"
+        }
+      ],
+      "additional_example": {
+        "en": "She knows how to deal with difficult customers.",
+        "ar": "تعرف كيف تتعامل مع العملاء صعبي المراس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "To deal with a problem means to…",
+        "answer": "take action to handle it",
+        "options": [
+          "take action to handle it",
+          "pretend it does not exist forever",
+          "make it larger on purpose",
+          "give it to a stranger"
+        ],
+        "explanation_en": "Deal with means take action to manage or handle something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "dear",
+      "word": "dear",
+      "level": "A1",
+      "source_definition": "Loved and important to someone; also used at the beginning of a letter or email before a person's name.",
+      "source_ar": "عزيز / غالٍ؛ عزيزي (في الرسائل)",
+      "collocations": [
+        {
+          "en": "dear friend",
+          "ar": "صديق عزيز"
+        },
+        {
+          "en": "Dear Mr Smith",
+          "ar": "عزيزي السيد سميث"
+        }
+      ],
+      "additional_example": {
+        "en": "She is a dear friend who always supports me.",
+        "ar": "إنها صديقة عزيزة تدعمني دائمًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "At the start of a letter, 'Dear Sara' is…",
+        "answer": "a polite greeting",
+        "options": [
+          "a polite greeting",
+          "a final goodbye",
+          "a street address",
+          "a question"
+        ],
+        "explanation_en": "Dear is commonly used as a polite greeting in letters and emails."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
