@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-32",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-31",
+    "source_order_start": 580,
+    "source_order_end": 599
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "The next 20 canonical B2 source entries after batch 31, preserving source order.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "The wind entry is specifically the verb /waɪnd/ (to turn or wrap), distinct from the noun /wɪnd/; the source item ID is wind-twist.",
+    "Whom is presented in formal object-position contexts; well-being is treated as an uncountable noun.",
+    "Draft editorial content only; Arabic translations, IPA, collocations, examples, and distractors require human review before publication.",
+    "No audio recordings or image assets are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-581",
+      "source_item_id": "vital",
+      "word": "vital",
+      "level": "B2",
+      "meaning_ar": "حيوي؛ ضروري للغاية",
+      "definition_en": "Extremely important and completely necessary for life or success.",
+      "ipa": "/ˈvaɪtəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "vital role",
+        "vital information",
+        "vital for health",
+        "play a vital part"
+      ],
+      "examples": [
+        {
+          "en": "Clean water is vital for every community.",
+          "ar": "مياه الشرب النظيفة ضرورية لكل مجتمع."
+        },
+        {
+          "en": "Good communication plays a vital role in teamwork.",
+          "ar": "يلعب التواصل الجيد دورًا حيويًا في العمل الجماعي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Clean water is ___ for human life.",
+        "options": [
+          "vital",
+          "visible",
+          "virtual"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Vital means extremely important or necessary."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-582",
+      "source_item_id": "vitamin",
+      "word": "vitamin",
+      "level": "B2",
+      "meaning_ar": "فيتامين",
+      "definition_en": "One of several natural substances in food that the body needs in small amounts to stay healthy.",
+      "ipa": "/ˈvaɪtəmɪn/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "vitamin C",
+        "vitamin supplement",
+        "rich in vitamins",
+        "daily vitamin intake"
+      ],
+      "examples": [
+        {
+          "en": "Oranges contain vitamin C.",
+          "ar": "يحتوي البرتقال على فيتامين C."
+        },
+        {
+          "en": "A balanced diet provides most of the vitamins your body needs.",
+          "ar": "يوفر النظام الغذائي المتوازن معظم الفيتامينات التي يحتاجها جسمك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Which vitamin is commonly found in oranges?",
+        "options": [
+          "Vitamin C",
+          "Vitamin Z",
+          "Vitamin X"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Vitamin C is found in citrus fruits such as oranges."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-583",
+      "source_item_id": "volume",
+      "word": "volume",
+      "level": "B2",
+      "meaning_ar": "مستوى الصوت؛ حجم؛ مجلد",
+      "definition_en": "The level of loudness, the amount of space something occupies, or one book in a series.",
+      "ipa": "/ˈvɑːljuːm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "turn up the volume",
+        "volume control",
+        "a large volume of data",
+        "the second volume"
+      ],
+      "examples": [
+        {
+          "en": "Please turn down the volume during the meeting.",
+          "ar": "من فضلك اخفض مستوى الصوت أثناء الاجتماع."
+        },
+        {
+          "en": "The library has the first volume of the series.",
+          "ar": "تحتوي المكتبة على المجلد الأول من السلسلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please turn down the ___; the music is too loud.",
+        "options": [
+          "volume",
+          "venue",
+          "vision"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Volume can mean the loudness level of sound."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-584",
+      "source_item_id": "wage",
+      "word": "wage",
+      "level": "B2",
+      "meaning_ar": "أجر؛ أجر بالساعة أو الأسبوع",
+      "definition_en": "Money paid to a worker, often by the hour, day, or week, for the work they do.",
+      "ipa": "/weɪdʒ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "minimum wage",
+        "hourly wage",
+        "wage increase",
+        "earn a wage"
+      ],
+      "examples": [
+        {
+          "en": "The company raised the hourly wage for new employees.",
+          "ar": "رفعت الشركة أجر الساعة للموظفين الجدد."
+        },
+        {
+          "en": "Many workers depend on their weekly wages.",
+          "ar": "يعتمد كثير من العمال على أجورهم الأسبوعية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The law sets a minimum ___.",
+        "options": [
+          "wage",
+          "wealth",
+          "weakness"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A wage is money paid to someone for their work."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-585",
+      "source_item_id": "weakness",
+      "word": "weakness",
+      "level": "B2",
+      "meaning_ar": "ضعف؛ نقطة ضعف",
+      "definition_en": "A lack of physical strength, or a fault or area in which someone or something is not strong.",
+      "ipa": "/ˈwiːknəs/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "show weakness",
+        "a personal weakness",
+        "identify a weakness",
+        "strengths and weaknesses"
+      ],
+      "examples": [
+        {
+          "en": "Lack of sleep can cause weakness and tiredness.",
+          "ar": "قد يسبب قلة النوم الضعف والإرهاق."
+        },
+        {
+          "en": "She sees public speaking as a weakness she can improve.",
+          "ar": "ترى التحدث أمام الجمهور نقطة ضعف يمكنها تحسينها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "One of his main ___ is poor time management.",
+        "options": [
+          "weaknesses",
+          "wealth",
+          "wages"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Weaknesses are areas where someone or something is not strong."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-586",
+      "source_item_id": "wealth",
+      "word": "wealth",
+      "level": "B2",
+      "meaning_ar": "ثروة؛ وفرة",
+      "definition_en": "A large amount of money and valuable possessions, or a great quantity of something useful.",
+      "ipa": "/welθ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "build wealth",
+        "personal wealth",
+        "wealth of experience",
+        "a wealth of information"
+      ],
+      "examples": [
+        {
+          "en": "The museum contains a wealth of historical information.",
+          "ar": "يحتوي المتحف على ثروة من المعلومات التاريخية."
+        },
+        {
+          "en": "Good health is a form of wealth.",
+          "ar": "الصحة الجيدة نوع من الثروة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The website offers a ___ of useful learning resources.",
+        "options": [
+          "wealth",
+          "wage",
+          "weakness"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A wealth of something means a large amount of it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-587",
+      "source_item_id": "wealthy",
+      "word": "wealthy",
+      "level": "B2",
+      "meaning_ar": "ثري؛ غني",
+      "definition_en": "Having a great deal of money, property, or other valuable possessions.",
+      "ipa": "/ˈwelθi/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "wealthy family",
+        "wealthy investor",
+        "become wealthy",
+        "one of the wealthiest"
+      ],
+      "examples": [
+        {
+          "en": "The wealthy family donated money to the local school.",
+          "ar": "تبرعت الأسرة الثرية بالمال للمدرسة المحلية."
+        },
+        {
+          "en": "He became wealthy through years of careful business decisions.",
+          "ar": "أصبح ثريًا بعد سنوات من القرارات التجارية المدروسة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The charity received support from a ___ business owner.",
+        "options": [
+          "wealthy",
+          "weak",
+          "willing"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Wealthy describes a person or group that has a lot of money."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-588",
+      "source_item_id": "well-being",
+      "word": "well-being",
+      "level": "B2",
+      "meaning_ar": "العافية؛ الرفاه؛ السلامة الجسدية والنفسية",
+      "definition_en": "The state of being healthy, comfortable, happy, and secure physically and mentally.",
+      "ipa": "/ˌwel ˈbiːɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "mental well-being",
+        "overall well-being",
+        "support well-being",
+        "health and well-being"
+      ],
+      "examples": [
+        {
+          "en": "Regular exercise can improve your overall well-being.",
+          "ar": "يمكن أن تحسن ممارسة الرياضة بانتظام عافيتك العامة."
+        },
+        {
+          "en": "The school takes students' emotional well-being seriously.",
+          "ar": "تولي المدرسة اهتمامًا جادًا بالسلامة النفسية للطلاب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Getting enough sleep supports your mental ___.",
+        "options": [
+          "well-being",
+          "weakness",
+          "volume"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Well-being refers to a person's general health and happiness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-589",
+      "source_item_id": "whereas",
+      "word": "whereas",
+      "level": "B2",
+      "meaning_ar": "بينما؛ في حين أن",
+      "definition_en": "Used to compare two facts or situations and show a difference between them.",
+      "ipa": "/werˈæz/",
+      "part_of_speech": "Conjunction",
+      "collocations": [
+        "whereas others",
+        "whereas I prefer",
+        "whereas the first",
+        "whereas in contrast"
+      ],
+      "examples": [
+        {
+          "en": "My brother enjoys crowded places, whereas I prefer quiet spaces.",
+          "ar": "يستمتع أخي بالأماكن المزدحمة، بينما أفضل أنا الأماكن الهادئة."
+        },
+        {
+          "en": "Some jobs require travel, whereas others are fully remote.",
+          "ar": "تتطلب بعض الوظائف السفر، في حين أن وظائف أخرى تتم عن بُعد بالكامل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Mina likes tea, ___ her sister prefers coffee.",
+        "options": [
+          "whereas",
+          "wherever",
+          "widely"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Whereas connects two contrasting facts or preferences."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-590",
+      "source_item_id": "wherever",
+      "word": "wherever",
+      "level": "B2",
+      "meaning_ar": "أينما؛ في أي مكان",
+      "definition_en": "In, at, or to any place that; no matter where.",
+      "ipa": "/werˈevɚ/",
+      "part_of_speech": "Conjunction",
+      "collocations": [
+        "wherever you go",
+        "sit wherever you like",
+        "wherever possible",
+        "find it wherever"
+      ],
+      "examples": [
+        {
+          "en": "You can sit wherever you feel comfortable.",
+          "ar": "يمكنك الجلوس في أي مكان تشعر فيه بالراحة."
+        },
+        {
+          "en": "Wherever she travels, she tries the local food.",
+          "ar": "أينما تسافر، تحاول تذوق الطعام المحلي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You can call me ___ you need help.",
+        "options": [
+          "wherever",
+          "whereas",
+          "whom"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Wherever refers to any place or every place that fits the situation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-591",
+      "source_item_id": "whom",
+      "word": "whom",
+      "level": "B2",
+      "meaning_ar": "مَن؛ ضمير مفعول به بصيغة رسمية",
+      "definition_en": "The formal object form of who, especially after a preposition or as the object of a verb.",
+      "ipa": "/huːm/",
+      "part_of_speech": "Pronoun",
+      "collocations": [
+        "to whom",
+        "with whom",
+        "for whom",
+        "the person whom I met"
+      ],
+      "examples": [
+        {
+          "en": "To whom should I send this document?",
+          "ar": "إلى مَن ينبغي أن أرسل هذه الوثيقة؟"
+        },
+        {
+          "en": "The teacher whom we invited will speak tomorrow.",
+          "ar": "المعلم الذي دعوناه سيتحدث غدًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "With ___ did you discuss the proposal?",
+        "options": [
+          "whom",
+          "whose",
+          "which"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Whom is the object form of who and is common in formal English."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-592",
+      "source_item_id": "widely",
+      "word": "widely",
+      "level": "B2",
+      "meaning_ar": "على نطاق واسع؛ بشكل منتشر",
+      "definition_en": "By or among many people, or across many places or areas.",
+      "ipa": "/ˈwaɪdli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "widely used",
+        "widely known",
+        "widely available",
+        "widely accepted"
+      ],
+      "examples": [
+        {
+          "en": "English is widely used in international business.",
+          "ar": "تُستخدم الإنجليزية على نطاق واسع في الأعمال الدولية."
+        },
+        {
+          "en": "The new book has been widely praised by teachers.",
+          "ar": "نال الكتاب الجديد إشادة واسعة من المعلمين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The app is ___ available in many countries.",
+        "options": [
+          "widely",
+          "wildlife",
+          "willing"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Widely means by many people or in many places."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-593",
+      "source_item_id": "wildlife",
+      "word": "wildlife",
+      "level": "B2",
+      "meaning_ar": "الحياة البرية",
+      "definition_en": "Wild animals and other living creatures in their natural environment.",
+      "ipa": "/ˈwaɪldlaɪf/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "protect wildlife",
+        "wildlife conservation",
+        "wildlife habitat",
+        "local wildlife"
+      ],
+      "examples": [
+        {
+          "en": "The national park protects local wildlife.",
+          "ar": "تحمي الحديقة الوطنية الحياة البرية المحلية."
+        },
+        {
+          "en": "Tourists should never feed wildlife in the forest.",
+          "ar": "ينبغي للسياح ألا يطعموا الحيوانات البرية في الغابة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The organization works to protect endangered ___.",
+        "options": [
+          "wildlife",
+          "wealth",
+          "wages"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Wildlife means animals living freely in natural environments."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-594",
+      "source_item_id": "willing",
+      "word": "willing",
+      "level": "B2",
+      "meaning_ar": "راغب؛ مستعد عن طيب خاطر",
+      "definition_en": "Ready and happy to do something without being forced.",
+      "ipa": "/ˈwɪlɪŋ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "willing to help",
+        "be willing to learn",
+        "perfectly willing",
+        "willing participant"
+      ],
+      "examples": [
+        {
+          "en": "Our neighbors are willing to help when we need them.",
+          "ar": "جيراننا مستعدون للمساعدة عندما نحتاج إليهم."
+        },
+        {
+          "en": "She is willing to learn new skills for her job.",
+          "ar": "هي راغبة في تعلم مهارات جديدة من أجل عملها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Are you ___ to work with a new team?",
+        "options": [
+          "willing",
+          "wealthy",
+          "weakness"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Willing means ready or happy to do something voluntarily."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-595",
+      "source_item_id": "wind-twist",
+      "word": "wind",
+      "level": "B2",
+      "meaning_ar": "يلف؛ يلتف؛ يتعرج",
+      "definition_en": "To turn or wrap something around, or to follow a curving route.",
+      "ipa": "/waɪnd/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "wind a clock",
+        "wind around a tree",
+        "a road that winds",
+        "wind the thread"
+      ],
+      "examples": [
+        {
+          "en": "You need to wind the clock every morning.",
+          "ar": "تحتاج إلى تدوير الساعة كل صباح."
+        },
+        {
+          "en": "A narrow path winds through the forest.",
+          "ar": "يمتد ممر ضيق متعرجًا عبر الغابة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The road begins to ___ around the mountain.",
+        "options": [
+          "wind",
+          "wound",
+          "wrap"
+        ],
+        "correct_index": 0,
+        "explanation_en": "As a verb pronounced /waɪnd/, wind means to turn, wrap, or follow a curved path; its past tense is wound."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-596",
+      "source_item_id": "wire",
+      "word": "wire",
+      "level": "B2",
+      "meaning_ar": "سلك؛ سلك كهربائي",
+      "definition_en": "A thin piece of flexible metal, or a metal strand used to carry electricity or signals.",
+      "ipa": "/waɪr/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "electrical wire",
+        "copper wire",
+        "wire fence",
+        "connect the wires"
+      ],
+      "examples": [
+        {
+          "en": "The electrician replaced the damaged wire.",
+          "ar": "استبدل الكهربائي السلك التالف."
+        },
+        {
+          "en": "Keep the wires away from water.",
+          "ar": "أبقِ الأسلاك بعيدًا عن الماء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The lamp stopped working because one ___ was broken.",
+        "options": [
+          "wire",
+          "wage",
+          "wrap"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A wire is a thin metal strand, often used in electrical systems."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-597",
+      "source_item_id": "wise",
+      "word": "wise",
+      "level": "B2",
+      "meaning_ar": "حكيم؛ عاقل؛ سديد الرأي",
+      "definition_en": "Able to make sensible decisions and give good advice based on knowledge and experience.",
+      "ipa": "/waɪz/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "wise decision",
+        "wise advice",
+        "a wise choice",
+        "be none the wiser"
+      ],
+      "examples": [
+        {
+          "en": "It was wise to check the information before sharing it.",
+          "ar": "كان من الحكمة التحقق من المعلومات قبل مشاركتها."
+        },
+        {
+          "en": "My grandfather often gives me wise advice.",
+          "ar": "غالبًا ما يقدم لي جدي نصائح حكيمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Saving some money each month is a ___ decision.",
+        "options": [
+          "wise",
+          "wild",
+          "virtual"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Wise describes good judgment based on knowledge and experience."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-598",
+      "source_item_id": "witness",
+      "word": "witness",
+      "level": "B2",
+      "meaning_ar": "شاهد؛ يشهد",
+      "definition_en": "A person who sees an event happen, or to see an event happen personally.",
+      "ipa": "/ˈwɪtnəs/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "eye witness",
+        "witness a change",
+        "witness statement",
+        "call a witness"
+      ],
+      "examples": [
+        {
+          "en": "A witness described what happened to the police.",
+          "ar": "وصف شاهد ما حدث للشرطة."
+        },
+        {
+          "en": "We witnessed a remarkable change in the town.",
+          "ar": "شهدنا تغيرًا ملحوظًا في البلدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A person who sees an event happen may be called a ___.",
+        "options": [
+          "witness",
+          "visitor",
+          "winner"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A witness is someone who sees an event and can describe it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-599",
+      "source_item_id": "wound",
+      "word": "wound",
+      "level": "B2",
+      "meaning_ar": "جرح؛ يجرح",
+      "definition_en": "An injury in which the skin or body tissue is damaged; also, to injure someone physically or emotionally.",
+      "ipa": "/wuːnd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "deep wound",
+        "wound care",
+        "suffer a wound",
+        "wound someone's feelings"
+      ],
+      "examples": [
+        {
+          "en": "The nurse cleaned the wound carefully.",
+          "ar": "نظفت الممرضة الجرح بعناية."
+        },
+        {
+          "en": "His careless comment wound her feelings.",
+          "ar": "جرحت ملاحظته غير المدروسة مشاعرها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The nurse put a clean bandage over the ___.",
+        "options": [
+          "wound",
+          "wire",
+          "weakness"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A wound is an injury to the body; as a verb, wound can mean to hurt someone."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-600",
+      "source_item_id": "wrap",
+      "word": "wrap",
+      "level": "B2",
+      "meaning_ar": "يلف؛ يغلف؛ يختتم",
+      "definition_en": "To cover or fold material around something, or to bring an activity or meeting to an end.",
+      "ipa": "/ræp/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "wrap a gift",
+        "wrap up a meeting",
+        "wrap in paper",
+        "wrap a scarf around"
+      ],
+      "examples": [
+        {
+          "en": "I will wrap the gift before the party.",
+          "ar": "سأغلف الهدية قبل الحفل."
+        },
+        {
+          "en": "Let's wrap up the meeting and agree on the next steps.",
+          "ar": "دعونا نختتم الاجتماع ونتفق على الخطوات التالية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please ___ the glass carefully before packing it.",
+        "options": [
+          "wrap",
+          "wire",
+          "wind"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Wrap means to cover something by folding material around it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
