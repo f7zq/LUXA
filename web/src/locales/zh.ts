@@ -3262,5 +3262,9 @@ export const zh = {
     "saveText": "您的更改未保存在此设备上。",
     "saveRetry": "再试一次",
     "copyText": "我们无法复制链接。再试一次。"
+  },
+  "clamp": {
+    "more": "显示更多",
+    "less": "显示较少"
   }
 };

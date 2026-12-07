@@ -50,14 +50,23 @@ export function Search() {
   /* The wording of a result in the language on screen. */
   const pick = (r: Row) => (lang === 'ar' ? { term: r.term, gloss: r.gloss } : r.en);
 
-  const shown = useMemo(() => {
+  /* what the field matches, before the kind narrows it: the same test feeds the list and the count on each
+     filter, so a filter never promises a number the list does not show */
+  const matched = useMemo(() => {
     const term = q.trim().toLowerCase();
     return RESULTS.filter((r) => {
-      const inKind = kind === 'all' || r.kind === kind;
       const text = [r.term, r.gloss, r.en.term, r.en.gloss, r.kw, d[r.sub as K]].join(' ').toLowerCase();
-      return inKind && (term === '' || text.includes(term));
+      return term === '' || text.includes(term);
     });
-  }, [q, kind, d]);
+  }, [q, d]);
+
+  const shown = useMemo(() => (kind === 'all' ? matched : matched.filter((r) => r.kind === kind)), [matched, kind]);
+
+  const counts = useMemo(() => {
+    const byKind = { all: matched.length, word: 0, lesson: 0, library: 0 } as Record<Kind | 'all', number>;
+    for (const r of matched) byKind[r.kind] += 1;
+    return byKind;
+  }, [matched]);
 
   return (
     <Shell path="/search">
@@ -152,6 +161,7 @@ export function Search() {
               }
             >
               {k === 'all' ? d.all : d[('kind_' + k) as K]}
+              <span className={'ms-1.5 ' + (kind === k ? 'text-goldBright/70' : 'text-ink3')}>{counts[k]}</span>
             </button>
           ))}
         </div>

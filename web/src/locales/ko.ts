@@ -3262,5 +3262,9 @@ export const ko = {
     "saveRetry": "다시 시도해 보세요",
     "copyText": "링크를 복사할 수 없습니다. 다시 시도해 보세요.",
     "saveText": "변경사항이 이 기기에 저장되지 않았습니다."
+  },
+  "clamp": {
+    "more": "더 보기",
+    "less": "간략히 보기"
   }
 };

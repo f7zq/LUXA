@@ -3262,5 +3262,9 @@ export const it = {
     "saveRetry": "Riprova",
     "copyText": "Impossibile copiare il collegamento. Riprova.",
     "saveText": "La tua modifica non è stata salvata su questo dispositivo."
+  },
+  "clamp": {
+    "more": "Mostra di più",
+    "less": "Mostra meno"
   }
 };

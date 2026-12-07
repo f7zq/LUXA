@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs, type ProfileTab } from './profileParts';
 import { useStore } from '../store';
+import { ClampText } from '../ui/ClampText';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
@@ -177,7 +178,7 @@ export function Profile() {
                     </span>
                   </div>
 
-                  <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{post.body}</p>
+                  <ClampText text={post.body} className="text-[11.5px] leading-[1.9] text-ink2" />
 
                   {post.word ? (
                   <div className="flex flex-wrap items-center gap-1.5">

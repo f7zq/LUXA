@@ -3262,5 +3262,9 @@ export const es = {
     "saveRetry": "Intentar otra vez",
     "saveText": "Su cambio no se guardó en este dispositivo.",
     "copyText": "No pudimos copiar el enlace. Intentar otra vez."
+  },
+  "clamp": {
+    "more": "Mostrar más",
+    "less": "Mostrar menos"
   }
 };

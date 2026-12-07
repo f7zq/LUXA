@@ -12,6 +12,7 @@ import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
+import { ClampText } from '../ui/ClampText';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -795,7 +796,7 @@ function NewPost({ post }: { post: OwnPost }) {
           </div>
         </div>
       ) : (
-        <p className="m-0 whitespace-pre-wrap text-body2 text-inkStrong">{post.body}</p>
+        <ClampText text={post.body} className="text-body2 text-inkStrong" />
       )}
       {askDelete ? (
         <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-gold/40 bg-surface2 px-3 py-2">

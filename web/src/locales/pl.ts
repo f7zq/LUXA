@@ -3262,5 +3262,9 @@ export const pl = {
     "saveRetry": "Spróbuj ponownie",
     "saveText": "Twoja zmiana nie została zapisana na tym urządzeniu.",
     "copyText": "Nie mogliśmy skopiować linku. Spróbuj ponownie."
+  },
+  "clamp": {
+    "more": "Pokaż więcej",
+    "less": "Pokaż mniej"
   }
 };

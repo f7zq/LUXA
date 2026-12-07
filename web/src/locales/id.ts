@@ -3262,5 +3262,9 @@ export const id = {
     "copyText": "Kami tidak dapat menyalin tautannya. Coba lagi.",
     "saveText": "Perubahan Anda tidak disimpan di perangkat ini.",
     "saveRetry": "Coba lagi"
+  },
+  "clamp": {
+    "more": "Tampilkan lebih banyak",
+    "less": "Tampilkan lebih sedikit"
   }
 };

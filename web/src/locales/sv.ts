@@ -3262,5 +3262,9 @@ export const sv = {
     "saveRetry": "Försök igen",
     "saveText": "Din ändring sparades inte på den här enheten.",
     "copyText": "Vi kunde inte kopiera länken. Försök igen."
+  },
+  "clamp": {
+    "more": "Visa mer",
+    "less": "Visa mindre"
   }
 };

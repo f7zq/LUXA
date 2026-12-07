@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { useStore } from '../store';
+import { ClampText } from '../ui/ClampText';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
    Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
@@ -100,7 +101,7 @@ export function Communities() {
               </span>
             ))}
           </div>
-          <p className="m-0 text-sm2 leading-[1.8] text-ink2">{c.featured.body}</p>
+          <ClampText text={c.featured.body} className="text-sm2 leading-[1.8] text-ink2" />
           <div className="flex items-center gap-2">
             <span className="flex -space-x-1.5 rtl:space-x-reverse">
               {['م', 'ك', 'ن', 'س'].map((ch) => (

@@ -3262,5 +3262,9 @@ export const tr = {
     "saveText": "Değişikliğiniz bu cihaza kaydedilmedi.",
     "saveRetry": "Tekrar deneyin",
     "copyText": "Bağlantıyı kopyalayamadık. Tekrar deneyin."
+  },
+  "clamp": {
+    "more": "Daha fazlasını göster",
+    "less": "Daha az göster"
   }
 };

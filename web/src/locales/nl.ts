@@ -3262,5 +3262,9 @@ export const nl = {
     "saveRetry": "Probeer het opnieuw",
     "saveText": "Uw wijziging is niet opgeslagen op dit apparaat.",
     "copyText": "We konden de link niet kopiëren. Probeer het opnieuw."
+  },
+  "clamp": {
+    "more": "Laat meer zien",
+    "less": "Laat minder zien"
   }
 };

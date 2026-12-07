@@ -2893,6 +2893,10 @@ export const en: Dict = {
     start: "Let's start",
     skip: 'Skip',
   },
+  clamp: {
+    more: 'Show more',
+    less: 'Show less',
+  },
   failure: {
     saveText: 'Your change was not saved on this device.',
     saveRetry: 'Try again',

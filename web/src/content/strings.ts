@@ -2978,3 +2978,9 @@ export const failure = {
   saveRetry: 'حاول تاني',
   copyText: 'مقدرناش ننسخ الرابط. حاول تاني.',
 };
+
+/* The fold on a long post: three lines, then one line to open the rest and the same line to close it. */
+export const clamp = {
+  more: 'عرض المزيد',
+  less: 'عرض أقل',
+};
