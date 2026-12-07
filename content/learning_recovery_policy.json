@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "luxa-learning-recovery-intelligence-v1",
+  "status": "proposed-reference-policy-not-connected",
+  "source_plan": "content/learning_90_day_packs.json",
+  "purpose": "Measure plan progress, identify missed required learning days, and produce a gradual no-skip recovery queue.",
+  "progress": {
+    "completion_signal": "explicit-day-completed",
+    "completion_is_not_mastery": true,
+    "catchup_review_days_are_not_new_learning_debt": true,
+    "final_performance_assessment_is_required": true,
+    "only_days_before_current_plan_day_count_as_missed": true
+  },
+  "recovery": {
+    "maximum_missed_learning_packs_per_session": 1,
+    "maximum_due_reviews_per_session": 2,
+    "review_priority": "due-reviews-before-recovery-pack",
+    "recovery_order": "oldest-incomplete-required-day-first",
+    "new_learning_blocked_while_prior_required_days_are_incomplete": true,
+    "do_not_shift_plan_day_automatically": true,
+    "do_not_skip_prerequisites": true,
+    "deferred_work_is_preserved": true
+  },
+  "status_bands": {
+    "on-track": { "missed_required_days": 0 },
+    "slightly-behind": { "missed_required_days_min": 1, "missed_required_days_max": 2 },
+    "behind": { "missed_required_days_min": 3, "missed_required_days_max": 5 },
+    "significantly-behind": { "missed_required_days_min": 6 }
+  },
+  "safeguards": [
+    "The planner is pure and deterministic; no clock, database, network, or learner writes.",
+    "The caller supplies the canonical 90-day plan and server-validated completion records.",
+    "A missing completion record is not converted into a completed state.",
+    "Catch-up days do not create new-learning debt.",
+    "A completed day never implies mastery of its words or skills.",
+    "No CEFR level, pass threshold, content sequence, or plan deadline is changed.",
+    "A recovery recommendation is not persisted until the caller validates it."
+  ]
+}

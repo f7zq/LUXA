@@ -152,3 +152,10 @@
 - [تقرير تسليم محرك عبء الجلسات](LUXA-SESSION-WORKLOAD-INTELLIGENCE-REPORT.md)
 - [سياسة عبء الجلسات](../../content/session_workload_policy.json)
 - [التنفيذ المرجعي واختباراته](../../content/tools/session-workload-planner.mjs)
+
+## 3.3 ذكاء التقدم والتعافي من التأخر
+
+- [مواصفة محرك استعادة التقدم](LUXA-LEARNING-RECOVERY-INTELLIGENCE-SPEC.md)
+- [تقرير تسليم محرك استعادة التقدم](LUXA-LEARNING-RECOVERY-INTELLIGENCE-REPORT.md)
+- [سياسة استعادة التقدم](../../content/learning_recovery_policy.json)
+- [التنفيذ المرجعي واختباراته](../../content/tools/learning-recovery-planner.mjs)
