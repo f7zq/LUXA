@@ -1,0 +1,2019 @@
+{
+  "schema_version": "0.8.0",
+  "status": "proposed-skill-coverage-overlay-not-published",
+  "purpose": "Add an explicit skill-practice overlay to the existing 90-day daily map without replacing its vocabulary, grammar, story, or curriculum-day assignments.",
+  "source_files": [
+    "docs/learning/LUXA-90-DAY-DAILY-MAP.md",
+    "content/learning_90_day_packs.json",
+    "content/skill_activity_bank_v0.8.json",
+    "content/learning_assessment_blueprint.json"
+  ],
+  "rules": {
+    "weekly_pattern": "6 learning days + 1 catch-up/review day",
+    "catchup_days": [
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      49,
+      56,
+      63,
+      70,
+      77,
+      84
+    ],
+    "day_90": "final integrated performance assessment",
+    "no_new_content_on_catchup_days": true,
+    "do_not_modify_original_cefr": true,
+    "do_not_mark_skill_mastered_from_secondary_tag": true,
+    "activity_ids_are_prototypes_not_published_content": true
+  },
+  "cycle_order": [
+    "listening",
+    "reading",
+    "speaking",
+    "writing",
+    "pronunciation",
+    "integrated-performance"
+  ],
+  "stage_activity_ids": {
+    "Foundation": [
+      "sk-foundation-listen-01",
+      "sk-foundation-speak-01",
+      "sk-foundation-read-01",
+      "sk-foundation-write-01",
+      "sk-foundation-pron-01"
+    ],
+    "A1": [
+      "sk-a1-listen-01",
+      "sk-a1-speak-01",
+      "sk-a1-read-01",
+      "sk-a1-write-01",
+      "sk-a1-pron-01"
+    ],
+    "A2": [
+      "sk-a2-listen-01",
+      "sk-a2-speak-01",
+      "sk-a2-read-01",
+      "sk-a2-write-01",
+      "sk-a2-pron-01"
+    ],
+    "B1": [
+      "sk-b1-listen-01",
+      "sk-b1-speak-01",
+      "sk-b1-read-01",
+      "sk-b1-write-01",
+      "sk-b1-pron-01"
+    ],
+    "B2": [
+      "sk-b2-listen-01",
+      "sk-b2-speak-01",
+      "sk-b2-read-01",
+      "sk-b2-write-01",
+      "sk-b2-pron-01"
+    ]
+  },
+  "days": [
+    {
+      "day": 1,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 2,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 3,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 4,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 5,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 6,
+      "stage": "Foundation",
+      "day_type": "integrated-performance",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-foundation-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 7,
+      "stage": "Foundation",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 8,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 9,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 10,
+      "stage": "Foundation",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-foundation-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 11,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 12,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 13,
+      "stage": "A1",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-a1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 14,
+      "stage": "A1",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 15,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 16,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 17,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 18,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 19,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 20,
+      "stage": "A1",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-a1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 21,
+      "stage": "A1",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 22,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 23,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 24,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 25,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 26,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 27,
+      "stage": "A1",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-a1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 28,
+      "stage": "A1",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 29,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 30,
+      "stage": "A1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a1-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 31,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 32,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 33,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 34,
+      "stage": "A2",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-a2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 35,
+      "stage": "A2",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 36,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 37,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 38,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 39,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 40,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 41,
+      "stage": "A2",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-a2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 42,
+      "stage": "A2",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 43,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 44,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 45,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 46,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 47,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 48,
+      "stage": "A2",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-a2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 49,
+      "stage": "A2",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 50,
+      "stage": "A2",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-a2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 51,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 52,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 53,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 54,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 55,
+      "stage": "B1",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-b1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 56,
+      "stage": "B1",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 57,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 58,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 59,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 60,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 61,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 62,
+      "stage": "B1",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-b1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 63,
+      "stage": "B1",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 64,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 65,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 66,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 67,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 68,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 69,
+      "stage": "B1",
+      "day_type": "integrated-performance",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-b1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 70,
+      "stage": "B1",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 71,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 72,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 73,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 74,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 75,
+      "stage": "B1",
+      "day_type": "skill-practice",
+      "new_vocabulary": true,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b1-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 76,
+      "stage": "B2",
+      "day_type": "integrated-performance",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-b2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 77,
+      "stage": "B2",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 78,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 79,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 80,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 81,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 82,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 83,
+      "stage": "B2",
+      "day_type": "integrated-performance",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "listening",
+        "speaking"
+      ],
+      "supporting_skills": [
+        "listening",
+        "speaking",
+        "interaction"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        },
+        {
+          "activity_id": "sk-b2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 84,
+      "stage": "B2",
+      "day_type": "catch-up-review",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "learner-selected-weakest-skill"
+      ],
+      "activity_refs": [],
+      "selection_rule": "Select from due reviews and weakest independently evidenced skill; never add a fixed new-word quota.",
+      "completion_rule": "Retest with a fresh context; keep unrelated eligible skills available."
+    },
+    {
+      "day": 85,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "listening"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "comprehension"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-listen-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 86,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "reading"
+      ],
+      "supporting_skills": [
+        "vocabulary",
+        "inference"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-read-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 87,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "speaking"
+      ],
+      "supporting_skills": [
+        "interaction",
+        "fluency"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-speak-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 88,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "writing"
+      ],
+      "supporting_skills": [
+        "grammar",
+        "organization"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-write-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 89,
+      "stage": "B2",
+      "day_type": "skill-practice",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "pronunciation"
+      ],
+      "supporting_skills": [
+        "listening",
+        "intelligibility"
+      ],
+      "activity_refs": [
+        {
+          "activity_id": "sk-b2-pron-01",
+          "source": "content/skill_activity_bank_v0.8.json",
+          "variant_rule": "Create a fresh context/item set for this day; do not reuse the sample prompt verbatim as mastery evidence."
+        }
+      ],
+      "estimated_minutes": "pilot-required",
+      "assessment_rule": "Score primary skills independently; secondary tags are not independent evidence."
+    },
+    {
+      "day": 90,
+      "stage": "Final",
+      "day_type": "final-performance-assessment",
+      "new_vocabulary": false,
+      "primary_skills": [
+        "reading",
+        "listening",
+        "writing",
+        "speaking",
+        "interaction",
+        "language_control"
+      ],
+      "activity_refs": [],
+      "assessment_ref": "content/learning_assessment_blueprint.json#day_90",
+      "rule": "Use unseen materials and independent production; human review required for final B2 decision."
+    }
+  ]
+}
