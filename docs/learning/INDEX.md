@@ -190,3 +190,17 @@
 - [تقرير تسليم محرك تغطية المحتوى وتوازن الصعوبة](LUXA-LEARNING-COVERAGE-DIFFICULTY-BALANCE-REPORT.md)
 - [سياسة تدقيق التغطية والتوازن](../../content/learning_coverage_balance_policy.json)
 - [التنفيذ المرجعي واختباراته](../../content/tools/learning-coverage-balance.mjs)
+
+
+## 4. محركات الاستماع والإملاء والنطق
+
+- [مواصفة محرك Mouth Coach](LUXA-MOUTH-COACH-ENGINE-SPEC.md)
+- [تقرير محرك Mouth Coach](LUXA-MOUTH-COACH-ENGINE-REPORT.md)
+- [بنك 41 صوتًا وعبارات وجمل تدريبية](../../content/mouth_coach_prompt_bank.json)
+- [مواصفة محرك الإملاء](LUXA-DICTATION-ENGINE-SPEC.md)
+- [تقرير محرك الإملاء](LUXA-DICTATION-ENGINE-REPORT.md)
+- [مواصفة محرك فهم الاستماع](LUXA-LISTENING-COMPREHENSION-ENGINE-SPEC.md)
+- [بنك مهام الاستماع Foundation–B2](../../content/listening_task_bank.json)
+- [سياسة محرك فهم الاستماع](../../content/listening_comprehension_policy.json)
+
+**حالة الوسائط:** التسجيلات الخاصة بـMouth Coach ومهام الاستماع الجديدة غير معتمدة بعد. وجود نص أو مهمة لا يعني وجود ملف صوتي جاهز.

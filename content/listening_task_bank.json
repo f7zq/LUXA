@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "accent": "en-US-General-American",
+  "editorial_review_required": true,
+  "audio_production_required": true,
+  "warning": "All transcripts and questions are draft educational content. Audio is deliberately marked missing; no task can be delivered to learners until the matching recording is produced, reviewed, rights-cleared, and approved.",
+  "tasks": [
+    {
+      "task_id": "listen-foundation-01",
+      "level": "Foundation",
+      "task_type": "instruction",
+      "title": "Follow the classroom instruction",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Hello. Listen and point to the door. Now touch your book. Thank you.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-foundation-01-q1",
+          "skill": "detail",
+          "type": "mcq",
+          "prompt": "What should the learner point to?",
+          "options": [
+            "The door",
+            "The window",
+            "The desk"
+          ],
+          "correct_answer": "The door",
+          "feedback": "The speaker says to point to the door.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-foundation-01-q2",
+          "skill": "sequence",
+          "type": "sequence",
+          "prompt": "Put the two actions in order.",
+          "correct_answer": [
+            "point to the door",
+            "touch the book"
+          ],
+          "feedback": "First point to the door, then touch the book.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-a1-01",
+      "level": "A1",
+      "task_type": "dialogue",
+      "title": "Meeting a new classmate",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Hi, I'm Ben. What's your name? I'm Sara. Nice to meet you, Sara. Nice to meet you too. Are you in this English class? Yes, I am.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-a1-01-q1",
+          "skill": "gist",
+          "type": "mcq",
+          "prompt": "What are Ben and Sara doing?",
+          "options": [
+            "Meeting for the first time",
+            "Ordering food",
+            "Asking for directions"
+          ],
+          "correct_answer": "Meeting for the first time",
+          "feedback": "They introduce themselves and say nice to meet you.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-a1-01-q2",
+          "skill": "detail",
+          "type": "short_answer",
+          "prompt": "What class are they in?",
+          "accepted_answers": [
+            "English"
+          ],
+          "feedback": "Sara says she is in the English class.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-a1-02",
+      "level": "A1",
+      "task_type": "announcement",
+      "title": "A short library announcement",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Good morning. The library opens at nine o'clock. Please return your books by Friday. The reading room closes at five.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-a1-02-q1",
+          "skill": "detail",
+          "type": "true_false",
+          "prompt": "The library opens at nine.",
+          "correct_answer": true,
+          "feedback": "The announcement says nine o'clock.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-a1-02-q2",
+          "skill": "detail",
+          "type": "mcq",
+          "prompt": "When should books be returned?",
+          "options": [
+            "By Friday",
+            "On Monday",
+            "At five"
+          ],
+          "correct_answer": "By Friday",
+          "feedback": "The return deadline is Friday.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-a2-01",
+      "level": "A2",
+      "task_type": "conversation",
+      "title": "Planning a weekend trip",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Mia: Do you want to go to the coast this weekend? Leo: I'd like to, but the weather may be rainy on Saturday. Mia: We could leave early on Sunday instead. Leo: Good idea. I'll check the train times tonight.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-a2-01-q1",
+          "skill": "gist",
+          "type": "mcq",
+          "prompt": "What are Mia and Leo planning?",
+          "options": [
+            "A weekend trip",
+            "A birthday party",
+            "A work meeting"
+          ],
+          "correct_answer": "A weekend trip",
+          "feedback": "They discuss traveling to the coast.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-a2-01-q2",
+          "skill": "inference",
+          "type": "mcq",
+          "prompt": "Why might they travel on Sunday?",
+          "options": [
+            "Saturday may have bad weather",
+            "The train is free",
+            "The coast is closed"
+          ],
+          "correct_answer": "Saturday may have bad weather",
+          "feedback": "Leo mentions possible rain on Saturday.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-a2-02",
+      "level": "A2",
+      "task_type": "dialogue",
+      "title": "At a pharmacy",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Customer: I've had a headache since this morning. Pharmacist: Have you had enough water today? Customer: Probably not. Pharmacist: Drink some water and read the instructions before taking any medicine. If the pain continues, speak to a doctor.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-a2-02-q1",
+          "skill": "detail",
+          "type": "mcq",
+          "prompt": "How long has the customer had a headache?",
+          "options": [
+            "Since this morning",
+            "For a week",
+            "Since yesterday"
+          ],
+          "correct_answer": "Since this morning",
+          "feedback": "The customer says since this morning.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-a2-02-q2",
+          "skill": "speaker_intent",
+          "type": "mcq",
+          "prompt": "What is the pharmacist mainly doing?",
+          "options": [
+            "Giving basic advice and a safety instruction",
+            "Selling a travel ticket",
+            "Making a diagnosis"
+          ],
+          "correct_answer": "Giving basic advice and a safety instruction",
+          "feedback": "The pharmacist gives cautious general advice and recommends a doctor if it continues.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-b1-01",
+      "level": "B1",
+      "task_type": "interview",
+      "title": "An interview about learning habits",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Interviewer: What helped you improve your English? Guest: I stopped trying to memorize long lists. Instead, I learned a few useful expressions and used them in messages and conversations. I also listened to short programs several times. Repeating the same material helped me notice details I missed the first time.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-b1-01-q1",
+          "skill": "gist",
+          "type": "mcq",
+          "prompt": "What is the guest's main point?",
+          "options": [
+            "Using a small amount of language actively can help learning",
+            "Memorizing the longest list is always best",
+            "Listening once is enough"
+          ],
+          "correct_answer": "Using a small amount of language actively can help learning",
+          "feedback": "The guest emphasizes active use and repeated listening.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-b1-01-q2",
+          "skill": "detail",
+          "type": "short_answer",
+          "prompt": "What did the guest listen to several times?",
+          "accepted_answers": [
+            "short programs",
+            "short programs several times"
+          ],
+          "feedback": "The guest repeated short programs.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-b1-02",
+      "level": "B1",
+      "task_type": "monologue",
+      "title": "A community garden project",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Last spring, residents turned an empty lot into a community garden. At first, some neighbors doubted the project would last. The organizers divided the work into small tasks and invited local schools to participate. By the end of summer, the garden was producing vegetables and had become a place where neighbors met.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-b1-02-q1",
+          "skill": "sequence",
+          "type": "sequence",
+          "prompt": "Order these events.",
+          "correct_answer": [
+            "residents chose an empty lot",
+            "organizers divided the work",
+            "the garden produced vegetables"
+          ],
+          "feedback": "The lot was selected first, the work was organized, and the garden later produced vegetables.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-b1-02-q2",
+          "skill": "inference",
+          "type": "mcq",
+          "prompt": "What helped the project succeed?",
+          "options": [
+            "Shared responsibility and local participation",
+            "Keeping the project secret",
+            "Waiting for outside companies"
+          ],
+          "correct_answer": "Shared responsibility and local participation",
+          "feedback": "The passage highlights small tasks and school participation.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-b2-01",
+      "level": "B2",
+      "task_type": "monologue",
+      "title": "Why cities are redesigning streets",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Urban planners increasingly argue that streets should serve more than vehicle movement. Wider sidewalks, protected cycling routes, and reliable public transit can make daily travel safer and reduce dependence on private cars. However, redesigns often face resistance when parking or delivery access changes. Successful projects tend to involve residents and businesses early, test temporary layouts, and publish evidence about safety and travel times.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-b2-01-q1",
+          "skill": "gist",
+          "type": "mcq",
+          "prompt": "Which statement best captures the passage?",
+          "options": [
+            "Street redesign requires balancing mobility, safety, and community concerns",
+            "Cities should remove all delivery access",
+            "Parking is the only factor in transport planning"
+          ],
+          "correct_answer": "Street redesign requires balancing mobility, safety, and community concerns",
+          "feedback": "The passage weighs benefits against practical concerns and describes ways to build support.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-b2-01-q2",
+          "skill": "speaker_intent",
+          "type": "mcq",
+          "prompt": "Why does the speaker mention temporary layouts?",
+          "options": [
+            "To show how cities can test changes before making them permanent",
+            "To argue that streets should never change",
+            "To explain how to build a parking garage"
+          ],
+          "correct_answer": "To show how cities can test changes before making them permanent",
+          "feedback": "Temporary layouts are presented as a way to gather evidence and reduce uncertainty.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-b2-02",
+      "level": "B2",
+      "task_type": "interview",
+      "title": "An interview about remote work",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "Interviewer: Has remote work made teams more productive? Guest: It depends on the work and on how teams communicate. Independent tasks may benefit from fewer interruptions, while creative work can suffer if informal discussion disappears. The strongest arrangements are deliberate: teams agree when to meet, document decisions, and protect time for focused work. Flexibility alone does not guarantee better results.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-b2-02-q1",
+          "skill": "inference",
+          "type": "mcq",
+          "prompt": "What does the guest imply about remote work?",
+          "options": [
+            "Its results depend on work design and communication",
+            "It always improves productivity",
+            "It is unsuitable for every creative task"
+          ],
+          "correct_answer": "Its results depend on work design and communication",
+          "feedback": "The guest rejects a one-size-fits-all conclusion.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-b2-02-q2",
+          "skill": "detail",
+          "type": "short_answer",
+          "prompt": "Name one practice the guest recommends.",
+          "accepted_answers": [
+            "agree when to meet",
+            "document decisions",
+            "protect time for focused work"
+          ],
+          "feedback": "The guest recommends deliberate team practices such as documenting decisions.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    },
+    {
+      "task_id": "listen-b2-03",
+      "level": "B2",
+      "task_type": "story",
+      "title": "The value of a second attempt",
+      "accent": "en-US-General-American",
+      "status": "draft",
+      "audio_asset": {
+        "asset_id": null,
+        "status": "missing",
+        "reviewed_by": null,
+        "license_status": "pending",
+        "duration_seconds": null
+      },
+      "transcript": "When the first prototype failed, the design team resisted the temptation to defend it. They interviewed users, reviewed where expectations had diverged, and separated essential requirements from attractive extras. The second version was less ambitious but solved the central problem. The experience changed the team's definition of progress: evidence, not attachment to an idea, became the basis for the next decision.",
+      "transcript_hidden_until_attempt": true,
+      "questions": [
+        {
+          "question_id": "listen-b2-03-q1",
+          "skill": "gist",
+          "type": "mcq",
+          "prompt": "What is the central lesson?",
+          "options": [
+            "Use evidence to guide revisions instead of defending an idea",
+            "Make every prototype more complicated",
+            "Avoid asking users for feedback"
+          ],
+          "correct_answer": "Use evidence to guide revisions instead of defending an idea",
+          "feedback": "The passage contrasts attachment to an idea with evidence-based revision.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        },
+        {
+          "question_id": "listen-b2-03-q2",
+          "skill": "inference",
+          "type": "mcq",
+          "prompt": "Why was the second version less ambitious?",
+          "options": [
+            "The team prioritized the core user problem",
+            "The team stopped listening to users",
+            "The first version had no features"
+          ],
+          "correct_answer": "The team prioritized the core user problem",
+          "feedback": "The team separated essential requirements from extras.",
+          "retry_hint": "Listen again. Focus on the key words connected to this question."
+        }
+      ]
+    }
+  ]
+}

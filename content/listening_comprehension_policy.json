@@ -1,0 +1,18 @@
+{
+  "schema_version":"1.0",
+  "status":"draft-reference-engine",
+  "accent":"en-US-General-American",
+  "task_types":["dialogue","monologue","story","announcement","instruction","interview","conversation"],
+  "listening_skills":["gist","detail","inference","sequence","speaker_intent","note_completion"],
+  "question_types":["mcq","true_false","short_answer","sequence"],
+  "level_progression":{
+    "Foundation":["recognize familiar words","follow one-step classroom instructions","identify names and numbers"],
+    "A1":["understand short introductions","catch simple facts","follow brief announcements"],
+    "A2":["understand everyday exchanges","identify reasons and plans","follow short narratives"],
+    "B1":["identify main ideas and supporting details","infer simple unstated meaning","follow organized explanations"],
+    "B2":["track arguments and qualifications","interpret speaker intention","distinguish claims, evidence, and implications"]
+  },
+  "release_gates":["task editorial approval","audio exists and is playable","General American model and speaking pace reviewed","audio rights cleared","transcript hidden before submission","answer key validated","question distractors reviewed","playback failure is unscorable"],
+  "privacy":{"audio_recording_by_this_engine":false,"speech_recognition_by_this_engine":false,"transcript_revealed_only_after_submission":true},
+  "authority":{"listening_score_is_assessment_evidence_not_mastery":true,"no_automatic_progression":true}
+}
