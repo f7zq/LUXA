@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-28",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-27",
+    "source_order_start": 500,
+    "source_order_end": 519
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Next 20 uncovered B2 source records in canonical alphabetical item_id order after batch 27.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged in the source.",
+    "Each entry adds four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "Ambiguous polysemy is clarified in examples; species is explicitly identified as having the same singular and plural form.",
+    "Arabic supplemental content and examples require editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-501",
+      "source_item_id": "significantly",
+      "word": "significantly",
+      "level": "B2",
+      "meaning_ar": "بشكل ملحوظ؛ بدرجة كبيرة",
+      "definition_en": "In a large, important, or easily noticed way; often used to describe a measurable change or difference.",
+      "ipa": "/sɪɡˈnɪfɪkəntli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "increase significantly",
+        "significantly different",
+        "significantly improve",
+        "significantly reduce"
+      ],
+      "examples": [
+        {
+          "en": "Electric cars are becoming significantly more common on city roads.",
+          "ar": "أصبحت السيارات الكهربائية أكثر شيوعًا بدرجة كبيرة على طرق المدن."
+        },
+        {
+          "en": "The new software significantly reduced the time needed to finish the task.",
+          "ar": "قلل البرنامج الجديد بشكل ملحوظ الوقت اللازم لإنجاز المهمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new method helped ___ improve test results.",
+        "options": [
+          "significantly",
+          "significant",
+          "significance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Significantly is an adverb that describes the degree of an action or change."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-502",
+      "source_item_id": "silence",
+      "word": "silence",
+      "level": "B2",
+      "meaning_ar": "صمت؛ سكون",
+      "definition_en": "A state in which there is no sound or nobody is speaking; the absence of noise.",
+      "ipa": "/ˈsaɪləns/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "complete silence",
+        "break the silence",
+        "in silence",
+        "silence a phone"
+      ],
+      "examples": [
+        {
+          "en": "Everyone read their books in peaceful silence inside the library.",
+          "ar": "قرأ الجميع كتبهم في صمت هادئ داخل المكتبة."
+        },
+        {
+          "en": "A sudden silence filled the room after the announcement.",
+          "ar": "ساد صمت مفاجئ في الغرفة بعد الإعلان."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please keep your phone on ___ during the meeting.",
+        "options": [
+          "silence",
+          "silent",
+          "silently"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Silence is the noun meaning an absence of sound; silent is the adjective."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-503",
+      "source_item_id": "silk",
+      "word": "silk",
+      "level": "B2",
+      "meaning_ar": "حرير؛ مصنوع من الحرير",
+      "definition_en": "A smooth, soft, often shiny natural material made from threads produced by silkworms.",
+      "ipa": "/sɪlk/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "silk scarf",
+        "silk fabric",
+        "pure silk",
+        "silk dress"
+      ],
+      "examples": [
+        {
+          "en": "She wore a soft blue silk scarf over her winter coat.",
+          "ar": "ارتدت وشاحًا ناعمًا من الحرير الأزرق فوق معطفها الشتوي."
+        },
+        {
+          "en": "This shirt is made from a mixture of cotton and silk.",
+          "ar": "هذا القميص مصنوع من مزيج من القطن والحرير."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The elegant scarf was made of natural ___.",
+        "options": [
+          "silk",
+          "steel",
+          "rubber"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Silk is a smooth natural fabric produced from silkworm threads."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-504",
+      "source_item_id": "sincere",
+      "word": "sincere",
+      "level": "B2",
+      "meaning_ar": "صادق؛ مخلص",
+      "definition_en": "Honest and genuine in what you say, feel, or do, rather than pretending.",
+      "ipa": "/sɪnˈsɪr/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "sincere apology",
+        "sincere thanks",
+        "sincere interest",
+        "sincere effort"
+      ],
+      "examples": [
+        {
+          "en": "Please accept my sincere apologies for missing your call yesterday.",
+          "ar": "من فضلك اقبل اعتذاري الصادق عن عدم الرد على مكالمتك أمس."
+        },
+        {
+          "en": "Her sincere interest in helping others made a strong impression.",
+          "ar": "ترك اهتمامها الصادق بمساعدة الآخرين انطباعًا قويًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please accept my ___ thanks for your help.",
+        "options": [
+          "sincere",
+          "sincerely",
+          "sincerity"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sincere is an adjective describing genuine feelings or words."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-505",
+      "source_item_id": "slide",
+      "word": "slide",
+      "level": "B2",
+      "meaning_ar": "ينزلق؛ شريحة عرض؛ زلاقة",
+      "definition_en": "To move smoothly across a surface; a page in a presentation; or a structure children slide down.",
+      "ipa": "/slaɪd/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "presentation slide",
+        "slide across",
+        "slide down",
+        "slide show"
+      ],
+      "examples": [
+        {
+          "en": "Keep your presentation slides simple with short, clear bullet points.",
+          "ar": "اجعل شرائح عرضك التقديمي بسيطة بنقاط قصيرة وواضحة."
+        },
+        {
+          "en": "The glass began to slide across the wet table.",
+          "ar": "بدأ الكوب ينزلق عبر الطاولة المبللة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Click here to move to the next presentation ___.",
+        "options": [
+          "slide",
+          "silk",
+          "slope"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A slide is one page of a digital presentation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-506",
+      "source_item_id": "slight",
+      "word": "slight",
+      "level": "B2",
+      "meaning_ar": "طفيف؛ بسيط",
+      "definition_en": "Very small in degree, size, or importance; often used with difference, change, or delay.",
+      "ipa": "/slaɪt/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "slight delay",
+        "slight difference",
+        "slight chance",
+        "slight improvement"
+      ],
+      "examples": [
+        {
+          "en": "There will be a slight delay of about ten minutes before boarding.",
+          "ar": "سيكون هناك تأخير طفيف لمدة عشر دقائق تقريبًا قبل الصعود إلى الطائرة."
+        },
+        {
+          "en": "I noticed a slight change in his voice.",
+          "ar": "لاحظت تغيرًا طفيفًا في صوته."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "There is a ___ chance of rain this afternoon.",
+        "options": [
+          "slight",
+          "slightly",
+          "sight"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Slight is an adjective meaning small in degree or amount."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-507",
+      "source_item_id": "slip",
+      "word": "slip",
+      "level": "B2",
+      "meaning_ar": "ينزلق؛ زلة؛ ورقة صغيرة",
+      "definition_en": "To slide accidentally and lose balance, or move quietly and quickly; also a small mistake or piece of paper in some expressions.",
+      "ipa": "/slɪp/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "slip and fall",
+        "slip on ice",
+        "make a slip",
+        "permission slip"
+      ],
+      "examples": [
+        {
+          "en": "Walk carefully on the wet tile floor so you don't slip and fall.",
+          "ar": "امشِ بحذر على أرضية البلاط المبللة حتى لا تنزلق وتسقط."
+        },
+        {
+          "en": "I made a small slip when I wrote the date.",
+          "ar": "ارتكبت خطأً بسيطًا عندما كتبت التاريخ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Be careful not to ___ on the wet steps.",
+        "options": [
+          "slip",
+          "slide",
+          "slope"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Slip describes an accidental loss of balance on a surface."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-508",
+      "source_item_id": "slope",
+      "word": "slope",
+      "level": "B2",
+      "meaning_ar": "منحدر؛ ينحدر",
+      "definition_en": "A surface, hill, or road that rises or falls at an angle; to rise or fall gradually in this way.",
+      "ipa": "/sloʊp/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "steep slope",
+        "gentle slope",
+        "slope downward",
+        "ski slope"
+      ],
+      "examples": [
+        {
+          "en": "The narrow path slopes gently down toward the quiet river bank.",
+          "ar": "ينحدر الممر الضيق برفق إلى أسفل نحو ضفة النهر الهادئة."
+        },
+        {
+          "en": "The house stands on a steep slope above the village.",
+          "ar": "يقع المنزل على منحدر شديد فوق القرية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The road has a steep ___ near the bridge.",
+        "options": [
+          "slope",
+          "slide",
+          "shade"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A slope is a surface that rises or falls at an angle."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-509",
+      "source_item_id": "solar",
+      "word": "solar",
+      "level": "B2",
+      "meaning_ar": "شمسي؛ متعلق بالشمس",
+      "definition_en": "Connected with the sun or using energy from sunlight.",
+      "ipa": "/ˈsoʊlɚ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "solar energy",
+        "solar panels",
+        "solar power",
+        "solar system"
+      ],
+      "examples": [
+        {
+          "en": "Solar panels on the roof produce clean electricity on sunny days.",
+          "ar": "تنتج الألواح الشمسية على السطح كهرباء نظيفة في الأيام المشمسة."
+        },
+        {
+          "en": "The school uses solar energy to heat its water.",
+          "ar": "تستخدم المدرسة الطاقة الشمسية لتسخين المياه."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Many homes now use ___ panels to produce electricity.",
+        "options": [
+          "solar",
+          "sunny",
+          "sunlight"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Solar is the adjective meaning connected with or powered by the sun."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-510",
+      "source_item_id": "somewhat",
+      "word": "somewhat",
+      "level": "B2",
+      "meaning_ar": "إلى حد ما؛ نوعًا ما",
+      "definition_en": "To some degree or extent; used to make a statement less strong or exact.",
+      "ipa": "/ˈsʌmwʌt/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "somewhat difficult",
+        "somewhat different",
+        "somewhat surprising",
+        "somewhat unclear"
+      ],
+      "examples": [
+        {
+          "en": "The weather forecast was somewhat unclear about when the rain would stop.",
+          "ar": "كانت نشرة الطقس غير واضحة إلى حد ما بشأن موعد توقف المطر."
+        },
+        {
+          "en": "The second version is somewhat easier to understand.",
+          "ar": "الإصدار الثاني أسهل إلى حد ما في الفهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The instructions were ___ confusing, so I asked for help.",
+        "options": [
+          "somewhat",
+          "somewhere",
+          "someone"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Somewhat means to a certain degree or extent."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-511",
+      "source_item_id": "soul",
+      "word": "soul",
+      "level": "B2",
+      "meaning_ar": "روح؛ نفس؛ جوهر",
+      "definition_en": "The spiritual or inner part of a person; also used to describe deep feeling, character, or emotional energy.",
+      "ipa": "/soʊl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "heart and soul",
+        "soul music",
+        "kind soul",
+        "save someone's soul"
+      ],
+      "examples": [
+        {
+          "en": "She put her heart and soul into writing that children's book.",
+          "ar": "بذلت كل قلبها وروحها في تأليف كتاب الأطفال ذلك."
+        },
+        {
+          "en": "He is a kind soul who always helps his neighbors.",
+          "ar": "إنه شخص طيب القلب يساعد جيرانه دائمًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She put her heart and ___ into the project.",
+        "options": [
+          "soul",
+          "soil",
+          "sound"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Heart and soul is an expression meaning with all your energy and feeling."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-512",
+      "source_item_id": "specialist",
+      "word": "specialist",
+      "level": "B2",
+      "meaning_ar": "متخصص؛ أخصائي",
+      "definition_en": "A person with advanced knowledge or training in a particular subject, job, or area of medicine.",
+      "ipa": "/ˈspeʃəlɪst/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "eye specialist",
+        "IT specialist",
+        "medical specialist",
+        "specialist advice"
+      ],
+      "examples": [
+        {
+          "en": "My family doctor referred me to an eye specialist for a closer checkup.",
+          "ar": "أحالني طبيب الأسرة إلى أخصائي عيون لإجراء فحص أدق."
+        },
+        {
+          "en": "We need a computer specialist to solve this technical problem.",
+          "ar": "نحتاج إلى متخصص في الكمبيوتر لحل هذه المشكلة التقنية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The hospital sent her to a heart ___.",
+        "options": [
+          "specialist",
+          "specialty",
+          "specialize"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A specialist is a person with expert knowledge in a particular area."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-513",
+      "source_item_id": "species",
+      "word": "species",
+      "level": "B2",
+      "meaning_ar": "نوع؛ فصيلة حيوية",
+      "definition_en": "A group of similar living organisms that can reproduce with one another; the plural form is also species.",
+      "ipa": "/ˈspiːʃiːz/ (or /ˈspiːsiːz/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "endangered species",
+        "rare species",
+        "species of bird",
+        "protect a species"
+      ],
+      "examples": [
+        {
+          "en": "National parks help protect rare species of birds and wild plants.",
+          "ar": "تساعد الحدائق الوطنية على حماية أنواع نادرة من الطيور والنباتات البرية."
+        },
+        {
+          "en": "Scientists discovered a new species of insect in the forest.",
+          "ar": "اكتشف العلماء نوعًا جديدًا من الحشرات في الغابة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The panda is an endangered ___ of animal.",
+        "options": [
+          "species",
+          "specialist",
+          "spiritual"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Species is the word for a distinct biological group; its singular and plural forms are the same."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-514",
+      "source_item_id": "spiritual",
+      "word": "spiritual",
+      "level": "B2",
+      "meaning_ar": "روحي؛ معنوي",
+      "definition_en": "Connected with a person's spirit, inner life, or religion rather than the physical body or material things.",
+      "ipa": "/ˈspɪrɪtʃuəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "spiritual growth",
+        "spiritual beliefs",
+        "spiritual life",
+        "spiritual peace"
+      ],
+      "examples": [
+        {
+          "en": "Quiet morning walks in nature give many people a sense of spiritual peace.",
+          "ar": "تمنح نزهات المشي الصباحية الهادئة في الطبيعة كثيرًا من الناس إحساسًا بالسلام الروحي."
+        },
+        {
+          "en": "The book explores spiritual questions about life and purpose.",
+          "ar": "يستكشف الكتاب أسئلة روحية عن الحياة والغاية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "For some people, meditation is a ___ practice.",
+        "options": [
+          "spiritual",
+          "species",
+          "specialist"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Spiritual describes matters of the spirit or inner life."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-515",
+      "source_item_id": "split",
+      "word": "split",
+      "level": "B2",
+      "meaning_ar": "يقسم؛ يتقاسم؛ انقسام",
+      "definition_en": "To divide something into parts or share a cost or responsibility; also a division or crack.",
+      "ipa": "/splɪt/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "split the bill",
+        "split into groups",
+        "split in half",
+        "a split decision"
+      ],
+      "examples": [
+        {
+          "en": "Let's split the cost of the pizza evenly among the four of us.",
+          "ar": "لنتقاسم تكلفة البيتزا بالتساوي بيننا نحن الأربعة."
+        },
+        {
+          "en": "The class split into three small groups for the activity.",
+          "ar": "انقسم الفصل إلى ثلاث مجموعات صغيرة للنشاط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We agreed to ___ the taxi fare equally.",
+        "options": [
+          "split",
+          "spill",
+          "spend"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Split means divide something or share it between people."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-516",
+      "source_item_id": "sponsor",
+      "word": "sponsor",
+      "level": "B2",
+      "meaning_ar": "يرعى؛ راعٍ؛ جهة داعمة",
+      "definition_en": "To provide money or support for an event, activity, or person, often in return for publicity; a person or organization that does this.",
+      "ipa": "/ˈspɑːnsɚ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "event sponsor",
+        "sponsor a team",
+        "main sponsor",
+        "find a sponsor"
+      ],
+      "examples": [
+        {
+          "en": "Several local businesses helped sponsor the city's annual book fair.",
+          "ar": "ساعدت عدة شركات محلية في رعاية معرض الكتاب السنوي للمدينة."
+        },
+        {
+          "en": "The company became the main sponsor of the music festival.",
+          "ar": "أصبحت الشركة الراعي الرئيسي لمهرجان الموسيقى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A local company agreed to ___ the school event.",
+        "options": [
+          "sponsor",
+          "specialize",
+          "satisfy"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sponsor means provide financial or other support for an event or person."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-517",
+      "source_item_id": "stable",
+      "word": "stable",
+      "level": "B2",
+      "meaning_ar": "مستقر؛ ثابت",
+      "definition_en": "Firmly fixed, balanced, or steady; not likely to change, fall, or become worse suddenly.",
+      "ipa": "/ˈsteɪbəl/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "stable condition",
+        "stable economy",
+        "stable relationship",
+        "keep something stable"
+      ],
+      "examples": [
+        {
+          "en": "Good sleep and regular meals help keep your daily energy stable.",
+          "ar": "يساعد النوم الجيد والوجبات المنتظمة على إبقاء طاقتك اليومية مستقرة."
+        },
+        {
+          "en": "The patient is now in a stable condition.",
+          "ar": "أصبحت حالة المريض مستقرة الآن."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The table is not ___ because one leg is shorter.",
+        "options": [
+          "stable",
+          "steady",
+          "status"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Stable means firmly balanced or not likely to change suddenly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-518",
+      "source_item_id": "stare",
+      "word": "stare",
+      "level": "B2",
+      "meaning_ar": "يحدق؛ يحدق النظر",
+      "definition_en": "To look at someone or something for a long time with wide-open eyes, often rudely or because of surprise.",
+      "ipa": "/ster/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "stare at someone",
+        "stare in surprise",
+        "a blank stare",
+        "stop staring"
+      ],
+      "examples": [
+        {
+          "en": "It isn't polite to stare at people when you are riding the subway.",
+          "ar": "ليس من المهذب التحديق في الناس عندما تركب مترو الأنفاق."
+        },
+        {
+          "en": "The child stared at the colorful lights in wonder.",
+          "ar": "حدق الطفل في الأضواء الملونة بدهشة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It's rude to ___ at people for a long time.",
+        "options": [
+          "stare",
+          "glance",
+          "notice"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Stare means look at something for a long time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-519",
+      "source_item_id": "status",
+      "word": "status",
+      "level": "B2",
+      "meaning_ar": "حالة؛ وضع؛ مكانة",
+      "definition_en": "The current condition or stage of something, or a person's social or official position.",
+      "ipa": "/ˈsteɪtəs/ (or /ˈstætəs/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "current status",
+        "social status",
+        "application status",
+        "check the status"
+      ],
+      "examples": [
+        {
+          "en": "You can check the status of your online package using the tracking number.",
+          "ar": "يمكنك التحقق من حالة طردك عبر الإنترنت باستخدام رقم التتبع."
+        },
+        {
+          "en": "The manager gave us an update on the project's status.",
+          "ar": "قدم لنا المدير تحديثًا عن حالة المشروع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You can check your order ___ on the website.",
+        "options": [
+          "status",
+          "stage",
+          "standard"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Status refers to the current condition or position of something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-520",
+      "source_item_id": "steady",
+      "word": "steady",
+      "level": "B2",
+      "meaning_ar": "ثابت؛ منتظم؛ مطّرد",
+      "definition_en": "Happening at a regular pace without sudden changes, or firmly balanced and not shaking.",
+      "ipa": "/ˈstedi/",
+      "part_of_speech": "Adjective, Verb",
+      "collocations": [
+        "steady progress",
+        "steady pace",
+        "steady growth",
+        "keep a steady hand"
+      ],
+      "examples": [
+        {
+          "en": "Ten minutes of daily practice leads to steady improvement over the year.",
+          "ar": "تؤدي عشر دقائق من الممارسة اليومية إلى تحسن مطرد على مدار العام."
+        },
+        {
+          "en": "Keep a steady pace so you do not get tired too quickly.",
+          "ar": "حافظ على وتيرة ثابتة حتى لا تشعر بالتعب بسرعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The business has shown ___ growth over the past year.",
+        "options": [
+          "steady",
+          "stable",
+          "staring"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Steady describes regular, continuous progress or movement."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
