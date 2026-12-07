@@ -17,6 +17,30 @@
 | 31 | [Learning Analytics & Insights](31_learning_analytics_and_insights.md) | Evidence-based aggregates with confidence and privacy controls |
 | 32 | [Learning Search & Discovery](32_learning_search_and_discovery.md) | Multilingual, level-aware search with strict access filtering |
 
+
+## Continued sequence — Algorithms 33–50
+
+| # | Specification | Responsibility |
+|---|---|---|
+| 33 | [Personalization Engine](33_personalization_engine.md) | Select activity mix, session length, challenge and review timing |
+| 34 | [Learning Motivation](34_learning_motivation.md) | Support sustainable, non-coercive learner motivation |
+| 35 | [Conversation Practice](35_conversation_practice_engine.md) | Scenario-based comprehension and spoken response practice |
+| 36 | [Pronunciation Evaluation](36_pronunciation_evaluation.md) | Confidence-aware phoneme, intelligibility and rhythm feedback |
+| 37 | [Listening Adaptation](37_listening_adaptation.md) | Adapt audio complexity, replay and listening constructs |
+| 38 | [Writing Evaluation](38_writing_evaluation.md) | CEFR-aligned writing rubric and evidence-based feedback |
+| 39 | [Reading Comprehension](39_reading_comprehension.md) | Measure literal, inferential and structural comprehension |
+| 40 | [Grammar Adaptation](40_grammar_adaptation.md) | Sequence contextual grammar practice from evidence |
+| 41 | [Vocabulary Acquisition](41_vocabulary_acquisition.md) | Sense-level recognition, recall, transfer and retention |
+| 42 | [Learning Session Planner](42_learning_session_planner.md) | Assemble prerequisite-safe daily learning sessions |
+| 43 | [Social Learning Challenges](43_social_learning_challenges.md) | Optional fair peer challenges tied to learning objectives |
+| 44 | [Skill Balance Engine](44_skill_balance_engine.md) | Ensure proficiency claims use evidence across skills |
+| 45 | [Learning Continuity Support](45_dropout_risk_and_support.md) | Detect learning friction and offer respectful support |
+| 46 | [Content Difficulty Calibration](46_content_difficulty_calibration.md) | Calibrate item difficulty separately from expert CEFR labels |
+| 47 | [Recommendation Feedback Loop](47_recommendation_feedback_loop.md) | Improve recommendations with explicit, balanced feedback |
+| 48 | [Mastery Evidence & CEFR Progression](48_mastery_evidence_and_cefr_progression.md) | Require sufficient validated evidence for mastery and progression |
+| 49 | [Adaptive Pacing & Composite Planner](49_adaptive_pacing_and_composite_planner.md) | Preserve atomic tasks while fitting workload and day gates |
+| 50 | [Mouth Coach Viseme Synchronization](50_mouth_coach_viseme_synchronization.md) | Align reviewed phoneme/viseme timeline with audio playback |
+
 ## Shared design rules
 - Eligibility, authorization, privacy and safety gates run before ranking or optimization.
 - Client events are not authoritative proof of mastery, delivery, fairness or completion.
@@ -29,4 +53,4 @@
 Each specification contains purpose, inputs, processing, output contract, failure/privacy handling, metrics and acceptance tests. These are design contracts only. No executable algorithm, API, React code, SQL, migration, Supabase setting or live data was changed. Runtime implementation and tests must wait for the separately supplied new-site/backend contract.
 
 ## Sequence note
-The wider roadmap references earlier algorithms 01–23 and later groups 33–50. The 24–32 gap is now documented here. Before authoring 33–47, recover and reconcile their original names and dependency order so the numbering is not invented or duplicated.
+The wider roadmap references earlier algorithms 01–23 and later groups 33–50. The 24–50 sequence is now documented here. The names for 33–47 were recovered from the original roadmap and preserved in order.
