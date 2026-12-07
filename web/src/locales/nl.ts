@@ -3224,5 +3224,27 @@ export const nl = {
     "started": "Gestart",
     "host": "Gastheer",
     "speakersLabel": "Op het podium"
+  },
+  "onboarding": {
+    "interests": [
+      "Lezing",
+      "Luisteren",
+      "Spreken",
+      "Vocabulaire",
+      "Spellen",
+      "Gemeenschap"
+    ],
+    "levels": [
+      "Beginner",
+      "Tussenliggend",
+      "Geavanceerd"
+    ],
+    "langTitle": "Interfacetaal",
+    "start": "Laten we beginnen",
+    "skip": "Overslaan",
+    "sub": "Drie snelle keuzes, die u op elk gewenst moment kunt wijzigen in de instellingen.",
+    "title": "Laten we uw ervaring opzetten",
+    "interestsTitle": "Wat interesseert u het meest?",
+    "levelTitle": "Jouw Engelse niveau"
   }
 };

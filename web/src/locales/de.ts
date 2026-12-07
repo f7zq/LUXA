@@ -3224,5 +3224,27 @@ export const de = {
     "started": "Begonnen",
     "topicLabel": "Thema",
     "speakersLabel": "Auf der Bühne"
+  },
+  "onboarding": {
+    "interests": [
+      "Lektüre",
+      "Hören",
+      "Apropos",
+      "Vokabular",
+      "Spiele",
+      "Gemeinschaft"
+    ],
+    "levels": [
+      "Anfänger",
+      "Dazwischenliegend",
+      "Fortschrittlich"
+    ],
+    "langTitle": "Schnittstellensprache",
+    "start": "Fangen wir an",
+    "skip": "Überspringen",
+    "levelTitle": "Ihr Englischniveau",
+    "interestsTitle": "Was interessiert Sie am meisten?",
+    "title": "Lassen Sie uns Ihr Erlebnis zusammenstellen",
+    "sub": "Drei schnelle Auswahlmöglichkeiten, die Sie jederzeit in den Einstellungen ändern können."
   }
 };

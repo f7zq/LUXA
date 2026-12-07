@@ -3224,5 +3224,27 @@ export const ko = {
     "host": "주인",
     "started": "시작됨",
     "speakersLabel": "무대에서"
+  },
+  "onboarding": {
+    "interests": [
+      "독서",
+      "청취",
+      "말하기",
+      "어휘",
+      "계략",
+      "지역 사회"
+    ],
+    "levels": [
+      "초보자",
+      "중급",
+      "고급의"
+    ],
+    "langTitle": "인터페이스 언어",
+    "start": "시작하자",
+    "skip": "건너뛰다",
+    "title": "귀하의 경험을 설정해 봅시다",
+    "interestsTitle": "당신이 가장 관심을 갖는 것은 무엇입니까?",
+    "levelTitle": "당신의 영어 수준",
+    "sub": "세 가지 빠른 선택이 가능하며 설정에서 언제든지 변경할 수 있습니다."
   }
 };

@@ -3224,5 +3224,27 @@ export const fr = {
     "started": "Commencé",
     "host": "Hôte",
     "speakersLabel": "Sur scène"
+  },
+  "onboarding": {
+    "interests": [
+      "En lisant",
+      "Écoute",
+      "Parlant",
+      "Vocabulaire",
+      "Jeux",
+      "Communauté"
+    ],
+    "levels": [
+      "Débutant",
+      "Intermédiaire",
+      "Avancé"
+    ],
+    "langTitle": "Langue de l'interface",
+    "skip": "Sauter",
+    "start": "Commençons",
+    "levelTitle": "Votre niveau d'anglais",
+    "interestsTitle": "Qu'est-ce qui vous intéresse le plus ?",
+    "sub": "Trois choix rapides, et vous pouvez les modifier à tout moment dans les paramètres.",
+    "title": "Laissez-nous organiser votre expérience"
   }
 };

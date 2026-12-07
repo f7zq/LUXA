@@ -3224,5 +3224,27 @@ export const it = {
     "host": "Ospite",
     "topicLabel": "Argomento",
     "speakersLabel": "Sul palco"
+  },
+  "onboarding": {
+    "levels": [
+      "Principiante",
+      "Intermedio",
+      "Avanzato"
+    ],
+    "interests": [
+      "Lettura",
+      "Ascolto",
+      "A proposito di",
+      "Vocabolario",
+      "Giochi",
+      "Comunità"
+    ],
+    "langTitle": "Linguaggio dell'interfaccia",
+    "start": "Cominciamo",
+    "skip": "Saltare",
+    "sub": "Tre scelte rapide e puoi modificarle in qualsiasi momento nelle impostazioni.",
+    "interestsTitle": "Cosa ti interessa di più?",
+    "levelTitle": "Il tuo livello di inglese",
+    "title": "Organizziamo la tua esperienza"
   }
 };

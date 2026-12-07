@@ -2943,3 +2943,17 @@ export const errorPage = {
   home: 'العودة للرئيسية',
   mascotAlt: 'شخصية LUXA',
 };
+
+/* The three choices the member makes once, right after the account steps: interface language, what they
+   want to see first, and the level they start from. Local only, like everything else on this build. */
+export const onboarding = {
+  title: 'خلّينا نظبّط تجربتك',
+  sub: 'ثلاث اختيارات سريعة، وتقدر تغيّرها في أي وقت من الإعدادات.',
+  langTitle: 'لغة الواجهة',
+  interestsTitle: 'إيه اللي يهمك أكتر؟',
+  levelTitle: 'مستواك في الإنجليزي',
+  levels: ['مبتدئ', 'متوسط', 'متقدم'],
+  interests: ['القراءة', 'الاستماع', 'المحادثة', 'المفردات', 'الألعاب', 'المجتمع'],
+  start: 'يلا نبدأ',
+  skip: 'تخطّي',
+};

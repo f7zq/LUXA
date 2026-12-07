@@ -3224,5 +3224,27 @@ export const pl = {
     "host": "Gospodarz",
     "started": "Rozpoczęło się",
     "speakersLabel": "Na scenie"
+  },
+  "onboarding": {
+    "interests": [
+      "Czytanie",
+      "Słuchający",
+      "Mówienie",
+      "Słownictwo",
+      "Zawody sportowe",
+      "Wspólnota"
+    ],
+    "levels": [
+      "Początkujący",
+      "Mediator",
+      "Zaawansowany"
+    ],
+    "langTitle": "Język interfejsu",
+    "start": "Zacznijmy",
+    "skip": "Pominąć",
+    "interestsTitle": "Co Cię najbardziej interesuje?",
+    "levelTitle": "Twój poziom angielskiego",
+    "title": "Pozwól nam skonfigurować Twoje doświadczenie",
+    "sub": "Trzy szybkie opcje, które w każdej chwili możesz zmienić w ustawieniach."
   }
 };

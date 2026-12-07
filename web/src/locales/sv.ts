@@ -3224,5 +3224,27 @@ export const sv = {
     "topicLabel": "Ämne",
     "started": "Startade",
     "speakersLabel": "På scenen"
+  },
+  "onboarding": {
+    "levels": [
+      "Nybörjare",
+      "Mellanliggande",
+      "Avancerad"
+    ],
+    "langTitle": "Gränssnittsspråk",
+    "interests": [
+      "Läsning",
+      "Lyssnande",
+      "Tal",
+      "Ordförråd",
+      "Spel",
+      "Gemenskap"
+    ],
+    "skip": "Hoppa",
+    "start": "Låt oss börja",
+    "title": "Låt oss skapa din upplevelse",
+    "sub": "Tre snabba val, och du kan ändra dem när som helst i inställningarna.",
+    "interestsTitle": "Vad intresserar dig mest?",
+    "levelTitle": "Din engelska nivå"
   }
 };

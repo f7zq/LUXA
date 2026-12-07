@@ -3224,5 +3224,27 @@ export const zh = {
     "host": "主持人",
     "topicLabel": "话题",
     "speakersLabel": "舞台上"
+  },
+  "onboarding": {
+    "interests": [
+      "阅读",
+      "听力",
+      "请讲",
+      "词汇",
+      "游戏",
+      "社区"
+    ],
+    "langTitle": "界面语言",
+    "levels": [
+      "初学者",
+      "中间的",
+      "先进的"
+    ],
+    "start": "让我们开始吧",
+    "skip": "跳过",
+    "title": "让我们为您安排体验",
+    "sub": "三个快速选择，您可以随时在设置中更改它们。",
+    "interestsTitle": "你最感兴趣的是什么？",
+    "levelTitle": "你的英语水平"
   }
 };

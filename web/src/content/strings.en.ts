@@ -2879,6 +2879,17 @@ export const en: Dict = {
     linksTitle: 'Or start from here',
     mascotAlt: 'The LUXA mascot',
   },
+  onboarding: {
+    title: 'Let us set up your experience',
+    sub: 'Three quick choices, and you can change them any time in settings.',
+    langTitle: 'Interface language',
+    interestsTitle: 'What interests you most?',
+    levelTitle: 'Your English level',
+    levels: ['Beginner', 'Intermediate', 'Advanced'],
+    interests: ['Reading', 'Listening', 'Speaking', 'Vocabulary', 'Games', 'Community'],
+    start: "Let's start",
+    skip: 'Skip',
+  },
   errorPage: {
     mark: '!',
     title: 'Something went wrong',

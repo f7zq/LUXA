@@ -3224,5 +3224,27 @@ export const es = {
     "topicLabel": "Tema",
     "started": "Comenzó",
     "speakersLabel": "En el escenario"
+  },
+  "onboarding": {
+    "interests": [
+      "Lectura",
+      "Escuchando",
+      "Discurso",
+      "Vocabulario",
+      "Juegos",
+      "Comunidad"
+    ],
+    "levels": [
+      "Principiante",
+      "Intermedio",
+      "Avanzado"
+    ],
+    "langTitle": "Idioma de la interfaz",
+    "skip": "Saltar",
+    "start": "empecemos",
+    "levelTitle": "Tu nivel de ingles",
+    "interestsTitle": "¿Qué te interesa más?",
+    "title": "Configuramos tu experiencia",
+    "sub": "Tres opciones rápidas y puedes cambiarlas en cualquier momento en la configuración."
   }
 };

@@ -67,7 +67,7 @@ export function Welcome() {
             type="button"
             onClick={() => {
               finishProfile({ leaderboard: !hide });
-              go('/');
+              go('/onboarding');
             }}
             className="mt-4 h-12 w-full rounded-[10px] bg-goldgrad px-4 text-[13px] font-bold text-goldInk shadow-goldBtn"
           >

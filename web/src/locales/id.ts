@@ -3224,5 +3224,27 @@ export const id = {
     "started": "Dimulai",
     "topicLabel": "Topik",
     "speakersLabel": "Di atas panggung"
+  },
+  "onboarding": {
+    "levels": [
+      "Pemula",
+      "Intermediat",
+      "Canggih"
+    ],
+    "interests": [
+      "Membaca",
+      "Mendengarkan",
+      "Berbicara",
+      "Kosakata",
+      "Pertandingan",
+      "Masyarakat"
+    ],
+    "langTitle": "Bahasa antarmuka",
+    "start": "Mari kita mulai",
+    "skip": "Melewati",
+    "levelTitle": "Tingkat bahasa Inggris Anda",
+    "interestsTitle": "Apa yang paling menarik minat Anda?",
+    "sub": "Tiga pilihan cepat, dan Anda dapat mengubahnya kapan saja di pengaturan.",
+    "title": "Biarkan kami mengatur pengalaman Anda"
   }
 };

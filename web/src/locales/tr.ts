@@ -3224,5 +3224,27 @@ export const tr = {
     "host": "Ev sahibi",
     "started": "Başlatıldı",
     "speakersLabel": "Sahnede"
+  },
+  "onboarding": {
+    "levels": [
+      "Acemi",
+      "Orta seviye",
+      "Gelişmiş"
+    ],
+    "interests": [
+      "Okuma",
+      "Dinleme",
+      "Konuşuyorum",
+      "Kelime bilgisi",
+      "Oyunlar",
+      "Toplum"
+    ],
+    "langTitle": "Arayüz dili",
+    "skip": "Atlamak",
+    "start": "Haydi başlayalım",
+    "levelTitle": "İngilizce seviyeniz",
+    "interestsTitle": "Seni en çok ne ilgilendiriyor?",
+    "title": "Deneyiminizi ayarlayalım",
+    "sub": "Üç hızlı seçenek; bunları istediğiniz zaman ayarlardan değiştirebilirsiniz."
   }
 };

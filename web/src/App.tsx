@@ -33,6 +33,7 @@ import { Subscription } from './screens/Subscription';
 import { SubscriptionDone } from './screens/SubscriptionDone';
 import { Orders } from './screens/Orders';
 import { Welcome } from './screens/Welcome';
+import { Onboarding } from './screens/Onboarding';
 import { Search } from './screens/Search';
 import { CommunityHub } from './screens/CommunityHub';
 import { LessonWord } from './screens/LessonWord';
@@ -96,6 +97,7 @@ const BUILT: Record<string, ComponentType> = {
   '/rooms': Rooms,
   '/orders': Orders,
   '/welcome': Welcome,
+  '/onboarding': Onboarding,
   '/search': Search,
   '/community/hub': CommunityHub,
   '/profile': Profile,

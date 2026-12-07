@@ -3224,5 +3224,27 @@ export const pt = {
     "host": "Hospedar",
     "topicLabel": "Tópico",
     "speakersLabel": "No palco"
+  },
+  "onboarding": {
+    "levels": [
+      "Novato",
+      "Intermediário",
+      "Avançado"
+    ],
+    "interests": [
+      "Leitura",
+      "Audição",
+      "Falando",
+      "Vocabulário",
+      "Jogos",
+      "Comunidade"
+    ],
+    "langTitle": "Idioma da interface",
+    "skip": "Pular",
+    "start": "Vamos começar",
+    "interestsTitle": "O que mais lhe interessa?",
+    "levelTitle": "Seu nível de inglês",
+    "title": "Deixe-nos configurar sua experiência",
+    "sub": "Três opções rápidas e você pode alterá-las a qualquer momento nas configurações."
   }
 };
