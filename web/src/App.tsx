@@ -24,7 +24,7 @@ const screen = (load: () => Promise<Record<string, unknown>>, name: string) =>
       } catch {
         /* private mode blocks storage; the reload guard simply does not apply there */
       }
-      return { default: module[name] as ComponentType<any> };
+      return { default: module[name] as ComponentType<Record<string, unknown>> };
     } catch (error) {
       /* A tab left open across a deploy asks for a file the new build no longer has. Reload once so the page
          picks up the current build instead of landing on the error screen. If the reload does not fix it the

@@ -335,7 +335,6 @@ export function CommentThread({
   pinnedLabel?: string;
   className?: string;
 }) {
-  if (rows.length === 0) return null;
   const [open, setOpen] = useState<Record<string, boolean>>({});
   /* The «···» menu on a comment: the same actions a post carries, and edit and delete only on the reader's own. */
   const { t } = useI18n();
@@ -365,6 +364,10 @@ export function CommentThread({
     const timer = window.setTimeout(() => setToast(''), 2200);
     return () => window.clearTimeout(timer);
   }, [toast]);
+  /* Nothing to draw: said here, after every hook, so the hook order never depends on whether a post has comments.
+     Above the hooks this line made React call a different number of hooks the moment the last comment went. */
+  if (rows.length === 0) return null;
+
   const say = (line: string) => setToast(line);
 
   const menuFor = (row: ThreadRow, isSelf: boolean): MenuItem[] => {

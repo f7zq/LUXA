@@ -393,7 +393,6 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
     settle(4);
     setAtBottom(true);
     setFresh(0);
-    /* eslint-disable-next-line react-hooks/exhaustive-deps */
   }, [find]);
 
   /* A new message follows itself when the reader is at the end; otherwise it waits behind the mark. */

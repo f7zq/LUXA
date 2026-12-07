@@ -53,8 +53,9 @@ export function Signup() {
     () => Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(lang, { month: 'long' }).format(new Date(2020, i, 1))),
     [lang],
   );
-  const now = new Date();
-  const years = useMemo(() => Array.from({ length: now.getFullYear() - 1899 }, (_, i) => now.getFullYear() - i), []);
+  /* One clock reading for the whole form: the year list is built from it once instead of every render. */
+  const now = useMemo(() => new Date(), []);
+  const years = useMemo(() => Array.from({ length: now.getFullYear() - 1899 }, (_, i) => now.getFullYear() - i), [now]);
   const dayCount = daysInMonth(Number(year), Number(month));
   const iso = isoFromParts(day, month, year);
   const minor = validBirthDate(iso) && ageYears(iso) < 18;

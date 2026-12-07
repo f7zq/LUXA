@@ -38,6 +38,9 @@ export function NextSteps({ rows }: { rows: NextLink[] }) {
     set(rows);
     /* eslint-disable-next-line react-hooks/exhaustive-deps */
   }, [key]);
+  /* Cleared once, when the screen that published the rows goes away. The setter comes from the shell and is the
+     same function for the life of the app, so re-running this on its identity would only clear rows mid-screen. */
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => () => set([]), []);
   return null;
 }
