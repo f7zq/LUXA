@@ -44,3 +44,6 @@ See [v0.8 verification report](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md). Th
 
 - Added vocabulary enrichment batch 02: 20 additional exact sense IDs, with 40 total vocabulary entries across batches 01–02. Both batches are separate draft patches; neither is merged into the canonical content file.
 - Added per-batch structural verification reports and index links.
+
+
+- Added vocabulary enrichment batch 31: 20 next uncovered sense IDs after `cool` (batches 01–31 now contain 620 draft enrichment records). The patch includes two bilingual collocations, a second bilingual example, and one four-option retrieval question per entry. It remains separate from canonical `learn_content.json` pending editorial review.
