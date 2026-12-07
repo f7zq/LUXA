@@ -120,3 +120,10 @@
 - لا بيانات تعلم أو تقدم مستخدمين تم استبدالها.
 - لم يتم نشر المنهج أو تفعيل خطة الأيام الـ90.
 - ملفات التوزيع والخرائط هي مقترحات منفصلة حتى اعتماد مسار الاستيراد.
+
+### 4.1 Content Validation & Integrity Engine
+- [مواصفة محرك التحقق من المحتوى وسلامة البيانات](LUXA-CONTENT-VALIDATION-INTEGRITY-ENGINE-SPEC.md)
+- [تقرير التدقيق البنيوي للبيانات — 7 ديسمبر 2026](LUXA-CONTENT-VALIDATION-INTEGRITY-REPORT.md)
+- [سياسة التحقق والبوابات المقترحة](../../content/content_validation_policy.json)
+- [حالات الاختبار المرجعية](../../content/content_validation_test_vectors.json)
+- [نتائج التدقيق المقروءة آليًا](../../content/content_validation_audit_2026-12-07.json)
