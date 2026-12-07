@@ -27,7 +27,7 @@ const GROUP_ROWS = [2];
 
 type Row = { id: string; name: string; initials: string; preview: string; time: string; unread: number; online: boolean; active: boolean; group: boolean };
 
-function Conversations() {
+function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
   const { t } = useI18n();
   const m = t.messages;
   const { s, addConvo } = useStore();
@@ -36,6 +36,11 @@ function Conversations() {
   const [tab, setTab] = useState<'all' | 'unread' | 'groups'>('all');
   const [compose, setCompose] = useState(false);
   const [name, setName] = useState('');
+
+  /* the empty pane on the right asks the list to open a new conversation */
+  useEffect(() => {
+    if (composeSignal > 0) setCompose(true);
+  }, [composeSignal]);
 
   useEffect(() => {
     if (!toast) return;
@@ -198,16 +203,25 @@ function Conversations() {
 export function Messages() {
   const { t } = useI18n();
   const m = t.messages;
+  const [composeSignal, setComposeSignal] = useState(0);
   return (
     <Shell path="/messages" wide panes>
       <div className="flex flex-col gap-3 lg:grid lg:h-full lg:min-h-0 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-stretch lg:gap-4">
-        <Conversations />
+        <Conversations composeSignal={composeSignal} />
         <section className="card hidden flex-col items-center justify-center gap-2 p-6 text-center lg:flex lg:h-full lg:min-h-0">
           <span className="grid h-12 w-12 place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright">
             <Icon name="message" size={20} />
           </span>
           <b className="text-base2">{m.pick}</b>
           <p className="m-0 max-w-[34ch] text-meta leading-[1.9] text-ink3">{m.pickSub}</p>
+          <button
+            type="button"
+            onClick={() => setComposeSignal((n) => n + 1)}
+            className="mt-1 inline-flex h-10 items-center gap-2 rounded-[10px] bg-goldgrad px-4 text-sm2 font-bold text-goldInk shadow-goldBtn"
+          >
+            <Icon name="plus" size={15} />
+            {m.startChat}
+          </button>
         </section>
       </div>
     </Shell>
