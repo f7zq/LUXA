@@ -365,9 +365,11 @@ function useMoreSlot(path: string) {
     /* the list belongs to the phone; on desktop the side column carries it, and an empty grid item would
        push the next block onto a new row */
     host.className = 'lg:hidden';
-    /* an extra door at the foot of the screen: it goes after the screen's own content, so a reader never
-       scrolls past it to reach what they came for */
-    main.append(host);
+    /* the phone shows the card straight under the screen title, where the reader sees it without scrolling to
+       the end; a screen with no header of its own gets it at the top */
+    const head = Array.from(main.children).find((el) => el.tagName === 'HEADER');
+    if (head) head.after(host);
+    else main.prepend(host);
     setSlot(host);
     return () => {
       host.remove();
