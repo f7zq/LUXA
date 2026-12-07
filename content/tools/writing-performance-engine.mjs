@@ -1,5 +1,5 @@
 const LEVELS=["Foundation","A1","A2","B1","B2"];
-const TYPES=new Set(["guided_sentences","short_message","description","paragraph","email","narrative","opinion","summary","review","report","argument","proposal"]);
+const TYPES=new Set(["guided_sentences","short_message","description","paragraph","email","formal_email","narrative","opinion","summary","review","report","argument","proposal"]);
 const CRITERIA=["task_achievement","organization","vocabulary","grammar","mechanics"];
 const WEIGHTS={task_achievement:25,organization:20,vocabulary:20,grammar:20,mechanics:15};
 function required(value,name){if(typeof value!=="string"||!value.trim())throw new TypeError(name+" must be a non-empty string");return value.trim();}
