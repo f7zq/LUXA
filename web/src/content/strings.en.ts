@@ -617,7 +617,7 @@ export const en: Dict = {
 
   kidsLock: {
     title: 'This account is not active yet',
-    lead: 'The birth date on this account says under 18, so the account stays inactive until the kids plan is subscribed and confirmed. The rest of the site stays closed until then.',
+    lead: 'The recorded birth date shows the account holder is under 18, so the account stays inactive until the kids plan is subscribed and confirmed. The rest of the site stays closed until then.',
     planName: 'Kids plan',
     per: 'per month',
     rows: [
