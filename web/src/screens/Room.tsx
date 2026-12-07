@@ -43,7 +43,7 @@ export function Room() {
 
   return (
     <Shell path="/rooms" panes>
-      <div className="flex min-h-0 flex-col gap-2.5 lg:h-full">
+      <div className="flex min-h-0 flex-col gap-2.5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <Link to="/rooms" className="text-[10px] text-ink3 underline-offset-4 hover:underline">
@@ -62,14 +62,14 @@ export function Room() {
         </div>
 
         <div className="grid min-h-0 flex-1 gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
-          <div className="flex min-h-0 flex-col gap-2.5 lg:h-full">
-            <section className="card p-3 lg:flex lg:min-h-0 lg:flex-[1.15] lg:flex-col">
+          <div className="flex min-h-0 flex-col gap-2.5">
+            <section className="card p-3">
               <h2 className="m-0 text-[11px] font-bold text-ink">{r.speakersTitle}</h2>
-              <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-3 lg:content-center lg:gap-2.5">
+              <ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0 lg:grid lg:grid-cols-3 lg:gap-2.5">
                 {room.speakers.map((key) => (
                   <li
                     key={key}
-                    className="flex items-center gap-2 rounded-[10px] border border-gold/35 bg-gold/[0.06] px-2.5 py-1.5 lg:flex-col lg:justify-center lg:gap-2 lg:px-3 lg:py-6"
+                    className="flex items-center gap-2 rounded-[10px] border border-gold/35 bg-gold/[0.06] px-2.5 py-1.5 lg:flex-col lg:justify-center lg:gap-2 lg:px-5 lg:py-4"
                   >
                     <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/40 text-[10px] font-bold text-goldBright lg:h-14 lg:w-14 lg:text-[15px]">
                       {initials(key)}
@@ -80,9 +80,9 @@ export function Room() {
               </ul>
             </section>
 
-            <section className="card p-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+            <section className="card p-3">
               <h2 className="m-0 text-[11px] font-bold text-ink">{r.listenersTitle}</h2>
-              <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0 lg:content-center">
+              <ul className="m-0 mt-2 flex list-none flex-wrap gap-1.5 p-0 lg:mx-auto lg:max-w-[330px]">
                 {room.listeners.map((key) => (
                   <li
                     key={key}
@@ -97,7 +97,7 @@ export function Room() {
               </ul>
             </section>
 
-            <div className="flex items-center gap-1.5 lg:mt-auto">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setMic((v) => !v)}
@@ -129,7 +129,7 @@ export function Room() {
             </div>
           </div>
 
-          <section className="card flex min-h-0 flex-col overflow-hidden p-0">
+          <section className="card flex min-h-0 flex-col overflow-hidden p-0 lg:h-[540px]">
             <h2 className="m-0 border-b border-line px-3 py-2 text-[11px] font-bold text-ink">{r.chatTitle}</h2>
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2.5">
               {/* the stack is pushed to the bottom so the chat reads as open on the newest line */}
