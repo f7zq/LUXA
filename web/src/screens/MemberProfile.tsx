@@ -1,13 +1,14 @@
-import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
-import { useI18n } from '../i18n';
 import { Shell } from '../ui/Shell';
-import { PlusBadge } from '../ui/PlusBadge';
+import { useI18n } from '../i18n';
 import { memberByHandle } from '../content/members';
-import { NextSteps } from '../ui/ScreenLinks';
+import { PLUS_MEMBER_NAMES } from '../admin/api';
+import { Profile } from './Profile';
 
-/* The page a mention opens. The member list in this build is the sample content the app already shows, so the
-   page says plainly what it can and cannot know, and shows that member's sample posts when there are any. */
+/* The page a mention opens. It is the reader's own profile with the personal controls taken out: the same cover,
+   header block, counts, tabs and post cards, so a visitor reads one page shape whoever they are looking at. The
+   member list in this build is the sample content the app already shows, so the counts are that member's own
+   sample posts and nothing is claimed beyond them. */
 export function MemberProfile() {
   const { handle = '' } = useParams();
   const { t } = useI18n();
@@ -15,69 +16,29 @@ export function MemberProfile() {
   const member = memberByHandle(handle);
   const info = member ? t.members[member.key] : null;
 
-  const posts = useMemo(() => {
-    if (!member) return [];
-    const all = t.home.posts as unknown as { handle?: string; body?: string; meta?: string }[];
-    return all.filter((post) => post.handle === member.handle);
-  }, [member, t]);
+  if (!member || !info) {
+    return (
+      <Shell path="/profile" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}>
+        <section className="card flex flex-col gap-1.5 p-4">
+          <h1 className="m-0 text-[14px] font-bold text-ink">{p.notFound}</h1>
+          <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{p.notFoundNote}</p>
+        </section>
+      </Shell>
+    );
+  }
+
+  const posts = (t.home.posts as unknown as { handle?: string }[]).filter((x) => x.handle === member.handle).length;
 
   return (
-    <Shell
-      path="/profile"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}
-    >
-      <div className="flex flex-col gap-3">
-        {member && info ? (
-          <>
-            <section className="card flex flex-col items-center gap-2 p-4 text-center">
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-goldgrad text-[20px] font-bold text-goldInk">
-                {info.initials}
-              </span>
-              <h2 className="m-0 flex items-center justify-center gap-1.5 text-[16px] font-bold text-ink">
-                {info.name}
-                <PlusBadge name={info.name} />
-              </h2>
-              <bdi
-                dir="ltr"
-                className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-en text-[11px] font-semibold text-goldBright"
-              >
-                {member.handle}
-              </bdi>
-              <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{p.localNote}</p>
-            </section>
-
-            <section className="card flex flex-col gap-2 p-3.5">
-              <h2 className="m-0 text-[12px] font-bold text-ink">{p.postsTitle}</h2>
-              {posts.length > 0 ? (
-                posts.map((post, i) => (
-                  <article key={i} className="rounded-[10px] border border-line bg-surface2 p-2.5">
-                    <span className="block text-[9.5px] text-ink3">{post.meta}</span>
-                    <p className="m-0 mt-1 text-[11.5px] leading-[1.9] text-ink" dir="auto">
-                      {post.body}
-                    </p>
-                  </article>
-                ))
-              ) : (
-                <span className="text-[10.5px] text-ink3">{p.emptyPosts}</span>
-              )}
-            </section>
-
-            <p className="m-0 px-1 text-[10px] leading-[1.9] text-ink3">{p.mentionHint}</p>
-          </>
-        ) : (
-          <section className="card flex flex-col gap-1.5 p-4">
-            <h1 className="m-0 text-[14px] font-bold text-ink">{p.notFound}</h1>
-            <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{p.notFoundNote}</p>
-          </section>
-        )}
-      </div>
-      <NextSteps
-        rows={[
-            { to: '/communities', icon: 'users', label: t.communities.title },
-            { to: '/messages', icon: 'message', label: t.messages.title },
-            { to: '/profile', icon: 'user', label: t.profile.title },
-        ]}
-      />
-    </Shell>
+    <Profile
+      member={{
+        name: info.name,
+        handle: member.handle,
+        initials: info.initials,
+        posts,
+        plus: PLUS_MEMBER_NAMES.includes(info.name),
+        bio: p.localNote,
+      }}
+    />
   );
 }

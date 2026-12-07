@@ -1,10 +1,10 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
-import { ProfileHeader, ProfileTabs, type ProfileTab } from './profileParts';
+import { ProfileHeader, ProfileTabs, type MemberView, type ProfileTab } from './profileParts';
 import { useStore } from '../store';
 import { ClampText } from '../ui/ClampText';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
@@ -19,7 +19,7 @@ import { useFocusTrap } from '../ui/FocusTrap';
 
 type Post = { id: string; name: string; time: string; body: string; word: string; wordLabel: string; wordsChip: string; image: string | null; likes: string; comments: string; shares: string; own?: boolean };
 
-export function Profile() {
+export function Profile({ member }: { member?: MemberView } = {}) {
   const { t, lang } = useI18n();
   const p = t.profile;
   const nav = useNavigate();
@@ -55,7 +55,27 @@ export function Profile() {
   }));
   /* One source for the posts on this page: what the reader published. The sample rows the mockup drew under
      someone else's name are not the reader's own, so they stay off their profile. */
-  const posts: Post[] = mine;
+  /* Someone else's profile draws their sample posts in the same cards, so the page reads the same either way. */
+  const theirs: Post[] = useMemo(() => {
+    if (!member) return [];
+    const all = t.home.posts as unknown as { handle?: string; meta?: string; body?: string; like?: number; comments?: number; initials?: string; name?: string }[];
+    return all
+      .filter((x) => x.handle === member.handle)
+      .map((x, i) => ({
+        id: member.handle + '-' + i,
+        name: member.name,
+        time: x.meta ?? '',
+        body: x.body ?? '',
+        word: '',
+        wordLabel: '',
+        wordsChip: '',
+        image: null,
+        likes: String(x.like ?? 0),
+        comments: String(x.comments ?? 0),
+        shares: '',
+      }));
+  }, [member, t]);
+  const posts: Post[] = member ? theirs : mine;
 
   /* the toast reports the copy when the browser refused to open a share sheet, and says so when both fail */
   const share = (id: string) => {
@@ -70,16 +90,16 @@ export function Profile() {
   return (
     <Shell
       path="/profile"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{member ? member.name : p.title}</h1>}
     >
       <div className="flex flex-col gap-3">
 
-        <ProfileHeader say={say} />
+        <ProfileHeader say={say} member={member} />
 
         <ProfileTabs
           active={tab}
           onPick={(k) => {
-            if (k === 'achievements') nav('/profile/achievements');
+            if (k === 'achievements' && !member) nav('/profile/achievements');
             else setTab(k);
           }}
         />
@@ -93,13 +113,15 @@ export function Profile() {
                 <span className="grid h-11 w-11 place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright">
                   <Icon name="comment" size={18} />
                 </span>
-                <b className="max-w-[38ch] text-base2 font-bold text-ink">{p.emptyPosts}</b>
-                <Link
-                  to="/"
-                  className="mt-1 rounded-[10px] bg-goldgrad px-4 py-2 text-sm2 font-bold text-goldInk shadow-goldBtn"
-                >
-                  {p.writePost}
-                </Link>
+                <b className="max-w-[38ch] text-base2 font-bold text-ink">{member ? t.memberProfile.emptyPosts : p.emptyPosts}</b>
+                {member ? null : (
+                  <Link
+                    to="/"
+                    className="mt-1 rounded-[10px] bg-goldgrad px-4 py-2 text-sm2 font-bold text-goldInk shadow-goldBtn"
+                  >
+                    {p.writePost}
+                  </Link>
+                )}
               </section>
             ) : null}
             {posts.map((post) => {
@@ -261,6 +283,13 @@ export function Profile() {
               );
             })}
           </div>
+        ) : null}
+
+        {member && tab === 'achievements' ? (
+          <section className="card flex flex-col items-center gap-1 p-6 text-center">
+            <h2 className="m-0 text-sm2 font-bold text-ink">{p.tabs.achievements}</h2>
+            <p className="m-0 text-meta text-ink3">{t.memberProfile.localNote}</p>
+          </section>
         ) : null}
 
         {tab === 'stories' ? (

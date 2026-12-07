@@ -13,7 +13,11 @@ import { imgFailed } from '../ui/img';
 
 export type ProfileTab = 'posts' | 'achievements' | 'stories';
 
-export function ProfileHeader({ say }: { say: (text: string) => void }) {
+/* Someone else's profile is the reader's own profile with the personal controls taken out: the same cover, the
+   same header block, the same counts, so a visitor reads one page shape either way. */
+export type MemberView = { name: string; handle: string; initials: string; posts: number; plus: boolean; bio: string };
+
+export function ProfileHeader({ say, member }: { say: (text: string) => void; member?: MemberView }) {
   const { t } = useI18n();
   const p = t.profile;
   const nav = useNavigate();
@@ -21,15 +25,15 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
   /* The name, the line under it and the two counts that can be known without a server come from the store, so a
      profile edited anywhere shows the same here. Everything a server owns keeps the approved sample value. */
   const { s } = useStore();
-  const name = s.profile.name || p.name;
-  const bio = s.profile.bio || p.bio;
-  const initial = name.slice(0, 1);
-  const handle = s.profile.username ? HANDLE_PREFIX + s.profile.username : p.handle;
+  const name = member ? member.name : s.profile.name || p.name;
+  const bio = member ? member.bio : s.profile.bio || p.bio;
+  const initial = member ? member.initials : name.slice(0, 1);
+  const handle = member ? member.handle : s.profile.username ? HANDLE_PREFIX + s.profile.username : p.handle;
   const stats = p.stats.map((st) =>
     st.id === 'posts'
-      ? { ...st, value: String(s.posts.length + p.posts.length) }
+      ? { ...st, value: String(member ? member.posts : s.posts.length + p.posts.length) }
       : st.id === 'level'
-        ? { ...st, value: String(1 + Math.floor(s.points / 100)) }
+        ? { ...st, value: String(member ? st.value : 1 + Math.floor(s.points / 100)) }
         : st,
   );
 
@@ -68,7 +72,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
           </span>
         </div>
         <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
-          {s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : initial}
+          {!member && s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : initial}
         </span>
       </div>
 
@@ -77,21 +81,28 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
           <div className="flex w-full items-center gap-3">
             <span className="flex min-w-0 items-center gap-1.5">
               <b className="min-w-0 truncate text-[15px] font-bold text-ink">{name}</b>
-            {isBirthdayToday(s.profile.birthDate) ? (
+            {!member && isBirthdayToday(s.profile.birthDate) ? (
               <span className="inline-flex flex-none items-center gap-1 rounded-full border border-gold/50 bg-gold/[0.10] px-2 py-0.5 text-[9.5px] font-bold text-goldBright">
                 <Icon name="flame" size={10} />
                 {t.birthday.marker}
               </span>
             ) : null}
-              <VerifiedBadge memberId="self" />
+              <VerifiedBadge memberId={member ? member.handle : 'self'} />
             </span>
-            <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
+            {member ? (
+              member.plus ? (
+                <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
+              ) : null
+            ) : (
+              <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
+            )}
           </div>
         </div>
 
         <span className="self-start text-[10.5px] text-ink3" dir="ltr">{handle}</span>
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{bio}</p>
+        {bio ? <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{bio}</p> : null}
 
+        {member ? null : (
         <div className="mt-1 flex items-center gap-1.5">
           <button
             type="button"
@@ -148,6 +159,7 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
             <Icon name="settings" size={15} />
           </button>
         </div>
+        )}
 
         <div className="mt-1 grid grid-cols-4 gap-2">
           {stats.map((st) => (
