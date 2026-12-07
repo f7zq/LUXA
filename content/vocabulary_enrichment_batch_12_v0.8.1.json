@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twelfth controlled batch enriching the next 20 uncovered vocabulary sense IDs after ball in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "ban",
+      "word": "ban",
+      "level": "B1",
+      "source_definition": "To officially forbid something; an official rule saying something is not allowed.",
+      "source_ar": "حظر؛ يحظر",
+      "collocations": [
+        {
+          "en": "ban smoking",
+          "ar": "يحظر التدخين"
+        },
+        {
+          "en": "official ban",
+          "ar": "حظر رسمي"
+        }
+      ],
+      "additional_example": {
+        "en": "The city plans to ban cars from this narrow street on weekends.",
+        "ar": "تخطط المدينة لحظر السيارات في هذا الشارع الضيق خلال عطلات نهاية الأسبوع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a rule bans parking here, what does it mean?",
+        "answer": "Parking is not allowed here.",
+        "options": [
+          "Parking is not allowed here.",
+          "Parking is free here.",
+          "Only buses can stop here for five minutes.",
+          "The street is closed to people."
+        ],
+        "explanation_en": "“Ban” can mean officially forbid something (verb) or an official prohibition (noun)."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "banana",
+      "word": "banana",
+      "level": "A1",
+      "source_definition": "A long, curved fruit with a yellow skin that is soft and sweet inside.",
+      "source_ar": "موزة",
+      "collocations": [
+        {
+          "en": "ripe banana",
+          "ar": "موزة ناضجة"
+        },
+        {
+          "en": "banana bread",
+          "ar": "خبز الموز"
+        }
+      ],
+      "additional_example": {
+        "en": "I usually eat a banana with breakfast.",
+        "ar": "عادةً ما أتناول موزة مع الإفطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which fruit is usually long and yellow when ripe?",
+        "answer": "A banana.",
+        "options": [
+          "A banana.",
+          "A grape.",
+          "A cherry.",
+          "A lemon."
+        ],
+        "explanation_en": "A banana is a soft, sweet fruit with a peel that is often yellow when ripe."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "band",
+      "word": "band",
+      "level": "A1",
+      "source_definition": "A small group of musicians who play music together, or a thin loop of cloth, rubber, or metal.",
+      "source_ar": "فرقة موسيقية؛ شريط",
+      "collocations": [
+        {
+          "en": "rock band",
+          "ar": "فرقة روك"
+        },
+        {
+          "en": "rubber band",
+          "ar": "رباط مطاطي"
+        }
+      ],
+      "additional_example": {
+        "en": "My brother plays the guitar in a local band.",
+        "ar": "يعزف أخي الجيتار في فرقة موسيقية محلية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “She sings in a band,” what is a band?",
+        "answer": "A group of musicians who perform together.",
+        "options": [
+          "A group of musicians who perform together.",
+          "A place where people borrow books.",
+          "A type of musical instrument.",
+          "A person who sells concert tickets."
+        ],
+        "explanation_en": "“Band” can mean a group of musicians or a strip or loop of material."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bank-money",
+      "word": "bank",
+      "level": "A1",
+      "source_definition": "A business or building where people keep, borrow, or exchange money.",
+      "source_ar": "بنك",
+      "collocations": [
+        {
+          "en": "open a bank account",
+          "ar": "يفتح حسابًا مصرفيًا"
+        },
+        {
+          "en": "bank transfer",
+          "ar": "تحويل بنكي"
+        }
+      ],
+      "additional_example": {
+        "en": "I need to visit the bank to deposit some money.",
+        "ar": "أحتاج إلى زيارة البنك لإيداع بعض المال."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why might someone visit a bank?",
+        "answer": "To deposit, withdraw, or manage money.",
+        "options": [
+          "To deposit, withdraw, or manage money.",
+          "To borrow a library book.",
+          "To repair a car.",
+          "To buy fresh vegetables."
+        ],
+        "explanation_en": "A bank is a financial institution where people can save, borrow, and manage money."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bank-river",
+      "word": "bank",
+      "level": "B1",
+      "source_definition": "The land along the side of a river or stream.",
+      "source_ar": "ضفة",
+      "collocations": [
+        {
+          "en": "river bank",
+          "ar": "ضفة النهر"
+        },
+        {
+          "en": "steep bank",
+          "ar": "ضفة شديدة الانحدار"
+        }
+      ],
+      "additional_example": {
+        "en": "They sat on the river bank and watched the boats.",
+        "ar": "جلسوا على ضفة النهر وشاهدوا القوارب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “They walked along the bank of the river,” what does “bank” mean?",
+        "answer": "The land beside the river.",
+        "options": [
+          "The land beside the river.",
+          "A place where people keep money.",
+          "A bridge over the river.",
+          "A boat used for fishing."
+        ],
+        "explanation_en": "“Bank” can also mean the land at the edge of a river or stream."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bar",
+      "word": "bar",
+      "level": "A1",
+      "source_definition": "A place or counter where drinks are served, a long solid rectangular block like chocolate or soap, or a metal rod; to block or forbid someone.",
+      "source_ar": "حانة؛ لوح؛ قضيب",
+      "collocations": [
+        {
+          "en": "chocolate bar",
+          "ar": "لوح شوكولاتة"
+        },
+        {
+          "en": "behind the bar",
+          "ar": "خلف منضدة تقديم المشروبات"
+        }
+      ],
+      "additional_example": {
+        "en": "He bought a bar of chocolate at the shop.",
+        "ar": "اشترى لوحًا من الشوكولاتة من المتجر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a chocolate bar?",
+        "answer": "A solid block of chocolate.",
+        "options": [
+          "A solid block of chocolate.",
+          "A glass of cold water.",
+          "A round piece of bread.",
+          "A bag of fresh fruit."
+        ],
+        "explanation_en": "“Bar” has several meanings, including a place serving drinks and a solid block of something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "barrier",
+      "word": "barrier",
+      "level": "B2",
+      "source_definition": "A fence or wall that blocks movement, or a problem that makes progress difficult.",
+      "source_ar": "حاجز؛ عائق",
+      "collocations": [
+        {
+          "en": "language barrier",
+          "ar": "حاجز لغوي"
+        },
+        {
+          "en": "remove a barrier",
+          "ar": "يزيل عائقًا"
+        }
+      ],
+      "additional_example": {
+        "en": "A lack of internet access can be a barrier to online learning.",
+        "ar": "قد يكون عدم توفر الإنترنت عائقًا أمام التعلم عبر الإنترنت."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a language barrier?",
+        "answer": "A difficulty communicating because people use different languages.",
+        "options": [
+          "A difficulty communicating because people use different languages.",
+          "A wall built around a sports field.",
+          "A test that measures typing speed.",
+          "A rule that makes learning compulsory."
+        ],
+        "explanation_en": "A “barrier” can be a physical obstacle or something that prevents progress or communication."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "base",
+      "word": "base",
+      "level": "B1",
+      "source_definition": "The bottom or main supporting part of something; to use something as the starting point or foundation.",
+      "source_ar": "قاعدة؛ أساس",
+      "collocations": [
+        {
+          "en": "the base of a building",
+          "ar": "قاعدة المبنى"
+        },
+        {
+          "en": "base a decision on facts",
+          "ar": "يبني قرارًا على الحقائق"
+        }
+      ],
+      "additional_example": {
+        "en": "The team based its decision on the latest information.",
+        "ar": "بنى الفريق قراره على أحدث المعلومات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you base an opinion on evidence, what do you use?",
+        "answer": "You use evidence as its foundation.",
+        "options": [
+          "You use evidence as its foundation.",
+          "You ignore all available facts.",
+          "You choose a random answer.",
+          "You ask someone to hide the evidence."
+        ],
+        "explanation_en": "“Base” can mean the supporting bottom part or the foundation used for a decision or idea."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "baseball",
+      "word": "baseball",
+      "level": "A1",
+      "source_definition": "A popular American sport played with a bat and ball between two teams of nine players, or the ball used in it.",
+      "source_ar": "لعبة البيسبول",
+      "collocations": [
+        {
+          "en": "baseball game",
+          "ar": "مباراة بيسبول"
+        },
+        {
+          "en": "baseball player",
+          "ar": "لاعب بيسبول"
+        }
+      ],
+      "additional_example": {
+        "en": "We watched a baseball game on television last night.",
+        "ar": "شاهدنا مباراة بيسبول على التلفاز الليلة الماضية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which piece of equipment is used to hit the ball in baseball?",
+        "answer": "A bat.",
+        "options": [
+          "A bat.",
+          "A tennis racket.",
+          "A hockey stick.",
+          "A golf club."
+        ],
+        "explanation_en": "Baseball is a team sport in which players hit a ball with a bat and run around bases."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "based",
+      "word": "based",
+      "level": "A2",
+      "source_definition": "Having a main place of work or living, or using something as a foundation.",
+      "source_ar": "مقيم؛ قائم على",
+      "collocations": [
+        {
+          "en": "based in Cairo",
+          "ar": "مقره في القاهرة"
+        },
+        {
+          "en": "based on a true story",
+          "ar": "مبني على قصة حقيقية"
+        }
+      ],
+      "additional_example": {
+        "en": "The company is based in Alexandria.",
+        "ar": "يقع مقر الشركة في الإسكندرية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a movie is based on a true story, what does that mean?",
+        "answer": "The story is its foundation and comes from real events.",
+        "options": [
+          "The story is its foundation and comes from real events.",
+          "The movie was filmed only in one room.",
+          "The story is completely unrelated to real life.",
+          "The movie has no written script."
+        ],
+        "explanation_en": "“Based” often appears in “based in” for a location and “based on” for a foundation or source."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "basic",
+      "word": "basic",
+      "level": "B1",
+      "source_definition": "Simple and most important; forming the starting point that everything else needs.",
+      "source_ar": "أساسي؛ بسيط",
+      "collocations": [
+        {
+          "en": "basic skills",
+          "ar": "مهارات أساسية"
+        },
+        {
+          "en": "basic information",
+          "ar": "معلومات أساسية"
+        }
+      ],
+      "additional_example": {
+        "en": "You need basic computer skills for this job.",
+        "ar": "تحتاج إلى مهارات أساسية في استخدام الكمبيوتر لهذه الوظيفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What are basic instructions?",
+        "answer": "Simple, essential instructions.",
+        "options": [
+          "Simple, essential instructions.",
+          "Very advanced scientific explanations.",
+          "Instructions that are impossible to follow.",
+          "Optional details with no purpose."
+        ],
+        "explanation_en": "“Basic” describes something simple and essential, especially at the beginning."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "basically",
+      "word": "basically",
+      "level": "B2",
+      "source_definition": "Used to introduce the simplest and most important point or summary of something.",
+      "source_ar": "بشكل أساسي؛ باختصار",
+      "collocations": [
+        {
+          "en": "basically the same",
+          "ar": "متشابه في الأساس"
+        },
+        {
+          "en": "basically speaking",
+          "ar": "بشكل أساسي"
+        }
+      ],
+      "additional_example": {
+        "en": "Basically, we need more time to finish the project.",
+        "ar": "باختصار، نحتاج إلى مزيد من الوقت لإنهاء المشروع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why might someone begin a sentence with “basically”?",
+        "answer": "To introduce the main point in a simple way.",
+        "options": [
+          "To introduce the main point in a simple way.",
+          "To give an exact street address.",
+          "To disagree without explaining why.",
+          "To describe something that happened yesterday only."
+        ],
+        "explanation_en": "“Basically” is often used in conversation to give a simple summary or the main idea."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "basis",
+      "word": "basis",
+      "level": "B1",
+      "source_definition": "The main reason, fact, or idea from which something is developed.",
+      "source_ar": "أساس؛ قاعدة",
+      "collocations": [
+        {
+          "en": "on a daily basis",
+          "ar": "على أساس يومي"
+        },
+        {
+          "en": "the basis for a decision",
+          "ar": "أساس اتخاذ قرار"
+        }
+      ],
+      "additional_example": {
+        "en": "Trust is the basis of a strong friendship.",
+        "ar": "الثقة هي أساس الصداقة القوية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If evidence is the basis for a decision, what role does it play?",
+        "answer": "It provides the main support for the decision.",
+        "options": [
+          "It provides the main support for the decision.",
+          "It replaces the decision completely.",
+          "It makes the decision secret.",
+          "It is unrelated to the decision."
+        ],
+        "explanation_en": "“Basis” means the main support, reason, or starting point for something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "basketball",
+      "word": "basketball",
+      "level": "A1",
+      "source_definition": "A game where two teams of five players try to throw a large ball through a high net, or the ball used in it.",
+      "source_ar": "كرة السلة",
+      "collocations": [
+        {
+          "en": "basketball team",
+          "ar": "فريق كرة سلة"
+        },
+        {
+          "en": "basketball court",
+          "ar": "ملعب كرة سلة"
+        }
+      ],
+      "additional_example": {
+        "en": "The school has a basketball court behind the main building.",
+        "ar": "توجد في المدرسة ساحة لكرة السلة خلف المبنى الرئيسي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How many players from each team are usually on the basketball court during play?",
+        "answer": "Five.",
+        "options": [
+          "Five.",
+          "Seven.",
+          "Nine.",
+          "Eleven."
+        ],
+        "explanation_en": "Basketball is played by two teams that try to score by putting the ball through the other team's hoop."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bath",
+      "word": "bath",
+      "level": "A1",
+      "source_definition": "A large container filled with water for washing your body, or the act of washing in it.",
+      "source_ar": "حوض استحمام؛ حمّام",
+      "collocations": [
+        {
+          "en": "take a bath",
+          "ar": "يستحم في حوض"
+        },
+        {
+          "en": "bath water",
+          "ar": "ماء الاستحمام"
+        }
+      ],
+      "additional_example": {
+        "en": "The child takes a warm bath before bedtime.",
+        "ar": "يستحم الطفل بماء دافئ قبل موعد النوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “take a bath” usually mean?",
+        "answer": "Wash your body in a tub of water.",
+        "options": [
+          "Wash your body in a tub of water.",
+          "Wash dishes in the kitchen sink.",
+          "Swim in the sea.",
+          "Clean the floor with a mop."
+        ],
+        "explanation_en": "“Bath” can mean the tub or the act of washing your body in it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bathroom",
+      "word": "bathroom",
+      "level": "A1",
+      "source_definition": "A room with a sink, toilet, and usually a bathtub or shower.",
+      "source_ar": "حمّام",
+      "collocations": [
+        {
+          "en": "bathroom mirror",
+          "ar": "مرآة الحمام"
+        },
+        {
+          "en": "clean the bathroom",
+          "ar": "ينظف الحمام"
+        }
+      ],
+      "additional_example": {
+        "en": "The towels are in the bathroom cabinet.",
+        "ar": "المناشف في خزانة الحمام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where would you usually find a toilet and a sink in a home?",
+        "answer": "In the bathroom.",
+        "options": [
+          "In the bathroom.",
+          "In the garage.",
+          "In the garden.",
+          "In the dining room."
+        ],
+        "explanation_en": "A “bathroom” is a room used for washing and using the toilet."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "battery",
+      "word": "battery",
+      "level": "B1",
+      "source_definition": "A device that provides electrical power to things like phones, flashlights, and cars.",
+      "source_ar": "بطارية",
+      "collocations": [
+        {
+          "en": "battery life",
+          "ar": "عمر البطارية"
+        },
+        {
+          "en": "recharge a battery",
+          "ar": "يعيد شحن بطارية"
+        }
+      ],
+      "additional_example": {
+        "en": "My phone battery is almost empty, so I need to charge it.",
+        "ar": "بطارية هاتفي أوشكت على النفاد، لذلك أحتاج إلى شحنها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a battery do in a phone?",
+        "answer": "It supplies electrical power to the phone.",
+        "options": [
+          "It supplies electrical power to the phone.",
+          "It connects the phone to a printer by paper.",
+          "It stores photographs as printed pictures.",
+          "It makes the screen physically larger."
+        ],
+        "explanation_en": "A battery stores and supplies electrical energy to power a device."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "battle",
+      "word": "battle",
+      "level": "B1",
+      "source_definition": "A fight between armies in a war, or a hard struggle against a problem; to fight or try very hard against something.",
+      "source_ar": "معركة؛ صراع",
+      "collocations": [
+        {
+          "en": "a fierce battle",
+          "ar": "معركة شرسة"
+        },
+        {
+          "en": "battle against disease",
+          "ar": "يكافح المرض"
+        }
+      ],
+      "additional_example": {
+        "en": "The team is battling to finish the project before Friday.",
+        "ar": "يكافح الفريق لإنهاء المشروع قبل يوم الجمعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “She is battling a serious problem,” what does “battling” mean?",
+        "answer": "Struggling hard against the problem.",
+        "options": [
+          "Struggling hard against the problem.",
+          "Celebrating the problem.",
+          "Ignoring the problem completely.",
+          "Creating a simple plan for a holiday."
+        ],
+        "explanation_en": "“Battle” can mean a fight or a difficult struggle against a challenge."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "be",
+      "word": "be",
+      "level": "A1",
+      "source_definition": "To exist, happen, or have a particular state or quality; also used as a helping verb to form tenses.",
+      "source_ar": "يكون؛ يوجد",
+      "collocations": [
+        {
+          "en": "be happy",
+          "ar": "يكون سعيدًا"
+        },
+        {
+          "en": "be able to",
+          "ar": "يكون قادرًا على"
+        }
+      ],
+      "additional_example": {
+        "en": "I want to be a better listener.",
+        "ar": "أريد أن أكون مستمعًا أفضل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “be” correctly?",
+        "answer": "They will be here soon.",
+        "options": [
+          "They will be here soon.",
+          "They will is here soon.",
+          "They be will here soon.",
+          "They are will here soon."
+        ],
+        "explanation_en": "“Be” is the base form of the verb used for states, identity, existence, and as a helping verb."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "beach",
+      "word": "beach",
+      "level": "A1",
+      "source_definition": "An area of sand or small stones beside the sea or a lake.",
+      "source_ar": "شاطئ",
+      "collocations": [
+        {
+          "en": "sandy beach",
+          "ar": "شاطئ رملي"
+        },
+        {
+          "en": "beach holiday",
+          "ar": "عطلة على الشاطئ"
+        }
+      ],
+      "additional_example": {
+        "en": "We walked along the beach and collected small shells.",
+        "ar": "تمشينا على الشاطئ وجمعنا أصدافًا صغيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where can you usually find a beach?",
+        "answer": "Beside the sea or a lake.",
+        "options": [
+          "Beside the sea or a lake.",
+          "On top of a mountain.",
+          "In the middle of a desert.",
+          "Inside a shopping mall."
+        ],
+        "explanation_en": "A “beach” is the sandy or stony area beside a sea or lake."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
