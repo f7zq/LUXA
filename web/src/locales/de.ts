@@ -338,7 +338,8 @@ export const de = {
       "hint": "Scrollen Sie zum Ende der Bedingungen, um die Schaltfläche „Vereinbarung“ zu aktivieren.",
       "acceptedOn": "Ihre Vereinbarung wurde am auf diesem Gerät aufgezeichnet",
       "accept": "Ich stimme den Bedingungen zu",
-      "ready": "Du bist am Ende angekommen. Sie können jetzt zustimmen."
+      "ready": "Du bist am Ende angekommen. Sie können jetzt zustimmen.",
+      "close": "Schließen"
     },
     "terms": {
       "title": "Nutzungsbedingungen",
@@ -865,7 +866,8 @@ export const de = {
       "newMessages": "Neue Nachrichten"
     },
     "pickSub": "Die Konversation, die Sie öffnen, wird hier angezeigt.",
-    "pick": "Wählen Sie eine Konversation aus der Liste aus"
+    "pick": "Wählen Sie eine Konversation aus der Liste aus",
+    "startChat": "Starten Sie einen Chat"
   },
   "adminHub": {
     "navTitle": "Module",

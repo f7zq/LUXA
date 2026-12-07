@@ -390,6 +390,7 @@ export const en: Dict = {
       hint: 'Scroll to the end of the terms to enable the agreement button.',
       ready: "You've reached the end. You can agree now.",
       accept: 'I agree to the terms',
+      close: 'Close',
       acceptedOn: 'Your agreement was recorded on this device on',
     },
     terms: {

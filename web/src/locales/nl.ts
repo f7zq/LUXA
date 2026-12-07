@@ -338,7 +338,8 @@ export const nl = {
       "ready": "Je hebt het einde bereikt. U kunt nu akkoord gaan.",
       "hint": "Scroll naar het einde van de voorwaarden om de overeenkomstknop in te schakelen.",
       "acceptedOn": "Uw overeenkomst is op dit apparaat vastgelegd op",
-      "accept": "Ik ga akkoord met de voorwaarden"
+      "accept": "Ik ga akkoord met de voorwaarden",
+      "close": "Dichtbij"
     },
     "terms": {
       "title": "Gebruiksvoorwaarden",
@@ -865,7 +866,8 @@ export const nl = {
       "newMessages": "Nieuwe berichten"
     },
     "pickSub": "Het gesprek dat je opent, wordt hier weergegeven.",
-    "pick": "Kies een gesprek uit de lijst"
+    "pick": "Kies een gesprek uit de lijst",
+    "startChat": "Start een chat"
   },
   "adminHub": {
     "navTitle": "Modules",

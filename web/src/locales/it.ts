@@ -338,7 +338,8 @@ export const it = {
       "hint": "Scorri fino alla fine dei termini per abilitare il pulsante dell'accordo.",
       "accept": "Accetto i termini",
       "ready": "Hai raggiunto la fine. Puoi essere d'accordo ora.",
-      "acceptedOn": "Il tuo accordo è stato registrato su questo dispositivo il"
+      "acceptedOn": "Il tuo accordo è stato registrato su questo dispositivo il",
+      "close": "Vicino"
     },
     "terms": {
       "title": "Termini di utilizzo",
@@ -865,7 +866,8 @@ export const it = {
       "newMessages": "Nuovi messaggi"
     },
     "pickSub": "La conversazione che apri viene visualizzata qui.",
-    "pick": "Scegli una conversazione dall'elenco"
+    "pick": "Scegli una conversazione dall'elenco",
+    "startChat": "Avvia una chat"
   },
   "adminHub": {
     "navTitle": "Moduli",

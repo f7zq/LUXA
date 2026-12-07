@@ -414,7 +414,8 @@ export const ko = {
       "hint": "약관 끝으로 스크롤하여 동의 버튼을 활성화하세요.",
       "acceptedOn": "귀하의 동의가 이 기기에 기록되었습니다.",
       "accept": "약관에 동의합니다.",
-      "ready": "당신은 끝에 도달했습니다. 이제 동의하실 수 있습니다."
+      "ready": "당신은 끝에 도달했습니다. 이제 동의하실 수 있습니다.",
+      "close": "닫다"
     },
     "privacy": {
       "sections": [
@@ -865,7 +866,8 @@ export const ko = {
       "newMessages": "새 메시지"
     },
     "pickSub": "내가 여는 대화가 여기에 표시됩니다.",
-    "pick": "목록에서 대화를 선택하세요."
+    "pick": "목록에서 대화를 선택하세요.",
+    "startChat": "채팅 시작"
   },
   "adminHub": {
     "navTitle": "모듈",

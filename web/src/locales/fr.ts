@@ -338,7 +338,8 @@ export const fr = {
       "acceptedOn": "Votre accord a été enregistré sur cet appareil le",
       "accept": "J'accepte les conditions",
       "ready": "Vous avez atteint la fin. Vous pouvez être d'accord maintenant.",
-      "hint": "Faites défiler jusqu'à la fin des conditions pour activer le bouton d'accord."
+      "hint": "Faites défiler jusqu'à la fin des conditions pour activer le bouton d'accord.",
+      "close": "Fermer"
     },
     "terms": {
       "title": "Conditions d'utilisation",
@@ -865,7 +866,8 @@ export const fr = {
       "newMessages": "Nouveaux messages"
     },
     "pickSub": "La conversation que vous ouvrez apparaît ici.",
-    "pick": "Choisissez une conversation dans la liste"
+    "pick": "Choisissez une conversation dans la liste",
+    "startChat": "Démarrer une discussion"
   },
   "adminHub": {
     "placeholder": "Espace réservé",

@@ -414,7 +414,8 @@ export const pl = {
       "acceptedOn": "Twoja umowa została zarejestrowana na tym urządzeniu dnia",
       "accept": "Zgadzam się na warunki",
       "ready": "Dotarłeś do końca. Możesz się teraz zgodzić.",
-      "hint": "Przewiń do końca warunków, aby włączyć przycisk zgody."
+      "hint": "Przewiń do końca warunków, aby włączyć przycisk zgody.",
+      "close": "Zamknąć"
     },
     "privacy": {
       "updated": "Ostatnia aktualizacja: grudzień 2026 r",
@@ -865,7 +866,8 @@ export const pl = {
       "newMessages": "Nowe wiadomości"
     },
     "pick": "Wybierz rozmowę z listy",
-    "pickSub": "Tutaj pojawi się otwarta rozmowa."
+    "pickSub": "Tutaj pojawi się otwarta rozmowa.",
+    "startChat": "Rozpocznij czat"
   },
   "adminHub": {
     "search": "Szukaj",

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Brand } from '../ui/Brand';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
@@ -10,7 +10,8 @@ import { useStore } from '../store';
 import { LANGS, type LangCode } from '../locales';
 import { passwordRules, contactValid, checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { daysInMonth, isoFromParts, validBirthDate, ageYears } from '../birth';
-import { readConsent, readTermsSeen, saveConsent } from '../consent';
+import { readConsent, saveConsent } from '../consent';
+import { TermsDialog } from '../ui/TermsDialog';
 
 /* حساب جديد — الخطوة الأولى من ثلاث. كل حقل مطلوب: اللغة والنوع والاسم الأول واسم العائلة وتاريخ
    الميلاد (يوم/شهر/سنة) واسم المستخدم بادئة UR_ ووسيلة الاتصال وكلمة المرور وتأكيدها والبلد
@@ -38,25 +39,10 @@ export function Signup() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [country, setCountry] = useState('');
   const [gov, setGov] = useState('');
-  const [agreed, setAgreed] = useState(false);
-  const [termsSeen, setTermsSeen] = useState(() => readTermsSeen() !== null);
+  const [agreed, setAgreed] = useState(() => readConsent() !== null);
+  const [termsOpen, setTermsOpen] = useState(false);
   const [guardian, setGuardian] = useState(false);
   const [busy, setBusy] = useState(false);
-
-  /* The terms are read before they can be accepted, so the box is locked until this browser has shown the page.
-     A reader who opens the terms in a second tab comes back to a form that is still open, so the record is read
-     again on focus, on the storage event and when the tab becomes visible. */
-  useEffect(() => {
-    const sync = () => setTermsSeen(readTermsSeen() !== null);
-    window.addEventListener('focus', sync);
-    window.addEventListener('storage', sync);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      window.removeEventListener('focus', sync);
-      window.removeEventListener('storage', sync);
-      document.removeEventListener('visibilitychange', sync);
-    };
-  }, []);
 
   type Field = 'gender' | 'name' | 'birth' | 'username' | 'contact' | 'password' | 'confirm' | 'country' | 'terms' | 'guardian' | 'account';
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -440,38 +426,29 @@ export function Signup() {
             {errText('country')}
 
             <div>
-              <label
-                className={
-                  'flex items-start gap-2 text-[11px] leading-[1.8] ' + (termsSeen ? 'text-ink3' : 'text-ink3/70')
-                }
-              >
+              <label className="flex items-start gap-2 text-[11px] leading-[1.8] text-ink3">
                 <input
                   type="checkbox"
-                  checked={termsSeen && agreed}
-                  disabled={!termsSeen}
-                  aria-describedby={termsSeen ? undefined : 'terms-locked'}
+                  checked={agreed}
                   onChange={(e) => {
-                    setAgreed(e.target.checked);
                     clear('terms');
+                    if (e.target.checked) setTermsOpen(true);
+                    else setAgreed(false);
                   }}
-                  className="mt-1 h-4 w-4 shrink-0 accent-gold disabled:cursor-not-allowed disabled:opacity-40"
+                  className="mt-1 h-4 w-4 shrink-0 accent-gold"
                 />
                 <span>
                   {t.auth.register.consentLead}{' '}
-                  <Link
-                    to="/terms?from=/register"
-                    className={'underline underline-offset-4 ' + (termsSeen ? '' : 'font-bold text-goldBright')}
+                  <button
+                    type="button"
+                    onClick={() => setTermsOpen(true)}
+                    className="underline underline-offset-4"
                   >
                     {t.auth.register.termsLabel}
-                  </Link>{' '}
+                  </button>{' '}
                   {t.auth.register.privacyLabel}
                 </span>
               </label>
-              {termsSeen ? null : (
-                <p id="terms-locked" className="m-0 mt-1.5 text-[10.5px] leading-[1.8] text-ink3">
-                  {d.termsFirst}
-                </p>
-              )}
               {errText('terms')}
             </div>
 
@@ -513,6 +490,16 @@ export function Signup() {
           </p>
         </div>
       </main>
+
+      {termsOpen ? (
+        <TermsDialog
+          onClose={() => setTermsOpen(false)}
+          onAccept={() => {
+            setTermsOpen(false);
+            setAgreed(true);
+          }}
+        />
+      ) : null}
     </div>
   );
 }

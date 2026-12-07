@@ -414,7 +414,8 @@ export const id = {
       "ready": "Anda telah mencapai akhir. Anda bisa setuju sekarang.",
       "accept": "Saya setuju dengan persyaratannya",
       "hint": "Gulir ke akhir persyaratan untuk mengaktifkan tombol persetujuan.",
-      "acceptedOn": "Perjanjian Anda dicatat di perangkat ini pada"
+      "acceptedOn": "Perjanjian Anda dicatat di perangkat ini pada",
+      "close": "Menutup"
     },
     "privacy": {
       "title": "Kebijakan privasi",
@@ -865,7 +866,8 @@ export const id = {
       "newMessages": "Pesan baru"
     },
     "pickSub": "Percakapan yang Anda buka muncul di sini.",
-    "pick": "Pilih percakapan dari daftar"
+    "pick": "Pilih percakapan dari daftar",
+    "startChat": "Mulai obrolan"
   },
   "adminHub": {
     "navTitle": "Modul",

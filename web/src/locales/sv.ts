@@ -338,7 +338,8 @@ export const sv = {
       "ready": "Du har nått slutet. Du kan hålla med nu.",
       "accept": "Jag godkänner villkoren",
       "acceptedOn": "Ditt avtal spelades in på den här enheten den",
-      "hint": "Bläddra till slutet av villkoren för att aktivera avtalsknappen."
+      "hint": "Bläddra till slutet av villkoren för att aktivera avtalsknappen.",
+      "close": "Nära"
     },
     "terms": {
       "title": "Användarvillkor",
@@ -865,7 +866,8 @@ export const sv = {
       "newMessages": "Nya meddelanden"
     },
     "pick": "Välj en konversation från listan",
-    "pickSub": "Konversationen du öppnar visas här."
+    "pickSub": "Konversationen du öppnar visas här.",
+    "startChat": "Starta en chatt"
   },
   "adminHub": {
     "all": "Alla",

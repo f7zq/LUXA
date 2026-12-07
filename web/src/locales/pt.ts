@@ -338,7 +338,8 @@ export const pt = {
       "hint": "Role até o final dos termos para ativar o botão de contrato.",
       "acceptedOn": "Seu contrato foi gravado neste dispositivo em",
       "accept": "Eu concordo com os termos",
-      "ready": "Você chegou ao fim. Você pode concordar agora."
+      "ready": "Você chegou ao fim. Você pode concordar agora.",
+      "close": "Fechar"
     },
     "terms": {
       "title": "Termos de Uso",
@@ -865,7 +866,8 @@ export const pt = {
       "newMessages": "Novas mensagens"
     },
     "pickSub": "A conversa que você abre aparece aqui.",
-    "pick": "Escolha uma conversa na lista"
+    "pick": "Escolha uma conversa na lista",
+    "startChat": "Iniciar um bate-papo"
   },
   "adminHub": {
     "navTitle": "Módulos",

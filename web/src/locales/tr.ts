@@ -338,7 +338,8 @@ export const tr = {
       "hint": "Sözleşme düğmesini etkinleştirmek için şartların sonuna gidin.",
       "ready": "Sonuna ulaştın. Artık kabul edebilirsiniz.",
       "accept": "Şartları kabul ediyorum",
-      "acceptedOn": "Sözleşmeniz bu cihaza şu tarihte kaydedildi:"
+      "acceptedOn": "Sözleşmeniz bu cihaza şu tarihte kaydedildi:",
+      "close": "Kapalı"
     },
     "terms": {
       "updated": "Son güncelleme: Aralık 2026",
@@ -865,7 +866,8 @@ export const tr = {
       "newMessages": "Yeni mesajlar"
     },
     "pick": "Listeden bir konuşma seçin",
-    "pickSub": "Açtığınız görüşme burada görünür."
+    "pickSub": "Açtığınız görüşme burada görünür.",
+    "startChat": "Sohbet başlat"
   },
   "adminHub": {
     "search": "Aramak",

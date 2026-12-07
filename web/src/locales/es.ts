@@ -338,7 +338,8 @@ export const es = {
       "hint": "Desplácese hasta el final de los términos para habilitar el botón de acuerdo.",
       "ready": "Has llegado al final. Puedes aceptar ahora.",
       "accept": "Acepto los términos",
-      "acceptedOn": "Su acuerdo se registró en este dispositivo el"
+      "acceptedOn": "Su acuerdo se registró en este dispositivo el",
+      "close": "Cerca"
     },
     "terms": {
       "title": "Condiciones de uso",
@@ -865,7 +866,8 @@ export const es = {
       "newMessages": "Nuevos mensajes"
     },
     "pick": "Elija una conversación de la lista",
-    "pickSub": "La conversación que abres aparece aquí."
+    "pickSub": "La conversación que abres aparece aquí.",
+    "startChat": "Iniciar un chat"
   },
   "adminHub": {
     "navTitle": "Módulos",

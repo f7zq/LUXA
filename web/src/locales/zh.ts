@@ -338,7 +338,8 @@ export const zh = {
       "acceptedOn": "您的协议已记录在此设备上",
       "accept": "我同意条款",
       "ready": "你已经到达终点了。你现在可以同意了。",
-      "hint": "滚动到条款末尾以启用协议按钮。"
+      "hint": "滚动到条款末尾以启用协议按钮。",
+      "close": "关闭"
     },
     "terms": {
       "updated": "最后更新时间：2026 年 12 月",
@@ -865,7 +866,8 @@ export const zh = {
       "newMessages": "新消息"
     },
     "pick": "从列表中选择一个对话",
-    "pickSub": "您打开的对话将显示在此处。"
+    "pickSub": "您打开的对话将显示在此处。",
+    "startChat": "开始聊天"
   },
   "adminHub": {
     "placeholder": "占位符",
