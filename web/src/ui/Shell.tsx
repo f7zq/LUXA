@@ -250,10 +250,12 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
     <aside
       className={
         'hidden flex-col gap-[18px] lg:flex ' +
-        (flush ? 'relative h-full min-h-0 overflow-y-auto pe-1' : 'sticky top-[92px]')
+        (flush
+          ? 'relative h-full min-h-0 overflow-y-auto pe-1'
+          : 'sticky top-[92px] h-[calc(100dvh-116px)] overflow-y-auto pb-2')
       }
     >
-      <nav className="flex flex-col gap-[18px]" aria-label={t.nav.aria}>
+      <nav className="flex flex-col gap-[18px] lg:flex-1" aria-label={t.nav.aria}>
         {t.nav.groups.map((g) => (
           <div key={g.title} className="flex flex-col gap-1">
             <span className="px-3 pb-1 text-[11px] text-ink3">{g.title}</span>
@@ -302,7 +304,7 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
 export function SideColumn() {
   const { t } = useI18n();
   return (
-    <aside className="sticky top-[92px] hidden flex-col gap-4 lg:flex">
+    <aside className="sticky top-[92px] hidden h-[calc(100dvh-116px)] flex-col gap-4 overflow-y-auto pb-2 lg:flex">
       <section className="card-warm p-3.5">
         <span dir="ltr" className="font-en text-[9px] font-bold uppercase tracking-[0.16em] text-gold">
           {t.side.learningKicker}
@@ -343,7 +345,7 @@ export function SideColumn() {
       {/* The "more" list the screen handed up: a column of rows beside the content rather than a card at its foot. */}
       <MoreRows />
 
-      <p className="px-1 text-[11px] leading-[1.9] text-ink3">{t.side.note}</p>
+      <p className="mt-auto px-1 text-[11px] leading-[1.9] text-ink3">{t.side.note}</p>
       <PlusCard />
     </aside>
   );
@@ -411,9 +413,9 @@ export function Shell({
           (bare
             ? 'block'
             : panes
-              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(248px,296px)_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full lg:max-w-[1680px] ' +
+              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(232px,272px)_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full ' +
                 (wide ? 'xl:px-10' : 'xl:px-8')
-              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(248px,296px)_minmax(0,1fr)_minmax(240px,288px)] lg:w-full lg:max-w-[1680px] ' +
+              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(232px,272px)_minmax(0,1fr)_minmax(228px,264px)] lg:w-full ' +
                 (wide ? 'xl:px-10' : 'xl:px-8'))
         }
       >
