@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Twenty-fifth controlled batch enriching the next 20 uncovered vocabulary sense IDs after climb in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "clock",
+      "word": "clock",
+      "level": "A1",
+      "source_definition": "A device that shows the time, usually placed on a wall or table.",
+      "source_ar": "ساعة حائط",
+      "collocations": [
+        {
+          "en": "wall clock",
+          "ar": "ساعة حائط"
+        },
+        {
+          "en": "alarm clock",
+          "ar": "ساعة منبهة"
+        }
+      ],
+      "additional_example": {
+        "en": "The clock on the wall is five minutes fast.",
+        "ar": "الساعة المعلقة على الحائط متقدمة خمس دقائق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a clock show?",
+        "answer": "the time",
+        "options": [
+          "the weather",
+          "the time",
+          "the date of birth",
+          "the distance"
+        ],
+        "explanation_en": "A clock is a device used to show or measure time."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "close-near",
+      "word": "close",
+      "level": "A2",
+      "source_definition": "Near in distance, time, or relationship; near to someone or something.",
+      "source_ar": "قريب",
+      "collocations": [
+        {
+          "en": "close to home",
+          "ar": "بالقرب من المنزل"
+        },
+        {
+          "en": "close friend",
+          "ar": "صديق مقرب"
+        }
+      ],
+      "additional_example": {
+        "en": "The bus stop is close to my apartment.",
+        "ar": "تقع محطة الحافلات بالقرب من شقتي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a shop is close to your home, it is…",
+        "answer": "near your home",
+        "options": [
+          "inside your home",
+          "near your home",
+          "far across the country",
+          "under your home"
+        ],
+        "explanation_en": "Close can mean near in distance, time, or personal relationship."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "close-shut",
+      "word": "close",
+      "level": "A1",
+      "source_definition": "To shut something such as a door, eye, or shop, or to end; the end of an event or period.",
+      "source_ar": "يغلق",
+      "collocations": [
+        {
+          "en": "close the door",
+          "ar": "يغلق الباب"
+        },
+        {
+          "en": "close a shop",
+          "ar": "يغلق متجرًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Please close the window before you leave.",
+        "ar": "يُرجى إغلاق النافذة قبل أن تغادر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “close the door” mean?",
+        "answer": "shut the door",
+        "options": [
+          "paint the door",
+          "shut the door",
+          "open the door wider",
+          "move the door"
+        ],
+        "explanation_en": "As a verb, close commonly means shut something so it is no longer open."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "closed",
+      "word": "closed",
+      "level": "A2",
+      "source_definition": "Not open for business, or shut so nothing can enter or leave.",
+      "source_ar": "مغلق",
+      "collocations": [
+        {
+          "en": "closed today",
+          "ar": "مغلق اليوم"
+        },
+        {
+          "en": "closed door",
+          "ar": "باب مغلق"
+        }
+      ],
+      "additional_example": {
+        "en": "The library is closed on Sundays.",
+        "ar": "المكتبة مغلقة أيام الأحد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a store is closed, you usually…",
+        "answer": "cannot shop there at that time",
+        "options": [
+          "can buy anything there",
+          "cannot shop there at that time",
+          "must work there",
+          "can enter through every door"
+        ],
+        "explanation_en": "Closed means not open, including a business that is not serving customers."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "closely",
+      "word": "closely",
+      "level": "B2",
+      "source_definition": "In a way that shows great attention, or a close connection.",
+      "source_ar": "عن كثب",
+      "collocations": [
+        {
+          "en": "watch closely",
+          "ar": "يراقب عن كثب"
+        },
+        {
+          "en": "closely related",
+          "ar": "مرتبط ارتباطًا وثيقًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The editor read the final version closely before publication.",
+        "ar": "قرأ المحرر النسخة النهائية بعناية قبل النشر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you examine something closely, you examine it…",
+        "answer": "with careful attention",
+        "options": [
+          "from a great distance only",
+          "with careful attention",
+          "without looking at it",
+          "as quickly as possible"
+        ],
+        "explanation_en": "Closely often means carefully or with close attention; it can also describe a strong relationship."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "closet",
+      "word": "closet",
+      "level": "A2",
+      "source_definition": "A small enclosed space or cupboard built into a room for storing clothes or household items.",
+      "source_ar": "خزانة ملابس",
+      "collocations": [
+        {
+          "en": "bedroom closet",
+          "ar": "خزانة غرفة النوم"
+        },
+        {
+          "en": "closet door",
+          "ar": "باب الخزانة"
+        }
+      ],
+      "additional_example": {
+        "en": "She keeps her shoes in the closet.",
+        "ar": "تحتفظ بأحذيتها في خزانة الملابس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a closet commonly used for?",
+        "answer": "storing clothes and other items",
+        "options": [
+          "cooking meals",
+          "storing clothes and other items",
+          "washing a car",
+          "growing plants outdoors"
+        ],
+        "explanation_en": "In American English, a closet is usually a built-in storage space, often for clothes."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cloth",
+      "word": "cloth",
+      "level": "B1",
+      "source_definition": "Material made by weaving cotton, wool, or other fibers, or a small piece of it used for cleaning.",
+      "source_ar": "قماش",
+      "collocations": [
+        {
+          "en": "piece of cloth",
+          "ar": "قطعة قماش"
+        },
+        {
+          "en": "cleaning cloth",
+          "ar": "قطعة قماش للتنظيف"
+        }
+      ],
+      "additional_example": {
+        "en": "Use a soft cloth to clean the screen.",
+        "ar": "استخدم قطعة قماش ناعمة لتنظيف الشاشة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a cleaning cloth?",
+        "answer": "a piece of material used for wiping",
+        "options": [
+          "a type of soap",
+          "a piece of material used for wiping",
+          "a metal tool for cutting",
+          "a container for water"
+        ],
+        "explanation_en": "Cloth is woven material; a cloth can be a piece used for cleaning or covering something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clothes",
+      "word": "clothes",
+      "level": "A1",
+      "source_definition": "Items such as shirts, pants, and dresses that you wear on your body.",
+      "source_ar": "ملابس",
+      "collocations": [
+        {
+          "en": "new clothes",
+          "ar": "ملابس جديدة"
+        },
+        {
+          "en": "change clothes",
+          "ar": "يغير ملابسه"
+        }
+      ],
+      "additional_example": {
+        "en": "I need to wash my clothes this evening.",
+        "ar": "أحتاج إلى غسل ملابسي هذا المساء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which item is a piece of clothing?",
+        "answer": "a shirt",
+        "options": [
+          "a spoon",
+          "a shirt",
+          "a window",
+          "a notebook"
+        ],
+        "explanation_en": "Clothes are things people wear, such as shirts, pants, dresses, and coats."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clothing",
+      "word": "clothing",
+      "level": "A2",
+      "source_definition": "Clothes in general, especially of a particular type.",
+      "source_ar": "ملابس",
+      "collocations": [
+        {
+          "en": "protective clothing",
+          "ar": "ملابس واقية"
+        },
+        {
+          "en": "winter clothing",
+          "ar": "ملابس شتوية"
+        }
+      ],
+      "additional_example": {
+        "en": "The workers must wear protective clothing.",
+        "ar": "يجب على العمال ارتداء ملابس واقية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “protective clothing” mean?",
+        "answer": "clothes worn to keep someone safe",
+        "options": [
+          "clothes worn to keep someone safe",
+          "clothes used only for parties",
+          "clothes that are always expensive",
+          "clothes that cannot be washed"
+        ],
+        "explanation_en": "Clothing is a general word for clothes; a describing word tells you what kind they are."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cloud",
+      "word": "cloud",
+      "level": "A2",
+      "source_definition": "A white or gray mass in the sky made of tiny water drops, or online storage for data.",
+      "source_ar": "سحابة",
+      "collocations": [
+        {
+          "en": "dark cloud",
+          "ar": "سحابة داكنة"
+        },
+        {
+          "en": "cloud storage",
+          "ar": "التخزين السحابي"
+        }
+      ],
+      "additional_example": {
+        "en": "I saved the photos to cloud storage.",
+        "ar": "حفظت الصور في التخزين السحابي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “save your files to the cloud,” what does “cloud” mean?",
+        "answer": "online storage for digital files",
+        "options": [
+          "a gray shape in the sky",
+          "online storage for digital files",
+          "a computer screen",
+          "a type of keyboard"
+        ],
+        "explanation_en": "Cloud can mean a mass in the sky or online services used to store and access data."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "club",
+      "word": "club",
+      "level": "A1",
+      "source_definition": "An organization or group of people who meet for a shared sport, hobby, or activity, or a heavy stick.",
+      "source_ar": "نادٍ",
+      "collocations": [
+        {
+          "en": "sports club",
+          "ar": "نادٍ رياضي"
+        },
+        {
+          "en": "join a club",
+          "ar": "ينضم إلى نادٍ"
+        }
+      ],
+      "additional_example": {
+        "en": "My sister joined a reading club at school.",
+        "ar": "انضمت أختي إلى نادٍ للقراءة في المدرسة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why might someone join a reading club?",
+        "answer": "to meet people and read together",
+        "options": [
+          "to repair a car",
+          "to meet people and read together",
+          "to learn how to fly",
+          "to buy a house"
+        ],
+        "explanation_en": "A club is a group whose members share an interest or activity."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "clue",
+      "word": "clue",
+      "level": "B1",
+      "source_definition": "A piece of information or object that helps solve a mystery or answer a question.",
+      "source_ar": "دليل",
+      "collocations": [
+        {
+          "en": "important clue",
+          "ar": "دليل مهم"
+        },
+        {
+          "en": "follow a clue",
+          "ar": "يتتبع دليلًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The detective found a clue near the front door.",
+        "ar": "وجد المحقق دليلًا بالقرب من الباب الأمامي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a clue?",
+        "answer": "information that helps solve a problem or mystery",
+        "options": [
+          "a final answer with no explanation",
+          "information that helps solve a problem or mystery",
+          "a list of unrelated names",
+          "a place to buy food"
+        ],
+        "explanation_en": "A clue is a piece of evidence or information that helps someone discover an answer."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "coach",
+      "word": "coach",
+      "level": "A2",
+      "source_definition": "A person who trains a sports team, athlete, or individual in personal or career skills, a large comfortable bus for long trips, or economy class on an airplane; to train and guide someone.",
+      "source_ar": "مدرب",
+      "collocations": [
+        {
+          "en": "football coach",
+          "ar": "مدرب كرة قدم"
+        },
+        {
+          "en": "career coach",
+          "ar": "مدرب مهني"
+        }
+      ],
+      "additional_example": {
+        "en": "The coach helped the players improve their teamwork.",
+        "ar": "ساعد المدرب اللاعبين على تحسين العمل الجماعي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a sports coach do?",
+        "answer": "trains and guides players",
+        "options": [
+          "sells tickets at the stadium",
+          "trains and guides players",
+          "repairs sports equipment only",
+          "writes the news report"
+        ],
+        "explanation_en": "A coach trains and guides a team or individual; coach can also mean a type of bus."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "coal",
+      "word": "coal",
+      "level": "B1",
+      "source_definition": "A hard black rock dug from the ground and burned to produce heat or electricity.",
+      "source_ar": "فحم حجري",
+      "collocations": [
+        {
+          "en": "coal mine",
+          "ar": "منجم فحم"
+        },
+        {
+          "en": "coal power plant",
+          "ar": "محطة طاقة تعمل بالفحم"
+        }
+      ],
+      "additional_example": {
+        "en": "The power plant used coal to produce electricity.",
+        "ar": "استخدمت محطة الطاقة الفحم لإنتاج الكهرباء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is coal?",
+        "answer": "a black rock that can be burned for energy",
+        "options": [
+          "a liquid used in cooking",
+          "a black rock that can be burned for energy",
+          "a kind of plastic",
+          "a metal used in jewelry"
+        ],
+        "explanation_en": "Coal is a combustible black rock that has been used as a source of heat and electricity."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "coast",
+      "word": "coast",
+      "level": "A2",
+      "source_definition": "The land next to or close to the ocean or sea.",
+      "source_ar": "ساحل",
+      "collocations": [
+        {
+          "en": "along the coast",
+          "ar": "على طول الساحل"
+        },
+        {
+          "en": "coastal town",
+          "ar": "مدينة ساحلية"
+        }
+      ],
+      "additional_example": {
+        "en": "We drove along the coast and stopped at a small beach.",
+        "ar": "قدنا السيارة على طول الساحل وتوقفنا عند شاطئ صغير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is the coast?",
+        "answer": "the land beside the sea",
+        "options": [
+          "the land beside the sea",
+          "the middle of a desert",
+          "the top of a mountain",
+          "the center of a forest"
+        ],
+        "explanation_en": "The coast is the area of land next to a sea or ocean."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "coat",
+      "word": "coat",
+      "level": "A1",
+      "source_definition": "A long outer piece of clothing worn over other clothes to keep warm, or a thin layer of paint or fur.",
+      "source_ar": "معطف",
+      "collocations": [
+        {
+          "en": "winter coat",
+          "ar": "معطف شتوي"
+        },
+        {
+          "en": "wear a coat",
+          "ar": "يرتدي معطفًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Take your coat because it may get cold tonight.",
+        "ar": "خذ معطفك لأن الجو قد يصبح باردًا الليلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why do people wear a coat?",
+        "answer": "to keep warm",
+        "options": [
+          "to keep warm",
+          "to carry water",
+          "to protect a book",
+          "to clean a window"
+        ],
+        "explanation_en": "A coat is an outer piece of clothing, often worn to stay warm."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "code",
+      "word": "code",
+      "level": "A2",
+      "source_definition": "A system of numbers, letters, or symbols used for secret messages or identification, computer instructions, or a set of rules.",
+      "source_ar": "رمز",
+      "collocations": [
+        {
+          "en": "security code",
+          "ar": "رمز أمان"
+        },
+        {
+          "en": "write code",
+          "ar": "يكتب شيفرة برمجية"
+        }
+      ],
+      "additional_example": {
+        "en": "You need a security code to open the account.",
+        "ar": "تحتاج إلى رمز أمان لفتح الحساب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In computer programming, what is code?",
+        "answer": "instructions written for a computer",
+        "options": [
+          "instructions written for a computer",
+          "a picture on a screen",
+          "a type of computer chair",
+          "a list of phone numbers only"
+        ],
+        "explanation_en": "Code can mean a system of symbols or instructions written for a computer to follow."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "coffee",
+      "word": "coffee",
+      "level": "A1",
+      "source_definition": "A hot dark brown drink made from roasted beans, or the powder and beans used to make it.",
+      "source_ar": "قهوة",
+      "collocations": [
+        {
+          "en": "cup of coffee",
+          "ar": "فنجان قهوة"
+        },
+        {
+          "en": "coffee beans",
+          "ar": "حبوب القهوة"
+        }
+      ],
+      "additional_example": {
+        "en": "I usually drink a cup of coffee in the morning.",
+        "ar": "عادةً ما أشرب فنجانًا من القهوة في الصباح."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is coffee usually made from?",
+        "answer": "roasted coffee beans",
+        "options": [
+          "roasted coffee beans",
+          "fresh apples",
+          "rice and milk",
+          "dried leaves only"
+        ],
+        "explanation_en": "Coffee is a drink made by preparing roasted coffee beans."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "coin",
+      "word": "coin",
+      "level": "B1",
+      "source_definition": "A small, flat, round piece of metal used as money.",
+      "source_ar": "عملة معدنية",
+      "collocations": [
+        {
+          "en": "gold coin",
+          "ar": "عملة ذهبية"
+        },
+        {
+          "en": "collect coins",
+          "ar": "يجمع العملات المعدنية"
+        }
+      ],
+      "additional_example": {
+        "en": "She found a coin under the sofa.",
+        "ar": "وجدت عملة معدنية تحت الأريكة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a coin?",
+        "answer": "a small piece of metal used as money",
+        "options": [
+          "a paper shopping bag",
+          "a small piece of metal used as money",
+          "a plastic food container",
+          "a type of bank building"
+        ],
+        "explanation_en": "A coin is a small metal form of money."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cold",
+      "word": "cold",
+      "level": "A1",
+      "source_definition": "Having a low temperature, or not friendly; cold weather, or a common mild illness (a cold) that causes sneezing and coughing.",
+      "source_ar": "بارد",
+      "collocations": [
+        {
+          "en": "cold water",
+          "ar": "ماء بارد"
+        },
+        {
+          "en": "catch a cold",
+          "ar": "يُصاب بنزلة برد"
+        }
+      ],
+      "additional_example": {
+        "en": "It's cold outside, so wear a warm jacket.",
+        "ar": "الجو بارد في الخارج، لذا ارتدِ سترة دافئة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “The water is cold,” what does “cold” mean?",
+        "answer": "having a low temperature",
+        "options": [
+          "having a low temperature",
+          "very expensive",
+          "full of sugar",
+          "difficult to see"
+        ],
+        "explanation_en": "Cold can describe a low temperature; it can also refer to an illness or an unfriendly manner."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
