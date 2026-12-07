@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-24",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-23",
+    "source_order_start": 420,
+    "source_order_end": 439
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Next 20 uncovered B2 source records in canonical alphabetical item_id order after batch 23.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged in the source.",
+    "Each entry adds four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "Arabic supplemental content and examples require editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-421",
+      "source_item_id": "proposal",
+      "word": "proposal",
+      "level": "B2",
+      "meaning_ar": "مقترح رسمي أو خطة مطروحة للنقاش؛ عرض زواج",
+      "definition_en": "A formal plan or suggestion offered for people to consider, or an offer of marriage.",
+      "ipa": "/prəˈpoʊzəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "submit a proposal",
+        "business proposal",
+        "proposed changes",
+        "marriage proposal"
+      ],
+      "examples": [
+        {
+          "en": "The committee will review the proposal next week.",
+          "ar": "ستراجع اللجنة المقترح الأسبوع المقبل."
+        },
+        {
+          "en": "She prepared a business proposal for the new project.",
+          "ar": "أعدّت مقترحًا تجاريًا للمشروع الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The team submitted a detailed ___ for the new service.",
+        "options": [
+          "proposal",
+          "propose",
+          "proposition"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Proposal is the noun for a formal suggestion or plan; propose is the verb."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-422",
+      "source_item_id": "propose",
+      "word": "propose",
+      "level": "B2",
+      "meaning_ar": "يقترح خطة أو فكرة رسميًا؛ يطلب الزواج",
+      "definition_en": "To formally suggest a plan or idea for a group to discuss or vote on, or to ask someone to marry you.",
+      "ipa": "/prəˈpoʊz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "propose a solution",
+        "propose a plan",
+        "propose changes",
+        "propose to someone"
+      ],
+      "examples": [
+        {
+          "en": "I propose that we meet again on Friday.",
+          "ar": "أقترح أن نجتمع مرة أخرى يوم الجمعة."
+        },
+        {
+          "en": "The manager proposed a simpler way to organize the work.",
+          "ar": "اقترح المدير طريقة أبسط لتنظيم العمل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I would like to ___ a different solution to the problem.",
+        "options": [
+          "propose",
+          "proposal",
+          "purpose"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Propose is a verb meaning formally suggest an idea, plan, or solution."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-423",
+      "source_item_id": "prospect",
+      "word": "prospect",
+      "level": "B2",
+      "meaning_ar": "احتمال حدوث شيء؛ فرصة مستقبلية للنجاح",
+      "definition_en": "The possibility or expectation that something will happen, or chances for future success, especially in a career.",
+      "ipa": "/ˈprɑːspekt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "job prospects",
+        "future prospects",
+        "prospect of success",
+        "bright prospects"
+      ],
+      "examples": [
+        {
+          "en": "The course may improve your job prospects.",
+          "ar": "قد تحسن الدورة فرصك في الحصول على وظيفة."
+        },
+        {
+          "en": "There is little prospect of rain this weekend.",
+          "ar": "هناك احتمال ضئيل لهطول المطر في عطلة نهاية الأسبوع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Learning new skills can improve your career ___.",
+        "options": [
+          "prospects",
+          "projects",
+          "products"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Prospects are possibilities or chances for future success."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-424",
+      "source_item_id": "protection",
+      "word": "protection",
+      "level": "B2",
+      "meaning_ar": "حماية من الضرر؛ شيء يوفر الأمان",
+      "definition_en": "The act of keeping someone or something safe from harm, or something that provides safety.",
+      "ipa": "/prəˈtekʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "data protection",
+        "sun protection",
+        "legal protection",
+        "protective clothing"
+      ],
+      "examples": [
+        {
+          "en": "The company uses encryption for the protection of customer data.",
+          "ar": "تستخدم الشركة التشفير لحماية بيانات العملاء."
+        },
+        {
+          "en": "Wear sun protection when you spend time outdoors.",
+          "ar": "استخدم وسائل الحماية من الشمس عندما تقضي وقتًا في الخارج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A helmet provides important ___ for cyclists.",
+        "options": [
+          "protection",
+          "production",
+          "prediction"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Protection is the act or means of keeping someone or something safe."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-425",
+      "source_item_id": "psychologist",
+      "word": "psychologist",
+      "level": "B2",
+      "meaning_ar": "أخصائي نفسي يدرس العقل والسلوك ويساعد الناس",
+      "definition_en": "A person who studies how the human mind works and helps people deal with emotional or behavioral problems.",
+      "ipa": "/saɪˈkɑːlədʒɪst/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "clinical psychologist",
+        "school psychologist",
+        "consult a psychologist",
+        "psychologist's office"
+      ],
+      "examples": [
+        {
+          "en": "The school psychologist helps students manage stress.",
+          "ar": "يساعد الأخصائي النفسي في المدرسة الطلاب على التعامل مع التوتر."
+        },
+        {
+          "en": "A psychologist may study how people learn and make decisions.",
+          "ar": "قد يدرس الأخصائي النفسي كيفية تعلم الناس واتخاذهم القرارات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A ___ studies the human mind and behavior.",
+        "options": [
+          "psychologist",
+          "psychology",
+          "psychiatric"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A psychologist is a person who studies the mind and behavior; psychology is the field."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-426",
+      "source_item_id": "psychology",
+      "word": "psychology",
+      "level": "B2",
+      "meaning_ar": "علم النفس؛ الدراسة العلمية للعقل والسلوك",
+      "definition_en": "The scientific study of the mind and how people think, feel, and behave.",
+      "ipa": "/saɪˈkɑːlədʒi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "developmental psychology",
+        "social psychology",
+        "study psychology",
+        "psychology of learning"
+      ],
+      "examples": [
+        {
+          "en": "She is studying psychology at university.",
+          "ar": "تدرس علم النفس في الجامعة."
+        },
+        {
+          "en": "The book explores the psychology of decision-making.",
+          "ar": "يستكشف الكتاب علم نفس اتخاذ القرارات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The scientific study of how people think and behave is ___.",
+        "options": [
+          "psychology",
+          "philosophy",
+          "biology"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Psychology is the scientific study of the mind, feelings, and behavior."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-427",
+      "source_item_id": "publication",
+      "word": "publication",
+      "level": "B2",
+      "meaning_ar": "نشر أو إصدار كتاب أو مقال؛ مادة منشورة",
+      "definition_en": "The act of printing and selling a book, magazine, or article, or the printed work itself.",
+      "ipa": "/ˌpʌblɪˈkeɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "academic publication",
+        "recent publication",
+        "date of publication",
+        "online publication"
+      ],
+      "examples": [
+        {
+          "en": "The research was accepted for publication in a scientific journal.",
+          "ar": "قُبل البحث للنشر في مجلة علمية."
+        },
+        {
+          "en": "The library receives every new publication from the university.",
+          "ar": "تتلقى المكتبة كل إصدار جديد من الجامعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The journal announced the ___ of its latest research issue.",
+        "options": [
+          "publication",
+          "publicity",
+          "publisher"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Publication can mean the process of publishing or the work that has been published."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-428",
+      "source_item_id": "purchase",
+      "word": "purchase",
+      "level": "B2",
+      "meaning_ar": "شراء؛ شيء تم شراؤه",
+      "definition_en": "Something that you buy, or the act of buying something; to buy something.",
+      "ipa": "/ˈpɝtʃəs/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "make a purchase",
+        "purchase online",
+        "proof of purchase",
+        "purchase price"
+      ],
+      "examples": [
+        {
+          "en": "Keep your receipt as proof of purchase.",
+          "ar": "احتفظ بالإيصال بوصفه إثباتًا للشراء."
+        },
+        {
+          "en": "The school plans to purchase new computers.",
+          "ar": "تخطط المدرسة لشراء أجهزة كمبيوتر جديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You should keep the receipt after making a ___.",
+        "options": [
+          "purchase",
+          "purpose",
+          "pursuit"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Purchase is a formal word for buying something or the thing bought."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-429",
+      "source_item_id": "pure",
+      "word": "pure",
+      "level": "B2",
+      "meaning_ar": "نقي أو غير مخلوط؛ كامل أو خالص",
+      "definition_en": "Clean and not mixed with anything else, or complete and total.",
+      "ipa": "/pjʊr/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "pure water",
+        "pure gold",
+        "pure coincidence",
+        "pure joy"
+      ],
+      "examples": [
+        {
+          "en": "The laboratory needs pure water for the experiment.",
+          "ar": "يحتاج المختبر إلى ماء نقي للتجربة."
+        },
+        {
+          "en": "It was pure luck that we found the missing key.",
+          "ar": "كان العثور على المفتاح المفقود محض حظ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The bottle contains ___ water with no added minerals.",
+        "options": [
+          "pure",
+          "pour",
+          "poor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Pure means not mixed with other substances, or complete in expressions such as pure luck."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-430",
+      "source_item_id": "pursue",
+      "word": "pursue",
+      "level": "B2",
+      "meaning_ar": "يسعى لتحقيق هدف؛ يواصل دراسة أو نشاطًا",
+      "definition_en": "To work hard to achieve a goal or career, continue studying or doing something, or chase someone or something.",
+      "ipa": "/pɚˈsuː/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "pursue a career",
+        "pursue a goal",
+        "pursue further studies",
+        "pursue an opportunity"
+      ],
+      "examples": [
+        {
+          "en": "She decided to pursue a career in software development.",
+          "ar": "قررت السعي إلى مهنة في تطوير البرمجيات."
+        },
+        {
+          "en": "The team will pursue every opportunity to improve the service.",
+          "ar": "سيسعى الفريق إلى اغتنام كل فرصة لتحسين الخدمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He moved abroad to ___ his dream of becoming an engineer.",
+        "options": [
+          "pursue",
+          "purchase",
+          "persuade"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Pursue means actively work toward a goal, career, or opportunity."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-431",
+      "source_item_id": "rank",
+      "word": "rank",
+      "level": "B2",
+      "meaning_ar": "رتبة أو مستوى؛ يصنف الأشياء حسب الجودة",
+      "definition_en": "A position or level in an organization, military, or list; to put things in order of quality or hold a particular position.",
+      "ipa": "/ræŋk/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "high rank",
+        "rank first",
+        "rank among the best",
+        "rank candidates"
+      ],
+      "examples": [
+        {
+          "en": "The university ranks among the best in the region.",
+          "ar": "تُصنّف الجامعة ضمن الأفضل في المنطقة."
+        },
+        {
+          "en": "The website allows users to rank the available courses.",
+          "ar": "يتيح الموقع للمستخدمين ترتيب الدورات المتاحة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The survey asked participants to ___ the options from best to worst.",
+        "options": [
+          "rank",
+          "rate",
+          "range"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rank can mean a position or the act of placing items in order."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-432",
+      "source_item_id": "rapid",
+      "word": "rapid",
+      "level": "B2",
+      "meaning_ar": "سريع جدًا؛ يحدث خلال وقت قصير",
+      "definition_en": "Happening or moving very fast or in a short time.",
+      "ipa": "/ˈræpɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "rapid growth",
+        "rapid change",
+        "rapid response",
+        "rapid progress"
+      ],
+      "examples": [
+        {
+          "en": "The city has experienced rapid growth in recent years.",
+          "ar": "شهدت المدينة نموًا سريعًا في السنوات الأخيرة."
+        },
+        {
+          "en": "A rapid response helped prevent further damage.",
+          "ar": "ساعدت الاستجابة السريعة على منع مزيد من الضرر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company achieved ___ progress after introducing the new system.",
+        "options": [
+          "rapid",
+          "rapidly",
+          "rapidity"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rapid is an adjective meaning very fast or happening in a short time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-433",
+      "source_item_id": "rapidly",
+      "word": "rapidly",
+      "level": "B2",
+      "meaning_ar": "بسرعة كبيرة؛ خلال وقت قصير",
+      "definition_en": "Very quickly; at a fast speed.",
+      "ipa": "/ˈræpɪdli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "grow rapidly",
+        "change rapidly",
+        "increase rapidly",
+        "develop rapidly"
+      ],
+      "examples": [
+        {
+          "en": "The population of the area is growing rapidly.",
+          "ar": "يتزايد عدد سكان المنطقة بسرعة كبيرة."
+        },
+        {
+          "en": "Online services have developed rapidly over the past decade.",
+          "ar": "تطورت الخدمات عبر الإنترنت بسرعة خلال العقد الماضي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Technology is changing ___, so workers must keep learning.",
+        "options": [
+          "rapidly",
+          "rapid",
+          "rapidity"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rapidly is the adverb form of rapid and describes how quickly something happens."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-434",
+      "source_item_id": "raw",
+      "word": "raw",
+      "level": "B2",
+      "meaning_ar": "نيئ غير مطبوخ؛ في حالته الطبيعية قبل المعالجة",
+      "definition_en": "Not cooked, or in its natural state before being processed or manufactured.",
+      "ipa": "/rɔː/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "raw materials",
+        "raw data",
+        "raw vegetables",
+        "raw talent"
+      ],
+      "examples": [
+        {
+          "en": "The factory uses raw materials from local suppliers.",
+          "ar": "يستخدم المصنع مواد خام من موردين محليين."
+        },
+        {
+          "en": "The analyst checked the raw data before drawing conclusions.",
+          "ar": "فحص المحلل البيانات الأولية قبل استخلاص النتائج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The chef chopped the ___ vegetables before adding them to the soup.",
+        "options": [
+          "raw",
+          "rare",
+          "rough"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Raw can mean uncooked or in an original, unprocessed state, as in raw data or raw materials."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-435",
+      "source_item_id": "realistic",
+      "word": "realistic",
+      "level": "B2",
+      "meaning_ar": "واقعي وعملي؛ يشبه الحياة الحقيقية",
+      "definition_en": "Practical and sensible about what can actually be done, or seeming very much like real life.",
+      "ipa": "/ˌriːəˈlɪstɪk/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "realistic goal",
+        "realistic expectations",
+        "realistic plan",
+        "realistic image"
+      ],
+      "examples": [
+        {
+          "en": "Set a realistic goal that you can achieve this month.",
+          "ar": "ضع هدفًا واقعيًا يمكنك تحقيقه هذا الشهر."
+        },
+        {
+          "en": "The game uses realistic images of city streets.",
+          "ar": "تستخدم اللعبة صورًا واقعية لشوارع المدينة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need a ___ schedule that allows enough time for each task.",
+        "options": [
+          "realistic",
+          "realism",
+          "realistically"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Realistic describes something practical and achievable or very similar to real life."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-436",
+      "source_item_id": "reasonable",
+      "word": "reasonable",
+      "level": "B2",
+      "meaning_ar": "معقول وعادل؛ ليس مبالغًا فيه أو باهظًا",
+      "definition_en": "Fair, sensible, and not too extreme, or not too expensive.",
+      "ipa": "/ˈriːzənəbəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "reasonable price",
+        "reasonable request",
+        "reasonable explanation",
+        "within a reasonable time"
+      ],
+      "examples": [
+        {
+          "en": "The shop offers good quality at a reasonable price.",
+          "ar": "يقدم المتجر جودة جيدة بسعر معقول."
+        },
+        {
+          "en": "It is reasonable to ask for more information before deciding.",
+          "ar": "من المعقول طلب مزيد من المعلومات قبل اتخاذ القرار."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The hotel was clean and comfortable, and the price was ___.",
+        "options": [
+          "reasonable",
+          "reasonably",
+          "reason"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Reasonable means fair, sensible, or not too expensive or extreme."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-437",
+      "source_item_id": "recall",
+      "word": "recall",
+      "level": "B2",
+      "meaning_ar": "يتذكر؛ يستدعي معلومة من الذاكرة",
+      "definition_en": "To remember a past event, fact, or name, or to ask customers to return a faulty product.",
+      "ipa": "/rɪˈkɔːl/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "recall a name",
+        "recall an event",
+        "product recall",
+        "recall information"
+      ],
+      "examples": [
+        {
+          "en": "I cannot recall where I put the document.",
+          "ar": "لا أستطيع تذكر أين وضعت المستند."
+        },
+        {
+          "en": "The manufacturer issued a recall because of a safety problem.",
+          "ar": "أصدرت الشركة المصنعة إشعارًا باسترجاع المنتج بسبب مشكلة تتعلق بالسلامة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Can you ___ the name of the book we discussed yesterday?",
+        "options": [
+          "recall",
+          "record",
+          "recognize"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Recall means remember; a product recall asks customers to return an unsafe or faulty item."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-438",
+      "source_item_id": "recover",
+      "word": "recover",
+      "level": "B2",
+      "meaning_ar": "يتعافى؛ يستعيد شيئًا مفقودًا",
+      "definition_en": "To get well again after being sick, injured, or upset, or to get back something lost or stolen.",
+      "ipa": "/rɪˈkʌvɚ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "recover from an illness",
+        "recover lost files",
+        "fully recover",
+        "recover costs"
+      ],
+      "examples": [
+        {
+          "en": "It took him several weeks to recover from the injury.",
+          "ar": "استغرق تعافيه من الإصابة عدة أسابيع."
+        },
+        {
+          "en": "The technician managed to recover the deleted files.",
+          "ar": "تمكن الفني من استعادة الملفات المحذوفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It may take time to ___ after a serious illness.",
+        "options": [
+          "recover",
+          "discover",
+          "cover"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Recover means become well again or get back something that was lost."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-439",
+      "source_item_id": "reduction",
+      "word": "reduction",
+      "level": "B2",
+      "meaning_ar": "تقليل أو تخفيض؛ مقدار ما انخفض",
+      "definition_en": "The act of making something smaller or less, or the amount by which something decreases.",
+      "ipa": "/rɪˈdʌkʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "cost reduction",
+        "price reduction",
+        "significant reduction",
+        "reduction in waste"
+      ],
+      "examples": [
+        {
+          "en": "The new system led to a reduction in energy use.",
+          "ar": "أدى النظام الجديد إلى تقليل استهلاك الطاقة."
+        },
+        {
+          "en": "Customers received a price reduction during the sale.",
+          "ar": "حصل العملاء على تخفيض في السعر خلال التخفيضات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company reported a 20 percent ___ in operating costs.",
+        "options": [
+          "reduction",
+          "production",
+          "introduction"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Reduction is the noun for making something smaller or the amount by which it decreases."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-440",
+      "source_item_id": "regard",
+      "word": "regard",
+      "level": "B2",
+      "meaning_ar": "يعتبر أو ينظر إلى؛ احترام أو اهتمام",
+      "definition_en": "To think of someone or something in a particular way; respect, attention, or friendly wishes at the end of a message.",
+      "ipa": "/rɪˈɡɑːrd/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "regard someone as",
+        "with regard to",
+        "hold in high regard",
+        "best regards"
+      ],
+      "examples": [
+        {
+          "en": "Many people regard the library as an important community space.",
+          "ar": "يعتبر كثير من الناس المكتبة مساحة مهمة للمجتمع."
+        },
+        {
+          "en": "With regard to your question, we will send a full reply tomorrow.",
+          "ar": "فيما يتعلق بسؤالك، سنرسل ردًا كاملًا غدًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The organization is widely ___ as a leader in education.",
+        "options": [
+          "regarded",
+          "regarding",
+          "regard"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Regard as means consider someone or something to be a certain way; with regard to means concerning."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
