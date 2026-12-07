@@ -12,7 +12,7 @@
 4. Defined manifest checksums, source snapshot pinning, count validation, and exact reconstruction checks.
 5. Separated transport segment completion from logical pack completion and learner mastery.
 6. Added explicit legacy-consumer compatibility gating and fail-closed reason codes.
-7. Added 18 golden reference vectors, including the largest observed 62-child pack, duplicate/missing references, count mismatch, order preservation, checksum acknowledgement, and idempotent retries.
+7. Added 19 golden reference vectors, including the largest observed 62-child pack, duplicate/missing references, count mismatch, order preservation, checksum acknowledgement, and idempotent retries.
 
 ## Design constraints retained
 
