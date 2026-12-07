@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-12",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-11",
+    "source_order_start": 180,
+    "source_order_end": 199
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-181",
+      "source_item_id": "draft",
+      "word": "draft",
+      "level": "B2",
+      "meaning_ar": "مسودة أولية؛ يكتب نسخة أولى",
+      "definition_en": "An early rough version of a piece of writing, or a flow of cool air indoors; to write an early version of a document or plan.",
+      "ipa": "/dræft/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "first draft",
+        "rough draft",
+        "draft a proposal",
+        "final draft"
+      ],
+      "examples": [
+        {
+          "en": "I finished the first draft of my essay.",
+          "ar": "أنهيت المسودة الأولى لمقالي."
+        },
+        {
+          "en": "The team will draft a new plan this afternoon.",
+          "ar": "سيضع الفريق مسودة خطة جديدة بعد ظهر اليوم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please read the ___ before we publish the final version.",
+        "options": [
+          "draft",
+          "edition",
+          "edit"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A draft is an early version; as a verb, it means prepare an initial version."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-182",
+      "source_item_id": "drag",
+      "word": "drag",
+      "level": "B2",
+      "meaning_ar": "يسحب شيئًا أو يجرّه؛ يسحب عنصرًا على الشاشة",
+      "definition_en": "To pull something heavy along the ground, or to move an item across a computer screen using a mouse or finger.",
+      "ipa": "/dræɡ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "drag a chair",
+        "drag and drop",
+        "drag along",
+        "drag a file"
+      ],
+      "examples": [
+        {
+          "en": "He had to drag the heavy box across the floor.",
+          "ar": "اضطر إلى سحب الصندوق الثقيل عبر الأرضية."
+        },
+        {
+          "en": "You can drag the file into the folder with your mouse.",
+          "ar": "يمكنك سحب الملف إلى المجلد باستخدام الفأرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Use the mouse to ___ the image to the center of the page.",
+        "options": [
+          "drag",
+          "draft",
+          "edit"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Drag means pull something along or move it across a screen."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-183",
+      "source_item_id": "dramatic",
+      "word": "dramatic",
+      "level": "B2",
+      "meaning_ar": "مفاجئ وكبير جدًا؛ مثير وعاطفي",
+      "definition_en": "Sudden, very large, and surprising, or exciting and emotional like a play or movie.",
+      "ipa": "/drəˈmætɪk/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "dramatic change",
+        "dramatic increase",
+        "dramatic effect",
+        "dramatic performance"
+      ],
+      "examples": [
+        {
+          "en": "The city has changed dramatically in recent years.",
+          "ar": "تغيرت المدينة بشكل كبير في السنوات الأخيرة."
+        },
+        {
+          "en": "The film ends with a dramatic scene.",
+          "ar": "ينتهي الفيلم بمشهد درامي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "There was a ___ improvement in the test results.",
+        "options": [
+          "dramatic",
+          "efficient",
+          "emotional"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Dramatic describes a sudden, striking change or something emotionally exciting."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-184",
+      "source_item_id": "edit",
+      "word": "edit",
+      "level": "B2",
+      "meaning_ar": "يحرر نصًا أو فيديو أو صورة ويصححها",
+      "definition_en": "To change, correct, or improve a piece of writing, video, or photo before it is shared or published.",
+      "ipa": "/ˈedɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "edit a document",
+        "edit a video",
+        "carefully edit",
+        "edit out"
+      ],
+      "examples": [
+        {
+          "en": "She needs to edit the report before sending it.",
+          "ar": "تحتاج إلى تحرير التقرير قبل إرساله."
+        },
+        {
+          "en": "I learned how to edit short videos on my computer.",
+          "ar": "تعلمت كيفية تحرير مقاطع فيديو قصيرة على حاسوبي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please ___ the document to correct the spelling mistakes.",
+        "options": [
+          "edit",
+          "elect",
+          "enable"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Edit means change and improve content before sharing or publishing it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-185",
+      "source_item_id": "edition",
+      "word": "edition",
+      "level": "B2",
+      "meaning_ar": "طبعة أو إصدار معين من كتاب أو صحيفة",
+      "definition_en": "A particular version of a book, newspaper, or product published at one time.",
+      "ipa": "/ɪˈdɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "latest edition",
+        "second edition",
+        "special edition",
+        "limited edition"
+      ],
+      "examples": [
+        {
+          "en": "I bought the latest edition of the textbook.",
+          "ar": "اشتريت أحدث طبعة من الكتاب الدراسي."
+        },
+        {
+          "en": "This edition includes a new chapter.",
+          "ar": "تتضمن هذه الطبعة فصلًا جديدًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The second ___ of the book contains updated information.",
+        "options": [
+          "edition",
+          "edit",
+          "draft"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An edition is a particular published version of a book or product."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-186",
+      "source_item_id": "efficient",
+      "word": "efficient",
+      "level": "B2",
+      "meaning_ar": "كفء ويعمل جيدًا دون إهدار الموارد",
+      "definition_en": "Working quickly and well without wasting time, money, or energy.",
+      "ipa": "/ɪˈfɪʃənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "energy-efficient",
+        "highly efficient",
+        "efficient system",
+        "efficient use"
+      ],
+      "examples": [
+        {
+          "en": "The new machine is more efficient than the old one.",
+          "ar": "الآلة الجديدة أكثر كفاءة من القديمة."
+        },
+        {
+          "en": "Planning ahead is an efficient way to save time.",
+          "ar": "التخطيط المسبق طريقة فعالة لتوفير الوقت."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need a more ___ system to reduce costs.",
+        "options": [
+          "efficient",
+          "elderly",
+          "dramatic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Efficient means achieving results well without wasting time, money, or energy."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-187",
+      "source_item_id": "elderly",
+      "word": "elderly",
+      "level": "B2",
+      "meaning_ar": "كبير السن؛ تعبير مهذب للإشارة إلى المسنين",
+      "definition_en": "A polite word for old, used when talking about people.",
+      "ipa": "/ˈeldɚli/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "elderly people",
+        "elderly residents",
+        "care for the elderly",
+        "elderly couple"
+      ],
+      "examples": [
+        {
+          "en": "The center provides support for elderly residents.",
+          "ar": "يقدم المركز الدعم للمقيمين المسنين."
+        },
+        {
+          "en": "An elderly couple asked for directions.",
+          "ar": "طلب زوجان مسنان إرشادات الطريق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The bus offers special seats for ___ passengers.",
+        "options": [
+          "elderly",
+          "elect",
+          "emotional"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Elderly is a polite adjective used when referring to older people."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-188",
+      "source_item_id": "elect",
+      "word": "elect",
+      "level": "B2",
+      "meaning_ar": "ينتخب شخصًا بالتصويت لمنصب أو وظيفة",
+      "definition_en": "To choose a person for a public office or position by voting.",
+      "ipa": "/ɪˈlekt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "elect a president",
+        "elect representatives",
+        "be elected",
+        "elected officials"
+      ],
+      "examples": [
+        {
+          "en": "Citizens will elect a new mayor next month.",
+          "ar": "سينتخب المواطنون عمدة جديدًا الشهر المقبل."
+        },
+        {
+          "en": "She was elected chair of the committee.",
+          "ar": "انتُخبت رئيسة للجنة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "People will ___ their local representatives.",
+        "options": [
+          "elect",
+          "edit",
+          "enable"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Elect means choose someone for a position by voting."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-189",
+      "source_item_id": "elsewhere",
+      "word": "elsewhere",
+      "level": "B2",
+      "meaning_ar": "في مكان آخر أو إلى مكان آخر",
+      "definition_en": "In, at, or to some other place.",
+      "ipa": "/ˈelswer/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "look elsewhere",
+        "go elsewhere",
+        "available elsewhere",
+        "search elsewhere"
+      ],
+      "examples": [
+        {
+          "en": "If this shop is closed, we can eat elsewhere.",
+          "ar": "إذا كان هذا المتجر مغلقًا، يمكننا تناول الطعام في مكان آخر."
+        },
+        {
+          "en": "The information may be available elsewhere online.",
+          "ar": "قد تكون المعلومات متاحة في مكان آخر على الإنترنت."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We could not find the book here, so we looked ___.",
+        "options": [
+          "elsewhere",
+          "downward",
+          "domestic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Elsewhere means in, at, or to another place."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-190",
+      "source_item_id": "emerge",
+      "word": "emerge",
+      "level": "B2",
+      "meaning_ar": "يظهر من مكان مخفي أو يصبح معروفًا",
+      "definition_en": "To come out from a hidden or dark place into view, or to become known.",
+      "ipa": "/ɪˈmɝdʒ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "emerge from",
+        "new evidence emerges",
+        "emerge as",
+        "suddenly emerge"
+      ],
+      "examples": [
+        {
+          "en": "A small bird emerged from the bushes.",
+          "ar": "خرج طائر صغير من بين الشجيرات."
+        },
+        {
+          "en": "New details emerged during the investigation.",
+          "ar": "ظهرت تفاصيل جديدة أثناء التحقيق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The sun began to ___ from behind the clouds.",
+        "options": [
+          "emerge",
+          "encounter",
+          "enhance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Emerge means come into view or become known."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-191",
+      "source_item_id": "emotional",
+      "word": "emotional",
+      "level": "B2",
+      "meaning_ar": "عاطفي أو متعلق بالمشاعر القوية",
+      "definition_en": "Connected with strong feelings, or easily showing strong feelings.",
+      "ipa": "/ɪˈmoʊʃənəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "emotional response",
+        "emotional support",
+        "highly emotional",
+        "emotional connection"
+      ],
+      "examples": [
+        {
+          "en": "The speech created a strong emotional response.",
+          "ar": "أثار الخطاب استجابة عاطفية قوية."
+        },
+        {
+          "en": "He became emotional when he spoke about his family.",
+          "ar": "تأثر عاطفيًا عندما تحدث عن أسرته."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The film tells an ___ story about friendship.",
+        "options": [
+          "emotional",
+          "enthusiastic",
+          "efficient"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Emotional relates to strong feelings or showing them easily."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-192",
+      "source_item_id": "emphasis",
+      "word": "emphasis",
+      "level": "B2",
+      "meaning_ar": "تأكيد أو تركيز خاص على شيء",
+      "definition_en": "Special importance, attention, or stress given to something.",
+      "ipa": "/ˈemfəsɪs/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "place emphasis on",
+        "special emphasis",
+        "great emphasis",
+        "emphasis on quality"
+      ],
+      "examples": [
+        {
+          "en": "The course places emphasis on practical communication.",
+          "ar": "تركز الدورة بشكل خاص على التواصل العملي."
+        },
+        {
+          "en": "The teacher put special emphasis on clear pronunciation.",
+          "ar": "أكد المعلم بشكل خاص على النطق الواضح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report gives particular ___ to safety.",
+        "options": [
+          "emphasis",
+          "emphasize",
+          "enthusiasm"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Emphasis is special importance or attention given to something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-193",
+      "source_item_id": "emphasize",
+      "word": "emphasize",
+      "level": "B2",
+      "meaning_ar": "يؤكد على شيء ويمنحه أهمية خاصة",
+      "definition_en": "To give special importance to something, or say it strongly so people notice.",
+      "ipa": "/ˈemfəsaɪz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "emphasize the need",
+        "strongly emphasize",
+        "emphasize a point",
+        "emphasize importance"
+      ],
+      "examples": [
+        {
+          "en": "The guide emphasizes the importance of regular practice.",
+          "ar": "يؤكد الدليل على أهمية التدريب المنتظم."
+        },
+        {
+          "en": "I want to emphasize that every answer must be supported by evidence.",
+          "ar": "أريد التأكيد على أن كل إجابة يجب أن تدعمها أدلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager will ___ the need for teamwork.",
+        "options": [
+          "emphasize",
+          "emphasis",
+          "ensure"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Emphasize means give special importance to something or state it strongly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-194",
+      "source_item_id": "enable",
+      "word": "enable",
+      "level": "B2",
+      "meaning_ar": "يمكّن شخصًا من فعل شيء أو يجعل أمرًا ممكنًا",
+      "definition_en": "To make it possible for someone to do something, or make something able to work.",
+      "ipa": "/ɪˈneɪbəl/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "enable users to",
+        "enable access",
+        "enable someone to",
+        "enable a feature"
+      ],
+      "examples": [
+        {
+          "en": "The new app enables users to track their progress.",
+          "ar": "يُمكّن التطبيق الجديد المستخدمين من تتبع تقدمهم."
+        },
+        {
+          "en": "Good lighting enables drivers to see more clearly.",
+          "ar": "تُمكّن الإضاءة الجيدة السائقين من الرؤية بوضوح أكبر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "This setting will ___ you to change the language.",
+        "options": [
+          "enable",
+          "ensure",
+          "engage"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Enable means make it possible for someone or something to do something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-195",
+      "source_item_id": "encounter",
+      "word": "encounter",
+      "level": "B2",
+      "meaning_ar": "يواجه مشكلة أو يلتقي شخصًا بالمصادفة؛ مواجهة",
+      "definition_en": "To experience something unexpected, especially a problem, or to meet someone by chance; an unexpected meeting or experience.",
+      "ipa": "/ɪnˈkaʊntɚ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "encounter a problem",
+        "unexpected encounter",
+        "encounter difficulties",
+        "chance encounter"
+      ],
+      "examples": [
+        {
+          "en": "We may encounter delays during the journey.",
+          "ar": "قد نواجه تأخيرات أثناء الرحلة."
+        },
+        {
+          "en": "She had an unexpected encounter with an old friend.",
+          "ar": "التقت صديقة قديمة بالمصادفة بشكل غير متوقع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The researchers may ___ unexpected difficulties.",
+        "options": [
+          "encounter",
+          "enable",
+          "emerge"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Encounter can mean experience a problem or meet someone unexpectedly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-196",
+      "source_item_id": "engage",
+      "word": "engage",
+      "level": "B2",
+      "meaning_ar": "يشارك في نشاط أو يجذب انتباه شخص",
+      "definition_en": "To take part in an activity, or to attract and hold someone's interest and attention.",
+      "ipa": "/ɪnˈɡeɪdʒ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "engage in discussion",
+        "engage students",
+        "engage with customers",
+        "actively engage"
+      ],
+      "examples": [
+        {
+          "en": "Students should engage in class discussions.",
+          "ar": "ينبغي للطلاب المشاركة في مناقشات الفصل."
+        },
+        {
+          "en": "The story engages readers from the first page.",
+          "ar": "تجذب القصة القراء من الصفحة الأولى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Teachers use games to ___ young learners.",
+        "options": [
+          "engage",
+          "ensure",
+          "enhance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Engage means take part in something or attract and hold attention."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-197",
+      "source_item_id": "enhance",
+      "word": "enhance",
+      "level": "B2",
+      "meaning_ar": "يحسن الجودة أو القيمة أو المظهر",
+      "definition_en": "To improve the quality, value, or appearance of something.",
+      "ipa": "/ɪnˈhæns/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "enhance performance",
+        "enhance the quality",
+        "greatly enhance",
+        "enhance security"
+      ],
+      "examples": [
+        {
+          "en": "These changes will enhance the quality of the service.",
+          "ar": "ستحسن هذه التغييرات جودة الخدمة."
+        },
+        {
+          "en": "Regular exercise can enhance your energy levels.",
+          "ar": "يمكن للتمرين المنتظم تحسين مستويات طاقتك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new lighting will ___ the appearance of the room.",
+        "options": [
+          "enhance",
+          "emerge",
+          "enable"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Enhance means improve the quality, value, or appearance of something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-198",
+      "source_item_id": "ensure",
+      "word": "ensure",
+      "level": "B2",
+      "meaning_ar": "يضمن أو يتأكد من حدوث شيء بشكل صحيح",
+      "definition_en": "To make certain that something happens or is done properly.",
+      "ipa": "/ɪnˈʃʊr/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "ensure safety",
+        "ensure that",
+        "ensure success",
+        "ensure compliance"
+      ],
+      "examples": [
+        {
+          "en": "Please ensure that all doors are locked.",
+          "ar": "يرجى التأكد من أن جميع الأبواب مغلقة."
+        },
+        {
+          "en": "The checklist helps ensure that nothing is forgotten.",
+          "ar": "تساعد قائمة المراجعة على ضمان عدم نسيان أي شيء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We must ___ that every student receives feedback.",
+        "options": [
+          "ensure",
+          "enable",
+          "engage"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Ensure means make certain that something happens or is done properly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-199",
+      "source_item_id": "enthusiasm",
+      "word": "enthusiasm",
+      "level": "B2",
+      "meaning_ar": "حماس واهتمام قوي بشيء",
+      "definition_en": "A strong feeling of excitement and interest in something.",
+      "ipa": "/ɪnˈθuːziˌæzəm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "show enthusiasm",
+        "great enthusiasm",
+        "enthusiasm for learning",
+        "with enthusiasm"
+      ],
+      "examples": [
+        {
+          "en": "Her enthusiasm for science inspired the class.",
+          "ar": "ألهم حماسها للعلوم الفصل."
+        },
+        {
+          "en": "The volunteers worked with great enthusiasm.",
+          "ar": "عمل المتطوعون بحماس كبير."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "His ___ for the project encouraged everyone.",
+        "options": [
+          "enthusiasm",
+          "emphasis",
+          "edition"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Enthusiasm is a strong feeling of excitement and interest."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-200",
+      "source_item_id": "enthusiastic",
+      "word": "enthusiastic",
+      "level": "B2",
+      "meaning_ar": "متحمس ويُظهر اهتمامًا قويًا بشيء",
+      "definition_en": "Feeling or showing strong excitement and interest about something.",
+      "ipa": "/ɪnˌθuːziˈæstɪk/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "enthusiastic about",
+        "highly enthusiastic",
+        "enthusiastic supporter",
+        "enthusiastic response"
+      ],
+      "examples": [
+        {
+          "en": "The children were enthusiastic about the school trip.",
+          "ar": "كان الأطفال متحمسين للرحلة المدرسية."
+        },
+        {
+          "en": "She gave an enthusiastic response to the invitation.",
+          "ar": "قدمت ردًا متحمسًا على الدعوة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He is very ___ about learning new skills.",
+        "options": [
+          "enthusiastic",
+          "emotional",
+          "efficient"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Enthusiastic describes someone who feels or shows strong excitement and interest."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
