@@ -1,0 +1,818 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-03",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer; does not modify existing learning content, dictionary, learning path, database, or website.",
+  "quality_notes": [
+    "Existing Oxford CEFR and learning_stage metadata remain untouched.",
+    "Collocations and practice items are supplemental and require human editorial review before publication.",
+    "Arabic translations for supplemental examples intentionally remain flagged for editorial completion; no fabricated translation is presented as final.",
+    "Audio and image assets are not claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-01",
+      "source_item_id": "abandon",
+      "word": "abandon",
+      "level": "B2",
+      "meaning_ar": "يترك",
+      "definition_en": "To leave someone or something behind completely, or to stop doing something.",
+      "ipa": "/əˈbændən/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "abandon a plan",
+        "abandon hope",
+        "abandon a vehicle",
+        "feel abandoned"
+      ],
+      "examples": [
+        {
+          "ar": "اضطروا إلى ترك السيارة في الثلج الكثيف.",
+          "en": "They had to abandon the car in the heavy snow."
+        },
+        {
+          "en": "The team had to abandon the project because it ran out of money.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The hikers had to ___ their car after the road became unsafe.",
+        "options": [
+          "abandon",
+          "acquire",
+          "adopt"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Abandon means to leave something behind or stop doing it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-02",
+      "source_item_id": "abroad",
+      "word": "abroad",
+      "level": "B2",
+      "meaning_ar": "في الخارج",
+      "definition_en": "In or to a foreign country.",
+      "ipa": "/əˈbrɔːd/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "study abroad",
+        "live abroad",
+        "work abroad",
+        "travel abroad"
+      ],
+      "examples": [
+        {
+          "ar": "يريد أخي أن يدرس في الخارج العام القادم.",
+          "en": "My brother wants to study abroad next year."
+        },
+        {
+          "en": "She hopes to work abroad after she graduates.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Omar wants to study ___ for one year.",
+        "options": [
+          "around",
+          "abroad",
+          "ahead"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Abroad means in or to another country."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-03",
+      "source_item_id": "absolute",
+      "word": "absolute",
+      "level": "B2",
+      "meaning_ar": "مطلق",
+      "definition_en": "Complete and total, with no limits or doubts.",
+      "ipa": "/ˈæbsəluːt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "absolute silence",
+        "absolute certainty",
+        "absolute control",
+        "absolute beginner"
+      ],
+      "examples": [
+        {
+          "ar": "كان هناك صمت تام في الفصل.",
+          "en": "There was absolute silence in the classroom."
+        },
+        {
+          "en": "There is no absolute guarantee that the plan will succeed.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The room fell into ___ silence.",
+        "options": [
+          "absolute",
+          "accurate",
+          "additional"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Absolute means complete or total."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-04",
+      "source_item_id": "acceptable",
+      "word": "acceptable",
+      "level": "B2",
+      "meaning_ar": "مقبول",
+      "definition_en": "Good enough to be allowed or agreed to.",
+      "ipa": "/əkˈseptəbəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "socially acceptable",
+        "acceptable behavior",
+        "acceptable level",
+        "find something acceptable"
+      ],
+      "examples": [
+        {
+          "ar": "التأخر لمدة عشر دقائق غير مقبول هنا.",
+          "en": "Being ten minutes late is not acceptable here."
+        },
+        {
+          "en": "The offer was acceptable, although it was not perfect.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Leaving rubbish in the park is not socially ___.",
+        "options": [
+          "acceptable",
+          "actual",
+          "anxious"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Acceptable means good enough or allowed."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-05",
+      "source_item_id": "accompany",
+      "word": "accompany",
+      "level": "B2",
+      "meaning_ar": "يرافق",
+      "definition_en": "To go somewhere with someone as a companion.",
+      "ipa": "/əˈkʌmpəni/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "accompany a friend",
+        "accompany someone home",
+        "be accompanied by",
+        "accompany a singer"
+      ],
+      "examples": [
+        {
+          "ar": "سأرافق والدتي إلى الطبيب اليوم.",
+          "en": "I will accompany my mother to the doctor today."
+        },
+        {
+          "en": "A guide will accompany the visitors through the museum.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Would you like me to ___ you to the station?",
+        "options": [
+          "accuse",
+          "accompany",
+          "alter"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Accompany means to go somewhere with someone."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-06",
+      "source_item_id": "accurate",
+      "word": "accurate",
+      "level": "B2",
+      "meaning_ar": "دقيق",
+      "definition_en": "Correct and exact, with no mistakes.",
+      "ipa": "/ˈækjərət/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "accurate information",
+        "accurate description",
+        "highly accurate",
+        "accurate measurement"
+      ],
+      "examples": [
+        {
+          "ar": "من فضلك تأكد من أن رقم هاتفك دقيق.",
+          "en": "Please make sure your phone number is accurate."
+        },
+        {
+          "en": "The map is accurate enough to help us find the village.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please check that the figures are ___ before you send the report.",
+        "options": [
+          "aggressive",
+          "accurate",
+          "absolute"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Accurate means correct and exact."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-07",
+      "source_item_id": "accuse",
+      "word": "accuse",
+      "level": "B2",
+      "meaning_ar": "يتهم",
+      "definition_en": "To say that someone has done something wrong or illegal.",
+      "ipa": "/əˈkjuːz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "accuse someone of a crime",
+        "falsely accuse",
+        "be accused of",
+        "accuse someone of lying"
+      ],
+      "examples": [
+        {
+          "ar": "هل اتهموه بسرقة المال؟",
+          "en": "Did they accuse him of stealing the money?"
+        },
+        {
+          "en": "She accused the company of hiding important information.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They accused him ___ taking the missing laptop.",
+        "options": [
+          "for",
+          "of",
+          "with"
+        ],
+        "correct_index": 1,
+        "explanation_en": "The usual pattern is accuse someone of doing something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-08",
+      "source_item_id": "acknowledge",
+      "word": "acknowledge",
+      "level": "B2",
+      "meaning_ar": "يعترف",
+      "definition_en": "To accept or admit that something is true, or to show you noticed someone or something.",
+      "ipa": "/əkˈnɑːlɪdʒ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "acknowledge a mistake",
+        "acknowledge receipt",
+        "publicly acknowledge",
+        "acknowledge someone's effort"
+      ],
+      "examples": [
+        {
+          "ar": "ابتسمت لترد على تحيتي.",
+          "en": "She smiled to acknowledge my greeting."
+        },
+        {
+          "en": "The manager acknowledged that the instructions were unclear.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He refused to ___ that he had made a mistake.",
+        "options": [
+          "acknowledge",
+          "abandon",
+          "accompany"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Acknowledge means to accept or admit that something is true."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-09",
+      "source_item_id": "acquire",
+      "word": "acquire",
+      "level": "B2",
+      "meaning_ar": "يكتسب",
+      "definition_en": "To get or learn something through effort or by buying it.",
+      "ipa": "/əˈkwaɪɚ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "acquire a skill",
+        "acquire knowledge",
+        "acquire experience",
+        "acquire a company"
+      ],
+      "examples": [
+        {
+          "ar": "تحتاج إلى وقت لاكتساب مهارات تحدث جيدة.",
+          "en": "You need time to acquire good speaking skills."
+        },
+        {
+          "en": "Children acquire language through practice and interaction.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You can ___ confidence by speaking regularly.",
+        "options": [
+          "acquire",
+          "accuse",
+          "alter"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Acquire means to gain or obtain something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-10",
+      "source_item_id": "actual",
+      "word": "actual",
+      "level": "B2",
+      "meaning_ar": "فعلي",
+      "definition_en": "Real and existing in fact, not guessed or imagined.",
+      "ipa": "/ˈæktʃuəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "actual cost",
+        "actual result",
+        "in actual fact",
+        "actual size"
+      ],
+      "examples": [
+        {
+          "ar": "كانت التكلفة الفعلية أعلى مما توقعنا.",
+          "en": "The actual cost was higher than we expected."
+        },
+        {
+          "en": "The actual number of visitors was lower than the estimate.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The estimated price was $50, but the ___ price was $65.",
+        "options": [
+          "annual",
+          "actual",
+          "absolute"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Actual means real, not estimated or imagined."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-11",
+      "source_item_id": "adapt",
+      "word": "adapt",
+      "level": "B2",
+      "meaning_ar": "يتأقلم",
+      "definition_en": "To change your behavior or change something so it works in a new situation.",
+      "ipa": "/əˈdæpt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "adapt to change",
+        "adapt quickly",
+        "adapt a story",
+        "adapt your approach"
+      ],
+      "examples": [
+        {
+          "ar": "استغرق الأمر بضعة أشهر ليتأقلم مع الطقس البارد.",
+          "en": "It took him a few months to adapt to the cold weather."
+        },
+        {
+          "en": "New employees need time to adapt to the working environment.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "It took her a while to ___ to city life.",
+        "options": [
+          "adapt",
+          "adopt",
+          "advance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Adapt to means change to suit a new situation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-12",
+      "source_item_id": "additional",
+      "word": "additional",
+      "level": "B2",
+      "meaning_ar": "إضافي",
+      "definition_en": "Extra; more than what was already there.",
+      "ipa": "/əˈdɪʃənəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "additional information",
+        "additional cost",
+        "additional support",
+        "additional time"
+      ],
+      "examples": [
+        {
+          "ar": "لا توجد رسوم إضافية على التوصيل.",
+          "en": "There is no additional charge for delivery."
+        },
+        {
+          "en": "Please contact us if you need any additional help.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "There is no ___ charge for using the service.",
+        "options": [
+          "absolute",
+          "additional",
+          "actual"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Additional means extra or more."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-13",
+      "source_item_id": "adopt",
+      "word": "adopt",
+      "level": "B2",
+      "meaning_ar": "يتبنى",
+      "definition_en": "To legally take another person's child into your family, or to start using a new idea or plan.",
+      "ipa": "/əˈdɑːpt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "adopt a child",
+        "adopt a policy",
+        "adopt an approach",
+        "adopt new technology"
+      ],
+      "examples": [
+        {
+          "ar": "قررت الشركة تبنّي نظام برمجي جديد.",
+          "en": "The company decided to adopt a new software system."
+        },
+        {
+          "en": "The school adopted a new method of teaching reading.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The organization plans to ___ stricter safety rules.",
+        "options": [
+          "adopt",
+          "adapt",
+          "abandon"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Adopt means to start using an idea, plan, or method."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-14",
+      "source_item_id": "advance",
+      "word": "advance",
+      "level": "B2",
+      "meaning_ar": "تقدم",
+      "definition_en": "Forward movement or progress; to move forward; done before something happens.",
+      "ipa": "/ədˈvæns/",
+      "part_of_speech": "Noun, Verb, Adjective",
+      "collocations": [
+        "in advance",
+        "advance notice",
+        "advance payment",
+        "advance rapidly"
+      ],
+      "examples": [
+        {
+          "ar": "شكرًا لك مسبقًا على مساعدتك.",
+          "en": "Thank you in advance for your help."
+        },
+        {
+          "en": "You should book your tickets well in advance.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please let us know ___ if you cannot attend.",
+        "options": [
+          "afterward",
+          "in advance",
+          "abroad"
+        ],
+        "correct_index": 1,
+        "explanation_en": "In advance means before a particular time or event."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-15",
+      "source_item_id": "affair",
+      "word": "affair",
+      "level": "B2",
+      "meaning_ar": "شأن",
+      "definition_en": "An event, situation, or matter that people are involved in.",
+      "ipa": "/əˈfer/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "public affairs",
+        "personal affairs",
+        "business affairs",
+        "a serious affair"
+      ],
+      "examples": [
+        {
+          "ar": "كيف أنفق مالي هو شأني الخاص.",
+          "en": "How I spend my money is my own affair."
+        },
+        {
+          "en": "She is responsible for the company's financial affairs.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The meeting will discuss international ___.",
+        "options": [
+          "agencies",
+          "affairs",
+          "angles"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Affairs can mean matters, activities, or areas of responsibility."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-16",
+      "source_item_id": "afterward",
+      "word": "afterward",
+      "level": "B2",
+      "meaning_ar": "بعد ذلك",
+      "definition_en": "At a later time; after an event has happened.",
+      "ipa": "/ˈæftɚwɚd/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "shortly afterward",
+        "soon afterward",
+        "the day afterward",
+        "meet afterward"
+      ],
+      "examples": [
+        {
+          "ar": "شاهدنا فيلمًا وذهبنا لتناول العشاء بعد ذلك.",
+          "en": "We watched a movie and went for dinner afterward."
+        },
+        {
+          "en": "We finished the lesson and went for lunch afterward.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "First we visited the museum; ___, we had dinner.",
+        "options": [
+          "afterward",
+          "abroad",
+          "in advance"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Afterward means at a later time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-17",
+      "source_item_id": "agency",
+      "word": "agency",
+      "level": "B2",
+      "meaning_ar": "وكالة",
+      "definition_en": "A business or government organization that provides a special service.",
+      "ipa": "/ˈeɪdʒənsi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "travel agency",
+        "government agency",
+        "advertising agency",
+        "employment agency"
+      ],
+      "examples": [
+        {
+          "ar": "حجزنا عطلتنا عن طريق وكالة سفر.",
+          "en": "We booked our vacation through a travel agency."
+        },
+        {
+          "en": "A local agency helped him find a job.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We booked the tour through a travel ___.",
+        "options": [
+          "agenda",
+          "agency",
+          "affair"
+        ],
+        "correct_index": 1,
+        "explanation_en": "An agency is an organization that provides a particular service."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-18",
+      "source_item_id": "agenda",
+      "word": "agenda",
+      "level": "B2",
+      "meaning_ar": "جدول أعمال",
+      "definition_en": "A list of topics to discuss at a meeting, or a plan of goals.",
+      "ipa": "/əˈdʒendə/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "meeting agenda",
+        "set the agenda",
+        "item on the agenda",
+        "political agenda"
+      ],
+      "examples": [
+        {
+          "ar": "البند الأول في جدول الأعمال هو الميزانية.",
+          "en": "The first item on the agenda is the budget."
+        },
+        {
+          "en": "The final item on today's agenda is staff training.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The first item on the meeting ___ is the budget.",
+        "options": [
+          "agenda",
+          "agency",
+          "anniversary"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An agenda is a list of topics for a meeting or plan."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-19",
+      "source_item_id": "aggressive",
+      "word": "aggressive",
+      "level": "B2",
+      "meaning_ar": "عدواني",
+      "definition_en": "Behaving in an angry, violent, or overly forceful way.",
+      "ipa": "/əˈɡresɪv/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "aggressive behavior",
+        "aggressive approach",
+        "become aggressive",
+        "aggressive marketing"
+      ],
+      "examples": [
+        {
+          "ar": "أصبح الكلب عدوانيًا عندما اقترب شخص غريب.",
+          "en": "The dog became aggressive when a stranger came near."
+        },
+        {
+          "en": "The dog may become aggressive if it feels threatened.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The player was warned for his ___ behavior.",
+        "options": [
+          "acceptable",
+          "aggressive",
+          "accurate"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Aggressive describes behavior that is forceful, hostile, or angry."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-20",
+      "source_item_id": "aid",
+      "word": "aid",
+      "level": "B2",
+      "meaning_ar": "مساعدة",
+      "definition_en": "Help or support given to someone who needs it; to help someone.",
+      "ipa": "/eɪd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "first aid",
+        "financial aid",
+        "humanitarian aid",
+        "come to someone's aid"
+      ],
+      "examples": [
+        {
+          "ar": "معرفة الإسعافات الأولية يمكن أن تنقذ حياة إنسان.",
+          "en": "Knowing first aid can save a person's life."
+        },
+        {
+          "en": "The charity provides food and medical aid to families.",
+          "ar": "مثال إضافي يحتاج إلى مراجعة تحريرية عربية قبل النشر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Basic ___ training can help you respond in an emergency.",
+        "options": [
+          "first aid",
+          "actual cost",
+          "absolute silence"
+        ],
+        "correct_index": 0,
+        "explanation_en": "First aid is immediate basic help given to an injured or ill person."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
