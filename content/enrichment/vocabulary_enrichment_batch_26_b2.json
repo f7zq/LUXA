@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-26",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-25",
+    "source_order_start": 460,
+    "source_order_end": 479
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Next 20 uncovered B2 source records in canonical alphabetical item_id order after batch 25.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged in the source.",
+    "Each entry adds four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "Arabic supplemental content and examples require editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-461",
+      "source_item_id": "revolution",
+      "word": "revolution",
+      "level": "B2",
+      "meaning_ar": "ثورة؛ تحول جذري",
+      "definition_en": "A complete change in a country's government, or a major and rapid change in technology or ways of living.",
+      "ipa": "/ˌrevəˈluːʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "technological revolution",
+        "industrial revolution",
+        "bring about a revolution",
+        "revolution in science"
+      ],
+      "examples": [
+        {
+          "en": "Smartphones brought a real revolution in how we communicate daily.",
+          "ar": "أحدثت الهواتف الذكية ثورة حقيقية في طريقة تواصلنا اليومي."
+        },
+        {
+          "en": "The industrial revolution changed how people worked and traveled.",
+          "ar": "غيّرت الثورة الصناعية طريقة عمل الناس وسفرهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The internet caused a major ___ in communication.",
+        "options": [
+          "revolution",
+          "resolution",
+          "reputation"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Revolution means a major or complete change."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-462",
+      "source_item_id": "reward",
+      "word": "reward",
+      "level": "B2",
+      "meaning_ar": "مكافأة؛ يكافئ",
+      "definition_en": "Money or something good given for effort, good behavior, or help; to give someone such a thing.",
+      "ipa": "/rɪˈwɔːrd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "receive a reward",
+        "reward someone for",
+        "financial reward",
+        "reward hard work"
+      ],
+      "examples": [
+        {
+          "en": "Feeling proud of your progress is the best reward for hard study.",
+          "ar": "الشعور بالفخر بتقدمك هو أفضل مكافأة على الدراسة الجادة."
+        },
+        {
+          "en": "The teacher rewarded the class for working together.",
+          "ar": "كافأ المعلم الفصل على العمل معًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company offered a ___ for finding the lost bag.",
+        "options": [
+          "reward",
+          "review",
+          "result"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A reward is something given in return for effort or help."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-463",
+      "source_item_id": "rhythm",
+      "word": "rhythm",
+      "level": "B2",
+      "meaning_ar": "إيقاع؛ نسق منتظم",
+      "definition_en": "A strong, regular, repeated pattern of sounds, beats, or movements.",
+      "ipa": "/ˈrɪðəm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "natural rhythm",
+        "steady rhythm",
+        "sense of rhythm",
+        "rhythm of speech"
+      ],
+      "examples": [
+        {
+          "en": "Natural English speech has a smooth rhythm of stressed and unstressed words.",
+          "ar": "للحديث الإنجليزي الطبيعي إيقاع سلس من الكلمات المشددة وغير المشددة."
+        },
+        {
+          "en": "The drummer kept the rhythm throughout the song.",
+          "ar": "حافظ عازف الطبول على الإيقاع طوال الأغنية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Try to follow the ___ of the music.",
+        "options": [
+          "rhythm",
+          "range",
+          "route"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rhythm is a repeated pattern of sounds or movement."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-464",
+      "source_item_id": "rid",
+      "word": "rid",
+      "level": "B2",
+      "meaning_ar": "يتخلص من؛ يحرر من",
+      "definition_en": "To remove something unwanted or free someone or something from an annoying problem; commonly used in get rid of.",
+      "ipa": "/rɪd/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "get rid of",
+        "rid the room of",
+        "rid yourself of",
+        "completely rid"
+      ],
+      "examples": [
+        {
+          "en": "Let's clean the closet and get rid of old clothes we never wear.",
+          "ar": "لننظف الخزانة ونتخلص من الملابس القديمة التي لا نرتديها أبدًا."
+        },
+        {
+          "en": "The new filter helps rid the water of unpleasant smells.",
+          "ar": "يساعد المرشح الجديد على تخليص الماء من الروائح غير المستحبة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need to get ___ of these broken boxes.",
+        "options": [
+          "rid",
+          "ride",
+          "rise"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Get rid of means remove something unwanted."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-465",
+      "source_item_id": "root",
+      "word": "root",
+      "level": "B2",
+      "meaning_ar": "جذر؛ أصل؛ سبب أساسي",
+      "definition_en": "The part of a plant that grows underground, or the main origin or cause of something.",
+      "ipa": "/ruːt/ (or /rʊt/)",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "tree root",
+        "root cause",
+        "root system",
+        "root of the problem"
+      ],
+      "examples": [
+        {
+          "en": "Deep tree roots hold the soil together and absorb rainwater.",
+          "ar": "تمسك جذور الأشجار العميقة التربة معًا وتمتص مياه الأمطار."
+        },
+        {
+          "en": "Lack of communication was the root of the disagreement.",
+          "ar": "كان نقص التواصل أصل الخلاف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report identified the ___ cause of the delay.",
+        "options": [
+          "root",
+          "route",
+          "roof"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Root cause means the basic or original reason for a problem."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-466",
+      "source_item_id": "rub",
+      "word": "rub",
+      "level": "B2",
+      "meaning_ar": "يفرك؛ يدلك",
+      "definition_en": "To press a hand, cloth, or object firmly back and forth over a surface.",
+      "ipa": "/rʌb/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "rub your hands",
+        "rub gently",
+        "rub against",
+        "rub something clean"
+      ],
+      "examples": [
+        {
+          "en": "Don't rub your eyes when they itch; rinse them with clean water.",
+          "ar": "لا تفرك عينيك عندما تشعر بحكة؛ اشطفهما بماء نظيف."
+        },
+        {
+          "en": "He rubbed the table with a soft cloth.",
+          "ar": "فرك الطاولة بقطعة قماش ناعمة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please don't ___ the wet paint.",
+        "options": [
+          "rub",
+          "rob",
+          "run"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rub means move something back and forth against a surface."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-467",
+      "source_item_id": "rubber",
+      "word": "rubber",
+      "level": "B2",
+      "meaning_ar": "مطاط؛ مصنوع من المطاط",
+      "definition_en": "A strong, flexible material that can stretch and is used to make tires, gloves, and bands.",
+      "ipa": "/ˈrʌbɚ/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "rubber gloves",
+        "rubber band",
+        "rubber boots",
+        "natural rubber"
+      ],
+      "examples": [
+        {
+          "en": "Wear rubber gloves when using strong kitchen cleaning liquids.",
+          "ar": "ارتدِ قفازات مطاطية عند استخدام سوائل تنظيف المطبخ القوية."
+        },
+        {
+          "en": "The rubber band stretched but did not break.",
+          "ar": "تمدد الشريط المطاطي لكنه لم ينقطع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "These boots are made of ___ to keep your feet dry.",
+        "options": [
+          "rubber",
+          "ribbon",
+          "robber"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rubber is a flexible material used in products such as boots and tires."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-468",
+      "source_item_id": "rural",
+      "word": "rural",
+      "level": "B2",
+      "meaning_ar": "ريفي؛ متعلق بالريف",
+      "definition_en": "Connected with or located in the countryside, away from large cities; the opposite of urban.",
+      "ipa": "/ˈrʊrəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "rural area",
+        "rural community",
+        "rural life",
+        "rural development"
+      ],
+      "examples": [
+        {
+          "en": "Life in rural areas is usually quieter and slower than city life.",
+          "ar": "الحياة في المناطق الريفية تكون عادة أهدأ وأبطأ من حياة المدينة."
+        },
+        {
+          "en": "The project will bring internet access to rural villages.",
+          "ar": "سيوفر المشروع خدمة الإنترنت للقرى الريفية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Many ___ communities depend on farming.",
+        "options": [
+          "rural",
+          "royal",
+          "remote"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rural describes places or communities in the countryside."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-469",
+      "source_item_id": "rush",
+      "word": "rush",
+      "level": "B2",
+      "meaning_ar": "يندفع؛ يستعجل؛ زحام",
+      "definition_en": "To move or do something very quickly; a hurried movement or a busy crowded period.",
+      "ipa": "/rʌʃ/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "rush hour",
+        "in a rush",
+        "rush to judgment",
+        "rush into a decision"
+      ],
+      "examples": [
+        {
+          "en": "Try to leave early so you don't get stuck in morning rush hour.",
+          "ar": "حاول أن تغادر مبكرًا حتى لا تعلق في زحام ساعة الذروة الصباحية."
+        },
+        {
+          "en": "Don't rush your answer; take a moment to think.",
+          "ar": "لا تتعجل إجابتك؛ خذ لحظة للتفكير."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The streets are busy during the morning ___ hour.",
+        "options": [
+          "rush",
+          "rest",
+          "road"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Rush hour is a time when many people travel at once."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-470",
+      "source_item_id": "satellite",
+      "word": "satellite",
+      "level": "B2",
+      "meaning_ar": "قمر صناعي؛ تابع",
+      "definition_en": "An object placed in orbit around Earth for communication, weather, or GPS, or a natural moon orbiting a planet.",
+      "ipa": "/ˈsætəlaɪt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "weather satellite",
+        "satellite image",
+        "satellite communication",
+        "launch a satellite"
+      ],
+      "examples": [
+        {
+          "en": "Weather satellites help scientists track storms accurately from space.",
+          "ar": "تساعد أقمار الطقس الصناعية العلماء على تتبع العواصف بدقة من الفضاء."
+        },
+        {
+          "en": "The satellite sends signals to receivers on the ground.",
+          "ar": "يرسل القمر الصناعي إشارات إلى أجهزة الاستقبال على الأرض."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A weather ___ can help track a storm.",
+        "options": [
+          "satellite",
+          "submarine",
+          "spaceship"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A satellite travels in orbit around a planet or another object."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-471",
+      "source_item_id": "satisfied",
+      "word": "satisfied",
+      "level": "B2",
+      "meaning_ar": "راضٍ؛ مكتفٍ",
+      "definition_en": "Pleased because you got what you wanted or expected; no longer needing or wanting more.",
+      "ipa": "/ˈsætɪsfaɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "feel satisfied",
+        "fully satisfied",
+        "satisfied customer",
+        "satisfied with the result"
+      ],
+      "examples": [
+        {
+          "en": "Most customers were very satisfied with the fast delivery service.",
+          "ar": "كان معظم العملاء راضين جدًا عن خدمة التوصيل السريعة."
+        },
+        {
+          "en": "She felt satisfied after completing the difficult project.",
+          "ar": "شعرت بالرضا بعد إكمال المشروع الصعب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The guests were ___ with the service.",
+        "options": [
+          "satisfied",
+          "satisfying",
+          "satisfaction"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Satisfied describes how a person feels when expectations are met."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-472",
+      "source_item_id": "satisfy",
+      "word": "satisfy",
+      "level": "B2",
+      "meaning_ar": "يرضي؛ يلبي؛ يشبع",
+      "definition_en": "To please someone by giving them what they want or need, or to meet a requirement or rule.",
+      "ipa": "/ˈsætɪsfaɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "satisfy a need",
+        "satisfy a requirement",
+        "satisfy customers",
+        "fully satisfy"
+      ],
+      "examples": [
+        {
+          "en": "A healthy snack of fruit and nuts can easily satisfy afternoon hunger.",
+          "ar": "يمكن لوجبة خفيفة صحية من الفاكهة والمكسرات أن تسد جوع بعد الظهر بسهولة."
+        },
+        {
+          "en": "The explanation did not satisfy the teacher.",
+          "ar": "لم يرضِ التفسير المعلم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The documents must ___ the entry requirements.",
+        "options": [
+          "satisfy",
+          "satisfied",
+          "satisfaction"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Satisfy is a verb meaning meet a need, condition, or expectation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-473",
+      "source_item_id": "saving",
+      "word": "saving",
+      "level": "B2",
+      "meaning_ar": "توفير؛ مبلغ مُدخر",
+      "definition_en": "An amount of money, time, or energy not spent; savings can also mean money kept for future use.",
+      "ipa": "/ˈseɪvɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "cost saving",
+        "time saving",
+        "make a saving",
+        "personal savings"
+      ],
+      "examples": [
+        {
+          "en": "Cooking lunch at home brings big savings compared to eating out daily.",
+          "ar": "يحقق طهي الغداء في المنزل توفيرًا كبيرًا مقارنة بالأكل خارج المنزل يوميًا."
+        },
+        {
+          "en": "The new route offers a saving of twenty minutes.",
+          "ar": "يوفر الطريق الجديد عشرين دقيقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Buying in bulk can lead to a cost ___.",
+        "options": [
+          "saving",
+          "salary",
+          "sale"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A saving is an amount of money, time, or effort that is not spent."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-474",
+      "source_item_id": "scale",
+      "word": "scale",
+      "level": "B2",
+      "meaning_ar": "ميزان؛ مقياس؛ نطاق",
+      "definition_en": "A device for weighing, a range of numbers used for measurement, or the relative size or level of something.",
+      "ipa": "/skeɪl/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "on a scale of",
+        "large scale",
+        "scale model",
+        "weighing scale"
+      ],
+      "examples": [
+        {
+          "en": "On a scale of one to ten, how easy did you find this lesson?",
+          "ar": "على مقياس من واحد إلى عشرة، ما مدى سهولة هذا الدرس برأيك؟"
+        },
+        {
+          "en": "The company plans to scale its service to more cities.",
+          "ar": "تخطط الشركة لتوسيع خدمتها لتشمل مدنًا أكثر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Rate your experience on a ___ of one to five.",
+        "options": [
+          "scale",
+          "stage",
+          "score"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A scale is a system of numbers used to measure or compare something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-475",
+      "source_item_id": "scream",
+      "word": "scream",
+      "level": "B2",
+      "meaning_ar": "يصرخ؛ صرخة",
+      "definition_en": "To cry out in a loud, high voice because of fear, pain, or excitement; a loud, high cry.",
+      "ipa": "/skriːm/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "scream loudly",
+        "scream with excitement",
+        "hear a scream",
+        "let out a scream"
+      ],
+      "examples": [
+        {
+          "en": "The kids started to scream with excitement on the roller coaster.",
+          "ar": "بدأ الأطفال يصرخون بحماس على أفعوانية الملاهي."
+        },
+        {
+          "en": "She screamed when she saw the surprise.",
+          "ar": "صرخت عندما رأت المفاجأة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The children began to ___ when the ride started.",
+        "options": [
+          "scream",
+          "whisper",
+          "smile"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Scream means make a very loud, high sound."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-476",
+      "source_item_id": "sector",
+      "word": "sector",
+      "level": "B2",
+      "meaning_ar": "قطاع؛ مجال",
+      "definition_en": "A distinct part of a country's economy, business world, or society, such as the public or private sector.",
+      "ipa": "/ˈsektɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "public sector",
+        "private sector",
+        "technology sector",
+        "business sector"
+      ],
+      "examples": [
+        {
+          "en": "Many university graduates find jobs in the growing technology sector.",
+          "ar": "يجد كثير من خريجي الجامعات وظائف في قطاع التكنولوجيا المتنامي."
+        },
+        {
+          "en": "The health sector needs more trained workers.",
+          "ar": "يحتاج قطاع الصحة إلى مزيد من العمال المدربين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She works in the public ___ rather than for a private company.",
+        "options": [
+          "sector",
+          "section",
+          "service"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A sector is a distinct part of the economy or society."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-477",
+      "source_item_id": "secure",
+      "word": "secure",
+      "level": "B2",
+      "meaning_ar": "يؤمّن؛ آمن؛ يحصل على",
+      "definition_en": "To make something safe, fasten it firmly, or obtain it; safe and unlikely to fail or be harmed.",
+      "ipa": "/sɪˈkjʊr/",
+      "part_of_speech": "Verb, Adjective",
+      "collocations": [
+        "secure a job",
+        "secure a password",
+        "secure funding",
+        "safe and secure"
+      ],
+      "examples": [
+        {
+          "en": "Make sure your online banking password is long and secure.",
+          "ar": "تأكد من أن كلمة مرور حسابك البنكي الإلكتروني طويلة وآمنة."
+        },
+        {
+          "en": "The team secured funding for the new project.",
+          "ar": "حصل الفريق على تمويل للمشروع الجديد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Use a strong password to keep your account ___.",
+        "options": [
+          "secure",
+          "secretly",
+          "certain"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Secure as an adjective means safe and protected."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-478",
+      "source_item_id": "seek",
+      "word": "seek",
+      "level": "B2",
+      "meaning_ar": "يسعى إلى؛ يلتمس",
+      "definition_en": "To look for something or try to get help, advice, or an opportunity; more formal than look for.",
+      "ipa": "/siːk/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "seek advice",
+        "seek help",
+        "seek employment",
+        "seek permission"
+      ],
+      "examples": [
+        {
+          "en": "Don't hesitate to seek advice from someone with more experience.",
+          "ar": "لا تتردد في طلب المشورة من شخص لديه خبرة أكبر."
+        },
+        {
+          "en": "The organization seeks to improve access to education.",
+          "ar": "تسعى المنظمة إلى تحسين الوصول إلى التعليم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You should ___ medical advice if the problem continues.",
+        "options": [
+          "seek",
+          "send",
+          "save"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Seek means try to find or obtain something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-479",
+      "source_item_id": "select",
+      "word": "select",
+      "level": "B2",
+      "meaning_ar": "يختار؛ ينتقي",
+      "definition_en": "To choose someone or something carefully from a group or menu; more formal than choose.",
+      "ipa": "/sɪˈlekt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "select an option",
+        "carefully select",
+        "select a candidate",
+        "select from a list"
+      ],
+      "examples": [
+        {
+          "en": "Select your preferred language from the drop-down menu at the top.",
+          "ar": "اختر لغتك المفضلة من القائمة المنسدلة في الأعلى."
+        },
+        {
+          "en": "The teacher selected three students to present their projects.",
+          "ar": "اختار المعلم ثلاثة طلاب لعرض مشروعاتهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please ___ one answer from the list.",
+        "options": [
+          "select",
+          "collect",
+          "protect"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Select means choose something from a group."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-480",
+      "source_item_id": "selection",
+      "word": "selection",
+      "level": "B2",
+      "meaning_ar": "تشكيلة؛ اختيار؛ مجموعة مختارة",
+      "definition_en": "A group of things chosen from a larger number, or the act of choosing carefully.",
+      "ipa": "/sɪˈlekʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "wide selection",
+        "selection of books",
+        "make a selection",
+        "final selection"
+      ],
+      "examples": [
+        {
+          "en": "That small bookstore has an excellent selection of travel guides.",
+          "ar": "يحتوي متجر الكتب الصغير ذلك على تشكيلة ممتازة من أدلة السفر."
+        },
+        {
+          "en": "The final selection will be announced tomorrow.",
+          "ar": "سيُعلن عن الاختيار النهائي غدًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The store offers a wide ___ of affordable laptops.",
+        "options": [
+          "selection",
+          "select",
+          "selective"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A selection is a group of things chosen from a larger set."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
