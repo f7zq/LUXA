@@ -83,3 +83,6 @@
 
 - [تدقيق بنك القصص الـ45 وإصلاحات الأسئلة](LUXA-STORY-BANK-AUDIT-V0.8.1.md)
 - [حزمة إصلاح الأسئلة الخمسة (لم تُدمج بعد)](../../content/story_question_repairs_v0.8.1.json)
+
+- [تقرير دفعة إثراء المفردات الأولى (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-01-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة الأولى](../../content/vocabulary_enrichment_batch_01_v0.8.1.json)
