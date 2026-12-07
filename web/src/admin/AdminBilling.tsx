@@ -3,6 +3,7 @@ import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { adminApi, type Coupon, type Subscriber, type Transaction } from './api';
 import { usePrices, type PlanId } from '../lib/prices';
+import { LIMIT_KEYS, useLimits } from '../lib/limits';
 import { useI18n } from '../i18n';
 
 /* الشاشة 5 — الاشتراكات والمدفوعات. أربعة تبويبات: المشتركون، المعاملات، الخطط، الكوبونات.
@@ -24,6 +25,7 @@ export function AdminBilling() {
   const [subState, setSubState] = useState<Subscriber['state'] | 'all'>('all');
   const [txState, setTxState] = useState<Transaction['state'] | 'all'>('all');
   const [prices, setPrices] = usePrices();
+  const [limits, setLimits] = useLimits();
 
   const load = useCallback(() => {
     setFailed(false);
@@ -49,6 +51,11 @@ export function AdminBilling() {
   const setPrice = (id: PlanId, raw: string) => {
     const digits = raw.replace(/[^\d]/g, '');
     setPrices((p) => ({ ...p, [id]: digits ? Number(digits) : null }));
+  };
+
+  const setLimit = (id: PlanId, key: (typeof LIMIT_KEYS)[number], raw: string) => {
+    const digits = raw.replace(/[^\d]/g, '');
+    setLimits((l) => ({ ...l, [id]: { ...l[id], [key]: digits ? Number(digits) : null } }));
   };
 
   const pill = (on: boolean) =>
@@ -219,6 +226,31 @@ export function AdminBilling() {
                   ))}
                 </div>
                 <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.priceNote}</p>
+                <b className="mt-2 text-[12px] font-bold text-ink">{d.limitsTitle}</b>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {PLAN_IDS.map((id) => (
+                    <div key={id} className="card flex flex-col gap-1.5 p-3">
+                      <b className="text-[11.5px] font-bold text-ink">
+                        {id === 'kids' ? t.kidsLock.planName : t.subscription[id === 'm1' ? 'perMonth' : id === 'm2' ? 'perTwoMonths' : 'perYear']}
+                      </b>
+                      {LIMIT_KEYS.map((k) => (
+                        <label key={k} className="flex items-center justify-between gap-2">
+                          <span className="text-[10.5px] text-ink3">{d.limitLabels[k]}</span>
+                          <input
+                            value={limits[id][k] === null ? '' : String(limits[id][k])}
+                            onChange={(e) => setLimit(id, k, e.target.value)}
+                            inputMode="numeric"
+                            dir="ltr"
+                            placeholder={d.limitEmpty}
+                            aria-label={d.limitLabels[k]}
+                            className="h-7 w-24 flex-none rounded-[7px] border border-line bg-surface2 px-2 font-en text-[11px] font-bold text-ink outline-none placeholder:text-[10px] placeholder:font-normal placeholder:text-ink3 focus:border-gold/60"
+                          />
+                        </label>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.limitsNote}</p>
               </>
             )}
 
