@@ -24,6 +24,9 @@
 | Integrated skills activity bank (25 drafts) | Structurally validated; editorial review pending |
 | 90-day integrated skill coverage overlay | Structurally validated (90 days); content/CEFR review pending |
 | Content production pipeline | Draft created |
+| Story bank (45) structural audit | Completed; editorial and asset gates open |
+| Five missing story questions | Patch authored; not merged into canonical source |
+| Vocabulary enrichment batch 01 (20 entries) | Structurally validated; editorial review and merge pending |
 | Composite pack requirements | Draft created |
 
 ## Not claimed as complete
@@ -44,6 +47,7 @@
 6. Implement in small vertical slices, with separate approval for schema, RLS, Storage, production, and deployment changes.
 
 ## Version history
+- **v0.8.1 continuation:** Story bank audit, five-question repair patch, and first 20-entry vocabulary enrichment patch. Both content patches remain separate from canonical source pending review/size-safe merge.
 - **v0.8:** Algorithms 48–50, 25 integrated skill activity drafts, skills curriculum specification, content production pipeline, and composite-pack requirements.
 - **v0.6:** Algorithms 24–32, social/learning event contracts, release readiness checklist.
 - **v0.7:** Algorithms 33–47, system dependency matrix, architecture decision records, specification quality standard.
