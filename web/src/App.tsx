@@ -88,6 +88,7 @@ const Profile = screen(() => import('./screens/Profile'), 'Profile');
 const ProfileAchievements = screen(() => import('./screens/ProfileAchievements'), 'ProfileAchievements');
 const ProfileSettings = screen(() => import('./screens/ProfileSettings'), 'ProfileSettings');
 const Notifications = screen(() => import('./screens/Notifications'), 'Notifications');
+const AdminHome = screen(() => import('./admin/AdminHome'), 'AdminHome');
 const Admin = screen(() => import('./screens/Admin'), 'Admin');
 const AdminReports = screen(() => import('./screens/Admin'), 'AdminReports');
 const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
@@ -157,7 +158,8 @@ const BUILT: Record<string, ComponentType> = {
   '/settings': () => <ProfileSettings standalone />,
   '/profile/settings': () => <Navigate to="/settings" replace />,
   '/notifications': Notifications,
-  '/admin': Admin,
+  '/admin': AdminHome,
+  '/admin/hub': Admin,
   '/admin/reports': AdminReports,
   '/messages': Messages,
   '/messages/thread': () => <Thread />,

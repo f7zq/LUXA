@@ -1,0 +1,188 @@
+/* One services layer for the admin panel. Every admin screen reads through these functions and nothing else, so
+   the day a real backend exists only the bodies here change and the screens stay as they are.
+
+   The rows below are the approved mockup's sample content, shaped the way a server would return them. Nothing
+   here is saved: the panel is a front end, and it says so on every screen. */
+
+export type Role = 'owner' | 'admin' | 'editor' | 'moderator';
+export type PlanId = 'single' | 'twoMonth' | 'year' | 'kids' | 'none';
+export type AccountState = 'active' | 'suspended' | 'blocked' | 'pending';
+
+export type AdminUser = {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  plan: PlanId;
+  state: AccountState;
+  joinedAt: string;
+  lastSeenAt: string;
+  lessonsDone: number;
+};
+
+export type Lesson = {
+  id: string;
+  title: string;
+  unit: string;
+  level: string;
+  state: 'draft' | 'scheduled' | 'published' | 'archived';
+  minutes: number;
+  updatedAt: string;
+};
+
+export type Subscriber = {
+  id: string;
+  name: string;
+  plan: PlanId;
+  state: 'active' | 'trial' | 'late' | 'canceled' | 'ended';
+  renewsAt: string;
+  method: string;
+};
+
+export type Transaction = {
+  id: string;
+  user: string;
+  /* The owner sets prices; until then a payment row carries no amount rather than a made-up one. */
+  amount: number | null;
+  method: string;
+  state: 'paid' | 'pending' | 'refunded' | 'failed';
+  at: string;
+};
+
+export type Coupon = { code: string; off: number; used: number; cap: number; expiresAt: string };
+
+export type QueueItem = {
+  id: string;
+  kind: 'post' | 'comment';
+  author: string;
+  body: string;
+  reason: string;
+  reports: number;
+  at: string;
+};
+
+export type Ticket = {
+  id: string;
+  user: string;
+  subject: string;
+  priority: 'low' | 'normal' | 'high';
+  state: 'new' | 'open' | 'waiting' | 'closed';
+  at: string;
+};
+
+export type AuditEntry = { id: string; actor: string; action: string; target: string; at: string };
+
+export type DayPoint = { day: string; signups: number; revenue: number };
+
+export type Stats = {
+  signupsToday: number;
+  activeSubs: number;
+  /* null while no price is set, so the screen shows no revenue instead of an invented figure. */
+  monthRevenue: number | null;
+  completion: number;
+  series: DayPoint[];
+  needsAction: { key: 'reports' | 'tickets' | 'payments'; count: number }[];
+  activity: { key: 'signup' | 'subscription' | 'post' | 'ticket'; who: string; at: string }[];
+};
+
+const USERS: AdminUser[] = [
+  { id: 'u-1041', name: 'مصطفى الجوهري', email: 'mostafa@example.com', role: 'owner', plan: 'year', state: 'active', joinedAt: '2026-11-02', lastSeenAt: '2026-12-07', lessonsDone: 24 },
+  { id: 'u-1042', name: 'سلوى عبد الرحمن', email: 'salwa@example.com', role: 'moderator', plan: 'twoMonth', state: 'active', joinedAt: '2026-11-09', lastSeenAt: '2026-12-06', lessonsDone: 18 },
+  { id: 'u-1043', name: 'يوسف كامل', email: 'youssef@example.com', role: 'editor', plan: 'single', state: 'active', joinedAt: '2026-11-14', lastSeenAt: '2026-12-05', lessonsDone: 11 },
+  { id: 'u-1044', name: 'مريم الجندي', email: 'mariam@example.com', role: 'admin', plan: 'year', state: 'active', joinedAt: '2026-10-21', lastSeenAt: '2026-12-07', lessonsDone: 32 },
+  { id: 'u-1045', name: 'نورهان سعيد', email: 'nourhan@example.com', role: 'moderator', plan: 'kids', state: 'suspended', joinedAt: '2026-11-28', lastSeenAt: '2026-12-01', lessonsDone: 4 },
+  { id: 'u-1046', name: 'كريم فؤاد', email: 'karim@example.com', role: 'moderator', plan: 'none', state: 'pending', joinedAt: '2026-12-04', lastSeenAt: '2026-12-04', lessonsDone: 0 },
+];
+
+const LESSONS: Lesson[] = [
+  { id: 'l-01', title: 'التحيات والتعريف بالنفس', unit: 'الوحدة الأولى', level: 'A1', state: 'published', minutes: 12, updatedAt: '2026-12-03' },
+  { id: 'l-02', title: 'الأرقام والأسعار', unit: 'الوحدة الأولى', level: 'A1', state: 'published', minutes: 15, updatedAt: '2026-12-04' },
+  { id: 'l-03', title: 'في المقهى', unit: 'الوحدة الثانية', level: 'A2', state: 'scheduled', minutes: 14, updatedAt: '2026-12-06' },
+  { id: 'l-04', title: 'السؤال عن الطريق', unit: 'الوحدة الثانية', level: 'A2', state: 'draft', minutes: 11, updatedAt: '2026-12-06' },
+  { id: 'l-05', title: 'العمل والمهن', unit: 'الوحدة الثالثة', level: 'B1', state: 'archived', minutes: 18, updatedAt: '2026-11-19' },
+];
+
+const SUBSCRIBERS: Subscriber[] = [
+  { id: 's-01', name: 'مصطفى الجوهري', plan: 'year', state: 'active', renewsAt: '2027-01-18', method: 'فودافون كاش' },
+  { id: 's-02', name: 'مريم الجندي', plan: 'year', state: 'active', renewsAt: '2027-01-02', method: 'إنستاباي' },
+  { id: 's-03', name: 'سلوى عبد الرحمن', plan: 'twoMonth', state: 'late', renewsAt: '2026-12-02', method: 'فودافون كاش' },
+  { id: 's-04', name: 'نورهان سعيد', plan: 'kids', state: 'trial', renewsAt: '2026-12-11', method: 'فودافون كاش' },
+  { id: 's-05', name: 'يوسف كامل', plan: 'single', state: 'ended', renewsAt: '2026-11-28', method: 'فودافون كاش' },
+];
+
+const TRANSACTIONS: Transaction[] = [
+  { id: 't-4821', user: 'محمد عادل', amount: null, method: 'فودافون كاش', state: 'paid', at: '2026-12-04' },
+  { id: 't-4820', user: 'مريم الجندي', amount: null, method: 'إنستاباي', state: 'paid', at: '2026-12-03' },
+  { id: 't-4819', user: 'سلوى عبد الرحمن', amount: null, method: 'إنستاباي', state: 'pending', at: '2026-12-03' },
+  { id: 't-4818', user: 'أحمد سامي', amount: null, method: 'بطاقة', state: 'failed', at: '2026-12-02' },
+  { id: 't-4817', user: 'يوسف الشريف', amount: null, method: 'فودافون كاش', state: 'refunded', at: '2026-12-01' },
+];
+
+const COUPONS: Coupon[] = [
+  { code: 'LUXA10', off: 10, used: 42, cap: 100, expiresAt: '2026-12-31' },
+  { code: 'WELCOME', off: 25, used: 118, cap: 200, expiresAt: '2027-01-15' },
+  { code: 'RAMADAN', off: 15, used: 200, cap: 200, expiresAt: '2026-04-10' },
+];
+
+const QUEUE: QueueItem[] = [
+  { id: 'q-01', kind: 'post', author: 'كريم فؤاد', body: 'منشور في قسم الأسئلة يحتوي رابطًا خارجيًا.', reason: 'رابط خارجي', reports: 3, at: '2026-12-07' },
+  { id: 'q-02', kind: 'comment', author: 'نورهان سعيد', body: 'تعليق مكرر على المنشور نفسه خمس مرات.', reason: 'تكرار', reports: 2, at: '2026-12-07' },
+  { id: 'q-03', kind: 'post', author: 'يوسف كامل', body: 'منشور في قسم الترحيب بكلمة من الكلمات المحظورة.', reason: 'كلمة محظورة', reports: 1, at: '2026-12-06' },
+];
+
+const TICKETS: Ticket[] = [
+  { id: 'k-301', user: 'سلوى عبد الرحمن', subject: 'لم يُفعَّل الاشتراك بعد التحويل', priority: 'high', state: 'new', at: '2026-12-07' },
+  { id: 'k-300', user: 'يوسف كامل', subject: 'سؤال عن شهادة إتمام الوحدة', priority: 'normal', state: 'open', at: '2026-12-06' },
+  { id: 'k-299', user: 'نورهان سعيد', subject: 'باقة الأطفال وموافقة ولي الأمر', priority: 'normal', state: 'waiting', at: '2026-12-05' },
+  { id: 'k-298', user: 'أحمد سامي', subject: 'خطأ في نطق كلمة داخل الدرس', priority: 'low', state: 'closed', at: '2026-12-03' },
+];
+
+const AUDIT: AuditEntry[] = [
+  { id: 'a-01', actor: 'مريم الجندي', action: 'تغيير دور', target: 'يوسف كامل · محرر', at: '2026-12-06 14:12' },
+  { id: 'a-02', actor: 'مصطفى الجوهري', action: 'تعليق حساب', target: 'نورهان سعيد', at: '2026-12-05 09:40' },
+  { id: 'a-03', actor: 'سلوى عبد الرحمن', action: 'حذف منشور', target: 'منشور في قسم الأسئلة', at: '2026-12-04 18:03' },
+];
+
+/* Thirty days of sample movement, oldest first, so the range filter has something real to slice. */
+const SERIES: DayPoint[] = Array.from({ length: 30 }, (_, i) => {
+  const day = 8 + i;
+  const signups = 4 + ((i * 7) % 9);
+  return { day: `2026-12-${String(day).padStart(2, '0')}`, signups, revenue: signups * 450 };
+});
+
+const STATS: Stats = {
+  signupsToday: SERIES[SERIES.length - 1].signups,
+  activeSubs: SUBSCRIBERS.filter((s) => s.state === 'active').length,
+  monthRevenue: TRANSACTIONS.every((t) => t.amount === null)
+    ? null
+    : TRANSACTIONS.filter((t) => t.state === 'paid').reduce((sum, t) => sum + (t.amount ?? 0), 0),
+  completion: 62,
+  series: SERIES,
+  needsAction: [
+    { key: 'reports', count: QUEUE.length },
+    { key: 'tickets', count: TICKETS.filter((t) => t.state === 'new').length },
+    { key: 'payments', count: TRANSACTIONS.filter((t) => t.state === 'failed').length },
+  ],
+  activity: [
+    { key: 'signup', who: 'كريم فؤاد', at: '2026-12-07 09:12' },
+    { key: 'subscription', who: 'مريم الجندي', at: '2026-12-06 20:41' },
+    { key: 'post', who: 'سلوى عبد الرحمن', at: '2026-12-06 17:05' },
+    { key: 'ticket', who: 'نورهان سعيد', at: '2026-12-05 11:20' },
+  ],
+};
+
+/* Every call is a promise with a short delay, so a screen already has its loading state in place for the day the
+   body becomes a real request. */
+const later = <T>(value: T, ms = 140): Promise<T> => new Promise((resolve) => setTimeout(() => resolve(value), ms));
+
+export const adminApi = {
+  stats: () => later(STATS),
+  users: () => later(USERS),
+  lessons: () => later(LESSONS),
+  subscribers: () => later(SUBSCRIBERS),
+  transactions: () => later(TRANSACTIONS),
+  coupons: () => later(COUPONS),
+  queue: () => later(QUEUE),
+  tickets: () => later(TICKETS),
+  audit: () => later(AUDIT),
+};

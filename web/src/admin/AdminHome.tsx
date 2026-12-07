@@ -1,0 +1,138 @@
+import { useEffect, useMemo, useState } from 'react';
+import { AdminShell } from './AdminShell';
+import { useAdminCopy } from './copy';
+import { adminApi, type Stats } from './api';
+
+/* الشاشة 1 — الرئيسية. أربع بطاقات، رسم واحد للفترة المختارة، ما يحتاج إجراءً، آخر النشاط، واختصارات.
+   كل رقم يصل من طبقة الخدمات، والشاشة تقول ذلك في سطر واحد أسفل الرسم. */
+
+type Range = 7 | 30 | 90;
+
+function Spark({ points }: { points: { signups: number; revenue: number }[] }) {
+  const w = 100;
+  const h = 34;
+  const maxS = Math.max(1, ...points.map((p) => p.signups));
+  const maxR = Math.max(1, ...points.map((p) => p.revenue));
+  const line = points
+    .map((p, i) => `${(i / Math.max(1, points.length - 1)) * w},${h - (p.signups / maxS) * (h - 4) - 2}`)
+    .join(' ');
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-[92px] w-full" preserveAspectRatio="none" role="img" aria-hidden="true">
+      {points.map((p, i) => {
+        const bw = w / points.length;
+        const bh = (p.revenue / maxR) * (h - 8);
+        return <rect key={i} x={i * bw + bw * 0.25} y={h - bh} width={bw * 0.5} height={bh} className="fill-gold/25" />;
+      })}
+      <polyline points={line} fill="none" className="stroke-goldBright" strokeWidth="1.1" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+export function AdminHome() {
+  const c = useAdminCopy();
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [range, setRange] = useState<Range>(30);
+
+  useEffect(() => {
+    let alive = true;
+    void adminApi.stats().then((s) => {
+      if (alive) setStats(s);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const series = useMemo(() => (stats ? stats.series.slice(-range) : []), [stats, range]);
+  const fmt = (n: number) => n.toLocaleString('en-US');
+
+  const cards = stats
+    ? [
+        { key: 'signups' as const, value: fmt(stats.signupsToday) },
+        { key: 'subs' as const, value: fmt(stats.activeSubs) },
+        { key: 'revenue' as const, value: stats.monthRevenue === null ? null : fmt(stats.monthRevenue) },
+        { key: 'completion' as const, value: fmt(stats.completion) + '٪' },
+      ]
+    : [];
+
+  return (
+    <AdminShell section="home" title={c.home.title}>
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{c.home.lead}</p>
+
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+          {stats === null
+            ? [0, 1, 2, 3].map((i) => (
+                <div key={i} className="card h-[74px] animate-pulse p-3" aria-hidden="true" />
+              ))
+            : cards.filter((card) => card.value !== null).map((card) => (
+                <div key={card.key} className="card flex flex-col gap-1 p-3">
+                  <span className="text-[10px] text-ink3">{c.home.cards[card.key]}</span>
+                  <b className="font-en text-[22px] font-bold leading-none text-ink">{card.value}</b>
+                </div>
+              ))}
+        </div>
+
+        <section className="card flex flex-col gap-2 p-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <b className="text-[12px] font-bold text-ink">{c.home.chart}</b>
+            <div className="ms-auto flex gap-1 rounded-[8px] border border-line bg-surface2 p-0.5">
+              {([7, 30, 90] as Range[]).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRange(r)}
+                  aria-pressed={range === r}
+                  className={
+                    'min-h-7 rounded-[6px] px-2.5 text-[10.5px] font-semibold ' +
+                    (range === r ? 'bg-surface text-goldBright' : 'text-ink3')
+                  }
+                >
+                  {r === 7 ? c.home.range.d7 : r === 30 ? c.home.range.d30 : c.home.range.d90}
+                </button>
+              ))}
+            </div>
+          </div>
+          <Spark points={series} />
+          <span className="text-[10px] leading-[1.8] text-ink3">{c.home.chartHint}</span>
+        </section>
+
+        <div className="grid gap-3 lg:grid-cols-2">
+          <section className="card flex flex-col gap-1.5 p-3.5">
+            <b className="text-[12px] font-bold text-ink">{c.home.needs}</b>
+            {stats === null ? null : (
+              <ul className="m-0 flex list-none flex-col p-0">
+                {stats.needsAction.map((row) => (
+                  <li key={row.key} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{c.home.needsRows[row.key]}</span>
+                    <b className="font-en text-[12px] font-bold text-goldBright">{fmt(row.count)}</b>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="card flex flex-col gap-1.5 p-3.5">
+            <b className="text-[12px] font-bold text-ink">{c.home.activity}</b>
+            {stats === null ? null : (
+              <ul className="m-0 flex list-none flex-col p-0">
+                {stats.activity.map((row, i) => (
+                  <li key={i} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">
+                      {c.home.activityRows[row.key]} · {row.who}
+                    </span>
+                    <span dir="ltr" className="flex-none font-en text-[9.5px] text-ink3">
+                      {row.at}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+
+        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{c.home.mock}</p>
+      </div>
+    </AdminShell>
+  );
+}

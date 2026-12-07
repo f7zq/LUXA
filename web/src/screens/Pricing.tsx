@@ -37,9 +37,11 @@ export function Pricing() {
       <h1 className="m-0 mt-3 text-hero font-bold">{p.title}</h1>
       <p className="mb-0 mt-3 max-w-[62ch] text-base2 leading-[1.95] text-ink2">{p.intro}</p>
 
-      <h2 className="m-0 mt-8 text-base2 font-bold text-ink">{p.plansTitle}</h2>
+      {PLANS.every((plan) => plan.price === null) ? null : (
+        <h2 className="m-0 mt-8 text-base2 font-bold text-ink">{p.plansTitle}</h2>
+      )}
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        {PLANS.map((plan) => {
+        {PLANS.filter((plan) => plan.price !== null).map((plan) => {
           const best = plan.id === 'y1';
           return (
             <div
@@ -68,7 +70,9 @@ export function Pricing() {
           );
         })}
       </div>
-      <p className="mb-0 mt-2.5 text-[11px] leading-[1.9] text-ink3">{s.pricesNote}</p>
+      {PLANS.every((plan) => plan.price === null) ? null : (
+        <p className="mb-0 mt-2.5 text-[11px] leading-[1.9] text-ink3">{s.pricesNote}</p>
+      )}
 
       <h2 className="m-0 mt-8 text-base2 font-bold text-ink">{p.stepsTitle}</h2>
       <ol className="m-0 mt-3 list-none space-y-2.5 p-0">
