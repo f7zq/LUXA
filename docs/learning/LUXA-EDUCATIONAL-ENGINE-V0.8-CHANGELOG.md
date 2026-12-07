@@ -34,3 +34,10 @@
 See [v0.8 verification report](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md). The 25-activity JSON bank passed structural validation. Editorial, CEFR, Arabic, audio, accessibility, and learner-pilot reviews remain pending.
 
 - Added content/skill_coverage_90_day_v0.8.json and LUXA-SKILL-COVERAGE-90D.md: a 90-day skills overlay aligned to the existing 6+1 map, with 12 catch-up days and a final integrated assessment.
+
+
+## v0.8.1 continuation — story and vocabulary work
+- Added a structural/editorial audit of the 45-story bank.
+- Added a separate five-question repair patch for the five existing stories with only three questions. It is not merged into the canonical 3.78 MB content file.
+- Added a first vocabulary enrichment patch for 20 exact sense IDs: two collocations with Arabic meanings, a second bilingual example, and one retrieval question per entry.
+- Added verification reports and index links. All new content remains draft pending editorial review and safe merge.
