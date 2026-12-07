@@ -179,9 +179,7 @@ export function recommendNextActivities(input) {
   return {
     recommendations: selected,
     omitted: {
-      duplicate_or_same_target: eligible.length - selectedActivities.size - dueReviews.length - remediation.length - mandatory.length < 0
-        ? 0
-        : Math.max(0, eligible.length - selectedActivities.size),
+      eligible_not_selected: Math.max(0, eligible.length - selectedActivities.size),
       rejected_or_unavailable: rejected,
       session_budget_minutes_remaining: budget === null ? null : Math.max(0, budget - spent),
     },
