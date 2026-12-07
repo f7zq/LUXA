@@ -195,6 +195,39 @@
       "expected": {
         "reopen_finding": true
       }
+    },
+    {
+      "id": "CV-016",
+      "rule": "CASE_SENSITIVE_ANSWER_MATCH",
+      "input": {
+        "answer": "My name is Sara.",
+        "options": [
+          "my name is sara.",
+          "My name is Sara.",
+          "my Name is sara.",
+          "My name is sara."
+        ]
+      },
+      "expected": {
+        "exact_matches": 1,
+        "case_folded_matches": 4,
+        "valid": true
+      }
+    },
+    {
+      "id": "CV-017",
+      "rule": "NORMALIZED_DUPLICATE_OPTIONS",
+      "input": {
+        "options": [
+          "hello  world",
+          "hello world",
+          "Hello world"
+        ]
+      },
+      "expected": {
+        "exact_normalized_duplicates": 1,
+        "case_sensitive_distinct": 2
+      }
     }
   ]
 }
