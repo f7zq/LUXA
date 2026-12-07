@@ -214,3 +214,13 @@
 - [سياسة محرك الكتابة](../../content/writing_performance_policy.json)
 
 **ملاحظة:** المهام مسودات، وتقييم الإنتاج الكتابي يعتمد على مراجعة بشرية بمعايير معلنة، وليس تصحيحًا آليًا مزعومًا.
+
+## 6. مهارات التحدث والتفاعل
+
+- [مواصفة محرك التحدث والتفاعل](LUXA-SPEAKING-INTERACTION-ENGINE-SPEC.md)
+- [تقرير تسليم محرك التحدث والتفاعل](LUXA-SPEAKING-INTERACTION-ENGINE-REPORT.md)
+- [بنك 15 مهمة Role-play من Foundation إلى B2](../../content/speaking_interaction_task_bank.json)
+- [سياسة التحدث والتفاعل](../../content/speaking_interaction_policy.json)
+- [التنفيذ المرجعي واختباراته](../../content/tools/speaking-interaction-engine.mjs)
+
+**ملاحظة:** المهام مسودات. المحرك لا يسجل الصوت ولا يوفر شريك محادثة آليًا أو تقييمًا آليًا للنطق والطلاقة.
