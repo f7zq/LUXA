@@ -2281,7 +2281,7 @@ export const speed = {
 export const practice = {
   title: 'مركز التدريب',
   kicker: 'PRACTICE CENTER',
-  kickerAr: 'مركز التدريب',
+  kickerAr: 'تدرّب على مهاراتك',
   tabs: [
     { id: 'smart', label: 'المراجعة الذكية', to: '/review' },
     { id: 'fast', label: 'تدريب سريع', to: '/speed' },

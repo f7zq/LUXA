@@ -524,6 +524,13 @@
   }
 
   body { @apply bg-page text-body2 text-ink antialiased; margin: 0; }
+  /* scrollbars: every panel and rail scrolls without a bar taking width from the layout, and the page itself
+     keeps one thin quiet bar so the reader still sees there is more below */
+  html, body { scrollbar-width: thin; scrollbar-color: rgb(var(--luxa-line)) transparent; }
+  *:not(html):not(body) { scrollbar-width: none; }
+  *:not(html):not(body)::-webkit-scrollbar { width: 0; height: 0; }
+
+
   body, button { font-family: 'LUXA Arabic', 'Noto Kufi Arabic', system-ui, sans-serif; }
   html[lang='en'] body,
   html[lang='en'] button { font-family: 'LUXA Latin', system-ui, sans-serif; }
