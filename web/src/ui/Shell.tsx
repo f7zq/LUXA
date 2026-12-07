@@ -407,15 +407,14 @@ export function Shell({
       <div
         className={
           'mx-auto w-full ' +
-          /* The two sides keep the width the mockups gave them; the middle stops at 760px and the grid centres, so a
-             wide screen adds margin around the column instead of stretching the feed into 1200px lines. */
+          /* The two sidebars hug the screen edges with a 24px inset and keep a fixed 240/260px width; the middle stops
+             at 760px and the leftover space is split between the two gaps, so the feed never stretches and never
+             drifts to one side. */
           (bare
             ? 'block'
             : panes
-              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(232px,272px)_minmax(0,760px)] lg:justify-center lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full ' +
-                (wide ? 'xl:px-10' : 'xl:px-8')
-              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(232px,272px)_minmax(0,760px)_minmax(228px,264px)] lg:justify-center lg:w-full ' +
-                (wide ? 'xl:px-10' : 'xl:px-8'))
+              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full min-[1440px]:grid-cols-[260px_minmax(0,1fr)] '
+              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[240px_minmax(0,760px)_240px] lg:justify-between lg:w-full min-[1440px]:grid-cols-[260px_minmax(0,760px)_260px] ')
         }
       >
         {bare ? null : <SideNav path={p} flush={panes} />}
