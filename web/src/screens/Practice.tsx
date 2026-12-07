@@ -33,7 +33,7 @@ export function Practice() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
-          <Eyebrow ar={p.kickerAr} en={p.kicker} />
+          <Eyebrow ar="" en={p.kicker} />
         </header>
 
         <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 lg:grid-cols-4">

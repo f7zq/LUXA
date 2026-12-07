@@ -36,7 +36,7 @@ export function Unit3() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{u.title}</h1>
-          <Eyebrow ar={u.kickerAr} en={u.kicker} />
+          <Eyebrow ar="" en={u.kicker} />
         </header>
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">

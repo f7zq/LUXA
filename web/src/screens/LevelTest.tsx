@@ -47,7 +47,7 @@ export function LevelTest() {
       <div className="flex flex-col gap-3 lg:gap-4">
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{l.title}</h1>
-          <Eyebrow ar={l.kickerAr} en={l.kicker} />
+          <Eyebrow ar="" en={l.kicker} />
         </header>
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">

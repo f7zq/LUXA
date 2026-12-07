@@ -54,7 +54,7 @@ export function Questions() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{q.title}</h1>
-          <Eyebrow ar={q.kickerAr} en={q.kicker} />
+          <Eyebrow ar="" en={q.kicker} />
         </header>
 
         {composing ? (

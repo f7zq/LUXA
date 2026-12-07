@@ -75,7 +75,7 @@ export function Games() {
           <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0">
               <b className="block text-[13px] font-bold text-ink">{g.daily.title}</b>
-              <Eyebrow ar={g.daily.kickerAr} en={g.daily.kicker} />
+              <Eyebrow ar="" en={g.daily.kicker} />
               <span className="text-[10.5px] text-ink3">{g.daily.meta}</span>
             </div>
             <button
@@ -113,7 +113,7 @@ export function Games() {
                   className="flex flex-col items-start gap-1 text-start"
                 >
                   <span className="flex w-full items-center justify-between">
-                    <Eyebrow ar={c.tagAr} en={c.tag} />
+                    <Eyebrow ar="" en={c.tag} />
                     <Icon name={GAME_ICON[c.id] ?? 'star'} size={15} />
                   </span>
                   <b className="text-[12.5px] font-bold text-ink">{c.title}</b>

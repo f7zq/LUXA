@@ -23,7 +23,7 @@ export function Lesson() {
         </header>
         <section className="card overflow-hidden p-0">
           <div className="flex flex-col gap-2 p-3.5">
-            <Eyebrow ar={l.hero.kickerAr} en={l.hero.kicker} />
+            <Eyebrow ar="" en={l.hero.kicker} />
             <h2 className="m-0 text-[15px] font-bold leading-snug text-ink">{l.hero.unit}</h2>
             <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{l.hero.sub}</p>
             <div className="mt-1 flex items-center gap-2">

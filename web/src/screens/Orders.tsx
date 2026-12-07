@@ -72,7 +72,7 @@ export function Orders() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col items-end gap-1 pt-1">
           <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-          <Eyebrow ar={d.kickerAr} en={d.kicker} />
+          <Eyebrow ar="" en={d.kicker} />
           <span className="text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
         </header>
 
