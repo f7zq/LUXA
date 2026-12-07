@@ -1,0 +1,18 @@
+{
+  "schema_version":"1.0",
+  "status":"draft-reference-engine",
+  "accent":"en-US-General-American",
+  "inventory":{"consonants":24,"vowels":17,"minimal_pairs":9,"connected_speech_phenomena":4},
+  "level_map":{
+    "Foundation":{"focus":["letter names and sounds","sound awareness","hearing initial/final sounds"],"phoneme_practice":"selected familiar consonants only; no full IPA inventory requirement"},
+    "A1":{"focus":["24 consonant reference sounds","core short vowels i, ɪ, ɛ, æ, ɑ, ʊ, ʌ, ə"],"phoneme_practice":"core consonants and common short vowels"},
+    "A2":{"focus":["remaining vowel qualities","tense/lax contrasts","diphthongs","rhotic vowels"],"phoneme_practice":"full 41-item reference inventory"},
+    "B1":{"focus":["word stress","sentence stress","linking","flap","schwa reduction"],"phoneme_practice":"sounds in phrases and natural sentences"},
+    "B2":{"focus":["connected speech","intonation","rhythm","register and accent variation"],"phoneme_practice":"transfer to spontaneous speech"}
+  },
+  "training_sequence":["listen","observe","isolate","discriminate","word","phrase","sentence","connected_speech","self_check","transfer"],
+  "asset_gate":{"audio_requires":["asset_id","status=approved","reviewed_by","license_status=cleared"],"slow_audio_required_for_isolation":true,"minimal_pair_audio_required_for_discrimination":true,"missing_assets":"blocked_missing_evidence"},
+  "privacy":{"recording_default":false,"recording_requires_explicit_consent":true,"camera_required":false},
+  "assessment":{"self_reflection_is_not_objective_pronunciation_scoring":true,"no_automatic_mastery":true,"no_automatic_progression":true},
+  "review_gates":["phonetics specialist review","General American model and regional variation notes","audio recording and rights review","slow audio review","visual diagram review","minimal-pair audio review","learner usability review"]
+}
