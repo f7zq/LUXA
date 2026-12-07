@@ -659,3 +659,31 @@
     word-break: break-word;
   }
 }
+
+/* The room stage. The speaker circle grows with the screen so a tall desktop stage is not a mostly empty panel:
+   52px on a phone, 92px on a laptop, 104px when the window is tall enough to carry it. */
+.stage-avatar {
+  width: 52px;
+  height: 52px;
+  font-size: 15px;
+}
+.stage-name {
+  font-size: 11px;
+}
+@media (min-width: 1024px) {
+  .stage-avatar {
+    width: 92px;
+    height: 92px;
+    font-size: 22px;
+  }
+  .stage-name {
+    font-size: 13px;
+  }
+}
+@media (min-width: 1024px) and (min-height: 850px) {
+  .stage-avatar {
+    width: 104px;
+    height: 104px;
+    font-size: 24px;
+  }
+}

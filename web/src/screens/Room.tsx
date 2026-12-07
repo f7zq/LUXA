@@ -108,7 +108,7 @@ export function Room() {
         <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-2.5 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:grid-rows-1">
           {/* the room: one card that holds the header, the stage, the facts and the controls */}
           <div className="flex min-h-0 flex-col">
-            <section className="card relative flex min-h-0 flex-col p-3 lg:flex-1 lg:p-3.5">
+            <section className="card relative flex min-h-0 flex-col p-3 lg:flex-1 lg:justify-between lg:p-3.5">
               <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
 
               <div className="relative grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-2">
@@ -175,20 +175,20 @@ export function Room() {
               </div>
 
               {/* the stage takes the room card's middle and holds the speakers */}
-              <div className="relative flex min-h-0 flex-1 flex-col justify-center py-3 lg:py-4">
+              <div className="relative flex min-h-0 flex-1 flex-col justify-center py-2 lg:max-h-[55vh] lg:py-4">
                 <span className="mb-2 hidden text-[10px] font-semibold tracking-wide text-ink3 lg:block lg:text-[10.5px]">
                   {r.speakersLabel}
                 </span>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-evenly lg:gap-x-4">
                   {room.speakers.map((key) => (
                     <div key={key} className="flex w-[96px] flex-col items-center gap-1.5 lg:w-[124px] lg:gap-2.5">
-                      <span className="relative grid h-14 w-14 place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] text-[15px] font-bold text-goldBright shadow-[0_0_0_5px_rgba(212,175,55,0.06)] lg:h-[92px] lg:w-[92px] lg:text-[22px] lg:shadow-[0_0_0_7px_rgba(212,175,55,0.07)]">
+                      <span className="stage-avatar relative grid place-items-center rounded-full border border-gold/35 bg-gradient-to-b from-[#221d16] to-[#141210] font-bold text-goldBright shadow-[0_0_0_5px_rgba(212,175,55,0.06)] lg:shadow-[0_0_0_7px_rgba(212,175,55,0.07)]">
                         {initials(key)}
                         <span className="absolute -bottom-1 end-0 grid h-5 w-5 place-items-center rounded-full border border-gold/50 bg-[#12100e] text-goldBright lg:h-7 lg:w-7">
                           <Glyph name="mic" size={13} />
                         </span>
                       </span>
-                      <span className="w-full break-words text-center text-[11px] font-semibold leading-[1.5] text-ink lg:text-[13px]">{name(key)}</span>
+                      <span className="stage-name w-full break-words text-center font-semibold leading-[1.5] text-ink">{name(key)}</span>
                     </div>
                   ))}
                 </div>

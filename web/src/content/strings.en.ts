@@ -830,6 +830,7 @@ export const en: Dict = {
     note: 'Private messages between two people only.',
     pick: 'Pick a conversation from the list',
     pickSub: 'The conversation you open shows up here.',
+    startChat: 'Start a chat',
     conversations: [
       { initials: 'S', name: 'Salwa Abdelrahman', preview: 'The listening club link I sent you', time: '2:40 PM', unread: 2, online: false, active: true },
       { initials: 'Y', name: 'Youssef Kamel', preview: 'Typing...', time: '2:36 PM', unread: 0, online: true, active: false },

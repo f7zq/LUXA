@@ -611,6 +611,7 @@ export const messages = {
   note: 'الرسائل الخاصة بين طرفين اثنين فقط.',
   pick: 'اختر محادثة من القائمة',
   pickSub: 'تظهر المحادثة المفتوحة هنا.',
+  startChat: 'ابدأ محادثة',
   conversations: [
     { initials: 'س', name: 'سلوى عبد الرحمن', preview: 'الرابط اللي بعته لك عن نادي الاستماع', time: '٢:٤٠ م', unread: 2, online: false, active: true },
     { initials: 'ي', name: 'يوسف كامل', preview: 'يكتب الآن...', time: '٢:٣٦ م', unread: 0, online: true, active: false },
