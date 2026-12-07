@@ -1,0 +1,349 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Batch 22: final 10 of the next 50 uncovered vocabulary sense IDs after cannot.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 10,
+  "records": [
+    {
+      "item_id": "chance",
+      "word": "chance",
+      "level": "A2",
+      "source_definition": "An opportunity to do something, the possibility that something will happen, or luck.",
+      "source_ar": "فرصة",
+      "collocations": [
+        {
+          "en": "give someone a chance",
+          "ar": "يمنح شخصًا فرصة"
+        },
+        {
+          "en": "chance of rain",
+          "ar": "احتمال هطول المطر"
+        }
+      ],
+      "additional_example": {
+        "en": "Everyone deserves a chance to explain their ideas.",
+        "ar": "يستحق كل شخص فرصة لشرح أفكاره."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a chance?",
+        "answer": "An opportunity or possibility.",
+        "options": [
+          "An opportunity or possibility.",
+          "A promise that something is impossible.",
+          "A type of machine.",
+          "A completed instruction."
+        ],
+        "explanation_en": "“Chance” can mean an opportunity, possibility, or luck."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "change",
+      "word": "change",
+      "level": "A1",
+      "source_definition": "To become different or make something different, or to replace something; a difference, or coins and small bills returned after paying.",
+      "source_ar": "يغير",
+      "collocations": [
+        {
+          "en": "change your mind",
+          "ar": "يغير رأيه"
+        },
+        {
+          "en": "spare change",
+          "ar": "نقود فكة"
+        }
+      ],
+      "additional_example": {
+        "en": "I need to change my password today.",
+        "ar": "أحتاج إلى تغيير كلمة المرور اليوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “change your password” mean?",
+        "answer": "Replace it with a different password.",
+        "options": [
+          "Replace it with a different password.",
+          "Tell someone your password.",
+          "Write the same password again.",
+          "Delete your online account."
+        ],
+        "explanation_en": "“Change” can mean make or become different, replace something, or coins returned as money."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "channel",
+      "word": "channel",
+      "level": "B1",
+      "source_definition": "A TV station, a system for sending information, or a narrow passage of water between two areas of land.",
+      "source_ar": "قناة",
+      "collocations": [
+        {
+          "en": "TV channel",
+          "ar": "قناة تلفزيونية"
+        },
+        {
+          "en": "communication channel",
+          "ar": "قناة اتصال"
+        }
+      ],
+      "additional_example": {
+        "en": "I watched the news on a local channel.",
+        "ar": "شاهدت الأخبار على قناة محلية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a TV channel?",
+        "answer": "A station that broadcasts programs.",
+        "options": [
+          "A station that broadcasts programs.",
+          "A device used to wash clothes.",
+          "A road for bicycles only.",
+          "A book's final chapter."
+        ],
+        "explanation_en": "A channel can broadcast TV, carry information, or refer to a water passage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chapter",
+      "word": "chapter",
+      "level": "B1",
+      "source_definition": "One of the main numbered or titled sections of a book, or a period in someone's life.",
+      "source_ar": "فصل",
+      "collocations": [
+        {
+          "en": "chapter one",
+          "ar": "الفصل الأول"
+        },
+        {
+          "en": "last chapter",
+          "ar": "الفصل الأخير"
+        }
+      ],
+      "additional_example": {
+        "en": "I read the first chapter before going to bed.",
+        "ar": "قرأت الفصل الأول قبل الذهاب إلى النوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a chapter in a book?",
+        "answer": "One of its main sections.",
+        "options": [
+          "One of its main sections.",
+          "The name printed on its cover only.",
+          "A list of every reader.",
+          "The paper used to print it."
+        ],
+        "explanation_en": "A chapter is one main section of a book."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "character",
+      "word": "character",
+      "level": "A2",
+      "source_definition": "A person in a story or movie, the mental and moral qualities of someone, or a written letter or symbol.",
+      "source_ar": "شخصية",
+      "collocations": [
+        {
+          "en": "main character",
+          "ar": "الشخصية الرئيسية"
+        },
+        {
+          "en": "fictional character",
+          "ar": "شخصية خيالية"
+        }
+      ],
+      "additional_example": {
+        "en": "My favorite character in the movie is the clever young detective.",
+        "ar": "شخصيتي المفضلة في الفيلم هي المحقق الشاب الذكي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is the main character in a story?",
+        "answer": "The most important person in the story.",
+        "options": [
+          "The most important person in the story.",
+          "The person who sells cinema tickets.",
+          "The person who cleans the theater.",
+          "The writer's publisher."
+        ],
+        "explanation_en": "“Character” can mean a person in a story, someone's qualities, or a written symbol."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "characteristic",
+      "word": "characteristic",
+      "level": "B2",
+      "source_definition": "A typical quality or feature that helps identify someone or something; typical of a particular person or thing.",
+      "source_ar": "سمة",
+      "collocations": [
+        {
+          "en": "key characteristic",
+          "ar": "سمة أساسية"
+        },
+        {
+          "en": "physical characteristic",
+          "ar": "صفة جسدية"
+        }
+      ],
+      "additional_example": {
+        "en": "Patience is an important characteristic of a good teacher.",
+        "ar": "الصبر سمة مهمة للمعلم الجيد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a characteristic?",
+        "answer": "A typical feature or quality.",
+        "options": [
+          "A typical feature or quality.",
+          "A temporary shopping receipt.",
+          "A place to store equipment.",
+          "A type of public transport."
+        ],
+        "explanation_en": "A characteristic is a feature or quality that helps describe or identify something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "charge",
+      "word": "charge",
+      "level": "B1",
+      "source_definition": "An amount of money asked for a service, or responsibility; to ask a price, put electricity into a battery, or formally accuse someone.",
+      "source_ar": "رسوم",
+      "collocations": [
+        {
+          "en": "service charge",
+          "ar": "رسوم الخدمة"
+        },
+        {
+          "en": "charge a phone",
+          "ar": "يشحن هاتفًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The hotel doesn't charge extra for breakfast.",
+        "ar": "لا يفرض الفندق رسومًا إضافية على الإفطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “charge extra” mean?",
+        "answer": "Ask for additional money.",
+        "options": [
+          "Ask for additional money.",
+          "Give something away for free.",
+          "Repair something without permission.",
+          "Reduce the size of a room."
+        ],
+        "explanation_en": "“Charge” has several meanings, including ask for payment, power a battery, or accuse formally."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "charity",
+      "word": "charity",
+      "level": "A2",
+      "source_definition": "An organization that helps people in need, or money, food, and help given freely to those who need it.",
+      "source_ar": "جمعية خيرية",
+      "collocations": [
+        {
+          "en": "charity organization",
+          "ar": "منظمة خيرية"
+        },
+        {
+          "en": "charity event",
+          "ar": "فعالية خيرية"
+        }
+      ],
+      "additional_example": {
+        "en": "The charity provides food and clothes to families in need.",
+        "ar": "تقدم الجمعية الخيرية الطعام والملابس للأسر المحتاجة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a charity do?",
+        "answer": "It helps people in need.",
+        "options": [
+          "It helps people in need.",
+          "It sells luxury cars only.",
+          "It organizes private vacations.",
+          "It collects fees for entertainment."
+        ],
+        "explanation_en": "A charity is an organization or act that helps people who need support."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chart",
+      "word": "chart",
+      "level": "A1",
+      "source_definition": "A drawing, graph, or table that shows information clearly; to map a route, or to record and follow how data or events develop over time.",
+      "source_ar": "رسم بياني",
+      "collocations": [
+        {
+          "en": "bar chart",
+          "ar": "رسم بياني بالأعمدة"
+        },
+        {
+          "en": "chart data",
+          "ar": "بيانات الرسم البياني"
+        }
+      ],
+      "additional_example": {
+        "en": "The chart shows how sales changed over six months.",
+        "ar": "يوضح الرسم البياني كيف تغيرت المبيعات خلال ستة أشهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a chart help people do?",
+        "answer": "Understand information visually.",
+        "options": [
+          "Understand information visually.",
+          "Cook a meal without instructions.",
+          "Send a package overseas.",
+          "Repair a broken chair."
+        ],
+        "explanation_en": "A chart presents information visually, often using a graph or table."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "chat",
+      "word": "chat",
+      "level": "A2",
+      "source_definition": "To talk in a friendly, informal way, or send text messages online; a friendly informal talk.",
+      "source_ar": "يدردش",
+      "collocations": [
+        {
+          "en": "chat online",
+          "ar": "يدردش عبر الإنترنت"
+        },
+        {
+          "en": "have a chat",
+          "ar": "يتحدث حديثًا وديًا"
+        }
+      ],
+      "additional_example": {
+        "en": "We had a quick chat after the meeting.",
+        "ar": "أجرينا محادثة قصيرة بعد الاجتماع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does it mean to chat?",
+        "answer": "Talk in a friendly, informal way.",
+        "options": [
+          "Talk in a friendly, informal way.",
+          "Give a formal speech to a large audience.",
+          "Write a legal contract.",
+          "Listen to a recorded lecture silently."
+        ],
+        "explanation_en": "“Chat” means have a relaxed, informal conversation, in person or online."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
