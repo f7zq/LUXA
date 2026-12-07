@@ -3,6 +3,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { CAPS } from '../lib/caps';
 import { handleOf, members } from '../content/members';
 import { applyMention, mentionQuery, splitMentions } from '../lib/mentions';
 import { ObjectMenu, type MenuItem } from './ObjectMenu';
@@ -204,9 +205,9 @@ export function MentionField({
           </span>
         ))}
         {multiline ? (
-          <textarea {...shared} rows={rows} className={textClass} />
+          <textarea {...shared} maxLength={CAPS.comment} rows={rows} className={textClass} />
         ) : (
-          <input type="text" {...shared} className={textClass} />
+          <input type="text" {...shared} maxLength={CAPS.comment} className={textClass} />
         )}
       </div>
 

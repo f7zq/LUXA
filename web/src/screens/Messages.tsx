@@ -7,6 +7,7 @@ import { Toast } from '../ui/Toast';
 import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { CAPS } from '../lib/caps';
 import { members } from '../content/members';
 
 /* 03 · الرسائل (390) and 16 · الرسائل (1440), 13 · المحادثة (390), 28 · المحادثة · رد (1440),
@@ -632,6 +633,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
               </button>
               <input
                 data-send-input
+                maxLength={CAPS.message}
                 aria-label={th.placeholder}
                 placeholder={th.placeholder}
                 disabled={blocked}

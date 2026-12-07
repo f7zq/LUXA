@@ -12,6 +12,7 @@ import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
+import { CAPS, nearCap } from '../lib/caps';
 import { kidsMode } from '../lib/kidsPlan';
 import { ClampText } from '../ui/ClampText';
 import { Toast } from '../ui/Toast';
@@ -465,6 +466,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
         <textarea
           ref={field}
           rows={1}
+          maxLength={CAPS.post}
           aria-label={t.home.composer.placeholder}
           placeholder={t.home.composer.placeholder}
           value={draft}
@@ -493,6 +495,11 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
         >
           {t.home.composer.publish}
         </button>
+        {nearCap(draft.length, CAPS.post) ? (
+          <span className="text-[10px] font-semibold text-ink3">
+            {draft.length} / {CAPS.post}
+          </span>
+        ) : null}
         <div className="flex items-center gap-3.5">
           {[
             { icon: 'image' as const, label: t.home.composer.image },
@@ -851,6 +858,7 @@ function NewPost({ post }: { post: OwnPost }) {
           <textarea
             autoFocus
             rows={3}
+            maxLength={CAPS.post}
             aria-label={t.home.postActions.edit}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
