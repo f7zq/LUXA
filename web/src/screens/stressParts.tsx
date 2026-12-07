@@ -8,6 +8,7 @@ import { Icon } from '../ui/icons';
 import { VirtualList } from '../ui/Virtual';
 import { STRESS_COUNTS, stressData, stressRings, stressSearch, type SPost } from '../content/stress';
 import { imgFailed } from '../ui/img';
+import { useFocusTrap } from '../ui/FocusTrap';
 
 /* The screens the heavy dataset reaches. Every card here is one record of the load-test set, drawn with the same
    markup the sample posts use, so the measurement is of the real feed and not of a stand-in.
@@ -50,6 +51,8 @@ export function StressCard({ post }: { post: SPost }) {
   const { t, lang } = useI18n();
   const { s, toggleLike, toggleSave } = useStore();
   const [open, setOpen] = useState(false);
+  /* The heavy thread sheet holds the keyboard while it is open. */
+  const trap = useFocusTrap(open, () => setOpen(false));
   const liked = s.liked[post.id] === true;
   const saved = s.saved[post.id] === true;
   const rows = useMemo<ThreadRow[]>(() => {
@@ -123,7 +126,7 @@ export function StressCard({ post }: { post: SPost }) {
         </button>
       </div>
       {open ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={t.stress.thread}>
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={t.stress.thread}>
           <div className="flex max-h-[86vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[14px] border border-line bg-surface shadow-pop">
             <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
               <h2 className="m-0 text-base2 font-bold text-ink">
