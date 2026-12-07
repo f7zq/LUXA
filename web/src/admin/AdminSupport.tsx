@@ -88,23 +88,23 @@ export function AdminSupport() {
                     <table className="w-full border-collapse">
                       <thead>
                         <tr className="border-b border-line text-[10px] text-ink3">
-                          <th className="p-2 text-start font-semibold">{d.cols.id}</th>
+                          <th className="whitespace-nowrap p-2 text-start font-semibold">{d.cols.id}</th>
                           <th className="p-2 text-start font-semibold">{d.cols.subject}</th>
                           <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.user}</th>
-                          <th className="p-2 text-start font-semibold">{d.cols.priority}</th>
-                          <th className="p-2 text-start font-semibold">{d.cols.state}</th>
+                          <th className="whitespace-nowrap p-2 text-start font-semibold">{d.cols.priority}</th>
+                          <th className="whitespace-nowrap p-2 text-start font-semibold">{d.cols.state}</th>
                           <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.at}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {list.map((t) => (
                           <tr key={t.id} className="border-b border-line last:border-0">
-                            <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">{t.id}</td>
+                            <td dir="ltr" className="whitespace-nowrap p-2 font-en text-[10.5px] text-ink3">{t.id}</td>
                             <td className="max-w-[220px] truncate p-2 text-[11.5px] text-ink2">{t.subject}</td>
                             <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{t.user}</td>
-                            <td className="p-2 text-[10.5px] text-ink3">{d.priorities[t.priority]}</td>
+                            <td className="whitespace-nowrap p-2 text-[10.5px] text-ink3">{d.priorities[t.priority]}</td>
                             <td className="p-2">
-                              <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink2">
+                              <span className="whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink2">
                                 {d.states[t.state]}
                               </span>
                             </td>

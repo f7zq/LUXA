@@ -100,8 +100,6 @@ const AdminReportsPanel = screen(() => import('./admin/AdminReports'), 'AdminRep
 const AdminMessages = screen(() => import('./admin/AdminMessages'), 'AdminMessages');
 const AdminSupport = screen(() => import('./admin/AdminSupport'), 'AdminSupport');
 const AdminSettings = screen(() => import('./admin/AdminSettings'), 'AdminSettings');
-const Admin = screen(() => import('./screens/Admin'), 'Admin');
-const AdminReports = screen(() => import('./screens/Admin'), 'AdminReports');
 const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
 const NotFound = screen(() => import('./screens/NotFound'), 'NotFound');
 const Rooms = screen(() => import('./screens/Rooms'), 'Rooms');
@@ -180,9 +178,9 @@ const BUILT: Record<string, ComponentType> = {
   '/admin/messages': AdminMessages,
   '/admin/support': AdminSupport,
   '/admin/settings': AdminSettings,
-  '/admin/hub': Admin,
+  '/admin/hub': () => <Navigate to="/admin" replace />,
   '/admin/reports': AdminReportsPanel,
-  '/admin/hub/reports': AdminReports,
+  '/admin/hub/reports': () => <Navigate to="/admin/reports" replace />,
   '/messages': Messages,
   '/messages/thread': () => <Thread />,
   '/messages/reply': () => <Thread mode="reply" />,

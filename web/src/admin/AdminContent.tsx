@@ -113,7 +113,7 @@ export function AdminContent() {
         : s === 'archived'
           ? 'border-line text-ink3/70'
           : s === 'scheduled'
-            ? 'border-[#3f6f8f]/60 text-[#7fb4d4]'
+            ? 'border-gold/25 text-goldBright/70'
             : 'border-line text-ink2';
     return <span className={'rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ' + tone}>{d.states[s]}</span>;
   };
