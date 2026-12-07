@@ -11,6 +11,7 @@ const FEATURED_MEMBERS: MemberKey[] = ['mariam', 'karim', 'nourhan', 'salma'];
 import { useI18n } from '../i18n';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
+import { kidsMode } from '../lib/kidsPlan';
 import { useStore } from '../store';
 import { ClampText } from '../ui/ClampText';
 
@@ -25,6 +26,8 @@ export function Communities() {
   const { t } = useI18n();
   const c = t.communities;
   const { s, toggleJoin, addComment } = useStore();
+  /* the kids plan keeps communities open for reading: no new community, no join, no like, no comment */
+  const kids = kidsMode(s);
   const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
   const joined = s.joined.includes('featured');
   const [filter, setFilter] = useState<'all' | 'posts' | 'comments'>('all');
@@ -82,7 +85,7 @@ export function Communities() {
         ))}
       </div>
 
-      <div className="mt-2.5 flex justify-start">
+      <div className={'mt-2.5 flex justify-start' + (kids ? ' hidden' : '')}>
         <button
           type="button"
           onClick={() => setSheet(true)}
@@ -131,9 +134,10 @@ export function Communities() {
             <button
               type="button"
               aria-pressed={joined}
-              onClick={() => toggleJoin('featured')}
+              disabled={kids}
+              onClick={kids ? undefined : () => toggleJoin('featured')}
               className={
-                'h-10 w-[86px] flex-none rounded-[10px] border text-sm2 font-semibold ' +
+                'h-10 w-[86px] flex-none rounded-[10px] border text-sm2 font-semibold disabled:cursor-not-allowed disabled:opacity-55 ' +
                 (joined ? 'border-gold/60 bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink')
               }
             >
@@ -214,16 +218,18 @@ export function Communities() {
               <button
                 type="button"
                 aria-pressed={liked}
-                onClick={() => setLiked((v) => !v)}
-                className={'flex items-center gap-1.5 ' + (liked ? 'text-goldBright' : '')}
+                disabled={kids}
+                onClick={kids ? undefined : () => setLiked((v) => !v)}
+                className={'flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-55 ' + (liked ? 'text-goldBright' : '')}
               >
                 <Icon name="heart" size={14} /> {it.likes + (liked ? 1 : 0)}
               </button>
               <button
                 type="button"
                 aria-expanded={commenting}
-                onClick={() => setCommenting((v) => !v)}
-                className="flex items-center gap-1.5"
+                disabled={kids}
+                onClick={kids ? undefined : () => setCommenting((v) => !v)}
+                className="flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-55"
               >
                 <Icon name="comment" size={14} /> {it.comments}
               </button>
@@ -238,7 +244,7 @@ export function Communities() {
                 <Icon name="share" size={14} /> {c.activity.share}
               </button>
             </div>
-            {commenting ? (
+            {commenting && !kids ? (
               <MentionField
                 autoFocus
                 value={comment}
@@ -273,11 +279,15 @@ export function Communities() {
                   })),
               ]}
               selfHandle={selfHandle}
-              onReply={(handle, row) => {
-                setComment((d) => startWithMention(d, handle));
-                setReply({ id: row.id, name: row.name });
-                setCommenting(true);
-              }}
+              onReply={
+                kids
+                  ? undefined
+                  : (handle, row) => {
+                      setComment((d) => startWithMention(d, handle));
+                      setReply({ id: row.id, name: row.name });
+                      setCommenting(true);
+                    }
+              }
               replyLabel={t.mentions.reply}
               replyToLabel={t.mentions.replyTo}
               showRepliesLabel={t.mentions.showReplies}

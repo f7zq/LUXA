@@ -317,7 +317,7 @@ export function CommentThread({
 }: {
   rows: ThreadRow[];
   selfHandle: string;
-  onReply: (handle: string, row: ThreadRow) => void;
+  onReply?: (handle: string, row: ThreadRow) => void;
   replyLabel: string;
   replyToLabel: string;
   /** The line under a comment that opens its answers: `{n}` is replaced with how many there are. */
@@ -430,7 +430,7 @@ export function CommentThread({
 
   const draw = (row: ThreadRow, nested: boolean) => {
     const isSelf = row.handle !== '' && row.handle.toLowerCase() === selfHandle.toLowerCase();
-    const canReply = row.handle !== '' && !isSelf;
+    const canReply = row.handle !== '' && !isSelf && !!onReply;
     const canPin = Boolean(onPin) && row.handle !== '';
     const isPinned = row.id === pinnedId;
     return (
@@ -483,7 +483,7 @@ export function CommentThread({
             <button
               type="button"
               aria-label={replyToLabel.replace('{name}', row.name)}
-              onClick={() => onReply(row.handle, row)}
+              onClick={() => onReply?.(row.handle, row)}
               className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-goldBright"
             >
               {replyLabel}

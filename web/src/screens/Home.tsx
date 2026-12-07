@@ -654,6 +654,8 @@ function PostActions({
 }) {
   const { t } = useI18n();
   const { s, toggleLike, toggleSave, addComment, pinComment } = useStore();
+  /* on the kids plan a post can be read but not answered: liking is a public write, the comment box is replaced */
+  const kids = kidsMode(s);
   const liked = s.liked[id] === true;
   const saved = s.saved[id] === true;
   const extra = s.comments[id] ?? 0;
@@ -693,10 +695,11 @@ function PostActions({
         <div className="flex items-center gap-[18px]">
           <button
             type="button"
-            onClick={() => toggleLike(id)}
+            onClick={kids ? undefined : () => toggleLike(id)}
+            disabled={kids}
             aria-pressed={liked}
             aria-label={`${like} ${t.home.postActions.like}`}
-            className={'inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] ' + (liked ? 'text-goldBright' : 'text-ink2')}
+            className={'inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] disabled:cursor-not-allowed ' + (liked ? 'text-goldBright' : 'text-ink2')}
           >
             <span className="font-en text-sm2">{liked ? like + 1 : like}</span>
             <Icon name="heart" />
@@ -764,10 +767,14 @@ function PostActions({
               <CommentThread
                 rows={rows}
                 selfHandle={selfHandle}
-                onReply={(handle, row) => {
-                  setDraft((d) => startWithMention(d, handle));
-                  setReply({ id: row.id, name: row.name });
-                }}
+                onReply={
+                  kids
+                    ? undefined
+                    : (handle, row) => {
+                        setDraft((d) => startWithMention(d, handle));
+                        setReply({ id: row.id, name: row.name });
+                      }
+                }
                 replyLabel={t.mentions.reply}
                 replyToLabel={t.mentions.replyTo}
                 showRepliesLabel={t.mentions.showReplies}
@@ -780,14 +787,18 @@ function PostActions({
               />
             </div>
             <div className="border-t border-line px-3.5 py-2.5">
-              <MentionField
-                autoFocus
-                value={draft}
-                onChange={setDraft}
-                onSubmit={submitComment}
-                placeholder={t.home.postActions.writeComment}
-                fieldClassName="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
-              />
+              {kids ? (
+                <p className="m-0 text-[10.5px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+              ) : (
+                <MentionField
+                  autoFocus
+                  value={draft}
+                  onChange={setDraft}
+                  onSubmit={submitComment}
+                  placeholder={t.home.postActions.writeComment}
+                  fieldClassName="h-10 w-full rounded-md border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+                />
+              )}
             </div>
           </div>
         </div>

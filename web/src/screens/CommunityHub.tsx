@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
+import { kidsMode } from '../lib/kidsPlan';
 import { StoryFeed } from './StoryFeed';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -26,6 +28,9 @@ const CLUBS: { name: string; sub: string; icon: IconName }[] = [
 
 export function CommunityHub() {
   const { t } = useI18n();
+  const { s } = useStore();
+  /* the kids plan reads the hub and writes nothing: no answer, no club join, no suggestion */
+  const kids = kidsMode(s);
   const d = t.communityHub;
   const [tab, setTab] = useState<Tab>('daily');
   const [picked, setPicked] = useState<number | null>(null);
@@ -93,9 +98,10 @@ export function CommunityHub() {
                     key={o}
                     type="button"
                     data-opt={i}
-                    onClick={() => setPicked(i)}
+                    disabled={kids}
+                    onClick={kids ? undefined : () => setPicked(i)}
                     className={
-                      'flex min-h-9 items-center gap-2 rounded-[8px] border px-3 text-start text-[10.5px] ' +
+                      'flex min-h-9 items-center gap-2 rounded-[8px] border px-3 text-start text-[10.5px] disabled:cursor-not-allowed disabled:opacity-55 ' +
                       (on ? 'border-gold/50 bg-gold/10 text-ink' : 'border-line bg-surface2 text-ink2')
                     }
                   >
@@ -156,9 +162,10 @@ export function CommunityHub() {
                   <button
                     type="button"
                     data-club={c.name}
-                    onClick={() => setJoined((p) => ({ ...p, [c.name]: !p[c.name] }))}
+                    disabled={kids}
+                    onClick={kids ? undefined : () => setJoined((p) => ({ ...p, [c.name]: !p[c.name] }))}
                     className={
-                      'min-h-7 flex-none rounded-full border px-2.5 text-[9.5px] font-semibold ' +
+                      'min-h-7 flex-none rounded-full border px-2.5 text-[9.5px] font-semibold disabled:cursor-not-allowed disabled:opacity-55 ' +
                       (on ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
                     }
                   >
@@ -181,6 +188,9 @@ export function CommunityHub() {
           <section className="card flex flex-col gap-2 p-3.5">
             <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.ideasTitle}</h2>
             <span className="text-end text-[10px] text-ink3">{d.ideasSub}</span>
+            {kids ? (
+              <p className="m-0 text-end text-[10px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+            ) : (
             <form
               className="flex items-center gap-2"
               onSubmit={(e) => {
@@ -207,6 +217,7 @@ export function CommunityHub() {
                 className="h-9 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] text-ink outline-none placeholder:text-ink3/70"
               />
             </form>
+            )}
             {sent ? <span className="text-end text-[9.5px] text-goldBright">{d.thanks}</span> : null}
           </section>
         </div>
