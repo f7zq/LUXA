@@ -14,6 +14,35 @@
     <meta name="apple-mobile-web-app-title" content="Kalimira" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <script>
+      /* A browser that refuses storage (private mode, a device policy) throws on the first read, and the app would
+         draw nothing at all. Keep a memory copy under the same name so every screen still works for the session;
+         the pattern is the one Safari private mode forced on most large sites. */
+      (function () {
+        try {
+          window.localStorage.getItem('__probe');
+        } catch (error) {
+          var mem = Object.create(null);
+          var shim = {
+            getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+            setItem: function (k, v) { mem[k] = String(v); },
+            removeItem: function (k) { delete mem[k]; },
+            clear: function () { mem = Object.create(null); },
+            key: function (i) { return Object.keys(mem)[i] || null; },
+          };
+          Object.defineProperty(shim, 'length', { get: function () { return Object.keys(mem).length; } });
+          try { Object.defineProperty(window, 'localStorage', { value: shim, configurable: true }); } catch (e) {}
+          try { Object.defineProperty(window, 'sessionStorage', { value: shim, configurable: true }); } catch (e) {}
+          window.__storageMemoryOnly = true;
+          document.addEventListener('DOMContentLoaded', function () {
+            var note = document.createElement('div');
+            note.setAttribute('role', 'status');
+            note.className = 'boot-note';
+            note.innerHTML = '<b>التخزين مقفول في هذا المتصفح، فما تحفظه هنا يبقى لهذه الجلسة فقط.</b>' +
+              '<span>Storage is blocked in this browser, so anything you save here lasts for this session only.</span>';
+            document.body.appendChild(note);
+          });
+        }
+      })();
       /* Runs before paint so the saved theme and language are on <html> for the first frame. */
       (function () {
         try {
@@ -33,7 +62,25 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" aria-hidden="true">
+        <span class="boot-mark">K</span>
+        <span class="boot-name">Kalimira</span>
+        <span class="boot-bar"><i></i></span>
+      </div>
+    </div>
+    <style>
+      .boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b0b0d}
+      .boot-mark{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;border:1px solid #c9a24a66;color:#e8c877;font:700 24px/1 system-ui,sans-serif}
+      .boot-name{color:#f2efe6;font:700 15px/1 system-ui,sans-serif;letter-spacing:.18em}
+      .boot-bar{width:96px;height:3px;border-radius:2px;background:#ffffff14;overflow:hidden}
+      .boot-bar i{display:block;width:40%;height:100%;border-radius:2px;background:#c9a24a;animation:bootslide 1.1s ease-in-out infinite}
+      @keyframes bootslide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+      @media (prefers-reduced-motion:reduce){.boot-bar i{animation:none;width:100%;opacity:.6}}
+      .boot-note{position:fixed;inset-inline:0;bottom:0;z-index:9999;display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:#2a2113;border-top:1px solid #c9a24a55;color:#f2e7cf;font:600 12px/1.6 system-ui,sans-serif}
+      .boot-note span{font-weight:400;opacity:.8}
+      @media (min-width:640px){.boot-note{flex-direction:row;gap:8px;justify-content:center}}
+    </style>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
