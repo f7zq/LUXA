@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Fifth controlled batch enriching the next 20 uncovered vocabulary sense IDs in canonical source order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "a-an",
+      "word": "a, an",
+      "level": "A1",
+      "source_definition": "Used before a singular noun to refer to one non-specific person or thing.",
+      "collocations": [
+        {
+          "en": "a book",
+          "ar": "كتابٌ / كتاب واحد"
+        },
+        {
+          "en": "an apple",
+          "ar": "تفاحةٌ / تفاحة واحدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Use “a” before a consonant sound and “an” before a vowel sound.",
+        "ar": "نستخدم a قبل صوت ساكن وan قبل صوت متحرك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase is correct?",
+        "answer": "an orange",
+        "options": [
+          "a orange",
+          "an orange",
+          "an university",
+          "a apple"
+        ],
+        "explanation_en": "Use “an” before the vowel sound at the start of “orange.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "according-to",
+      "word": "according to",
+      "level": "A2",
+      "source_definition": "As stated or reported by someone or something.",
+      "collocations": [
+        {
+          "en": "according to the report",
+          "ar": "وفقًا للتقرير"
+        },
+        {
+          "en": "according to the schedule",
+          "ar": "حسب الجدول"
+        }
+      ],
+      "additional_example": {
+        "en": "According to the weather report, it will rain this afternoon.",
+        "ar": "وفقًا لتقرير الطقس، ستمطر بعد ظهر اليوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “according to the report” mean?",
+        "answer": "as the report says",
+        "options": [
+          "in contrast to the report",
+          "as the report says",
+          "without reading the report",
+          "before the report was written"
+        ],
+        "explanation_en": "“According to” introduces the source of information."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "accuse",
+      "word": "accuse",
+      "level": "B2",
+      "source_definition": "To say that someone has done something wrong or illegal.",
+      "collocations": [
+        {
+          "en": "accuse someone of a crime",
+          "ar": "يتهم شخصًا بارتكاب جريمة"
+        },
+        {
+          "en": "falsely accuse",
+          "ar": "يتهم زورًا"
+        }
+      ],
+      "additional_example": {
+        "en": "The manager did not accuse anyone of taking the missing files.",
+        "ar": "لم يتهم المدير أي شخص بأخذ الملفات المفقودة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which preposition commonly follows “accuse someone”?",
+        "answer": "of",
+        "options": [
+          "at",
+          "for",
+          "of",
+          "with"
+        ],
+        "explanation_en": "The usual pattern is “accuse someone of something.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "actor",
+      "word": "actor",
+      "level": "A1",
+      "source_definition": "A person who performs in movies, TV shows, or plays.",
+      "collocations": [
+        {
+          "en": "movie actor",
+          "ar": "ممثل سينمائي"
+        },
+        {
+          "en": "leading actor",
+          "ar": "ممثل رئيسي"
+        }
+      ],
+      "additional_example": {
+        "en": "The actor practiced his lines before the film scene.",
+        "ar": "تدرّب الممثل على حواره قبل تصوير مشهد الفيلم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does an actor do?",
+        "answer": "performs a character in a movie, show, or play",
+        "options": [
+          "directs all traffic",
+          "performs a character in a movie, show, or play",
+          "repairs computers",
+          "writes news reports"
+        ],
+        "explanation_en": "An actor performs a role for an audience or camera."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "actress",
+      "word": "actress",
+      "level": "A1",
+      "source_definition": "A woman who performs in movies, TV shows, or plays.",
+      "collocations": [
+        {
+          "en": "film actress",
+          "ar": "ممثلة سينمائية"
+        },
+        {
+          "en": "award-winning actress",
+          "ar": "ممثلة حائزة على جائزة"
+        }
+      ],
+      "additional_example": {
+        "en": "The actress gave a strong performance in the new drama.",
+        "ar": "قدمت الممثلة أداءً قويًا في العمل الدرامي الجديد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "An actress is a woman who…",
+        "answer": "performs in movies, TV shows, or plays",
+        "options": [
+          "designs buildings",
+          "performs in movies, TV shows, or plays",
+          "writes computer code",
+          "teaches driving"
+        ],
+        "explanation_en": "“Actress” refers to a woman who performs; “actor” is also widely used as a gender-neutral term."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ad",
+      "word": "ad",
+      "level": "B1",
+      "source_definition": "A short word for \"advertisement,\" a notice that tries to sell something.",
+      "collocations": [
+        {
+          "en": "online ad",
+          "ar": "إعلان على الإنترنت"
+        },
+        {
+          "en": "classified ad",
+          "ar": "إعلان مبوّب"
+        }
+      ],
+      "additional_example": {
+        "en": "I saw an ad for a language app while reading the news.",
+        "ar": "رأيت إعلانًا لتطبيق لغات أثناء قراءة الأخبار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an ad usually designed to do?",
+        "answer": "promote a product, service, or idea",
+        "options": [
+          "measure the weather",
+          "promote a product, service, or idea",
+          "store personal documents",
+          "repair a device"
+        ],
+        "explanation_en": "“Ad” is the common short form of “advertisement.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "adapt",
+      "word": "adapt",
+      "level": "B2",
+      "source_definition": "To change your behavior or change something so it works in a new situation.",
+      "collocations": [
+        {
+          "en": "adapt to change",
+          "ar": "يتكيف مع التغيير"
+        },
+        {
+          "en": "adapt a story for film",
+          "ar": "يحوّل قصة إلى فيلم"
+        }
+      ],
+      "additional_example": {
+        "en": "It took me a few weeks to adapt to my new work schedule.",
+        "ar": "استغرق مني الأمر بضعة أسابيع للتكيف مع جدول عملي الجديد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct phrase.",
+        "answer": "adapt to a new environment",
+        "options": [
+          "adapt at a new environment",
+          "adapt to a new environment",
+          "adapt for a new environment",
+          "adapt on a new environment"
+        ],
+        "explanation_en": "We commonly say “adapt to” a new situation or environment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "additional",
+      "word": "additional",
+      "level": "B2",
+      "source_definition": "Extra; more than what was already there.",
+      "collocations": [
+        {
+          "en": "additional information",
+          "ar": "معلومات إضافية"
+        },
+        {
+          "en": "additional cost",
+          "ar": "تكلفة إضافية"
+        }
+      ],
+      "additional_example": {
+        "en": "Please contact us if you need any additional information.",
+        "ar": "يُرجى التواصل معنا إذا كنت تحتاج إلى أي معلومات إضافية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a fee is additional, it is…",
+        "answer": "extra",
+        "options": [
+          "included at no extra cost",
+          "extra",
+          "already removed",
+          "the only fee"
+        ],
+        "explanation_en": "“Additional” means extra or added to what is already available."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "administration",
+      "word": "administration",
+      "level": "B1",
+      "source_definition": "The work of managing a business, school, or government, or the people who run it.",
+      "collocations": [
+        {
+          "en": "school administration",
+          "ar": "إدارة المدرسة"
+        },
+        {
+          "en": "administration staff",
+          "ar": "موظفو الإدارة"
+        }
+      ],
+      "additional_example": {
+        "en": "The school administration sent a message to all parents.",
+        "ar": "أرسلت إدارة المدرسة رسالة إلى جميع أولياء الأمور."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does the administration of a school usually do?",
+        "answer": "manages the school's operations",
+        "options": [
+          "manages the school's operations",
+          "teaches every class",
+          "builds all the roads nearby",
+          "sells school uniforms only"
+        ],
+        "explanation_en": "Administration refers to the work or people involved in managing an organization."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advanced",
+      "word": "advanced",
+      "level": "B1",
+      "source_definition": "At a higher or more difficult level, or using very modern technology.",
+      "collocations": [
+        {
+          "en": "advanced course",
+          "ar": "دورة متقدمة"
+        },
+        {
+          "en": "advanced technology",
+          "ar": "تقنية متطورة"
+        }
+      ],
+      "additional_example": {
+        "en": "This advanced course is designed for learners with strong basic skills.",
+        "ar": "صُممت هذه الدورة المتقدمة للمتعلمين الذين يمتلكون مهارات أساسية قوية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "An advanced course is usually…",
+        "answer": "at a higher or more difficult level",
+        "options": [
+          "for complete beginners only",
+          "at a higher or more difficult level",
+          "shorter than every other course",
+          "unrelated to its subject"
+        ],
+        "explanation_en": "“Advanced” describes a higher level or more developed technology."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advertisement",
+      "word": "advertisement",
+      "level": "A2",
+      "source_definition": "A picture, short film, or text that tries to persuade people to buy a product or service.",
+      "collocations": [
+        {
+          "en": "television advertisement",
+          "ar": "إعلان تلفزيوني"
+        },
+        {
+          "en": "full-page advertisement",
+          "ar": "إعلان يشغل صفحة كاملة"
+        }
+      ],
+      "additional_example": {
+        "en": "The advertisement showed how the new product works.",
+        "ar": "عرض الإعلان كيفية عمل المنتج الجديد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which is an advertisement?",
+        "answer": "a message promoting a product or service",
+        "options": [
+          "a private shopping list",
+          "a message promoting a product or service",
+          "a personal diary entry",
+          "a weather measurement"
+        ],
+        "explanation_en": "An advertisement is made to inform or persuade people about something being offered."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advertising",
+      "word": "advertising",
+      "level": "A2",
+      "source_definition": "The business or activity of making and showing advertisements.",
+      "collocations": [
+        {
+          "en": "advertising campaign",
+          "ar": "حملة إعلانية"
+        },
+        {
+          "en": "digital advertising",
+          "ar": "الإعلان الرقمي"
+        }
+      ],
+      "additional_example": {
+        "en": "The company spends less money on print advertising now.",
+        "ar": "تنفق الشركة الآن أموالًا أقل على الإعلان المطبوع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “advertising” refer to?",
+        "answer": "the activity of creating and showing ads",
+        "options": [
+          "the activity of creating and showing ads",
+          "the process of repairing products",
+          "the study of ancient languages",
+          "the delivery of private letters"
+        ],
+        "explanation_en": "“Advertising” is the activity or business of promoting products, services, or ideas."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "advise",
+      "word": "advise",
+      "level": "B1",
+      "source_definition": "To tell someone what you think they should do.",
+      "collocations": [
+        {
+          "en": "advise someone to do something",
+          "ar": "ينصح شخصًا بفعل شيء"
+        },
+        {
+          "en": "strongly advise",
+          "ar": "ينصح بشدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Doctors often advise people to get enough sleep.",
+        "ar": "غالبًا ما ينصح الأطباء الناس بالحصول على قسط كافٍ من النوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Choose the correct grammar.",
+        "answer": "advise someone to rest",
+        "options": [
+          "advise someone rest",
+          "advise someone to rest",
+          "advise to someone rest",
+          "advise someone for resting"
+        ],
+        "explanation_en": "A common pattern is “advise someone to do something.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "affair",
+      "word": "affair",
+      "level": "B2",
+      "source_definition": "An event, situation, or matter that people are involved in.",
+      "collocations": [
+        {
+          "en": "public affairs",
+          "ar": "الشؤون العامة"
+        },
+        {
+          "en": "family affairs",
+          "ar": "الشؤون العائلية"
+        }
+      ],
+      "additional_example": {
+        "en": "She is responsible for handling the office's financial affairs.",
+        "ar": "هي مسؤولة عن إدارة الشؤون المالية للمكتب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “financial affairs,” what does “affairs” mean?",
+        "answer": "matters or activities that need to be managed",
+        "options": [
+          "clothes",
+          "matters or activities that need to be managed",
+          "holiday destinations",
+          "musical instruments"
+        ],
+        "explanation_en": "Here, “affairs” means matters, activities, or responsibilities."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "amazed",
+      "word": "amazed",
+      "level": "B1",
+      "source_definition": "Very surprised in a good way.",
+      "collocations": [
+        {
+          "en": "be amazed at",
+          "ar": "يندهش من"
+        },
+        {
+          "en": "absolutely amazed",
+          "ar": "مندهش للغاية"
+        }
+      ],
+      "additional_example": {
+        "en": "We were amazed at how quickly the children learned the song.",
+        "ar": "اندهشنا من سرعة تعلم الأطفال للأغنية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you are amazed, you feel…",
+        "answer": "very surprised",
+        "options": [
+          "very bored",
+          "very surprised",
+          "very sleepy",
+          "slightly hungry"
+        ],
+        "explanation_en": "“Amazed” describes how someone feels when something is very surprising."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "amazing",
+      "word": "amazing",
+      "level": "A1",
+      "source_definition": "Very good, surprising, or impressive.",
+      "collocations": [
+        {
+          "en": "amazing view",
+          "ar": "منظر مذهل"
+        },
+        {
+          "en": "amazing experience",
+          "ar": "تجربة رائعة"
+        }
+      ],
+      "additional_example": {
+        "en": "We had an amazing time at the science museum.",
+        "ar": "قضينا وقتًا رائعًا في متحف العلوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “amazing” naturally?",
+        "answer": "The view from the mountain was amazing.",
+        "options": [
+          "I amazing the door every day.",
+          "The view from the mountain was amazing.",
+          "She is amazing tired.",
+          "We bought an amazing of milk."
+        ],
+        "explanation_en": "“Amazing” describes something that causes great surprise or admiration."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "ambition",
+      "word": "ambition",
+      "level": "B1",
+      "source_definition": "A strong desire to achieve something great or succeed in life.",
+      "collocations": [
+        {
+          "en": "career ambition",
+          "ar": "طموح مهني"
+        },
+        {
+          "en": "achieve an ambition",
+          "ar": "يحقق طموحًا"
+        }
+      ],
+      "additional_example": {
+        "en": "Her ambition is to become a skilled software engineer.",
+        "ar": "طموحها أن تصبح مهندسة برمجيات ماهرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an ambition?",
+        "answer": "a strong desire to achieve something",
+        "options": [
+          "a daily meal",
+          "a strong desire to achieve something",
+          "a type of building",
+          "a short break"
+        ],
+        "explanation_en": "An ambition is an important goal or strong desire for achievement."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "among",
+      "word": "among",
+      "level": "A2",
+      "source_definition": "In the middle of or surrounded by three or more people or things.",
+      "collocations": [
+        {
+          "en": "among friends",
+          "ar": "بين الأصدقاء"
+        },
+        {
+          "en": "among the best",
+          "ar": "من بين الأفضل"
+        }
+      ],
+      "additional_example": {
+        "en": "The teacher walked among the students and answered their questions.",
+        "ar": "سار المعلم بين الطلاب وأجاب عن أسئلتهم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “among” correctly?",
+        "answer": "The letter was hidden among the papers.",
+        "options": [
+          "The letter was hidden among the papers.",
+          "She arrived among 8 o'clock.",
+          "He put it among the table.",
+          "I among to school every day."
+        ],
+        "explanation_en": "“Among” is used for someone or something within a group of three or more."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "amount",
+      "word": "amount",
+      "level": "A2",
+      "source_definition": "How much there is of something; to add up to a total.",
+      "collocations": [
+        {
+          "en": "a large amount of",
+          "ar": "كمية كبيرة من"
+        },
+        {
+          "en": "total amount",
+          "ar": "المبلغ / الكمية الإجمالية"
+        }
+      ],
+      "additional_example": {
+        "en": "We spent a small amount of money on office supplies.",
+        "ar": "أنفقنا مبلغًا صغيرًا من المال على مستلزمات المكتب."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which noun commonly follows “amount of” when talking about money?",
+        "answer": "money",
+        "options": [
+          "people",
+          "money",
+          "chairs",
+          "cars"
+        ],
+        "explanation_en": "“Amount” is commonly used with uncountable nouns such as money, water, or time."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "analysis",
+      "word": "analysis",
+      "level": "B1",
+      "source_definition": "The careful study of something to understand its parts and how it works.",
+      "collocations": [
+        {
+          "en": "data analysis",
+          "ar": "تحليل البيانات"
+        },
+        {
+          "en": "detailed analysis",
+          "ar": "تحليل مفصل"
+        }
+      ],
+      "additional_example": {
+        "en": "The team completed an analysis of the survey results.",
+        "ar": "أكمل الفريق تحليل نتائج الاستبيان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an analysis?",
+        "answer": "a careful study to understand something",
+        "options": [
+          "a quick guess without evidence",
+          "a careful study to understand something",
+          "a list of unrelated names",
+          "a type of advertisement"
+        ],
+        "explanation_en": "An analysis examines information or parts of something to understand it better."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
