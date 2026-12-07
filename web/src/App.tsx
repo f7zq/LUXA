@@ -91,6 +91,7 @@ const Notifications = screen(() => import('./screens/Notifications'), 'Notificat
 const AdminHome = screen(() => import('./admin/AdminHome'), 'AdminHome');
 const AdminUsers = screen(() => import('./admin/AdminUsers'), 'AdminUsers');
 const AdminUser = screen(() => import('./admin/AdminUser'), 'AdminUser');
+const AdminContent = screen(() => import('./admin/AdminContent'), 'AdminContent');
 const Admin = screen(() => import('./screens/Admin'), 'Admin');
 const AdminReports = screen(() => import('./screens/Admin'), 'AdminReports');
 const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
@@ -162,6 +163,7 @@ const BUILT: Record<string, ComponentType> = {
   '/notifications': Notifications,
   '/admin': AdminHome,
   '/admin/users': AdminUsers,
+  '/admin/content': AdminContent,
   '/admin/hub': Admin,
   '/admin/reports': AdminReports,
   '/messages': Messages,

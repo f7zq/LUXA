@@ -76,7 +76,7 @@ export function AdminUser() {
                   onClick={() => setTab(t)}
                   aria-pressed={tab === t}
                   className={
-                    'min-h-8 flex-none rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                    'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
                     (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
                   }
                 >

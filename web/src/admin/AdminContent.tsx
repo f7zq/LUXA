@@ -1,0 +1,421 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AdminShell } from './AdminShell';
+import { useAdminCopy } from './copy';
+import { adminApi, type Lesson, type MediaFile, type Question, type Tag } from './api';
+
+/* الشاشة 3 — المحتوى التعليمي. خمسة تبويبات: المسارات، الدروس، بنك الأسئلة، المكتبة، التصنيفات.
+   الترتيب والحفظ يغيّران الشاشة فقط، والشاشة تقول ذلك في سطر واحد. */
+
+type Tab = 'paths' | 'lessons' | 'questions' | 'media' | 'tags';
+type LessonState = Lesson['state'];
+
+const TABS: Tab[] = ['paths', 'lessons', 'questions', 'media', 'tags'];
+const STATES: LessonState[] = ['draft', 'scheduled', 'published', 'archived'];
+
+export function AdminContent() {
+  const c = useAdminCopy();
+  const d = c.content;
+  const [tab, setTab] = useState<Tab>('lessons');
+  const [rows, setRows] = useState<Lesson[] | null>(null);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [media, setMedia] = useState<MediaFile[]>([]);
+  const [tags, setTags] = useState<Tag[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [q, setQ] = useState('');
+  const [state, setState] = useState<LessonState | 'all'>('all');
+  const [draft, setDraft] = useState<Lesson | null>(null);
+
+  const load = useCallback(() => {
+    setFailed(false);
+    setRows(null);
+    Promise.all([adminApi.lessons(), adminApi.questions(), adminApi.media(), adminApi.tags()])
+      .then(([ls, qs, md, tg]) => {
+        setRows(ls);
+        setQuestions(qs);
+        setMedia(md);
+        setTags(tg);
+      })
+      .catch(() => setFailed(true));
+  }, []);
+
+  useEffect(load, [load]);
+
+  const list = useMemo(() => {
+    if (!rows) return [];
+    const term = q.trim().toLowerCase();
+    return rows.filter(
+      (r) => (term === '' || r.title.toLowerCase().includes(term)) && (state === 'all' || r.state === state),
+    );
+  }, [rows, q, state]);
+
+  const units = useMemo(() => {
+    const map = new Map<string, Lesson[]>();
+    (rows ?? []).forEach((l) => {
+      const bucket = map.get(l.unit) ?? [];
+      bucket.push(l);
+      map.set(l.unit, bucket);
+    });
+    return [...map.entries()];
+  }, [rows]);
+
+  const move = (unit: string, index: number, dir: -1 | 1) =>
+    setRows((rs) => {
+      if (!rs) return rs;
+      const inUnit = rs.filter((l) => l.unit === unit);
+      const target = inUnit[index + dir];
+      const current = inUnit[index];
+      if (!target || !current) return rs;
+      const a = rs.indexOf(current);
+      const b = rs.indexOf(target);
+      const next = [...rs];
+      next[a] = target;
+      next[b] = current;
+      return next;
+    });
+
+  const save = () => {
+    if (!draft) return;
+    setRows((rs) => {
+      if (!rs) return rs;
+      return rs.some((l) => l.id === draft.id) ? rs.map((l) => (l.id === draft.id ? draft : l)) : [draft, ...rs];
+    });
+    setDraft(null);
+  };
+
+  const statePill = (s: LessonState) => {
+    const tone =
+      s === 'published'
+        ? 'border-gold/45 text-goldBright'
+        : s === 'archived'
+          ? 'border-line text-ink3/70'
+          : s === 'scheduled'
+            ? 'border-[#3f6f8f]/60 text-[#7fb4d4]'
+            : 'border-line text-ink2';
+    return <span className={'rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ' + tone}>{d.states[s]}</span>;
+  };
+
+  return (
+    <AdminShell section="content" title={d.title}>
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+
+        <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
+          {TABS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTab(t)}
+              aria-pressed={tab === t}
+              className={
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
+              }
+            >
+              {d.tabs[t]}
+            </button>
+          ))}
+        </div>
+
+        {failed ? (
+          <div className="card flex flex-col items-center gap-2 p-6">
+            <span className="text-[11.5px] text-ink2">{d.error}</span>
+            <button
+              type="button"
+              onClick={load}
+              className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+            >
+              {d.retry}
+            </button>
+          </div>
+        ) : rows === null ? (
+          <div className="card flex flex-col gap-2 p-3">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-9 animate-pulse rounded-[7px] bg-surface2" aria-hidden="true" />
+            ))}
+          </div>
+        ) : (
+          <>
+            {(tab === 'lessons' || tab === 'paths') && (
+              <div className="card flex flex-wrap items-center gap-2 p-3">
+                {tab === 'lessons' ? (
+                  <input
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    placeholder={d.search}
+                    aria-label={d.search}
+                    className="h-9 min-w-[180px] max-w-[320px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+                  />
+                ) : (
+                  <span className="text-[10.5px] text-ink3">{d.pathsNote}</span>
+                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({
+                      id: 'l-new-' + String(Date.now()).slice(-4),
+                      title: '',
+                      unit: units[0]?.[0] ?? 'الوحدة الأولى',
+                      level: 'A1',
+                      state: 'draft',
+                      minutes: 12,
+                      updatedAt: new Date().toISOString().slice(0, 10),
+                    })
+                  }
+                  className="ms-auto h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+                >
+                  {d.newLesson}
+                </button>
+              </div>
+            )}
+
+            {tab === 'lessons' && (
+              <>
+                <div className="flex flex-wrap items-center gap-1">
+                  <span className="me-1 text-[10px] text-ink3">{d.stateLabel}</span>
+                  {(['all', ...STATES] as (LessonState | 'all')[]).map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => setState(s)}
+                      aria-pressed={state === s}
+                      className={
+                        'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+                        (state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
+                      }
+                    >
+                      {s === 'all' ? d.all : d.states[s]}
+                    </button>
+                  ))}
+                </div>
+
+                {list.length === 0 ? (
+                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.empty}</p>
+                ) : (
+                  <div className="card overflow-hidden p-0">
+                    <table className="w-full border-collapse">
+                      <thead>
+                        <tr className="border-b border-line text-[10px] text-ink3">
+                          <th className="p-2 text-start font-semibold">{d.cols.title}</th>
+                          <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.unit}</th>
+                          <th className="p-2 text-start font-semibold">{d.cols.level}</th>
+                          <th className="p-2 text-start font-semibold">{d.cols.state}</th>
+                          <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.minutes}</th>
+                          <th className="w-14 p-2" />
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {list.map((l) => (
+                          <tr key={l.id} className="border-b border-line last:border-0">
+                            <td className="max-w-[240px] p-2">
+                              <b className="block truncate text-[11.5px] font-bold text-ink">{l.title || '—'}</b>
+                              <span className="block truncate text-[9.5px] text-ink3 sm:hidden">{l.unit}</span>
+                            </td>
+                            <td className="hidden p-2 text-[10.5px] text-ink2 sm:table-cell">{l.unit}</td>
+                            <td className="p-2 font-en text-[10.5px] text-ink2">{l.level}</td>
+                            <td className="p-2">{statePill(l.state)}</td>
+                            <td className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">{l.minutes}</td>
+                            <td className="p-2 text-end">
+                              <button
+                                type="button"
+                                onClick={() => setDraft(l)}
+                                className="whitespace-nowrap text-[10.5px] font-semibold text-goldBright"
+                              >
+                                {d.editLesson}
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            )}
+
+            {tab === 'paths' && (
+              <div className="flex flex-col gap-2">
+                {units.map(([unit, items]) => (
+                  <section key={unit} className="card flex flex-col gap-1 p-3">
+                    <b className="text-[11.5px] font-bold text-ink">{unit}</b>
+                    <ul className="m-0 flex list-none flex-col p-0">
+                      {items.map((l, i) => (
+                        <li key={l.id} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+                          <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{l.title}</span>
+                          {statePill(l.state)}
+                          <button
+                            type="button"
+                            onClick={() => move(unit, i, -1)}
+                            disabled={i === 0}
+                            aria-label={d.reorder.up}
+                            className="grid h-7 w-7 place-items-center rounded-[7px] border border-line text-[10px] text-ink2 disabled:opacity-30"
+                          >
+                            ↑
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => move(unit, i, 1)}
+                            disabled={i === items.length - 1}
+                            aria-label={d.reorder.down}
+                            className="grid h-7 w-7 place-items-center rounded-[7px] border border-line text-[10px] text-ink2 disabled:opacity-30"
+                          >
+                            ↓
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            )}
+
+            {tab === 'questions' && (
+              <div className="card overflow-hidden p-0">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="border-b border-line text-[10px] text-ink3">
+                      <th className="p-2 text-start font-semibold">{d.qCols.text}</th>
+                      <th className="p-2 text-start font-semibold">{d.qCols.level}</th>
+                      <th className="p-2 text-start font-semibold">{d.qCols.options}</th>
+                      <th className="p-2 text-start font-semibold">{d.qCols.used}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {questions.map((row) => (
+                      <tr key={row.id} className="border-b border-line last:border-0">
+                        <td className="p-2 text-[11.5px] text-ink2">{row.text}</td>
+                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.level}</td>
+                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.options}</td>
+                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.used}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {tab === 'media' && (
+              <div className="card overflow-hidden p-0">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="border-b border-line text-[10px] text-ink3">
+                      <th className="p-2 text-start font-semibold">{d.mCols.name}</th>
+                      <th className="p-2 text-start font-semibold">{d.mCols.kind}</th>
+                      <th className="p-2 text-start font-semibold">{d.mCols.size}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {media.map((row) => (
+                      <tr key={row.id} className="border-b border-line last:border-0">
+                        <td dir="ltr" className="p-2 font-en text-[11px] text-ink2">
+                          {row.name}
+                        </td>
+                        <td className="p-2 text-[10.5px] text-ink3">{d.kinds[row.kind]}</td>
+                        <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">
+                          {row.size}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {tab === 'tags' && (
+              <div className="card flex flex-col gap-2 p-3.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {tags.map((t) => (
+                    <span
+                      key={t.id}
+                      className="rounded-full border border-line bg-surface2 px-2.5 py-1 text-[10.5px] text-ink2"
+                    >
+                      {t.label} · {t.lessons}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-[10px] leading-[1.8] text-ink3">{d.tagsNote}</span>
+              </div>
+            )}
+          </>
+        )}
+
+        {draft ? (
+          <section className="card flex flex-col gap-2.5 p-3.5">
+            <b className="text-[11.5px] font-bold text-ink">{d.editLesson}</b>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-ink3">{d.form.title}</span>
+                <input
+                  value={draft.title}
+                  onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none focus:border-gold/60"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-ink3">{d.form.unit}</span>
+                <input
+                  value={draft.unit}
+                  onChange={(e) => setDraft({ ...draft, unit: e.target.value })}
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none focus:border-gold/60"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-ink3">{d.form.level}</span>
+                <input
+                  value={draft.level}
+                  onChange={(e) => setDraft({ ...draft, level: e.target.value })}
+                  dir="ltr"
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 font-en text-[11.5px] text-ink outline-none focus:border-gold/60"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-ink3">{d.form.minutes}</span>
+                <input
+                  value={String(draft.minutes)}
+                  onChange={(e) => setDraft({ ...draft, minutes: Number(e.target.value.replace(/[^\d]/g, '')) || 0 })}
+                  inputMode="numeric"
+                  dir="ltr"
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 font-en text-[11.5px] text-ink outline-none focus:border-gold/60"
+                />
+              </label>
+            </div>
+            <div className="flex flex-wrap items-center gap-1">
+              <span className="me-1 text-[10px] text-ink3">{d.form.state}</span>
+              {STATES.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setDraft({ ...draft, state: s })}
+                  aria-pressed={draft.state === s}
+                  className={
+                    'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+                    (draft.state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
+                  }
+                >
+                  {d.states[s]}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={save}
+                className="h-9 rounded-[8px] bg-goldgrad px-4 text-[11px] font-bold text-goldInk"
+              >
+                {d.save}
+              </button>
+              <button
+                type="button"
+                onClick={() => setDraft(null)}
+                className="h-9 rounded-[8px] border border-line px-3 text-[11px] font-semibold text-ink2"
+              >
+                {d.cancel}
+              </button>
+            </div>
+          </section>
+        ) : null}
+
+        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.localNote}</p>
+      </div>
+    </AdminShell>
+  );
+}

@@ -23,19 +23,19 @@ const PATH: Record<Section, string> = {
   settings: '/admin/settings',
 };
 
-const READY: Section[] = ['home', 'users'];
+const READY: Section[] = ['home', 'users', 'content'];
 
 export function AdminShell({ section, title, children }: { section: Section; title: string; children: ReactNode }) {
   const c = useAdminCopy();
   const [open, setOpen] = useState(false);
 
   const nav = (
-    <ul className="m-0 flex list-none gap-1 overflow-x-auto p-0 lg:flex-col lg:gap-0.5 lg:overflow-visible">
+    <ul className="m-0 grid list-none grid-cols-2 gap-1 p-0 lg:flex lg:flex-col lg:gap-0.5">
       {ORDER.map((key) => {
         const ready = READY.includes(key);
         const label = c.nav[key];
         const active = key === section;
-        const base = 'flex min-h-9 flex-none items-center gap-2 rounded-[8px] px-3 text-[11.5px] lg:min-h-10';
+        const base = 'flex min-h-9 items-center gap-2 whitespace-nowrap rounded-[8px] px-2.5 text-[11px] lg:min-h-10 lg:px-3 lg:text-[11.5px]';
         if (!ready) {
           return (
             <li key={key}>
@@ -100,7 +100,7 @@ export function AdminShell({ section, title, children }: { section: Section; tit
       </header>
 
       <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-3 py-3 lg:flex-row lg:gap-5 lg:px-5 lg:py-5">
-        <aside className="order-2 w-full lg:order-1 lg:w-[240px] lg:flex-none">
+        <aside className="hidden w-full lg:block lg:w-[240px] lg:flex-none">
           <div className="rounded-[12px] border border-line bg-surface p-2 lg:sticky lg:top-[72px]">{nav}</div>
         </aside>
 

@@ -70,6 +70,10 @@ export type Ticket = {
   at: string;
 };
 
+export type Question = { id: string; text: string; level: string; options: number; used: number };
+export type MediaFile = { id: string; name: string; kind: 'image' | 'audio' | 'video'; size: string };
+export type Tag = { id: string; label: string; lessons: number };
+
 export type AuditEntry = { id: string; actor: string; action: string; target: string; at: string };
 
 export type DayPoint = { day: string; signups: number; revenue: number };
@@ -143,6 +147,25 @@ const AUDIT: AuditEntry[] = [
   { id: 'a-03', actor: 'سلوى عبد الرحمن', action: 'حذف منشور', target: 'منشور في قسم الأسئلة', at: '2026-12-04 18:03' },
 ];
 
+const QUESTIONS: Question[] = [
+  { id: 'k-01', text: 'اختر الترجمة الصحيحة لكلمة gather', level: 'A2', options: 4, used: 12 },
+  { id: 'k-02', text: 'أكمل الجملة: I ___ to the market yesterday', level: 'A1', options: 4, used: 9 },
+  { id: 'k-03', text: 'ما معنى harvest في سياق الزراعة؟', level: 'B1', options: 3, used: 4 },
+];
+
+const MEDIA: MediaFile[] = [
+  { id: 'm-01', name: 'lesson-intro.mp3', kind: 'audio', size: '1.2 MB' },
+  { id: 'm-02', name: 'unit-one-cover.png', kind: 'image', size: '240 KB' },
+  { id: 'm-03', name: 'numbers-clip.mp4', kind: 'video', size: '8.4 MB' },
+];
+
+const TAGS: Tag[] = [
+  { id: 't-01', label: 'محادثة', lessons: 6 },
+  { id: 't-02', label: 'مفردات', lessons: 9 },
+  { id: 't-03', label: 'قواعد', lessons: 4 },
+  { id: 't-04', label: 'استماع', lessons: 3 },
+];
+
 /* Thirty days of sample movement, oldest first, so the range filter has something real to slice. */
 const SERIES: DayPoint[] = Array.from({ length: 30 }, (_, i) => {
   const day = 8 + i;
@@ -188,4 +211,7 @@ export const adminApi = {
   queue: () => later(QUEUE),
   tickets: () => later(TICKETS),
   audit: () => later(AUDIT),
+  questions: () => later(QUESTIONS),
+  media: () => later(MEDIA),
+  tags: () => later(TAGS),
 };
