@@ -1310,13 +1310,13 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Created:
   - `docs/learning/LUXA-CONTENT-VALIDATION-INTEGRITY-ENGINE-SPEC.md`
   - `content/content_validation_policy.json`
-  - `content/content_validation_test_vectors.json` (15 reference vectors)
+  - `content/content_validation_test_vectors.json` (17 reference vectors)
   - `content/content_validation_audit_2026-12-07.json`
   - `docs/learning/LUXA-CONTENT-VALIDATION-INTEGRITY-REPORT.md`
 - Actual structural audit scope: 3,111 canonical content rows; 3,111 path rows; 3,000 stage-map entries; 90 daily packs; 23 separate additional story drafts; 45 story-catalogue entries.
-- Findings after correcting cross-file reference handling: 151 total — 2 critical, 2 high, 147 medium. Main groups: 56 daily packs exceed the documented 20 direct-item consumer limit; two Foundation MCQ answer/option defects are flagged for review; 45 catalogue entries remain draft; 23 stories carry editorial-review-required flags and 23 additional story drafts remain unapproved.
+- Findings after correcting cross-file reference handling: 147 total — 0 critical, 0 high, 147 medium. Main groups: 56 daily packs exceed the documented 20 direct-item consumer limit; 45 catalogue entries remain draft; 23 catalogue stories carry editorial-review-required flags; and 23 additional story drafts remain unapproved. MCQ answer matching preserves case so capitalization lessons do not produce false positives.
 - Cross-file story links were checked against both canonical content and the separate 23-story draft file; they resolve. Daily-pack ID validation uses the same combined inventory. The audit does not truncate or rewrite oversized packs.
 - Validation is deterministic and read-only by design. Quarantine, waivers, false-positive handling, expiry, and human review are specified as policy, not implemented runtime behavior.
 - No canonical content rows, React files, backend runtime, Supabase, SQL, migrations, RLS, user progress, or deployment assets were changed.
 - Not run: runtime validator, application build, backend test suite, database checks, asset existence/playback/licensing checks, or human language/CEFR review.
-- Next recommended content-only work: investigate the two Foundation MCQ findings in a separate proposed correction report (do not silently edit source), then add explicit cross-file asset-reference and story question-count checks. Keep all source edits gated on review.
+- Next recommended content-only work: add explicit cross-file asset-reference inventory checks and human-review evidence capture. Keep all source edits gated on review.
