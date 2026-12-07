@@ -23,11 +23,11 @@ export function ProfileAchievements() {
   };
 
   return (
-    <Shell path="/profile/achievements">
+    <Shell
+      path="/profile/achievements"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}
+    >
       <div className="flex flex-col gap-3">
-        <header className="flex items-start justify-between gap-2 pt-1">
-          <h1 className="m-0 text-title font-bold text-ink">{p.title}</h1>
-        </header>
 
         <ProfileHeader say={say} />
 
