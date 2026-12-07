@@ -66,6 +66,9 @@
 
 **تنبيه:** بيانات الأصوات أوصاف أولية. لا توجد تسجيلات أو رسوم تشريحية أو تحريكات فعلية مرفقة بعد. يجب مراجعة الأصول بواسطة مختص صوتيات/نطق قبل النشر.
 
+- [مواصفة محرك المعلّم التكيفي وتشخيص الأخطاء](LUXA-ADAPTIVE-MENTOR-ENGINE-SPEC.md)
+- [تقرير تسليم محرك المعلّم التكيفي](LUXA-ADAPTIVE-MENTOR-ENGINE-REPORT.md)
+- [حالات الاختبار المرجعية لتشخيص الأخطاء](../../content/adaptive_mentor_test_vectors.json)
 - [مواصفة خوارزمية المراجعة المتباعدة والإتقان](LUXA-SPACED-RETRIEVAL-ENGINE-SPEC.md)
 - [تقرير تسليم خوارزمية المراجعة المتباعدة](LUXA-SPACED-RETRIEVAL-ENGINE-REPORT.md)
 - [حالات الاختبار المرجعية لجدولة المراجعة](../../content/learning_scheduler_test_vectors.json)
