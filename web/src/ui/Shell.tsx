@@ -531,8 +531,9 @@ export function SideColumn() {
       {/* The "more" list the screen handed up: a column of rows beside the content rather than a card at its foot. */}
       <MoreRows />
 
+      {/* The plus card lives in the navigation column, beside the account items; drawing it here as well put the
+          same card on both sides of one screen. This column closes on the note. */}
       <p className="mt-auto px-1 text-[11px] leading-[1.9] text-ink3">{t.side.note}</p>
-      <PlusCard />
     </aside>
   );
 }
