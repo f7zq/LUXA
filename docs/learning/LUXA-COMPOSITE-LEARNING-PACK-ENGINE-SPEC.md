@@ -123,3 +123,9 @@ Do not auto-repair, silently skip, truncate, reorder, or mark a failed pack read
 ## 11. Explicit non-goals
 
 This specification does not implement API endpoints, React components, database tables, Supabase functions, migrations, learner-progress persistence, or production imports. It defines the content packaging contract and deterministic reference algorithm for later integration after the owner supplies the site/backend implementation plan.
+
+## 6.1 Existing curriculum structures
+
+- Vocabulary checkpoints in `vocabulary_checkpoints` are atomic pedagogical groups. The packer must preserve each checkpoint as one unit and must not split it across segments. The flattened checkpoint IDs must exactly equal `vocabulary_item_ids` in order; otherwise emit `VOCABULARY_CHECKPOINT_MISMATCH`.
+- The inline `b2_project` object is retained as logical-pack metadata and included in the manifest checksum. It is not falsely resolved as a canonical `learn_content.item_id`; a later consumer must preserve its project ID, title, output contract, and skill.
+- Canonical references and inline project definitions remain distinct source types.
