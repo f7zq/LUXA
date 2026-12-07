@@ -3046,9 +3046,9 @@ export const en: Dict = {
     previewOn: 'Kids mode is on in this browser. Tap to go back to the full account.',
   },
   stress: {
-    on: 'Load-test mode is on',
-    body: '{posts} posts, {comments} comments, {members} members and {messages} messages. This is test data loaded from the admin panel, not real activity.',
-    off: 'Turn it off in the admin panel',
+    on: 'Load-test mode',
+    body: '{posts} posts · {comments} comments · {messages} messages · {members} members — test data from the admin panel, not real activity.',
+    off: 'Turn it off',
     thread: 'Comments',
     close: 'Close',
     more: 'Load more',

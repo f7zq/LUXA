@@ -173,6 +173,8 @@ function yesterdayKey(): string {
    what happened instead of quietly starting empty. At most three copies are kept. */
 const KEEP = KEY + '.unreadable.';
 let keptAt: string | null = null;
+/** true when this load migrated an older stored value into the current shape */
+let upgraded = false;
 
 function keepUnreadable(raw: string): void {
   if (keptAt !== null) return;
@@ -190,9 +192,83 @@ function keepUnreadable(raw: string): void {
   }
 }
 
+/** True when the value read at start-up was an older shape and has been brought forward. */
+export function upgradedOnLoad(): boolean {
+  return upgraded;
+}
+
 /** The key the unreadable copy was kept under, for the screen that offers it back. */
 export function unreadableKey(): string | null {
   return keptAt === null || keptAt === 'lost' ? null : KEEP + keptAt;
+}
+
+/** The shape this build writes. A value from an older build is migrated field by field on read, never dropped. */
+export const STORAGE_VERSION = 2;
+
+/* Ceilings on the lists that grow with use. They are high enough that a person never meets one in normal use and
+   low enough that the stored value cannot creep towards the browser's quota. The live state keeps everything for
+   the session; the ceiling applies to what is kept between sessions. */
+const CEILING: Partial<Record<keyof State, number>> = {
+  posts: 1000,
+  sent: 2000,
+  commentLog: 500,
+  pointLog: 200,
+  reports: 200,
+  libraryOpens: 200,
+  storySeen: 400,
+  wordsLearned: 5000,
+  wordsSaved: 5000,
+  wordsSkipped: 5000,
+  mistakes: 2000,
+  lessonsDone: 500,
+  orders: 100,
+};
+
+function bounded(state: State): State {
+  let out = state;
+  for (const [key, limit] of Object.entries(CEILING) as [keyof State, number][]) {
+    const list = state[key];
+    if (!Array.isArray(list) || list.length <= limit) continue;
+    if (out === state) out = { ...state };
+    /* the newest entries are the ones a reader would look for, so the old end is what goes */
+    (out as unknown as Record<string, unknown>)[key] = list.slice(0, limit);
+  }
+  return out;
+}
+
+/* Every field is checked against the shape this build expects. A field of the wrong type falls back to its default
+   instead of leaking into the screens; a field this build does not know is kept as it came, so a downgrade or a
+   newer build's data is not thrown away. */
+function normalise(stored: Record<string, unknown>): { state: State; migrated: boolean } {
+  const state: State = { ...EMPTY, profile: { ...EMPTY.profile } };
+  const bag = state as unknown as Record<string, unknown>;
+  const shape = EMPTY as unknown as Record<string, unknown>;
+  let migrated = false;
+  for (const [key, value] of Object.entries(stored)) {
+    if (key === 'version') continue;
+    if (!(key in shape)) {
+      bag[key] = value;
+      continue;
+    }
+    const want = shape[key];
+    if (Array.isArray(want)) {
+      if (Array.isArray(value)) bag[key] = value;
+      else migrated = true;
+      continue;
+    }
+    if (want === null) {
+      bag[key] = value;
+      continue;
+    }
+    if (typeof want === 'object') {
+      if (value !== null && typeof value === 'object' && !Array.isArray(value)) bag[key] = { ...(want as object), ...(value as object) };
+      else migrated = true;
+      continue;
+    }
+    if (typeof value === typeof want) bag[key] = value;
+    else migrated = true;
+  }
+  return { state, migrated };
 }
 
 function read(): State {
@@ -200,18 +276,23 @@ function read(): State {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
     const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null) {
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
       keepUnreadable(raw);
       return EMPTY;
     }
-    const stored = parsed as Partial<State>;
+    const stored = parsed as Record<string, unknown>;
+    const { state, migrated } = normalise(stored);
     const legacyTheme = localStorage.getItem('luxa-theme');
-    return {
-      ...EMPTY,
-      ...stored,
-      themeChoice: isThemeChoice(stored.themeChoice) ? stored.themeChoice : isThemeChoice(legacyTheme) ? legacyTheme : EMPTY.themeChoice,
-      profile: { ...EMPTY.profile, ...(stored.profile ?? {}) },
-    };
+    const storedTheme = typeof stored.themeChoice === 'string' ? stored.themeChoice : null;
+    state.themeChoice = isThemeChoice(storedTheme)
+      ? storedTheme
+      : isThemeChoice(legacyTheme)
+        ? legacyTheme
+        : EMPTY.themeChoice;
+    /* An older value, or one missing a field, is written back in the current shape on the first save, so the next
+       load reads the current version directly. */
+    if (migrated || stored.version !== STORAGE_VERSION) upgraded = true;
+    return state;
   } catch {
     try {
       const raw = localStorage.getItem(KEY);
@@ -366,7 +447,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
      burst, and once more when the page is hidden so nothing is lost on a reload or a closed tab. */
   const persist = useCallback((next: State): boolean => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(next));
+      localStorage.setItem(KEY, JSON.stringify({ ...bounded(next), version: STORAGE_VERSION }));
       setSaveError(false);
       return true;
     } catch {
@@ -384,7 +465,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         recentSearches: (next.recentSearches ?? []).slice(0, 6),
       };
       try {
-        localStorage.setItem(KEY, JSON.stringify(trimmed));
+        localStorage.setItem(KEY, JSON.stringify({ ...bounded(trimmed), version: STORAGE_VERSION }));
         setSaveError(false);
         return true;
       } catch {
