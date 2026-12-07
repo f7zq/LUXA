@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Fifteenth controlled batch enriching the next 20 uncovered vocabulary sense IDs after bill in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "billion",
+      "word": "billion",
+      "level": "A2",
+      "source_definition": "The number 1,000,000,000; one thousand million.",
+      "source_ar": "مليار",
+      "collocations": [
+        {
+          "en": "a billion people",
+          "ar": "مليار شخص"
+        },
+        {
+          "en": "one billion dollars",
+          "ar": "مليار دولار"
+        }
+      ],
+      "additional_example": {
+        "en": "The country has a population of more than one billion people.",
+        "ar": "يزيد عدد سكان الدولة على مليار نسمة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "How many millions make one billion?",
+        "answer": "One thousand million.",
+        "options": [
+          "One thousand million.",
+          "One hundred million.",
+          "Ten million.",
+          "One million."
+        ],
+        "explanation_en": "In modern English, one billion is 1,000,000,000, or one thousand million."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "biology",
+      "word": "biology",
+      "level": "A2",
+      "source_definition": "The scientific study of living things, such as humans, animals, and plants.",
+      "source_ar": "علم الأحياء",
+      "collocations": [
+        {
+          "en": "study biology",
+          "ar": "يدرس علم الأحياء"
+        },
+        {
+          "en": "biology class",
+          "ar": "حصة علم الأحياء"
+        }
+      ],
+      "additional_example": {
+        "en": "We are learning about cells in biology class.",
+        "ar": "نتعلم عن الخلايا في حصة علم الأحياء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does biology study?",
+        "answer": "Living things.",
+        "options": [
+          "Living things.",
+          "The movement of planets only.",
+          "The history of languages.",
+          "The design of buildings."
+        ],
+        "explanation_en": "Biology is the science of life and living organisms."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bird",
+      "word": "bird",
+      "level": "A1",
+      "source_definition": "An animal with wings and feathers that can usually fly and lays eggs.",
+      "source_ar": "طائر",
+      "collocations": [
+        {
+          "en": "bird nest",
+          "ar": "عش طائر"
+        },
+        {
+          "en": "wild bird",
+          "ar": "طائر بري"
+        }
+      ],
+      "additional_example": {
+        "en": "A small bird built a nest in the tree outside our house.",
+        "ar": "بنى طائر صغير عشًا في الشجرة خارج منزلنا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which feature is typical of a bird?",
+        "answer": "It has feathers and wings.",
+        "options": [
+          "It has feathers and wings.",
+          "It has six legs.",
+          "It lives only underwater.",
+          "It has fur instead of feathers."
+        ],
+        "explanation_en": "Birds are animals with feathers, wings, and beaks; many species can fly."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "birth",
+      "word": "birth",
+      "level": "A2",
+      "source_definition": "The time when a baby or young animal is born.",
+      "source_ar": "ولادة؛ ميلاد",
+      "collocations": [
+        {
+          "en": "date of birth",
+          "ar": "تاريخ الميلاد"
+        },
+        {
+          "en": "give birth",
+          "ar": "تلد"
+        }
+      ],
+      "additional_example": {
+        "en": "The hospital recorded the baby's time of birth.",
+        "ar": "سجل المستشفى وقت ولادة الطفل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “date of birth” mean?",
+        "answer": "The date someone was born.",
+        "options": [
+          "The date someone was born.",
+          "The date someone starts school.",
+          "The date someone moves house.",
+          "The date someone gets a job."
+        ],
+        "explanation_en": "“Birth” refers to the process or event of being born."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "birthday",
+      "word": "birthday",
+      "level": "A1",
+      "source_definition": "The day each year that is the same date as the day you were born.",
+      "source_ar": "عيد ميلاد",
+      "collocations": [
+        {
+          "en": "birthday party",
+          "ar": "حفلة عيد ميلاد"
+        },
+        {
+          "en": "birthday card",
+          "ar": "بطاقة عيد ميلاد"
+        }
+      ],
+      "additional_example": {
+        "en": "We are planning a small party for her birthday.",
+        "ar": "نخطط لإقامة حفلة صغيرة بمناسبة عيد ميلادها."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "When is your birthday? asks about what?",
+        "answer": "The yearly date you were born.",
+        "options": [
+          "The yearly date you were born.",
+          "The day you started your current job.",
+          "The date you bought your house.",
+          "The day you learned to drive."
+        ],
+        "explanation_en": "A “birthday” is the yearly celebration of the date a person was born."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bit",
+      "word": "bit",
+      "level": "A2",
+      "source_definition": "A small piece or small amount of something.",
+      "source_ar": "قطعة صغيرة؛ قليل",
+      "collocations": [
+        {
+          "en": "a little bit",
+          "ar": "قليلًا"
+        },
+        {
+          "en": "a bit of help",
+          "ar": "قليل من المساعدة"
+        }
+      ],
+      "additional_example": {
+        "en": "Can you wait a bit while I finish this call?",
+        "ar": "هل يمكنك الانتظار قليلًا حتى أنهي هذه المكالمة؟"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “I'm a bit tired,” what does “a bit” mean?",
+        "answer": "A little.",
+        "options": [
+          "A little.",
+          "Completely.",
+          "Never.",
+          "Too much."
+        ],
+        "explanation_en": "“Bit” often means a small amount; “a bit” is common in everyday English."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bite",
+      "word": "bite",
+      "level": "B1",
+      "source_definition": "To cut or grip something with your teeth; the act of biting or a mark left by teeth or an insect.",
+      "source_ar": "يعض؛ عضة",
+      "collocations": [
+        {
+          "en": "bite an apple",
+          "ar": "يعض تفاحة"
+        },
+        {
+          "en": "mosquito bite",
+          "ar": "لدغة بعوضة"
+        }
+      ],
+      "additional_example": {
+        "en": "Be careful not to bite your tongue while eating.",
+        "ar": "احرص على ألا تعض لسانك أثناء الأكل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a dog do when it bites a toy?",
+        "answer": "It grips or presses the toy with its teeth.",
+        "options": [
+          "It grips or presses the toy with its teeth.",
+          "It washes the toy with water.",
+          "It throws the toy into the air.",
+          "It hides the toy under the bed."
+        ],
+        "explanation_en": "“Bite” can be a verb meaning use the teeth, or a noun for the action or its mark."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bitter",
+      "word": "bitter",
+      "level": "B2",
+      "source_definition": "Having a sharp, strong, not sweet taste; or feeling angry and hurt about unfair treatment; or extremely cold.",
+      "source_ar": "مُرّ؛ حانق؛ شديد البرودة",
+      "collocations": [
+        {
+          "en": "bitter taste",
+          "ar": "طعم مُرّ"
+        },
+        {
+          "en": "bitter disappointment",
+          "ar": "خيبة أمل مريرة"
+        }
+      ],
+      "additional_example": {
+        "en": "The medicine has a bitter taste, so I drink water afterward.",
+        "ar": "للدواء طعم مُرّ، لذلك أشرب الماء بعده."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If coffee tastes bitter, how does it taste?",
+        "answer": "It has a strong, not-sweet taste.",
+        "options": [
+          "It has a strong, not-sweet taste.",
+          "It tastes very sweet.",
+          "It has no taste at all.",
+          "It tastes exactly like fresh fruit."
+        ],
+        "explanation_en": "“Bitter” can describe a sharp taste, strong unhappy feelings, or very cold conditions."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "black",
+      "word": "black",
+      "level": "A1",
+      "source_definition": "Having the darkest color, like coal or the night sky; the color black.",
+      "source_ar": "أسود",
+      "collocations": [
+        {
+          "en": "black shoes",
+          "ar": "حذاء أسود"
+        },
+        {
+          "en": "black coffee",
+          "ar": "قهوة سوداء"
+        }
+      ],
+      "additional_example": {
+        "en": "He wore a black jacket to the meeting.",
+        "ar": "ارتدى سترة سوداء إلى الاجتماع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which color is the opposite of white in a simple black-and-white picture?",
+        "answer": "Black.",
+        "options": [
+          "Black.",
+          "Yellow.",
+          "Pink.",
+          "Green."
+        ],
+        "explanation_en": "“Black” is the darkest common color; “black coffee” means coffee without milk."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "blame",
+      "word": "blame",
+      "level": "B2",
+      "source_definition": "To say or think someone is responsible for something bad; responsibility for a mistake or problem.",
+      "source_ar": "يلوم؛ يحمّل المسؤولية",
+      "collocations": [
+        {
+          "en": "blame someone for",
+          "ar": "يلوم شخصًا على"
+        },
+        {
+          "en": "take the blame",
+          "ar": "يتحمل اللوم"
+        }
+      ],
+      "additional_example": {
+        "en": "Don't blame your teammate for a mistake you both made.",
+        "ar": "لا تلقِ اللوم على زميلك بسبب خطأ ارتكبتماه معًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you blame someone for a problem, what are you saying?",
+        "answer": "You think that person is responsible for it.",
+        "options": [
+          "You think that person is responsible for it.",
+          "You are giving that person a reward.",
+          "You are asking that person for directions.",
+          "You are saying the problem never happened."
+        ],
+        "explanation_en": "“Blame” means say or believe that someone is responsible for a fault or problem."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "blind",
+      "word": "blind",
+      "level": "B2",
+      "source_definition": "Not able to see; also used to describe someone who does not notice or refuses to accept an obvious fact or truth.",
+      "source_ar": "أعمى؛ غير مدرك",
+      "collocations": [
+        {
+          "en": "visually blind",
+          "ar": "فاقد البصر"
+        },
+        {
+          "en": "blind to the truth",
+          "ar": "لا يرى الحقيقة"
+        }
+      ],
+      "additional_example": {
+        "en": "The guide helps blind visitors explore the museum.",
+        "ar": "يساعد المرشد الزوار المكفوفين على استكشاف المتحف."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone is blind, what does that mean in its literal sense?",
+        "answer": "They cannot see.",
+        "options": [
+          "They cannot see.",
+          "They cannot hear.",
+          "They cannot walk.",
+          "They cannot speak."
+        ],
+        "explanation_en": "“Blind” literally means unable to see; figuratively, it can mean failing to notice something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "block",
+      "word": "block",
+      "level": "A2",
+      "source_definition": "A solid piece of material, or the area of buildings between streets; to stop something from moving or passing.",
+      "source_ar": "كتلة؛ مربع سكني؛ يمنع",
+      "collocations": [
+        {
+          "en": "a block of wood",
+          "ar": "كتلة من الخشب"
+        },
+        {
+          "en": "block the road",
+          "ar": "يسد الطريق"
+        }
+      ],
+      "additional_example": {
+        "en": "A delivery truck blocked the entrance to the parking lot.",
+        "ar": "أغلقت شاحنة توصيل مدخل موقف السيارات."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a fallen tree blocks a road, what happens?",
+        "answer": "People and vehicles cannot pass normally.",
+        "options": [
+          "People and vehicles cannot pass normally.",
+          "The road becomes wider.",
+          "The tree disappears immediately.",
+          "Traffic moves faster."
+        ],
+        "explanation_en": "“Block” can be a noun for a solid piece or city section, and a verb meaning stop or obstruct."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "blog",
+      "word": "blog",
+      "level": "A1",
+      "source_definition": "A website or web page where a person writes regular articles or posts about a topic.",
+      "source_ar": "مدونة إلكترونية",
+      "collocations": [
+        {
+          "en": "write a blog",
+          "ar": "يكتب مدونة"
+        },
+        {
+          "en": "blog post",
+          "ar": "تدوينة"
+        }
+      ],
+      "additional_example": {
+        "en": "She writes a blog about learning new languages.",
+        "ar": "تكتب مدونة عن تعلم اللغات الجديدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What can you usually find on a blog?",
+        "answer": "Articles or posts about a topic.",
+        "options": [
+          "Articles or posts about a topic.",
+          "Only private bank records.",
+          "A list of train stations.",
+          "A device for making phone calls."
+        ],
+        "explanation_en": "A “blog” is a website or section of a website with regularly published posts."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "blond",
+      "word": "blond",
+      "level": "A1",
+      "source_definition": "Having pale yellow or light golden hair.",
+      "source_ar": "أشقر",
+      "collocations": [
+        {
+          "en": "blond hair",
+          "ar": "شعر أشقر"
+        },
+        {
+          "en": "blond child",
+          "ar": "طفل أشقر"
+        }
+      ],
+      "additional_example": {
+        "en": "The actor has short blond hair.",
+        "ar": "لدى الممثل شعر أشقر قصير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “blond hair” look like?",
+        "answer": "It is light yellow or golden in color.",
+        "options": [
+          "It is light yellow or golden in color.",
+          "It is bright green.",
+          "It is dark blue.",
+          "It is completely white in every case."
+        ],
+        "explanation_en": "“Blond” describes light yellow or golden hair. “Blonde” is also widely used, especially for women."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "blood",
+      "word": "blood",
+      "level": "A2",
+      "source_definition": "The red liquid that flows inside the bodies of humans and animals.",
+      "source_ar": "دم",
+      "collocations": [
+        {
+          "en": "blood pressure",
+          "ar": "ضغط الدم"
+        },
+        {
+          "en": "blood test",
+          "ar": "تحليل دم"
+        }
+      ],
+      "additional_example": {
+        "en": "The doctor ordered a blood test.",
+        "ar": "طلب الطبيب إجراء تحليل دم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What flows through blood vessels in the body?",
+        "answer": "Blood.",
+        "options": [
+          "Blood.",
+          "Air only.",
+          "Food that has not been swallowed.",
+          "Water from outside the body."
+        ],
+        "explanation_en": "Blood is the fluid that circulates through the body and carries oxygen and other substances."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "blow",
+      "word": "blow",
+      "level": "A2",
+      "source_definition": "When wind or air moves, or to push air out of your mouth.",
+      "source_ar": "يهب؛ ينفخ",
+      "collocations": [
+        {
+          "en": "blow your nose",
+          "ar": "ينظف أنفه بالنفخ"
+        },
+        {
+          "en": "wind blows",
+          "ar": "تهب الرياح"
+        }
+      ],
+      "additional_example": {
+        "en": "A cool wind began to blow through the open window.",
+        "ar": "بدأت نسمة باردة تهب عبر النافذة المفتوحة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you blow out a candle, what do you do?",
+        "answer": "You push air from your mouth toward it.",
+        "options": [
+          "You push air from your mouth toward it.",
+          "You pour water over it.",
+          "You cover it with paper.",
+          "You turn on a fan behind it."
+        ],
+        "explanation_en": "“Blow” can describe moving air or sending air out of your mouth."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "blue",
+      "word": "blue",
+      "level": "A1",
+      "source_definition": "Having the color of a clear sky during the day; the color blue.",
+      "source_ar": "أزرق",
+      "collocations": [
+        {
+          "en": "blue sky",
+          "ar": "سماء زرقاء"
+        },
+        {
+          "en": "dark blue",
+          "ar": "أزرق داكن"
+        }
+      ],
+      "additional_example": {
+        "en": "The sea looked bright blue in the afternoon sun.",
+        "ar": "بدا البحر أزرق زاهيًا تحت شمس الظهيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which object is often described as blue?",
+        "answer": "A clear daytime sky.",
+        "options": [
+          "A clear daytime sky.",
+          "A ripe orange.",
+          "A green leaf.",
+          "A black tire."
+        ],
+        "explanation_en": "“Blue” is the color commonly seen in a clear daytime sky."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "board",
+      "word": "board",
+      "level": "A2",
+      "source_definition": "A flat piece of wood, a surface for writing on in class, or a group that manages a company; to get onto a plane, train, bus, or ship.",
+      "source_ar": "لوح؛ مجلس إدارة؛ يصعد إلى وسيلة نقل",
+      "collocations": [
+        {
+          "en": "board meeting",
+          "ar": "اجتماع مجلس الإدارة"
+        },
+        {
+          "en": "board a train",
+          "ar": "يصعد إلى القطار"
+        }
+      ],
+      "additional_example": {
+        "en": "Passengers should board the train at platform three.",
+        "ar": "ينبغي للركاب الصعود إلى القطار من الرصيف الثالث."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “board the bus” mean?",
+        "answer": "Get onto the bus.",
+        "options": [
+          "Get onto the bus.",
+          "Repair the bus engine.",
+          "Drive the bus away.",
+          "Pay for a bus station."
+        ],
+        "explanation_en": "“Board” can mean a flat surface, a management group, or the act of getting onto transport."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "boat",
+      "word": "boat",
+      "level": "A1",
+      "source_definition": "A small vehicle that travels on water.",
+      "source_ar": "قارب",
+      "collocations": [
+        {
+          "en": "fishing boat",
+          "ar": "قارب صيد"
+        },
+        {
+          "en": "row a boat",
+          "ar": "يجدف بقارب"
+        }
+      ],
+      "additional_example": {
+        "en": "They crossed the lake in a small boat.",
+        "ar": "عبروا البحيرة في قارب صغير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where does a boat usually travel?",
+        "answer": "On water.",
+        "options": [
+          "On water.",
+          "On railway tracks.",
+          "Through the air.",
+          "On a highway."
+        ],
+        "explanation_en": "A “boat” is a vehicle designed to travel on water."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "body",
+      "word": "body",
+      "level": "A1",
+      "source_definition": "The whole physical structure of a living or dead person or animal, or the main part of something.",
+      "source_ar": "جسم؛ جسد؛ الجزء الرئيسي",
+      "collocations": [
+        {
+          "en": "human body",
+          "ar": "جسم الإنسان"
+        },
+        {
+          "en": "body language",
+          "ar": "لغة الجسد"
+        }
+      ],
+      "additional_example": {
+        "en": "Regular movement is good for your body.",
+        "ar": "الحركة المنتظمة مفيدة لجسمك."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “the human body” refer to?",
+        "answer": "The complete physical structure of a person.",
+        "options": [
+          "The complete physical structure of a person.",
+          "Only a person's head.",
+          "A person's clothes.",
+          "The building where a person works."
+        ],
+        "explanation_en": "“Body” usually means the physical structure of a person or animal; it can also mean the main part of an object."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
