@@ -1,0 +1,25 @@
+# LUXA Educational Engine — v0.8 changelog
+
+**Base:** `work/luxa-educational-engine-v07`  
+**Branch:** `work/luxa-educational-engine-v08`  
+**Scope:** Educational content specifications and draft content files only.
+
+## Added
+- `content/skill_activity_bank_v0.8.json`: 25 concrete draft activities (five per stage: Foundation, A1, A2, B1, B2) covering listening, speaking, reading, writing, and pronunciation.
+- `docs/learning/LUXA-SKILLS-CURRICULUM-SPEC.md`: stage-by-stage integrated skills progression and weekly balance.
+- `docs/learning/LUXA-CONTENT-PRODUCTION-PIPELINE.md`: editorial, vocabulary enrichment, audio, story, assessment, accessibility, and release workflow.
+- `docs/learning/LUXA-COMPOSITE-PACK-REQUIREMENTS.md`: non-runtime requirements to resolve the 20-activity daily cap without dropping content.
+
+## Explicitly not done
+- No site code, React components, CSS, or UI changed.
+- No SQL, migrations, RLS, Storage, or database changed.
+- No content imported or published.
+- No audio, image, video, or animation assets fabricated.
+- No existing learning content or learner progress changed.
+- No B2 outcome or certification claimed.
+
+## Verification required
+- Parse and validate the JSON file.
+- Confirm unique activity IDs and all required fields.
+- Confirm each stage has exactly one task per target primary skill.
+- Editorial, CEFR, Arabic, assessment, pronunciation, accessibility, and learner-pilot reviews remain pending.
