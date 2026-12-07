@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-07",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-06",
+    "source_order_start": 80,
+    "source_order_end": 99
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "The next 20 B2 source records in source-array order after batch 06.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage are preserved in source and not modified.",
+    "Each entry adds four collocations, two bilingual examples, and one multiple-choice practice item.",
+    "Arabic supplemental content requires editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-81",
+      "source_item_id": "chief",
+      "word": "chief",
+      "level": "B2",
+      "meaning_ar": "رئيسي / أهم؛ رئيس أو قائد",
+      "definition_en": "Most important or highest in rank; the leader or head of a group or organization.",
+      "ipa": "/tʃiːf/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "chief reason",
+        "chief executive",
+        "chief concern",
+        "chief of police"
+      ],
+      "examples": [
+        {
+          "en": "Traffic is the chief reason I take the train to work.",
+          "ar": "الازدحام هو السبب الرئيسي الذي يجعلني أستقل القطار إلى العمل."
+        },
+        {
+          "en": "The chief of police spoke to reporters after the meeting.",
+          "ar": "تحدث رئيس الشرطة إلى الصحفيين بعد الاجتماع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "What is the ___ reason for the delay?",
+        "options": [
+          "chief",
+          "civil",
+          "classic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Chief as an adjective means most important; as a noun it can mean a leader."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-82",
+      "source_item_id": "circumstance",
+      "word": "circumstance",
+      "level": "B2",
+      "meaning_ar": "ظرف / حالة أو مجموعة ظروف",
+      "definition_en": "A fact or condition connected with an event or situation.",
+      "ipa": "/ˈsɝkəmstæns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "under normal circumstances",
+        "difficult circumstances",
+        "personal circumstances",
+        "under no circumstances"
+      ],
+      "examples": [
+        {
+          "en": "Under normal circumstances, the office closes at five.",
+          "ar": "في الظروف العادية، يغلق المكتب في الخامسة."
+        },
+        {
+          "en": "Under no circumstances should you share your password.",
+          "ar": "يجب ألا تشارك كلمة مرورك تحت أي ظرف من الظروف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "___ no circumstances should you share your password.",
+        "options": [
+          "Under",
+          "In",
+          "At"
+        ],
+        "correct_index": 0,
+        "explanation_en": "The formal phrase under no circumstances triggers subject–auxiliary inversion."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-83",
+      "source_item_id": "cite",
+      "word": "cite",
+      "level": "B2",
+      "meaning_ar": "يستشهد بمصدر / يذكر دليلًا أو مثالًا",
+      "definition_en": "To mention something as an example, reason, or proof, especially from a book or expert.",
+      "ipa": "/saɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "cite a source",
+        "cite evidence",
+        "cite an example",
+        "cite a study"
+      ],
+      "examples": [
+        {
+          "en": "Remember to cite your sources at the end of the essay.",
+          "ar": "تذكّر أن تذكر مصادرك في نهاية المقال."
+        },
+        {
+          "en": "The lawyer cited two earlier cases to support her argument.",
+          "ar": "استشهدت المحامية بقضيتين سابقتين لدعم حجتها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "In an academic essay, you should ___ the sources you use.",
+        "options": [
+          "cite",
+          "site",
+          "sight"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Cite means refer to a source; site means a place; sight relates to seeing."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-84",
+      "source_item_id": "citizen",
+      "word": "citizen",
+      "level": "B2",
+      "meaning_ar": "مواطن يحمل جنسية دولة وحقوقها وواجباتها",
+      "definition_en": "A person who legally belongs to a country and has citizenship rights and responsibilities.",
+      "ipa": "/ˈsɪtɪzən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "law-abiding citizen",
+        "citizen rights",
+        "citizen of a country",
+        "senior citizen"
+      ],
+      "examples": [
+        {
+          "en": "Every citizen has the right to fair treatment under the law.",
+          "ar": "لكل مواطن الحق في المعاملة العادلة بموجب القانون."
+        },
+        {
+          "en": "The program encourages citizens to take part in local decisions.",
+          "ar": "يشجع البرنامج المواطنين على المشاركة في القرارات المحلية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A person who legally belongs to a country is a ___.",
+        "options": [
+          "citizen",
+          "resident",
+          "visitor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Citizenship is a legal status; resident describes someone who lives in a place."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-85",
+      "source_item_id": "civil",
+      "word": "civil",
+      "level": "B2",
+      "meaning_ar": "مدني؛ مهذب في التعامل",
+      "definition_en": "Related to ordinary citizens rather than the military or religion, or polite in behavior.",
+      "ipa": "/ˈsɪvəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "civil rights",
+        "civil war",
+        "civil engineer",
+        "civil conversation"
+      ],
+      "examples": [
+        {
+          "en": "My cousin studied civil engineering at university.",
+          "ar": "درس ابن عمي الهندسة المدنية في الجامعة."
+        },
+        {
+          "en": "Despite their disagreement, they kept the conversation civil.",
+          "ar": "رغم اختلافهما، حافظا على حوار مهذب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A ___ engineer may work on roads and bridges.",
+        "options": [
+          "civil",
+          "citizen",
+          "classic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Civil has several meanings, including relating to citizens, engineering, or polite behavior."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-86",
+      "source_item_id": "classic",
+      "word": "classic",
+      "level": "B2",
+      "meaning_ar": "كلاسيكي / خالد؛ نموذجي أو تقليدي",
+      "definition_en": "Recognized as high quality and lasting for a long time, or very typical; a famous older book, movie, or song.",
+      "ipa": "/ˈklæsɪk/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "classic example",
+        "classic novel",
+        "classic mistake",
+        "a timeless classic"
+      ],
+      "examples": [
+        {
+          "en": "That 1960s film is a true classic of American cinema.",
+          "ar": "ذلك الفيلم من الستينيات عمل كلاسيكي حقيقي في السينما الأمريكية."
+        },
+        {
+          "en": "Forgetting to save your work is a classic mistake.",
+          "ar": "نسيان حفظ عملك خطأ شائع ونموذجي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The novel is considered a timeless ___.",
+        "options": [
+          "classic",
+          "closely",
+          "collapse"
+        ],
+        "correct_index": 0,
+        "explanation_en": "As a noun, a classic is a work of lasting quality."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-87",
+      "source_item_id": "closely",
+      "word": "closely",
+      "level": "B2",
+      "meaning_ar": "عن كثب / بعناية؛ بشكل وثيق",
+      "definition_en": "In a way that shows great attention, or a close connection.",
+      "ipa": "/ˈkloʊsli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "watch closely",
+        "work closely with",
+        "closely related",
+        "closely examine"
+      ],
+      "examples": [
+        {
+          "en": "Please watch closely so you can see how the machine works.",
+          "ar": "من فضلك راقب بعناية حتى ترى كيف تعمل الآلة."
+        },
+        {
+          "en": "The two problems are closely related.",
+          "ar": "المشكلتان مرتبطتان ارتباطًا وثيقًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The teacher worked ___ with the students on the project.",
+        "options": [
+          "closely",
+          "close",
+          "closed"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Closely is an adverb meaning with careful attention or a strong connection."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-88",
+      "source_item_id": "collapse",
+      "word": "collapse",
+      "level": "B2",
+      "meaning_ar": "ينهار / ينهار فجأة؛ انهيار",
+      "definition_en": "To fall down suddenly, or to fail completely; a sudden failure or fall.",
+      "ipa": "/kəˈlæps/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "collapse suddenly",
+        "building collapse",
+        "economic collapse",
+        "collapse under pressure"
+      ],
+      "examples": [
+        {
+          "en": "The old wooden roof collapsed during the heavy snowstorm.",
+          "ar": "انهار السقف الخشبي القديم أثناء العاصفة الثلجية الشديدة."
+        },
+        {
+          "en": "The company faced financial collapse after years of losses.",
+          "ar": "واجهت الشركة انهيارًا ماليًا بعد سنوات من الخسائر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The old bridge could ___ if it is not repaired.",
+        "options": [
+          "collapse",
+          "combine",
+          "comfort"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Collapse can describe a physical fall or the failure of a system or business."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-89",
+      "source_item_id": "combination",
+      "word": "combination",
+      "level": "B2",
+      "meaning_ar": "مزيج / مجموعة من عناصر؛ تركيبة",
+      "definition_en": "Two or more things joined or mixed together, or a sequence of numbers, letters, or symbols used to open a lock.",
+      "ipa": "/ˌkɑːmbəˈneɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "combination of skills",
+        "color combination",
+        "winning combination",
+        "combination lock"
+      ],
+      "examples": [
+        {
+          "en": "Success comes from a combination of talent and hard work.",
+          "ar": "يأتي النجاح من مزيج من الموهبة والعمل الجاد."
+        },
+        {
+          "en": "The recipe uses an unusual combination of spices.",
+          "ar": "تستخدم الوصفة مزيجًا غير معتاد من التوابل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The safe opens with a special number ___.",
+        "options": [
+          "combination",
+          "commission",
+          "command"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Combination can mean a mixture or a sequence used to open a lock."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-90",
+      "source_item_id": "comfort",
+      "word": "comfort",
+      "level": "B2",
+      "meaning_ar": "راحة / مواساة؛ يواسي أو يخفف الحزن",
+      "definition_en": "A pleasant feeling of being relaxed and free from pain or worry; to make someone feel less sad or worried.",
+      "ipa": "/ˈkʌmfɚt/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "physical comfort",
+        "emotional comfort",
+        "take comfort in",
+        "comfort someone"
+      ],
+      "examples": [
+        {
+          "en": "Good running shoes give your feet plenty of comfort.",
+          "ar": "توفر أحذية الجري الجيدة قدرًا كبيرًا من الراحة لقدميك."
+        },
+        {
+          "en": "Her friends comforted her after the difficult news.",
+          "ar": "واساها أصدقاؤها بعد سماع الخبر الصعب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "His kind words brought her some ___.",
+        "options": [
+          "comfort",
+          "command",
+          "concern"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Comfort can be a feeling of ease or the act of making someone feel less upset."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-91",
+      "source_item_id": "command",
+      "word": "command",
+      "level": "B2",
+      "meaning_ar": "أمر / قيادة أو سيطرة؛ يأمر أو يقود",
+      "definition_en": "An official order to do something, or control over a group or skill; to give an order or be in charge of a group.",
+      "ipa": "/kəˈmænd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "give a command",
+        "command respect",
+        "under someone's command",
+        "a good command of English"
+      ],
+      "examples": [
+        {
+          "en": "The officer gave a clear command to the soldiers.",
+          "ar": "أصدر الضابط أمرًا واضحًا للجنود."
+        },
+        {
+          "en": "She has a good command of English after years of practice.",
+          "ar": "لديها إتقان جيد للغة الإنجليزية بعد سنوات من الممارسة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He has a good ___ of spoken English.",
+        "options": [
+          "command",
+          "commission",
+          "commitment"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A good command of a language means a strong ability to use it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-92",
+      "source_item_id": "commission",
+      "word": "commission",
+      "level": "B2",
+      "meaning_ar": "عمولة؛ لجنة رسمية؛ يكلّف جهة بعمل",
+      "definition_en": "Extra money paid to someone based on how much they sell, or an official group studying a problem; to formally ask someone to create a work or report.",
+      "ipa": "/kəˈmɪʃən/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "earn a commission",
+        "sales commission",
+        "set up a commission",
+        "commission a report"
+      ],
+      "examples": [
+        {
+          "en": "Sales staff receive a salary plus a commission on every sale.",
+          "ar": "يحصل موظفو المبيعات على راتب بالإضافة إلى عمولة عن كل عملية بيع."
+        },
+        {
+          "en": "The city commissioned an artist to create a public sculpture.",
+          "ar": "كلّفت المدينة فنانًا بإنشاء تمثال عام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A salesperson may earn a ___ for each sale.",
+        "options": [
+          "commission",
+          "commitment",
+          "committee"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Commission can mean sales payment, an official group, or the act of formally ordering work."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-93",
+      "source_item_id": "commitment",
+      "word": "commitment",
+      "level": "B2",
+      "meaning_ar": "التزام / تعهد جاد أو تفانٍ",
+      "definition_en": "A firm promise to do something, or strong dedication to a job, goal, or person.",
+      "ipa": "/kəˈmɪtmənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "strong commitment",
+        "make a commitment",
+        "commitment to learning",
+        "long-term commitment"
+      ],
+      "examples": [
+        {
+          "en": "Learning a new skill takes time and strong commitment.",
+          "ar": "يتطلب تعلم مهارة جديدة وقتًا والتزامًا قويًا."
+        },
+        {
+          "en": "Her commitment to helping the community inspired others.",
+          "ar": "ألهم التزامها بمساعدة المجتمع الآخرين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Learning a language requires time and ___.",
+        "options": [
+          "commitment",
+          "commission",
+          "comfort"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Commitment means a firm promise or dedication to a person, activity, or goal."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-94",
+      "source_item_id": "committee",
+      "word": "committee",
+      "level": "B2",
+      "meaning_ar": "لجنة / مجموعة مفوضة لاتخاذ قرار",
+      "definition_en": "A group of people chosen to make decisions or discuss plans for a larger organization.",
+      "ipa": "/kəˈmɪti/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "committee meeting",
+        "committee member",
+        "selection committee",
+        "appoint a committee"
+      ],
+      "examples": [
+        {
+          "en": "The school committee voted to open the library on Saturdays.",
+          "ar": "صوّتت لجنة المدرسة على فتح المكتبة أيام السبت."
+        },
+        {
+          "en": "A committee was formed to review the safety rules.",
+          "ar": "شُكّلت لجنة لمراجعة قواعد السلامة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ will meet next week to discuss the proposal.",
+        "options": [
+          "committee",
+          "commission",
+          "community"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A committee is a group selected to discuss an issue or make decisions."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-95",
+      "source_item_id": "commonly",
+      "word": "commonly",
+      "level": "B2",
+      "meaning_ar": "عادة / بشكل شائع أو متكرر",
+      "definition_en": "Often, usually, or by most people.",
+      "ipa": "/ˈkɑːmənli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "commonly used",
+        "commonly known",
+        "commonly found",
+        "commonly accepted"
+      ],
+      "examples": [
+        {
+          "en": "This phrase is commonly used in everyday American speech.",
+          "ar": "تُستخدم هذه العبارة بشكل شائع في الحديث الأمريكي اليومي."
+        },
+        {
+          "en": "This plant is commonly found in warm regions.",
+          "ar": "يوجد هذا النبات عادةً في المناطق الدافئة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "This expression is ___ used in everyday conversation.",
+        "options": [
+          "commonly",
+          "common",
+          "community"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Commonly is the adverb form of common."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-96",
+      "source_item_id": "complicated",
+      "word": "complicated",
+      "level": "B2",
+      "meaning_ar": "معقد / يضم تفاصيل تجعل فهمه أو التعامل معه صعبًا",
+      "definition_en": "Involving many details or parts that make something hard to understand or deal with.",
+      "ipa": "/ˈkɑːmplɪkeɪtɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "complicated process",
+        "complicated problem",
+        "get complicated",
+        "highly complicated"
+      ],
+      "examples": [
+        {
+          "en": "The new software looks complicated at first, but it is easy to learn.",
+          "ar": "يبدو البرنامج الجديد معقدًا في البداية، لكن تعلمه سهل."
+        },
+        {
+          "en": "The situation became more complicated after the meeting.",
+          "ar": "أصبح الموقف أكثر تعقيدًا بعد الاجتماع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The instructions were so ___ that nobody understood them.",
+        "options": [
+          "complicated",
+          "commonly",
+          "classic"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Complicated describes something with many connected details or difficulties."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-97",
+      "source_item_id": "component",
+      "word": "component",
+      "level": "B2",
+      "meaning_ar": "مكوّن / جزء من نظام أكبر",
+      "definition_en": "One of the individual parts that make up a larger machine, system, or plan.",
+      "ipa": "/kəmˈpoʊnənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "key component",
+        "electronic component",
+        "component parts",
+        "essential component"
+      ],
+      "examples": [
+        {
+          "en": "Every component of this engine is tested for safety.",
+          "ar": "يُختبر كل مكوّن في هذا المحرك للتأكد من سلامته."
+        },
+        {
+          "en": "Trust is an essential component of a strong team.",
+          "ar": "الثقة مكوّن أساسي في الفريق القوي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The battery is an important ___ of the device.",
+        "options": [
+          "component",
+          "concept",
+          "combination"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A component is one part of a larger machine, system, or plan."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-98",
+      "source_item_id": "concentration",
+      "word": "concentration",
+      "level": "B2",
+      "meaning_ar": "تركيز / انتباه؛ تركيز مادة في مكان",
+      "definition_en": "The ability to direct all your attention to one thing, or a large amount of something in one place.",
+      "ipa": "/ˌkɑːnsənˈtreɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "full concentration",
+        "concentration level",
+        "lose concentration",
+        "high concentration"
+      ],
+      "examples": [
+        {
+          "en": "Driving in heavy rain requires full concentration.",
+          "ar": "تتطلب القيادة في المطر الغزير تركيزًا كاملًا."
+        },
+        {
+          "en": "Noise can make it difficult to maintain concentration while studying.",
+          "ar": "قد تجعل الضوضاء الحفاظ على التركيز أثناء المذاكرة أمرًا صعبًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please turn off the music so I can improve my ___.",
+        "options": [
+          "concentration",
+          "commitment",
+          "combination"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Concentration means focused attention; in science it can mean the amount of a substance in a mixture."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-99",
+      "source_item_id": "concept",
+      "word": "concept",
+      "level": "B2",
+      "meaning_ar": "مفهوم / فكرة مجردة أو مبدأ أساسي",
+      "definition_en": "An abstract idea, principle, or basic plan behind something.",
+      "ipa": "/ˈkɑːnsept/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "basic concept",
+        "key concept",
+        "understand a concept",
+        "the concept of equality"
+      ],
+      "examples": [
+        {
+          "en": "Time management is a simple concept, but it takes practice.",
+          "ar": "إدارة الوقت مفهوم بسيط، لكنه يحتاج إلى ممارسة."
+        },
+        {
+          "en": "The teacher explained the concept with a practical example.",
+          "ar": "شرح المعلم المفهوم بمثال عملي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The lesson introduces the basic ___ of energy.",
+        "options": [
+          "concept",
+          "component",
+          "concern"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A concept is an idea or principle behind a subject, plan, or system."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-100",
+      "source_item_id": "concern",
+      "word": "concern",
+      "level": "B2",
+      "meaning_ar": "قلق / أمر مهم؛ يقلق أو يتعلق بـ",
+      "definition_en": "A feeling of worry, or something important to someone; to make someone worried, or to be about someone or something.",
+      "ipa": "/kənˈsɝn/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "growing concern",
+        "express concern",
+        "concern about safety",
+        "as far as I'm concerned"
+      ],
+      "examples": [
+        {
+          "en": "Air pollution is a growing concern in big cities.",
+          "ar": "يُعد تلوث الهواء مصدر قلق متزايد في المدن الكبرى."
+        },
+        {
+          "en": "The new rules concern everyone who uses the building.",
+          "ar": "تتعلق القواعد الجديدة بكل من يستخدم المبنى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Parents expressed ___ about the safety of the road.",
+        "options": [
+          "concern",
+          "comfort",
+          "command"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Concern can mean worry, something important, or the verb to relate to or worry someone."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
