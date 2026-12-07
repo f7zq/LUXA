@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useAdminCopy, type AdminCopy } from './copy';
 import { adminApi } from './api';
+import { useStore } from '../store';
 import { useNavigate } from 'react-router-dom';
 
 /* The frame every admin screen sits in: a sidebar on the right, one small top bar, and the screen's own header
@@ -29,6 +30,7 @@ const READY: Section[] = ['home', 'users', 'content', 'billing', 'community', 'r
 
 export function AdminShell({ section, title, children }: { section: Section; title: string; children: ReactNode }) {
   const c = useAdminCopy();
+  const { s, setStress } = useStore();
   const [open, setOpen] = useState(false);
   const go = useNavigate();
   /* The global search: one index built from the services layer the first time the box is used, then filtered as
@@ -160,6 +162,20 @@ export function AdminShell({ section, title, children }: { section: Section; tit
         </aside>
 
         <main className="order-1 min-w-0 flex-1 lg:order-2">
+          {/* The heavy mode is a state of the whole site, so the panel says so on every screen it is in, and the way
+              back to normal is here as well as on the home screen: a frozen feed is exactly when it is needed. */}
+          {s.stress ? (
+            <div className="mb-2 flex flex-wrap items-center gap-2 rounded-[9px] border border-gold/45 bg-gold/[0.08] px-3 py-2">
+              <span className="min-w-0 flex-1 text-[10.5px] font-semibold leading-[1.85] text-ink2">{c.stress.banner}</span>
+              <button
+                type="button"
+                onClick={() => setStress(false)}
+                className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[10px] font-bold text-goldBright"
+              >
+                {c.stress.clear}
+              </button>
+            </div>
+          ) : null}
           <div className="flex h-11 items-center gap-2">
             <Link to="/" className="flex items-center gap-1 text-[11px] text-ink3 no-underline hover:text-ink2">
               {c.back}

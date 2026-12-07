@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, type AccountState, type AdminUser, type Role } from './api';
+import { adminApi, type AccountState, type AdminUser, type PlanId, type Role } from './api';
+import { useStore } from '../store';
+import { stressData } from '../content/stress';
 
 /* الشاشة 2 — المستخدمون. قائمة واحدة موحدة الشكل: بحث، مرشحان، إجراءات جماعية، وتصدير.
    كل صف يفتح ملف المستخدم. التعليق والتفعيل هنا يغيّران الصف على الشاشة فقط، والشاشة تقول ذلك. */
@@ -34,14 +36,37 @@ export function AdminUsers() {
   const [state, setState] = useState<AccountState | 'all'>('all');
   const [picked, setPicked] = useState<string[]>([]);
 
+  const { s } = useStore();
+
   const load = useCallback(() => {
     setFailed(false);
     setRows(null);
+    if (s.stress) {
+      /* The heavy set's two thousand members, shaped exactly the way the services layer returns them, so the
+         table under load is the same table. */
+      const roles: Role[] = ['owner', 'admin', 'editor', 'moderator'];
+      const states: AccountState[] = ['active', 'suspended', 'blocked', 'pending'];
+      const plans: PlanId[] = ['single', 'twoMonth', 'year', 'kids', 'none'];
+      setRows(
+        stressData().members.map((m, i) => ({
+          id: m.author.key,
+          name: m.author.name,
+          email: m.author.handle.toLowerCase() + '@example.com',
+          role: roles[i % roles.length],
+          plan: plans[i % plans.length],
+          state: states[i % states.length],
+          joinedAt: m.joined.slice(0, 10),
+          lastSeenAt: m.joined.slice(0, 10),
+          lessonsDone: i % 40,
+        })),
+      );
+      return;
+    }
     adminApi
       .users()
       .then((list) => setRows(list))
       .catch(() => setFailed(true));
-  }, []);
+  }, [s.stress]);
 
   useEffect(load, [load]);
 

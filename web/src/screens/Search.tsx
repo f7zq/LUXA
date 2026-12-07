@@ -6,6 +6,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { SEARCH_ROWS, KINDS, type Kind, type SearchRow } from '../lib/searchIndex';
+import { StressResults, StressStrip } from './stressParts';
 
 /* 26 · 89 — /search. بحث واحد على كل المحتوى: كلمات ودرس ومكتبة.
    الكتابة بترشّح فعلًا، وشرائح النوع بترشّح بالتصنيف، والعدّاد بيتحرّك معاهم. */
@@ -90,11 +91,16 @@ export function Search() {
           </div>
         </div>
 
-        <span className="text-end text-[10px] text-ink3">
-          {fill(d[('results_' + new Intl.PluralRules(lang).select(shown.length)) as K], { n: shown.length })}
-        </span>
+        <StressStrip />
+        {s.stress ? null : (
+          <span className="text-end text-[10px] text-ink3">
+            {fill(d[('results_' + new Intl.PluralRules(lang).select(shown.length)) as K], { n: shown.length })}
+          </span>
+        )}
 
-        {shown.length ? (
+        {s.stress ? (
+          <StressResults q={q} />
+        ) : shown.length ? (
           <section className="card flex flex-col p-0">
             {shown.map((r, i) => {
               const label = pick(r);
@@ -127,7 +133,7 @@ export function Search() {
           </p>
         )}
 
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
+        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress ? ' hidden' : '')}>
           <span className="text-[9.5px] text-ink3">{d.filterLabel}</span>
           {(['all', ...KINDS] as const).map((k) => (
             <button

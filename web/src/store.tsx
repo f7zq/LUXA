@@ -2,6 +2,7 @@ import { makeCredential, checkCredential, normalizeContact } from './accountCryp
 import { isThemeChoice, type ThemeChoice } from './theme';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { kidsMode } from './lib/kidsPlan';
+import { forgetStressData } from './content/stress';
 import { FREE_LIMITS, readLimits, usedToday } from './lib/limits';
 
 /* Shared client-side state for the whole build. There is no server: everything a screen changes lands here,
@@ -88,6 +89,9 @@ export type State = {
   claps: Record<string, boolean>;
   /** The display mode the account keeps; `auto` follows the device. */
   themeChoice: ThemeChoice;
+  /** True while the heavy test dataset is loaded from the admin panel. The records themselves are generated in
+      memory, so this flag is the only thing kept on the device. */
+  stress: boolean;
   /** Every award the reader earned in this browser, newest first. */
   pointLog: PointEntry[];
   /** What the reader reported, newest first. The panel's moderation queue reads this. */
@@ -143,6 +147,7 @@ const EMPTY: State = {
   feedback: {},
   claps: {},
   themeChoice: 'auto',
+  stress: false,
   pointLog: [],
   reports: [],
   hidden: {},
@@ -265,6 +270,8 @@ export type Store = {
   signOut: () => void;
   requestVerification: () => void;
   setThemeChoice: (choice: ThemeChoice) => void;
+  /** Loads the heavy test dataset, or clears it and puts the sample content back. */
+  setStress: (on: boolean) => void;
   resetAll: () => void;
 };
 
@@ -311,17 +318,74 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* The actions are built once, so the limit guard reads the state through a ref rather than closing over it. */
   const sRef = useRef(s);
   sRef.current = s;
-  const write = useCallback((next: State) => {
+
+  /* Keeping the state is the one write this build makes, and it used to run on every keystroke of every field:
+     a full serialise of the whole state, hundreds of times a minute while a reader types. It now runs once per
+     burst, and once more when the page is hidden so nothing is lost on a reload or a closed tab. */
+  const persist = useCallback((next: State): boolean => {
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
       setSaveError(false);
+      return true;
     } catch {
-      setSaveError(true);
+      /* A full quota is the real failure here. Before telling the reader their work was not kept, the oldest
+         history is dropped once and the write tried again: the account, the profile and the learning progress
+         are worth more than a long list of past comments. */
+      const trimmed: State = {
+        ...next,
+        commentLog: (next.commentLog ?? []).slice(0, 40),
+        pointLog: (next.pointLog ?? []).slice(0, 20),
+        reports: (next.reports ?? []).slice(0, 20),
+        sent: (next.sent ?? []).slice(-100),
+        libraryOpens: (next.libraryOpens ?? []).slice(0, 40),
+        storySeen: (next.storySeen ?? []).slice(0, 60),
+        recentSearches: (next.recentSearches ?? []).slice(0, 6),
+      };
+      try {
+        localStorage.setItem(KEY, JSON.stringify(trimmed));
+        setSaveError(false);
+        return true;
+      } catch {
+        setSaveError(true);
+        return false;
+      }
     }
   }, []);
+
+  const pending = useRef<State | null>(null);
+  const timer = useRef(0);
+  const flush = useCallback(() => {
+    if (timer.current) {
+      window.clearTimeout(timer.current);
+      timer.current = 0;
+    }
+    if (pending.current) {
+      persist(pending.current);
+      pending.current = null;
+    }
+  }, [persist]);
+
   useEffect(() => {
-    write(s);
-  }, [s, write]);
+    pending.current = s;
+    if (timer.current) return;
+    timer.current = window.setTimeout(() => {
+      timer.current = 0;
+      if (pending.current) {
+        persist(pending.current);
+        pending.current = null;
+      }
+    }, 220);
+  }, [s, persist]);
+
+  useEffect(() => {
+    const onHide = () => flush();
+    window.addEventListener('pagehide', onHide);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.removeEventListener('pagehide', onHide);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, [flush]);
 
   const patch = useCallback((fn: (prev: State) => State) => setS(fn), []);
 
@@ -570,6 +634,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toggleClap: (story) => patch((p) => ({ ...p, claps: { ...p.claps, [story]: !p.claps[story] } })),
       setProfile: (fields) => patch((p) => ({ ...p, profile: { ...p.profile, ...fields } })),
       setThemeChoice: (choice) => patch((p) => ({ ...p, themeChoice: choice })),
+      setStress: (on) => {
+        if (!on) forgetStressData();
+        patch((p) => ({ ...p, stress: on }));
+      },
       resetAll: () => setS(EMPTY),
     };
   }, [patch, touch]);
@@ -603,7 +671,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [s.account, patch]);
   const signOut = useCallback(() => patch((p) => ({ ...p, signedIn: false })), [patch]);
   const requestVerification = useCallback(() => patch((p) => p.verification.status !== 'unverified' ? p : ({ ...p, verification: { status: 'pending', requestedAt: new Date().toISOString() } })), [patch]);
-  const retrySave = useCallback(() => write(s), [write, s]);
+  const retrySave = useCallback(() => {
+    persist(s);
+  }, [persist, s]);
   const value = useMemo<Store>(() => {
     const base: Store = { s, saveError, retrySave, limitNotice, dismissLimit: () => setLimitNotice(''), ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification };
     if (!kidsMode(s)) return base;

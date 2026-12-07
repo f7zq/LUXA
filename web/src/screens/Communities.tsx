@@ -14,6 +14,7 @@ import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { kidsMode } from '../lib/kidsPlan';
 import { useStore } from '../store';
 import { ClampText } from '../ui/ClampText';
+import { StressFeed, StressStrip } from './stressParts';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
    Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
@@ -52,7 +53,7 @@ export function Communities() {
 
   const cards = [...c.cards.map((card, i) => ({ ...card, image: IMAGES[i % IMAGES.length] })), ...made.map((n, i) => ({ name: n, sub: c.sheet.title, pinned: false, image: IMAGES[(i + 3) % IMAGES.length] }))];
   const shown = cards.slice(0, explore ? cards.length : 3);
-  const posts = c.activity.items.filter(() => filter !== 'comments');
+  const posts = s.stress ? [] : c.activity.items.filter(() => filter !== 'comments');
 
   return (
     <Shell path="/communities" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{c.title}</h1>}>
@@ -177,7 +178,9 @@ export function Communities() {
       </div>
 
       <div className="mt-2 flex flex-col gap-2">
-        {posts.length === 0 ? <p className="m-0 py-6 text-center text-meta text-ink3">{c.activity.empty}</p> : null}
+        <StressStrip />
+        {s.stress ? <StressFeed /> : null}
+        {posts.length === 0 && !s.stress ? <p className="m-0 py-6 text-center text-meta text-ink3">{c.activity.empty}</p> : null}
         {posts.map((it, idx) => (
           <article key={it.name} className="card p-3.5">
             <header className="flex items-start gap-2.5">

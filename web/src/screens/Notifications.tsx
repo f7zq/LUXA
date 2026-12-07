@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
@@ -8,6 +8,8 @@ import { Icon } from '../ui/icons';
 import { useStored } from '../lib/useStored';
 import type { IconName } from '../ui/icons';
 import { members } from '../content/members';
+import { stressData } from '../content/stress';
+import { StressStrip } from './stressParts';
 
 /* 10 · 23 — الإشعارات. كل حاجة شغالة: الضغط على إشعار بيعلّمه مقروء، «علّم الكل مقروء» بيصفّر
    العداد، تاب التفضيلات بيعرض بطاقات التفضيل، وساعات الهدوء ووقت التذكير بيتغيّروا فعلاً. */
@@ -56,7 +58,7 @@ const PREF: Record<string, string> = {
 };
 
 export function Notifications() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const n = t.notifications;
   const { s, readNotifs, setQuiet, setReminder } = useStore();
   const [prefs] = useStored<Record<string, boolean>>('luxa-notif-prefs', {
@@ -66,12 +68,29 @@ export function Notifications() {
     messages: true,
     announce: true,
   });
-  const items = n.items
-    .map((x) => ({ ...x, unread: x.unread && !s.notifRead.includes(x.id) }))
-    .filter((x) => {
-      const key = PREF[KIND[x.id] ?? ''];
-      return !key || prefs[key] !== false;
-    });
+  type Row = { id: string; name: string; text: string; sub?: string; time: string; unread: boolean; kind?: string; handle?: string };
+  const items = useMemo<Row[]>(() => {
+    if (!s.stress) {
+      return n.items
+        .map((x) => ({ ...x, unread: x.unread && !s.notifRead.includes(x.id) }))
+        .filter((x) => {
+          const key = PREF[KIND[x.id] ?? ''];
+          return !key || prefs[key] !== false;
+        });
+    }
+    /* the heavy set's thousand notices, in the shape this column already draws */
+    const fmt = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: 'numeric' });
+    return stressData().notices.map((x) => ({
+      id: x.id,
+      name: x.name,
+      text: x.text,
+      sub: x.sub,
+      time: fmt.format(new Date(x.at)),
+      unread: x.unread && !s.notifRead.includes(x.id),
+      kind: x.kind,
+      handle: x.handle,
+    }));
+  }, [s.stress, s.notifRead, n.items, prefs, lang]);
   const [tab, setTab] = useState<'activity' | 'prefs'>('activity');
   /* The notices that name a member point at that member, so the name and the mark above it open the member's page. */
   const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
@@ -151,14 +170,14 @@ export function Notifications() {
       }
     >
       <div className="flex flex-col gap-3">
-
+        <StressStrip />
 
         <div className="flex items-center gap-2">
         <button
           type="button"
           disabled={unread === 0}
           onClick={() => {
-            readNotifs(n.items.map((i) => i.id));
+            readNotifs(items.map((i) => i.id));
             say(n.markedAll);
           }}
           className={
@@ -194,14 +213,14 @@ export function Notifications() {
             ) : null}
             <section className={'card divide-y divide-line overflow-hidden p-0' + (items.length === 0 ? ' hidden' : '')}>
               {items.map((item) => {
-                const to = handleByName[item.name] ? '/u/' + handleByName[item.name] : '';
+                const to = item.handle ? '/u/' + item.handle : handleByName[item.name] ? '/u/' + handleByName[item.name] : '';
                 const mark = () => {
                   if (!item.unread) return;
                   readNotifs([item.id]);
                 };
                 const dest = DEST[item.id] ?? '/notifications';
-                const tone = (LOOK[KIND[item.id]] ?? LOOK.system).tone;
-                const glyph = (LOOK[KIND[item.id]] ?? LOOK.system).icon;
+                const tone = (LOOK[KIND[item.id] ?? item.kind ?? ''] ?? LOOK.system).tone;
+                const glyph = (LOOK[KIND[item.id] ?? item.kind ?? ''] ?? LOOK.system).icon;
                 return (
                   <div key={item.id} className="flex w-full items-start gap-2.5 px-3.5 py-3">
                     <span className="mt-2 flex w-2 flex-none justify-center">

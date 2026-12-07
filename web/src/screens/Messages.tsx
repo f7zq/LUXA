@@ -10,6 +10,7 @@ import { useStore } from '../store';
 import { AutoText } from '../ui/AutoText';
 import { CAPS } from '../lib/caps';
 import { members } from '../content/members';
+import { stressData } from '../content/stress';
 
 /* 03 · الرسائل (390) and 16 · الرسائل (1440), 13 · المحادثة (390), 28 · المحادثة · رد (1440),
    29 · المحادثة · منتقي الإيموجي (1440).
@@ -58,7 +59,22 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
 
   /* What the reader sent is the newest line in the list, and a conversation they opened is no longer unread. */
   const lastOf = (id: string) => s.sent.filter((x) => x.conv === id).slice(-1)[0];
-  const rows: Row[] = [
+  /* The heavy set's sixty threads take the list's place while the load test is on. */
+  const heavyRows: Row[] = s.stress
+    ? stressData().threads.map((th) => ({
+        id: th.id,
+        name: th.author.name,
+        initials: th.author.initials,
+        preview: th.messages[th.messages.length - 1]?.text ?? '',
+        time: '',
+        unread: s.readConvs[th.id] ? 0 : th.unread,
+        online: false,
+        active: false,
+        group: th.group,
+        handle: th.author.handle,
+      }))
+    : [];
+  const rows: Row[] = s.stress ? heavyRows : [
     ...s.convos.map((c) => ({
       id: c.id,
       name: c.name,
@@ -193,6 +209,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
                 <Link
                   to="/messages/thread"
                   state={{ conv: c.id }}
+                  data-open-conv={c.id}
                   className="flex items-center justify-between gap-2"
                 >
                   <span className="truncate text-meta text-ink3">{c.preview || c.name}</span>
@@ -256,12 +273,27 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
      from what the reader sends. Opening it marks it read, which is what the badge in the list follows. */
   const convo = s.convos.find((c) => c.id === convId);
   const sample = convId.startsWith('c') ? t.messages.conversations[Number(convId.slice(1))] : undefined;
-  const name = convo?.name ?? sample?.name ?? th.name;
+  /* A thread of the heavy set draws its own records; the sample thread keeps its own. */
+  const heavyThread = s.stress ? stressData().threads.find((x) => x.id === convId) : undefined;
+  const bubbleTime = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
+  const name = convo?.name ?? sample?.name ?? heavyThread?.author.name ?? th.name;
   /* A sample conversation belongs to a member, so the name and the initials in the header open that member's page.
      A chat the reader started locally has nobody behind it and the header stays plain text. */
-  const handle = convId.startsWith('c') ? (CONVO_HANDLE[Number(convId.slice(1))] ?? '') : '';
-  const initials = convo?.initials ?? sample?.initials ?? th.initials;
-  const base = (convId === 'c0' ? th.messages : []) as unknown as Bubble[];
+  const handle = convId.startsWith('c') ? (CONVO_HANDLE[Number(convId.slice(1))] ?? '') : heavyThread?.author.handle ?? '';
+  const initials = convo?.initials ?? sample?.initials ?? heavyThread?.author.initials ?? th.initials;
+  const base = (convId === 'c0'
+    ? th.messages
+    : (heavyThread?.messages ?? []).map((msg) => ({
+        mine: msg.from === 'me',
+        name: msg.from === 'me' ? th.you : heavyThread?.author.name ?? '',
+        initials: msg.from === 'me' ? th.youInitial : heavyThread?.author.initials ?? '',
+        text: msg.text,
+        time: bubbleTime.format(new Date(msg.at)),
+        quote: null,
+        replies: 0,
+        admin: false,
+        reactions: [],
+      }))) as unknown as Bubble[];
   const mine: Bubble[] = s.sent
     .filter((m) => m.conv === convId)
     .map((m) => ({
@@ -482,7 +514,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
               const prev = list[i - 1];
               const grouped = prev && prev.mine === m.mine;
               return (
-                <div key={i} className={'flex w-full gap-2 ' + (m.mine ? 'justify-end' : 'justify-start')}>
+                <div key={i} data-bubble={i} className={'flex w-full gap-2 ' + (m.mine ? 'justify-end' : 'justify-start')}>
                   {m.mine ? null : (
                     <span className="mt-auto w-7 flex-none">
                       {grouped ? null : (

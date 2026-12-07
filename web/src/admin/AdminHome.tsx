@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { adminApi, type Stats } from './api';
+import { AdminStress } from './AdminStress';
 
 /* الشاشة 1 — الرئيسية. أربع بطاقات، رسم واحد للفترة المختارة، ما يحتاج إجراءً، آخر النشاط، واختصارات.
    كل رقم يصل من طبقة الخدمات، والشاشة تقول ذلك في سطر واحد أسفل الرسم. */
@@ -63,6 +64,8 @@ export function AdminHome() {
         <p className="m-0 rounded-[9px] border border-gold/40 bg-gold/[0.06] px-3 py-2 text-[10.5px] leading-[1.85] text-ink2">
           {c.home.previewNote}
         </p>
+
+        <AdminStress />
 
         {/* the number of cards depends on what the build can count, so the row fills itself instead of
             leaving an empty cell at the end */}

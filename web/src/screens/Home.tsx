@@ -18,6 +18,7 @@ import { kidsMode } from '../lib/kidsPlan';
 import { ClampText } from '../ui/ClampText';
 import { Toast } from '../ui/Toast';
 import { isBirthdayToday } from '../lib/birthday';
+import { StressFeed, StressStories, StressStrip } from './stressParts';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -1078,7 +1079,8 @@ export function Home() {
   return (
     <Shell path="/" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.home.title}</h1>}>
       <div className="flex flex-col gap-3.5">
-        <Stories onOpen={(index, mine) => setStory({ index, mine })} />
+        {s.stress ? <StressStories /> : <Stories onOpen={(index, mine) => setStory({ index, mine })} />}
+        <StressStrip />
         <WordCard />
         {kids ? (
           <p className="card m-0 p-3 text-[10.5px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
@@ -1112,11 +1114,17 @@ export function Home() {
               </div>
             </div>
           ) : null}
-          {s.posts.map((p) => (
-            <NewPost key={p.id} post={p} />
-          ))}
-          {filter === 'all' || FEED['post-1'][filter] ? <PostOne /> : null}
-          {filter === 'all' || FEED['post-2'][filter] ? <PostTwo /> : null}
+          {s.stress ? (
+            <StressFeed />
+          ) : (
+            <>
+              {s.posts.map((p) => (
+                <NewPost key={p.id} post={p} />
+              ))}
+              {filter === 'all' || FEED['post-1'][filter] ? <PostOne /> : null}
+              {filter === 'all' || FEED['post-2'][filter] ? <PostTwo /> : null}
+            </>
+          )}
         </motion.div>
       </div>
       {toast ? (
