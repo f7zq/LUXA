@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Seventeenth controlled batch enriching the next 20 uncovered vocabulary sense IDs after boyfriend in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "brain",
+      "word": "brain",
+      "level": "A2",
+      "source_definition": "The organ inside your head that controls your thoughts, feelings, memory, and body movements.",
+      "source_ar": "دماغ؛ مخ",
+      "collocations": [
+        {
+          "en": "brain activity",
+          "ar": "نشاط الدماغ"
+        },
+        {
+          "en": "use your brain",
+          "ar": "يستخدم عقله"
+        }
+      ],
+      "additional_example": {
+        "en": "Sleep helps your brain work well.",
+        "ar": "يساعد النوم دماغك على العمل جيدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is one main job of the brain?",
+        "answer": "It controls many body functions and helps us think.",
+        "options": [
+          "It controls many body functions and helps us think.",
+          "It pumps blood around the body.",
+          "It digests all the food we eat.",
+          "It protects the outside of the skin."
+        ],
+        "explanation_en": "The brain is the organ that processes information and controls many activities in the body."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "branch",
+      "word": "branch",
+      "level": "B1",
+      "source_definition": "A part of a tree that grows out from the main trunk, or a local office of a larger company, bank, or store.",
+      "source_ar": "غصن؛ فرع",
+      "collocations": [
+        {
+          "en": "tree branch",
+          "ar": "غصن شجرة"
+        },
+        {
+          "en": "branch office",
+          "ar": "فرع الشركة"
+        }
+      ],
+      "additional_example": {
+        "en": "The bank opened a new branch near the station.",
+        "ar": "افتتح البنك فرعًا جديدًا بالقرب من المحطة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a branch office?",
+        "answer": "A local office that is part of a larger organization.",
+        "options": [
+          "A local office that is part of a larger organization.",
+          "The main office of every company in the world.",
+          "A type of tree root.",
+          "A person who works from home."
+        ],
+        "explanation_en": "“Branch” can mean part of a tree or a local division of a larger organization."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "brand",
+      "word": "brand",
+      "level": "B1",
+      "source_definition": "A type of product made by a particular company under a specific name; to give a product or company a recognizable name or image.",
+      "source_ar": "علامة تجارية؛ يضع علامة",
+      "collocations": [
+        {
+          "en": "brand name",
+          "ar": "اسم العلامة التجارية"
+        },
+        {
+          "en": "popular brand",
+          "ar": "علامة تجارية مشهورة"
+        }
+      ],
+      "additional_example": {
+        "en": "This brand is known for making durable shoes.",
+        "ar": "تشتهر هذه العلامة التجارية بصناعة أحذية متينة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a brand name help customers identify?",
+        "answer": "A product or company from a particular maker.",
+        "options": [
+          "A product or company from a particular maker.",
+          "The exact date a product was invented.",
+          "The weight of every package.",
+          "The address of every customer."
+        ],
+        "explanation_en": "A “brand” is the recognizable name or identity of a company's products or services."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "brave",
+      "word": "brave",
+      "level": "B1",
+      "source_definition": "Ready to face danger, pain, or fear without showing fear.",
+      "source_ar": "شجاع",
+      "collocations": [
+        {
+          "en": "brave person",
+          "ar": "شخص شجاع"
+        },
+        {
+          "en": "brave decision",
+          "ar": "قرار شجاع"
+        }
+      ],
+      "additional_example": {
+        "en": "It was brave of her to speak in front of the large audience.",
+        "ar": "كان من الشجاعة أن تتحدث أمام الجمهور الكبير."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a brave person do?",
+        "answer": "Faces something difficult or frightening with courage.",
+        "options": [
+          "Faces something difficult or frightening with courage.",
+          "Avoids every small responsibility.",
+          "Never feels any emotion.",
+          "Always agrees with everyone."
+        ],
+        "explanation_en": "“Brave” describes someone who faces danger or difficulty with courage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bread",
+      "word": "bread",
+      "level": "A1",
+      "source_definition": "A basic food made by baking a mixture of flour and water.",
+      "source_ar": "خبز",
+      "collocations": [
+        {
+          "en": "slice of bread",
+          "ar": "شريحة خبز"
+        },
+        {
+          "en": "fresh bread",
+          "ar": "خبز طازج"
+        }
+      ],
+      "additional_example": {
+        "en": "I bought a loaf of bread from the bakery.",
+        "ar": "اشتريت رغيف خبز من المخبز."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Where is bread commonly made?",
+        "answer": "In a bakery.",
+        "options": [
+          "In a bakery.",
+          "At a gas station workshop.",
+          "In a clothing store.",
+          "At a post office."
+        ],
+        "explanation_en": "Bread is a common food made by baking dough, usually containing flour and water."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "break",
+      "word": "break",
+      "level": "A1",
+      "source_definition": "To separate into pieces by dropping or hitting, to stop working, or to fail to follow a rule; a short rest from work or school.",
+      "source_ar": "يكسر؛ يتعطل؛ استراحة",
+      "collocations": [
+        {
+          "en": "break a glass",
+          "ar": "يكسر كوبًا"
+        },
+        {
+          "en": "take a break",
+          "ar": "يأخذ استراحة"
+        }
+      ],
+      "additional_example": {
+        "en": "Let's take a short break before the next lesson.",
+        "ar": "لنأخذ استراحة قصيرة قبل الدرس التالي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “Let's take a break,” what does “break” mean?",
+        "answer": "A short period of rest.",
+        "options": [
+          "A short period of rest.",
+          "A broken computer screen.",
+          "A new school subject.",
+          "A long written exam."
+        ],
+        "explanation_en": "“Break” has several meanings: damage, stop functioning, violate a rule, or take a short rest."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "breakfast",
+      "word": "breakfast",
+      "level": "A1",
+      "source_definition": "The first meal of the day, eaten in the morning.",
+      "source_ar": "وجبة الإفطار",
+      "collocations": [
+        {
+          "en": "eat breakfast",
+          "ar": "يتناول الإفطار"
+        },
+        {
+          "en": "breakfast time",
+          "ar": "وقت الإفطار"
+        }
+      ],
+      "additional_example": {
+        "en": "I usually have eggs and bread for breakfast.",
+        "ar": "أتناول البيض والخبز عادةً في وجبة الإفطار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which meal is usually eaten first in the day?",
+        "answer": "Breakfast.",
+        "options": [
+          "Breakfast.",
+          "Lunch.",
+          "Dinner.",
+          "A late-night snack."
+        ],
+        "explanation_en": "“Breakfast” is the first meal of the day, usually eaten in the morning."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "breast",
+      "word": "breast",
+      "level": "B2",
+      "source_definition": "Either of the two soft parts on the front of a woman's chest that produce milk, or the front chest part of a bird such as a chicken.",
+      "source_ar": "ثدي؛ صدر الطائر",
+      "collocations": [
+        {
+          "en": "breast milk",
+          "ar": "حليب الأم"
+        },
+        {
+          "en": "chicken breast",
+          "ar": "صدر الدجاج"
+        }
+      ],
+      "additional_example": {
+        "en": "The recipe uses skinless chicken breast.",
+        "ar": "تستخدم الوصفة صدر دجاج منزوع الجلد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In a food recipe, what does “chicken breast” refer to?",
+        "answer": "The meat from the front chest area of a chicken.",
+        "options": [
+          "The meat from the front chest area of a chicken.",
+          "The leg of a chicken.",
+          "The wing of a chicken.",
+          "The eggs produced by a chicken."
+        ],
+        "explanation_en": "“Breast” can refer to the human chest area or the corresponding front chest part of a bird."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "breath",
+      "word": "breath",
+      "level": "B2",
+      "source_definition": "The air that goes into and out of your lungs when you breathe.",
+      "source_ar": "نَفَس",
+      "collocations": [
+        {
+          "en": "take a deep breath",
+          "ar": "يأخذ نفسًا عميقًا"
+        },
+        {
+          "en": "out of breath",
+          "ar": "يلهث؛ منقطع النفس"
+        }
+      ],
+      "additional_example": {
+        "en": "Take a deep breath and relax.",
+        "ar": "خذ نفسًا عميقًا واسترخِ."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase means you are breathing with difficulty after exercise?",
+        "answer": "Out of breath.",
+        "options": [
+          "Out of breath.",
+          "Out of time.",
+          "Out of order.",
+          "Out of town."
+        ],
+        "explanation_en": "“Breath” is the air taken into or sent out of the lungs; it is a noun."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "breathe",
+      "word": "breathe",
+      "level": "B1",
+      "source_definition": "To take air into your lungs and send it out again.",
+      "source_ar": "يتنفس",
+      "collocations": [
+        {
+          "en": "breathe deeply",
+          "ar": "يتنفس بعمق"
+        },
+        {
+          "en": "breathe slowly",
+          "ar": "يتنفس ببطء"
+        }
+      ],
+      "additional_example": {
+        "en": "Try to breathe slowly when you feel nervous.",
+        "ar": "حاول أن تتنفس ببطء عندما تشعر بالتوتر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which sentence uses “breathe” as a verb?",
+        "answer": "Please breathe slowly.",
+        "options": [
+          "Please breathe slowly.",
+          "Take a deep breath.",
+          "Her breath was quiet.",
+          "The room has fresh air."
+        ],
+        "explanation_en": "“Breathe” is a verb meaning take air into the lungs and let it out; compare the noun “breath.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "breathing",
+      "word": "breathing",
+      "level": "B1",
+      "source_definition": "The act or process of taking air in and out of the lungs.",
+      "source_ar": "التنفس",
+      "collocations": [
+        {
+          "en": "deep breathing",
+          "ar": "التنفس العميق"
+        },
+        {
+          "en": "breathing exercise",
+          "ar": "تمرين تنفس"
+        }
+      ],
+      "additional_example": {
+        "en": "The instructor began a simple breathing exercise.",
+        "ar": "بدأ المدرب تمرينًا بسيطًا للتنفس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does breathing describe?",
+        "answer": "The process of moving air in and out of the lungs.",
+        "options": [
+          "The process of moving air in and out of the lungs.",
+          "The process of digesting food.",
+          "The movement of blood through veins only.",
+          "The act of hearing sounds."
+        ],
+        "explanation_en": "“Breathing” names the process of taking air into and out of the lungs."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bride",
+      "word": "bride",
+      "level": "B1",
+      "source_definition": "A woman on her wedding day, or just before or after it.",
+      "source_ar": "عروس",
+      "collocations": [
+        {
+          "en": "bride and groom",
+          "ar": "العروس والعريس"
+        },
+        {
+          "en": "bride's dress",
+          "ar": "فستان العروس"
+        }
+      ],
+      "additional_example": {
+        "en": "The bride smiled as she walked into the room.",
+        "ar": "ابتسمت العروس وهي تدخل الغرفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is the bride at a wedding?",
+        "answer": "The woman who is getting married.",
+        "options": [
+          "The woman who is getting married.",
+          "The person taking photographs.",
+          "The person serving the food.",
+          "The person playing music."
+        ],
+        "explanation_en": "A “bride” is the woman getting married; the man getting married is the groom."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bridge",
+      "word": "bridge",
+      "level": "A2",
+      "source_definition": "A structure built over a river, road, or railway so people and vehicles can cross from one side to the other.",
+      "source_ar": "جسر؛ كوبري",
+      "collocations": [
+        {
+          "en": "cross a bridge",
+          "ar": "يعبر جسرًا"
+        },
+        {
+          "en": "wooden bridge",
+          "ar": "جسر خشبي"
+        }
+      ],
+      "additional_example": {
+        "en": "The new bridge connects the two sides of the town.",
+        "ar": "يربط الجسر الجديد بين جانبي البلدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Why is a bridge built over a river?",
+        "answer": "So people and vehicles can cross it.",
+        "options": [
+          "So people and vehicles can cross it.",
+          "To stop the river from flowing forever.",
+          "To make the river deeper.",
+          "To store boats under the ground."
+        ],
+        "explanation_en": "A “bridge” is a structure that allows people or vehicles to cross an obstacle."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "brief",
+      "word": "brief",
+      "level": "B2",
+      "source_definition": "Lasting only a short time, or using only a few words.",
+      "source_ar": "موجز؛ قصير",
+      "collocations": [
+        {
+          "en": "brief meeting",
+          "ar": "اجتماع قصير"
+        },
+        {
+          "en": "brief explanation",
+          "ar": "شرح موجز"
+        }
+      ],
+      "additional_example": {
+        "en": "Please give us a brief explanation of the plan.",
+        "ar": "يُرجى أن تقدم لنا شرحًا موجزًا للخطة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a meeting is brief, how long does it last?",
+        "answer": "Only a short time.",
+        "options": [
+          "Only a short time.",
+          "Several days without a break.",
+          "Longer than expected.",
+          "It has no planned ending."
+        ],
+        "explanation_en": "“Brief” means short in time or concise in the amount of information."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bright",
+      "word": "bright",
+      "level": "A2",
+      "source_definition": "Full of light, strong in color, or clever and quick to learn.",
+      "source_ar": "ساطع؛ زاهٍ؛ ذكي",
+      "collocations": [
+        {
+          "en": "bright light",
+          "ar": "ضوء ساطع"
+        },
+        {
+          "en": "bright student",
+          "ar": "طالب ذكي"
+        }
+      ],
+      "additional_example": {
+        "en": "The room is bright because of the large windows.",
+        "ar": "الغرفة مضيئة بسبب النوافذ الكبيرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “a bright room,” what does “bright” mean?",
+        "answer": "Full of light.",
+        "options": [
+          "Full of light.",
+          "Very cold.",
+          "Completely silent.",
+          "Difficult to enter."
+        ],
+        "explanation_en": "“Bright” can describe strong light, vivid colors, or someone who learns quickly."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "brilliant",
+      "word": "brilliant",
+      "level": "A2",
+      "source_definition": "Extremely clever, impressive, or very bright.",
+      "source_ar": "رائع؛ عبقري؛ لامع",
+      "collocations": [
+        {
+          "en": "brilliant idea",
+          "ar": "فكرة رائعة"
+        },
+        {
+          "en": "brilliant scientist",
+          "ar": "عالم عبقري"
+        }
+      ],
+      "additional_example": {
+        "en": "That was a brilliant idea for solving the problem.",
+        "ar": "كانت تلك فكرة رائعة لحل المشكلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone describes your idea as brilliant, what do they mean?",
+        "answer": "It is extremely clever or impressive.",
+        "options": [
+          "It is extremely clever or impressive.",
+          "It is impossible to understand.",
+          "It is old and no longer useful.",
+          "It is too simple to consider."
+        ],
+        "explanation_en": "“Brilliant” often means exceptionally clever or impressive; it can also mean shining brightly."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "bring",
+      "word": "bring",
+      "level": "A1",
+      "source_definition": "To carry or take someone or something with you to the place where the speaker or listener is.",
+      "source_ar": "يحضر؛ يجلب",
+      "collocations": [
+        {
+          "en": "bring your book",
+          "ar": "أحضر كتابك"
+        },
+        {
+          "en": "bring someone along",
+          "ar": "يُحضر شخصًا معه"
+        }
+      ],
+      "additional_example": {
+        "en": "Please bring your notebook to class tomorrow.",
+        "ar": "يُرجى إحضار دفتر ملاحظاتك إلى الفصل غدًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If your teacher says “Bring your homework,” what should you do?",
+        "answer": "Take your homework with you to the teacher or class.",
+        "options": [
+          "Take your homework with you to the teacher or class.",
+          "Leave your homework at home.",
+          "Throw your homework away.",
+          "Ask someone to write new homework."
+        ],
+        "explanation_en": "“Bring” means carry something or someone toward the speaker, listener, or a relevant destination."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "broad",
+      "word": "broad",
+      "level": "B2",
+      "source_definition": "Wide from one side to the other, or covering a large variety of things.",
+      "source_ar": "عريض؛ واسع؛ شامل",
+      "collocations": [
+        {
+          "en": "broad shoulders",
+          "ar": "أكتاف عريضة"
+        },
+        {
+          "en": "broad range",
+          "ar": "مجموعة واسعة"
+        }
+      ],
+      "additional_example": {
+        "en": "The course gives students a broad introduction to computer science.",
+        "ar": "تقدم الدورة للطلاب مقدمة واسعة في علوم الكمبيوتر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a course covers a broad range of topics, what does it cover?",
+        "answer": "Many different topics.",
+        "options": [
+          "Many different topics.",
+          "Only one very small topic.",
+          "No topics at all.",
+          "The same topic repeated once."
+        ],
+        "explanation_en": "“Broad” can mean physically wide or extensive in range or coverage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "broadcast",
+      "word": "broadcast",
+      "level": "B2",
+      "source_definition": "To send out radio or television programs for people to watch or listen to; a program sent out on radio, TV, or online.",
+      "source_ar": "يبث؛ بث",
+      "collocations": [
+        {
+          "en": "live broadcast",
+          "ar": "بث مباشر"
+        },
+        {
+          "en": "broadcast the news",
+          "ar": "يبث الأخبار"
+        }
+      ],
+      "additional_example": {
+        "en": "The interview will be broadcast on television tonight.",
+        "ar": "ستُبث المقابلة على التلفاز الليلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a television station do when it broadcasts a program?",
+        "answer": "It sends the program out for people to watch.",
+        "options": [
+          "It sends the program out for people to watch.",
+          "It prints the program in a book.",
+          "It keeps the program private from all viewers.",
+          "It deletes the program before it starts."
+        ],
+        "explanation_en": "“Broadcast” can be a verb meaning transmit a program or a noun for the transmitted program."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "broken",
+      "word": "broken",
+      "level": "A2",
+      "source_definition": "Damaged and in pieces, or not working properly.",
+      "source_ar": "مكسور؛ معطل",
+      "collocations": [
+        {
+          "en": "broken window",
+          "ar": "نافذة مكسورة"
+        },
+        {
+          "en": "broken phone",
+          "ar": "هاتف معطل"
+        }
+      ],
+      "additional_example": {
+        "en": "My watch is broken, so it doesn't show the correct time.",
+        "ar": "ساعتي معطلة، لذلك لا تعرض الوقت الصحيح."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a machine is broken, what is true?",
+        "answer": "It is damaged or does not work properly.",
+        "options": [
+          "It is damaged or does not work properly.",
+          "It is brand new.",
+          "It is working perfectly.",
+          "It is always made of glass."
+        ],
+        "explanation_en": "“Broken” is the past participle of “break” and describes something damaged or not functioning."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
