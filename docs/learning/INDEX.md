@@ -145,3 +145,10 @@
 - [أداة التحقق وبناء Manifest دون اتصال](../../content/tools/validate-composite-learning-packs.mjs)
 - [10 اختبارات وحدات مرجعية للأداة](../../content/tools/validate-composite-learning-packs.test.mjs)
 - [JSON Schema لعقد Manifest](../../content/schemas/composite-learning-pack-manifest.schema.json)
+
+## 3.2 ذكاء عبء جلسات التعلّم
+
+- [مواصفة محرك ذكاء عبء الجلسات](LUXA-SESSION-WORKLOAD-INTELLIGENCE-SPEC.md)
+- [تقرير تسليم محرك عبء الجلسات](LUXA-SESSION-WORKLOAD-INTELLIGENCE-REPORT.md)
+- [سياسة عبء الجلسات](../../content/session_workload_policy.json)
+- [التنفيذ المرجعي واختباراته](../../content/tools/session-workload-planner.mjs)

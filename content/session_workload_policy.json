@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "luxa-session-workload-intelligence-v1",
+  "status": "proposed-reference-policy-not-connected",
+  "purpose": "Build a manageable study session from due reviews, remediation, catch-up tasks, and mandatory new learning.",
+  "defaults": {
+    "target_minutes": 45,
+    "minimum_task_minutes": 2,
+    "maximum_session_minutes": 90,
+    "maximum_tasks": 8,
+    "maximum_new_learning_share": 0.4,
+    "backlog_catchup_threshold_minutes": 30,
+    "backlog_overload_threshold_minutes": 90
+  },
+  "weekly_structure": {
+    "learning_days_per_cycle": 6,
+    "catchup_review_day": 7,
+    "catchup_day_allows_new_content": false,
+    "source": "learning_90_day_packs.json"
+  },
+  "priority_order": [
+    "overdue-review",
+    "required-remediation",
+    "unfinished-prior-day",
+    "mandatory-new-learning"
+  ],
+  "load_controls": {
+    "trim_new_learning_before_reviews": true,
+    "never_trim_atomic_task": true,
+    "never_split_composite_checkpoint": true,
+    "never_drop_overdue_tasks_silently": true,
+    "carry_forward_unselected_tasks": true,
+    "no_automatic_deadline_shift": true
+  },
+  "completion_rules": {
+    "completion_is_not_mastery": true,
+    "failed_assessment_creates_remediation_candidate": true,
+    "mastery_is_owned_by_mastery_engine": true
+  },
+  "safeguards": [
+    "The planner is deterministic and does not read or write learner records.",
+    "The caller supplies server-authoritative date, task status, due dates, and estimated durations.",
+    "No CEFR level, mastery state, pass threshold, or content order is changed.",
+    "An unavailable or invalid task is reported as excluded with a reason.",
+    "The plan reports deferred task IDs so the caller can persist them only after its own validation."
+  ]
+}
