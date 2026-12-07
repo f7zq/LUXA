@@ -66,6 +66,9 @@
 
 **تنبيه:** بيانات الأصوات أوصاف أولية. لا توجد تسجيلات أو رسوم تشريحية أو تحريكات فعلية مرفقة بعد. يجب مراجعة الأصول بواسطة مختص صوتيات/نطق قبل النشر.
 
+- [مواصفة محرك إثبات الإتقان القائم على الأدلة](LUXA-MASTERY-EVIDENCE-ENGINE-SPEC.md)
+- [تقرير تسليم محرك الإتقان](LUXA-MASTERY-EVIDENCE-ENGINE-REPORT.md)
+- [حالات الاختبار المرجعية لمحرك الإتقان](../../content/mastery_engine_test_vectors.json)
 - [مواصفة محرك المعلّم التكيفي وتشخيص الأخطاء](LUXA-ADAPTIVE-MENTOR-ENGINE-SPEC.md)
 - [تقرير تسليم محرك المعلّم التكيفي](LUXA-ADAPTIVE-MENTOR-ENGINE-REPORT.md)
 - [حالات الاختبار المرجعية لتشخيص الأخطاء](../../content/adaptive_mentor_test_vectors.json)
