@@ -38,6 +38,9 @@
 - [تقرير التحقق من دفعة إثراء المفردات الثالثة والعشرين (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-23-REPORT.md)
 - [بيانات إثراء المفردات — الدفعة الثالثة والعشرون](../../content/enrichment/vocabulary_enrichment_batch_23_b2.json)
 
+- [تقرير التحقق من دفعة إثراء المفردات الرابعة والعشرين (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-24-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة الرابعة والعشرون](../../content/enrichment/vocabulary_enrichment_batch_24_b2.json)
+
 ## 3. النطق وMouth Coach
 
 - [بيانات 24 صامتًا و17 حركة](../../content/mouth_coach_phonemes.json)
