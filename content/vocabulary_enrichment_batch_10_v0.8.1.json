@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Tenth controlled batch enriching the next 20 uncovered vocabulary sense IDs in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "assume",
+      "word": "assume",
+      "level": "B2",
+      "source_definition": "To think something is true without having proof, or to take on a job or role.",
+      "collocations": [
+        {
+          "en": "assume responsibility",
+          "ar": "يتحمل المسؤولية"
+        },
+        {
+          "en": "wrongly assume",
+          "ar": "يفترض على نحو خاطئ"
+        }
+      ],
+      "additional_example": {
+        "en": "Don't assume that everyone has received the email.",
+        "ar": "لا تفترض أن الجميع قد تلقوا البريد الإلكتروني."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “assume” mean in “Don't assume he knows”?",
+        "answer": "think something is true without proof",
+        "options": [
+          "prove something with facts",
+          "think something is true without proof",
+          "ask someone to explain",
+          "forget something"
+        ],
+        "explanation_en": "“Assume” often means accept something as true without checking that it is true."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "at",
+      "word": "at",
+      "level": "A1",
+      "source_definition": "Used to show a specific place, an exact time, a price, or a skill level.",
+      "collocations": [
+        {
+          "en": "at home",
+          "ar": "في المنزل"
+        },
+        {
+          "en": "at five o'clock",
+          "ar": "في الساعة الخامسة"
+        }
+      ],
+      "additional_example": {
+        "en": "The class starts at nine in the morning.",
+        "ar": "يبدأ الدرس في الساعة التاسعة صباحًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase uses “at” for an exact time?",
+        "answer": "at 7:30",
+        "options": [
+          "in Monday",
+          "at 7:30",
+          "on the morning",
+          "by the room"
+        ],
+        "explanation_en": "“At” is used for exact clock times, specific points, and some locations."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "athlete",
+      "word": "athlete",
+      "level": "A2",
+      "source_definition": "A person who is good at sports and competes in games or races.",
+      "collocations": [
+        {
+          "en": "professional athlete",
+          "ar": "رياضي محترف"
+        },
+        {
+          "en": "young athlete",
+          "ar": "رياضي شاب"
+        }
+      ],
+      "additional_example": {
+        "en": "The athlete trains every morning before school.",
+        "ar": "يتدرب الرياضي كل صباح قبل المدرسة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is an athlete?",
+        "answer": "someone who trains and competes in sports",
+        "options": [
+          "someone who designs buildings",
+          "someone who trains and competes in sports",
+          "someone who writes novels",
+          "someone who repairs phones"
+        ],
+        "explanation_en": "An athlete is a person who takes part in sports, often competitively."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "atmosphere",
+      "word": "atmosphere",
+      "level": "B1",
+      "source_definition": "The air around the Earth, or the mood and feeling of a place.",
+      "collocations": [
+        {
+          "en": "Earth's atmosphere",
+          "ar": "الغلاف الجوي للأرض"
+        },
+        {
+          "en": "friendly atmosphere",
+          "ar": "أجواء ودية"
+        }
+      ],
+      "additional_example": {
+        "en": "The café has a relaxed atmosphere in the evening.",
+        "ar": "يتمتع المقهى بأجواء مريحة في المساء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “a friendly atmosphere,” what does “atmosphere” mean?",
+        "answer": "the mood or feeling of a place",
+        "options": [
+          "the temperature outside only",
+          "the mood or feeling of a place",
+          "the size of the building",
+          "the number of visitors"
+        ],
+        "explanation_en": "“Atmosphere” can mean the air around Earth or the mood of a place."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attach",
+      "word": "attach",
+      "level": "B1",
+      "source_definition": "To join, fasten, or connect one thing to another, or to add a file to an email.",
+      "collocations": [
+        {
+          "en": "attach a file",
+          "ar": "يرفق ملفًا"
+        },
+        {
+          "en": "attach a document to an email",
+          "ar": "يرفق مستندًا برسالة بريد إلكتروني"
+        }
+      ],
+      "additional_example": {
+        "en": "Please attach your résumé to the application email.",
+        "ar": "يُرجى إرفاق سيرتك الذاتية برسالة التقديم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “attach a file” mean?",
+        "answer": "add the file to a message",
+        "options": [
+          "delete the file",
+          "add the file to a message",
+          "print the file",
+          "rename the computer"
+        ],
+        "explanation_en": "“Attach” means connect something or add a file to an email or message."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attack",
+      "word": "attack",
+      "level": "A2",
+      "source_definition": "A violent action against someone or something, or a sudden illness; to try to hurt or damage someone or something.",
+      "collocations": [
+        {
+          "en": "verbal attack",
+          "ar": "هجوم لفظي"
+        },
+        {
+          "en": "under attack",
+          "ar": "يتعرض للهجوم"
+        }
+      ],
+      "additional_example": {
+        "en": "The website came under attack, so the team worked to protect its users.",
+        "ar": "تعرض الموقع لهجوم، لذا عمل الفريق على حماية مستخدميه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “attack” generally mean?",
+        "answer": "an attempt to hurt or damage",
+        "options": [
+          "an attempt to hurt or damage",
+          "a friendly invitation",
+          "a formal thank-you",
+          "a quiet discussion"
+        ],
+        "explanation_en": "“Attack” can be a noun or verb for an attempt to hurt or damage; it also has medical uses."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attempt",
+      "word": "attempt",
+      "level": "B2",
+      "source_definition": "An effort to do something difficult; to try to do something.",
+      "collocations": [
+        {
+          "en": "make an attempt",
+          "ar": "يقوم بمحاولة"
+        },
+        {
+          "en": "attempt to solve",
+          "ar": "يحاول حل"
+        }
+      ],
+      "additional_example": {
+        "en": "She made a second attempt to solve the puzzle.",
+        "ar": "قامت بمحاولة ثانية لحل اللغز."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which phrase is correct?",
+        "answer": "attempt to do something",
+        "options": [
+          "attempt for do something",
+          "attempt to do something",
+          "attempt at do something",
+          "attempt doing to something"
+        ],
+        "explanation_en": "“Attempt” can be a noun or verb; a common pattern is “attempt to do something.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attend",
+      "word": "attend",
+      "level": "A2",
+      "source_definition": "To go to an event, class, or meeting and be present there.",
+      "collocations": [
+        {
+          "en": "attend a meeting",
+          "ar": "يحضر اجتماعًا"
+        },
+        {
+          "en": "attend school",
+          "ar": "يلتحق بالمدرسة"
+        }
+      ],
+      "additional_example": {
+        "en": "All employees must attend the safety meeting.",
+        "ar": "يجب على جميع الموظفين حضور اجتماع السلامة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “attend a meeting” mean?",
+        "answer": "be present at the meeting",
+        "options": [
+          "organize the meeting",
+          "be present at the meeting",
+          "cancel the meeting",
+          "write the meeting invitation only"
+        ],
+        "explanation_en": "“Attend” means be present at an event, class, or meeting."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attention",
+      "word": "attention",
+      "level": "A2",
+      "source_definition": "Careful listening, watching, or thinking about something.",
+      "collocations": [
+        {
+          "en": "pay attention",
+          "ar": "ينتبه"
+        },
+        {
+          "en": "attention to detail",
+          "ar": "الاهتمام بالتفاصيل"
+        }
+      ],
+      "additional_example": {
+        "en": "Please pay attention to the instructions before starting.",
+        "ar": "يُرجى الانتباه إلى التعليمات قبل البدء."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does “pay attention” mean?",
+        "answer": "listen or watch carefully",
+        "options": [
+          "spend money",
+          "listen or watch carefully",
+          "leave the room",
+          "speak very loudly"
+        ],
+        "explanation_en": "“Attention” is careful focus; the common phrase is “pay attention.”"
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attitude",
+      "word": "attitude",
+      "level": "B1",
+      "source_definition": "The way you think and feel about someone or something, shown in your behavior.",
+      "collocations": [
+        {
+          "en": "positive attitude",
+          "ar": "موقف إيجابي"
+        },
+        {
+          "en": "attitude toward work",
+          "ar": "الموقف تجاه العمل"
+        }
+      ],
+      "additional_example": {
+        "en": "A positive attitude can make teamwork easier.",
+        "ar": "يمكن للموقف الإيجابي أن يجعل العمل الجماعي أسهل."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is someone's attitude?",
+        "answer": "their way of thinking or feeling about something",
+        "options": [
+          "their home address",
+          "their way of thinking or feeling about something",
+          "their height",
+          "their job title only"
+        ],
+        "explanation_en": "“Attitude” describes a person's way of thinking or feeling, often shown through behavior."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attorney",
+      "word": "attorney",
+      "level": "B2",
+      "source_definition": "A lawyer; someone trained to represent people in legal matters and courts.",
+      "collocations": [
+        {
+          "en": "defense attorney",
+          "ar": "محامي الدفاع"
+        },
+        {
+          "en": "attorney's office",
+          "ar": "مكتب المحامي"
+        }
+      ],
+      "additional_example": {
+        "en": "They spoke with an attorney before signing the contract.",
+        "ar": "تحدثوا مع محامٍ قبل توقيع العقد."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is an attorney?",
+        "answer": "a lawyer",
+        "options": [
+          "a doctor",
+          "a lawyer",
+          "a teacher",
+          "an architect"
+        ],
+        "explanation_en": "“Attorney” is the common American English term for a lawyer."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attract",
+      "word": "attract",
+      "level": "B1",
+      "source_definition": "To make people or things come closer or become interested.",
+      "collocations": [
+        {
+          "en": "attract attention",
+          "ar": "يجذب الانتباه"
+        },
+        {
+          "en": "attract visitors",
+          "ar": "يجذب الزوار"
+        }
+      ],
+      "additional_example": {
+        "en": "Bright signs attract customers to the store.",
+        "ar": "تجذب اللافتات المضيئة العملاء إلى المتجر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a museum attracts visitors, it…",
+        "answer": "makes people interested in visiting",
+        "options": [
+          "stops people from entering",
+          "makes people interested in visiting",
+          "sends visitors away",
+          "closes every day"
+        ],
+        "explanation_en": "“Attract” means draw people or things closer or make them interested."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attraction",
+      "word": "attraction",
+      "level": "B1",
+      "source_definition": "A feeling of liking someone or something, or a place people visit for fun.",
+      "collocations": [
+        {
+          "en": "tourist attraction",
+          "ar": "مزار سياحي"
+        },
+        {
+          "en": "main attraction",
+          "ar": "عامل الجذب الرئيسي"
+        }
+      ],
+      "additional_example": {
+        "en": "The old castle is the town's main tourist attraction.",
+        "ar": "تُعد القلعة القديمة أهم مزار سياحي في البلدة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a tourist attraction?",
+        "answer": "a place people visit for interest or enjoyment",
+        "options": [
+          "a place people visit for interest or enjoyment",
+          "a person who sells train tickets",
+          "a private bank account",
+          "a school exam"
+        ],
+        "explanation_en": "“Attraction” can mean something appealing or a place people visit."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "attractive",
+      "word": "attractive",
+      "level": "A2",
+      "source_definition": "Pleasant to look at, or having qualities that make you want it.",
+      "collocations": [
+        {
+          "en": "attractive design",
+          "ar": "تصميم جذاب"
+        },
+        {
+          "en": "attractive offer",
+          "ar": "عرض مغرٍ"
+        }
+      ],
+      "additional_example": {
+        "en": "The website has an attractive and easy-to-use design.",
+        "ar": "يتميز الموقع بتصميم جذاب وسهل الاستخدام."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If an offer is attractive, it is…",
+        "answer": "appealing or desirable",
+        "options": [
+          "appealing or desirable",
+          "impossible to understand",
+          "already expired",
+          "very far away"
+        ],
+        "explanation_en": "“Attractive” means pleasant to look at or appealing in some way."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "audience",
+      "word": "audience",
+      "level": "A2",
+      "source_definition": "The group of people watching or listening to a show, speech, movie, or book.",
+      "collocations": [
+        {
+          "en": "live audience",
+          "ar": "جمهور مباشر"
+        },
+        {
+          "en": "target audience",
+          "ar": "الجمهور المستهدف"
+        }
+      ],
+      "additional_example": {
+        "en": "The speaker asked the audience to save their questions until the end.",
+        "ar": "طلب المتحدث من الجمهور الاحتفاظ بأسئلتهم حتى النهاية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is the audience at a concert?",
+        "answer": "the people watching or listening",
+        "options": [
+          "the musicians only",
+          "the people watching or listening",
+          "the people selling tickets",
+          "the people cleaning the stage"
+        ],
+        "explanation_en": "An audience is the group watching or listening to a performance or presentation."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "august",
+      "word": "August",
+      "level": "A1",
+      "source_definition": "The eighth month of the year, between July and September.",
+      "collocations": [
+        {
+          "en": "in August",
+          "ar": "في أغسطس"
+        },
+        {
+          "en": "August holiday",
+          "ar": "عطلة أغسطس"
+        }
+      ],
+      "additional_example": {
+        "en": "Many families travel during the school break in August.",
+        "ar": "تسافر عائلات كثيرة خلال إجازة المدارس في أغسطس."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which month comes after July?",
+        "answer": "August",
+        "options": [
+          "June",
+          "August",
+          "October",
+          "January"
+        ],
+        "explanation_en": "August is the eighth month of the year."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "aunt",
+      "word": "aunt",
+      "level": "A1",
+      "source_definition": "The sister of your mother or father, or the wife of your uncle.",
+      "collocations": [
+        {
+          "en": "my aunt",
+          "ar": "عمتي / خالتي"
+        },
+        {
+          "en": "aunt and uncle",
+          "ar": "العمة أو الخالة والعم أو الخال"
+        }
+      ],
+      "additional_example": {
+        "en": "My aunt lives near my grandparents.",
+        "ar": "تعيش عمتي بالقرب من جدي وجدتي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who can be your aunt?",
+        "answer": "your mother's or father's sister",
+        "options": [
+          "your brother's son",
+          "your mother's or father's sister",
+          "your father's father",
+          "your daughter's child"
+        ],
+        "explanation_en": "An aunt is your parent's sister or your uncle's wife."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "author",
+      "word": "author",
+      "level": "A2",
+      "source_definition": "A person who writes books, stories, or articles.",
+      "collocations": [
+        {
+          "en": "best-selling author",
+          "ar": "مؤلف من الأكثر مبيعًا"
+        },
+        {
+          "en": "author of a book",
+          "ar": "مؤلف كتاب"
+        }
+      ],
+      "additional_example": {
+        "en": "The author is working on her next novel.",
+        "ar": "تعمل المؤلفة على روايتها التالية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does an author do?",
+        "answer": "writes books or other texts",
+        "options": [
+          "designs bridges",
+          "writes books or other texts",
+          "repairs computers",
+          "directs traffic"
+        ],
+        "explanation_en": "An author writes books, stories, articles, or other written works."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "authority",
+      "word": "authority",
+      "level": "B1",
+      "source_definition": "The power or right to make decisions and give orders, or an official group with that power.",
+      "collocations": [
+        {
+          "en": "local authority",
+          "ar": "السلطة المحلية"
+        },
+        {
+          "en": "have the authority to",
+          "ar": "يمتلك صلاحية أن"
+        }
+      ],
+      "additional_example": {
+        "en": "Only the director has the authority to approve the budget.",
+        "ar": "يمتلك المدير وحده صلاحية اعتماد الميزانية."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "In “the authority to approve a plan,” what does “authority” mean?",
+        "answer": "the power or right to make a decision",
+        "options": [
+          "a personal opinion",
+          "the power or right to make a decision",
+          "a written apology",
+          "a meeting time"
+        ],
+        "explanation_en": "“Authority” can mean the power to make decisions or an official body with that power."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "automatic",
+      "word": "automatic",
+      "level": "B1",
+      "source_definition": "Able to work by itself without direct human control, or happening without thinking.",
+      "collocations": [
+        {
+          "en": "automatic door",
+          "ar": "باب أوتوماتيكي"
+        },
+        {
+          "en": "automatic update",
+          "ar": "تحديث تلقائي"
+        }
+      ],
+      "additional_example": {
+        "en": "The lights turn on automatically when someone enters the room.",
+        "ar": "تعمل الأضواء تلقائيًا عندما يدخل شخص إلى الغرفة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a process is automatic, it…",
+        "answer": "works by itself without direct control",
+        "options": [
+          "needs someone to do every step",
+          "works by itself without direct control",
+          "happens only once a year",
+          "cannot be repeated"
+        ],
+        "explanation_en": "“Automatic” describes something that operates by itself or happens without conscious effort."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
