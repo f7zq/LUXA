@@ -4,7 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { StoryFeed } from './StoryFeed';
-import { BackLink, NextSteps } from '../ui/ScreenLinks';
+import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 
 /* 24 — /community/hub. سؤال اليوم، النقاش الأسبوعي، النوادي، وصندوق الاقتراحات،
@@ -51,7 +51,6 @@ export function CommunityHub() {
   return (
     <Shell path="/community/hub">
       <div className="flex flex-col gap-3">
-        <BackLink to="/communities" />
         <header className="flex flex-col gap-1">
           <div className="flex flex-col items-end gap-1 md:flex-row-reverse md:items-baseline md:justify-between">
             <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>

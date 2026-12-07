@@ -113,7 +113,7 @@ export function Profile() {
       head={
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>
-          <span className="flex-none">
+          <span className="ms-auto flex-none">
             <ProfileMore />
           </span>
         </div>
