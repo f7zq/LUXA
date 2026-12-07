@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-17",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-16",
+    "source_order_start": 280,
+    "source_order_end": 299
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-281",
+      "source_item_id": "impatient",
+      "word": "impatient",
+      "level": "B2",
+      "meaning_ar": "قليل الصبر أو متعجل لحدوث شيء",
+      "definition_en": "Easily annoyed when waiting, or eager for something to happen quickly.",
+      "ipa": "/ɪmˈpeɪʃənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "become impatient",
+        "impatient with",
+        "grow impatient",
+        "impatient to know"
+      ],
+      "examples": [
+        {
+          "en": "The children became impatient while waiting for the bus.",
+          "ar": "أصبح الأطفال قليلي الصبر أثناء انتظار الحافلة."
+        },
+        {
+          "en": "She was impatient to hear the results.",
+          "ar": "كانت متلهفة لسماع النتائج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He gets ___ when people arrive late.",
+        "options": [
+          "impatient",
+          "impressed",
+          "initial"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Impatient describes someone annoyed by waiting or eager for something to happen."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-282",
+      "source_item_id": "imply",
+      "word": "imply",
+      "level": "B2",
+      "meaning_ar": "يلمّح إلى شيء أو يشير إليه دون قوله مباشرة",
+      "definition_en": "To suggest or show something indirectly without saying it straight out.",
+      "ipa": "/ɪmˈplaɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "imply that",
+        "strongly imply",
+        "imply a meaning",
+        "what does this imply"
+      ],
+      "examples": [
+        {
+          "en": "Her silence seemed to imply that she disagreed.",
+          "ar": "بدا صمتها وكأنه يلمّح إلى أنها غير موافقة."
+        },
+        {
+          "en": "The report implies that further research is needed.",
+          "ar": "يشير التقرير إلى الحاجة لمزيد من البحث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "His words seem to ___ that the plan may change.",
+        "options": [
+          "imply",
+          "inform",
+          "insist"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Imply means suggest something indirectly rather than state it directly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-283",
+      "source_item_id": "impose",
+      "word": "impose",
+      "level": "B2",
+      "meaning_ar": "يفرض قاعدة أو ضريبة أو رأيًا على الآخرين",
+      "definition_en": "To force people to accept a rule, tax, or punishment, or force your views on others.",
+      "ipa": "/ɪmˈpoʊz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "impose a ban",
+        "impose a fine",
+        "impose restrictions",
+        "impose views on"
+      ],
+      "examples": [
+        {
+          "en": "The government decided to impose a new tax.",
+          "ar": "قررت الحكومة فرض ضريبة جديدة."
+        },
+        {
+          "en": "You should not impose your opinions on other people.",
+          "ar": "ينبغي ألا تفرض آراءك على الآخرين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The school may ___ stricter rules next term.",
+        "options": [
+          "impose",
+          "inspire",
+          "imply"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Impose means force people to accept a rule, punishment, or opinion."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-284",
+      "source_item_id": "impress",
+      "word": "impress",
+      "level": "B2",
+      "meaning_ar": "يبهر شخصًا ويثير إعجابه بمهارة أو جودة",
+      "definition_en": "To make someone feel admiration and respect because of skill, talent, or quality.",
+      "ipa": "/ɪmˈpres/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "impress someone",
+        "impress the judges",
+        "deeply impress",
+        "impress with"
+      ],
+      "examples": [
+        {
+          "en": "Her presentation impressed everyone in the room.",
+          "ar": "أبهر عرضها كل الموجودين في الغرفة."
+        },
+        {
+          "en": "The young athlete hopes to impress the coach.",
+          "ar": "يأمل الرياضي الشاب أن يثير إعجاب المدرب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You do not need expensive clothes to ___ people.",
+        "options": [
+          "impress",
+          "imply",
+          "inform"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Impress means make someone admire or respect you or something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-285",
+      "source_item_id": "impressed",
+      "word": "impressed",
+      "level": "B2",
+      "meaning_ar": "يشعر بالإعجاب والاحترام تجاه شخص أو شيء",
+      "definition_en": "Feeling admiration and respect for someone or something.",
+      "ipa": "/ɪmˈprest/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "be impressed by",
+        "very impressed",
+        "impressed with",
+        "remain impressed"
+      ],
+      "examples": [
+        {
+          "en": "I was impressed by the quality of the work.",
+          "ar": "أُعجبت بجودة العمل."
+        },
+        {
+          "en": "The visitors were impressed with the new facilities.",
+          "ar": "أُعجب الزوار بالمرافق الجديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The manager was ___ by her confidence.",
+        "options": [
+          "impressed",
+          "impatient",
+          "industrial"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Impressed describes the feeling of admiration or respect."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-286",
+      "source_item_id": "inch",
+      "word": "inch",
+      "level": "B2",
+      "meaning_ar": "وحدة قياس للطول تساوي 2.54 سنتيمتر تقريبًا",
+      "definition_en": "A unit for measuring length equal to 1/12 of a foot (about 2.54 centimeters).",
+      "ipa": "/ɪntʃ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "six inches tall",
+        "inch by inch",
+        "an inch wide",
+        "inch measurement"
+      ],
+      "examples": [
+        {
+          "en": "The screen is about twelve inches wide.",
+          "ar": "يبلغ عرض الشاشة نحو اثنتي عشرة بوصة."
+        },
+        {
+          "en": "The plant grew several inches in a month.",
+          "ar": "نمت النبتة عدة بوصات خلال شهر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "One ___ is equal to 2.54 centimeters.",
+        "options": [
+          "inch",
+          "incident",
+          "income"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An inch is a unit of length equal to one-twelfth of a foot."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-287",
+      "source_item_id": "incident",
+      "word": "incident",
+      "level": "B2",
+      "meaning_ar": "واقعة أو حدث غير معتاد أو مزعج أو خطير",
+      "definition_en": "An event, especially one that is unusual, unpleasant, or serious.",
+      "ipa": "/ˈɪnsɪdənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "serious incident",
+        "report an incident",
+        "incident occurred",
+        "minor incident"
+      ],
+      "examples": [
+        {
+          "en": "The school reported the incident to the authorities.",
+          "ar": "أبلغت المدرسة السلطات بالواقعة."
+        },
+        {
+          "en": "Fortunately, nobody was injured in the incident.",
+          "ar": "لحسن الحظ، لم يُصب أحد في الواقعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The police are investigating a serious ___.",
+        "options": [
+          "incident",
+          "initiative",
+          "inquiry"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An incident is an event, especially one that is unusual or serious."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-288",
+      "source_item_id": "income",
+      "word": "income",
+      "level": "B2",
+      "meaning_ar": "دخل منتظم من العمل أو النشاط التجاري أو الاستثمارات",
+      "definition_en": "Money received regularly from work, business, or investments.",
+      "ipa": "/ˈɪnkʌm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "monthly income",
+        "household income",
+        "income tax",
+        "earn an income"
+      ],
+      "examples": [
+        {
+          "en": "Her monthly income is enough to cover basic costs.",
+          "ar": "دخلها الشهري يكفي لتغطية التكاليف الأساسية."
+        },
+        {
+          "en": "The report compares income levels in different regions.",
+          "ar": "يقارن التقرير مستويات الدخل في مناطق مختلفة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He is looking for a job that offers a stable ___.",
+        "options": [
+          "income",
+          "incident",
+          "insight"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Income is money received regularly from work, business, or investments."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-289",
+      "source_item_id": "increasingly",
+      "word": "increasingly",
+      "level": "B2",
+      "meaning_ar": "بشكل متزايد؛ أكثر فأكثر مع مرور الوقت",
+      "definition_en": "More and more all the time.",
+      "ipa": "/ɪnˈkriːsɪŋli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "increasingly popular",
+        "increasingly difficult",
+        "increasingly important",
+        "become increasingly"
+      ],
+      "examples": [
+        {
+          "en": "Online learning is becoming increasingly popular.",
+          "ar": "أصبح التعلم عبر الإنترنت أكثر شعبية بشكل متزايد."
+        },
+        {
+          "en": "The task is increasingly difficult as the project grows.",
+          "ar": "تزداد المهمة صعوبة كلما تقدم المشروع."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "People are ___ aware of environmental issues.",
+        "options": [
+          "increasingly",
+          "initially",
+          "impatient"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Increasingly means more and more over time."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-290",
+      "source_item_id": "industrial",
+      "word": "industrial",
+      "level": "B2",
+      "meaning_ar": "صناعي أو مرتبط بالمصانع والتصنيع",
+      "definition_en": "Connected with factories, manufacturing, and producing goods.",
+      "ipa": "/ɪnˈdʌstriəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "industrial area",
+        "industrial production",
+        "industrial waste",
+        "industrial development"
+      ],
+      "examples": [
+        {
+          "en": "The city has a large industrial area.",
+          "ar": "تضم المدينة منطقة صناعية كبيرة."
+        },
+        {
+          "en": "Industrial production increased last year.",
+          "ar": "زاد الإنتاج الصناعي العام الماضي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The factory uses modern ___ equipment.",
+        "options": [
+          "industrial",
+          "inner",
+          "initial"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Industrial describes factories, manufacturing, and the production of goods."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-291",
+      "source_item_id": "infection",
+      "word": "infection",
+      "level": "B2",
+      "meaning_ar": "عدوى أو مرض ينتج عن دخول بكتيريا أو فيروس إلى الجسم",
+      "definition_en": "An illness caused by bacteria or a virus entering the body.",
+      "ipa": "/ɪnˈfekʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "viral infection",
+        "bacterial infection",
+        "spread an infection",
+        "signs of infection"
+      ],
+      "examples": [
+        {
+          "en": "The doctor confirmed that the wound had an infection.",
+          "ar": "أكد الطبيب أن الجرح به عدوى."
+        },
+        {
+          "en": "Washing your hands can help prevent infection.",
+          "ar": "يمكن أن يساعد غسل اليدين في الوقاية من العدوى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The treatment is designed to fight the ___.",
+        "options": [
+          "infection",
+          "incident",
+          "inquiry"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An infection is an illness caused by bacteria or a virus entering the body."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-292",
+      "source_item_id": "inform",
+      "word": "inform",
+      "level": "B2",
+      "meaning_ar": "يُبلغ شخصًا رسميًا بمعلومات أو أخبار أو تغييرات",
+      "definition_en": "To officially tell someone about facts, news, or changes.",
+      "ipa": "/ɪnˈfɔːrm/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "inform someone of",
+        "inform the public",
+        "keep informed",
+        "inform in advance"
+      ],
+      "examples": [
+        {
+          "en": "Please inform the manager if you cannot attend.",
+          "ar": "يرجى إبلاغ المدير إذا لم تتمكن من الحضور."
+        },
+        {
+          "en": "The company informed customers about the delay.",
+          "ar": "أبلغت الشركة العملاء بالتأخير."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We will ___ you of any changes to the schedule.",
+        "options": [
+          "inform",
+          "imply",
+          "insist"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Inform means officially tell someone about facts, news, or changes."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-293",
+      "source_item_id": "initial",
+      "word": "initial",
+      "level": "B2",
+      "meaning_ar": "أولي أو يحدث في البداية",
+      "definition_en": "Happening at the very beginning; first.",
+      "ipa": "/ɪˈnɪʃəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "initial stage",
+        "initial reaction",
+        "initial investment",
+        "initial plan"
+      ],
+      "examples": [
+        {
+          "en": "The initial results were encouraging.",
+          "ar": "كانت النتائج الأولية مشجعة."
+        },
+        {
+          "en": "We need to solve the initial problem before moving on.",
+          "ar": "نحتاج إلى حل المشكلة الأولية قبل الانتقال إلى الخطوة التالية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ cost of the project was higher than expected.",
+        "options": [
+          "initial",
+          "initially",
+          "inner"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Initial describes something happening at the very beginning."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-294",
+      "source_item_id": "initially",
+      "word": "initially",
+      "level": "B2",
+      "meaning_ar": "في البداية أو أول الأمر",
+      "definition_en": "At the beginning; at first.",
+      "ipa": "/ɪˈnɪʃəli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "initially planned",
+        "initially believed",
+        "initially available",
+        "initially successful"
+      ],
+      "examples": [
+        {
+          "en": "Initially, I found the instructions difficult.",
+          "ar": "في البداية، وجدت التعليمات صعبة."
+        },
+        {
+          "en": "The building was initially designed as a school.",
+          "ar": "صُمم المبنى في البداية ليكون مدرسة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The project was ___ expected to take six months.",
+        "options": [
+          "initially",
+          "initial",
+          "increasingly"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Initially is an adverb meaning at the beginning or at first."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-295",
+      "source_item_id": "initiative",
+      "word": "initiative",
+      "level": "B2",
+      "meaning_ar": "مبادرة أو خطة جديدة؛ القدرة على التصرف دون توجيه",
+      "definition_en": "A new plan or action to solve a problem, or the ability to act and make decisions without being told.",
+      "ipa": "/ɪˈnɪʃətɪv/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "take the initiative",
+        "new initiative",
+        "government initiative",
+        "show initiative"
+      ],
+      "examples": [
+        {
+          "en": "She took the initiative and organized the meeting.",
+          "ar": "أخذت زمام المبادرة ونظمت الاجتماع."
+        },
+        {
+          "en": "The school launched an initiative to reduce waste.",
+          "ar": "أطلقت المدرسة مبادرة لتقليل النفايات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Employees are encouraged to show ___.",
+        "options": [
+          "initiative",
+          "incident",
+          "inquiry"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Initiative is a new plan or the ability to act independently."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-296",
+      "source_item_id": "inner",
+      "word": "inner",
+      "level": "B2",
+      "meaning_ar": "داخلي أو قريب من المركز؛ شخصي وخاص",
+      "definition_en": "Inside or closer to the center of something, or private and personal (such as feelings).",
+      "ipa": "/ˈɪnɚ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "inner circle",
+        "inner feelings",
+        "inner city",
+        "inner strength"
+      ],
+      "examples": [
+        {
+          "en": "She tried to understand her inner feelings.",
+          "ar": "حاولت فهم مشاعرها الداخلية."
+        },
+        {
+          "en": "The inner part of the building was badly damaged.",
+          "ar": "تضرر الجزء الداخلي من المبنى بشدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He found the ___ strength to continue.",
+        "options": [
+          "inner",
+          "industrial",
+          "initial"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Inner means inside or private and personal."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-297",
+      "source_item_id": "inquiry",
+      "word": "inquiry",
+      "level": "B2",
+      "meaning_ar": "استفسار أو تحقيق رسمي لمعرفة الحقائق",
+      "definition_en": "A question asking for information, or an official investigation to find out facts.",
+      "ipa": "/ˈɪnkwɚi/ (or /ɪnˈkwaɪri/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "make an inquiry",
+        "public inquiry",
+        "inquiry into",
+        "further inquiries"
+      ],
+      "examples": [
+        {
+          "en": "I called the office to make an inquiry about the course.",
+          "ar": "اتصلت بالمكتب للاستفسار عن الدورة."
+        },
+        {
+          "en": "The government ordered an inquiry into the accident.",
+          "ar": "أمرت الحكومة بإجراء تحقيق في الحادث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The customer sent an ___ about the delivery date.",
+        "options": [
+          "inquiry",
+          "insight",
+          "incident"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An inquiry is a question seeking information or an official investigation."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-298",
+      "source_item_id": "insight",
+      "word": "insight",
+      "level": "B2",
+      "meaning_ar": "فهم عميق وواضح لموقف معقد أو لشخص",
+      "definition_en": "A clear, deep understanding of a complicated situation or person.",
+      "ipa": "/ˈɪnsaɪt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "gain insight into",
+        "valuable insight",
+        "deep insight",
+        "provide insight"
+      ],
+      "examples": [
+        {
+          "en": "The interview gave us insight into her experience.",
+          "ar": "منحتنا المقابلة فهمًا أعمق لتجربتها."
+        },
+        {
+          "en": "The report provides valuable insight into customer behavior.",
+          "ar": "يقدم التقرير فهمًا قيّمًا لسلوك العملاء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The study offers new ___ into how children learn.",
+        "options": [
+          "insight",
+          "inquiry",
+          "income"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Insight is a clear and deep understanding of something complicated."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-299",
+      "source_item_id": "insist",
+      "word": "insist",
+      "level": "B2",
+      "meaning_ar": "يصر على حدوث شيء أو يؤكد بقوة أن شيئًا صحيح",
+      "definition_en": "To demand firmly that something happen, or state firmly that something is true.",
+      "ipa": "/ɪnˈsɪst/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "insist on doing",
+        "insist that",
+        "strongly insist",
+        "insist upon"
+      ],
+      "examples": [
+        {
+          "en": "I insist on checking the figures again.",
+          "ar": "أصر على مراجعة الأرقام مرة أخرى."
+        },
+        {
+          "en": "She insisted that the information was correct.",
+          "ar": "أصرت على أن المعلومات صحيحة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They ___ on meeting the deadline.",
+        "options": [
+          "insist",
+          "imply",
+          "inform"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Insist means demand firmly or state firmly that something is true."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-300",
+      "source_item_id": "inspire",
+      "word": "inspire",
+      "level": "B2",
+      "meaning_ar": "يلهم شخصًا ويمنحه رغبة أو ثقة أو فكرة للقيام بشيء",
+      "definition_en": "To give someone the desire, confidence, or creative idea to do something good.",
+      "ipa": "/ɪnˈspaɪr/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "inspire confidence",
+        "inspire someone to",
+        "inspire creativity",
+        "be inspired by"
+      ],
+      "examples": [
+        {
+          "en": "Her teacher inspired her to study science.",
+          "ar": "ألهمها معلمها لدراسة العلوم."
+        },
+        {
+          "en": "The story inspired many people to help their community.",
+          "ar": "ألهمت القصة كثيرًا من الناس لمساعدة مجتمعهم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Great leaders often ___ others to do their best.",
+        "options": [
+          "inspire",
+          "impress",
+          "impose"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Inspire means give someone the desire, confidence, or idea to do something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
