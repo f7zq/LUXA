@@ -26,7 +26,7 @@
 | Content production pipeline | Draft created |
 | Story bank (45) structural audit | Completed; editorial and asset gates open |
 | Five missing story questions | Patch authored; not merged into canonical source |
-| Vocabulary enrichment batch 01 (20 entries) | Structurally validated; editorial review and merge pending |
+| Vocabulary enrichment batches 01–02 (40 entries) | Structurally validated; editorial review and merge pending |
 | Composite pack requirements | Draft created |
 
 ## Not claimed as complete
