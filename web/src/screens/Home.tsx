@@ -36,6 +36,8 @@ const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
   const { t } = useI18n();
+  /* The story fills the screen and holds the keyboard until it closes. */
+  const trap = useFocusTrap(true, onClose);
   const { s: store, markStorySeen } = useStore();
   /* The rings are records: one per member, each holding that member's pieces. «قصتك» steps through the stories the
      reader has posted; a member ring steps through theirs and then moves on to the next member. */
@@ -211,7 +213,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={caption}>
+    <div ref={trap} className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={caption}>
       <div className="relative mx-auto flex w-full max-w-[430px] flex-col gap-2.5 px-3.5 pt-3.5">
         <div className="flex items-center gap-2.5">
           <span className="relative flex-none">
