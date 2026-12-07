@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-27",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-26",
+    "source_order_start": 480,
+    "source_order_end": 499
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; canonical source records and application/database remain unchanged.",
+  "quality_notes": [
+    "Next 20 uncovered B2 source records in canonical alphabetical item_id order after batch 26.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged in the source.",
+    "Each entry adds four collocations, two bilingual examples, and one three-option multiple-choice retrieval question.",
+    "The entries shooting and shot are contextualized around film production, photography, attempts, and medical use; no operational weapon detail is included.",
+    "Arabic supplemental content and examples require editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-481",
+      "source_item_id": "self",
+      "word": "self",
+      "level": "B2",
+      "meaning_ar": "الذات؛ النفس",
+      "definition_en": "A person's own character, thoughts, feelings, and identity; often used in compounds such as self-confidence and self-control.",
+      "ipa": "/self/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "true self",
+        "self-confidence",
+        "self-control",
+        "sense of self"
+      ],
+      "examples": [
+        {
+          "en": "Traveling alone taught him a lot about his true self.",
+          "ar": "علّمه السفر بمفرده الكثير عن ذاته الحقيقية."
+        },
+        {
+          "en": "Learning a new skill can help you understand yourself better.",
+          "ar": "يمكن أن يساعدك تعلم مهارة جديدة على فهم نفسك بشكل أفضل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She has enough ___-confidence to speak in public.",
+        "options": [
+          "self",
+          "same",
+          "single"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Self is used in compounds about a person, such as self-confidence."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-482",
+      "source_item_id": "senate",
+      "word": "senate",
+      "level": "B2",
+      "meaning_ar": "مجلس الشيوخ",
+      "definition_en": "The lawmaking body or upper chamber of a legislature in some countries; in the United States, part of Congress.",
+      "ipa": "/ˈsenət/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "the US Senate",
+        "Senate vote",
+        "Senate committee",
+        "member of the Senate"
+      ],
+      "examples": [
+        {
+          "en": "The Senate voted yesterday to pass the new clean-energy bill.",
+          "ar": "صوّت مجلس الشيوخ أمس على إقرار مشروع قانون الطاقة النظيفة الجديد."
+        },
+        {
+          "en": "The proposal will be discussed by the Senate next week.",
+          "ar": "سيناقش مجلس الشيوخ المقترح الأسبوع المقبل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The proposed law will be debated in the ___.",
+        "options": [
+          "Senate",
+          "senator",
+          "senior"
+        ],
+        "correct_index": 0,
+        "explanation_en": "The Senate is the lawmaking body; a senator is one of its members."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-483",
+      "source_item_id": "senator",
+      "word": "senator",
+      "level": "B2",
+      "meaning_ar": "عضو مجلس الشيوخ",
+      "definition_en": "A member of a senate who helps make laws and represents the people or region that elected them.",
+      "ipa": "/ˈsenətɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "US senator",
+        "elected senator",
+        "senator from a state",
+        "senator's office"
+      ],
+      "examples": [
+        {
+          "en": "Each US state elects two senators to represent it in Washington.",
+          "ar": "تنتخب كل ولاية أمريكية عضوين في مجلس الشيوخ لتمثيلها في واشنطن."
+        },
+        {
+          "en": "The senator answered questions from local residents.",
+          "ar": "أجاب عضو مجلس الشيوخ عن أسئلة السكان المحليين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A ___ represents people in a senate.",
+        "options": [
+          "senator",
+          "senate",
+          "senior"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A senator is a person who serves in a senate."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-484",
+      "source_item_id": "senior",
+      "word": "senior",
+      "level": "B2",
+      "meaning_ar": "أعلى رتبة؛ أقدم خبرة؛ كبير السن؛ طالب السنة النهائية",
+      "definition_en": "Higher in rank, experience, or age; in the US, also describes a student in the final year of high school or college.",
+      "ipa": "/ˈsiːnjɚ/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "senior manager",
+        "senior citizen",
+        "senior year",
+        "senior position"
+      ],
+      "examples": [
+        {
+          "en": "Many museums offer discounted tickets for students and senior citizens.",
+          "ar": "تقدم متاحف كثيرة تذاكر مخفضة للطلاب وكبار السن."
+        },
+        {
+          "en": "She spoke with a senior member of the team.",
+          "ar": "تحدثت مع عضو أقدم في الفريق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "My brother is in his final year of college, so he is a college ___.",
+        "options": [
+          "senior",
+          "junior",
+          "single"
+        ],
+        "correct_index": 0,
+        "explanation_en": "In US education, a senior is a student in the final year."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-485",
+      "source_item_id": "sensitive",
+      "word": "sensitive",
+      "level": "B2",
+      "meaning_ar": "حساس؛ سريع التأثر",
+      "definition_en": "Easily hurt, upset, or affected by something; also aware of other people's feelings or responsive to physical conditions.",
+      "ipa": "/ˈsensətɪv/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "sensitive skin",
+        "sensitive information",
+        "highly sensitive",
+        "sensitive to criticism"
+      ],
+      "examples": [
+        {
+          "en": "Use gentle, fragrance-free soap if you have sensitive skin.",
+          "ar": "استخدم صابونًا لطيفًا خاليًا من العطور إذا كانت بشرتك حساسة."
+        },
+        {
+          "en": "He is sensitive to noise and prefers a quiet room.",
+          "ar": "هو حساس تجاه الضوضاء ويفضل غرفة هادئة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Please keep this ___ information private.",
+        "options": [
+          "sensitive",
+          "sensible",
+          "similar"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sensitive information needs careful handling and protection."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-486",
+      "source_item_id": "sequence",
+      "word": "sequence",
+      "level": "B2",
+      "meaning_ar": "تسلسل؛ ترتيب",
+      "definition_en": "A series of events, numbers, or actions that follow one another in a particular order.",
+      "ipa": "/ˈsiːkwəns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "in sequence",
+        "sequence of events",
+        "logical sequence",
+        "follow a sequence"
+      ],
+      "examples": [
+        {
+          "en": "Follow the steps in sequence so the recipe turns out right.",
+          "ar": "اتبع الخطوات بالتسلسل الصحيح حتى تنجح الوصفة."
+        },
+        {
+          "en": "The teacher asked us to put the pictures in the correct sequence.",
+          "ar": "طلب منا المعلم ترتيب الصور بالتسلسل الصحيح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Put the instructions in the correct ___.",
+        "options": [
+          "sequence",
+          "session",
+          "section"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A sequence is a set of things arranged in a particular order."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-487",
+      "source_item_id": "session",
+      "word": "session",
+      "level": "B2",
+      "meaning_ar": "جلسة؛ حصة؛ فترة مخصصة لنشاط",
+      "definition_en": "A period of time set aside for a particular activity, such as a class, meeting, training, or discussion.",
+      "ipa": "/ˈseʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "training session",
+        "study session",
+        "question-and-answer session",
+        "attend a session"
+      ],
+      "examples": [
+        {
+          "en": "We have a live speaking practice session every Wednesday evening.",
+          "ar": "لدينا جلسة تدريب حية على التحدث مساء كل أربعاء."
+        },
+        {
+          "en": "The first session of the course begins at nine.",
+          "ar": "تبدأ الجلسة الأولى من الدورة في التاسعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I have a study ___ at the library this afternoon.",
+        "options": [
+          "session",
+          "sequence",
+          "season"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A session is a period of time devoted to an activity."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-488",
+      "source_item_id": "settle",
+      "word": "settle",
+      "level": "B2",
+      "meaning_ar": "يستقر؛ يحسم؛ يسدد",
+      "definition_en": "To move to a place and make it your home, end a disagreement, pay an amount owed, or become calm.",
+      "ipa": "/ˈsetəl/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "settle down",
+        "settle in a new city",
+        "settle a disagreement",
+        "settle a bill"
+      ],
+      "examples": [
+        {
+          "en": "After years of traveling, they decided to settle in a quiet coastal town.",
+          "ar": "بعد سنوات من السفر، قرروا الاستقرار في بلدة ساحلية هادئة."
+        },
+        {
+          "en": "Let's settle the bill before we leave the restaurant.",
+          "ar": "لنسدد الحساب قبل مغادرة المطعم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They decided to ___ near the coast after retirement.",
+        "options": [
+          "settle",
+          "select",
+          "separate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Settle can mean make a place your home."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-489",
+      "source_item_id": "severe",
+      "word": "severe",
+      "level": "B2",
+      "meaning_ar": "شديد؛ قاسٍ؛ خطير",
+      "definition_en": "Very serious, intense, or harsh, such as severe weather, pain, damage, or punishment.",
+      "ipa": "/sɪˈvɪr/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "severe weather",
+        "severe pain",
+        "severe damage",
+        "severe problem"
+      ],
+      "examples": [
+        {
+          "en": "Severe winter storms caused several flight delays across the country.",
+          "ar": "تسببت العواصف الشتوية الشديدة في عدة تأخيرات للرحلات الجوية في أنحاء البلاد."
+        },
+        {
+          "en": "The town experienced severe water shortages last summer.",
+          "ar": "شهدت البلدة نقصًا حادًا في المياه الصيف الماضي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The area was closed because of ___ weather.",
+        "options": [
+          "severe",
+          "shallow",
+          "satisfied"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Severe describes something very serious or intense."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-490",
+      "source_item_id": "shade",
+      "word": "shade",
+      "level": "B2",
+      "meaning_ar": "ظل؛ درجة لونية",
+      "definition_en": "An area protected from direct sunlight, or a small difference in a color.",
+      "ipa": "/ʃeɪd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "in the shade",
+        "a shade of blue",
+        "shade from the sun",
+        "provide shade"
+      ],
+      "examples": [
+        {
+          "en": "Let's sit in the shade under that big oak tree to cool down.",
+          "ar": "لنجلس في الظل تحت شجرة البلوط الكبيرة لنستريح من الحر."
+        },
+        {
+          "en": "She chose a lighter shade of green for the walls.",
+          "ar": "اختارت درجة أفتح من اللون الأخضر للجدران."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We moved our chairs into the ___ to avoid the hot sun.",
+        "options": [
+          "shade",
+          "shadow",
+          "shape"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Shade is an area protected from direct sunlight."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-491",
+      "source_item_id": "shadow",
+      "word": "shadow",
+      "level": "B2",
+      "meaning_ar": "ظل؛ خيال",
+      "definition_en": "A dark shape that appears on a surface when an object blocks light.",
+      "ipa": "/ˈʃædoʊ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "cast a shadow",
+        "long shadow",
+        "in someone's shadow",
+        "shadow of a tree"
+      ],
+      "examples": [
+        {
+          "en": "In the late afternoon, tall trees cast long shadows across the grass.",
+          "ar": "في وقت متأخر من بعد الظهر، تلقي الأشجار الطويلة ظلالًا طويلة على العشب."
+        },
+        {
+          "en": "The lamp made a large shadow on the wall.",
+          "ar": "صنع المصباح ظلًا كبيرًا على الحائط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The tree's ___ moved across the ground as the sun set.",
+        "options": [
+          "shadow",
+          "shade",
+          "surface"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A shadow is the dark shape created when light is blocked."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-492",
+      "source_item_id": "shall",
+      "word": "shall",
+      "level": "B2",
+      "meaning_ar": "هل نـ...؟؛ سوف (استخدام رسمي)",
+      "definition_en": "A modal verb used especially with I or we to make offers and suggestions; also used in formal rules and legal language.",
+      "ipa": "/ʃæl/ (unstressed: /ʃəl/)",
+      "part_of_speech": "Modal Verb",
+      "collocations": [
+        "Shall we...?",
+        "Shall I...?",
+        "shall be required",
+        "shall not"
+      ],
+      "examples": [
+        {
+          "en": "It is getting dark outside; shall we turn on the porch light?",
+          "ar": "بدأ الظلام يحل في الخارج؛ هل نشغل مصباح الشرفة؟"
+        },
+        {
+          "en": "Shall I carry those bags for you?",
+          "ar": "هل أحمل تلك الحقائب عنك؟"
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "___ we start the meeting now?",
+        "options": [
+          "Shall",
+          "Should",
+          "Would"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Shall we...? is a polite way to make a suggestion."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-493",
+      "source_item_id": "shallow",
+      "word": "shallow",
+      "level": "B2",
+      "meaning_ar": "ضحل؛ غير عميق؛ سطحي",
+      "definition_en": "Not deep; it can describe water or a container, and can also describe ideas that lack serious thought.",
+      "ipa": "/ˈʃæloʊ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "shallow water",
+        "shallow end",
+        "shallow breathing",
+        "shallow understanding"
+      ],
+      "examples": [
+        {
+          "en": "Young children should stay in the shallow end of the swimming pool.",
+          "ar": "ينبغي أن يبقى الأطفال الصغار في الجزء الضحل من حوض السباحة."
+        },
+        {
+          "en": "The stream is shallow enough to cross on foot.",
+          "ar": "المجرى المائي ضحل بما يكفي لعبوره سيرًا على الأقدام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The water near the beach is quite ___.",
+        "options": [
+          "shallow",
+          "severe",
+          "sensitive"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Shallow means not deep."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-494",
+      "source_item_id": "shame",
+      "word": "shame",
+      "level": "B2",
+      "meaning_ar": "عار؛ خجل؛ أمر مؤسف",
+      "definition_en": "A painful feeling of guilt or embarrassment, or a disappointing situation; used in the expression What a shame!",
+      "ipa": "/ʃeɪm/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "feel shame",
+        "a sense of shame",
+        "What a shame!",
+        "bring shame on"
+      ],
+      "examples": [
+        {
+          "en": "What a shame that you missed the picnic because you were ill!",
+          "ar": "يا للأسف أنك فاتتك النزهة بسبب مرضك!"
+        },
+        {
+          "en": "He felt shame after speaking unkindly to his friend.",
+          "ar": "شعر بالخجل بعد أن تحدث بقسوة مع صديقه."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "___! We missed the last bus by one minute.",
+        "options": [
+          "What a shame",
+          "What a sequence",
+          "What a shade"
+        ],
+        "correct_index": 0,
+        "explanation_en": "What a shame! expresses disappointment about something unfortunate."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-495",
+      "source_item_id": "shelter",
+      "word": "shelter",
+      "level": "B2",
+      "meaning_ar": "مأوى؛ يحتمي؛ يوفر الحماية",
+      "definition_en": "A place that protects people or animals from weather or danger; to provide or seek such protection.",
+      "ipa": "/ˈʃeltɚ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "seek shelter",
+        "emergency shelter",
+        "animal shelter",
+        "shelter from the rain"
+      ],
+      "examples": [
+        {
+          "en": "We ran under a bus shelter to stay dry when it started pouring.",
+          "ar": "ركضنا تحت مظلة انتظار الحافلة لنظل جافين عندما بدأ المطر يهطل بغزارة."
+        },
+        {
+          "en": "The animal shelter cares for abandoned cats and dogs.",
+          "ar": "يعتني مأوى الحيوانات بالقطط والكلاب التي تُركت بلا رعاية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The hikers found ___ from the rain under a rock ledge.",
+        "options": [
+          "shelter",
+          "shadow",
+          "session"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Shelter is protection or a place that provides protection."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-496",
+      "source_item_id": "shock",
+      "word": "shock",
+      "level": "B2",
+      "meaning_ar": "صدمة؛ يصدم",
+      "definition_en": "A sudden strong feeling of surprise or upset, or an unexpected event that causes this feeling.",
+      "ipa": "/ʃɑːk/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "cultural shock",
+        "in shock",
+        "a big shock",
+        "shock someone"
+      ],
+      "examples": [
+        {
+          "en": "Moving to a busy big city can be a big cultural shock at first.",
+          "ar": "قد يكون الانتقال إلى مدينة كبيرة مزدحمة صدمة ثقافية كبيرة في البداية."
+        },
+        {
+          "en": "The sudden change came as a shock to the whole team.",
+          "ar": "كان التغيير المفاجئ صدمة للفريق كله."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The news came as a complete ___.",
+        "options": [
+          "shock",
+          "shade",
+          "sequence"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A shock is a sudden and powerful feeling of surprise or upset."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-497",
+      "source_item_id": "shocked",
+      "word": "shocked",
+      "level": "B2",
+      "meaning_ar": "مصدوم؛ مندهش بشدة",
+      "definition_en": "Feeling very surprised or upset because something unexpected has happened.",
+      "ipa": "/ʃɑːkt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "deeply shocked",
+        "shocked to hear",
+        "look shocked",
+        "shocked by the news"
+      ],
+      "examples": [
+        {
+          "en": "Everyone was shocked to hear that the old neighborhood bakery had closed.",
+          "ar": "صُدم الجميع لسماع أن مخبز الحي القديم قد أغلق."
+        },
+        {
+          "en": "I was shocked by how quickly the weather changed.",
+          "ar": "صُدمت من سرعة تغير الطقس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She was ___ to hear that the event had been canceled.",
+        "options": [
+          "shocked",
+          "shocking",
+          "shock"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Shocked describes the person's feeling; shocking describes the thing that causes it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-498",
+      "source_item_id": "shooting",
+      "word": "shooting",
+      "level": "B2",
+      "meaning_ar": "تصوير؛ عملية تصوير فيلم",
+      "definition_en": "The process of recording a movie, television program, or photographs; the word also has other meanings depending on context.",
+      "ipa": "/ˈʃuːtɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "film shooting",
+        "shooting schedule",
+        "location shooting",
+        "during the shooting"
+      ],
+      "examples": [
+        {
+          "en": "Filming and shooting the documentary took nearly six months.",
+          "ar": "استغرق تصوير الفيلم الوثائقي قرابة ستة أشهر."
+        },
+        {
+          "en": "The outdoor shooting was delayed because of heavy rain.",
+          "ar": "تأجل التصوير الخارجي بسبب الأمطار الغزيرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The crew finished ___ the final scene before sunset.",
+        "options": [
+          "shooting",
+          "sheltering",
+          "settling"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Shooting can mean the process of filming a scene or movie."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-499",
+      "source_item_id": "shot",
+      "word": "shot",
+      "level": "B2",
+      "meaning_ar": "محاولة؛ لقطة تصوير؛ جرعة",
+      "definition_en": "An attempt to do something, a photograph or film scene, or a measured medical injection; meaning depends on context.",
+      "ipa": "/ʃɑːt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "give it a shot",
+        "a close-up shot",
+        "a flu shot",
+        "take a shot"
+      ],
+      "examples": [
+        {
+          "en": "Don't be afraid to try speaking; just give it a shot!",
+          "ar": "لا تخف من محاولة التحدث؛ فقط جرّب!"
+        },
+        {
+          "en": "The director asked for one more shot of the city skyline.",
+          "ar": "طلب المخرج لقطة إضافية لأفق المدينة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I have never tried tennis, but I will give it a ___.",
+        "options": [
+          "shot",
+          "shade",
+          "session"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Give it a shot is an informal expression meaning try it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-500",
+      "source_item_id": "significant",
+      "word": "significant",
+      "level": "B2",
+      "meaning_ar": "مهم؛ ملحوظ؛ كبير التأثير",
+      "definition_en": "Large or important enough to be noticed or to have a meaningful effect.",
+      "ipa": "/sɪɡˈnɪfɪkənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "significant difference",
+        "significant change",
+        "significant improvement",
+        "highly significant"
+      ],
+      "examples": [
+        {
+          "en": "Daily reading makes a significant difference in your vocabulary size.",
+          "ar": "تُحدث القراءة اليومية فرقًا ملحوظًا في حجم مفرداتك."
+        },
+        {
+          "en": "The project made significant progress this month.",
+          "ar": "أحرز المشروع تقدمًا كبيرًا هذا الشهر."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "There has been a ___ improvement in her pronunciation.",
+        "options": [
+          "significant",
+          "sensitive",
+          "shallow"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Significant means important or large enough to be noticed."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
