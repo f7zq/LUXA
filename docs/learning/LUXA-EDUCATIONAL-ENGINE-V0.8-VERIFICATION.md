@@ -48,3 +48,18 @@ File: content/skill_activity_bank_v0.8.json
 4. Review the 45-story catalogue and the 23 additional story drafts.
 5. Produce the real audio, illustrations, and Mouth Coach animation assets with rights and specialist sign-off.
 6. Reconcile the composite-pack requirements only after the new site/backend contracts are supplied.
+
+
+## Additional 90-day skill overlay validation
+
+File: content/skill_coverage_90_day_v0.8.json
+
+- JSON parsing: PASS.
+- Day records: 90; unique day numbers: PASS.
+- Catch-up days: 12, exactly 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84.
+- Active skill-practice/integrated days: 77.
+- Final assessment day: 1 (day 90).
+- All referenced activity IDs exist in the 25-task bank: PASS.
+- Catch-up days introduce no new vocabulary: PASS.
+
+This overlay is planning data only. It does not replace or rewrite the existing 90-day daily map or publish any activity.
