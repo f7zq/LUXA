@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.8.1",
+  "status": "proposed-content-patch-not-applied-to-learn-content",
+  "purpose": "Add one evidence-grounded comprehension question to each of five existing stories that currently have only three questions.",
+  "source_file": "content/learn_content.json",
+  "target_question_count": 4,
+  "patches": [
+    {
+      "item_id": "st-a1-05",
+      "question": {
+        "q": "What time does the writer come home?",
+        "answer": "at three o'clock",
+        "options": [
+          "at two o'clock",
+          "at three o'clock",
+          "at four o'clock",
+          "at five o'clock"
+        ],
+        "explanation": "The story says, “I come home at three o'clock.”"
+      }
+    },
+    {
+      "item_id": "st-a1-06",
+      "question": {
+        "q": "How many kilos does Sara ask for?",
+        "answer": "two kilos",
+        "options": [
+          "one kilo",
+          "two kilos",
+          "three kilos",
+          "five kilos"
+        ],
+        "explanation": "Sara says, “I want two kilos, please.”"
+      }
+    },
+    {
+      "item_id": "st-a1-07",
+      "question": {
+        "q": "What do they do together on Friday?",
+        "answer": "eat lunch",
+        "options": [
+          "eat lunch",
+          "go shopping",
+          "watch a film",
+          "visit school"
+        ],
+        "explanation": "The story says, “On Friday, we eat lunch together.”"
+      }
+    },
+    {
+      "item_id": "st-a2-04",
+      "question": {
+        "q": "What did the narrator ask Adam to do?",
+        "answer": "sit with the narrator at lunch",
+        "options": [
+          "sit with the narrator at lunch",
+          "walk to the market",
+          "play football",
+          "visit the new house"
+        ],
+        "explanation": "The narrator asked Adam to sit with them at lunch."
+      }
+    },
+    {
+      "item_id": "st-a2-05",
+      "question": {
+        "q": "Where was the phone kept before it was returned?",
+        "answer": "in a drawer",
+        "options": [
+          "in a bag",
+          "in a drawer",
+          "on a desk",
+          "in a car"
+        ],
+        "explanation": "The man opened a drawer and gave the phone back."
+      }
+    }
+  ],
+  "validation_rules": [
+    "Append only if the target story exists and currently has exactly three questions.",
+    "The correct answer must match exactly one option.",
+    "Do not overwrite existing questions or change story IDs.",
+    "Update the catalogue question_count only after the patch is applied to the canonical content source."
+  ]
+}
