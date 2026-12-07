@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-learning-path-golden-vectors-not-connected",
+  "generated_on": "2026-12-07",
+  "policy_ref": "content/learning_path_engine_policy.json",
+  "cases": [
+    {
+      "id": "valid-prerequisite-mastered",
+      "state": {
+        "prerequisite": "mastered",
+        "target": "locked"
+      },
+      "expected": {
+        "target": "available"
+      }
+    },
+    {
+      "id": "prerequisite-only-completed",
+      "state": {
+        "prerequisite": "completed",
+        "target": "locked"
+      },
+      "expected": {
+        "target": "locked",
+        "reason": "completion-is-not-mastery"
+      }
+    },
+    {
+      "id": "prerequisite-in-progress",
+      "state": {
+        "prerequisite": "in-progress",
+        "target": "locked"
+      },
+      "expected": {
+        "target": "locked"
+      }
+    },
+    {
+      "id": "missing-prerequisite-reference",
+      "graph": {
+        "target": "x",
+        "requires": "missing"
+      },
+      "expected": {
+        "validation": "invalid",
+        "reason": "missing-prerequisite"
+      }
+    },
+    {
+      "id": "dependency-cycle",
+      "graph": {
+        "a": "b",
+        "b": "c",
+        "c": "a"
+      },
+      "expected": {
+        "validation": "invalid",
+        "reason": "cycle-detected"
+      }
+    },
+    {
+      "id": "duplicate-activity-id",
+      "items": [
+        "v1",
+        "v2",
+        "v1"
+      ],
+      "expected": {
+        "validation": "invalid",
+        "reason": "duplicate-id"
+      }
+    },
+    {
+      "id": "cross-stage-prerequisite",
+      "graph": {
+        "activity": "name",
+        "activity_level": "A1",
+        "requires": "f11",
+        "requires_level": "Foundation"
+      },
+      "expected": {
+        "validation": "valid",
+        "compare_global_path_order": false
+      }
+    },
+    {
+      "id": "unit-local-order-monotonic",
+      "graph": {
+        "same_unit": true,
+        "prerequisite_order": 4,
+        "target_order": 5
+      },
+      "expected": {
+        "validation": "valid"
+      }
+    },
+    {
+      "id": "same-unit-order-reversed",
+      "graph": {
+        "same_unit": true,
+        "prerequisite_order": 6,
+        "target_order": 5
+      },
+      "expected": {
+        "validation": "invalid",
+        "reason": "same-unit-order"
+      }
+    },
+    {
+      "id": "diagnostic-bypass-with-exact-mastery",
+      "placement": {
+        "prerequisite_mastered": true,
+        "target_version_match": true,
+        "validated_evidence": true
+      },
+      "expected": {
+        "teaching_bypass": true,
+        "mastery_record_preserved": true
+      }
+    },
+    {
+      "id": "diagnostic-bypass-without-version-match",
+      "placement": {
+        "prerequisite_mastered": true,
+        "target_version_match": false,
+        "validated_evidence": true
+      },
+      "expected": {
+        "teaching_bypass": false
+      }
+    },
+    {
+      "id": "catchup-day-no-new-content",
+      "pack": {
+        "day": 7,
+        "type": "catch-up-review",
+        "new_item_count": 0
+      },
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "id": "catchup-day-with-new-content",
+      "pack": {
+        "day": 7,
+        "type": "catch-up-review",
+        "new_item_count": 1
+      },
+      "expected": {
+        "valid": false,
+        "reason": "new-content-on-catchup-day"
+      }
+    },
+    {
+      "id": "composite-over-20-not-importable-to-legacy-api",
+      "pack": {
+        "child_count": 62,
+        "legacy_direct_limit": 20,
+        "composite_consumer": false
+      },
+      "expected": {
+        "import_ready": false,
+        "children_preserved": 62
+      }
+    },
+    {
+      "id": "composite-ready-with-aware-consumer",
+      "pack": {
+        "child_count": 62,
+        "all_children_resolve": true,
+        "unique_child_ids": true,
+        "checksum_valid": true,
+        "composite_consumer": true
+      },
+      "expected": {
+        "import_ready": true
+      }
+    },
+    {
+      "id": "composite-child-missing",
+      "pack": {
+        "child_count": 10,
+        "all_children_resolve": false,
+        "composite_consumer": true
+      },
+      "expected": {
+        "import_ready": false,
+        "reason": "missing-child-reference"
+      }
+    },
+    {
+      "id": "composite-checksum-mismatch",
+      "pack": {
+        "child_count": 10,
+        "all_children_resolve": true,
+        "unique_child_ids": true,
+        "checksum_valid": false,
+        "composite_consumer": true
+      },
+      "expected": {
+        "import_ready": false,
+        "reason": "checksum-mismatch"
+      }
+    },
+    {
+      "id": "review-due-prioritized-without-losing-mastery",
+      "state": {
+        "target": "mastered",
+        "review_due": true
+      },
+      "expected": {
+        "state": "review-due",
+        "mastery_history_preserved": true
+      }
+    },
+    {
+      "id": "stage-gate-core-skill-fails",
+      "exit": {
+        "overall": 90,
+        "core_skills": {
+          "reading": 90,
+          "listening": 90,
+          "writing": 90,
+          "speaking": 64
+        },
+        "minimum": 65
+      },
+      "expected": {
+        "advance": false,
+        "reason": "core-skill-floor-failed"
+      }
+    },
+    {
+      "id": "b2-no-new-vocabulary-band",
+      "stage": {
+        "name": "B2",
+        "new_vocabulary_count": 0,
+        "uses_existing_word_bank": true
+      },
+      "expected": {
+        "valid": true,
+        "no_fourth_1000_word_band": true
+      }
+    }
+  ],
+  "invariants": [
+    "Completed is never treated as mastered.",
+    "Only mastery engine can mark a target mastered.",
+    "Only scheduler decides review due dates.",
+    "Cross-stage dependencies are resolved by IDs and graph, not global path_order comparisons.",
+    "No child item is dropped to satisfy the legacy 20-ID direct-assignment limit."
+  ]
+}
