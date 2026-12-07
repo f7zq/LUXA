@@ -25,7 +25,11 @@ const threadState = { muted: false, blocked: false, deleted: false, toast: '' };
 /* The third sample conversation is the daily reading community, so it is what the groups tab shows. */
 const GROUP_ROWS = [2];
 
-type Row = { id: string; name: string; initials: string; preview: string; time: string; unread: number; online: boolean; active: boolean; group: boolean };
+type Row = { id: string; name: string; initials: string; preview: string; time: string; unread: number; online: boolean; active: boolean; group: boolean; handle: string };
+
+/* The sample conversations are the same members the rest of the app shows, so their names and avatars open the
+   member page. A conversation the reader starts locally has no member behind it and stays a plain chat row. */
+const CONVO_HANDLE: Record<number, string> = { 0: 'UR_salma_r', 1: 'UR_yousef_k', 3: 'UR_nourhan_s', 4: 'UR_karim_f', 5: 'UR_mariam_g' };
 
 function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
   const { t } = useI18n();
@@ -62,6 +66,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
       online: false,
       active: false,
       group: false,
+      handle: '',
     })),
     ...m.conversations.map((c, i) => ({
       id: 'c' + i,
@@ -73,6 +78,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
       online: c.online,
       active: c.active,
       group: GROUP_ROWS.includes(i),
+      handle: CONVO_HANDLE[i] ?? '',
     })),
   ];
   const shown = rows
@@ -162,34 +168,43 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         {shown
           .map((c) => (
           <li key={c.id}>
-            <Link
-              to="/messages/thread"
-              state={{ conv: c.id }}
-              className={
-                'flex items-center gap-3 rounded-[10px] px-2 py-2.5 ' + (c.active ? 'bg-surface2' : '')
-              }
-            >
-              <span className="relative grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-sm2 font-bold text-goldBright">
+            <div className={'flex items-center gap-3 rounded-[10px] px-2 py-2.5 ' + (c.active ? 'bg-surface2' : '')}>
+              <Link
+                to={c.handle ? '/u/' + c.handle : '/messages/thread'}
+                state={c.handle ? undefined : { conv: c.id }}
+                aria-label={c.handle ? c.name : undefined}
+                className="relative grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-sm2 font-bold text-goldBright"
+              >
                 {c.initials}
                 {c.online ? (
                   <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
                 ) : null}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              </Link>
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex items-baseline justify-between gap-2">
-                  <b className="truncate text-sm2 font-bold text-ink">{c.name}</b>
+                  {c.handle ? (
+                    <Link to={'/u/' + c.handle} className="min-w-0 truncate text-sm2 font-bold text-ink">
+                      {c.name}
+                    </Link>
+                  ) : (
+                    <b className="min-w-0 truncate text-sm2 font-bold text-ink">{c.name}</b>
+                  )}
                   <span className="flex-none text-[11px] text-ink3">{c.time}</span>
                 </span>
-                <span className="flex items-center justify-between gap-2">
+                <Link
+                  to="/messages/thread"
+                  state={{ conv: c.id }}
+                  className="flex items-center justify-between gap-2"
+                >
                   <span className="truncate text-meta text-ink3">{c.preview || c.name}</span>
                   {c.unread > 0 ? (
                     <span className="grid h-5 min-w-5 flex-none place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-goldInk">
                       {c.unread}
                     </span>
                   ) : null}
-                </span>
-              </span>
-            </Link>
+                </Link>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
