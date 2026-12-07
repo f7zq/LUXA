@@ -32,3 +32,20 @@ export const FREE_LIMITS: Record<LimitKey, 'firstUnit' | number> = {
   library: 1,
   games: 3,
 };
+
+/* The same values, read without a hook, for the store: the guard that stops an action has to see the numbers the
+   admin set, and it runs outside React. */
+export function readLimits(): PlanLimits {
+  try {
+    const raw = window.localStorage.getItem(LIMITS_KEY);
+    return raw ? { ...NO_LIMITS, ...(JSON.parse(raw) as PlanLimits) } : NO_LIMITS;
+  } catch {
+    return NO_LIMITS;
+  }
+}
+
+/* How many times a day-counting activity has already happened, read off the point log the build keeps. */
+export function usedToday(log: { label?: string; at: string }[] | undefined, label: 'game' | 'practice'): number {
+  const today = new Date().toISOString().slice(0, 10);
+  return (log ?? []).filter((e) => e.label === label && e.at.slice(0, 10) === today).length;
+}

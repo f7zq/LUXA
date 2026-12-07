@@ -1,7 +1,8 @@
 import { makeCredential, checkCredential, normalizeContact } from './accountCrypto';
 import { isThemeChoice, type ThemeChoice } from './theme';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { kidsMode } from './lib/kidsPlan';
+import { FREE_LIMITS, readLimits, usedToday } from './lib/limits';
 
 /* Shared client-side state for the whole build. There is no server: everything a screen changes lands here,
    every other screen reads it back, and the whole thing is kept in this browser so a reload does not lose it.
@@ -192,11 +193,15 @@ export type Store = {
   s: State;
   /** true when the browser refused to keep the last change */
   saveError: boolean;
+  /** the activity whose daily limit the plan has reached, if one has */
+  limitNotice: '' | 'reviews' | 'games';
+  dismissLimit: () => void;
   /** offers the refused write again */
   retrySave: () => void;
   /** Marks today as an active day: the streak grows once a day and starts again after a gap. */
   touch: () => void;
-  addPoints: (n: number, label?: PointEntry['label']) => void;
+  /** Records points; false when a daily limit stopped the activity, so the screen can leave it unplayed. */
+  addPoints: (n: number, label?: PointEntry['label']) => boolean;
   /** Sends an object to the panel's moderation queue. */
   report: (kind: Report['kind'], target: string, name: string) => void;
   /** Hides an object for the reader only; the same call brings it back. */
@@ -292,6 +297,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* A refused write is the one failure this build can really have: the session keeps working, but nothing new is
      kept on the device. The flag puts that on screen, with the same write offered again. */
   const [saveError, setSaveError] = useState(false);
+  const [limitNotice, setLimitNotice] = useState<'' | 'reviews' | 'games'>('');
+  /* The actions are built once, so the limit guard reads the state through a ref rather than closing over it. */
+  const sRef = useRef(s);
+  sRef.current = s;
   const write = useCallback((next: State) => {
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
@@ -319,8 +328,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* The actions never read the state they are handed a copy of, so they are built once and keep the same
      identity. That matters: a screen that calls one inside an effect would otherwise loop, because every state
      change would hand it a new function. */
-  const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification'>>(() => {
-    const addPoints = (n: number, label?: PointEntry['label']) =>
+  const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification' | 'limitNotice' | 'dismissLimit'>>(() => {
+    /* The daily limits the owner set in the admin panel, applied where the activity is recorded: a review or a
+       game that would go past the number for this plan is not counted, and the bar says why. The free row and the
+       paid rows come from the same two places the admin editor writes and the subscription page reads. */
+    const blockedByLimit = (p: State, key: 'reviews' | 'games'): boolean => {
+      const row = kidsMode(p) ? 'kids' : p.plan === 'plus' ? (p.planTerm === 'perMonth' ? 'm1' : p.planTerm === 'perTwoMonths' ? 'm2' : 'y1') : null;
+      const limit = row ? readLimits()[row][key === 'games' ? 'games' : 'reviews'] : (FREE_LIMITS[key === 'games' ? 'games' : 'reviews'] as number);
+      if (limit === null || typeof limit !== 'number') return false;
+      return usedToday(p.pointLog, key === 'games' ? 'game' : 'practice') >= limit;
+    };
+
+    const addPoints = (n: number, label?: PointEntry['label']) => {
+      if (label === 'game' || label === 'practice') {
+        const key = label === 'game' ? 'games' : 'reviews';
+        if (blockedByLimit(sRef.current, key)) {
+          setLimitNotice(key);
+          return false;
+        }
+      }
       patch((p) => ({
         ...p,
         points: Math.max(0, p.points + n),
@@ -328,6 +354,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ? [{ id: uid('pt'), label, n, at: new Date().toISOString() }, ...(p.pointLog ?? [])].slice(0, 50)
           : p.pointLog ?? [],
       }));
+      return true;
+    };
 
     return {
       touch,
@@ -541,14 +569,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const requestVerification = useCallback(() => patch((p) => p.verification.status !== 'unverified' ? p : ({ ...p, verification: { status: 'pending', requestedAt: new Date().toISOString() } })), [patch]);
   const retrySave = useCallback(() => write(s), [write, s]);
   const value = useMemo<Store>(() => {
-    const base: Store = { s, saveError, retrySave, ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification };
+    const base: Store = { s, saveError, retrySave, limitNotice, dismissLimit: () => setLimitNotice(''), ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification };
     if (!kidsMode(s)) return base;
     /* On the kids plan the refused writes are replaced by a no-op, so a control that slipped through changes
        nothing at all instead of half-working. */
     const shut: Record<string, unknown> = { ...base };
     for (const name of KIDS_REFUSED) shut[name] = () => undefined;
     return shut as unknown as Store;
-  }, [s, saveError, retrySave, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
+  }, [s, saveError, limitNotice, retrySave, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

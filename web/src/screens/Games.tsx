@@ -44,8 +44,10 @@ export function Games() {
 
   /* Playing a duel is a finished piece of work, so it pays the way a lesson does and keeps the streak. */
   const playDuel = (id: string) => {
+    /* The plan's daily game limit is counted where the play is recorded: past it the duel stays open and the bar
+       under the app bar says why. */
+    if (!addPoints(REWARD.game, 'game')) return;
     setDuels((ds) => ds.map((d) => (d.id === id ? { ...d, state: 'waiting' } : d)));
-    addPoints(REWARD.game, 'game');
     touch();
     say(g.played);
   };

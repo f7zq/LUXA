@@ -7,7 +7,25 @@ import { useStore } from '../store';
 export function SaveErrorBar() {
   const { t } = useI18n();
   const d = t.failure;
-  const { saveError, retrySave } = useStore();
+  const { saveError, retrySave, limitNotice, dismissLimit } = useStore();
+  if (limitNotice) {
+    return (
+      <div
+        role="status"
+        className="fixed inset-x-3 top-[calc(60px+env(safe-area-inset-top,0px))] z-50 mx-auto flex w-fit max-w-[calc(100%-24px)] items-center gap-2 rounded-full border border-gold/40 bg-surface2 px-3 py-1.5 shadow-pop lg:top-[76px]"
+      >
+        <Icon name="flag" size={13} />
+        <span className="min-w-0 truncate text-[11px] font-semibold text-goldBright">{d.limitText}</span>
+        <button
+          type="button"
+          onClick={dismissLimit}
+          className="flex-none rounded-full border border-gold/45 bg-gold/10 px-2.5 py-1 text-[10.5px] font-bold text-goldBright"
+        >
+          {d.limitClose}
+        </button>
+      </div>
+    );
+  }
   if (!saveError) return null;
   return (
     <div

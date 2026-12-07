@@ -3063,6 +3063,8 @@ export const failure = {
   saveText: 'التغيير غير محفوظ على جهازك.',
   saveRetry: 'حاول مرة أخرى',
   copyText: 'لم نتمكن من نسخ الرابط. حاول مرة أخرى.',
+  limitText: 'وصلت حدّ اليوم لهذا النشاط. الحدود تُحفظ على هذا الجهاز.',
+  limitClose: 'إغلاق',
 };
 
 /* The fold on a long post: three lines, then one line to open the rest and the same line to close it. */

@@ -2958,6 +2958,8 @@ export const en: Dict = {
     saveText: 'Your change was not saved on this device.',
     saveRetry: 'Try again',
     copyText: "We couldn't copy the link. Try again.",
+    limitText: "You have reached today's limit for this activity. Limits are kept on this device.",
+    limitClose: 'Close',
   },
   accountCard: {
     open: 'Open account',
