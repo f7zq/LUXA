@@ -100,7 +100,7 @@ export function Orders() {
                 {statusText[o.status]}
               </span>
               <div className="min-w-0 flex-1 text-end">
-                <b className="block text-[12.5px] font-bold text-ink">{(t.subscription as Record<string, string>)[o.plan] ?? o.plan}</b>
+                <b className="block text-[12.5px] font-bold text-ink">{(t.subscription as unknown as Record<string, string>)[o.plan] ?? o.plan}</b>
                 <span dir="ltr" className="mt-0.5 block text-[10px] text-ink3">
                   {fill(d.sentLabel, { date: when(o.sent) })} · {o.id}
                 </span>
