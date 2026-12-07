@@ -407,15 +407,14 @@ export function Shell({
       <div
         className={
           'mx-auto w-full ' +
-          /* The three columns fill the window instead of sitting in a capped box: the two sides keep the width the
-             mockups gave them and the middle takes whatever is left, so a wide screen grows the feed rather than
-             leaving an empty band at either edge. Only the page's own padding stays at the sides. */
+          /* The two sides keep the width the mockups gave them; the middle stops at 760px and the grid centres, so a
+             wide screen adds margin around the column instead of stretching the feed into 1200px lines. */
           (bare
             ? 'block'
             : panes
-              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(232px,272px)_minmax(0,1fr)] lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full ' +
+              ? 'lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(232px,272px)_minmax(0,760px)] lg:justify-center lg:gap-6 lg:overflow-hidden lg:px-6 lg:pt-6 lg:w-full ' +
                 (wide ? 'xl:px-10' : 'xl:px-8')
-              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(232px,272px)_minmax(0,1fr)_minmax(228px,264px)] lg:w-full ' +
+              : 'lg:grid lg:items-start lg:gap-6 lg:px-6 lg:pb-12 lg:pt-6 lg:grid-cols-[minmax(232px,272px)_minmax(0,760px)_minmax(228px,264px)] lg:justify-center lg:w-full ' +
                 (wide ? 'xl:px-10' : 'xl:px-8'))
         }
       >
