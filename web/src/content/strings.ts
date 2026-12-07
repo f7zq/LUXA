@@ -53,8 +53,8 @@ export const nav = {
 } as const;
 
 export const side = {
-  learningKicker: 'YOUR NEXT LEARNING STEP',
-  learningKickerAr: 'خطوتك التعليمية الجاية',
+  learningKicker: 'خطوتك التالية',
+  learningKickerAr: 'خطوتك التعليمية القادمة',
   learningTitle: 'مسارك التعليمي',
   learningText: 'أنت في اليوم 12 من 90. درس اليوم 15 دقيقة على الشاشة والعمل، ولديك 18 كلمة مستحقة للمراجعة.',
   learningCta: '⟦افتح|افتحي⟧ مسارك',
@@ -69,7 +69,7 @@ export const side = {
 
 export const home = {
   title: 'الرئيسية',
-  eyebrow: 'SOCIAL FIRST · LEARNING EVERYWHERE',
+  eyebrow: 'التواصل أولًا · التعلّم في كل مكان',
   eyebrowAr: 'مجتمع أولًا · تعلّم في كل مكان',
   stories: [
     { label: 'سلوى · قراءة', name: 'سلوى', topic: 'قراءة', time: 'قبل ساعتين', flag: '' },
@@ -625,7 +625,7 @@ export const landing = {
     haveAccount: 'لديك حساب؟',
     signIn: '⟦سجّل الدخول|سجّلي الدخول|تسجيل الدخول⟧',
     proof: '⟦تعلّم، شارك، ونافس مجتمعك|تعلّمي، شاركي، ونافسي مجتمعك|تعلّم ومشاركة ومنافسة في مجتمعك⟧',
-    orbit: 'LEARN · PLAY · CONNECT',
+    orbit: 'تعلّم · العب · تواصل',
     orbitAr: 'تعلّم · العب · تواصل',
     cards: [
       { title: 'مجتمع', sub: 'أصدقاء وأفكار' },
@@ -650,7 +650,7 @@ export const landing = {
 /* 03 · 13 · 16 · 28 · 29 — the messages screens. The people and the messages are short samples: there is no
    server and nothing real is sent, the thread just shows how a conversation looks. */
 export const messages = {
-  eyebrow: 'MESSAGES',
+  eyebrow: 'الرسائل',
   eyebrowAr: 'الرسايل',
   title: 'الرسائل',
   newMessage: 'محادثة جديدة',
@@ -821,7 +821,7 @@ export const communities = {
 /* 85 · 86 — لوحة التحكم، و87 · 88 — البلاغات. الأرقام والأحداث من الموكاب المعتمد نفسه، مفيش بيانات حقيقية. */
 export const admin = {
   title: 'لوحة التحكم',
-  eyebrow: 'CONTROL PANEL',
+  eyebrow: 'لوحة التحكم',
   eyebrowAr: 'لوحة التحكم',
   sub: 'كل ما يجري هنا: المراجعة، والبلاغات، والدعم، والبوت، والنقاط، وإعدادات الموقع.',
   stats: [
@@ -869,7 +869,7 @@ export const admin = {
 
 export const adminReports = {
   title: 'البلاغات',
-  eyebrow: 'ADMIN · MODERATION',
+  eyebrow: 'الإدارة · المراجعة',
   eyebrowAr: 'الإدارة · المراجعة',
   filters: { open: 'جديد', review: 'قيد المراجعة', closed: 'مغلق' },
   actions: { hide: 'أخف المنشور', ignore: 'تجاهل البلاغ', log: 'السجل' },
@@ -1503,7 +1503,7 @@ export const adminHub = {
 /* 05 · 18 — الألعاب والتحديات، و06 · 19 — تعلّم. نفس أرقام الموكاب، والحالة محلية. */
 export const games = {
   title: 'الألعاب والتحديات',
-  eyebrow: 'PLAY & COMPETE',
+  eyebrow: 'العب ونافس',
   eyebrowAr: 'العب ونافس',
   level: {
     title: 'المستوى 7 · لاعب نشط',
@@ -1511,7 +1511,7 @@ export const games = {
     chip: '5 أيام',
   },
   daily: {
-    kicker: 'DAILY CHALLENGE',
+    kicker: 'تحدي اليوم',
     kickerAr: 'تحدي اليوم',
     title: 'تحدي اليوم: سباق الكلمات',
     meta: '10 أسئلة · 3 دقائق · +50 نقطة',
@@ -1536,7 +1536,7 @@ export const games = {
   cards: [
     {
       id: 'spelling',
-      tag: 'SPELLING',
+      tag: 'التهجئة',
       tagAr: 'التهجئة',
       title: 'تحدي التهجئة',
       sub: '⟦اسمع|اسمعي⟧ الكلمة واكتبها صحيحة',
@@ -1546,7 +1546,7 @@ export const games = {
     },
     {
       id: 'race',
-      tag: 'WORD RACE',
+      tag: 'سباق الكلمات',
       tagAr: 'سباق الكلمات',
       title: 'سباق الكلمات',
       sub: '⟦اختر|اختاري⟧ المترادف قبل انتهاء الوقت',
@@ -1556,7 +1556,7 @@ export const games = {
     },
     {
       id: 'sentence',
-      tag: 'SENTENCE',
+      tag: 'الجملة',
       tagAr: 'الجملة',
       title: 'رتب الجملة',
       sub: '⟦رتّب|رتّبي⟧ الكلمات لجملة صحيحة',
@@ -1566,7 +1566,7 @@ export const games = {
     },
     {
       id: 'guess',
-      tag: 'WORD GUESS',
+      tag: 'تخمين الكلمة',
       tagAr: 'تخمين الكلمة',
       title: 'خمن الكلمة',
       sub: 'خمّن من تعريفها في 6 محاولات',
@@ -1576,7 +1576,7 @@ export const games = {
     },
     {
       id: 'duel',
-      tag: 'VOCAB DUEL',
+      tag: 'مبارزة المفردات',
       tagAr: 'مبارزة المفردات',
       title: 'المبارزة',
       sub: 'بارز لاعبًا على كلمات درسك',
@@ -1586,7 +1586,7 @@ export const games = {
     },
     {
       id: 'listening',
-      tag: 'LISTENING',
+      tag: 'الاستماع',
       tagAr: 'الاستماع',
       title: 'تحدي الاستماع',
       sub: '⟦اسمع|اسمعي⟧ المقطع وحدد الكلمة',
@@ -1662,7 +1662,7 @@ export const games = {
 /* شاشة تعلّم: المسار، درس اليوم، كلمة اليوم، المهارات، المراجعة، والدروس القادمة. */
 export const learn = {
   title: 'تعلّم',
-  eyebrow: 'YOUR 90-DAY PATH',
+  eyebrow: 'مسارك في 90 يومًا',
   eyebrowAr: 'مسارك في ٩٠ يوم',
   streak: {
     label: '5 أيام متتالية',
@@ -1704,7 +1704,7 @@ export const learn = {
     },
   ],
   lesson: {
-    day: 'DAY 12 / 90',
+    day: 'اليوم 12 / 90',
     dayAr: 'اليوم ١٢ من ٩٠',
     title: 'درس اليوم: التسوق والشراء',
     meta: '15 دقيقة · مفردات + استماع',
@@ -1774,7 +1774,7 @@ export const learn = {
     },
   ],
   word: {
-    kicker: 'WORD OF THE DAY',
+    kicker: 'كلمة اليوم',
     kickerAr: 'كلمة اليوم',
     word: 'bargain',
     phonetic: '/ˈbɑː.ɡɪn/',
@@ -2688,7 +2688,7 @@ export const searchPage = {
 
 export const communityHub = {
   title: 'مركز المجتمع',
-  kicker: 'COMMUNITY HUB',
+  kicker: 'مركز المجتمع',
   kickerAr: 'مركز المجتمع',
   sub: 'سؤال كل يوم، ونقاش أسبوعي، ونوادٍ تناسبك، وصندوق اقتراحات يستمع إليك.',
   tab_daily: 'السؤال اليومي',

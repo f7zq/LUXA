@@ -385,6 +385,7 @@ export function Shell({
   bare = false,
   wide = false,
   panes = false,
+  head,
 }: {
   children: React.ReactNode;
   path: string;
@@ -394,6 +395,9 @@ export function Shell({
      column takes the width the side column would have used, and whatever the screen puts inside scrolls in its
      own box. The messages screen is the one that needs it. */
   panes?: boolean;
+  /* `head` puts the screen's own title row on the same line as the back pill, so the head of the page is one row
+     instead of two stacked ones and the content below does not move down. */
+  head?: React.ReactNode;
 }) {
   const loc = useLocation();
   const nav = useNavigate();
@@ -423,7 +427,23 @@ export function Shell({
       >
         {bare ? null : <SideNav path={p} flush={panes} />}
         <main className={'px-page pb-[84px] lg:px-0 lg:pb-0' + (panes ? ' lg:h-full lg:min-h-0 lg:overflow-hidden' : '')}>
-          {showBack ? (
+          {head ? (
+            <div className="flex items-center gap-3 pt-1 pb-2">
+              {showBack ? (
+                <button
+                  type="button"
+                  onClick={goBack}
+                  className="inline-flex h-8 flex-none items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 text-[11.5px] font-semibold text-goldBright"
+                >
+                  <span className="back-chevron">
+                    <Icon name="chevron" size={12} />
+                  </span>
+                  {t.app.back}
+                </button>
+              ) : null}
+              {head}
+            </div>
+          ) : showBack ? (
             <div className="pt-1 pb-2">
               <button
                 type="button"
