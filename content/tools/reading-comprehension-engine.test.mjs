@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {fileURLToPath} from "node:url";
+import {dirname,resolve} from "node:path";
+import {validateReadingStory,prepareReadingTask,gradeReadingAttempt,loadReadingStoryBank,READING_LEVELS} from "./reading-comprehension-engine.mjs";
+const here=dirname(fileURLToPath(import.meta.url));
+const story={id:"st-a1-test",level:"A1",title:"A Short Visit",sentences:[{en:"Mia visits her aunt."},{en:"They drink tea together."}],questions:[{q:"Who does Mia visit?",answer:"her aunt",options:["her aunt","her teacher","her friend"],explanation:"The first sentence says Mia visits her aunt."},{q:"What do they drink?",answer:"tea",options:["water","tea","juice"],explanation:"The second sentence says they drink tea."}],pass_score:80,content_review:{status:"editorial-review-required"}};
+test("supports Foundation through B2 reading bands",()=>assert.deepEqual(READING_LEVELS,["Foundation","A1","A2","B1","B2"]));
+test("validates a complete draft story",()=>assert.deepEqual(validateReadingStory(story),[]));
+test("rejects invalid level and missing editorial gate",()=>{assert.ok(validateReadingStory({...story,level:"C1"}).includes("unsupported reading level"));assert.ok(validateReadingStory({...story,content_review:{status:"approved"}}).includes("story must remain pending editorial review"));});
+test("rejects duplicate options and mismatched answers",()=>{assert.ok(validateReadingStory({...story,questions:[{...story.questions[0],options:["tea","Tea","water"]},story.questions[1]]}).some(x=>x.includes("unique")));assert.ok(validateReadingStory({...story,questions:[{...story.questions[0],answer:"coffee"},story.questions[1]]}).some(x=>x.includes("answer must match")));});
+test("prepares preview without translation or answer key",()=>{const r=prepareReadingTask(story);assert.equal(r.ok,true);assert.equal(r.task.learner_delivery_allowed,false);assert.equal(r.task.answer_key_included,false);assert.equal(r.task.questions[0].correct_answer,undefined);});
+test("grades answers with punctuation and case normalization",()=>{const r=gradeReadingAttempt(story,{"st-a1-test-q1":"Her Aunt!","st-a1-test-q2":"TEA"});assert.equal(r.ok,true);assert.equal(r.result.score,100);assert.equal(r.result.passed,true);});
+test("counts unanswered questions as incorrect",()=>{const r=gradeReadingAttempt(story,{"st-a1-test-q1":"her aunt"});assert.equal(r.result.score,50);assert.equal(r.result.passed,false);});
+test("rejects unknown question ids",()=>assert.equal(gradeReadingAttempt(story,{"other-q1":"her aunt"}).ok,false));
+test("returns explanations only after grading and never grants mastery",()=>{const r=gradeReadingAttempt(story,{"st-a1-test-q1":"her aunt","st-a1-test-q2":"tea"});assert.ok(r.result.question_results[0].explanation);assert.equal(r.result.automatic_mastery,false);assert.equal(r.result.progression_authorized,false);assert.equal(r.result.persisted,false);});
+test("validates the full existing 23-story bank and 92 questions",async()=>{const r=await loadReadingStoryBank(resolve(here,"../stories_additional_23.json"));assert.deepEqual(r.findings,[]);assert.equal(r.summary.story_count,23);assert.equal(r.summary.question_count,92);assert.equal(r.summary.all_pending_editorial_review,true);});
