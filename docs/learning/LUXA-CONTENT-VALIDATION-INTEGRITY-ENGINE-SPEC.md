@@ -32,7 +32,7 @@ Provide deterministic, repeatable validation for canonical learning content, lea
 - **Info:** limitation or context, not a defect.
 
 ## Determinism and finding identity
-Use a stable finding key from rule ID, source path, entity ID, field path, and normalized evidence hash. Sort by severity then rule and entity ID. Identical source blobs and rule versions must produce identical findings independent of run order. Include source commit, blob SHA, validator version, and run timestamp in each report.
+Use a stable finding key from rule ID, source path, entity ID, field path, and normalized evidence hash. Sort by severity then rule and entity ID. Identical source blobs and rule versions must produce identical findings independent of run order. Include source commit, blob SHA, validator version, and run timestamp in each report. For answer-option integrity, normalize Unicode to NFC and collapse surrounding/repeated whitespace while preserving case; capitalization is semantically significant in some Foundation exercises. Exact duplicate options are checked after this normalization, not after case-folding.
 
 ## Quarantine and review
 States: detected → triaged → quarantined / in_review → corrected_in_source → revalidated → closed. Quarantine is a validation-layer label only; it preserves the source payload and does not mutate the canonical file. A corrected record must arrive as a new reviewed source version. No auto-fix, auto-delete, or auto-publish.
