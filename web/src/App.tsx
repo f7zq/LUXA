@@ -8,6 +8,7 @@ import { SaveErrorBar } from './ui/SaveErrorBar';
 import { Birthday } from './ui/Birthday';
 import { useI18n } from './i18n';
 import { useStore } from './store';
+import { kidsMode, blockedForKids } from './lib/kidsPlan';
 
 /* Every screen is its own file, fetched when its address is opened, so the first page a visitor loads carries
    the frame and the front door only. While a screen is on its way the shell stays up and its middle column
@@ -107,7 +108,7 @@ const Rooms = screen(() => import('./screens/Rooms'), 'Rooms');
 const Room = screen(() => import('./screens/Room'), 'Room');
 const Sitemap = screen(() => import('./screens/Sitemap'), 'Sitemap');
 const Pricing = screen(() => import('./screens/Pricing'), 'Pricing');
-const KidsLock = screen(() => import('./screens/KidsLock'), 'KidsLock');
+const KidsSafe = screen(() => import('./screens/KidsSafe'), 'KidsSafe');
 const Privacy = screen(() => import('./screens/Legal'), 'Privacy');
 const Support = screen(() => import('./screens/Legal'), 'Support');
 const Terms = screen(() => import('./screens/Legal'), 'Terms');
@@ -156,7 +157,7 @@ const BUILT: Record<string, ComponentType> = {
   '/subscription': Subscription,
   '/subscription/done': SubscriptionDone,
   '/sitemap': Sitemap,
-  '/kids-lock': KidsLock,
+  '/kids-lock': KidsSafe,
   '/rooms': Rooms,
   '/orders': Orders,
   '/welcome': Welcome,
@@ -231,6 +232,10 @@ function Loading() {
 
 export function App() {
   const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)]));
+  /* On the kids plan the sections that need a grown-up never render: the address lands on the lock screen
+     instead of the screen behind it, so hiding an entry point is not what holds the mode up. */
+  const { s } = useStore();
+  const kids = kidsMode(s);
   return (
     <RequireAuth>
       <SaveErrorBar />
@@ -241,12 +246,13 @@ export function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/support" element={<Support />} />
           <Route path="/pricing" element={<Pricing />} />
-          <Route path="/rooms/:id" element={<Room />} />
+          <Route path="/rooms/:id" element={kids ? <KidsSafe /> : <Room />} />
           <Route path="/u/:handle" element={<MemberProfile />} />
-          <Route path="/admin/users/:id" element={<AdminUser />} />
+          <Route path="/admin/users/:id" element={kids ? <KidsSafe /> : <AdminUser />} />
           {routes.map((r) => {
             const Screen = BUILT[r];
-            return <Route key={r} path={r} element={Screen ? <Screen /> : <Pending route={r} />} />;
+            if (!Screen) return <Route key={r} path={r} element={<Pending route={r} />} />;
+            return <Route key={r} path={r} element={kids && blockedForKids(r) ? <KidsSafe /> : <Screen />} />;
           })}
           <Route path="*" element={<NotFound />} />
         </Routes>

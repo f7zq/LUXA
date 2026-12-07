@@ -48,7 +48,8 @@ export function Subscription() {
   const [proof, setProof] = useState('');
   const [ref, setRef] = useState('');
   const [toast, setToast] = useState('');
-  const { choosePlan } = useStore();
+  const { s: state, choosePlan, setPlan: applyPlan, setParentCode } = useStore();
+  const [parentDraft, setParentDraft] = useState('');
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -246,6 +247,47 @@ export function Subscription() {
         >
           {egypt ? d.submit : d.continue}
         </button>
+        {/* The kids mode is previewed here, not sold: the switch moves the local plan so the safe mode can be
+            looked at, and the card says in one line that real enforcement needs a server. */}
+        <section className="card flex flex-col gap-2 p-4">
+          <b className="text-[12.5px] font-bold text-ink">{t.kidsSafe.preview}</b>
+          <p className="m-0 text-[10.5px] leading-[1.85] text-ink2">{t.kidsSafe.honest}</p>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-[10.5px] font-semibold text-ink2">{t.kidsSafe.codeLabel}</span>
+            <div className="flex gap-2">
+              <input
+                value={parentDraft}
+                onChange={(e) => setParentDraft(e.target.value)}
+                placeholder={t.kidsSafe.codePlaceholder}
+                aria-label={t.kidsSafe.codeLabel}
+                className="h-10 min-w-0 flex-1 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] text-ink placeholder:text-ink3 focus:border-gold"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const code = parentDraft.trim();
+                  setParentCode(code ? code : null);
+                  setParentDraft('');
+                  say(t.kidsSafe.codeSaved);
+                }}
+                className="h-10 flex-none rounded-[9px] border border-gold/40 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+              >
+                {t.kidsSafe.codeSubmit}
+              </button>
+            </div>
+          </label>
+          <button
+            type="button"
+            onClick={() => {
+              const on = state.plan !== 'teen';
+              applyPlan(on ? 'teen' : 'free');
+              say(on ? t.kidsSafe.previewOn : t.kidsSafe.home);
+            }}
+            className="h-10 rounded-[9px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+          >
+            {state.plan === 'teen' ? t.kidsSafe.previewOn : t.kidsSafe.preview}
+          </button>
+        </section>
         <span className="pb-1 text-center text-[9.5px] leading-[1.7] text-ink3">{d.footnote}</span>
       </div>
       {toast ? <Toast text={toast} /> : null}

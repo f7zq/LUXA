@@ -3010,4 +3010,19 @@ export const en: Dict = {
     "all": "All results on the search page",
     "none": "No results"
   },
+  kidsSafe: {
+    title: 'Kids mode',
+    reason: 'This section needs a full account and is not open in kids mode.',
+    allowed: 'Open in kids mode: lessons, practice, mistakes, the library, the dictionary, games, points and achievements. The community is read-only.',
+    honest: 'This is a preview of kids mode that lives in this browser only. Real enforcement, real entitlement and a real parent code need a server.',
+    codeLabel: 'Parent code',
+    codePlaceholder: 'Enter the parent code',
+    codeSubmit: 'Open the section',
+    codeWrong: 'That code is not right.',
+    codeNone: 'No parent code is set yet. It is set from the subscription screen.',
+    codeSaved: 'The parent code is set on this browser.',
+    home: 'Back to the home screen',
+    preview: 'Preview kids mode',
+    previewOn: 'Kids mode is on in this browser. Tap to go back to the full account.',
+  },
 };

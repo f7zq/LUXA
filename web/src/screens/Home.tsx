@@ -12,6 +12,7 @@ import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
+import { kidsMode } from '../lib/kidsPlan';
 import { ClampText } from '../ui/ClampText';
 import { Toast } from '../ui/Toast';
 import { isBirthdayToday } from '../lib/birthday';
@@ -980,6 +981,8 @@ const FEED: Record<string, { following: boolean; nearby: boolean }> = {
 export function Home() {
   const { t } = useI18n();
   const { s, publish } = useStore();
+  /* on the kids plan the feed is read-only: the composer is replaced by the line that says so */
+  const kids = kidsMode(s);
   const reduce = useReducedMotion();
   const [story, setStory] = useState<{ index: number; mine: boolean } | null>(null);
   const [filter, setFilter] = useState<'all' | 'following' | 'nearby'>('all');
@@ -996,7 +999,11 @@ export function Home() {
       <div className="flex flex-col gap-3.5">
         <Stories onOpen={(index, mine) => setStory({ index, mine })} />
         <WordCard />
-        <Composer onPublish={publish} />
+        {kids ? (
+          <p className="card m-0 p-3 text-[10.5px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+        ) : (
+          <Composer onPublish={publish} />
+        )}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-meta text-ink3">{t.home.filters.note}</span>
           <Tabs.Root value={filter} onValueChange={(v) => setFilter(v as 'all' | 'following' | 'nearby')} className="max-[400px]:w-full">

@@ -12,7 +12,7 @@ const KEY = 'luxa.store.v1';
 export type VerificationStatus = 'unverified' | 'pending' | 'verified';
 export type Account = { contact: string; kind: 'email' | 'phone'; salt: string; hash: string; code: string; expiresAt: number; contactConfirmed: boolean; profileComplete: boolean; guardianConsentAt: string | null; createdAt: string | null };
 
-export type Plan = 'free' | 'plus';
+export type Plan = 'free' | 'plus' | 'teen';
 
 /** A word the reader met, kept with its meaning so every screen can show it again without asking a server. */
 export type Word = { word: string; phonetic: string; ar: string; en: string };
@@ -66,6 +66,8 @@ export type State = {
   plan: Plan;
   planTerm: string | null;
   planSince: string | null;
+  /* The code a parent sets to step out of the kids mode. Local to this browser, like the rest of the state. */
+  parentCode: string | null;
   giftAt: string | null;
   giftMonths: number;
   orders: Order[];
@@ -120,6 +122,7 @@ const EMPTY: State = {
   plan: 'free',
   planTerm: null,
   planSince: null,
+  parentCode: null,
   giftAt: null,
   giftMonths: 0,
   orders: [],
@@ -225,6 +228,8 @@ export type Store = {
   choosePlan: (term: string, total: string, amount: number) => Order;
   setOrderStatus: (id: string, status: Order['status']) => void;
   cancelPlus: () => void;
+  setPlan: (plan: Plan) => void;
+  setParentCode: (code: string | null) => void;
   birthdayGift: (activate: boolean) => void;
   toggleJoin: (community: string) => void;
   toggleClub: (club: string) => void;
@@ -409,6 +414,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ...(status === 'paid' ? { plan: 'plus' as Plan, planTerm: p.orders.find((o) => o.id === id)?.term ?? null, planSince: new Date().toISOString() } : {}),
         })),
       cancelPlus: () => patch((p) => ({ ...p, plan: 'free', planTerm: null, planSince: null })),
+      /* A preview switch, not a purchase: it moves the local plan so the kids mode can be looked at, and the
+         screen that offers it says so in one line. */
+      setPlan: (plan) =>
+        patch((p) => ({
+          ...p,
+          plan,
+          planTerm: plan === 'free' ? null : (p.planTerm ?? 'perMonth'),
+          planSince: plan === 'free' ? null : (p.planSince ?? new Date().toISOString()),
+        })),
+      setParentCode: (code) => patch((p) => ({ ...p, parentCode: code })),
       /* The birthday gift is one month of the subscription, recorded with the day it was given, so a reload or a
          second visit cannot take it twice. A locked (under-18) account keeps the month on the account without the
          gift switching its plan on. */
