@@ -175,23 +175,35 @@ export function Admin() {
                   <span className="text-[10px] text-ink3">{s.note}</span>
                 </div>
               ))}
+              {/* today's visitors get their own tile: the number is a figure, not a label on the chart */}
+              <div className="card col-span-2 flex items-baseline justify-between gap-2 p-3">
+                <b className="font-en text-[22px] font-bold leading-none text-goldBright tabular-nums">{a.chart.todayValue}</b>
+                <span className="text-[11px] text-ink2">{a.chart.today}</span>
+                <span className="ms-auto text-[10px] text-ink3">{a.chart.title}</span>
+              </div>
             </div>
 
             <section className="card p-3.5">
               <div className="flex items-baseline justify-between">
                 <h2 className="m-0 text-sm2 font-bold text-ink">{a.chart.title}</h2>
-                <span className="text-[10.5px] text-ink3">
-                  {a.chart.today} <b className="text-ink2">{a.chart.todayValue}</b>
-                </span>
               </div>
-              <div className="mt-3 flex h-[92px] items-end justify-between gap-1.5">
+              {/* every day carries its own number over its bar and its name under it, so a short bar still reads
+                  as a real figure instead of an empty column */}
+              <div className="mt-3 flex h-[118px] items-end justify-between gap-1.5 border-b border-line">
                 {a.chart.bars.map((v, i) => (
                   <span key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+                    <span className="font-en text-[9px] tabular-nums text-ink3">{v}</span>
                     <span
-                      className={'w-full rounded-t-[3px] ' + (i < a.chart.gold ? 'bg-goldgrad' : 'bg-surface3')}
+                      className={'w-full min-h-[6px] rounded-t-[3px] ' + (i < a.chart.gold ? 'bg-goldgrad' : 'bg-gold/30')}
                       style={{ height: `${v}%` }}
                     />
-                    <span className="text-[9px] text-ink3">{a.chart.days[i]}</span>
+                  </span>
+                ))}
+              </div>
+              <div className="mt-1.5 flex justify-between gap-1.5">
+                {a.chart.days.map((d) => (
+                  <span key={d} className="flex-1 text-center text-[9px] text-ink3">
+                    {d}
                   </span>
                 ))}
               </div>

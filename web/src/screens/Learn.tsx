@@ -78,8 +78,12 @@ function WordCard({ say }: { say: (s: string) => void }) {
         </button>
       </div>
       <div className="flex flex-col items-start">
-        <b className="text-[22px] font-bold leading-tight text-ink">{w.word}</b>
-        <span className="text-[10.5px] text-ink3">{w.phonetic}</span>
+        <b className="text-[22px] font-bold leading-tight text-ink" dir="ltr">
+          {w.word}
+        </b>
+        <span className="text-[10.5px] text-ink3" dir="ltr">
+          {w.phonetic}
+        </span>
       </div>
       <p className="m-0 mt-1 text-start text-[11.5px] leading-[1.9] text-ink2">{w.meaning}</p>
       <p className="m-0 text-start text-[11px] leading-[1.9] text-ink3">{w.quote}</p>
