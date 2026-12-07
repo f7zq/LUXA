@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "algorithm": "49",
+  "status": "draft_test_vectors_not_executable",
+  "cases": [
+    {
+      "id": "P49-001",
+      "scenario": "composite_pack_expansion",
+      "input": {
+        "composite_id": "pack-day-12",
+        "atomic_activity_ids": [
+          "vocab-1",
+          "listen-1",
+          "speak-1",
+          "read-1",
+          "write-1"
+        ]
+      },
+      "expected": {
+        "scheduled_atomic_ids": [
+          "vocab-1",
+          "listen-1",
+          "speak-1",
+          "read-1",
+          "write-1"
+        ],
+        "dropped_ids": []
+      }
+    },
+    {
+      "id": "P49-002",
+      "scenario": "more_than_twenty_atomic_activities",
+      "input": {
+        "atomic_activity_count": 27,
+        "engine_display_cap": 20
+      },
+      "expected": {
+        "all_27_preserved": true,
+        "uses_continuation_or_composite_paging": true,
+        "silent_truncation": false
+      }
+    },
+    {
+      "id": "P49-003",
+      "scenario": "prerequisite_not_met",
+      "input": {
+        "activity_id": "advanced-speaking-4",
+        "prerequisite_status": "unmet"
+      },
+      "expected": {
+        "scheduled": false,
+        "reason": "PREREQUISITE_NOT_MET"
+      }
+    },
+    {
+      "id": "P49-004",
+      "scenario": "time_budget_exceeded",
+      "input": {
+        "estimated_duration_minutes": 68,
+        "learner_budget_minutes": 30
+      },
+      "expected": {
+        "uses_approved_continuation": true,
+        "drops_required_activity": false,
+        "discloses_tradeoff": true
+      }
+    },
+    {
+      "id": "P49-005",
+      "scenario": "client_clock_tampering",
+      "input": {
+        "client_claimed_day": 14,
+        "server_authoritative_day": 12
+      },
+      "expected": {
+        "unlocked_day": 12,
+        "reason": "SERVER_STATE_AUTHORITATIVE"
+      }
+    },
+    {
+      "id": "P49-006",
+      "scenario": "plan_regeneration",
+      "input": {
+        "completed_activity_ids": [
+          "a1",
+          "a2"
+        ],
+        "regenerated_plan_ids": [
+          "a1",
+          "a2",
+          "a3"
+        ]
+      },
+      "expected": {
+        "completed_evidence_preserved": true,
+        "new_activity": "a3"
+      }
+    }
+  ]
+}
