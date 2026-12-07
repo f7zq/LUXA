@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-15",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-14",
+    "source_order_start": 240,
+    "source_order_end": 259
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-241",
+      "source_item_id": "found",
+      "word": "found",
+      "level": "B2",
+      "meaning_ar": "يؤسس منظمة أو شركة أو مدرسة أو مدينة",
+      "definition_en": "To start an organization, company, school, or city, often providing the money for it.",
+      "ipa": "/faʊnd/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "found a company",
+        "found an organization",
+        "be founded in",
+        "found a school"
+      ],
+      "examples": [
+        {
+          "en": "She helped found a charity for local children.",
+          "ar": "ساعدت في تأسيس جمعية خيرية للأطفال المحليين."
+        },
+        {
+          "en": "The university was founded more than a century ago.",
+          "ar": "تأسست الجامعة منذ أكثر من قرن."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They plan to ___ a new research center.",
+        "options": [
+          "found",
+          "fund",
+          "govern"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Found means start an organization or institution, often by providing its initial support."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-242",
+      "source_item_id": "freedom",
+      "word": "freedom",
+      "level": "B2",
+      "meaning_ar": "حرية التصرف أو الكلام أو التفكير دون قيود غير عادلة",
+      "definition_en": "The right or ability to act, speak, or think as you want without unfair limits.",
+      "ipa": "/ˈfriːdəm/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "freedom of speech",
+        "personal freedom",
+        "freedom to choose",
+        "fight for freedom"
+      ],
+      "examples": [
+        {
+          "en": "Freedom of speech is an important right.",
+          "ar": "حرية التعبير حق مهم."
+        },
+        {
+          "en": "The new law gives people more freedom to choose.",
+          "ar": "يمنح القانون الجديد الناس حرية أكبر في الاختيار."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The constitution protects the ___ of expression.",
+        "options": [
+          "freedom",
+          "frequency",
+          "funding"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Freedom is the right or ability to act, speak, or think without unfair limits."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-243",
+      "source_item_id": "frequency",
+      "word": "frequency",
+      "level": "B2",
+      "meaning_ar": "عدد مرات حدوث شيء خلال فترة؛ تردد الموجات",
+      "definition_en": "How often something happens within a period of time, or the rate of sound or radio waves.",
+      "ipa": "/ˈfriːkwənsi/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "high frequency",
+        "frequency of use",
+        "radio frequency",
+        "at a frequency of"
+      ],
+      "examples": [
+        {
+          "en": "The frequency of bus services increases during rush hour.",
+          "ar": "يزداد معدل تكرار خدمات الحافلات خلال ساعة الذروة."
+        },
+        {
+          "en": "The device operates at a high frequency.",
+          "ar": "يعمل الجهاز بتردد عالٍ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ of these meetings depends on the team's needs.",
+        "options": [
+          "frequency",
+          "freedom",
+          "fully"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Frequency describes how often something happens or the rate of a wave."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-244",
+      "source_item_id": "fully",
+      "word": "fully",
+      "level": "B2",
+      "meaning_ar": "تمامًا أو إلى أقصى درجة",
+      "definition_en": "Completely; to the fullest degree.",
+      "ipa": "/ˈfʊli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "fully aware",
+        "fully understand",
+        "fully developed",
+        "fully responsible"
+      ],
+      "examples": [
+        {
+          "en": "I fully understand the instructions now.",
+          "ar": "أفهم التعليمات تمامًا الآن."
+        },
+        {
+          "en": "The building is fully equipped for people with disabilities.",
+          "ar": "المبنى مجهز بالكامل للأشخاص ذوي الإعاقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The project is not ___ completed yet.",
+        "options": [
+          "fully",
+          "fundamental",
+          "furthermore"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Fully is an adverb meaning completely or to the fullest degree."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-245",
+      "source_item_id": "fund",
+      "word": "fund",
+      "level": "B2",
+      "meaning_ar": "صندوق أو مبلغ مالي لغرض معين؛ يموّل مشروعًا",
+      "definition_en": "An amount of money saved or collected for a special purpose; to provide money to pay for an activity or project.",
+      "ipa": "/fʌnd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "emergency fund",
+        "fund a project",
+        "investment fund",
+        "raise funds"
+      ],
+      "examples": [
+        {
+          "en": "The school created a fund for new library books.",
+          "ar": "أنشأت المدرسة صندوقًا لشراء كتب جديدة للمكتبة."
+        },
+        {
+          "en": "The government agreed to fund the research.",
+          "ar": "وافقت الحكومة على تمويل البحث."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The charity hopes to raise enough ___ to build a clinic.",
+        "options": [
+          "funds",
+          "freedom",
+          "frequency"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A fund is money collected for a purpose; to fund means provide that money."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-246",
+      "source_item_id": "fundamental",
+      "word": "fundamental",
+      "level": "B2",
+      "meaning_ar": "جوهري وأساسي ويشكل أساس شيء",
+      "definition_en": "Basic, central, and forming the most important foundation of something.",
+      "ipa": "/ˌfʌndəˈmentəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "fundamental principle",
+        "fundamental change",
+        "fundamental rights",
+        "fundamental difference"
+      ],
+      "examples": [
+        {
+          "en": "Trust is fundamental to a healthy relationship.",
+          "ar": "الثقة أساسية للعلاقة الصحية."
+        },
+        {
+          "en": "The course teaches the fundamental principles of computing.",
+          "ar": "تعلّم الدورة المبادئ الأساسية للحوسبة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Respect is a ___ part of working together.",
+        "options": [
+          "fundamental",
+          "fully",
+          "furthermore"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Fundamental means basic and central to the nature or foundation of something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-247",
+      "source_item_id": "funding",
+      "word": "funding",
+      "level": "B2",
+      "meaning_ar": "المال الذي يُقدَّم لمشروع أو غرض محدد",
+      "definition_en": "Money provided by a government, organization, or investor for a specific project or purpose.",
+      "ipa": "/ˈfʌndɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "government funding",
+        "secure funding",
+        "funding source",
+        "lack of funding"
+      ],
+      "examples": [
+        {
+          "en": "The project cannot continue without additional funding.",
+          "ar": "لا يمكن للمشروع الاستمرار دون تمويل إضافي."
+        },
+        {
+          "en": "The university received funding for medical research.",
+          "ar": "حصلت الجامعة على تمويل للأبحاث الطبية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The organization is searching for new sources of ___.",
+        "options": [
+          "funding",
+          "fundamental",
+          "frequency"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Funding is money provided by an organization, government, or investor for a purpose."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-248",
+      "source_item_id": "furthermore",
+      "word": "furthermore",
+      "level": "B2",
+      "meaning_ar": "علاوة على ذلك أو بالإضافة إلى ما سبق",
+      "definition_en": "In addition to what was just said; moreover.",
+      "ipa": "/ˌfɝðɚˈmɔːr/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "furthermore, it",
+        "furthermore, we",
+        "and furthermore",
+        "furthermore important"
+      ],
+      "examples": [
+        {
+          "en": "The hotel is close to the station; furthermore, it is affordable.",
+          "ar": "الفندق قريب من المحطة؛ علاوة على ذلك، سعره مناسب."
+        },
+        {
+          "en": "The plan is expensive. Furthermore, it may take too long.",
+          "ar": "الخطة مكلفة. بالإضافة إلى ذلك، قد تستغرق وقتًا طويلًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The service is reliable; ___, it is free.",
+        "options": [
+          "furthermore",
+          "fully",
+          "gradually"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Furthermore is a linking adverb used to add another supporting point."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-249",
+      "source_item_id": "gain",
+      "word": "gain",
+      "level": "B2",
+      "meaning_ar": "يكتسب شيئًا مفيدًا أو يزيد في الوزن أو القيمة؛ مكسب",
+      "definition_en": "To get something useful or positive, or increase in weight, speed, or value; an increase or advantage.",
+      "ipa": "/ɡeɪn/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "gain experience",
+        "gain confidence",
+        "gain access to",
+        "financial gain"
+      ],
+      "examples": [
+        {
+          "en": "You can gain valuable experience through volunteering.",
+          "ar": "يمكنك اكتساب خبرة قيّمة من خلال التطوع."
+        },
+        {
+          "en": "The company reported a gain in sales this year.",
+          "ar": "أعلنت الشركة عن زيادة في المبيعات هذا العام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Reading regularly can help you ___ knowledge.",
+        "options": [
+          "gain",
+          "grant",
+          "grab"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Gain means get something useful or increase; as a noun, it can mean an increase or advantage."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-250",
+      "source_item_id": "gang",
+      "word": "gang",
+      "level": "B2",
+      "meaning_ar": "عصابة منظمة؛ مجموعة غير رسمية من أشخاص",
+      "definition_en": "An organized group of criminals, or an informal group of friends or workers who spend time together.",
+      "ipa": "/ɡæŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "gang members",
+        "gang violence",
+        "street gang",
+        "a gang of workers"
+      ],
+      "examples": [
+        {
+          "en": "The police arrested several members of the gang.",
+          "ar": "ألقت الشرطة القبض على عدة أفراد من العصابة."
+        },
+        {
+          "en": "A gang of volunteers cleaned the beach.",
+          "ar": "قامت مجموعة من المتطوعين بتنظيف الشاطئ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report discusses the effect of organized ___ activity.",
+        "options": [
+          "gang",
+          "genre",
+          "grant"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Gang can mean an organized criminal group or an informal group of people."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-251",
+      "source_item_id": "gender",
+      "word": "gender",
+      "level": "B2",
+      "meaning_ar": "النوع الاجتماعي أو التصنيف النحوي",
+      "definition_en": "The state of being male or female, especially in social, cultural, or grammatical contexts.",
+      "ipa": "/ˈdʒendɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "gender equality",
+        "gender roles",
+        "gender identity",
+        "gender differences"
+      ],
+      "examples": [
+        {
+          "en": "The organization promotes gender equality at work.",
+          "ar": "تعزز المنظمة المساواة بين الجنسين في العمل."
+        },
+        {
+          "en": "Some languages assign gender to nouns.",
+          "ar": "تُسند بعض اللغات جنسًا نحويًا إلى الأسماء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The survey asked participants to state their ___.",
+        "options": [
+          "gender",
+          "genre",
+          "governor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Gender refers to social or cultural categories and, in grammar, noun classes."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-252",
+      "source_item_id": "generate",
+      "word": "generate",
+      "level": "B2",
+      "meaning_ar": "يولّد أو ينتج شيئًا مثل الطاقة أو الأفكار أو الوظائف",
+      "definition_en": "To produce or create something such as electricity, jobs, income, or ideas.",
+      "ipa": "/ˈdʒenəreɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "generate electricity",
+        "generate income",
+        "generate ideas",
+        "generate interest"
+      ],
+      "examples": [
+        {
+          "en": "Solar panels generate electricity from sunlight.",
+          "ar": "تولّد الألواح الشمسية الكهرباء من ضوء الشمس."
+        },
+        {
+          "en": "The campaign generated interest in the new service.",
+          "ar": "أثارت الحملة اهتمامًا بالخدمة الجديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new factory will ___ hundreds of jobs.",
+        "options": [
+          "generate",
+          "govern",
+          "grant"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Generate means produce or create something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-253",
+      "source_item_id": "genre",
+      "word": "genre",
+      "level": "B2",
+      "meaning_ar": "نوع أو فئة من الفن أو الموسيقى أو الأفلام أو الأدب",
+      "definition_en": "A particular style or category of art, music, movies, or literature.",
+      "ipa": "/ˈʒɑːnrə/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "music genre",
+        "film genre",
+        "literary genre",
+        "popular genre"
+      ],
+      "examples": [
+        {
+          "en": "Science fiction is my favorite film genre.",
+          "ar": "الخيال العلمي هو نوع الأفلام المفضل لدي."
+        },
+        {
+          "en": "The novel combines two different genres.",
+          "ar": "تجمع الرواية بين نوعين أدبيين مختلفين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Comedy is a popular movie ___.",
+        "options": [
+          "genre",
+          "gender",
+          "gang"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Genre is a category or style of art, music, movies, or literature."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-254",
+      "source_item_id": "goods",
+      "word": "goods",
+      "level": "B2",
+      "meaning_ar": "بضائع أو منتجات تُصنع للبيع أو الشراء",
+      "definition_en": "Things that are made to be sold, transported, or bought.",
+      "ipa": "/ɡʊdz/",
+      "part_of_speech": "Noun (Plural)",
+      "collocations": [
+        "consumer goods",
+        "goods and services",
+        "damaged goods",
+        "imported goods"
+      ],
+      "examples": [
+        {
+          "en": "The store sells household goods at low prices.",
+          "ar": "يبيع المتجر السلع المنزلية بأسعار منخفضة."
+        },
+        {
+          "en": "The goods were delivered to the warehouse yesterday.",
+          "ar": "تم تسليم البضائع إلى المستودع أمس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company exports electronic ___ to several countries.",
+        "options": [
+          "goods",
+          "funds",
+          "grants"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Goods are physical items made to be bought, sold, or transported."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-255",
+      "source_item_id": "govern",
+      "word": "govern",
+      "level": "B2",
+      "meaning_ar": "يحكم أو يدير دولة أو منظمة رسميًا",
+      "definition_en": "To officially rule or control a country, state, or organization, or to influence how something works.",
+      "ipa": "/ˈɡʌvɚn/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "govern a country",
+        "govern effectively",
+        "governing body",
+        "govern by law"
+      ],
+      "examples": [
+        {
+          "en": "The elected party will govern the country for four years.",
+          "ar": "سيحكم الحزب المنتخب البلاد لمدة أربع سنوات."
+        },
+        {
+          "en": "Clear rules help govern how the organization operates.",
+          "ar": "تساعد القواعد الواضحة في تنظيم طريقة عمل المؤسسة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The constitution explains how the country should be ___.",
+        "options": [
+          "governed",
+          "granted",
+          "generated"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Govern means officially rule or control a country or organization."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-256",
+      "source_item_id": "governor",
+      "word": "governor",
+      "level": "B2",
+      "meaning_ar": "حاكم ولاية أمريكية أو مسؤول يدير منطقة أو مؤسسة",
+      "definition_en": "The elected leader of a state in the US, or the person in charge of an organization or territory.",
+      "ipa": "/ˈɡʌvɚnɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "state governor",
+        "elected governor",
+        "governor's office",
+        "former governor"
+      ],
+      "examples": [
+        {
+          "en": "The governor announced a new education plan.",
+          "ar": "أعلن الحاكم خطة تعليمية جديدة."
+        },
+        {
+          "en": "The state governor visited several towns.",
+          "ar": "زار حاكم الولاية عدة بلدات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ is responsible for leading the state government.",
+        "options": [
+          "governor",
+          "government",
+          "governing"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A governor is an elected state leader in the US or a person in charge of a territory or organization."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-257",
+      "source_item_id": "grab",
+      "word": "grab",
+      "level": "B2",
+      "meaning_ar": "يمسك شيئًا بسرعة وبقوة؛ يأخذ طعامًا أو قهوة بسرعة",
+      "definition_en": "To take hold of something quickly and firmly, or (informal) to get food or coffee quickly.",
+      "ipa": "/ɡræb/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "grab a chance",
+        "grab someone's attention",
+        "grab a handle",
+        "grab a quick lunch"
+      ],
+      "examples": [
+        {
+          "en": "She grabbed her bag and ran for the bus.",
+          "ar": "أمسكت حقيبتها بسرعة وركضت للحاق بالحافلة."
+        },
+        {
+          "en": "The headline was designed to grab readers' attention.",
+          "ar": "صُمم العنوان لجذب انتباه القراء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Let's ___ a quick coffee before the meeting.",
+        "options": [
+          "grab",
+          "gain",
+          "grant"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Grab means take hold of something quickly and firmly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-258",
+      "source_item_id": "gradually",
+      "word": "gradually",
+      "level": "B2",
+      "meaning_ar": "تدريجيًا وببطء مع مرور الوقت",
+      "definition_en": "Slowly, over a period of time, rather than suddenly.",
+      "ipa": "/ˈɡrædʒuəli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "gradually increase",
+        "gradually improve",
+        "change gradually",
+        "gradually become"
+      ],
+      "examples": [
+        {
+          "en": "The weather gradually became warmer.",
+          "ar": "أصبح الطقس أكثر دفئًا تدريجيًا."
+        },
+        {
+          "en": "She gradually gained confidence while speaking English.",
+          "ar": "اكتسبت الثقة تدريجيًا أثناء التحدث بالإنجليزية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The number of users is expected to ___ rise.",
+        "options": [
+          "gradually",
+          "fully",
+          "furthermore"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Gradually means slowly over time rather than suddenly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-259",
+      "source_item_id": "grand",
+      "word": "grand",
+      "level": "B2",
+      "meaning_ar": "فخم أو كبير ومثير للإعجاب؛ كامل أو شامل",
+      "definition_en": "Large, impressive, and splendid in appearance, or complete and total.",
+      "ipa": "/ɡrænd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "grand hotel",
+        "grand opening",
+        "grand design",
+        "grand total"
+      ],
+      "examples": [
+        {
+          "en": "They held a grand opening for the new library.",
+          "ar": "أقاموا حفل افتتاح كبيرًا للمكتبة الجديدة."
+        },
+        {
+          "en": "The palace has a grand entrance.",
+          "ar": "للقصر مدخل فخم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The project has a ___ vision for the future.",
+        "options": [
+          "grand",
+          "dramatic",
+          "extraordinary"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Grand describes something impressive in size or appearance, or total in amount."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-260",
+      "source_item_id": "grant",
+      "word": "grant",
+      "level": "B2",
+      "meaning_ar": "يمنح شيئًا رسميًا؛ منحة مالية لغرض محدد",
+      "definition_en": "To officially give or allow something that was asked for; money given by a government or organization for a special purpose like study or research.",
+      "ipa": "/ɡrænt/",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "grant permission",
+        "grant a request",
+        "research grant",
+        "government grant"
+      ],
+      "examples": [
+        {
+          "en": "The school granted her permission to leave early.",
+          "ar": "منحتها المدرسة الإذن بالمغادرة مبكرًا."
+        },
+        {
+          "en": "He received a grant to study environmental science.",
+          "ar": "حصل على منحة لدراسة العلوم البيئية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The committee may ___ funding to the research team.",
+        "options": [
+          "grant",
+          "gain",
+          "found"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Grant means officially give or allow something; a grant is money given for a specific purpose."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
