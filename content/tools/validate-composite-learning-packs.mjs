@@ -152,7 +152,10 @@ function segmentChildren(packId, children, maxChildren) {
   const oversizedAtomicGroups = [];
   for (const unit of units) {
     if (unit.length > maxChildren) {
+      flush();
       oversizedAtomicGroups.push({ group_id: unit[0].atomic_group_id, child_count: unit.length });
+      current.push(...unit);
+      flush();
       continue;
     }
     if (current.length && current.length + unit.length > maxChildren) flush();
