@@ -75,3 +75,5 @@
 - [سجل تغييرات v0.8](LUXA-EDUCATIONAL-ENGINE-V0.8-CHANGELOG.md)
 
 **نتيجة التحقق البنيوي لـv0.8:** 25 نشاطًا، خمسة لكل مرحلة (Foundation/A1/A2/B1/B2)، وكل مرحلة تغطي listening وspeaking وreading وwriting وpronunciation مرة واحدة كمهارة أساسية. المعرّفات فريدة والحقول الأساسية موجودة. لا تزال جميع الأنشطة Draft وتحتاج مراجعة بشرية وأصولًا صوتية/مرئية قبل النشر.
+
+- [تقرير التحقق البنيوي لـv0.8](LUXA-EDUCATIONAL-ENGINE-V0.8-VERIFICATION.md)
