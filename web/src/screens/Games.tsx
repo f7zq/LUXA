@@ -209,13 +209,16 @@ export function Games() {
           </button>
         </div>
 
-        <div className={'grid grid-cols-3 gap-2 ' + (allBoard ? 'hidden' : 'lg:hidden')}>
+        <div className={'grid grid-cols-3 items-stretch gap-2 ' + (allBoard ? 'hidden' : 'lg:hidden')}>
           {top3.map((r) => (
-            <div key={r.id} className="flex flex-col items-center gap-1">
-              {/* the rank sits above the card, and a member's name is never cut: it wraps inside the card */}
+            <div key={r.id} className="flex h-full flex-col items-center gap-1">
+              {/* the rank sits above the card on one baseline, and the three cards share one height: the name
+                  wraps inside its card and the points stay pinned to the bottom of every card */}
               <span className="text-[10px] font-bold text-ink3">{r.rank}</span>
-              <div className="card flex w-full flex-col items-center gap-1 p-2.5">
-                <b className="w-full text-center text-[11px] font-bold leading-[1.45] text-ink">{r.name}</b>
+              <div className="card flex w-full flex-1 flex-col items-center gap-1 p-2.5">
+                <b className="flex w-full flex-1 items-center justify-center text-center text-[11px] font-bold leading-[1.45] text-ink">
+                  {r.name}
+                </b>
                 <span className="text-[10px] text-ink3">{r.points}</span>
               </div>
             </div>
