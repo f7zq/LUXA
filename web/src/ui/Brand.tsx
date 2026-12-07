@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { LogoMark } from './icons';
 import { useI18n } from '../i18n';
 
-/** The LUXA lockup: mark tile plus the LUXA wordmark. One link, never a button.
+/** The Kalimira lockup: the K mark plus the wordmark. One link, never a button.
     `gold` is for the signed-out screens, where the logo is the only gold mark on the page.
     `overPhoto` keeps the wordmark light when the lockup sits on the photograph. */
 export function Brand({
@@ -17,16 +17,14 @@ export function Brand({
   overPhoto?: boolean;
 }) {
   const { t } = useI18n();
-  const tile = size === 'lg' ? 'h-12 w-12 rounded-[15px]' : 'h-9 w-9 rounded-[11px]';
   const word = size === 'lg' ? 'text-[26px]' : 'text-[20px]';
-  const tileTone = gold ? 'border-transparent bg-goldgrad shadow-gold' : 'border-line bg-surface2';
-  const markTone = gold ? 'text-goldMarkInk' : 'text-ink';
+  /* No tile behind the mark: the K stands on its own beside the wordmark at the size the old glyph had, so the
+     lockup keeps its weight without turning into a badge. */
+  const mark = size === 'lg' ? 'h-[30px] w-[30px]' : 'h-[22px] w-[22px]';
   return (
     <Link to="/" className={'flex items-center gap-2 ' + (center ? 'justify-center' : '')} aria-label={t.app.name}>
-      <span className={'grid place-items-center border ' + tile + ' ' + tileTone}>
-        <span className={markTone + ' [&_svg]:h-[22px] [&_svg]:w-[22px] [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[2] [&_svg]:[stroke-linecap:round]'}>
-          <LogoMark />
-        </span>
+      <span className={(gold ? 'text-goldBright' : 'text-gold') + ' [&_svg]:block ' + mark}>
+        <LogoMark />
       </span>
       <span className={'font-en font-bold leading-none tracking-[0.14em] ' + (overPhoto ? 'text-photoInk ' : 'text-ink ') + word}>
         {t.app.name}

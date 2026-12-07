@@ -42,7 +42,7 @@ export function pushNotification(payload: NotifyPayload) {
   if (permissionState() === 'granted' && document.hidden) {
     const system = new Notification(payload.title, {
       body: payload.body,
-      icon: '/favicon.svg',
+      icon: '/icons/favicon-v2.svg',
       tag: payload.id,
     });
     system.onclick = () => {

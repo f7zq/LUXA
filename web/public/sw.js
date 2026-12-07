@@ -11,15 +11,15 @@ const VERSION = 'luxa-shell-1';
 const SHELL = [
   '/',
   '/index.html',
-  '/site.webmanifest',
-  '/favicon.ico',
-  '/favicon-16.png',
-  '/favicon-32.png',
-  '/favicon.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/maskable-512.png',
-  '/icons/apple-touch-icon.png',
+  '/site.webmanifest?v=2',
+  '/icons/favicon.ico',
+  '/icons/favicon-16-v2.png',
+  '/icons/favicon-32-v2.png',
+  '/icons/favicon-v2.svg',
+  '/icons/icon-192-v2.png',
+  '/icons/icon-512-v2.png',
+  '/icons/maskable-512-v2.png',
+  '/icons/apple-touch-icon-v2.png',
 ];
 
 /* Every file of the build, written in after `npm run build` by scripts/pwa-precache.mjs. */

@@ -64,14 +64,25 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 }
 
 /** The LUXA mark: the two-node monogram that sits in the gold tile in the top bar. */
+/** The brand mark: the K of the icon tile, monochrome and tile-less so it sits beside the wordmark at the
+    same weight it had before. Same 24-unit box and the same currentColor, so it inherits gold or ink wherever
+    it renders. The glyph is the one in /icons/favicon-v2.svg, not a redrawn letter. */
 export function LogoMark() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 5v11.5A2.5 2.5 0 0 0 9.5 19H17" />
-      <path d="M7 5l8 2" />
-      <circle cx="7" cy="5" r="2" />
-      <circle cx="15" cy="7" r="2.4" />
-      <circle cx="17.5" cy="19" r="2" />
+      <text
+        x="12"
+        y="12"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        fontWeight={700}
+        fontSize={19}
+        fill="currentColor"
+        stroke="none"
+      >
+        K
+      </text>
     </svg>
   );
 }
