@@ -127,3 +127,9 @@
 - [سياسة التحقق والبوابات المقترحة](../../content/content_validation_policy.json)
 - [حالات الاختبار المرجعية](../../content/content_validation_test_vectors.json)
 - [نتائج التدقيق المقروءة آليًا](../../content/content_validation_audit_2026-12-07.json)
+
+## 4.2 Composite Learning Pack Engine
+- [مواصفة محرك الحزم التعليمية المركبة](LUXA-COMPOSITE-LEARNING-PACK-ENGINE-SPEC.md)
+- [تقرير تصميم الحزم المركبة](LUXA-COMPOSITE-LEARNING-PACK-ENGINE-REPORT.md)
+- [سياسة تقسيم الحزم وحفظ الهوية والترتيب](../../content/composite_learning_pack_policy.json)
+- [19 حالة اختبار مرجعية للحزم المركبة](../../content/composite_learning_pack_test_vectors.json)
