@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-19",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-18",
+    "source_order_start": 320,
+    "source_order_end": 339
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-321",
+      "source_item_id": "launch",
+      "word": "launch",
+      "level": "B2",
+      "meaning_ar": "يطلق نشاطًا أو منتجًا جديدًا؛ إطلاق شيء",
+      "definition_en": "To start a major activity, release a new product, or send a rocket into space; the start or release of something new.",
+      "ipa": "/lɔːntʃ/ (or /lɑːntʃ/)",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "launch a product",
+        "launch a campaign",
+        "successful launch",
+        "launch a website"
+      ],
+      "examples": [
+        {
+          "en": "The company plans to launch a new learning app.",
+          "ar": "تخطط الشركة لإطلاق تطبيق تعليمي جديد."
+        },
+        {
+          "en": "The launch of the service attracted many users.",
+          "ar": "جذب إطلاق الخدمة كثيرًا من المستخدمين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "They will ___ the new website next month.",
+        "options": [
+          "launch",
+          "leadership",
+          "license"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Launch means start a major activity or release something new."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-322",
+      "source_item_id": "leadership",
+      "word": "leadership",
+      "level": "B2",
+      "meaning_ar": "القيادة والقدرة على توجيه مجموعة أو الأشخاص المسؤولون",
+      "definition_en": "The ability and qualities needed to lead a group, or the people in charge of an organization.",
+      "ipa": "/ˈliːdɚʃɪp/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "strong leadership",
+        "leadership skills",
+        "team leadership",
+        "leadership role"
+      ],
+      "examples": [
+        {
+          "en": "Good leadership helps a team work toward shared goals.",
+          "ar": "تساعد القيادة الجيدة الفريق على العمل لتحقيق أهداف مشتركة."
+        },
+        {
+          "en": "The organization needs experienced leadership.",
+          "ar": "تحتاج المنظمة إلى قيادة ذات خبرة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The course focuses on developing ___ skills.",
+        "options": [
+          "leadership",
+          "league",
+          "license"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Leadership is the ability and qualities needed to lead, or the people in charge."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-323",
+      "source_item_id": "league",
+      "word": "league",
+      "level": "B2",
+      "meaning_ar": "دوري رياضي أو اتحاد بين فرق أو دول",
+      "definition_en": "A group of sports teams that play against each other for a championship, or an alliance of countries or groups.",
+      "ipa": "/liːɡ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "football league",
+        "league table",
+        "major league",
+        "join a league"
+      ],
+      "examples": [
+        {
+          "en": "The team finished at the top of the league.",
+          "ar": "أنهى الفريق الموسم في صدارة الدوري."
+        },
+        {
+          "en": "Several countries formed a league to support trade.",
+          "ar": "شكلت عدة دول اتحادًا لدعم التجارة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The club hopes to win the national ___.",
+        "options": [
+          "league",
+          "leadership",
+          "launch"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A league is a group of teams competing or an alliance of groups."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-324",
+      "source_item_id": "lean",
+      "word": "lean",
+      "level": "B2",
+      "meaning_ar": "يميل بجسمه أو يستند إلى شيء للدعم",
+      "definition_en": "To bend or move your body from a straight position, or rest against something for support.",
+      "ipa": "/liːn/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "lean against",
+        "lean forward",
+        "lean on someone",
+        "lean back"
+      ],
+      "examples": [
+        {
+          "en": "He leaned against the wall while waiting.",
+          "ar": "استند إلى الحائط أثناء الانتظار."
+        },
+        {
+          "en": "Try not to lean too far forward when you sit.",
+          "ar": "حاول ألا تميل إلى الأمام أكثر من اللازم أثناء الجلوس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "She had to ___ on the table for support.",
+        "options": [
+          "lean",
+          "load",
+          "lower"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Lean means bend or move from a straight position or rest against something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-325",
+      "source_item_id": "license",
+      "word": "license",
+      "level": "B2",
+      "meaning_ar": "رخصة أو وثيقة رسمية تسمح بفعل أو استخدام شيء",
+      "definition_en": "An official document giving you permission to do, own, or use something, such as driving a car.",
+      "ipa": "/ˈlaɪsəns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "driving license",
+        "business license",
+        "license agreement",
+        "renew a license"
+      ],
+      "examples": [
+        {
+          "en": "You need a driving license to rent this car.",
+          "ar": "تحتاج إلى رخصة قيادة لاستئجار هذه السيارة."
+        },
+        {
+          "en": "The restaurant must renew its license every year.",
+          "ar": "يجب على المطعم تجديد رخصته كل عام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company applied for a special operating ___.",
+        "options": [
+          "license",
+          "loan",
+          "league"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A license is an official document giving permission to do or use something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-326",
+      "source_item_id": "limited",
+      "word": "limited",
+      "level": "B2",
+      "meaning_ar": "محدود أو قليل من حيث العدد أو الوقت أو النطاق",
+      "definition_en": "Small in amount, number, time, or range; restricted.",
+      "ipa": "/ˈlɪmɪtɪd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "limited time",
+        "limited resources",
+        "limited access",
+        "limited edition"
+      ],
+      "examples": [
+        {
+          "en": "We have limited time to complete the task.",
+          "ar": "لدينا وقت محدود لإكمال المهمة."
+        },
+        {
+          "en": "The service is available in a limited number of areas.",
+          "ar": "الخدمة متاحة في عدد محدود من المناطق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The offer is valid for a ___ period only.",
+        "options": [
+          "limited",
+          "lively",
+          "logical"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Limited means restricted or small in amount, number, time, or range."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-327",
+      "source_item_id": "lively",
+      "word": "lively",
+      "level": "B2",
+      "meaning_ar": "نشيط ومليء بالطاقة والحيوية والاهتمام",
+      "definition_en": "Full of energy, excitement, and interest.",
+      "ipa": "/ˈlaɪvli/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "lively discussion",
+        "lively atmosphere",
+        "lively music",
+        "lively personality"
+      ],
+      "examples": [
+        {
+          "en": "The market has a lively atmosphere at weekends.",
+          "ar": "يتمتع السوق بأجواء حيوية في عطلات نهاية الأسبوع."
+        },
+        {
+          "en": "They had a lively discussion about the new idea.",
+          "ar": "خاضوا نقاشًا حيويًا حول الفكرة الجديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The party became more ___ when the music started.",
+        "options": [
+          "lively",
+          "limited",
+          "loose"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Lively describes someone or something full of energy and excitement."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-328",
+      "source_item_id": "load",
+      "word": "load",
+      "level": "B2",
+      "meaning_ar": "حمل أو كمية من العمل؛ يحمّل شيئًا في مركبة أو جهاز",
+      "definition_en": "Something heavy carried or transported, or an amount of work; to put things into a vehicle, machine, or computer memory.",
+      "ipa": "/loʊd/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "heavy load",
+        "workload",
+        "load a truck",
+        "load a file"
+      ],
+      "examples": [
+        {
+          "en": "The truck was carrying a heavy load.",
+          "ar": "كانت الشاحنة تحمل حمولة ثقيلة."
+        },
+        {
+          "en": "Please load the document onto your computer.",
+          "ar": "من فضلك حمّل المستند على حاسوبك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The website takes time to ___ on a slow connection.",
+        "options": [
+          "load",
+          "loan",
+          "lean"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Load can mean something carried or an amount of work; as a verb, it means put something into or onto something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-329",
+      "source_item_id": "loan",
+      "word": "loan",
+      "level": "B2",
+      "meaning_ar": "قرض أو مال يُستعار ويجب سداده",
+      "definition_en": "Money borrowed from a bank or person that must be paid back, usually with interest, or something lent temporarily.",
+      "ipa": "/loʊn/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "bank loan",
+        "take out a loan",
+        "repay a loan",
+        "loan application"
+      ],
+      "examples": [
+        {
+          "en": "They took out a loan to buy their first home.",
+          "ar": "حصلوا على قرض لشراء منزلهم الأول."
+        },
+        {
+          "en": "The bank approved her loan application.",
+          "ar": "وافق البنك على طلب القرض الخاص بها."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You must repay the ___ according to the agreement.",
+        "options": [
+          "loan",
+          "load",
+          "license"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A loan is money borrowed and expected to be paid back."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-330",
+      "source_item_id": "logical",
+      "word": "logical",
+      "level": "B2",
+      "meaning_ar": "منطقي ومعقول ومتوافق مع التفكير والحقائق",
+      "definition_en": "Reasonable and making sense according to clear thinking and facts.",
+      "ipa": "/ˈlɑːdʒɪkəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "logical conclusion",
+        "logical reason",
+        "logical approach",
+        "perfectly logical"
+      ],
+      "examples": [
+        {
+          "en": "That is a logical explanation for the delay.",
+          "ar": "هذا تفسير منطقي للتأخير."
+        },
+        {
+          "en": "We need a logical way to solve the problem.",
+          "ar": "نحتاج إلى طريقة منطقية لحل المشكلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Your argument should follow a clear and ___ order.",
+        "options": [
+          "logical",
+          "lively",
+          "limited"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Logical means reasonable and based on clear thinking and facts."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-331",
+      "source_item_id": "long-term",
+      "word": "long-term",
+      "level": "B2",
+      "meaning_ar": "طويل الأمد أو مستمر لفترة طويلة في المستقبل",
+      "definition_en": "Continuing for or covering a long period of time in the future.",
+      "ipa": "/ˌlɔːŋ ˈtɝm/",
+      "part_of_speech": "Adjective, Adverb",
+      "collocations": [
+        "long-term plan",
+        "long-term effect",
+        "long-term goal",
+        "long-term investment"
+      ],
+      "examples": [
+        {
+          "en": "Learning a language is a long-term process.",
+          "ar": "تعلم اللغة عملية طويلة الأمد."
+        },
+        {
+          "en": "The company is focusing on long-term growth.",
+          "ar": "تركز الشركة على النمو طويل الأمد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need a ___ solution, not a temporary fix.",
+        "options": [
+          "long-term",
+          "limited",
+          "massive"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Long-term describes something continuing or planned over a long period."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-332",
+      "source_item_id": "loose",
+      "word": "loose",
+      "level": "B2",
+      "meaning_ar": "فضفاض أو غير مثبت بإحكام أو غير ضيق على الجسم",
+      "definition_en": "Not tightly fixed or attached, or big and not fitting closely on the body.",
+      "ipa": "/luːs/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "loose clothing",
+        "loose connection",
+        "loose change",
+        "come loose"
+      ],
+      "examples": [
+        {
+          "en": "These trousers are too loose around the waist.",
+          "ar": "هذا البنطال فضفاض جدًا حول الخصر."
+        },
+        {
+          "en": "Check that the cable is not loose.",
+          "ar": "تحقق من أن الكابل غير مرتخٍ."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A ___ button came off my jacket.",
+        "options": [
+          "loose",
+          "lower",
+          "logical"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Loose means not tightly fixed or not fitting closely."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-333",
+      "source_item_id": "lord",
+      "word": "lord",
+      "level": "B2",
+      "meaning_ar": "لقب نبيل أو لقب ديني للإله",
+      "definition_en": "A title for a nobleman of high rank, or a religious title for God (the Lord).",
+      "ipa": "/lɔːrd/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "Lord Mayor",
+        "the Lord",
+        "lord of the manor",
+        "House of Lords"
+      ],
+      "examples": [
+        {
+          "en": "The story describes a lord who owned a large estate.",
+          "ar": "تصف القصة نبيلًا كان يمتلك عقارًا كبيرًا."
+        },
+        {
+          "en": "The phrase 'the Lord' is used as a religious title in some traditions.",
+          "ar": "تُستخدم عبارة «الرب» لقبًا دينيًا في بعض التقاليد."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "In the historical novel, the ___ owned the castle.",
+        "options": [
+          "lord",
+          "master",
+          "governor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Lord can be a title for a nobleman or a religious title for God."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-334",
+      "source_item_id": "lower",
+      "word": "lower",
+      "level": "B2",
+      "meaning_ar": "يخفض شيئًا أو يقلل رقمًا أو سعرًا أو كمية",
+      "definition_en": "To move something down to a lower position, or reduce a number, price, or amount.",
+      "ipa": "/ˈloʊɚ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "lower the price",
+        "lower your voice",
+        "lower the risk",
+        "lower expectations"
+      ],
+      "examples": [
+        {
+          "en": "The store decided to lower its prices.",
+          "ar": "قرر المتجر خفض أسعاره."
+        },
+        {
+          "en": "Please lower your voice in the library.",
+          "ar": "من فضلك اخفض صوتك في المكتبة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The new measures may ___ the risk of accidents.",
+        "options": [
+          "lower",
+          "load",
+          "lean"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Lower means move something down or reduce an amount, price, or level."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-335",
+      "source_item_id": "lung",
+      "word": "lung",
+      "level": "B2",
+      "meaning_ar": "رئة؛ أحد العضوين اللذين يساعدان على التنفس",
+      "definition_en": "Either of the two organs inside your chest that fill with air when you breathe.",
+      "ipa": "/lʌŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "lung disease",
+        "lung cancer",
+        "left lung",
+        "healthy lungs"
+      ],
+      "examples": [
+        {
+          "en": "The lungs take oxygen from the air.",
+          "ar": "تأخذ الرئتان الأكسجين من الهواء."
+        },
+        {
+          "en": "Doctors examined his lungs after the infection.",
+          "ar": "فحص الأطباء رئتيه بعد العدوى."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Smoking can seriously damage your ___.",
+        "options": [
+          "lungs",
+          "loans",
+          "leagues"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A lung is one of the two organs in the chest used for breathing."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-336",
+      "source_item_id": "maintain",
+      "word": "maintain",
+      "level": "B2",
+      "meaning_ar": "يحافظ على شيء في حالة جيدة أو مستوى ثابت؛ يؤكد رأيًا",
+      "definition_en": "To keep something in good condition or at the same level, or to state firmly that something is true.",
+      "ipa": "/meɪnˈteɪn/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "maintain standards",
+        "maintain contact",
+        "maintain a building",
+        "maintain that"
+      ],
+      "examples": [
+        {
+          "en": "It is important to maintain a healthy routine.",
+          "ar": "من المهم الحفاظ على روتين صحي."
+        },
+        {
+          "en": "The company maintains that its products are safe.",
+          "ar": "تؤكد الشركة أن منتجاتها آمنة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Regular checks help ___ the equipment in good condition.",
+        "options": [
+          "maintain",
+          "master",
+          "lower"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Maintain means keep something in good condition or at the same level, or state firmly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-337",
+      "source_item_id": "majority",
+      "word": "majority",
+      "level": "B2",
+      "meaning_ar": "أغلبية؛ أكثر من نصف مجموعة أو الجزء الأكبر منها",
+      "definition_en": "More than half of a group of people or things, or the largest part (opposite of minority).",
+      "ipa": "/məˈdʒɔːrəti/ (or /məˈdʒɑːrəti/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "clear majority",
+        "majority vote",
+        "vast majority",
+        "majority of people"
+      ],
+      "examples": [
+        {
+          "en": "The majority of students preferred the online course.",
+          "ar": "فضّل غالبية الطلاب الدورة عبر الإنترنت."
+        },
+        {
+          "en": "A large majority voted in favor of the proposal.",
+          "ar": "صوتت أغلبية كبيرة لصالح المقترح."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ of the work is already complete.",
+        "options": [
+          "majority",
+          "mass",
+          "master"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Majority means more than half or the largest part of a group."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-338",
+      "source_item_id": "mass",
+      "word": "mass",
+      "level": "B2",
+      "meaning_ar": "كتلة أو كمية كبيرة؛ مقدار المادة في جسم؛ جماهيري واسع",
+      "definition_en": "A large amount or solid lump of something, or the amount of matter in an object; involving very large numbers of people.",
+      "ipa": "/mæs/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "mass production",
+        "mass media",
+        "a mass of information",
+        "mass movement"
+      ],
+      "examples": [
+        {
+          "en": "The factory uses mass production to reduce costs.",
+          "ar": "يستخدم المصنع الإنتاج الضخم لتقليل التكاليف."
+        },
+        {
+          "en": "A mass of snow blocked the road.",
+          "ar": "أغلقت كتلة من الثلج الطريق."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The campaign reached a ___ audience through television.",
+        "options": [
+          "mass",
+          "massive",
+          "majority"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Mass can mean a large amount, a solid lump, or something involving very large numbers."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-339",
+      "source_item_id": "massive",
+      "word": "massive",
+      "level": "B2",
+      "meaning_ar": "ضخم جدًا أو كبير وثقيل أو خطير بدرجة كبيرة",
+      "definition_en": "Very large, heavy, or serious in size, amount, or scale.",
+      "ipa": "/ˈmæsɪv/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "massive investment",
+        "massive building",
+        "massive impact",
+        "massive amount"
+      ],
+      "examples": [
+        {
+          "en": "The storm caused massive damage to the coast.",
+          "ar": "تسببت العاصفة في أضرار ضخمة للساحل."
+        },
+        {
+          "en": "The project required a massive amount of work.",
+          "ar": "تطلب المشروع قدرًا هائلًا من العمل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company made a ___ investment in new technology.",
+        "options": [
+          "massive",
+          "mass",
+          "master"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Massive means very large, heavy, or serious in scale."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-340",
+      "source_item_id": "master",
+      "word": "master",
+      "level": "B2",
+      "meaning_ar": "خبير متمكن؛ يتقن مهارة تمامًا أو يتعلمها بإحكام",
+      "definition_en": "A person very skilled at something, or an owner/leader; to learn a skill completely and become very good at it.",
+      "ipa": "/ˈmæstɚ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "master a skill",
+        "master's degree",
+        "master the basics",
+        "master a language"
+      ],
+      "examples": [
+        {
+          "en": "It takes time to master a new language.",
+          "ar": "يستغرق إتقان لغة جديدة وقتًا."
+        },
+        {
+          "en": "She hopes to master the software before the course ends.",
+          "ar": "تأمل أن تتقن البرنامج قبل انتهاء الدورة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "You need regular practice to ___ the technique.",
+        "options": [
+          "master",
+          "maintain",
+          "majority"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Master can be a highly skilled person; as a verb, it means learn something completely."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
