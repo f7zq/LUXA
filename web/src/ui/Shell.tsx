@@ -367,8 +367,8 @@ function useMoreSlot(path: string) {
     host.className = 'lg:hidden';
     /* the phone shows the card straight under the screen title, where the reader sees it without scrolling to
        the end; a screen with no header of its own gets it at the top */
-    const head = Array.from(main.children).find((el) => el.tagName === 'HEADER');
-    if (head) head.after(host);
+    const head = main.querySelector('header');
+    if (head) head.insertAdjacentElement('afterend', host);
     else main.prepend(host);
     setSlot(host);
     return () => {
