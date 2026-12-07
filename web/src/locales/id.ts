@@ -3097,5 +3097,17 @@ export const id = {
     ],
     "title": "Peta Situs",
     "intro": "Setiap halaman di LUXA di satu tempat. Ketuk nama mana pun untuk langsung menuju ke sana."
+  },
+  "invite": {
+    "send": "Mengundang",
+    "close": "Menutup",
+    "sent": "Terkirim",
+    "copied": "Disalin",
+    "title": "Mengundang",
+    "copy": "Salin tautan",
+    "voiceHeading": "Kirim undangan ruang suara. Tautan membuka ruang diskusi.",
+    "linkLabel": "Tautan undangan",
+    "friends": "Temanmu",
+    "gameHeading": "Kirim undangan permainan. Tautan tersebut membuka halaman permainan, dan siapa pun yang memiliki akun akan menemukan undangannya menunggu."
   }
 };

@@ -3097,5 +3097,17 @@ export const de = {
     ],
     "title": "Sitemap",
     "intro": "Jede Seite in LUXA an einem Ort. Tippen Sie auf einen beliebigen Namen, um direkt dorthin zu gelangen."
+  },
+  "invite": {
+    "sent": "Gesendet",
+    "title": "Einladen",
+    "send": "Einladen",
+    "copied": "Kopiert",
+    "close": "Schließen",
+    "voiceHeading": "Senden Sie eine Voice-Room-Einladung. Der Link öffnet den Diskussionsraum.",
+    "copy": "Link kopieren",
+    "gameHeading": "Senden Sie eine Spieleinladung. Der Link öffnet die Spieleseite und jeder mit einem Konto wartet auf die Einladung.",
+    "friends": "Deine Freunde",
+    "linkLabel": "Einladungslink"
   }
 };

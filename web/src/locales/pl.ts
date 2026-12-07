@@ -3097,5 +3097,17 @@ export const pl = {
     ],
     "title": "Mapa witryny",
     "intro": "Każda strona w LUXA w jednym miejscu. Kliknij dowolną nazwę, aby przejść bezpośrednio do tego miejsca."
+  },
+  "invite": {
+    "copy": "Skopiuj link",
+    "copied": "Skopiowano",
+    "title": "Zapraszać",
+    "sent": "Wysłano",
+    "close": "Zamknąć",
+    "send": "Zapraszać",
+    "linkLabel": "Zaproś link",
+    "friends": "Twoi przyjaciele",
+    "voiceHeading": "Wyślij zaproszenie do pokoju głosowego. Link otwiera pokój dyskusyjny.",
+    "gameHeading": "Wyślij zaproszenie do gry. Link otwiera stronę gier, a każdy posiadacz konta widzi zaproszenie oczekujące."
   }
 };

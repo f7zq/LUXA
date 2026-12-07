@@ -3097,5 +3097,17 @@ export const pt = {
       }
     ],
     "intro": "Todas as páginas do LUXA em um só lugar. Toque em qualquer nome para ir direto para lá."
+  },
+  "invite": {
+    "title": "Convidar",
+    "copy": "Copiar link",
+    "send": "Convidar",
+    "sent": "Enviado",
+    "close": "Fechar",
+    "copied": "Copiado",
+    "friends": "Seus amigos",
+    "linkLabel": "Link de convite",
+    "voiceHeading": "Envie um convite para a sala de voz. O link abre a sala de discussão.",
+    "gameHeading": "Envie um convite para o jogo. O link abre a página do jogo e qualquer pessoa com conta encontra o convite aguardando."
   }
 };

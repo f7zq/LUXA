@@ -3097,5 +3097,17 @@ export const es = {
     ],
     "title": "Mapa del sitio",
     "intro": "Cada página de LUXA en un solo lugar. Toca cualquier nombre para ir directamente allí."
+  },
+  "invite": {
+    "sent": "Enviado",
+    "copy": "Copiar enlace",
+    "send": "Invitar",
+    "copied": "Copiado",
+    "title": "Invitar",
+    "close": "Cerca",
+    "voiceHeading": "Enviar una invitación a una sala de voz. El enlace abre la sala de discusión.",
+    "linkLabel": "Enlace de invitación",
+    "friends": "tus amigos",
+    "gameHeading": "Envía una invitación a un juego. El enlace abre la página de juegos y cualquiera que tenga una cuenta encontrará la invitación esperando."
   }
 };

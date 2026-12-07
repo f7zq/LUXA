@@ -3097,5 +3097,17 @@ export const nl = {
     ],
     "title": "Sitemap",
     "intro": "Elke pagina in LUXA op één plek. Tik op een naam om er rechtstreeks naartoe te gaan."
+  },
+  "invite": {
+    "copied": "Gekopieerd",
+    "send": "Uitnodiging",
+    "title": "Uitnodiging",
+    "copy": "Kopieer link",
+    "close": "Dichtbij",
+    "sent": "Verstuurd",
+    "gameHeading": "Stuur een game-uitnodiging. De link opent de spelpagina en iedereen met een account ziet de uitnodiging wachten.",
+    "friends": "Je vrienden",
+    "linkLabel": "Uitnodigingslink",
+    "voiceHeading": "Stuur een uitnodiging voor een stemkamer. De link opent de discussieruimte."
   }
 };

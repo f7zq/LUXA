@@ -427,6 +427,19 @@ export const legal = {
   },
 } as const;
 
+export const invite = {
+  title: 'دعوة',
+  close: 'إغلاق',
+  linkLabel: 'لينك الدعوة',
+  copy: 'انسخ اللينك',
+  copied: 'اتنسخ',
+  friends: 'أصدقاؤك',
+  send: 'دعوة',
+  sent: 'اتبعتت',
+  gameHeading: 'ابعت دعوة للعب. اللينك بيفتح صفحة الألعاب، واللي عنده حساب بيلاقي الدعوة جاهزة.',
+  voiceHeading: 'ابعت دعوة لغرفة الصوت. اللينك بيفتح غرفة النقاش.',
+} as const;
+
 export const sitemap = {
 
     title: 'خريطة الموقع',

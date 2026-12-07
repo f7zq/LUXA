@@ -3097,5 +3097,17 @@ export const zh = {
     ],
     "title": "网站地图",
     "intro": "LUXA 中的每一页都位于一个位置。点击任何名称即可直接前往那里。"
+  },
+  "invite": {
+    "linkLabel": "邀请链接",
+    "title": "邀请",
+    "copied": "已复制",
+    "copy": "复制链接",
+    "close": "关闭",
+    "send": "邀请",
+    "sent": "发送",
+    "gameHeading": "发送游戏邀请。该链接会打开游戏页面，拥有帐户的任何人都会发现邀请正在等待。",
+    "friends": "你的朋友",
+    "voiceHeading": "发送语音室邀请。该链接可打开讨论室。"
   }
 };

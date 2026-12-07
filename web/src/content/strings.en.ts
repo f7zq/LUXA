@@ -528,6 +528,19 @@ export const en: Dict = {
     ],
   },
 },
+  invite: {
+    title: 'Invite',
+    close: 'Close',
+    linkLabel: 'Invite link',
+    copy: 'Copy link',
+    copied: 'Copied',
+    friends: 'Your friends',
+    send: 'Invite',
+    sent: 'Sent',
+    gameHeading: 'Send a game invite. The link opens the games page, and anyone with an account finds the invite waiting.',
+    voiceHeading: 'Send a voice room invite. The link opens the discussion room.',
+  },
+
   sitemap: {
     title: 'Sitemap',
     intro: 'Every page in LUXA in one place. Tap any name to go straight there.',

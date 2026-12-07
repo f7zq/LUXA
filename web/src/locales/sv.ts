@@ -3097,5 +3097,17 @@ export const sv = {
     ],
     "title": "Webbplatskarta",
     "intro": "Varje sida i LUXA på ett ställe. Tryck på valfritt namn för att gå direkt dit."
+  },
+  "invite": {
+    "close": "Nära",
+    "copy": "Kopiera länk",
+    "copied": "Kopierade",
+    "title": "Bjuda",
+    "sent": "Skickat",
+    "send": "Bjuda",
+    "voiceHeading": "Skicka en inbjudan till röstrummet. Länken öppnar diskussionsrummet.",
+    "friends": "Dina vänner",
+    "linkLabel": "Inbjudningslänk",
+    "gameHeading": "Skicka en spelinbjudan. Länken öppnar spelsidan och alla som har ett konto ser att inbjudan väntar."
   }
 };

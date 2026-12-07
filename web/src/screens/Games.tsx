@@ -7,6 +7,7 @@ import { useStore, REWARD } from '../store';
 import { Toast } from '../ui/Toast';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { InviteDialog } from '../ui/InviteDialog';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
    المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
@@ -34,6 +35,7 @@ export function Games() {
   };
   const [daily, setDaily] = useState(false);
   const [card, setCard] = useState<string | null>(null);
+  const [inviteFor, setInviteFor] = useState<string | null>(null);
   const [duels, setDuels] = useState<Duel[]>(() => g.duels.map((d) => ({ id: d.id, name: d.name, score: d.score, state: d.state })));
   const [allDuels, setAllDuels] = useState(false);
   const [allBoard, setAllBoard] = useState(false);
@@ -134,6 +136,13 @@ export function Games() {
                       </span>
                       {g.daily.note}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => setInviteFor(c.title)}
+                      className="mt-0.5 flex h-8 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[10.5px] font-semibold text-goldBright"
+                    >
+                      {t.invite.title}
+                    </button>
                   </div>
                 ) : null}
               </div>
@@ -236,6 +245,14 @@ export function Games() {
           ))}
         </ul>
       </div>
+      {inviteFor ? (
+        <InviteDialog
+          open
+          heading={t.invite.gameHeading}
+          link={`${window.location.origin}/games`}
+          onClose={() => setInviteFor(null)}
+        />
+      ) : null}
       {toast ? <Toast text={toast} /> : null}
       <NextSteps
         rows={[

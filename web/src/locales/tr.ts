@@ -3097,5 +3097,17 @@ export const tr = {
     ],
     "title": "Site haritası",
     "intro": "LUXA'daki her sayfa tek bir yerde. Doğrudan oraya gitmek için herhangi bir isme dokunun."
+  },
+  "invite": {
+    "send": "Davet etmek",
+    "sent": "Gönderilmiş",
+    "title": "Davet etmek",
+    "close": "Kapalı",
+    "copied": "Kopyalandı",
+    "copy": "Bağlantıyı kopyala",
+    "friends": "Arkadaşların",
+    "linkLabel": "Bağlantıyı davet et",
+    "gameHeading": "Bir oyun daveti gönderin. Bağlantı, oyunlar sayfasını açar ve hesabı olan herkes daveti beklerken bulur.",
+    "voiceHeading": "Sesli oda daveti gönderin. Bağlantı tartışma odasını açar."
   }
 };
