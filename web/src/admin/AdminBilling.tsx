@@ -1,0 +1,262 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AdminShell } from './AdminShell';
+import { useAdminCopy } from './copy';
+import { adminApi, type Coupon, type Subscriber, type Transaction } from './api';
+import { usePrices, type PlanId } from '../lib/prices';
+import { useI18n } from '../i18n';
+
+/* الشاشة 5 — الاشتراكات والمدفوعات. أربعة تبويبات: المشتركون، المعاملات، الخطط، الكوبونات.
+   أسعار الخطط هنا هي نفس الأرقام التي تظهر في صفحة الأسعار وصفحة الاشتراك، لأنها من مكان واحد. */
+
+type Tab = 'subs' | 'tx' | 'plans' | 'coupons';
+const TABS: Tab[] = ['subs', 'tx', 'plans', 'coupons'];
+const PLAN_IDS: PlanId[] = ['m1', 'm2', 'y1', 'kids'];
+
+export function AdminBilling() {
+  const c = useAdminCopy();
+  const { t } = useI18n();
+  const d = c.billing;
+  const [tab, setTab] = useState<Tab>('subs');
+  const [subs, setSubs] = useState<Subscriber[] | null>(null);
+  const [tx, setTx] = useState<Transaction[] | null>(null);
+  const [coupons, setCoupons] = useState<Coupon[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [subState, setSubState] = useState<Subscriber['state'] | 'all'>('all');
+  const [txState, setTxState] = useState<Transaction['state'] | 'all'>('all');
+  const [prices, setPrices] = usePrices();
+
+  const load = useCallback(() => {
+    setFailed(false);
+    setSubs(null);
+    setTx(null);
+    Promise.all([adminApi.subscribers(), adminApi.transactions(), adminApi.coupons()])
+      .then(([s, t, k]) => {
+        setSubs(s);
+        setTx(t);
+        setCoupons(k);
+      })
+      .catch(() => setFailed(true));
+  }, []);
+
+  useEffect(load, [load]);
+
+  const subList = useMemo(
+    () => (subs ?? []).filter((s) => subState === 'all' || s.state === subState),
+    [subs, subState],
+  );
+  const txList = useMemo(() => (tx ?? []).filter((t) => txState === 'all' || t.state === txState), [tx, txState]);
+
+  const setPrice = (id: PlanId, raw: string) => {
+    const digits = raw.replace(/[^\d]/g, '');
+    setPrices((p) => ({ ...p, [id]: digits ? Number(digits) : null }));
+  };
+
+  const pill = (on: boolean) =>
+    'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+    (on ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3');
+
+  const txTone = (s: Transaction['state']) =>
+    s === 'paid'
+      ? 'border-gold/45 text-goldBright'
+      : s === 'failed'
+        ? 'border-[#c05a4a]/50 text-[#d98374]'
+        : 'border-line text-ink3';
+
+  return (
+    <AdminShell section="billing" title={d.title}>
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+
+        <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
+          {TABS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTab(t)}
+              aria-pressed={tab === t}
+              className={
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
+              }
+            >
+              {d.tabs[t]}
+            </button>
+          ))}
+        </div>
+
+        {failed ? (
+          <div className="card flex flex-col items-center gap-2 p-6">
+            <span className="text-[11.5px] text-ink2">{d.error}</span>
+            <button type="button" onClick={load} className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright">
+              {d.retry}
+            </button>
+          </div>
+        ) : subs === null || tx === null ? (
+          <div className="card flex flex-col gap-2 p-3">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="h-9 animate-pulse rounded-[7px] bg-surface2" aria-hidden="true" />
+            ))}
+          </div>
+        ) : (
+          <>
+            {tab === 'subs' && (
+              <>
+                <div className="flex flex-wrap items-center gap-1">
+                  {(['all', 'active', 'trial', 'late', 'canceled', 'ended'] as (Subscriber['state'] | 'all')[]).map((s) => (
+                    <button key={s} type="button" onClick={() => setSubState(s)} aria-pressed={subState === s} className={pill(subState === s)}>
+                      {s === 'all' ? d.all : d.subStates[s]}
+                    </button>
+                  ))}
+                </div>
+                {subList.length === 0 ? (
+                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.empty}</p>
+                ) : (
+                  <div className="card overflow-hidden p-0">
+                    <table className="w-full border-collapse">
+                      <thead>
+                        <tr className="border-b border-line text-[10px] text-ink3">
+                          <th className="p-2 text-start font-semibold">{d.subCols.name}</th>
+                          <th className="p-2 text-start font-semibold">{d.subCols.plan}</th>
+                          <th className="p-2 text-start font-semibold">{d.subCols.state}</th>
+                          <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.subCols.renews}</th>
+                          <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.subCols.method}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {subList.map((r) => (
+                          <tr key={r.id} className="border-b border-line last:border-0">
+                            <td className="max-w-[180px] p-2">
+                              <b className="block truncate text-[11.5px] font-bold text-ink">{r.name}</b>
+                            </td>
+                            <td className="p-2 text-[10.5px] text-ink2">{c.users.plans[r.plan]}</td>
+                            <td className="p-2 text-[10.5px] text-ink2">{d.subStates[r.state]}</td>
+                            <td dir="ltr" className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">
+                              {r.renewsAt}
+                            </td>
+                            <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{r.method}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            )}
+
+            {tab === 'tx' && (
+              <>
+                <div className="flex flex-wrap items-center gap-1">
+                  {(['all', 'paid', 'pending', 'refunded', 'failed'] as (Transaction['state'] | 'all')[]).map((s) => (
+                    <button key={s} type="button" onClick={() => setTxState(s)} aria-pressed={txState === s} className={pill(txState === s)}>
+                      {s === 'all' ? d.all : d.txStates[s]}
+                    </button>
+                  ))}
+                </div>
+                {txList.length === 0 ? (
+                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.empty}</p>
+                ) : (
+                  <div className="card overflow-hidden p-0">
+                    <table className="w-full border-collapse">
+                      <thead>
+                        <tr className="border-b border-line text-[10px] text-ink3">
+                          <th className="p-2 text-start font-semibold">{d.txCols.id}</th>
+                          <th className="p-2 text-start font-semibold">{d.txCols.user}</th>
+                          <th className="p-2 text-start font-semibold">{d.txCols.amount}</th>
+                          <th className="p-2 text-start font-semibold">{d.txCols.state}</th>
+                          <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.txCols.method}</th>
+                          <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.txCols.at}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {txList.map((r) => (
+                          <tr key={r.id} className="border-b border-line last:border-0">
+                            <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">
+                              {r.id}
+                            </td>
+                            <td className="max-w-[160px] truncate p-2 text-[11.5px] text-ink2">{r.user}</td>
+                            <td className="p-2 font-en text-[11px] font-bold text-ink">
+                              {r.amount === null ? <span className="text-[10px] font-normal text-ink3">{d.noAmount}</span> : r.amount.toLocaleString('en-US')}
+                            </td>
+                            <td className="p-2">
+                              <span className={'rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ' + txTone(r.state)}>
+                                {d.txStates[r.state]}
+                              </span>
+                            </td>
+                            <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{r.method}</td>
+                            <td dir="ltr" className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">
+                              {r.at}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </>
+            )}
+
+            {tab === 'plans' && (
+              <>
+                <b className="text-[12px] font-bold text-ink">{d.priceTitle}</b>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {PLAN_IDS.map((id) => (
+                    <label key={id} className="card flex flex-col gap-1 p-3">
+                      <b className="text-[11.5px] font-bold text-ink">{id === 'kids' ? t.kidsLock.planName : t.subscription[id === 'm1' ? 'perMonth' : id === 'm2' ? 'perTwoMonths' : 'perYear']}</b>
+                      <span className="flex items-center gap-1.5">
+                        <input
+                          value={prices[id] === null ? '' : String(prices[id])}
+                          onChange={(e) => setPrice(id, e.target.value)}
+                          inputMode="numeric"
+                          dir="ltr"
+                          placeholder={d.priceEmpty}
+                          aria-label={d.pricePer[id]}
+                          className="h-8 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-2 font-en text-[12px] font-bold text-ink outline-none placeholder:text-[10.5px] placeholder:font-normal placeholder:text-ink3 focus:border-gold/60"
+                        />
+                        <span className="text-[10px] text-ink3">{t.subscription.currency}</span>
+                      </span>
+                      <span className="text-[10px] text-ink3">{d.pricePer[id]}</span>
+                    </label>
+                  ))}
+                </div>
+                <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.priceNote}</p>
+              </>
+            )}
+
+            {tab === 'coupons' && (
+              <div className="card overflow-hidden p-0">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="border-b border-line text-[10px] text-ink3">
+                      <th className="p-2 text-start font-semibold">{d.couponCols.code}</th>
+                      <th className="p-2 text-start font-semibold">{d.couponCols.off}</th>
+                      <th className="p-2 text-start font-semibold">{d.couponCols.used}</th>
+                      <th className="p-2 text-start font-semibold">{d.couponCols.expires}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {coupons.map((r) => (
+                      <tr key={r.code} className="border-b border-line last:border-0">
+                        <td dir="ltr" className="p-2 font-en text-[11px] font-bold text-ink">
+                          {r.code}
+                        </td>
+                        <td className="p-2 font-en text-[10.5px] text-ink2">{r.off}%</td>
+                        <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">
+                          {r.used} / {r.cap}
+                        </td>
+                        <td dir="ltr" className="p-2 font-en text-[10px] text-ink3">
+                          {r.expiresAt}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
+        )}
+
+        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.moneyNote}</p>
+      </div>
+    </AdminShell>
+  );
+}

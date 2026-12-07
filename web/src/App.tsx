@@ -92,6 +92,7 @@ const AdminHome = screen(() => import('./admin/AdminHome'), 'AdminHome');
 const AdminUsers = screen(() => import('./admin/AdminUsers'), 'AdminUsers');
 const AdminUser = screen(() => import('./admin/AdminUser'), 'AdminUser');
 const AdminContent = screen(() => import('./admin/AdminContent'), 'AdminContent');
+const AdminBilling = screen(() => import('./admin/AdminBilling'), 'AdminBilling');
 const Admin = screen(() => import('./screens/Admin'), 'Admin');
 const AdminReports = screen(() => import('./screens/Admin'), 'AdminReports');
 const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
@@ -164,6 +165,7 @@ const BUILT: Record<string, ComponentType> = {
   '/admin': AdminHome,
   '/admin/users': AdminUsers,
   '/admin/content': AdminContent,
+  '/admin/billing': AdminBilling,
   '/admin/hub': Admin,
   '/admin/reports': AdminReports,
   '/messages': Messages,
