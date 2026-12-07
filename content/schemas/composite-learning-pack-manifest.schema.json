@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://luxa.example/schemas/composite-learning-pack-manifest.schema.json",
   "title": "LUXA Composite Learning Pack Manifest",
   "description": "Derived offline manifest for ordered learning activities. A valid schema instance is not by itself approval to import or publish.",
   "type": "object",
