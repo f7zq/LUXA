@@ -9,10 +9,9 @@
     "content/learning_90_day_packs.json",
     "content/lexicon_learning_stage_map.json",
     "content/stories_additional_23.json",
-    "content/library_story_catalogue_45_draft.json",
-    "content/learning_asset_manifest.json"
+    "content/library_story_catalogue_45_draft.json"
   ],
-  "method": "Deterministic structural checks. Story IDs are resolved across canonical content plus the separate 23-row story draft file. Daily direct counts include only the four *_item_ids arrays.",
+  "method": "Deterministic structural validation; answer-option comparison preserves case after NFC/whitespace normalization so capitalization questions are not incorrectly treated as duplicates.",
   "stats": {
     "canonical_content_rows": 3111,
     "canonical_unique_ids": 3111,
@@ -22,21 +21,17 @@
     "daily_packs": 90,
     "additional_story_rows": 23,
     "catalogue_stories": 45,
-    "total_findings": 151,
+    "total_findings": 147,
     "by_rule": {
       "DAILY_PACK_DIRECT_LIMIT": 56,
-      "MCQ_ANSWER_KEY_INVALID": 2,
-      "MCQ_DUPLICATE_OPTIONS": 2,
       "STORY_NOT_APPROVED": 45,
       "STORY_EDITORIAL_REVIEW_REQUIRED": 23,
       "STORY_HUMAN_REVIEW_PENDING": 23
     },
     "by_severity": {
-      "medium": 147,
-      "critical": 2,
-      "high": 2
+      "medium": 147
     },
-    "blocking_findings": 151
+    "blocking_findings": 147
   },
   "findings": [
     {
@@ -44,1057 +39,1029 @@
       "severity": "medium",
       "blocking": true,
       "entity": "day-11",
-      "detail": "62 direct item IDs; documented consumer limit=20"
+      "detail": "62 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-12",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-13",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-15",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-16",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-17",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-18",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-19",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-20",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-22",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-23",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-24",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-25",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-26",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-27",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-29",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-30",
-      "detail": "59 direct item IDs; documented consumer limit=20"
+      "detail": "59 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-31",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-32",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-33",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-34",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-36",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-37",
-      "detail": "59 direct item IDs; documented consumer limit=20"
+      "detail": "59 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-38",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-39",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-40",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-41",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-43",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-44",
-      "detail": "59 direct item IDs; documented consumer limit=20"
+      "detail": "59 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-45",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-46",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-47",
-      "detail": "60 direct item IDs; documented consumer limit=20"
+      "detail": "60 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-48",
-      "detail": "61 direct item IDs; documented consumer limit=20"
+      "detail": "61 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-50",
-      "detail": "58 direct item IDs; documented consumer limit=20"
+      "detail": "58 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-51",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-52",
-      "detail": "46 direct item IDs; documented consumer limit=20"
+      "detail": "46 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-53",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-54",
-      "detail": "45 direct item IDs; documented consumer limit=20"
+      "detail": "45 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-55",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-57",
-      "detail": "46 direct item IDs; documented consumer limit=20"
+      "detail": "46 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-58",
-      "detail": "47 direct item IDs; documented consumer limit=20"
+      "detail": "47 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-59",
-      "detail": "46 direct item IDs; documented consumer limit=20"
+      "detail": "46 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-60",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-61",
-      "detail": "45 direct item IDs; documented consumer limit=20"
+      "detail": "45 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-62",
-      "detail": "46 direct item IDs; documented consumer limit=20"
+      "detail": "46 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-64",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-65",
-      "detail": "45 direct item IDs; documented consumer limit=20"
+      "detail": "45 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-66",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-67",
-      "detail": "46 direct item IDs; documented consumer limit=20"
+      "detail": "46 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-68",
-      "detail": "47 direct item IDs; documented consumer limit=20"
+      "detail": "47 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-69",
-      "detail": "46 direct item IDs; documented consumer limit=20"
+      "detail": "46 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-71",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-72",
-      "detail": "45 direct item IDs; documented consumer limit=20"
+      "detail": "45 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-73",
-      "detail": "48 direct item IDs; documented consumer limit=20"
+      "detail": "48 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-74",
-      "detail": "46 direct item IDs; documented consumer limit=20"
+      "detail": "46 direct item IDs; limit=20"
     },
     {
       "rule": "DAILY_PACK_DIRECT_LIMIT",
       "severity": "medium",
       "blocking": true,
       "entity": "day-75",
-      "detail": "45 direct item IDs; documented consumer limit=20"
-    },
-    {
-      "rule": "MCQ_ANSWER_KEY_INVALID",
-      "severity": "critical",
-      "blocking": true,
-      "entity": "f03",
-      "detail": "q0: answer=\"My name is Sara.\"; matching_options=4"
-    },
-    {
-      "rule": "MCQ_DUPLICATE_OPTIONS",
-      "severity": "high",
-      "blocking": true,
-      "entity": "f03",
-      "detail": "q0"
-    },
-    {
-      "rule": "MCQ_ANSWER_KEY_INVALID",
-      "severity": "critical",
-      "blocking": true,
-      "entity": "f06",
-      "detail": "q2: answer=\"Today is Monday.\"; matching_options=4"
-    },
-    {
-      "rule": "MCQ_DUPLICATE_OPTIONS",
-      "severity": "high",
-      "blocking": true,
-      "entity": "f06",
-      "detail": "q2"
+      "detail": "45 direct item IDs; limit=20"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-01",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-01",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-02",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-02",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-03",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-03",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-04",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-04",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-05",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-05",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-01",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-02",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-03",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-04",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-05",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-06",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-07",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-08",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-08",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-09",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-09",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-10",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-10",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-03",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-04",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-01",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-05",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-02",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-06",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-06",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-07",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-07",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-08",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-08",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-09",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-09",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-10",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-10",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-01",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-02",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-03",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-04",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-05",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-06",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-06",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-07",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-07",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-08",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-08",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-09",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-09",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-10",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-10",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-01",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-02",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-03",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-04",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-05",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-06",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-06",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-07",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-07",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-08",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-08",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-09",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-09",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_NOT_APPROVED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-10",
-      "detail": "publication_status=draft"
+      "detail": "status=draft"
     },
     {
       "rule": "STORY_EDITORIAL_REVIEW_REQUIRED",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-10",
-      "detail": "editorial_review_required=true"
+      "detail": "Editorial review required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-01",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-02",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-03",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-04",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-foundation-05",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-08",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-09",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a1-10",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-06",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-07",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-08",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-09",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-a2-10",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-06",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-07",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-08",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-09",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b1-10",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-06",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-07",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-08",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-09",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     },
     {
       "rule": "STORY_HUMAN_REVIEW_PENDING",
       "severity": "medium",
       "blocking": true,
       "entity": "st-b2-10",
-      "detail": "content_review.status=editorial-review-required"
+      "detail": "status=editorial-review-required"
     }
   ]
 }
