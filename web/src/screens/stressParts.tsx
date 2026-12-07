@@ -13,7 +13,7 @@ import { STRESS_COUNTS, stressData, stressRings, stressSearch, type SPost } from
 
    VIRTUAL is the one switch this file carries: false lays every record out at once, true keeps only the window
    on screen. The measurement runs the same build both ways. */
-const VIRTUAL = false;
+const VIRTUAL = true;
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 

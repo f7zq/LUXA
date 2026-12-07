@@ -30,6 +30,9 @@ export function VirtualList({
   gap = 0,
   className = '',
   label = '',
+  /** The container element: `ul` when the rows are list items, so the markup stays a real list. */
+  tag = 'div' as 'div' | 'ul',
+  rowTag = 'div' as 'div' | 'li',
   /** How far down the list the window may run before more rows are asked for. */
   onNearEnd,
 }: {
@@ -42,6 +45,8 @@ export function VirtualList({
   gap?: number;
   className?: string;
   label?: string;
+  tag?: 'div' | 'ul';
+  rowTag?: 'div' | 'li';
   onNearEnd?: () => void;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -153,19 +158,27 @@ export function VirtualList({
     else nodes.current.delete(index);
   }, []);
 
+  const Tag = tag as React.ElementType;
+  const RowTag = rowTag as React.ElementType;
   return (
-    <div ref={hostRef} className={className} style={{ position: 'relative', height: total }} role="list" aria-label={label || undefined}>
+    <Tag
+      ref={(el: HTMLElement | null) => {
+        hostRef.current = el as HTMLDivElement | null;
+      }}
+      className={className}
+      style={{ position: 'relative', height: total }}
+      aria-label={label || undefined}
+    >
       {rows.map((r) => (
-        <div
+        <RowTag
           key={rowKey ? rowKey(r.index) : r.index}
           ref={setNode(r.index)}
-          role="listitem"
           style={{ position: 'absolute', top: r.top, insetInlineStart: 0, insetInlineEnd: 0 }}
         >
           {row(r.index)}
-        </div>
+        </RowTag>
       ))}
-    </div>
+    </Tag>
   );
 }
 

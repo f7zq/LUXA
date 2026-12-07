@@ -2,6 +2,7 @@ import { PlusBadge } from './PlusBadge';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
+import { VirtualList } from './Virtual';
 import { useStore } from '../store';
 import { CAPS } from '../lib/caps';
 import { handleOf, members } from '../content/members';
@@ -528,6 +529,47 @@ export function CommentThread({
 
   return (
     <>
+    {roots.length > 60 ? (
+      /* A thread with thousands of comments draws the window on screen instead of the whole list: the same rows,
+         the same markup, but the page does not have to lay out what nobody is looking at. */
+      <VirtualList
+        tag="ul"
+        rowTag="li"
+        className={'m-0 flex list-none flex-col gap-1.5 ' + className}
+        count={roots.length}
+        estimate={92}
+        gap={6}
+        rowKey={(i) => roots[i].id}
+        label={String(roots.length)}
+        row={(i) => {
+          const row = roots[i];
+          const answers = children.get(row.id) ?? [];
+          return (
+            <Fragment key={row.id}>
+              {draw(row, false)}
+              {answers.length > 0 ? (
+                <>
+                  <button
+                    type="button"
+                    aria-expanded={open[row.id] === true}
+                    onClick={() => setOpen((o) => ({ ...o, [row.id]: !o[row.id] }))}
+                    className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold text-goldBright"
+                  >
+                    <span aria-hidden="true" className="h-px w-4 bg-gold/50" />
+                    {open[row.id] ? hideRepliesLabel : showRepliesLabel.replace('{n}', String(answers.length))}
+                  </button>
+                  {open[row.id] ? (
+                    <ul className="m-0 ms-6 mt-1.5 flex list-none flex-col gap-1.5 border-s-2 border-s-gold/60 ps-2.5">
+                      {answers.map((child) => draw(child, true))}
+                    </ul>
+                  ) : null}
+                </>
+              ) : null}
+            </Fragment>
+          );
+        }}
+      />
+    ) : (
     <ul className={'m-0 flex list-none flex-col gap-1.5 ' + className}>
       {roots.map((row) => {
         const answers = children.get(row.id) ?? [];
@@ -560,6 +602,7 @@ export function CommentThread({
         );
       })}
     </ul>
+    )}
     {toast ? <Toast text={toast} /> : null}
     </>
   );
