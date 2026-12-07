@@ -54,6 +54,8 @@
 - [بيانات إثراء المفردات — الدفعة الثلاثون](../../content/enrichment/vocabulary_enrichment_batch_30_b2.json)
 - [تقرير التحقق من دفعة إثراء المفردات الحادية والثلاثين (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-31-REPORT.md)
 - [بيانات إثراء المفردات — الدفعة الحادية والثلاثون](../../content/enrichment/vocabulary_enrichment_batch_31_b2.json)
+- [تقرير التحقق من دفعة إثراء المفردات الثانية والثلاثين (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-32-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة الثانية والثلاثون](../../content/enrichment/vocabulary_enrichment_batch_32_b2.json)
 
 ## 3. النطق وMouth Coach
 
