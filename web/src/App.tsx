@@ -97,6 +97,7 @@ const AdminCommunity = screen(() => import('./admin/AdminCommunity'), 'AdminComm
 const AdminReportsPanel = screen(() => import('./admin/AdminReports'), 'AdminReports');
 const AdminMessages = screen(() => import('./admin/AdminMessages'), 'AdminMessages');
 const AdminSupport = screen(() => import('./admin/AdminSupport'), 'AdminSupport');
+const AdminSettings = screen(() => import('./admin/AdminSettings'), 'AdminSettings');
 const Admin = screen(() => import('./screens/Admin'), 'Admin');
 const AdminReports = screen(() => import('./screens/Admin'), 'AdminReports');
 const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
@@ -173,6 +174,7 @@ const BUILT: Record<string, ComponentType> = {
   '/admin/community': AdminCommunity,
   '/admin/messages': AdminMessages,
   '/admin/support': AdminSupport,
+  '/admin/settings': AdminSettings,
   '/admin/hub': Admin,
   '/admin/reports': AdminReportsPanel,
   '/admin/hub/reports': AdminReports,

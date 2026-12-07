@@ -23,7 +23,7 @@ const PATH: Record<Section, string> = {
   settings: '/admin/settings',
 };
 
-const READY: Section[] = ['home', 'users', 'content', 'billing', 'community', 'reports', 'messages', 'support'];
+const READY: Section[] = ['home', 'users', 'content', 'billing', 'community', 'reports', 'messages', 'support', 'settings'];
 
 export function AdminShell({ section, title, children }: { section: Section; title: string; children: ReactNode }) {
   const c = useAdminCopy();
