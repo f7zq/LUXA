@@ -54,6 +54,7 @@ const Reset = screen(() => import('./screens/Reset'), 'Reset');
 const ResetNew = screen(() => import('./screens/ResetNew'), 'ResetNew');
 const Landing = screen(() => import('./screens/Landing'), 'Landing');
 const Home = screen(() => import('./screens/Home'), 'Home');
+const Points = screen(() => import('./screens/Points'), 'Points');
 const Lesson = screen(() => import('./screens/Lesson'), 'Lesson');
 const Unit3 = screen(() => import('./screens/Unit3'), 'Unit3');
 const Review = screen(() => import('./screens/Review'), 'Review');
@@ -162,7 +163,7 @@ const BUILT: Record<string, ComponentType> = {
   '/profile': Profile,
   /* النقاط lives on the achievements screen, which is where the sidebar tab already goes; the route keeps an
      older link from landing on a missing page. */
-  '/points': () => <Navigate to="/profile/achievements" replace />,
+  '/points': Points,
   '/profile/achievements': ProfileAchievements,
   '/settings': () => <ProfileSettings standalone />,
   '/profile/settings': () => <Navigate to="/settings" replace />,

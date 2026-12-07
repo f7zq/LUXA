@@ -100,7 +100,7 @@ export function LessonWord() {
      reader's points and streak move once, here. */
   const next = () => {
     learnWord(rec);
-    addPoints(REWARD.word);
+    addPoints(REWARD.word, 'word');
     touch();
     nav('/practice', { state: { word: w.word } });
   };

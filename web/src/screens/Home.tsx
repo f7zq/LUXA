@@ -13,6 +13,7 @@ import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
 import { useStore, type OwnPost } from '../store';
 import { ClampText } from '../ui/ClampText';
+import { Toast } from '../ui/Toast';
 import { isBirthdayToday } from '../lib/birthday';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
@@ -517,13 +518,39 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
 
 /* The options on a post itself. Everyone gets save, copy and report; the reader's own post carries edit and delete
    above them, because those two rewrite the post the feed is holding. */
-function PostMenu({ label, id, onEdit, onDelete }: { label: string; id: string; onEdit?: () => void; onDelete?: () => void }) {
+function PostMenu({
+  label,
+  id,
+  author,
+  onEdit,
+  onDelete,
+}: {
+  label: string;
+  id: string;
+  /** Who wrote the post, so the menu can mute or block them. The reader's own post carries no such row. */
+  author?: { handle: string; name: string };
+  onEdit?: () => void;
+  onDelete?: () => void;
+}) {
   const { t } = useI18n();
-  const { s, toggleSave } = useStore();
+  const d = t.objectActions;
+  const { s, toggleSave, toggleHide, toggleMute, toggleBlock, report } = useStore();
+  const [toast, setToast] = useState('');
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(''), 2200);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
   const saved = s.saved[id] === true;
+  const hidden = s.hidden[id] === true;
+  const self = s.profile.username ? 'UR_' + s.profile.username : '';
+  const other = Boolean(author && author.handle && author.handle !== self);
+  const muted = author ? s.muted.includes(author.handle) : false;
+  const blocked = author ? s.blocked.includes(author.handle) : false;
   const item =
     'cursor-pointer rounded-[8px] px-3 py-2 text-sm2 text-ink2 outline-none data-[highlighted]:bg-surface3';
   return (
+    <>
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <button type="button" aria-label={label} className="p-1 text-base leading-none tracking-[0.1em] text-ink3">
@@ -551,16 +578,58 @@ function PostMenu({ label, id, onEdit, onDelete }: { label: string; id: string; 
           </DropdownMenu.Item>
           <DropdownMenu.Item
             className={item}
-            onSelect={() => void navigator.clipboard?.writeText(location.href)}
+            onSelect={() => {
+              void navigator.clipboard?.writeText(location.href);
+              setToast(d.copied);
+            }}
           >
-            {t.home.copyLink}
+            {d.copy}
           </DropdownMenu.Item>
-          <DropdownMenu.Item className={item} onSelect={() => undefined}>
-            {t.home.postActions.report}
+          <DropdownMenu.Item
+            className={item}
+            onSelect={() => {
+              toggleHide(id);
+              setToast(hidden ? d.shown : d.hidden);
+            }}
+          >
+            {hidden ? d.unhide : d.hide}
           </DropdownMenu.Item>
+          <DropdownMenu.Item
+            className={item}
+            onSelect={() => {
+              report('post', id, author?.name ?? t.home.composer.you);
+              setToast(d.reported);
+            }}
+          >
+            {d.report}
+          </DropdownMenu.Item>
+          {other && author ? (
+            <DropdownMenu.Item
+              className={item}
+              onSelect={() => {
+                toggleMute(author.handle);
+                setToast(muted ? d.unmuted : d.muted);
+              }}
+            >
+              {muted ? d.unmute : d.mute}
+            </DropdownMenu.Item>
+          ) : null}
+          {other && author ? (
+            <DropdownMenu.Item
+              className={item}
+              onSelect={() => {
+                toggleBlock(author.handle);
+                setToast(blocked ? d.unblocked : d.blocked);
+              }}
+            >
+              {blocked ? d.unblock : d.block}
+            </DropdownMenu.Item>
+          ) : null}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
+    {toast ? <Toast text={toast} /> : null}
+    </>
   );
 }
 
@@ -827,7 +896,10 @@ function NewPost({ post }: { post: OwnPost }) {
 
 function PostOne() {
   const { t } = useI18n();
+  /* a post the reader hid leaves the feed on this device, and the menu brings it back */
+  const hidden = useStore().s.hidden['post-1'] === true;
   const p = t.home.posts[0];
+  if (hidden) return null;
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
@@ -840,7 +912,7 @@ function PostOne() {
             <span dir="ltr">{p.handle}</span> · {p.meta}
           </span>
         </Link>
-        <PostMenu label={p.menu} id="post-1" />
+        <PostMenu label={p.menu} id="post-1" author={{ handle: p.handle, name: p.name }} />
       </div>
       <p className="m-0 text-body2 text-inkStrong">
         {p.body} <strong className="font-bold text-inkStrong">{p.bodyStrong}</strong>
@@ -860,7 +932,9 @@ function PostOne() {
 
 function PostTwo() {
   const { t } = useI18n();
+  const hidden = useStore().s.hidden['post-2'] === true;
   const p = t.home.posts[1];
+  if (hidden) return null;
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
@@ -873,7 +947,7 @@ function PostTwo() {
             <span dir="ltr">{p.handle}</span> · {p.meta}
           </span>
         </Link>
-        <PostMenu label={p.menu} id="post-2" />
+        <PostMenu label={p.menu} id="post-2" author={{ handle: p.handle, name: p.name }} />
       </div>
       <p className="m-0 text-body2 text-inkStrong">{p.body}</p>
       <div className="flex flex-col gap-2">

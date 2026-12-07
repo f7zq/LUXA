@@ -26,6 +26,12 @@ export type Convo = { id: string; name: string; initials: string };
 export type Feedback = { id: string; author: string; initials: string; text: string; at: string };
 export type Story = { id: string; author: string; initials: string; body: string; note: string; at: string };
 
+/** One reason the reader was awarded points, kept so the points screen can show real history. */
+export type PointEntry = { id: string; label: 'word' | 'practice' | 'game' | 'lesson' | 'assessment'; n: number; at: string };
+
+/** Something the reader reported. There is no server, so it waits in this browser for the panel's queue. */
+export type Report = { id: string; kind: 'post' | 'comment' | 'message' | 'profile'; target: string; name: string; at: string };
+
 export type Order = { id: string; term: string; total: string; amount: number; at: string; status: 'review' | 'paid' | 'canceled' };
 
 export type State = {
@@ -74,6 +80,15 @@ export type State = {
   claps: Record<string, boolean>;
   /** The display mode the account keeps; `auto` follows the device. */
   themeChoice: ThemeChoice;
+  /** Every award the reader earned in this browser, newest first. */
+  pointLog: PointEntry[];
+  /** What the reader reported, newest first. The panel's moderation queue reads this. */
+  reports: Report[];
+  /** Objects the reader hid for themselves, by key. Nothing is deleted. */
+  hidden: Record<string, boolean>;
+  /** Authors the reader muted or blocked on this device. */
+  muted: string[];
+  blocked: string[];
 };
 
 const EMPTY: State = {
@@ -117,6 +132,11 @@ const EMPTY: State = {
   feedback: {},
   claps: {},
   themeChoice: 'auto',
+  pointLog: [],
+  reports: [],
+  hidden: {},
+  muted: [],
+  blocked: [],
 };
 
 /* A local calendar day, so a streak follows the reader's own midnight and not UTC's. */
@@ -172,7 +192,16 @@ export type Store = {
   retrySave: () => void;
   /** Marks today as an active day: the streak grows once a day and starts again after a gap. */
   touch: () => void;
-  addPoints: (n: number) => void;
+  addPoints: (n: number, label?: PointEntry['label']) => void;
+  /** Sends an object to the panel's moderation queue. */
+  report: (kind: Report['kind'], target: string, name: string) => void;
+  /** Hides an object for the reader only; the same call brings it back. */
+  toggleHide: (key: string) => void;
+  toggleMute: (handle: string) => void;
+  toggleBlock: (handle: string) => void;
+  /** Rewrites or removes one of the reader's own comments. */
+  editComment: (id: string, body: string) => void;
+  deleteComment: (id: string) => void;
   learnWord: (w: Word) => void;
   skipWord: (w: Word) => void;
   toggleSavedWord: (w: Word) => void;
@@ -254,11 +283,37 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
      identity. That matters: a screen that calls one inside an effect would otherwise loop, because every state
      change would hand it a new function. */
   const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification'>>(() => {
-    const addPoints = (n: number) => patch((p) => ({ ...p, points: Math.max(0, p.points + n) }));
+    const addPoints = (n: number, label?: PointEntry['label']) =>
+      patch((p) => ({
+        ...p,
+        points: Math.max(0, p.points + n),
+        pointLog: label
+          ? [{ id: uid('pt'), label, n, at: new Date().toISOString() }, ...(p.pointLog ?? [])].slice(0, 50)
+          : p.pointLog ?? [],
+      }));
 
     return {
       touch,
       addPoints,
+      report: (kind, target, name) =>
+        patch((p) => ({
+          ...p,
+          reports: [{ id: uid('rep'), kind, target, name, at: new Date().toISOString() }, ...(p.reports ?? [])].slice(0, 200),
+        })),
+      toggleHide: (key) => patch((p) => ({ ...p, hidden: { ...p.hidden, [key]: !p.hidden[key] } })),
+      toggleMute: (handle) =>
+        patch((p) => ({
+          ...p,
+          muted: p.muted.includes(handle) ? p.muted.filter((h) => h !== handle) : [...p.muted, handle],
+        })),
+      toggleBlock: (handle) =>
+        patch((p) => ({
+          ...p,
+          blocked: p.blocked.includes(handle) ? p.blocked.filter((h) => h !== handle) : [...p.blocked, handle],
+        })),
+      editComment: (id, body) =>
+        patch((p) => ({ ...p, commentLog: p.commentLog.map((c) => (c.id === id ? { ...c, body } : c)) })),
+      deleteComment: (id) => patch((p) => ({ ...p, commentLog: p.commentLog.filter((c) => c.id !== id) })),
       learnWord: (w) =>
         patch((p) =>
           p.wordsLearned.some((x) => x.word === w.word)

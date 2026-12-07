@@ -5,6 +5,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { SEARCH_ROWS, KINDS, type Kind, type SearchRow } from '../lib/searchIndex';
 
 /* 26 · 89 — /search. بحث واحد على كل المحتوى: كلمات ودرس ومكتبة.
    الكتابة بترشّح فعلًا، وشرائح النوع بترشّح بالتصنيف، والعدّاد بيتحرّك معاهم. */
@@ -12,23 +13,9 @@ import { useStore } from '../store';
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 
-type Kind = 'word' | 'lesson' | 'library';
-
-/* Every result opens the screen that holds it, so a search is a way into the app and not a list to look at. */
-type Row = { kind: Kind; term: string; gloss: string; en: { term: string; gloss: string }; sub: string; kw: string; to: string };
-
-/* Each row carries its own English wording, because these results are sample content rather than dictionary
-   strings: an English screen has to show English results instead of Arabic ones sitting inside it. The search
-   text matches either language, so the same query works whichever language the reader is in. */
-const RESULTS: Row[] = [
-  { kind: 'word', term: 'context', gloss: 'السياق', en: { term: 'context', gloss: 'the context' }, sub: 'r1', kw: 'context سياق context', to: '/dictionary' },
-  { kind: 'word', term: 'content', gloss: 'المحتوى', en: { term: 'content', gloss: 'the content' }, sub: 'r2', kw: 'content محتوى context', to: '/dictionary' },
-  { kind: 'lesson', term: 'كلمات في السياق', gloss: '', en: { term: 'Words in context', gloss: '' }, sub: 'r3', kw: 'context سياق كلمات lesson', to: '/lesson/new-word' },
-  { kind: 'library', term: 'كيف نتعلّم من السياق لا من الحفظ', gloss: '', en: { term: 'Learning from context, not memorising', gloss: '' }, sub: 'r4', kw: 'context سياق تعلم article', to: '/library/story' },
-  { kind: 'lesson', term: 'المفردات المتشابهة', gloss: '', en: { term: 'Words that look alike', gloss: '' }, sub: 'r5', kw: 'context مفردات lesson', to: '/practice' },
-];
-
-const KINDS: Kind[] = ['word', 'lesson', 'library'];
+/* The rows live in one index the top bar's field reads too, so a word typed there finds what this page finds. */
+type Row = SearchRow;
+const RESULTS: SearchRow[] = SEARCH_ROWS;
 type K = keyof typeof import('../content/strings.en').en.searchPage;
 
 export function Search() {

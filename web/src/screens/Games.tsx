@@ -45,7 +45,7 @@ export function Games() {
   /* Playing a duel is a finished piece of work, so it pays the way a lesson does and keeps the streak. */
   const playDuel = (id: string) => {
     setDuels((ds) => ds.map((d) => (d.id === id ? { ...d, state: 'waiting' } : d)));
-    addPoints(REWARD.game);
+    addPoints(REWARD.game, 'game');
     touch();
     say(g.played);
   };

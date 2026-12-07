@@ -4,6 +4,8 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { handleOf, members } from '../content/members';
 import { applyMention, mentionQuery, splitMentions } from '../lib/mentions';
+import { ObjectMenu, type MenuItem } from './ObjectMenu';
+import { Toast } from './Toast';
 
 /* The field every comment box uses. A mention is a token, not text: a handle written at the start of the value is
    lifted out of the input and drawn as a gold chip carrying the member's name, so a reply reads as being to that
@@ -331,8 +333,18 @@ export function CommentThread({
   className?: string;
 }) {
   if (rows.length === 0) return null;
-  /* The pinned comment leads the list; everything else keeps the order it came in. */
-  const ordered = pinnedId ? [...rows].sort((a, b) => (a.id === pinnedId ? -1 : b.id === pinnedId ? 1 : 0)) : rows;
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  /* The «···» menu on a comment: the same actions a post carries, and edit and delete only on the reader's own. */
+  const { t } = useI18n();
+  const d = t.objectActions;
+  const { s, toggleSave, toggleHide, toggleMute, toggleBlock, report, editComment, deleteComment } = useStore();
+  const [toast, setToast] = useState('');
+  const [editingId, setEditingId] = useState('');
+  const [editDraft, setEditDraft] = useState('');
+  /* The pinned comment leads the list; everything else keeps the order it came in. A comment the reader hid
+     leaves the list on this device, and its menu brings it back. */
+  const live = rows.filter((r) => s.hidden['c:' + r.id] !== true);
+  const ordered = pinnedId ? [...live].sort((a, b) => (a.id === pinnedId ? -1 : b.id === pinnedId ? 1 : 0)) : live;
   /* A reply hangs under the comment it answers, behind a thin gold rule, instead of sitting in the list as if it
      were another top-level comment. A reply whose parent is gone falls back to the list. */
   const byId = new Map(ordered.map((r) => [r.id, r]));
@@ -345,8 +357,76 @@ export function CommentThread({
     children.set(parent.id, list);
   }
   const roots = ordered.filter((row) => !(row.replyTo && row.replyTo !== row.id && byId.has(row.replyTo)));
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(''), 2200);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+  const say = (line: string) => setToast(line);
 
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const menuFor = (row: ThreadRow, isSelf: boolean): MenuItem[] => {
+    const key = 'c:' + row.id;
+    const saved = s.saved[key] === true;
+    const hidden = s.hidden[key] === true;
+    const muted = row.handle !== '' && s.muted.includes(row.handle);
+    const blocked = row.handle !== '' && s.blocked.includes(row.handle);
+    return [
+      ...(isSelf
+        ? [
+            {
+              key: 'edit',
+              label: d.edit,
+              run: () => {
+                setEditingId(row.id);
+                setEditDraft(row.text);
+              },
+            },
+            { key: 'delete', label: d.delete, run: () => deleteComment(row.id) },
+          ]
+        : []),
+      { key: 'save', label: saved ? d.unsave : d.save, run: () => toggleSave(key) },
+      {
+        key: 'copy',
+        label: d.copy,
+        run: () => {
+          void navigator.clipboard?.writeText(location.href);
+          say(d.copied);
+        },
+      },
+      {
+        key: 'hide',
+        label: hidden ? d.unhide : d.hide,
+        run: () => {
+          toggleHide(key);
+          say(hidden ? d.shown : d.hidden);
+        },
+      },
+      { key: 'report', label: d.report, run: () => {
+        report('comment', row.id, row.name);
+        say(d.reported);
+      } },
+      ...(row.handle !== '' && !isSelf
+        ? [
+            {
+              key: 'mute',
+              label: muted ? d.unmute : d.mute,
+              run: () => {
+                toggleMute(row.handle);
+                say(muted ? d.unmuted : d.muted);
+              },
+            },
+            {
+              key: 'block',
+              label: blocked ? d.unblock : d.block,
+              run: () => {
+                toggleBlock(row.handle);
+                say(blocked ? d.unblocked : d.blocked);
+              },
+            },
+          ]
+        : []),
+    ];
+  };
 
   const draw = (row: ThreadRow, nested: boolean) => {
     const isSelf = row.handle !== '' && row.handle.toLowerCase() === selfHandle.toLowerCase();
@@ -409,16 +489,42 @@ export function CommentThread({
               {replyLabel}
             </button>
           ) : null}
+          <ObjectMenu label={d.menu} items={menuFor(row, isSelf)} triggerClassName="text-[13px]" />
         </div>
         {nested && row.replyToName ? (
           <span className="mt-0.5 block text-[9px] font-semibold text-goldBright">{replyToLabel.replace('{name}', row.replyToName)}</span>
         ) : null}
-        <MentionText text={row.text} className="mt-0.5 text-[11px] leading-[1.8] text-ink2" />
+        {editingId === row.id ? (
+          <div className="mt-1 flex items-center gap-1.5">
+            <input
+              value={editDraft}
+              onChange={(e) => setEditDraft(e.target.value)}
+              aria-label={d.edit}
+              className="h-8 min-w-0 flex-1 rounded-md border border-line bg-surface2 px-2 text-[11px] text-ink outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                editComment(row.id, editDraft.trim());
+                setEditingId('');
+              }}
+              className="flex-none rounded-full bg-goldgrad px-2.5 py-1 text-[9.5px] font-bold text-goldInk"
+            >
+              {d.saveEdit}
+            </button>
+            <button type="button" onClick={() => setEditingId('')} className="flex-none text-[9.5px] font-semibold text-ink3">
+              {d.cancel}
+            </button>
+          </div>
+        ) : (
+          <MentionText text={row.text} className="mt-0.5 text-[11px] leading-[1.8] text-ink2" />
+        )}
       </li>
     );
   };
 
   return (
+    <>
     <ul className={'m-0 flex list-none flex-col gap-1.5 ' + className}>
       {roots.map((row) => {
         const answers = children.get(row.id) ?? [];
@@ -451,5 +557,7 @@ export function CommentThread({
         );
       })}
     </ul>
+    {toast ? <Toast text={toast} /> : null}
+    </>
   );
 }

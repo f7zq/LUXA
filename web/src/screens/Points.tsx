@@ -1,0 +1,89 @@
+import { Shell } from '../ui/Shell';
+import { useI18n } from '../i18n';
+import { useStore, REWARD } from '../store';
+
+/* The points screen: what the reader holds, how it is earned, and what moved it lately. Every figure comes from
+   the store and the award table the rest of the build already uses, so nothing here is a made-up number. With no
+   server the log lives in this browser, and the screen says so. */
+
+const RULES: { key: 'word' | 'practice' | 'game' | 'lesson' | 'assessment'; n: number }[] = [
+  { key: 'word', n: REWARD.word },
+  { key: 'practice', n: REWARD.practice },
+  { key: 'game', n: REWARD.game },
+  { key: 'lesson', n: REWARD.lesson },
+  { key: 'assessment', n: REWARD.assessment },
+];
+
+/** One level is 100 points: the same step the account card already uses. */
+const LEVEL_STEP = 100;
+
+export function Points() {
+  const { t, lang } = useI18n();
+  const d = t.pointsPage;
+  const { s } = useStore();
+  const level = 1 + Math.floor(s.points / LEVEL_STEP);
+  const into = s.points % LEVEL_STEP;
+  const log = s.pointLog ?? [];
+  const when = (at: string) =>
+    new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(at));
+
+  return (
+    <Shell path="/points" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+      <div className="flex flex-col gap-3">
+        <section className="card p-4">
+          <span className="text-meta text-ink3">{d.balance}</span>
+          <div className="mt-1 flex items-end gap-2">
+            <b className="font-en text-[34px] font-bold leading-none text-ink">{s.points}</b>
+            <span className="pb-1 text-meta text-ink3">{d.unit}</span>
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-2 text-meta text-ink2">
+            <span>
+              {d.level} <b className="font-en">{level}</b>
+            </span>
+            <span className="min-w-0 truncate">{d.next.replace('{n}', String(LEVEL_STEP - into))}</span>
+          </div>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface2">
+            <i className="block h-full rounded-full bg-goldgrad" style={{ width: into + '%' }} />
+          </div>
+        </section>
+
+        <section className="card p-4">
+          <h2 className="m-0 text-base2 font-bold">{d.how}</h2>
+          <ul className="m-0 mt-2 flex list-none flex-col p-0">
+            {RULES.map((r, i) => (
+              <li
+                key={r.key}
+                className={'flex items-center justify-between gap-2 py-2 text-sm2 ' + (i ? 'border-t border-line' : '')}
+              >
+                <span className="text-ink2">{d.earned[r.key]}</span>
+                <b className="flex-none font-en text-goldBright">+{r.n}</b>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="card p-4">
+          <h2 className="m-0 text-base2 font-bold">{d.history}</h2>
+          {log.length === 0 ? (
+            <p className="m-0 mt-2 text-meta leading-[1.9] text-ink3">{d.empty}</p>
+          ) : (
+            <ul className="m-0 mt-2 flex list-none flex-col p-0">
+              {log.slice(0, 12).map((e, i) => (
+                <li
+                  key={e.id}
+                  className={'flex items-center gap-2 py-2 text-sm2 ' + (i ? 'border-t border-line' : '')}
+                >
+                  <span className="min-w-0 flex-1 truncate text-ink2">{d.earned[e.label]}</span>
+                  <span className="flex-none font-en text-[10px] text-ink3">{when(e.at)}</span>
+                  <b className="flex-none font-en text-goldBright">+{e.n}</b>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <p className="m-0 text-[10px] leading-[1.9] text-ink3">{d.local}</p>
+      </div>
+    </Shell>
+  );
+}

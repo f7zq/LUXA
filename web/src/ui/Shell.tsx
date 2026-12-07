@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { Icon, type IconName } from './icons';
@@ -9,6 +9,8 @@ import { MoreProvider, MoreRows } from './ScreenLinks';
 import { NotifyHost } from './NotifyHost';
 import { useStore } from '../store';
 import { isAdmin } from '../lib/roles';
+import { members } from '../content/members';
+import { SEARCH_ROWS } from '../lib/searchIndex';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -36,7 +38,7 @@ const icon = (to: string): IconName => ICONS[to] ?? 'home';
 /* The nav list carries the mockup's own targets. Two of them name screens the approved set does not have:
    training lives on /practice and points live on the achievements screen, so the tab opens the screen that
    holds the thing it promises instead of landing on a page that is not there. */
-const TARGET: Record<string, string> = { '/learn/train': '/practice', '/points': '/profile/achievements' };
+const TARGET: Record<string, string> = { '/learn/train': '/practice' };
 const target = (to: string): string => TARGET[to] ?? to;
 /* Screens that live under a tab without sharing its route still light that tab up. */
 const SECTION: Record<string, string> = {
@@ -66,6 +68,176 @@ const isOn = (path: string, to: string) => {
   const p = SECTION[path] ?? path;
   return to === '/' ? p === '/' : p === to || p.startsWith(to + '/');
 };
+
+/* The field in the bar. It is a real field: typing shows results grouped by kind in place, and Enter carries the
+   word into the search page. Below the desktop width the bar keeps its icon, because a field that size would eat
+   the row. */
+function BarSearch() {
+  const { t, lang } = useI18n();
+  const d = t.barSearch;
+  const nav = useNavigate();
+  const { rememberSearch } = useStore();
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement | null>(null);
+  const field = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        field.current?.focus();
+        setOpen(true);
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const term = q.trim().toLowerCase();
+  const people = term
+    ? members
+        .map((m) => ({ handle: m.handle, name: t.members[m.key].name, initials: t.members[m.key].initials }))
+        .filter((m) => m.name.toLowerCase().includes(term) || m.handle.toLowerCase().includes(term))
+        .slice(0, 4)
+    : [];
+  const rows = term
+    ? SEARCH_ROWS.filter((r) =>
+        [r.term, r.gloss, r.en.term, r.en.gloss, r.kw].join(' ').toLowerCase().includes(term),
+      ).slice(0, 6)
+    : [];
+  const groups: { key: string; label: string; rows: typeof rows }[] = [
+    { key: 'word', label: d.words, rows: rows.filter((r) => r.kind === 'word') },
+    { key: 'lesson', label: d.lessons, rows: rows.filter((r) => r.kind === 'lesson') },
+    { key: 'library', label: d.library, rows: rows.filter((r) => r.kind === 'library') },
+  ].filter((g) => g.rows.length > 0);
+  const any = people.length > 0 || groups.length > 0;
+
+  const go = (to: string) => {
+    if (q.trim()) rememberSearch(q.trim());
+    setOpen(false);
+    nav(to);
+  };
+
+  return (
+    <>
+      {/* the phone keeps the icon: the bar has no room for a field */}
+      <Link
+        to="/search"
+        aria-label={t.app.search}
+        className="order-1 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:hidden"
+      >
+        <Icon name="search" size={17} />
+      </Link>
+      <div ref={box} className="relative order-1 hidden lg:mx-auto lg:block lg:h-9 lg:max-w-[520px] lg:flex-1">
+        <div className="flex h-9 items-center gap-2 rounded-full border border-line bg-surface3 px-3">
+          <span className="flex-none text-ink3">
+            <Icon name="search" size={17} />
+          </span>
+          <input
+            ref={field}
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setOpen(true);
+            }}
+            onFocus={() => setOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                go('/search?q=' + encodeURIComponent(q.trim()));
+              }
+            }}
+            placeholder={d.placeholder}
+            aria-label={d.label}
+            className="min-w-0 flex-1 bg-transparent text-[11.5px] text-ink outline-none placeholder:text-ink3/70"
+          />
+          {q ? (
+            <button
+              type="button"
+              aria-label={t.searchPage.clear}
+              onClick={() => {
+                setQ('');
+                field.current?.focus();
+              }}
+              className="flex-none text-ink3"
+            >
+              <Icon name="close" size={12} />
+            </button>
+          ) : (
+            <kbd className="flex-none rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3">⌘K</kbd>
+          )}
+        </div>
+        {open && term ? (
+          <div className="absolute inset-x-0 top-full z-50 mt-1.5 max-h-[420px] overflow-y-auto rounded-[10px] border border-line bg-surface p-1.5 shadow-pop">
+            {people.length > 0 ? (
+              <div className="mb-1">
+                <span className="block px-2 py-1 text-[9.5px] font-semibold text-ink3">{d.people}</span>
+                {people.map((m) => (
+                  <button
+                    key={m.handle}
+                    type="button"
+                    onClick={() => go('/u/' + m.handle)}
+                    className="flex w-full items-center gap-2 rounded-[8px] px-2 py-1.5 text-start hover:bg-surface3"
+                  >
+                    <span className="grid h-6 w-6 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-goldBright">
+                      {m.initials}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-[11.5px] font-semibold text-ink">{m.name}</span>
+                    <bdi dir="ltr" className="flex-none font-en text-[9.5px] text-ink3">
+                      {m.handle}
+                    </bdi>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            {groups.map((g) => (
+              <div key={g.key} className="mb-1">
+                <span className="block px-2 py-1 text-[9.5px] font-semibold text-ink3">{g.label}</span>
+                {g.rows.map((r) => (
+                  <button
+                    key={r.term}
+                    type="button"
+                    onClick={() => go(r.to)}
+                    className="flex w-full items-baseline gap-2 rounded-[8px] px-2 py-1.5 text-start hover:bg-surface3"
+                  >
+                    <span className="min-w-0 flex-1 truncate text-[11.5px] font-semibold text-ink">
+                      {lang === 'ar' ? r.term : r.en.term}
+                    </span>
+                    <span className="flex-none truncate text-[10px] text-ink3">
+                      {lang === 'ar' ? r.gloss : r.en.gloss}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ))}
+            {any ? (
+              <button
+                type="button"
+                onClick={() => go('/search?q=' + encodeURIComponent(q.trim()))}
+                className="mt-0.5 flex w-full items-center justify-between rounded-[8px] border-t border-line px-2 py-2 text-[10.5px] font-semibold text-goldBright"
+              >
+                <span>{d.all}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            ) : (
+              <p className="m-0 px-2 py-3 text-center text-[10.5px] text-ink3">{d.none}</p>
+            )}
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+}
 
 export function TopBar() {
   const { t } = useI18n();
@@ -140,15 +312,7 @@ export function TopBar() {
         {onSearch ? (
           <span aria-hidden="true" className="hidden lg:block lg:mx-auto lg:h-9 lg:max-w-[520px] lg:flex-1" />
         ) : (
-        <Link
-          to="/search"
-          aria-label={t.app.search}
-          className="order-1 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:order-1 lg:mx-auto lg:flex lg:h-9 lg:w-auto lg:max-w-[520px] lg:flex-1 lg:items-center lg:justify-start lg:gap-2 lg:px-3"
-        >
-          <Icon name="search" size={17} />
-          <span className="hidden truncate lg:inline">{t.app.search}</span>
-          <kbd className="ms-auto hidden rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3 lg:inline-block">⌘K</kbd>
-        </Link>
+          <BarSearch />
         )}
         </div>
       </div>

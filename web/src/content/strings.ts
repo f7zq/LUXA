@@ -3037,3 +3037,62 @@ export const clamp = {
   more: 'عرض المزيد',
   less: 'عرض أقل',
 };
+
+/* Everything a reader can do to an object through its «···» menu: a post, a comment, a message or a profile.
+   The same words everywhere, so the menu reads the same whichever object opens it. */
+export const objectActions = {
+  menu: 'خيارات',
+  save: 'حفظ',
+  unsave: 'إزالة من المحفوظات',
+  copy: 'نسخ الرابط',
+  copied: 'نُسخ الرابط',
+  hide: 'إخفاء',
+  unhide: 'إظهار',
+  hidden: 'أُخفي على هذا الجهاز',
+  shown: 'ظهر من جديد',
+  report: 'إبلاغ',
+  reported: 'تم الإبلاغ. سيظهر العنصر في قائمة المراجعة.',
+  mute: 'كتم الكاتب',
+  unmute: 'إلغاء الكتم',
+  muted: 'كُتم هذا الكاتب على هذا الجهاز',
+  unmuted: 'أُلغي الكتم',
+  block: 'حظر الكاتب',
+  unblock: 'إلغاء الحظر',
+  blocked: 'حُظر هذا الكاتب على هذا الجهاز',
+  unblocked: 'أُلغي الحظر',
+  edit: 'تعديل',
+  cancel: 'إلغاء',
+  saveEdit: 'حفظ التعديل',
+  delete: 'حذف',
+  deleteAsk: 'حذف هذا التعليق؟',
+  deleteYes: 'احذف',
+  note: 'ما هنا يبقى في هذا المتصفح، ولا يصل إلى أي خادم.',
+};
+
+/* The points screen: what the reader holds, how it is earned, and what moved it lately. */
+export const pointsPage = {
+  title: 'النقاط',
+  balance: 'رصيدك',
+  unit: 'نقطة',
+  level: 'المستوى',
+  next: 'باقي {n} نقطة للمستوى التالي',
+  how: 'كيف تُكسب النقاط',
+  history: 'أحدث الحركات',
+  empty: 'لا حركات بعد. ابدأ درسًا أو لعبة لتظهر هنا.',
+  earned: { word: 'كلمة جديدة', practice: 'تدريب', game: 'لعبة', lesson: 'درس', assessment: 'اختبار' },
+  local: 'النقاط تُحسب وتُحفظ في هذا المتصفح فقط.',
+  open: 'افتح سجل النقاط',
+};
+
+/* The field in the top bar: typing shows results grouped by kind in place, and Enter carries the word into the
+   search page. */
+export const barSearch = {
+  label: 'ابحث',
+  placeholder: 'ابحث عن أشخاص أو دروس أو كلمات...',
+  people: 'أشخاص',
+  words: 'كلمات',
+  lessons: 'دروس',
+  library: 'مكتبة',
+  all: 'كل النتائج في صفحة البحث',
+  none: 'لا نتائج',
+};
