@@ -46,10 +46,10 @@
       /* Runs before paint so the saved theme and language are on <html> for the first frame. */
       (function () {
         try {
+          /* The stored choice wins. With nothing stored the first frame is the black identity, not the system
+             preference: a visitor's very first paint of this brand is black and gold. */
           var theme = localStorage.getItem('luxa-theme');
-          if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          }
+          if (theme !== 'light' && theme !== 'dark') theme = 'dark';
           document.documentElement.setAttribute('data-theme', theme);
           var lang = localStorage.getItem('luxa-lang');
           if (lang !== 'ar' && lang !== 'en') lang = 'ar';
@@ -71,8 +71,12 @@
     </div>
     <style>
       .boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b0b0d}
+      html[data-theme=light] .boot{background:#f9f6f0}
       .boot-mark{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;border:1px solid #c9a24a66;color:#e8c877;font:700 24px/1 system-ui,sans-serif}
       .boot-name{color:#f2efe6;font:700 15px/1 system-ui,sans-serif;letter-spacing:.18em}
+      html[data-theme=light] .boot-name{color:#1b1710}
+      html[data-theme=light] .boot-mark{color:#8a6a1f;border-color:#c9a24a80}
+      html[data-theme=light] .boot-bar{background:#0000001a}
       .boot-bar{width:96px;height:3px;border-radius:2px;background:#ffffff14;overflow:hidden}
       .boot-bar i{display:block;width:40%;height:100%;border-radius:2px;background:#c9a24a;animation:bootslide 1.1s ease-in-out infinite}
       @keyframes bootslide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
