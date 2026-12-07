@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useFocusTrap } from '../ui/FocusTrap';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
@@ -168,6 +169,9 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
   };
 
   const [dialog, setDialog] = useState<null | 'delete' | 'signout' | 'password' | 'lang'>(null);
+  /* Every sheet on this screen holds the keyboard while it is open, and Escape closes it: the password, sign-out
+     and delete confirmations are exactly where a stray Tab must not reach the page behind. */
+  const trap = useFocusTrap(dialog !== null, () => setDialog(null));
   const [langQuery, setLangQuery] = useState('');
   const [typed, setTyped] = useState('');
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
@@ -708,7 +712,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
       </div>
 
       {dialog === 'lang' ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={s.lang.pick}>
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={s.lang.pick}>
           <div className="flex max-h-[78vh] w-full max-w-[360px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
             <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
               <h2 className="m-0 text-base2 font-bold text-ink">{s.lang.pick}</h2>
@@ -772,7 +776,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
       ) : null}
 
       {dialog === 'password' ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.password.modalTitle}>
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.password.modalTitle}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{s.password.modalTitle}</h2>
             {(['current', 'next', 'confirm'] as const).map((field) => (
@@ -803,7 +807,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
       ) : null}
 
       {dialog === 'signout' ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.signoutTitle}>
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.signoutTitle}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{s.signoutTitle}</h2>
             <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{s.signoutBody}</p>
@@ -820,7 +824,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
       ) : null}
 
       {dialog === 'delete' ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.delete.modalTitle}>
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.delete.modalTitle}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-danger/45 bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{s.delete.modalTitle}</h2>
             <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{s.delete.modalBody}</p>

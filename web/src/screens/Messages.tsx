@@ -184,44 +184,36 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         {shown
           .map((c) => (
           <li key={c.id}>
-            <div className={'flex items-center gap-3 rounded-[10px] px-2 py-2.5 ' + (c.active ? 'bg-surface2' : '')}>
-              <Link
-                to={c.handle ? '/u/' + c.handle : '/messages/thread'}
-                state={c.handle ? undefined : { conv: c.id }}
-                aria-label={c.handle ? c.name : undefined}
-                className="relative grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-sm2 font-bold text-goldBright"
-              >
+            {/* The row is the conversation: the avatar, the name, the preview, the time and the badge all open the
+                thread. A person's name is a label here, not a second destination: the profile opens from the thread
+                header instead, so a tap on a conversation never lands somewhere else. */}
+            <Link
+              to="/messages/thread"
+              state={{ conv: c.id }}
+              data-open-conv={c.id}
+              className={'flex items-center gap-3 rounded-[10px] px-2 py-2.5 ' + (c.active ? 'bg-surface2' : 'hover:bg-surface2')}
+            >
+              <span className="relative grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-sm2 font-bold text-goldBright">
                 {c.initials}
                 {c.online ? (
                   <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
                 ) : null}
-              </Link>
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex items-baseline justify-between gap-2">
-                  {c.handle ? (
-                    <Link to={'/u/' + c.handle} className="min-w-0 truncate text-sm2 font-bold text-ink">
-                      {c.name}
-                    </Link>
-                  ) : (
-                    <b className="min-w-0 truncate text-sm2 font-bold text-ink">{c.name}</b>
-                  )}
+                  <b className="min-w-0 truncate text-sm2 font-bold text-ink">{c.name}</b>
                   <span className="flex-none text-[11px] text-ink3">{c.time}</span>
                 </span>
-                <Link
-                  to="/messages/thread"
-                  state={{ conv: c.id }}
-                  data-open-conv={c.id}
-                  className="flex items-center justify-between gap-2"
-                >
+                <span className="flex items-center justify-between gap-2">
                   <span className="truncate text-meta text-ink3">{c.preview || c.name}</span>
                   {c.unread > 0 ? (
                     <span className="grid h-5 min-w-5 flex-none place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-goldInk">
                       {c.unread}
                     </span>
                   ) : null}
-                </Link>
-              </div>
-            </div>
+                </span>
+              </span>
+            </Link>
           </li>
         ))}
       </ul>

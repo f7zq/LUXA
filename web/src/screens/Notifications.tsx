@@ -7,7 +7,6 @@ import { useStore } from '../store';
 import { Icon } from '../ui/icons';
 import { useStored } from '../lib/useStored';
 import type { IconName } from '../ui/icons';
-import { members } from '../content/members';
 import { stressData } from '../content/stress';
 import { StressStrip } from './stressParts';
 
@@ -96,7 +95,6 @@ export function Notifications() {
      for the reader to reach the end of them. */
   const [shown, setShown] = useState(60);
   /* The notices that name a member point at that member, so the name and the mark above it open the member's page. */
-  const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
   const quiet = s.quiet;
   const reminder = s.reminder;
   const [toast, setToast] = useState('');
@@ -216,7 +214,6 @@ export function Notifications() {
             ) : null}
             <section className={'card divide-y divide-line overflow-hidden p-0' + (items.length === 0 ? ' hidden' : '')}>
               {items.slice(0, shown).map((item) => {
-                const to = item.handle ? '/u/' + item.handle : handleByName[item.name] ? '/u/' + handleByName[item.name] : '';
                 const mark = () => {
                   if (!item.unread) return;
                   readNotifs([item.id]);
@@ -226,44 +223,24 @@ export function Notifications() {
                 const glyph = (LOOK[KIND[item.id] ?? item.kind ?? ''] ?? LOOK.system).icon;
                 return (
                   <div key={item.id} className="flex w-full items-start gap-2.5 px-3.5 py-3">
+                    {/* The row opens the notice it carries, all of it: icon, name, text and time. The name is a
+                        label here, not a second destination, so a tap never leaves the notice for a profile. */}
                     <span className="mt-2 flex w-2 flex-none justify-center">
                       {item.unread ? <span className="h-1.5 w-1.5 rounded-full bg-gold" /> : null}
                     </span>
-                    {to ? (
-                      <Link
-                        to={to}
-                        aria-label={item.name}
-                        className={'grid h-9 w-9 flex-none place-items-center rounded-full border ' + tone}
-                      >
-                        <Icon name={glyph} size={16} />
-                      </Link>
-                    ) : (
+                    <Link to={dest} onClick={mark} className="flex min-w-0 flex-1 items-start gap-2.5">
                       <span className={'grid h-9 w-9 flex-none place-items-center rounded-full border ' + tone}>
                         <Icon name={glyph} size={16} />
                       </span>
-                    )}
-                    <span className="min-w-0 flex-1">
-                      {to ? (
-                        <Link
-                          to={to}
-                          className={
-                            'block truncate text-[12px] font-bold hover:underline ' +
-                            (item.unread ? 'text-goldBright' : 'text-ink')
-                          }
-                        >
-                          {item.name}
-                        </Link>
-                      ) : (
+                      <span className="min-w-0 flex-1">
                         <span className={'block truncate text-[12px] font-bold ' + (item.unread ? 'text-goldBright' : 'text-ink')}>
                           {item.name}
                         </span>
-                      )}
-                      <Link to={dest} onClick={mark} className="mt-0.5 block">
-                        <span className="block text-[11.5px] leading-[1.8] text-ink2">{item.text}</span>
+                        <span className="mt-0.5 block text-[11.5px] leading-[1.8] text-ink2">{item.text}</span>
                         {item.sub ? <span className="block text-[10px] text-ink3">{item.sub}</span> : null}
                         <span className="mt-0.5 block text-[10px] text-ink3">{item.time}</span>
-                      </Link>
-                    </span>
+                      </span>
+                    </Link>
                   </div>
                 );
               })}
