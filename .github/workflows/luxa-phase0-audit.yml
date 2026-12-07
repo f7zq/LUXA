@@ -119,3 +119,21 @@ jobs:
           path: ${{ runner.temp }}/luxa-composite-validation/manifest.json
           if-no-files-found: ignore
           retention-days: 14
+
+  adaptive-learning-orchestrator:
+    name: Adaptive learning orchestrator tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run adaptive learning orchestrator tests
+        run: node --test content/tools/adaptive-learning-orchestrator.test.mjs

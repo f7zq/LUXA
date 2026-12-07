@@ -21,4 +21,4 @@ No frontend, backend, database, migration, learner record, production scheduler,
 
 ## Verification
 
-The test file includes 13 Node.js built-in tests. A successful GitHub Actions result is required before describing the module as CI-verified. The existing frontend lint failure and in-progress backend migration suite are separate repository checks and are not addressed by this content-only change.
+The test file includes 13 Node.js built-in tests and is wired into the Phase 0 GitHub Actions workflow. A successful GitHub Actions result is required before describing the module as CI-verified. The existing frontend lint failure and in-progress backend migration suite are separate repository checks and are not addressed by this content-only change.
