@@ -6,6 +6,7 @@ import { MentionField, MentionText } from '../ui/Mention';
 import { startWithMention } from '../lib/mentions';
 import { handleOf } from '../content/members';
 import { useStore } from '../store';
+import { kidsMode } from '../lib/kidsPlan';
 
 /* «صحّح لي» — the community hub tab where a member posts a line of their own and the others answer in the two
    ways that help: what was good about it, and what needs fixing. The encouragement counter sits on the post
@@ -63,6 +64,8 @@ export function StoryFeed() {
   const { t, lang } = useI18n();
   const d = t.communityHub.feed;
   const { s, postStory, addFeedback, toggleClap } = useStore();
+  /* the kids plan reads the feed and writes nothing: no line of its own, no answer, no clap */
+  const kids = kidsMode(s);
   const me = s.profile.name || d.you;
   const myInitial = me.slice(0, 1);
   const [draft, setDraft] = useState('');
@@ -122,6 +125,9 @@ export function StoryFeed() {
         <span className="text-end text-[10px] leading-[1.8] text-ink3">{d.sub}</span>
       </div>
 
+      {kids ? (
+        <p className="m-0 text-end text-[10px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+      ) : (
       <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 p-2.5">
         <MentionField
           multiline
@@ -144,6 +150,7 @@ export function StoryFeed() {
           </button>
         </div>
       </div>
+      )}
 
       {stories.length === 0 ? (
         <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-4 text-center text-[10.5px] text-ink3">{d.empty}</p>
@@ -199,7 +206,8 @@ export function StoryFeed() {
                 type="button"
                 data-clap={story.id}
                 aria-pressed={clapped}
-                onClick={() => toggleClap(story.id)}
+                disabled={kids}
+                onClick={kids ? undefined : () => toggleClap(story.id)}
                 className={
                   'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-[10px] font-semibold ' +
                   (clapped ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
@@ -270,7 +278,7 @@ export function StoryFeed() {
                       </ul>
                     )}
 
-                    {open === key ? (
+                    {open === key && !kids ? (
                       /* The answer gets the full width and wraps, so a reply naming someone still reads in full
                          instead of scrolling inside a narrow single-line box. */
                       <div className="flex flex-col gap-1.5">

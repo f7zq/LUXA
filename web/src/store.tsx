@@ -1,6 +1,7 @@
 import { makeCredential, checkCredential, normalizeContact } from './accountCrypto';
 import { isThemeChoice, type ThemeChoice } from './theme';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { kidsMode } from './lib/kidsPlan';
 
 /* Shared client-side state for the whole build. There is no server: everything a screen changes lands here,
    every other screen reads it back, and the whole thing is kept in this browser so a reload does not lose it.
@@ -251,6 +252,37 @@ export type Store = {
   setThemeChoice: (choice: ThemeChoice) => void;
   resetAll: () => void;
 };
+
+/* Every write the kids plan refuses, in one list. The screens hide these controls as well, but this list is the
+   backstop: a surface nobody remembered cannot slip a write through while the plan is on. Learning progress,
+   notification settings and the account itself are not here - the plan keeps them. */
+const KIDS_REFUSED = [
+  'publish',
+  'editPost',
+  'deletePost',
+  'toggleLike',
+  'toggleSave',
+  'addComment',
+  'editComment',
+  'deleteComment',
+  'pinComment',
+  'send',
+  'addConvo',
+  'toggleJoin',
+  'toggleClub',
+  'setAnswer',
+  'postStory',
+  'addFeedback',
+  'toggleClap',
+  'report',
+  'toggleHide',
+  'toggleMute',
+  'toggleBlock',
+  'choosePlan',
+  'setOrderStatus',
+  'cancelPlus',
+  'birthdayGift',
+] as const;
 
 const StoreContext = createContext<Store | null>(null);
 
@@ -508,7 +540,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const signOut = useCallback(() => patch((p) => ({ ...p, signedIn: false })), [patch]);
   const requestVerification = useCallback(() => patch((p) => p.verification.status !== 'unverified' ? p : ({ ...p, verification: { status: 'pending', requestedAt: new Date().toISOString() } })), [patch]);
   const retrySave = useCallback(() => write(s), [write, s]);
-  const value = useMemo<Store>(() => ({ s, saveError, retrySave, ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification }), [s, saveError, retrySave, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
+  const value = useMemo<Store>(() => {
+    const base: Store = { s, saveError, retrySave, ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification };
+    if (!kidsMode(s)) return base;
+    /* On the kids plan the refused writes are replaced by a no-op, so a control that slipped through changes
+       nothing at all instead of half-working. */
+    const shut: Record<string, unknown> = { ...base };
+    for (const name of KIDS_REFUSED) shut[name] = () => undefined;
+    return shut as unknown as Store;
+  }, [s, saveError, retrySave, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
