@@ -169,7 +169,13 @@ export const zh = {
       "commentsTitle": "评论",
       "report": "报告",
       "save": "保存帖子",
-      "unsave": "从已保存的中删除"
+      "unsave": "从已保存的中删除",
+      "edit": "编辑帖子",
+      "cancel": "取消",
+      "saveEdit": "保存更改",
+      "deleteYes": "删除",
+      "delete": "删除帖子",
+      "deleteAsk": "永久删除此帖子吗？"
     },
     "sortLabel": "对帖子进行排序",
     "copyLink": "复制链接到帖子",

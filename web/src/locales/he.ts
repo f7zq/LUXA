@@ -177,7 +177,13 @@ export const he = {
       "unsave": "הסר מהשמורות",
       "commentsTitle": "הערות",
       "report": "דִוּוּחַ",
-      "save": "שמור פוסט"
+      "save": "שמור פוסט",
+      "deleteYes": "לִמְחוֹק",
+      "cancel": "לְבַטֵל",
+      "edit": "ערוך פוסט",
+      "saveEdit": "שמור שינויים",
+      "delete": "מחק פוסט",
+      "deleteAsk": "למחוק את הפוסט הזה לתמיד?"
     },
     "postsLabel": "מילים בפוסט הזה",
     "copyLink": "העתק קישור לפוסט",

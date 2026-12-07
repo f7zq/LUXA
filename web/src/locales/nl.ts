@@ -177,7 +177,13 @@ export const nl = {
       "close": "Dichtbij",
       "commentsTitle": "Opmerkingen",
       "save": "Bericht opslaan",
-      "unsave": "Verwijderen uit opgeslagen"
+      "unsave": "Verwijderen uit opgeslagen",
+      "cancel": "Annuleren",
+      "deleteYes": "Verwijderen",
+      "saveEdit": "Wijzigingen opslaan",
+      "edit": "Bericht bewerken",
+      "delete": "Bericht verwijderen",
+      "deleteAsk": "Dit bericht definitief verwijderen?"
     },
     "posts": [
       {

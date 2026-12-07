@@ -172,6 +172,8 @@ export type Store = {
   masterWord: (word: string) => void;
   completeLesson: (id: string) => void;
   publish: (body: string) => void;
+  editPost: (id: string, body: string) => void;
+  deletePost: (id: string) => void;
   toggleLike: (key: string) => void;
   toggleSave: (key: string) => void;
   addComment: (key: string, body?: string, mentions?: string[]) => void;
@@ -272,6 +274,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           ...p,
           posts: [{ id: uid('post'), body, at: new Date().toISOString(), likes: 0, comments: 0, liked: false, saved: false }, ...p.posts],
         })),
+      /* the reader's own posts are the only ones the feed can rewrite or remove */
+      editPost: (id, body) =>
+        patch((p) => ({ ...p, posts: p.posts.map((x) => (x.id === id ? { ...x, body } : x)) })),
+      deletePost: (id) => patch((p) => ({ ...p, posts: p.posts.filter((x) => x.id !== id) })),
       toggleLike: (key) => patch((p) => ({ ...p, liked: { ...p.liked, [key]: !p.liked[key] } })),
       toggleSave: (key) => patch((p) => ({ ...p, saved: { ...p.saved, [key]: !p.saved[key] } })),
       addComment: (key, body, mentions = []) =>

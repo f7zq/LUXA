@@ -175,7 +175,13 @@ export const fa = {
       "report": "گزارش دهید",
       "commentsTitle": "نظرات",
       "save": "ذخیره پست",
-      "unsave": "حذف از ذخیره شده"
+      "unsave": "حذف از ذخیره شده",
+      "cancel": "لغو کنید",
+      "edit": "ویرایش پست",
+      "saveEdit": "ذخیره تغییرات",
+      "deleteYes": "حذف کنید",
+      "deleteAsk": "این پست برای همیشه حذف شود؟",
+      "delete": "حذف پست"
     },
     "storyMuted": "حساب قطع شد",
     "storyMute": "بی‌صدا کردن حساب",

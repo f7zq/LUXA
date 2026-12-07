@@ -177,7 +177,13 @@ export const it = {
       "close": "Vicino",
       "report": "Rapporto",
       "save": "Salva messaggio",
-      "unsave": "Rimuovi da salvato"
+      "unsave": "Rimuovi da salvato",
+      "saveEdit": "Salva modifiche",
+      "deleteYes": "Eliminare",
+      "cancel": "Cancellare",
+      "deleteAsk": "Eliminare questo post per sempre?",
+      "delete": "Elimina messaggio",
+      "edit": "Modifica messaggio"
     },
     "postsLabel": "Parole in questo post",
     "posts": [

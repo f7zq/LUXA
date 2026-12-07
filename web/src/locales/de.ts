@@ -169,7 +169,13 @@ export const de = {
       "close": "Schließen",
       "report": "Bericht",
       "unsave": "Aus gespeicherten Dateien entfernen",
-      "save": "Beitrag speichern"
+      "save": "Beitrag speichern",
+      "deleteYes": "Löschen",
+      "saveEdit": "Änderungen speichern",
+      "cancel": "Stornieren",
+      "edit": "Beitrag bearbeiten",
+      "delete": "Beitrag löschen",
+      "deleteAsk": "Diesen Beitrag endgültig löschen?"
     },
     "postsLabel": "Wörter in diesem Beitrag",
     "copyLink": "Link zum Beitrag kopieren",

@@ -169,7 +169,13 @@ export const es = {
       "report": "Informe",
       "commentsTitle": "Comentarios",
       "save": "Guardar publicación",
-      "unsave": "Quitar de guardado"
+      "unsave": "Quitar de guardado",
+      "deleteYes": "Borrar",
+      "saveEdit": "Guardar cambios",
+      "cancel": "Cancelar",
+      "delete": "Eliminar publicación",
+      "edit": "Editar publicación",
+      "deleteAsk": "¿Eliminar esta publicación para siempre?"
     },
     "sortLabel": "Ordenar publicaciones",
     "posts": [

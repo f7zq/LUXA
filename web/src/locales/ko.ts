@@ -177,7 +177,13 @@ export const ko = {
       "report": "보고서",
       "close": "닫다",
       "save": "게시물 저장",
-      "unsave": "저장된 항목에서 삭제"
+      "unsave": "저장된 항목에서 삭제",
+      "deleteYes": "삭제",
+      "cancel": "취소",
+      "deleteAsk": "이 게시물을 영원히 삭제하시겠습니까?",
+      "delete": "게시물 삭제",
+      "edit": "게시물 수정",
+      "saveEdit": "변경사항 저장"
     },
     "postsLabel": "이번 포스팅에 나온 단어",
     "posts": [

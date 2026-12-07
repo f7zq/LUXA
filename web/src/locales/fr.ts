@@ -169,7 +169,13 @@ export const fr = {
       "unsave": "Supprimer de l'enregistrement",
       "close": "Fermer",
       "commentsTitle": "Commentaires",
-      "save": "Enregistrer la publication"
+      "save": "Enregistrer la publication",
+      "edit": "Modifier le message",
+      "cancel": "Annuler",
+      "deleteYes": "Supprimer",
+      "saveEdit": "Enregistrer les modifications",
+      "delete": "Supprimer le message",
+      "deleteAsk": "Supprimer définitivement ce post ?"
     },
     "posts": [
       {

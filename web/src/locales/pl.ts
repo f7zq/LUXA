@@ -177,7 +177,13 @@ export const pl = {
       "close": "Zamknąć",
       "commentsTitle": "Uwagi",
       "unsave": "Usuń z zapisanych",
-      "save": "Zapisz post"
+      "save": "Zapisz post",
+      "cancel": "Anulować",
+      "deleteYes": "Usuwać",
+      "saveEdit": "Zapisz zmiany",
+      "edit": "Edytuj post",
+      "delete": "Usuń wpis",
+      "deleteAsk": "Usunąć ten post na dobre?"
     },
     "copyLink": "Skopiuj link do posta",
     "postsLabel": "Słowa w tym poście",

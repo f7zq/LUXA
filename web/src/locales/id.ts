@@ -177,7 +177,13 @@ export const id = {
       "unsave": "Hapus dari yang disimpan",
       "report": "Laporan",
       "commentsTitle": "Komentar",
-      "save": "Simpan postingan"
+      "save": "Simpan postingan",
+      "deleteYes": "Menghapus",
+      "saveEdit": "Simpan perubahan",
+      "cancel": "Membatalkan",
+      "deleteAsk": "Hapus postingan ini untuk selamanya?",
+      "delete": "Hapus postingan",
+      "edit": "Sunting postingan"
     },
     "postsLabel": "Kata-kata dalam postingan ini",
     "sortLabel": "Urutkan postingan",

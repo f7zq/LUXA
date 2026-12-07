@@ -513,9 +513,9 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
   );
 }
 
-/* The options on a post itself. The mockup puts the same three rows here for everyone, and the author's own post
-   is the one that will carry edit and delete once the feed can rewrite a published post. */
-function PostMenu({ label, id }: { label: string; id: string }) {
+/* The options on a post itself. Everyone gets save, copy and report; the reader's own post carries edit and delete
+   above them, because those two rewrite the post the feed is holding. */
+function PostMenu({ label, id, onEdit, onDelete }: { label: string; id: string; onEdit?: () => void; onDelete?: () => void }) {
   const { t } = useI18n();
   const { s, toggleSave } = useStore();
   const saved = s.saved[id] === true;
@@ -534,6 +534,16 @@ function PostMenu({ label, id }: { label: string; id: string }) {
           sideOffset={6}
           className="min-w-[200px] rounded-md border border-line bg-surface2 p-1 shadow-pop"
         >
+          {onEdit ? (
+            <DropdownMenu.Item className={item} onSelect={onEdit}>
+              {t.home.postActions.edit}
+            </DropdownMenu.Item>
+          ) : null}
+          {onDelete ? (
+            <DropdownMenu.Item className={item} onSelect={onDelete}>
+              {t.home.postActions.delete}
+            </DropdownMenu.Item>
+          ) : null}
           <DropdownMenu.Item className={item} onSelect={() => toggleSave(id)}>
             {saved ? t.home.postActions.unsave : t.home.postActions.save}
           </DropdownMenu.Item>
@@ -698,7 +708,17 @@ function PostActions({
 
 function NewPost({ post }: { post: OwnPost }) {
   const { t, lang } = useI18n();
+  const { editPost, deletePost } = useStore();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(post.body);
+  const [askDelete, setAskDelete] = useState(false);
   const when = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).format(new Date(post.at));
+  const saveEdit = () => {
+    const body = draft.trim();
+    if (!body) return;
+    editPost(post.id, body);
+    setEditing(false);
+  };
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
@@ -711,10 +731,76 @@ function NewPost({ post }: { post: OwnPost }) {
             {t.home.composer.now} · <span dir="ltr" className="font-en">{when}</span>
           </span>
         </div>
-        <PostMenu label={t.home.posts[0].menu} id={post.id} />
+        <PostMenu
+          label={t.home.posts[0].menu}
+          id={post.id}
+          onEdit={() => {
+            setDraft(post.body);
+            setEditing(true);
+            setAskDelete(false);
+          }}
+          onDelete={() => {
+            setAskDelete(true);
+            setEditing(false);
+          }}
+        />
       </div>
-      <p className="m-0 whitespace-pre-wrap text-body2 text-inkStrong">{post.body}</p>
-      <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0].share} save={t.home.posts[0].save} owner />
+      {editing ? (
+        <div className="flex flex-col gap-2">
+          <textarea
+            autoFocus
+            rows={3}
+            aria-label={t.home.postActions.edit}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            className="w-full resize-none rounded-md border border-gold/45 bg-surface3 px-3 py-2 text-body2 leading-[1.7] text-ink outline-none"
+          />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={saveEdit}
+              disabled={draft.trim().length === 0}
+              className="h-9 rounded-[10px] bg-goldgrad px-4 text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
+            >
+              {t.home.postActions.saveEdit}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEditing(false);
+                setDraft(post.body);
+              }}
+              className="h-9 rounded-[10px] border border-line px-4 text-sm2 font-semibold text-ink2"
+            >
+              {t.home.postActions.cancel}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <p className="m-0 whitespace-pre-wrap text-body2 text-inkStrong">{post.body}</p>
+      )}
+      {askDelete ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-gold/40 bg-surface2 px-3 py-2">
+          <span className="text-meta text-ink2">{t.home.postActions.deleteAsk}</span>
+          <button
+            type="button"
+            onClick={() => deletePost(post.id)}
+            className="ms-auto h-8 rounded-[8px] border border-gold/50 px-3 text-[11.5px] font-bold text-goldBright"
+          >
+            {t.home.postActions.deleteYes}
+          </button>
+          <button
+            type="button"
+            onClick={() => setAskDelete(false)}
+            className="h-8 rounded-[8px] border border-line px-3 text-[11.5px] font-semibold text-ink2"
+          >
+            {t.home.postActions.cancel}
+          </button>
+        </div>
+      ) : null}
+      {editing || askDelete ? null : (
+        <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0].share} save={t.home.posts[0].save} owner />
+      )}
     </article>
   );
 }

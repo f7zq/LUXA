@@ -218,7 +218,13 @@ export const sv = {
       "report": "Rapportera",
       "unsave": "Ta bort från sparade",
       "save": "Spara inlägget",
-      "commentsTitle": "Kommentarer"
+      "commentsTitle": "Kommentarer",
+      "deleteYes": "Radera",
+      "saveEdit": "Spara ändringar",
+      "cancel": "Avboka",
+      "delete": "Ta bort inlägg",
+      "edit": "Redigera inlägg",
+      "deleteAsk": "Ta bort det här inlägget för gott?"
     },
     "copyLink": "Kopiera länken till inlägget",
     "postsLabel": "Ord i detta inlägg",

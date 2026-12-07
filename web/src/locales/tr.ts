@@ -169,7 +169,13 @@ export const tr = {
       "unsave": "Kaydedilenlerden kaldır",
       "close": "Kapalı",
       "commentsTitle": "Yorumlar",
-      "save": "Gönderiyi kaydet"
+      "save": "Gönderiyi kaydet",
+      "saveEdit": "Değişiklikleri kaydet",
+      "deleteYes": "Silmek",
+      "cancel": "İptal etmek",
+      "delete": "Gönderiyi sil",
+      "edit": "Gönderiyi düzenle",
+      "deleteAsk": "Bu gönderi tamamen silinsin mi?"
     },
     "posts": [
       {

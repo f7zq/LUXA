@@ -177,7 +177,13 @@ export const ja = {
       "report": "報告",
       "commentsTitle": "コメント",
       "save": "投稿を保存する",
-      "unsave": "保存済みから削除"
+      "unsave": "保存済みから削除",
+      "deleteYes": "消去",
+      "saveEdit": "変更を保存する",
+      "cancel": "キャンセル",
+      "edit": "投稿を編集する",
+      "delete": "投稿を削除する",
+      "deleteAsk": "この投稿を完全に削除しますか?"
     },
     "postsLabel": "この投稿の言葉",
     "posts": [

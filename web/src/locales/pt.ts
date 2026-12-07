@@ -177,7 +177,13 @@ export const pt = {
       "commentsTitle": "Comentários",
       "report": "Relatório",
       "unsave": "Remover dos salvos",
-      "save": "Salvar postagem"
+      "save": "Salvar postagem",
+      "deleteYes": "Excluir",
+      "cancel": "Cancelar",
+      "delete": "Excluir postagem",
+      "saveEdit": "Salvar alterações",
+      "edit": "Editar postagem",
+      "deleteAsk": "Excluir esta postagem para sempre?"
     },
     "copyLink": "Copiar link para postagem",
     "postsLabel": "Palavras nesta postagem",
