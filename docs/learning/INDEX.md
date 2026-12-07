@@ -22,6 +22,12 @@
 - [خريطة الاختبارات والتقييم](../../content/learning_assessment_blueprint.json)
 - [جرد أصول الصوت والصورة المطلوب إنتاجها](../../content/learning_asset_manifest.json)
 
+
+## 2.1 إثراء المفردات B2
+
+- [تقرير التحقق من دفعة إثراء المفردات الثامنة (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-08-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة الثامنة](../../content/enrichment/vocabulary_enrichment_batch_08_b2.json)
+
 ## 3. النطق وMouth Coach
 
 - [بيانات 24 صامتًا و17 حركة](../../content/mouth_coach_phonemes.json)
