@@ -159,3 +159,10 @@
 - [تقرير تسليم محرك استعادة التقدم](LUXA-LEARNING-RECOVERY-INTELLIGENCE-REPORT.md)
 - [سياسة استعادة التقدم](../../content/learning_recovery_policy.json)
 - [التنفيذ المرجعي واختباراته](../../content/tools/learning-recovery-planner.mjs)
+
+## 3.4 سلامة تقدم المتعلم وأحداث التعلم
+
+- [مواصفة محرك سلامة التقدم](LUXA-LEARNING-PROGRESS-INTEGRITY-SPEC.md)
+- [تقرير تسليم محرك سلامة التقدم](LUXA-LEARNING-PROGRESS-INTEGRITY-REPORT.md)
+- [سياسة سلامة أحداث التعلم](../../content/learning_progress_integrity_policy.json)
+- [التنفيذ المرجعي واختباراته](../../content/tools/learning-progress-integrity.mjs)

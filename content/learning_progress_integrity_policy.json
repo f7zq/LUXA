@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "luxa-learning-progress-integrity-v1",
+  "status": "proposed-reference-policy-not-connected",
+  "purpose": "Validate supplied learning event envelopes before deriving an auditable progress projection.",
+  "accepted_event_types": ["activity_started", "activity_completed", "assessment_submitted", "review_completed"],
+  "required_event_fields": ["event_id", "event_type", "target_id", "target_version", "occurred_at", "sequence"],
+  "timestamp": {
+    "format": "ISO-8601 UTC ending in Z",
+    "future_skew_seconds": 300,
+    "stale_event_policy": "quarantine"
+  },
+  "idempotency": {
+    "same_event_id_same_payload": "accept-once-ignore-replay",
+    "same_event_id_different_payload": "quarantine-conflict",
+    "completion_target_version": "one-completion-per-target-version"
+  },
+  "progress": {
+    "activity_started_counts_as_completion": false,
+    "assessment_requires_explicit_pass": true,
+    "completion_implies_mastery": false,
+    "mastery_source": "evidence-based-mastery-engine-only"
+  },
+  "sequence": {
+    "prerequisites_must_be_completed": true,
+    "canonical_order_must_not_be_skipped": true,
+    "unknown_target_or_version": "quarantine",
+    "future_path_unlock": "forbidden"
+  },
+  "output": {
+    "accepted_events_are_a_projection_only": true,
+    "quarantined_events_are_preserved_with_reason": true,
+    "no_learner_records_are_written": true
+  },
+  "integration_gate": [
+    "Map event envelope to the actual application event contract before runtime integration.",
+    "Use server-side authentication and authorization outside this pure validator.",
+    "Persist idempotency keys and append-only audit records only in a separately reviewed backend design.",
+    "Never use client timestamps or client-supplied completion state as authoritative proof."
+  ]
+}

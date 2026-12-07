@@ -173,3 +173,21 @@ jobs:
 
       - name: Run learning recovery planner tests
         run: node --test content/tools/learning-recovery-planner.test.mjs
+
+  learning-progress-integrity:
+    name: Learning progress integrity tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned source snapshot
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run learning progress integrity tests
+        run: node --test content/tools/learning-progress-integrity.test.mjs
