@@ -1,0 +1,50 @@
+# LUXA Educational Engine v0.8 — Verification Report
+
+**Base:** work/luxa-educational-engine-v07  
+**Working branch:** work/luxa-educational-engine-v08  
+**Comparison:** 12 commits ahead of v0.7, 0 commits behind at verification time.
+
+## Files changed
+
+Only 11 files differ from v0.7:
+- 1 new JSON content bank.
+- 3 new algorithm specifications (48–50).
+- 3 new learning specifications.
+- 2 updated engine index/progress documents.
+- 1 updated learning index.
+- 1 changelog.
+
+The GitHub compare reports no application-code, SQL, migration, RLS, Storage, or frontend files changed.
+
+## Automated structural validation
+
+File: content/skill_activity_bank_v0.8.json
+
+- JSON parsing: PASS.
+- Total activity drafts: 25.
+- Unique activity IDs: PASS (25/25).
+- Foundation: 5 activities; listening, speaking, reading, writing, pronunciation each appears exactly once as primary skill.
+- A1: 5 activities; all five primary skills appear exactly once.
+- A2: 5 activities; all five primary skills appear exactly once.
+- B1: 5 activities; all five primary skills appear exactly once.
+- B2: 5 activities; all five primary skills appear exactly once.
+- Required activity fields: PASS for all 25 drafts.
+
+## Not verified / not claimed
+
+- No editorial or CEFR specialist review has occurred.
+- No Arabic review, answer-key review, pronunciation specialist review, accessibility review, or learner pilot has occurred.
+- Referenced audio and image assets are not produced; all asset placeholders remain non-playable.
+- No activity has been imported into the site or database.
+- No backend or frontend implementation was performed.
+- No build, runtime, database, or browser tests were run because this branch contains documentation/content-only changes.
+- No official B2 outcome or certification is claimed.
+
+## Next content work
+
+1. Review the 25 activity drafts and author additional rotated variants.
+2. Build the skill-by-skill weekly coverage plan against the existing 90-day day map without arbitrary batching.
+3. Enrich vocabulary in controlled reviewed batches: sense-specific collocations, a second transfer example, recall/listening/use tasks, and audio asset references only after production.
+4. Review the 45-story catalogue and the 23 additional story drafts.
+5. Produce the real audio, illustrations, and Mouth Coach animation assets with rights and specialist sign-off.
+6. Reconcile the composite-pack requirements only after the new site/backend contracts are supplied.
