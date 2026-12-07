@@ -86,3 +86,6 @@
 
 - [تقرير دفعة إثراء المفردات الأولى (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-01-REPORT.md)
 - [بيانات إثراء المفردات — الدفعة الأولى](../../content/vocabulary_enrichment_batch_01_v0.8.1.json)
+
+- [تقرير دفعة إثراء المفردات الثانية (20 كلمة)](LUXA-VOCABULARY-ENRICHMENT-BATCH-02-REPORT.md)
+- [بيانات إثراء المفردات — الدفعة الثانية](../../content/vocabulary_enrichment_batch_02_v0.8.1.json)
