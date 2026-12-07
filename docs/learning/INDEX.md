@@ -78,6 +78,10 @@
 
 ## 4. التقييم وضمان الجودة
 
+- [مواصفة محرك الاختبارات والتقييم](LUXA-ASSESSMENT-ENGINE-SPEC.md)
+- [تقرير تسليم محرك التقييم](LUXA-ASSESSMENT-ENGINE-REPORT.md)
+- [سياسة اختيار الأسئلة والتصحيح المقترحة](../../content/assessment_selection_policy.json)
+- [حالات الاختبار المرجعية لمحرك التقييم](../../content/assessment_engine_test_vectors.json)
 - [Rubrics تقييم المهارات من Foundation إلى B2](LUXA-CEFR-ASSESSMENT-RUBRICS.md)
 - [قائمة مراجعة جودة المحتوى](LUXA-LEARNING-QA-CHECKLIST.md)
 - [عقد البيانات وأنواع TypeScript](LUXA-CONTENT-DATA-CONTRACT.md)
