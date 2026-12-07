@@ -105,7 +105,7 @@ export function Landing() {
       <main className="mx-auto w-full max-w-none flex-1 px-4 pb-10 lg:px-8 lg:pb-7">
         <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:items-center lg:gap-6 lg:pt-6 xl:mx-auto xl:max-w-[1260px]">
           <div className="text-start">
-            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.hero.eyebrow}</span>
+            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.hero.eyebrow}</span>
             <h1 className="mb-0 mt-2 text-[30px] font-bold leading-[1.35] lg:text-[42px] lg:leading-[1.45]">
               {l.hero.titleA}
               <br />
@@ -143,7 +143,7 @@ export function Landing() {
 
         <section className="mt-7 lg:mt-8">
           <div className="text-start">
-            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.section.eyebrow}</span>
+            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.section.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-title font-bold">{l.section.title}</h2>
             <p className="mb-0 mt-1.5 text-meta text-ink3">{l.section.sub}</p>
           </div>
@@ -171,7 +171,7 @@ export function Landing() {
 
         <section className="mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-7 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-5">
           <div className="text-start">
-            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold/70">{l.band.eyebrow}</span>
+            <span dir="ltr" className="font-en text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{l.band.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-[20px] font-bold lg:text-title">{l.band.title}</h2>
           </div>
           <Link
