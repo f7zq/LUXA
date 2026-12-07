@@ -1,0 +1,864 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-08",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-07",
+    "source_order_start": 100,
+    "source_order_end": 119
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "The next 20 B2 source records in source-array order after batch 07.",
+    "Original English definitions, IPA, part of speech, CEFR metadata, and learning_stage are preserved in source and not modified.",
+    "Each entry adds four collocations, two bilingual examples, and one multiple-choice practice item.",
+    "Arabic supplemental content requires editorial review before publication.",
+    "No audio or image asset is included or claimed to exist."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-101",
+      "source_item_id": "concerned",
+      "word": "concerned",
+      "level": "B2",
+      "meaning_ar": "قلق بشأن أمر أو مهتم به؛ معنيّ",
+      "definition_en": "Feeling worried about something, or involved in or affected by something.",
+      "ipa": "/kənˈsɝnd/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "deeply concerned",
+        "concerned about",
+        "concerned that",
+        "concerned parents"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Many residents are concerned about the rising cost of housing.",
+            "يشعر كثير من السكان بالقلق بشأن ارتفاع تكلفة السكن.",
+            "The manager was concerned that the team might miss the deadline.",
+            "كان المدير قلقًا من احتمال أن يفوّت الفريق الموعد النهائي."
+          ],
+          "ar": "Parents are ___ about their children's safety."
+        },
+        {
+          "en": [
+            "concerned",
+            "constant",
+            "conscious"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Concerned means worried about something or interested in its effects."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-102",
+      "source_item_id": "conduct",
+      "word": "conduct",
+      "level": "B2",
+      "meaning_ar": "ينفّذ أو يدير نشاطًا؛ سلوك أو طريقة تصرّف",
+      "definition_en": "To organize and carry out an activity, or to guide a group; the way someone behaves in a situation.",
+      "ipa": "/kənˈdʌkt/ (v.), /ˈkɑːndʌkt/ (n.)",
+      "part_of_speech": "Verb, Noun",
+      "collocations": [
+        "conduct research",
+        "conduct an interview",
+        "conduct a survey",
+        "professional conduct"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The university will conduct research on air pollution.",
+            "ستُجري الجامعة بحثًا عن تلوث الهواء.",
+            "Employees are expected to maintain professional conduct.",
+            "يُتوقع من الموظفين الالتزام بسلوك مهني."
+          ],
+          "ar": "The team will ___ a survey next month."
+        },
+        {
+          "en": [
+            "conduct",
+            "construct",
+            "convert"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Conduct a survey means organize and carry it out; conduct can also mean behavior."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-103",
+      "source_item_id": "confidence",
+      "word": "confidence",
+      "level": "B2",
+      "meaning_ar": "الثقة بالنفس أو الاطمئنان إلى شخص أو شيء",
+      "definition_en": "A feeling of trusting your own abilities or trusting someone else.",
+      "ipa": "/ˈkɑːnfɪdəns/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "build confidence",
+        "self-confidence",
+        "confidence in",
+        "with confidence"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Regular practice helped her build confidence.",
+            "ساعدها التدريب المنتظم على بناء ثقتها بنفسها.",
+            "I have confidence in the new team.",
+            "لديّ ثقة في الفريق الجديد."
+          ],
+          "ar": "Speaking practice can help you build ___."
+        },
+        {
+          "en": [
+            "confidence",
+            "conflict",
+            "consideration"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Confidence is a feeling of trust in your abilities or in someone or something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-104",
+      "source_item_id": "conflict",
+      "word": "conflict",
+      "level": "B2",
+      "meaning_ar": "خلاف أو صدام بين أشخاص أو أفكار؛ يتعارض",
+      "definition_en": "A serious disagreement, fight, or clash between ideas or groups; to disagree or be incompatible with something.",
+      "ipa": "/ˈkɑːnflɪkt/ (n.), /kənˈflɪkt/ (v.)",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "armed conflict",
+        "avoid conflict",
+        "conflict of interest",
+        "conflict with"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The two departments are trying to resolve the conflict.",
+            "يحاول القسمان حلّ الخلاف.",
+            "His personal interests may conflict with his professional duties.",
+            "قد تتعارض مصالحه الشخصية مع واجباته المهنية."
+          ],
+          "ar": "A disagreement between groups can develop into a ___."
+        },
+        {
+          "en": [
+            "conflict",
+            "contract",
+            "contest"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Conflict is a serious disagreement; as a verb, it can mean be incompatible."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-105",
+      "source_item_id": "confusing",
+      "word": "confusing",
+      "level": "B2",
+      "meaning_ar": "يسبب الحيرة أو يصعب فهمه",
+      "definition_en": "Difficult to understand; making people feel confused.",
+      "ipa": "/kənˈfjuːzɪŋ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "confusing instructions",
+        "confusing situation",
+        "find something confusing",
+        "rather confusing"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The instructions were confusing, so I asked for help.",
+            "كانت التعليمات مربكة، لذلك طلبت المساعدة.",
+            "The map looks confusing at first, but it is easy to use.",
+            "تبدو الخريطة مربكة في البداية، لكنها سهلة الاستخدام."
+          ],
+          "ar": "The directions were so ___ that we got lost."
+        },
+        {
+          "en": [
+            "confusing",
+            "conscious",
+            "consistent"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Confusing describes something that makes it difficult to understand."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-106",
+      "source_item_id": "congress",
+      "word": "congress",
+      "level": "B2",
+      "meaning_ar": "الكونجرس الأمريكي؛ أو مؤتمر رسمي كبير",
+      "definition_en": "The elected lawmaking body of the United States (made up of the Senate and House of Representatives), or a large formal meeting.",
+      "ipa": "/ˈkɑːŋɡrəs/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "Congress passed",
+        "member of Congress",
+        "congressional hearing",
+        "annual congress"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Congress debated the proposed education bill.",
+            "ناقش الكونجرس مشروع قانون التعليم المقترح.",
+            "Scientists from many countries attended the annual congress.",
+            "حضر المؤتمر السنوي علماء من دول كثيرة."
+          ],
+          "ar": "The elected lawmaking body of the United States is called ___."
+        },
+        {
+          "en": [
+            "Congress",
+            "construction",
+            "committee"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "In the United States, Congress is the national legislature; the word can also mean a large formal meeting."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-107",
+      "source_item_id": "conscious",
+      "word": "conscious",
+      "level": "B2",
+      "meaning_ar": "مستيقظ ومدرك؛ واعٍ بشيء أو منتبه إليه",
+      "definition_en": "Awake and able to see, hear, and think, or noticing and knowing about something.",
+      "ipa": "/ˈkɑːnʃəs/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "fully conscious",
+        "conscious of",
+        "become conscious",
+        "socially conscious"
+      ],
+      "examples": [
+        {
+          "en": [
+            "He was conscious of the risks before signing the agreement.",
+            "كان مدركًا للمخاطر قبل توقيع الاتفاق.",
+            "The patient remained conscious throughout the examination.",
+            "ظل المريض واعيًا طوال الفحص."
+          ],
+          "ar": "She is very ___ of how her words affect others."
+        },
+        {
+          "en": [
+            "conscious",
+            "confusing",
+            "constant"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Conscious means awake and aware, or noticing a particular fact."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-108",
+      "source_item_id": "conservative",
+      "word": "conservative",
+      "level": "B2",
+      "meaning_ar": "محافظ أو متمسك بالتقاليد؛ شخص ذو آراء محافظة",
+      "definition_en": "Preferring traditional values and being cautious about big changes; a person with conservative views.",
+      "ipa": "/kənˈsɝvətɪv/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "conservative approach",
+        "conservative estimate",
+        "political conservative",
+        "socially conservative"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The company chose a conservative approach to spending.",
+            "اختارت الشركة نهجًا حذرًا في الإنفاق.",
+            "Some conservatives oppose rapid changes to traditional institutions.",
+            "يعارض بعض المحافظين التغييرات السريعة في المؤسسات التقليدية."
+          ],
+          "ar": "They used a ___ estimate to avoid promising too much."
+        },
+        {
+          "en": [
+            "conservative",
+            "contemporary",
+            "consistent"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Conservative can describe cautious choices or traditional political and social views."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-109",
+      "source_item_id": "consideration",
+      "word": "consideration",
+      "level": "B2",
+      "meaning_ar": "تفكير متأنٍ قبل اتخاذ قرار؛ مراعاة مشاعر الآخرين",
+      "definition_en": "Careful thought before deciding, a fact you think about, or kind attention to other people's feelings.",
+      "ipa": "/kənˌsɪdəˈreɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "take into consideration",
+        "careful consideration",
+        "give consideration to",
+        "out of consideration for"
+      ],
+      "examples": [
+        {
+          "en": [
+            "After careful consideration, she accepted the offer.",
+            "بعد تفكير متأنٍ، قبلت العرض.",
+            "The plan was changed out of consideration for local residents.",
+            "عُدّلت الخطة مراعاةً للسكان المحليين."
+          ],
+          "ar": "We need to take all the costs into ___."
+        },
+        {
+          "en": [
+            "consideration",
+            "confidence",
+            "construction"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Consideration means careful thought, or thoughtful attention to other people's needs."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-110",
+      "source_item_id": "consistent",
+      "word": "consistent",
+      "level": "B2",
+      "meaning_ar": "متسق أو ثابت؛ لا يتغير بطريقة متناقضة",
+      "definition_en": "Always behaving, performing, or happening in the same steady way, or agreeing with other facts.",
+      "ipa": "/kənˈsɪstənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "consistent results",
+        "remain consistent",
+        "consistent with",
+        "consistent performance"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The new method has produced consistent results.",
+            "حققت الطريقة الجديدة نتائج ثابتة.",
+            "Her explanation is consistent with the available evidence.",
+            "يتفق تفسيرها مع الأدلة المتاحة."
+          ],
+          "ar": "Your actions should be ___ with your stated goals."
+        },
+        {
+          "en": [
+            "consistent",
+            "constant",
+            "confusing"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Consistent means steady over time or in agreement with something else."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-111",
+      "source_item_id": "constant",
+      "word": "constant",
+      "level": "B2",
+      "meaning_ar": "مستمر أو ثابت لا يتوقف أو لا يتغير",
+      "definition_en": "Happening all the time without stopping, or staying at the same level.",
+      "ipa": "/ˈkɑːnstənt/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "constant pressure",
+        "constant change",
+        "constant temperature",
+        "a constant reminder"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The machine makes a constant noise during operation.",
+            "تصدر الآلة ضوضاء مستمرة أثناء التشغيل.",
+            "The team worked under constant pressure to meet the deadline.",
+            "عمل الفريق تحت ضغط مستمر للوفاء بالموعد النهائي."
+          ],
+          "ar": "The laboratory must maintain a ___ temperature."
+        },
+        {
+          "en": [
+            "constant",
+            "constantly",
+            "consistent"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Constant describes something that continues without stopping or remains unchanged."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-112",
+      "source_item_id": "constantly",
+      "word": "constantly",
+      "level": "B2",
+      "meaning_ar": "باستمرار أو على نحو متكرر جدًا",
+      "definition_en": "All the time, or very often.",
+      "ipa": "/ˈkɑːnstəntli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "constantly changing",
+        "constantly monitor",
+        "constantly remind",
+        "complain constantly"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Technology is constantly changing.",
+            "تتغير التكنولوجيا باستمرار.",
+            "The nurse constantly monitored the patient's condition.",
+            "راقبت الممرضة حالة المريض باستمرار."
+          ],
+          "ar": "The weather seems to be ___ changing this week."
+        },
+        {
+          "en": [
+            "constantly",
+            "constant",
+            "closely"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Constantly is an adverb meaning all the time or very frequently."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-113",
+      "source_item_id": "construct",
+      "word": "construct",
+      "level": "B2",
+      "meaning_ar": "يبني أو ينشئ شيئًا؛ يكوّن جملة أو نظامًا",
+      "definition_en": "To build something large such as a building, bridge, or road, or to create a sentence or system.",
+      "ipa": "/kənˈstrʌkt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "construct a building",
+        "construct an argument",
+        "construct a sentence",
+        "construct a model"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Workers will construct a new bridge across the river.",
+            "سيبني العمال جسرًا جديدًا فوق النهر.",
+            "Students were asked to construct an argument using clear evidence.",
+            "طُلب من الطلاب بناء حجة باستخدام أدلة واضحة."
+          ],
+          "ar": "Engineers plan to ___ a tunnel beneath the road."
+        },
+        {
+          "en": [
+            "construct",
+            "conduct",
+            "contract"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Construct means build physically or create something organized, such as an argument."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-114",
+      "source_item_id": "construction",
+      "word": "construction",
+      "level": "B2",
+      "meaning_ar": "عملية أو أعمال بناء المباني والطرق والمنشآت",
+      "definition_en": "The work or process of building houses, roads, and other structures.",
+      "ipa": "/kənˈstrʌkʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "under construction",
+        "construction industry",
+        "construction site",
+        "construction work"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The road is closed because of construction work.",
+            "الطريق مغلق بسبب أعمال البناء.",
+            "The new hospital is still under construction.",
+            "لا يزال المستشفى الجديد قيد الإنشاء."
+          ],
+          "ar": "Please keep away from the ___ site."
+        },
+        {
+          "en": [
+            "construction",
+            "contribution",
+            "combination"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Construction is the process or industry of building structures."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-115",
+      "source_item_id": "contemporary",
+      "word": "contemporary",
+      "level": "B2",
+      "meaning_ar": "معاصر أو ينتمي إلى الزمن الحاضر؛ متزامن تاريخيًا",
+      "definition_en": "Belonging to the present time, or happening and existing at the same time in history.",
+      "ipa": "/kənˈtempəˌreri/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "contemporary art",
+        "contemporary society",
+        "contemporary music",
+        "contemporary issues"
+      ],
+      "examples": [
+        {
+          "en": [
+            "The museum displays contemporary art from across the world.",
+            "يعرض المتحف فنًا معاصرًا من أنحاء العالم.",
+            "The book examines contemporary social issues.",
+            "يتناول الكتاب قضايا اجتماعية معاصرة."
+          ],
+          "ar": "The gallery specializes in ___ art."
+        },
+        {
+          "en": [
+            "contemporary",
+            "classic",
+            "conservative"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Contemporary usually means modern or belonging to the present period."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-116",
+      "source_item_id": "contest",
+      "word": "contest",
+      "level": "B2",
+      "meaning_ar": "مسابقة أو منافسة؛ يعترض رسميًا على نتيجة أو قرار",
+      "definition_en": "A competition or game to see who is best; to argue against a decision or result, or to compete for something.",
+      "ipa": "/ˈkɑːntest/ (n.), /kənˈtest/ (v.)",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "enter a contest",
+        "win a contest",
+        "contest a decision",
+        "beauty contest"
+      ],
+      "examples": [
+        {
+          "en": [
+            "She entered a writing contest at her university.",
+            "شاركت في مسابقة للكتابة في جامعتها.",
+            "The company plans to contest the court's decision.",
+            "تخطط الشركة للطعن في قرار المحكمة."
+          ],
+          "ar": "He hopes to ___ the result because he believes it was unfair."
+        },
+        {
+          "en": [
+            "contest",
+            "contract",
+            "contribute"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Contest can be a competition as a noun or mean formally challenge something as a verb."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-117",
+      "source_item_id": "contract",
+      "word": "contract",
+      "level": "B2",
+      "meaning_ar": "اتفاق قانوني رسمي؛ ينكمش أو يُصاب بمرض أو يبرم اتفاقًا",
+      "definition_en": "A formal written legal agreement between two or more sides; to become smaller, catch a disease, or make a formal agreement.",
+      "ipa": "/ˈkɑːntrækt/ (n.), /kənˈtrækt/ (v.)",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "sign a contract",
+        "employment contract",
+        "breach a contract",
+        "contract a disease"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Both parties must sign the contract before work begins.",
+            "يجب على الطرفين توقيع العقد قبل بدء العمل.",
+            "People can contract certain infections through contaminated water.",
+            "قد يُصاب الناس ببعض أنواع العدوى عبر المياه الملوثة."
+          ],
+          "ar": "Read every condition before you sign a ___."
+        },
+        {
+          "en": [
+            "contract",
+            "contest",
+            "conflict"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Contract is a legal agreement as a noun; as a verb it has several meanings, including become smaller or catch an illness."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-118",
+      "source_item_id": "contribute",
+      "word": "contribute",
+      "level": "B2",
+      "meaning_ar": "يقدّم مالًا أو وقتًا أو جهدًا أو أفكارًا؛ يسهم في نتيجة",
+      "definition_en": "To give money, ideas, time, or help to achieve something together with others, or to be one reason something happens.",
+      "ipa": "/kənˈtrɪbjuːt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "contribute to a project",
+        "contribute money",
+        "contribute ideas",
+        "make a contribution"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Everyone can contribute ideas during the planning meeting.",
+            "يمكن للجميع تقديم أفكار خلال اجتماع التخطيط.",
+            "Lack of sleep can contribute to poor concentration.",
+            "قد يسهم قلة النوم في ضعف التركيز."
+          ],
+          "ar": "Volunteers ___ their time to help the community."
+        },
+        {
+          "en": [
+            "contribute",
+            "convert",
+            "conduct"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Contribute means give something to a shared effort or help cause a result."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-119",
+      "source_item_id": "contribution",
+      "word": "contribution",
+      "level": "B2",
+      "meaning_ar": "شيء يُقدَّم للمساعدة؛ مساهمة أو مشاركة في عمل مشترك",
+      "definition_en": "Something you give or do to help make something successful.",
+      "ipa": "/ˌkɑːntrɪˈbjuːʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "make a contribution",
+        "valuable contribution",
+        "major contribution",
+        "contribution to science"
+      ],
+      "examples": [
+        {
+          "en": [
+            "Her research made an important contribution to medicine.",
+            "قدّم بحثها مساهمة مهمة في الطب.",
+            "We appreciate your contribution to the team.",
+            "نقدّر مساهمتك في الفريق."
+          ],
+          "ar": "The scientist received an award for her ___ to medical research."
+        },
+        {
+          "en": [
+            "contribution",
+            "consideration",
+            "construction"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A contribution is something given or done to help a person, group, or field."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-120",
+      "source_item_id": "convert",
+      "word": "convert",
+      "level": "B2",
+      "meaning_ar": "يحوّل شيئًا من شكل أو نظام أو استخدام إلى آخر",
+      "definition_en": "To change something from one form, use, or system into another.",
+      "ipa": "/kənˈvɝt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "convert into",
+        "convert to",
+        "convert a file",
+        "convert energy"
+      ],
+      "examples": [
+        {
+          "en": [
+            "You can convert the document into a PDF file.",
+            "يمكنك تحويل المستند إلى ملف PDF.",
+            "The old factory was converted into a public library.",
+            "حُوّل المصنع القديم إلى مكتبة عامة."
+          ],
+          "ar": "This software can ___ audio files into different formats."
+        },
+        {
+          "en": [
+            "convert",
+            "construct",
+            "conduct"
+          ],
+          "ar": 0
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Convert means change something into a different form, system, or use."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
