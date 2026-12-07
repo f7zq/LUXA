@@ -18,7 +18,7 @@ export type Plan = 'free' | 'plus';
 export type Word = { word: string; phonetic: string; ar: string; en: string };
 
 export type OwnPost = { id: string; body: string; at: string; likes: number; comments: number; liked: boolean; saved: boolean };
-export type Comment = { id: string; key: string; body: string; mentions: string[]; at: string };
+export type Comment = { id: string; key: string; body: string; mentions: string[]; at: string; replyTo?: string; replyToName?: string };
 export type SentMessage = { conv: string; id: string; text: string; at: string; quote?: { name: string; text: string } | null };
 export type Convo = { id: string; name: string; initials: string };
 
@@ -176,7 +176,7 @@ export type Store = {
   deletePost: (id: string) => void;
   toggleLike: (key: string) => void;
   toggleSave: (key: string) => void;
-  addComment: (key: string, body?: string, mentions?: string[]) => void;
+  addComment: (key: string, body?: string, mentions?: string[], reply?: { id: string; name: string } | null) => void;
   /** Pinning a comment replaces whatever was pinned on that post; passing null unpins. */
   pinComment: (key: string, commentId: string | null) => void;
   send: (conv: string, text: string, quote?: { name: string; text: string } | null) => void;
@@ -280,12 +280,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       deletePost: (id) => patch((p) => ({ ...p, posts: p.posts.filter((x) => x.id !== id) })),
       toggleLike: (key) => patch((p) => ({ ...p, liked: { ...p.liked, [key]: !p.liked[key] } })),
       toggleSave: (key) => patch((p) => ({ ...p, saved: { ...p.saved, [key]: !p.saved[key] } })),
-      addComment: (key, body, mentions = []) =>
+      addComment: (key, body, mentions = [], reply = null) =>
         patch((p) => ({
           ...p,
           comments: { ...p.comments, [key]: (p.comments[key] ?? 0) + 1 },
           commentLog: body
-            ? [{ id: uid('comment'), key, body, mentions, at: new Date().toISOString() }, ...(p.commentLog ?? [])]
+            ? [
+                {
+                  id: uid('comment'),
+                  key,
+                  body,
+                  mentions,
+                  at: new Date().toISOString(),
+                  ...(reply ? { replyTo: reply.id, replyToName: reply.name } : {}),
+                },
+                ...(p.commentLog ?? []),
+              ]
             : (p.commentLog ?? []),
         })),
       pinComment: (key, commentId) =>

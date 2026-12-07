@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
@@ -270,7 +270,16 @@ export function MentionText({ text, className = '' }: { text: string; className?
 /* --------------------------------------------------------------------------------------------------------- */
 /* Comments and replies                                                                                      */
 
-export type ThreadRow = { id: string; name: string; initials: string; handle: string; text: string };
+export type ThreadRow = {
+  id: string;
+  name: string;
+  initials: string;
+  handle: string;
+  text: string;
+  /** The comment this row answers, so a reply sits under the comment it was written on. */
+  replyTo?: string;
+  replyToName?: string;
+};
 
 /** A member's sample comments under a post, resolved to the member's name, initials and handle. */
 export function sampleRows(t: { members: Record<string, { name: string; initials: string }>; sampleComments: unknown }, key: string): ThreadRow[] {
@@ -304,7 +313,7 @@ export function CommentThread({
 }: {
   rows: ThreadRow[];
   selfHandle: string;
-  onReply: (handle: string) => void;
+  onReply: (handle: string, row: ThreadRow) => void;
   replyLabel: string;
   replyToLabel: string;
   /** The comment pinned under this post, if any. It is drawn first. */
@@ -319,57 +328,84 @@ export function CommentThread({
   if (rows.length === 0) return null;
   /* The pinned comment leads the list; everything else keeps the order it came in. */
   const ordered = pinnedId ? [...rows].sort((a, b) => (a.id === pinnedId ? -1 : b.id === pinnedId ? 1 : 0)) : rows;
+  /* A reply hangs under the comment it answers, behind a thin gold rule, instead of sitting in the list as if it
+     were another top-level comment. A reply whose parent is gone falls back to the list. */
+  const byId = new Map(ordered.map((r) => [r.id, r]));
+  const children = new Map<string, ThreadRow[]>();
+  for (const row of ordered) {
+    const parent = row.replyTo && row.replyTo !== row.id ? byId.get(row.replyTo) : undefined;
+    if (!parent) continue;
+    const list = children.get(parent.id) ?? [];
+    list.push(row);
+    children.set(parent.id, list);
+  }
+  const roots = ordered.filter((row) => !(row.replyTo && row.replyTo !== row.id && byId.has(row.replyTo)));
+
+  const draw = (row: ThreadRow, nested: boolean) => {
+    const isSelf = row.handle !== '' && row.handle.toLowerCase() === selfHandle.toLowerCase();
+    const canReply = row.handle !== '' && !isSelf;
+    const canPin = Boolean(onPin) && row.handle !== '';
+    const isPinned = row.id === pinnedId;
+    return (
+      <li
+        key={row.id}
+        className={
+          'rounded-[8px] border bg-surface2 px-2.5 py-1.5 ' +
+          (nested ? 'ms-3 border-s-2 border-s-gold/45 border-y-0 border-e-0 ' : '') +
+          (isPinned ? 'border-gold/45' : nested ? '' : 'border-line')
+        }
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex min-w-0 items-center gap-1.5">
+            {row.initials ? (
+              <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
+                {row.initials}
+              </span>
+            ) : null}
+            <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
+            {isPinned ? (
+              <span className="flex-none rounded-full border border-gold/45 bg-gold/10 px-1.5 py-px text-[8.5px] font-semibold text-goldBright">
+                {pinnedLabel}
+              </span>
+            ) : null}
+          </span>
+          {canPin ? (
+            <button
+              type="button"
+              aria-pressed={isPinned}
+              onClick={() => onPin?.(row.id)}
+              className="flex-none rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2"
+            >
+              {isPinned ? unpinLabel : pinLabel}
+            </button>
+          ) : null}
+          {canReply ? (
+            <button
+              type="button"
+              aria-label={replyToLabel.replace('{name}', row.name)}
+              onClick={() => onReply(row.handle, row)}
+              className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-goldBright"
+            >
+              {replyLabel}
+            </button>
+          ) : null}
+        </div>
+        {nested && row.replyToName ? (
+          <span className="mt-0.5 block text-[9px] font-semibold text-goldBright">{replyToLabel.replace('{name}', row.replyToName)}</span>
+        ) : null}
+        <MentionText text={row.text} className="mt-0.5 text-[11px] leading-[1.8] text-ink2" />
+      </li>
+    );
+  };
+
   return (
     <ul className={'m-0 flex list-none flex-col gap-1.5 ' + className}>
-      {ordered.map((row) => {
-        const isSelf = row.handle !== '' && row.handle.toLowerCase() === selfHandle.toLowerCase();
-        const canReply = row.handle !== '' && !isSelf;
-        const canPin = Boolean(onPin) && row.handle !== '';
-        const isPinned = row.id === pinnedId;
-        return (
-          <li
-            key={row.id}
-            className={'rounded-[8px] border bg-surface2 px-2.5 py-1.5 ' + (isPinned ? 'border-gold/45' : 'border-line')}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex min-w-0 items-center gap-1.5">
-                {row.initials ? (
-                  <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
-                    {row.initials}
-                  </span>
-                ) : null}
-                <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
-                {isPinned ? (
-                  <span className="flex-none rounded-full border border-gold/45 bg-gold/10 px-1.5 py-px text-[8.5px] font-semibold text-goldBright">
-                    {pinnedLabel}
-                  </span>
-                ) : null}
-              </span>
-              {canPin ? (
-                <button
-                  type="button"
-                  aria-pressed={isPinned}
-                  onClick={() => onPin?.(row.id)}
-                  className="flex-none rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2"
-                >
-                  {isPinned ? unpinLabel : pinLabel}
-                </button>
-              ) : null}
-              {canReply ? (
-                <button
-                  type="button"
-                  aria-label={replyToLabel.replace('{name}', row.name)}
-                  onClick={() => onReply(row.handle)}
-                  className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-goldBright"
-                >
-                  {replyLabel}
-                </button>
-              ) : null}
-            </div>
-            <MentionText text={row.text} className="mt-0.5 text-[11px] leading-[1.8] text-ink2" />
-          </li>
-        );
-      })}
+      {roots.map((row) => (
+        <Fragment key={row.id}>
+          {draw(row, false)}
+          {(children.get(row.id) ?? []).map((child) => draw(child, true))}
+        </Fragment>
+      ))}
     </ul>
   );
 }

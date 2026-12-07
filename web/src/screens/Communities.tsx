@@ -25,6 +25,7 @@ export function Communities() {
   const [liked, setLiked] = useState(false);
   const [commenting, setCommenting] = useState(false);
   const [comment, setComment] = useState('');
+  const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
   const [explore, setExplore] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [name, setName] = useState('');
@@ -211,7 +212,8 @@ export function Communities() {
                 onChange={setComment}
                 onSubmit={() => {
                   const body = comment.trim();
-                  if (body) addComment(it.name, body, mentionedHandles(body));
+                  if (body) addComment(it.name, body, mentionedHandles(body), reply);
+                  setReply(null);
                   setComment('');
                   setCommenting(false);
                 }}
@@ -227,11 +229,20 @@ export function Communities() {
                 ...sampleRows(t, 'c' + idx),
                 ...(s.commentLog ?? [])
                   .filter((x) => x.key === it.name)
-                  .map((x) => ({ id: x.id, name: t.home.composer.you, initials: '', handle: selfHandle, text: x.body })),
+                  .map((x) => ({
+                    id: x.id,
+                    name: t.home.composer.you,
+                    initials: '',
+                    handle: selfHandle,
+                    text: x.body,
+                    replyTo: x.replyTo,
+                    replyToName: x.replyToName,
+                  })),
               ]}
               selfHandle={selfHandle}
-              onReply={(handle) => {
+              onReply={(handle, row) => {
                 setComment((d) => startWithMention(d, handle));
+                setReply({ id: row.id, name: row.name });
                 setCommenting(true);
               }}
               replyLabel={t.mentions.reply}

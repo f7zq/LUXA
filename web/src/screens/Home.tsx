@@ -587,19 +587,32 @@ function PostActions({
   const extra = s.comments[id] ?? 0;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
+  /* the comment this draft answers, if any: it travels with the posted reply so the list can hang it under
+     the comment it was written on */
+  const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
   const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
   const thread = (s.commentLog ?? []).filter((c) => c.key === id);
   const rows = [
     ...sampleRows(t, id),
-    ...thread.map((c) => ({ id: c.id, name: t.home.composer.you, initials: '', handle: selfHandle, text: c.body })),
+    ...thread.map((c) => ({
+      id: c.id,
+      name: t.home.composer.you,
+      initials: '',
+      handle: selfHandle,
+      text: c.body,
+      replyTo: c.replyTo,
+      replyToName: c.replyToName,
+    })),
   ];
 
   const submitComment = () => {
     const body = draft.trim();
     if (body.length === 0) return;
-    addComment(id, body, mentionedHandles(body));
+    addComment(id, body, mentionedHandles(body), reply);
     setDraft('');
-    setOpen(false);
+    setReply(null);
+    /* the thread stays open so the reply is seen landing under the comment it answers */
+    setOpen(true);
   };
 
   return (
@@ -679,7 +692,10 @@ function PostActions({
               <CommentThread
                 rows={rows}
                 selfHandle={selfHandle}
-                onReply={(handle) => setDraft((d) => startWithMention(d, handle))}
+                onReply={(handle, row) => {
+                  setDraft((d) => startWithMention(d, handle));
+                  setReply({ id: row.id, name: row.name });
+                }}
                 replyLabel={t.mentions.reply}
                 replyToLabel={t.mentions.replyTo}
                 pinnedId={owner ? (s.pinnedComment ?? {})[id] ?? '' : ''}

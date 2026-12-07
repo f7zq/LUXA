@@ -73,6 +73,7 @@ export function Profile() {
   const [tab, setTab] = useState<ProfileTab>(params.get('tab') === 'stories' ? 'stories' : 'posts');
   const [commentOn, setCommentOn] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
+  const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
   const { s, toggleLike, toggleSave, addComment, pinComment } = useStore();
 
   /* What the reader wrote on the home screen is on their profile too: one feed, two views. */
@@ -146,7 +147,15 @@ export function Profile() {
                 ...sampleRows(t, post.id),
                 ...(s.commentLog ?? [])
                   .filter((c) => c.key === post.id)
-                  .map((c) => ({ id: c.id, name: t.home.composer.you, initials: '', handle: selfHandle, text: c.body })),
+                  .map((c) => ({
+                      id: c.id,
+                      name: t.home.composer.you,
+                      initials: '',
+                      handle: selfHandle,
+                      text: c.body,
+                      replyTo: c.replyTo,
+                      replyToName: c.replyToName,
+                    })),
               ];
               const commentCount = Number(post.comments) + (s.comments[post.id] ?? 0);
               return (
@@ -250,7 +259,10 @@ export function Profile() {
                         <CommentThread
                           rows={list}
                           selfHandle={selfHandle}
-                          onReply={(handle) => setDraft((d) => startWithMention(d, handle))}
+                          onReply={(handle, row) => {
+                            setDraft((d) => startWithMention(d, handle));
+                            setReply({ id: row.id, name: row.name });
+                          }}
                           replyLabel={t.mentions.reply}
                           replyToLabel={t.mentions.replyTo}
                           pinnedId={(s.pinnedComment ?? {})[post.id] ?? ''}
@@ -268,7 +280,8 @@ export function Profile() {
                           onSubmit={() => {
                             const body = draft.trim();
                             if (!body) return;
-                            addComment(post.id, body, mentionedHandles(body));
+                            addComment(post.id, body, mentionedHandles(body), reply);
+                            setReply(null);
                             setDraft('');
                           }}
                           placeholder={p.commentPh}
