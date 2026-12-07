@@ -66,6 +66,10 @@
 
 **تنبيه:** بيانات الأصوات أوصاف أولية. لا توجد تسجيلات أو رسوم تشريحية أو تحريكات فعلية مرفقة بعد. يجب مراجعة الأصول بواسطة مختص صوتيات/نطق قبل النشر.
 
+- [مواصفة خوارزمية المراجعة المتباعدة والإتقان](LUXA-SPACED-RETRIEVAL-ENGINE-SPEC.md)
+- [تقرير تسليم خوارزمية المراجعة المتباعدة](LUXA-SPACED-RETRIEVAL-ENGINE-REPORT.md)
+- [حالات الاختبار المرجعية لجدولة المراجعة](../../content/learning_scheduler_test_vectors.json)
+
 ## 4. التقييم وضمان الجودة
 
 - [Rubrics تقييم المهارات من Foundation إلى B2](LUXA-CEFR-ASSESSMENT-RUBRICS.md)
