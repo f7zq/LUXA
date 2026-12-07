@@ -1,0 +1,689 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Thirty-second controlled batch enriching the next 20 uncovered vocabulary sense IDs after court in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "cousin",
+      "word": "cousin",
+      "level": "A1",
+      "source_definition": "A child of your aunt or uncle.",
+      "source_ar": "ابن العم / ابنة العم",
+      "collocations": [
+        {
+          "en": "first cousin",
+          "ar": "ابن العم أو الخال من الدرجة الأولى"
+        },
+        {
+          "en": "visit a cousin",
+          "ar": "يزور أحد أبناء العمومة"
+        }
+      ],
+      "additional_example": {
+        "en": "My cousin is coming to stay with us this weekend.",
+        "ar": "سيأتي ابن عمي للإقامة معنا في عطلة نهاية الأسبوع."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is your cousin?",
+        "answer": "the child of your aunt or uncle",
+        "options": [
+          "the child of your aunt or uncle",
+          "your parent's brother",
+          "your grandparent's neighbor",
+          "your brother's teacher"
+        ],
+        "explanation_en": "A cousin is the child of your aunt or uncle."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cover",
+      "word": "cover",
+      "level": "A2",
+      "source_definition": "To put something over or on top of another thing, or to include or pay for something; something placed over another object, or the front of a book.",
+      "source_ar": "يغطي / غلاف",
+      "collocations": [
+        {
+          "en": "cover the table",
+          "ar": "يغطي الطاولة"
+        },
+        {
+          "en": "cover the cost",
+          "ar": "يتحمل التكلفة"
+        }
+      ],
+      "additional_example": {
+        "en": "Please cover the food before you put it in the fridge.",
+        "ar": "يرجى تغطية الطعام قبل وضعه في الثلاجة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If you cover a bowl, you…",
+        "answer": "put something over its top",
+        "options": [
+          "put something over its top",
+          "empty everything inside it",
+          "wash it with soap",
+          "move it to another room"
+        ],
+        "explanation_en": "Cover means put something over an object; it can also mean pay for a cost or include a topic."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "covered",
+      "word": "covered",
+      "level": "B1",
+      "source_definition": "Having a layer of something over the surface.",
+      "source_ar": "مغطى",
+      "collocations": [
+        {
+          "en": "snow-covered ground",
+          "ar": "أرض مغطاة بالثلج"
+        },
+        {
+          "en": "covered in dust",
+          "ar": "مغطى بالغبار"
+        }
+      ],
+      "additional_example": {
+        "en": "The old table was covered in dust.",
+        "ar": "كانت الطاولة القديمة مغطاة بالغبار."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If a surface is covered in dust, it…",
+        "answer": "has dust on it",
+        "options": [
+          "has dust on it",
+          "has just been painted",
+          "is completely clean",
+          "has no surface"
+        ],
+        "explanation_en": "Covered describes a surface with something spread over it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cow",
+      "word": "cow",
+      "level": "A1",
+      "source_definition": "A large farm animal kept for milk and meat.",
+      "source_ar": "بقرة",
+      "collocations": [
+        {
+          "en": "dairy cow",
+          "ar": "بقرة حلوب"
+        },
+        {
+          "en": "cow's milk",
+          "ar": "حليب البقر"
+        }
+      ],
+      "additional_example": {
+        "en": "The farmer keeps three cows on the farm.",
+        "ar": "يربي المزارع ثلاث بقرات في المزرعة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which animal is commonly kept for milk?",
+        "answer": "a cow",
+        "options": [
+          "a cow",
+          "a lion",
+          "a dolphin",
+          "an eagle"
+        ],
+        "explanation_en": "A cow is a farm animal that can produce milk."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crash",
+      "word": "crash",
+      "level": "B2",
+      "source_definition": "An accident where a vehicle hits something violently, or a sudden computer failure; to hit violently or stop working suddenly.",
+      "source_ar": "تصادم / يتعطل فجأة",
+      "collocations": [
+        {
+          "en": "car crash",
+          "ar": "حادث سيارة"
+        },
+        {
+          "en": "computer crash",
+          "ar": "تعطل الكمبيوتر"
+        }
+      ],
+      "additional_example": {
+        "en": "My computer crashed, so I had to restart it.",
+        "ar": "تعطل الكمبيوتر، لذلك اضطررت إلى إعادة تشغيله."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If an app crashes, it…",
+        "answer": "stops working unexpectedly",
+        "options": [
+          "stops working unexpectedly",
+          "opens a new document",
+          "runs faster than usual",
+          "connects to a printer"
+        ],
+        "explanation_en": "Crash can describe a collision or a sudden failure of a computer or program."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crazy",
+      "word": "crazy",
+      "level": "A2",
+      "source_definition": "Very silly, wild, or not sensible, or very enthusiastic about something.",
+      "source_ar": "مجنون / غير معقول",
+      "collocations": [
+        {
+          "en": "crazy idea",
+          "ar": "فكرة مجنونة"
+        },
+        {
+          "en": "crazy about music",
+          "ar": "مولع بالموسيقى"
+        }
+      ],
+      "additional_example": {
+        "en": "He's crazy about science and reads about it every day.",
+        "ar": "هو مولع بالعلوم ويقرأ عنها كل يوم."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If someone is crazy about music, they…",
+        "answer": "like music very much",
+        "options": [
+          "like music very much",
+          "cannot hear music",
+          "work as a music teacher",
+          "never listen to songs"
+        ],
+        "explanation_en": "Crazy about is an informal expression meaning very enthusiastic about something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cream",
+      "word": "cream",
+      "level": "A1",
+      "source_definition": "The thick fatty part of milk, or a soft substance used on skin; having a pale yellowish-white color.",
+      "source_ar": "قشدة / كريم",
+      "collocations": [
+        {
+          "en": "ice cream",
+          "ar": "آيس كريم"
+        },
+        {
+          "en": "hand cream",
+          "ar": "كريم لليدين"
+        }
+      ],
+      "additional_example": {
+        "en": "She put some cream on her hands because they were dry.",
+        "ar": "وضعت بعض الكريم على يديها لأنهما كانتا جافتين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which product is used to moisturize dry hands?",
+        "answer": "hand cream",
+        "options": [
+          "hand cream",
+          "orange juice",
+          "cooking oil",
+          "black coffee"
+        ],
+        "explanation_en": "Cream can be a dairy product or a soft product applied to the skin."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "create",
+      "word": "create",
+      "level": "A1",
+      "source_definition": "To make something new exist, or to produce an effect or feeling.",
+      "source_ar": "ينشئ / يبتكر",
+      "collocations": [
+        {
+          "en": "create an account",
+          "ar": "ينشئ حسابًا"
+        },
+        {
+          "en": "create a plan",
+          "ar": "يضع خطة"
+        }
+      ],
+      "additional_example": {
+        "en": "You can create a free account in a few minutes.",
+        "ar": "يمكنك إنشاء حساب مجاني في بضع دقائق."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does create mean?",
+        "answer": "make something new",
+        "options": [
+          "make something new",
+          "break something carefully",
+          "copy a mistake",
+          "hide an old object"
+        ],
+        "explanation_en": "Create means make or produce something new."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "creation",
+      "word": "creation",
+      "level": "B2",
+      "source_definition": "The act of making something new, or something unique that someone has made.",
+      "source_ar": "إنشاء / ابتكار",
+      "collocations": [
+        {
+          "en": "the creation of jobs",
+          "ar": "خلق فرص عمل"
+        },
+        {
+          "en": "a creative creation",
+          "ar": "عمل إبداعي"
+        }
+      ],
+      "additional_example": {
+        "en": "The creation of the new website took several months.",
+        "ar": "استغرق إنشاء الموقع الجديد عدة أشهر."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "The creation of a new product is…",
+        "answer": "the process of making it",
+        "options": [
+          "the process of making it",
+          "the process of deleting it",
+          "the cost of selling it",
+          "the act of reviewing it"
+        ],
+        "explanation_en": "Creation refers to the act or result of making something."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "creative",
+      "word": "creative",
+      "level": "A2",
+      "source_definition": "Having the skill and imagination to produce new and original ideas or things.",
+      "source_ar": "مبدع",
+      "collocations": [
+        {
+          "en": "creative thinking",
+          "ar": "التفكير الإبداعي"
+        },
+        {
+          "en": "creative solution",
+          "ar": "حل مبتكر"
+        }
+      ],
+      "additional_example": {
+        "en": "We need a creative solution to this problem.",
+        "ar": "نحتاج إلى حل مبتكر لهذه المشكلة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A creative person is good at…",
+        "answer": "producing original ideas",
+        "options": [
+          "producing original ideas",
+          "following every rule without thinking",
+          "avoiding all problems",
+          "memorizing phone numbers only"
+        ],
+        "explanation_en": "Creative describes someone or something that uses imagination to produce original ideas."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "creature",
+      "word": "creature",
+      "level": "B2",
+      "source_definition": "Any living thing, especially an animal, bird, fish, or insect (usually not a plant).",
+      "source_ar": "مخلوق",
+      "collocations": [
+        {
+          "en": "sea creature",
+          "ar": "مخلوق بحري"
+        },
+        {
+          "en": "living creature",
+          "ar": "كائن حي"
+        }
+      ],
+      "additional_example": {
+        "en": "A tiny sea creature was moving across the rock.",
+        "ar": "كان مخلوق بحري صغير يتحرك فوق الصخرة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Which is an example of a sea creature?",
+        "answer": "a starfish",
+        "options": [
+          "a starfish",
+          "a wooden boat",
+          "a plastic bottle",
+          "a beach umbrella"
+        ],
+        "explanation_en": "A creature is a living being, especially an animal."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "credit",
+      "word": "credit",
+      "level": "A2",
+      "source_definition": "A system of buying now and paying later, praise for doing something good, or a unit of university study; to add money to an account or give praise.",
+      "source_ar": "ائتمان / فضل",
+      "collocations": [
+        {
+          "en": "credit card",
+          "ar": "بطاقة ائتمان"
+        },
+        {
+          "en": "give someone credit",
+          "ar": "ينسب الفضل إلى شخص"
+        }
+      ],
+      "additional_example": {
+        "en": "She paid for the laptop with a credit card.",
+        "ar": "دفعت ثمن الكمبيوتر المحمول ببطاقة ائتمان."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a credit card allow you to do?",
+        "answer": "buy something and pay later",
+        "options": [
+          "buy something and pay later",
+          "withdraw unlimited free money",
+          "avoid every bank fee",
+          "open a store without permission"
+        ],
+        "explanation_en": "Credit can refer to borrowing and paying later, or recognition for an achievement."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crew",
+      "word": "crew",
+      "level": "B2",
+      "source_definition": "A group of people who work together on a ship, airplane, film set, or special task.",
+      "source_ar": "طاقم",
+      "collocations": [
+        {
+          "en": "flight crew",
+          "ar": "طاقم الطائرة"
+        },
+        {
+          "en": "film crew",
+          "ar": "طاقم التصوير"
+        }
+      ],
+      "additional_example": {
+        "en": "The flight crew explained the safety rules to passengers.",
+        "ar": "شرح طاقم الطائرة قواعد السلامة للمسافرين."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Who is part of a flight crew?",
+        "answer": "people who work on an airplane",
+        "options": [
+          "people who work on an airplane",
+          "people waiting at a bus stop",
+          "customers in a supermarket",
+          "students in a library"
+        ],
+        "explanation_en": "A crew is a team working together on a ship, aircraft, film, or task."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crime",
+      "word": "crime",
+      "level": "A2",
+      "source_definition": "An illegal act that can be punished by the law, or illegal activities in general.",
+      "source_ar": "جريمة",
+      "collocations": [
+        {
+          "en": "commit a crime",
+          "ar": "يرتكب جريمة"
+        },
+        {
+          "en": "crime prevention",
+          "ar": "منع الجريمة"
+        }
+      ],
+      "additional_example": {
+        "en": "The police are working to prevent crime in the area.",
+        "ar": "تعمل الشرطة على منع الجريمة في المنطقة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What is a crime?",
+        "answer": "an act that breaks the law",
+        "options": [
+          "an act that breaks the law",
+          "a friendly conversation",
+          "a school competition",
+          "a traffic update"
+        ],
+        "explanation_en": "A crime is an action that is against the law."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "criminal",
+      "word": "criminal",
+      "level": "A2",
+      "source_definition": "A person who has committed a crime; connected with crime or against the law.",
+      "source_ar": "مجرم / جنائي",
+      "collocations": [
+        {
+          "en": "criminal record",
+          "ar": "سجل جنائي"
+        },
+        {
+          "en": "criminal investigation",
+          "ar": "تحقيق جنائي"
+        }
+      ],
+      "additional_example": {
+        "en": "The detectives began a criminal investigation.",
+        "ar": "بدأ المحققون تحقيقًا جنائيًا."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A criminal investigation is an investigation into…",
+        "answer": "an act that may have broken the law",
+        "options": [
+          "an act that may have broken the law",
+          "a new school subject",
+          "a sports competition",
+          "a business advertisement"
+        ],
+        "explanation_en": "Criminal can describe a person involved in crime or something related to crime."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crisis",
+      "word": "crisis",
+      "level": "B2",
+      "source_definition": "A time of great danger, difficulty, or uncertainty when quick action is needed.",
+      "source_ar": "أزمة",
+      "collocations": [
+        {
+          "en": "financial crisis",
+          "ar": "أزمة مالية"
+        },
+        {
+          "en": "in times of crisis",
+          "ar": "في أوقات الأزمات"
+        }
+      ],
+      "additional_example": {
+        "en": "The team stayed calm during the crisis.",
+        "ar": "حافظ الفريق على هدوئه أثناء الأزمة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A crisis is usually a time of…",
+        "answer": "serious difficulty or danger",
+        "options": [
+          "serious difficulty or danger",
+          "ordinary daily routine",
+          "celebration and entertainment",
+          "complete certainty and comfort"
+        ],
+        "explanation_en": "A crisis is a serious situation that needs urgent attention or action."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "criterion",
+      "word": "criterion",
+      "level": "B2",
+      "source_definition": "A standard or principle used to judge or decide something.",
+      "source_ar": "معيار",
+      "collocations": [
+        {
+          "en": "selection criterion",
+          "ar": "معيار الاختيار"
+        },
+        {
+          "en": "meet the criteria",
+          "ar": "يستوفي المعايير"
+        }
+      ],
+      "additional_example": {
+        "en": "Price is one important criterion when we choose a laptop.",
+        "ar": "السعر معيار مهم عند اختيار جهاز كمبيوتر محمول."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "A criterion is…",
+        "answer": "a standard used to make a judgment",
+        "options": [
+          "a standard used to make a judgment",
+          "a type of computer program",
+          "a list of unrelated names",
+          "a final payment receipt"
+        ],
+        "explanation_en": "A criterion is a standard used to evaluate or decide something. Its plural is criteria."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "critic",
+      "word": "critic",
+      "level": "B2",
+      "source_definition": "Someone whose job is to judge and write opinions about movies, books, or food, or someone who disagrees with something.",
+      "source_ar": "ناقد",
+      "collocations": [
+        {
+          "en": "film critic",
+          "ar": "ناقد سينمائي"
+        },
+        {
+          "en": "art critic",
+          "ar": "ناقد فني"
+        }
+      ],
+      "additional_example": {
+        "en": "The critic praised the film's story and acting.",
+        "ar": "أشاد الناقد بقصة الفيلم والتمثيل فيه."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "What does a film critic do?",
+        "answer": "evaluates films and gives opinions",
+        "options": [
+          "evaluates films and gives opinions",
+          "directs every scene in a film",
+          "sells tickets at the cinema",
+          "repairs cinema screens"
+        ],
+        "explanation_en": "A critic evaluates something and expresses an informed opinion about it."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "critical",
+      "word": "critical",
+      "level": "B2",
+      "source_definition": "Extremely important, very serious or dangerous, or expressing disapproval or careful judgment.",
+      "source_ar": "حاسم / بالغ الأهمية / ناقد",
+      "collocations": [
+        {
+          "en": "critical decision",
+          "ar": "قرار حاسم"
+        },
+        {
+          "en": "critical condition",
+          "ar": "حالة حرجة"
+        }
+      ],
+      "additional_example": {
+        "en": "Clean water is critical for public health.",
+        "ar": "المياه النظيفة ضرورية للصحة العامة."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "If something is critical to success, it is…",
+        "answer": "extremely important",
+        "options": [
+          "extremely important",
+          "slightly interesting",
+          "completely unnecessary",
+          "already forgotten"
+        ],
+        "explanation_en": "Critical can mean extremely important, dangerously serious, or involving careful judgment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "criticism",
+      "word": "criticism",
+      "level": "B2",
+      "source_definition": "Comments that point out faults or mistakes, or the careful evaluation of art, books, or ideas.",
+      "source_ar": "نقد",
+      "collocations": [
+        {
+          "en": "constructive criticism",
+          "ar": "نقد بنّاء"
+        },
+        {
+          "en": "face criticism",
+          "ar": "يواجه النقد"
+        }
+      ],
+      "additional_example": {
+        "en": "She used the criticism to improve her next presentation.",
+        "ar": "استخدمت النقد لتحسين عرضها التقديمي التالي."
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "Constructive criticism is intended to…",
+        "answer": "help someone improve",
+        "options": [
+          "help someone improve",
+          "embarrass someone without reason",
+          "stop all discussion",
+          "replace a person's work"
+        ],
+        "explanation_en": "Criticism can identify faults or offer evaluation; constructive criticism aims to help."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
