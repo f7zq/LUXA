@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { Shell } from '../ui/Shell';
 import { memberByHandle } from '../content/members';
@@ -9,7 +9,6 @@ import { NextSteps } from '../ui/ScreenLinks';
    page says plainly what it can and cannot know, and shows that member's sample posts when there are any. */
 export function MemberProfile() {
   const { handle = '' } = useParams();
-  const nav = useNavigate();
   const { t } = useI18n();
   const p = t.memberProfile;
   const member = memberByHandle(handle);
@@ -22,24 +21,18 @@ export function MemberProfile() {
   }, [member, t]);
 
   return (
-    <Shell path="/profile">
-      <div className="flex flex-col gap-3 pt-2">
-        <button
-          type="button"
-          onClick={() => nav(-1)}
-          className="flex items-center gap-1.5 self-start text-[11px] font-semibold text-ink2"
-        >
-          <span aria-hidden="true">→</span>
-          {p.back}
-        </button>
-
+    <Shell
+      path="/profile"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}
+    >
+      <div className="flex flex-col gap-3">
         {member && info ? (
           <>
             <section className="card flex flex-col items-center gap-2 p-4 text-center">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-goldgrad text-[20px] font-bold text-goldInk">
                 {info.initials}
               </span>
-              <h1 className="m-0 text-[16px] font-bold text-ink">{info.name}</h1>
+              <h2 className="m-0 text-[16px] font-bold text-ink">{info.name}</h2>
               <bdi
                 dir="ltr"
                 className="rounded-full border border-gold/45 bg-gold/10 px-2.5 py-0.5 font-en text-[11px] font-semibold text-goldBright"

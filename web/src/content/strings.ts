@@ -2939,6 +2939,7 @@ export const mentions = {
 
 export const memberProfile = {
   back: 'رجوع',
+  title: 'ملف عضو',
   postsTitle: 'منشورات',
   emptyPosts: 'لا منشورات لهذا العضو في هذه النسخة.',
   localNote: 'هذا ملف عضو من بيانات تجريبية محلية، ولا توجد قاعدة أعضاء على خادم.',

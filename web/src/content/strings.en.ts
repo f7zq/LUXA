@@ -2895,6 +2895,7 @@ export const en: Dict = {
     remove: 'Remove the mention',
   },
   memberProfile: {
+    title: 'Member profile',
     back: 'Back',
     postsTitle: 'Posts',
     emptyPosts: 'This member has no posts in this build.',
