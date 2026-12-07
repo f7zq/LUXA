@@ -1713,7 +1713,7 @@ export const en: Dict = {
       {
         id: 'b1',
         rank: '1',
-        name: 'Sami Abdelrahman',
+        name: 'Nourhan Saeed',
         points: '1,240',
         detail: '92% accuracy · 24 duels',
       },
@@ -1727,7 +1727,7 @@ export const en: Dict = {
       {
         id: 'b3',
         rank: '3',
-        name: 'Karim Elgendy',
+        name: 'Mariam Elgendy',
         points: '1,050',
         detail: '85% accuracy · 21 duels',
       },

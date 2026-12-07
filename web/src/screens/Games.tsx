@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
@@ -7,6 +8,7 @@ import { useStore, REWARD } from '../store';
 import { Toast } from '../ui/Toast';
 import { NextSteps } from '../ui/ScreenLinks';
 import { InviteDialog } from '../ui/InviteDialog';
+import { members } from '../content/members';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
    المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
@@ -47,6 +49,12 @@ export function Games() {
     touch();
     say(g.played);
   };
+
+  /* the board names the same members the rest of the app shows, so a name or an avatar opens that member's page;
+     the reader's own row opens their profile */
+  const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
+  const hrefFor = (name: string, id: string) =>
+    id === 'b4' ? '/profile' : handleByName[name] ? '/u/' + handleByName[name] : '';
 
   const top3 = g.board.slice(0, 3);
 
@@ -215,7 +223,13 @@ export function Games() {
               <span className="text-[10px] font-bold text-ink3">{r.rank}</span>
               <div className="card flex w-full flex-1 flex-col items-center gap-1 p-2.5">
                 <b className="flex w-full flex-1 items-center justify-center text-center text-[11px] font-bold leading-[1.45] text-ink">
-                  {r.name}
+                  {hrefFor(r.name, r.id) ? (
+                    <Link to={hrefFor(r.name, r.id)} className="hover:underline">
+                      {r.name}
+                    </Link>
+                  ) : (
+                    r.name
+                  )}
                 </b>
                 <span className="text-[10px] text-ink3">{r.points}</span>
               </div>
@@ -226,25 +240,45 @@ export function Games() {
         <ul className={'card m-0 list-none p-0 px-3 ' + (allBoard ? 'block' : 'hidden lg:block')}>
           {g.board.map((r) => (
             <li key={r.id} className="border-b border-line last:border-0">
-              <button
-                type="button"
-                aria-expanded={row === r.id}
-                onClick={() => setRow(row === r.id ? null : r.id)}
-                className="flex w-full items-center gap-2 py-2 text-start"
-              >
+              <div className="flex w-full items-center gap-2 py-2 text-start">
                 <span className="w-3 flex-none text-[10.5px] font-bold text-ink3">{r.rank}</span>
-                <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-goldBright">
-                  {r.name.slice(0, 1)}
-                </span>
+                {hrefFor(r.name, r.id) ? (
+                  <Link
+                    to={hrefFor(r.name, r.id)}
+                    aria-label={r.name}
+                    className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-goldBright"
+                  >
+                    {r.name.slice(0, 1)}
+                  </Link>
+                ) : (
+                  <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-goldBright">
+                    {r.name.slice(0, 1)}
+                  </span>
+                )}
                 <span className="min-w-0 flex-1">
                   <b className="block text-[12px] font-bold leading-[1.45] text-ink">
-                    {r.name}
+                    {hrefFor(r.name, r.id) ? (
+                      <Link to={hrefFor(r.name, r.id)} className="hover:underline">
+                        {r.name}
+                      </Link>
+                    ) : (
+                      r.name
+                    )}
                     {r.id === 'b4' ? <span className="ms-1.5 text-[9px] font-semibold text-goldBright">{g.me}</span> : null}
                   </b>
                   {row === r.id ? <span className="block text-[9.5px] text-ink3">{r.detail}</span> : null}
                 </span>
                 <b className="flex-none text-[11.5px] font-bold text-ink2">{r.points}</b>
-              </button>
+                <button
+                  type="button"
+                  aria-expanded={row === r.id}
+                  aria-label={r.name}
+                  onClick={() => setRow(row === r.id ? null : r.id)}
+                  className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink3"
+                >
+                  <Icon name="chevron" size={12} />
+                </button>
+              </div>
             </li>
           ))}
         </ul>

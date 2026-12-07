@@ -1623,7 +1623,7 @@ export const games = {
     {
       id: 'b1',
       rank: '1',
-      name: 'سامي عبد الرحمن',
+      name: 'نورهان سعيد',
       points: '1,240',
       detail: 'دقة ٩٢٪ · ٢٤ مبارزة',
     },
@@ -1637,7 +1637,7 @@ export const games = {
     {
       id: 'b3',
       rank: '3',
-      name: 'كريم الجندي',
+      name: 'مريم الجندي',
       points: '1,050',
       detail: 'دقة ٨٥٪ · ٢١ مبارزة',
     },
