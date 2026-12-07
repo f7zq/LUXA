@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-21",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-20",
+    "source_order_start": 360,
+    "source_order_end": 379
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-361",
+      "source_item_id": "mysterious",
+      "word": "mysterious",
+      "level": "B2",
+      "meaning_ar": "غامض أو غريب ويصعب تفسيره أو فهمه",
+      "definition_en": "Strange, unknown, or difficult to explain or understand.",
+      "ipa": "/mɪˈstɪriəs/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "mysterious disappearance",
+        "mysterious figure",
+        "mysterious reason",
+        "remain mysterious"
+      ],
+      "examples": [
+        {
+          "en": "The cause of the noise remains mysterious.",
+          "ar": "لا يزال سبب الضوضاء غامضًا."
+        },
+        {
+          "en": "They discovered a mysterious message inside the old book.",
+          "ar": "اكتشفوا رسالة غامضة داخل الكتاب القديم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The police are investigating a ___ disappearance.",
+        "options": [
+          "mysterious",
+          "numerous",
+          "objective"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Mysterious describes something strange, unknown, or difficult to explain."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-362",
+      "source_item_id": "nerve",
+      "word": "nerve",
+      "level": "B2",
+      "meaning_ar": "عصب ينقل الإشارات بين الدماغ والجسم؛ شجاعة أو توتر",
+      "definition_en": "A fiber that sends messages between the brain and body, courage, or (plural) feelings of worry.",
+      "ipa": "/nɝv/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "nerve cells",
+        "nerve damage",
+        "get on someone's nerves",
+        "have the nerve"
+      ],
+      "examples": [
+        {
+          "en": "The doctor explained how nerves carry signals to the brain.",
+          "ar": "شرح الطبيب كيف تنقل الأعصاب الإشارات إلى الدماغ."
+        },
+        {
+          "en": "She had the nerve to speak in front of a large audience.",
+          "ar": "امتلكت الشجاعة للتحدث أمام جمهور كبير."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The injury affected a ___ in his hand.",
+        "options": [
+          "nerve",
+          "notion",
+          "nightmare"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Nerve can mean a body fiber, courage, or feelings of worry."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-363",
+      "source_item_id": "nevertheless",
+      "word": "nevertheless",
+      "level": "B2",
+      "meaning_ar": "ومع ذلك أو رغم ما قيل سابقًا",
+      "definition_en": "Despite what has just been said; however.",
+      "ipa": "/ˌnevɚðəˈles/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "nevertheless, we",
+        "nevertheless, it",
+        "but nevertheless",
+        "nevertheless important"
+      ],
+      "examples": [
+        {
+          "en": "The task was difficult; nevertheless, we completed it.",
+          "ar": "كانت المهمة صعبة؛ ومع ذلك، أكملناها."
+        },
+        {
+          "en": "He was tired. Nevertheless, he continued working.",
+          "ar": "كان متعبًا. ومع ذلك، واصل العمل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The price is high; ___, the product is worth buying.",
+        "options": [
+          "nevertheless",
+          "numerous",
+          "occasionally"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Nevertheless is a linking adverb meaning despite what has just been said."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-364",
+      "source_item_id": "nightmare",
+      "word": "nightmare",
+      "level": "B2",
+      "meaning_ar": "كابوس أو تجربة شديدة الإزعاج",
+      "definition_en": "A very frightening or upsetting dream, or an extremely unpleasant experience.",
+      "ipa": "/ˈnaɪtmer/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "have a nightmare",
+        "terrible nightmare",
+        "recurring nightmare",
+        "absolute nightmare"
+      ],
+      "examples": [
+        {
+          "en": "I had a nightmare about getting lost in a city.",
+          "ar": "رأيت كابوسًا عن الضياع في مدينة."
+        },
+        {
+          "en": "Finding a new apartment in a week was a nightmare.",
+          "ar": "كان العثور على شقة جديدة خلال أسبوع تجربة مرهقة للغاية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The traffic made the journey an absolute ___.",
+        "options": [
+          "nightmare",
+          "notion",
+          "nerve"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A nightmare is a frightening dream or an extremely unpleasant experience."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-365",
+      "source_item_id": "notion",
+      "word": "notion",
+      "level": "B2",
+      "meaning_ar": "فكرة أو اعتقاد أو فهم عام لشيء",
+      "definition_en": "An idea, belief, or general understanding about something.",
+      "ipa": "/ˈnoʊʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "common notion",
+        "basic notion",
+        "notion that",
+        "challenge a notion"
+      ],
+      "examples": [
+        {
+          "en": "I had no notion that the meeting had been canceled.",
+          "ar": "لم تكن لدي أي فكرة عن إلغاء الاجتماع."
+        },
+        {
+          "en": "The book challenges the notion that success comes easily.",
+          "ar": "يتحدى الكتاب فكرة أن النجاح يأتي بسهولة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ that money guarantees happiness is questionable.",
+        "options": [
+          "notion",
+          "objective",
+          "obligation"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A notion is an idea, belief, or general understanding."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-366",
+      "source_item_id": "numerous",
+      "word": "numerous",
+      "level": "B2",
+      "meaning_ar": "عديد أو كثير العدد",
+      "definition_en": "Existing in large numbers; many.",
+      "ipa": "/ˈnuːmɚəs/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "numerous examples",
+        "numerous occasions",
+        "numerous reasons",
+        "numerous studies"
+      ],
+      "examples": [
+        {
+          "en": "Numerous studies support this conclusion.",
+          "ar": "تدعم دراسات عديدة هذا الاستنتاج."
+        },
+        {
+          "en": "The museum contains numerous works by local artists.",
+          "ar": "يضم المتحف أعمالًا عديدة لفنانين محليين."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report lists ___ benefits of regular exercise.",
+        "options": [
+          "numerous",
+          "mysterious",
+          "occasional"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Numerous means existing in large numbers; many."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-367",
+      "source_item_id": "obey",
+      "word": "obey",
+      "level": "B2",
+      "meaning_ar": "يطيع شخصًا أو قاعدة أو قانونًا",
+      "definition_en": "To do what a person, rule, or law tells you to do.",
+      "ipa": "/oʊˈbeɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "obey the law",
+        "obey instructions",
+        "obey orders",
+        "obey a rule"
+      ],
+      "examples": [
+        {
+          "en": "All drivers must obey traffic laws.",
+          "ar": "يجب على جميع السائقين طاعة قوانين المرور."
+        },
+        {
+          "en": "The children were taught to obey safety instructions.",
+          "ar": "تعلّم الأطفال اتباع تعليمات السلامة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Passengers must ___ the crew's safety instructions.",
+        "options": [
+          "obey",
+          "oppose",
+          "obtain"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Obey means do what a person, rule, or law tells you to do."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-368",
+      "source_item_id": "objective",
+      "word": "objective",
+      "level": "B2",
+      "meaning_ar": "هدف تسعى لتحقيقه؛ موضوعي يعتمد على الحقائق",
+      "definition_en": "Something you plan and work to achieve; based on real facts, not personal feelings or opinions.",
+      "ipa": "/əbˈdʒektɪv/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "main objective",
+        "achieve an objective",
+        "objective evidence",
+        "remain objective"
+      ],
+      "examples": [
+        {
+          "en": "Our main objective is to improve customer service.",
+          "ar": "هدفنا الرئيسي هو تحسين خدمة العملاء."
+        },
+        {
+          "en": "Try to remain objective when evaluating the results.",
+          "ar": "حاول أن تظل موضوعيًا عند تقييم النتائج."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The team's primary ___ is to finish the project on time.",
+        "options": [
+          "objective",
+          "obligation",
+          "observation"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Objective can mean a goal or describe a judgment based on facts rather than feelings."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-369",
+      "source_item_id": "obligation",
+      "word": "obligation",
+      "level": "B2",
+      "meaning_ar": "التزام أخلاقي أو قانوني يجب الوفاء به",
+      "definition_en": "A moral or legal duty that you must do.",
+      "ipa": "/ˌɑːbləˈɡeɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "legal obligation",
+        "moral obligation",
+        "meet an obligation",
+        "under an obligation"
+      ],
+      "examples": [
+        {
+          "en": "Parents have a legal obligation to care for their children.",
+          "ar": "على الآباء التزام قانوني برعاية أطفالهم."
+        },
+        {
+          "en": "I felt an obligation to tell the truth.",
+          "ar": "شعرت بالتزام لإخبار الحقيقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Paying taxes is a legal ___.",
+        "options": [
+          "obligation",
+          "objective",
+          "offense"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An obligation is a moral or legal duty that must be done."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-370",
+      "source_item_id": "observation",
+      "word": "observation",
+      "level": "B2",
+      "meaning_ar": "ملاحظة دقيقة أو تعليق مبني على ما تمت ملاحظته",
+      "definition_en": "The act of watching someone or something carefully, or a comment based on what you noticed.",
+      "ipa": "/ˌɑːbzɚˈveɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "make an observation",
+        "careful observation",
+        "direct observation",
+        "key observation"
+      ],
+      "examples": [
+        {
+          "en": "The scientist recorded each observation carefully.",
+          "ar": "سجل العالم كل ملاحظة بعناية."
+        },
+        {
+          "en": "Her observation helped the team understand the problem.",
+          "ar": "ساعدت ملاحظتها الفريق على فهم المشكلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The report includes an important ___ about customer behavior.",
+        "options": [
+          "observation",
+          "objective",
+          "opponent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Observation is careful watching or a comment based on what you notice."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-371",
+      "source_item_id": "observe",
+      "word": "observe",
+      "level": "B2",
+      "meaning_ar": "يلاحظ أو يراقب بعناية؛ يلتزم بقاعدة أو عادة",
+      "definition_en": "To watch someone or something carefully to learn or notice details, or to obey a rule or custom.",
+      "ipa": "/əbˈzɝv/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "observe carefully",
+        "observe a pattern",
+        "observe a rule",
+        "observe a tradition"
+      ],
+      "examples": [
+        {
+          "en": "Researchers observed the animals in their natural habitat.",
+          "ar": "راقب الباحثون الحيوانات في بيئتها الطبيعية."
+        },
+        {
+          "en": "Visitors are expected to observe the museum rules.",
+          "ar": "يُتوقع من الزوار الالتزام بقواعد المتحف."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The students will ___ how the plant grows.",
+        "options": [
+          "observe",
+          "obtain",
+          "oppose"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Observe means watch carefully or follow a rule or custom."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-372",
+      "source_item_id": "obtain",
+      "word": "obtain",
+      "level": "B2",
+      "meaning_ar": "يحصل على شيء بالعمل أو الطلب أو إجراء رسمي",
+      "definition_en": "To get something, especially by asking, working for it, or following an official process.",
+      "ipa": "/əbˈteɪn/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "obtain permission",
+        "obtain information",
+        "obtain a degree",
+        "easily obtain"
+      ],
+      "examples": [
+        {
+          "en": "You must obtain permission before using the images.",
+          "ar": "يجب أن تحصل على إذن قبل استخدام الصور."
+        },
+        {
+          "en": "She obtained a certificate after completing the course.",
+          "ar": "حصلت على شهادة بعد إكمال الدورة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The company hopes to ___ official approval.",
+        "options": [
+          "obtain",
+          "obey",
+          "operate"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Obtain means get something, often through effort or an official process."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-373",
+      "source_item_id": "occasionally",
+      "word": "occasionally",
+      "level": "B2",
+      "meaning_ar": "أحيانًا ولكن ليس كثيرًا أو بانتظام",
+      "definition_en": "Sometimes, but not often or regularly.",
+      "ipa": "/əˈkeɪʒənəli/",
+      "part_of_speech": "Adverb",
+      "collocations": [
+        "visit occasionally",
+        "occasionally meet",
+        "occasionally useful",
+        "only occasionally"
+      ],
+      "examples": [
+        {
+          "en": "We occasionally eat at that restaurant.",
+          "ar": "نتناول الطعام في ذلك المطعم أحيانًا."
+        },
+        {
+          "en": "He occasionally works from home.",
+          "ar": "يعمل من المنزل أحيانًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "I ___ read printed books instead of using my tablet.",
+        "options": [
+          "occasionally",
+          "numerous",
+          "nevertheless"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Occasionally means sometimes, but not often or regularly."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-374",
+      "source_item_id": "offend",
+      "word": "offend",
+      "level": "B2",
+      "meaning_ar": "يسيء إلى مشاعر شخص أو يجعله غاضبًا؛ يخالف قانونًا",
+      "definition_en": "To hurt someone's feelings or make them angry, or to break a law or rule.",
+      "ipa": "/əˈfend/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "offend someone",
+        "deeply offend",
+        "offend the law",
+        "easily offended"
+      ],
+      "examples": [
+        {
+          "en": "I did not mean to offend you with my comment.",
+          "ar": "لم أقصد الإساءة إليك بتعليقي."
+        },
+        {
+          "en": "Some jokes may offend people without the speaker realizing it.",
+          "ar": "قد تسيء بعض النكات إلى الناس دون أن يدرك المتحدث ذلك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Be careful not to ___ anyone with your words.",
+        "options": [
+          "offend",
+          "oppose",
+          "obey"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Offend means hurt someone's feelings or break a law or rule."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-375",
+      "source_item_id": "offense",
+      "word": "offense",
+      "level": "B2",
+      "meaning_ar": "إهانة أو جريمة أو الفريق المهاجم في الرياضة",
+      "definition_en": "An illegal act or crime, hurt feelings caused by someone's words or actions, or the attacking team in sports.",
+      "ipa": "/əˈfens/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "take offense",
+        "cause offense",
+        "minor offense",
+        "commit an offense"
+      ],
+      "examples": [
+        {
+          "en": "She took offense at his rude remark.",
+          "ar": "شعرت بالإهانة من ملاحظته الوقحة."
+        },
+        {
+          "en": "Parking in this area is a traffic offense.",
+          "ar": "يُعد الوقوف في هذه المنطقة مخالفة مرورية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The referee stopped the game after a serious ___.",
+        "options": [
+          "offense",
+          "offensive",
+          "opponent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Offense can mean a crime, hurt feelings, or the attacking side in sports."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-376",
+      "source_item_id": "offensive",
+      "word": "offensive",
+      "level": "B2",
+      "meaning_ar": "مسيء أو فظ؛ متعلق بالهجوم في الرياضة أو الحرب",
+      "definition_en": "Causing people to feel insulted, upset, or angry; rude; or relating to attack.",
+      "ipa": "/əˈfensɪv/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "offensive language",
+        "offensive behavior",
+        "offensive remark",
+        "offensive strategy"
+      ],
+      "examples": [
+        {
+          "en": "The website removed the offensive comments.",
+          "ar": "أزال الموقع التعليقات المسيئة."
+        },
+        {
+          "en": "The team adopted an aggressive offensive strategy.",
+          "ar": "اعتمد الفريق استراتيجية هجومية قوية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The advertisement was criticized for using ___ language.",
+        "options": [
+          "offensive",
+          "offense",
+          "opponent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Offensive means insulting or upsetting, or relating to attack."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-377",
+      "source_item_id": "opening",
+      "word": "opening",
+      "level": "B2",
+      "meaning_ar": "فتحة أو بداية حدث؛ وظيفة شاغرة",
+      "definition_en": "A hole or open space, the start or official ceremony of something, or an available job position.",
+      "ipa": "/ˈoʊpənɪŋ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "narrow opening",
+        "grand opening",
+        "job opening",
+        "opening hours"
+      ],
+      "examples": [
+        {
+          "en": "There is a small opening at the top of the box.",
+          "ar": "توجد فتحة صغيرة أعلى الصندوق."
+        },
+        {
+          "en": "The company announced a job opening for an engineer.",
+          "ar": "أعلنت الشركة عن وظيفة شاغرة لمهندس."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The store's grand ___ will take place on Saturday.",
+        "options": [
+          "opening",
+          "operation",
+          "opponent"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Opening can mean a hole, the start of an event, or an available job."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-378",
+      "source_item_id": "operate",
+      "word": "operate",
+      "level": "B2",
+      "meaning_ar": "يشغّل آلة أو نظامًا؛ يعمل؛ يجري عملية جراحية",
+      "definition_en": "To control and make a machine or system work, to function, or (of a doctor) to perform surgery.",
+      "ipa": "/ˈɑːpəreɪt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "operate a machine",
+        "operate efficiently",
+        "operate on a patient",
+        "operate a business"
+      ],
+      "examples": [
+        {
+          "en": "Only trained staff should operate this machine.",
+          "ar": "ينبغي للموظفين المدربين فقط تشغيل هذه الآلة."
+        },
+        {
+          "en": "The hospital operates around the clock.",
+          "ar": "يعمل المستشفى على مدار الساعة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The surgeon will ___ on the patient tomorrow.",
+        "options": [
+          "operate",
+          "obtain",
+          "observe"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Operate means control a machine, function, or perform surgery."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-379",
+      "source_item_id": "opponent",
+      "word": "opponent",
+      "level": "B2",
+      "meaning_ar": "خصم أو منافس في مباراة أو نقاش أو انتخابات",
+      "definition_en": "A person or team that competes against you in a game, argument, or election.",
+      "ipa": "/əˈpoʊnənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "strong opponent",
+        "political opponent",
+        "face an opponent",
+        "defeat an opponent"
+      ],
+      "examples": [
+        {
+          "en": "She respected her opponent after the match.",
+          "ar": "احترمت منافستها بعد المباراة."
+        },
+        {
+          "en": "The candidate criticized his political opponent.",
+          "ar": "انتقد المرشح خصمه السياسي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Our team will face a difficult ___ in the final.",
+        "options": [
+          "opponent",
+          "opposition",
+          "objective"
+        ],
+        "correct_index": 0,
+        "explanation_en": "An opponent is a person or team competing against you."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-380",
+      "source_item_id": "oppose",
+      "word": "oppose",
+      "level": "B2",
+      "meaning_ar": "يعارض خطة أو فكرة ويحاول إيقافها أو تغييرها",
+      "definition_en": "To strongly disagree with a plan, rule, or idea and try to stop or change it.",
+      "ipa": "/əˈpoʊz/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "oppose a decision",
+        "strongly oppose",
+        "oppose a proposal",
+        "oppose the idea"
+      ],
+      "examples": [
+        {
+          "en": "Several residents oppose the new building plan.",
+          "ar": "يعارض عدد من السكان خطة البناء الجديدة."
+        },
+        {
+          "en": "The group opposed the decision because it was unfair.",
+          "ar": "عارضت المجموعة القرار لأنه غير عادل."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Many employees ___ the proposed changes.",
+        "options": [
+          "oppose",
+          "obey",
+          "obtain"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Oppose means strongly disagree with a plan or idea and try to stop or change it."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
