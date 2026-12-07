@@ -6,7 +6,7 @@
 ## 1. Purpose
 Turn validated learning events into useful learner-facing and educator-facing insights without confusing activity with mastery or exposing private weaknesses socially.
 
-## 2. Event model
+## 2. Inputs and event model
 Accept immutable events with event_id, learner_id, activity_id, skill, objective, event_type, occurred_at, duration_band, attempt_index, result/evidence reference, content_version and provenance. Events are append-only; corrections are compensating events, not silent edits.
 
 ## 3. Data quality gates
