@@ -3,4 +3,9 @@
    reads the role it sends instead of a local list. */
 const ADMIN_USERNAMES = ['mostafa'];
 
-export const isAdmin = (username: string) => ADMIN_USERNAMES.includes((username || '').trim().toLowerCase());
+/* The panel is open for preview while there is no server: every signed-in account sees the door and can walk in.
+   Set this back to false to return to the narrow list above, and the list is the only thing to edit. */
+const OPEN_TO_EVERY_ACCOUNT = true;
+
+export const isAdmin = (username: string) =>
+  OPEN_TO_EVERY_ACCOUNT || ADMIN_USERNAMES.includes((username || '').trim().toLowerCase());

@@ -60,6 +60,9 @@ export function AdminHome() {
     <AdminShell section="home" title={c.home.title}>
       <div className="flex flex-col gap-3">
         <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{c.home.lead}</p>
+        <p className="m-0 rounded-[9px] border border-gold/40 bg-gold/[0.06] px-3 py-2 text-[10.5px] leading-[1.85] text-ink2">
+          {c.home.previewNote}
+        </p>
 
         <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
           {stats === null

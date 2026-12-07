@@ -166,6 +166,7 @@ export function PageHead({ title, aside }: { title: string; aside?: React.ReactN
 
 export function TabBar({ path }: { path: string }) {
   const { t } = useI18n();
+  const { s } = useStore();
   const [open, setOpen] = useState(false);
   /* The five tabs are the first five items of the same list the sidebar draws, so both bars carry the same
      icons in the same order; everything else sits behind More with those same icons. */
@@ -195,6 +196,17 @@ export function TabBar({ path }: { path: string }) {
                 </Link>
               );
             })}
+            {/* The control panel is the admin's own door on a phone too: it sits at the end of the More list. */}
+            {isAdmin(s.profile.username) ? (
+              <Link
+                to="/admin"
+                onClick={() => setOpen(false)}
+                className="flex h-12 items-center gap-3 rounded-lg px-3 text-base2 font-semibold text-ink2 [&_svg]:h-[22px] [&_svg]:w-[22px]"
+              >
+                <Icon name="shield" />
+                <span>{t.admin.title}</span>
+              </Link>
+            ) : null}
           </div>
         </div>
       ) : null}
