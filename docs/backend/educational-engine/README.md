@@ -1,6 +1,6 @@
-# LUXA Educational & Social Engine — v0.7
+# LUXA Educational & Social Engine — v0.8
 
-**Branch:** `work/luxa-educational-engine-v06`  
+**Branch:** `work/luxa-educational-engine-v08`  
 **Status:** Documentation/specification package only. No runtime code, SQL, RLS, Storage, production data, or deployment changes.
 
 ## Scope
@@ -36,6 +36,13 @@
 - [45 — Localization and translation delivery](45-localization-translation-delivery.md)
 - [46 — Accessibility and low-bandwidth delivery](46-accessibility-low-bandwidth-delivery.md)
 - [47 — Platform integrity, abuse detection, and resilience](47-platform-integrity-abuse-resilience.md)
+- [48 — Skill evidence, mastery, and CEFR progression](48-skill-evidence-mastery.md)
+- [49 — Adaptive pacing and composite daily planner](49-adaptive-pacing-composite-planner.md)
+- [50 — Mouth Coach viseme synchronization and speech feedback](50-mouth-coach-viseme-synchronization.md)
+
+## Educational content additions in v0.8
+- Integrated skills curriculum and 25 draft activities across Foundation–B2 are indexed in `../../learning/INDEX.md`.
+- Content production pipeline and composite-pack requirements are documented in the learning package.
 
 ## Shared contracts and operations
 - [Social and learning event contracts](SOCIAL_EVENT_CONTRACTS.md)
