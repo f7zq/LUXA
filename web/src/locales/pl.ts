@@ -539,7 +539,8 @@ export const pl = {
       "pricing": "Wycena",
       "terms": "Warunki",
       "contact": "Kontakt",
-      "rights": "© LUXA 2026"
+      "rights": "© LUXA 2026",
+      "sitemap": "Mapa witryny"
     }
   },
   "admin": {
@@ -2988,5 +2989,113 @@ export const pl = {
     "unpin": "Odpiąć",
     "pin": "Szpilka",
     "badge": "Przypięty"
+  },
+  "sitemap": {
+    "groups": [
+      {
+        "links": [
+          {
+            "label": "Lekcje"
+          },
+          {
+            "label": "Biblioteka"
+          },
+          {
+            "label": "Słownik"
+          },
+          {
+            "label": "Centrum ćwiczeń"
+          },
+          {
+            "label": "Fiszki"
+          },
+          {
+            "label": "Recenzja"
+          },
+          {
+            "label": "Moje błędy"
+          },
+          {
+            "label": "Wyzwanie związane z szybkością"
+          },
+          {
+            "label": "Próba lokacyjna"
+          },
+          {
+            "label": "Egzamin na poziomie"
+          },
+          {
+            "label": "Dzisiejsza ocena"
+          }
+        ],
+        "label": "Nauka"
+      },
+      {
+        "links": [
+          {
+            "label": "Gry i wyzwania"
+          },
+          {
+            "label": "Centrum społeczności"
+          },
+          {
+            "label": "Społeczności"
+          },
+          {
+            "label": "Wiadomości"
+          },
+          {
+            "label": "Pytania studentów"
+          },
+          {
+            "label": "Powiadomienia"
+          },
+          {
+            "label": "Szukaj"
+          }
+        ],
+        "label": "Społeczność i gry"
+      },
+      {
+        "links": [
+          {
+            "label": "Profil"
+          },
+          {
+            "label": "Punkty i osiągnięcia"
+          },
+          {
+            "label": "Ustawienia"
+          },
+          {
+            "label": "Bezpieczeństwo"
+          },
+          {
+            "label": "Sesje"
+          },
+          {
+            "label": "Twoje dane"
+          },
+          {
+            "label": "Moje rozkazy"
+          },
+          {
+            "label": "Wycena"
+          },
+          {
+            "label": "Warunki"
+          },
+          {
+            "label": "Prywatność"
+          },
+          {
+            "label": "Skontaktuj się z nami"
+          }
+        ],
+        "label": "Konto i pomoc"
+      }
+    ],
+    "title": "Mapa witryny",
+    "intro": "Każda strona w LUXA w jednym miejscu. Kliknij dowolną nazwę, aby przejść bezpośrednio do tego miejsca."
   }
 };

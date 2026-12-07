@@ -539,7 +539,8 @@ export const es = {
       "pricing": "Precios",
       "contact": "Contacto",
       "rights": "© LUXA 2026",
-      "terms": "Términos"
+      "terms": "Términos",
+      "sitemap": "Mapa del sitio"
     }
   },
   "admin": {
@@ -2988,5 +2989,113 @@ export const es = {
     "pin": "Alfiler",
     "badge": "Fijado",
     "unpin": "Desprender"
+  },
+  "sitemap": {
+    "groups": [
+      {
+        "links": [
+          {
+            "label": "Lecciones"
+          },
+          {
+            "label": "Biblioteca"
+          },
+          {
+            "label": "Diccionario"
+          },
+          {
+            "label": "centro de práctica"
+          },
+          {
+            "label": "Tarjetas didácticas"
+          },
+          {
+            "label": "Revisar"
+          },
+          {
+            "label": "mis errores"
+          },
+          {
+            "label": "Desafío de velocidad"
+          },
+          {
+            "label": "prueba de nivel"
+          },
+          {
+            "label": "examen de nivel"
+          },
+          {
+            "label": "La evaluación de hoy."
+          }
+        ],
+        "label": "Aprendiendo"
+      },
+      {
+        "links": [
+          {
+            "label": "Juegos y desafíos"
+          },
+          {
+            "label": "Centro comunitario"
+          },
+          {
+            "label": "Comunidades"
+          },
+          {
+            "label": "Mensajes"
+          },
+          {
+            "label": "Preguntas de estudiantes"
+          },
+          {
+            "label": "Notificaciones"
+          },
+          {
+            "label": "Buscar"
+          }
+        ],
+        "label": "comunidad y juegos"
+      },
+      {
+        "links": [
+          {
+            "label": "Perfil"
+          },
+          {
+            "label": "Puntos y logros"
+          },
+          {
+            "label": "Ajustes"
+          },
+          {
+            "label": "Seguridad"
+          },
+          {
+            "label": "Sesiones"
+          },
+          {
+            "label": "Tus datos"
+          },
+          {
+            "label": "mis pedidos"
+          },
+          {
+            "label": "Precios"
+          },
+          {
+            "label": "Términos"
+          },
+          {
+            "label": "Privacidad"
+          },
+          {
+            "label": "Contáctenos"
+          }
+        ],
+        "label": "Cuenta y ayuda"
+      }
+    ],
+    "title": "Mapa del sitio",
+    "intro": "Cada página de LUXA en un solo lugar. Toca cualquier nombre para ir directamente allí."
   }
 };

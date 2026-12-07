@@ -427,6 +427,58 @@ export const legal = {
   },
 } as const;
 
+export const sitemap = {
+
+    title: 'خريطة الموقع',
+    intro: 'كل صفحة في LUXA في مكان واحد. اضغط على أي اسم تروح له مباشرة.',
+    groups: [
+      {
+        label: 'التعلّم',
+        links: [
+          { label: 'الدروس', to: '/learn' },
+          { label: 'المكتبة', to: '/library' },
+          { label: 'القاموس', to: '/dictionary' },
+          { label: 'مركز التدريب', to: '/practice' },
+          { label: 'البطاقات', to: '/flashcards' },
+          { label: 'المراجعة', to: '/review' },
+          { label: 'أخطائي', to: '/mistakes' },
+          { label: 'تحدي السرعة', to: '/speed' },
+          { label: 'اختبار تحديد المستوى', to: '/placement' },
+          { label: 'اختبار المستوى', to: '/level-test' },
+          { label: 'تقييم اليوم', to: '/daily-assessment' },
+        ],
+      },
+      {
+        label: 'المجتمع والألعاب',
+        links: [
+          { label: 'الألعاب والتحديات', to: '/games' },
+          { label: 'مركز المجتمع', to: '/community/hub' },
+          { label: 'المجتمعات', to: '/communities' },
+          { label: 'الرسايل', to: '/messages' },
+          { label: 'أسئلة الطلاب', to: '/questions' },
+          { label: 'الإشعارات', to: '/notifications' },
+          { label: 'البحث', to: '/search' },
+        ],
+      },
+      {
+        label: 'الحساب والمساعدة',
+        links: [
+          { label: 'الملف الشخصي', to: '/profile' },
+          { label: 'النقاط والإنجازات', to: '/profile/achievements' },
+          { label: 'الإعدادات', to: '/settings' },
+          { label: 'الأمان', to: '/security' },
+          { label: 'الجلسات', to: '/sessions' },
+          { label: 'بياناتك', to: '/your-data' },
+          { label: 'طلباتي', to: '/orders' },
+          { label: 'الأسعار', to: '/subscription' },
+          { label: 'الشروط', to: '/terms' },
+          { label: 'الخصوصية', to: '/privacy' },
+          { label: 'تواصل معنا', to: '/support' },
+        ],
+      },
+    ],
+} as const;
+
 export const landing = {
   nav: { login: 'دخول', signIn: 'تسجيل الدخول', start: '⟦ابدأ رحلتك مجانًا|ابدئي رحلتك مجانًا|بدء الرحلة مجانًا⟧' },
   hero: {
@@ -457,7 +509,7 @@ export const landing = {
     ],
   },
   band: { eyebrow: 'البدء الآن؟', title: 'مكانك ينتظرك في LUXA.', cta: '⟦انضم مجانًا|انضمي مجانًا|الانضمام مجانًا⟧', arrow: '\u2190' },
-  footer: { rights: '© LUXA 2026', terms: 'الشروط', privacy: 'الخصوصية', pricing: 'الأسعار', contact: 'تواصل معنا' },
+  footer: { rights: '© LUXA 2026', terms: 'الشروط', privacy: 'الخصوصية', pricing: 'الأسعار', contact: 'تواصل معنا', sitemap: 'خريطة الموقع' },
 } as const;
 
 /* 03 · 13 · 16 · 28 · 29 — the messages screens. The people and the messages are short samples: there is no

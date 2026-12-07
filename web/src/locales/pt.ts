@@ -539,7 +539,8 @@ export const pt = {
       "contact": "Contato",
       "privacy": "Privacidade",
       "terms": "Termos",
-      "pricing": "Preços"
+      "pricing": "Preços",
+      "sitemap": "Mapa do site"
     }
   },
   "admin": {
@@ -2988,5 +2989,113 @@ export const pt = {
     "badge": "Fixado",
     "unpin": "Liberar",
     "pin": "Alfinete"
+  },
+  "sitemap": {
+    "title": "Mapa do site",
+    "groups": [
+      {
+        "links": [
+          {
+            "label": "Lições"
+          },
+          {
+            "label": "Biblioteca"
+          },
+          {
+            "label": "Dicionário"
+          },
+          {
+            "label": "Centro de prática"
+          },
+          {
+            "label": "Cartões Flash"
+          },
+          {
+            "label": "Análise"
+          },
+          {
+            "label": "Meus erros"
+          },
+          {
+            "label": "Desafio de velocidade"
+          },
+          {
+            "label": "Teste de nivelamento"
+          },
+          {
+            "label": "Exame de nível"
+          },
+          {
+            "label": "Avaliação de hoje"
+          }
+        ],
+        "label": "Aprendizado"
+      },
+      {
+        "links": [
+          {
+            "label": "Jogos e desafios"
+          },
+          {
+            "label": "Centro comunitário"
+          },
+          {
+            "label": "Comunidades"
+          },
+          {
+            "label": "Mensagens"
+          },
+          {
+            "label": "Perguntas dos alunos"
+          },
+          {
+            "label": "Notificações"
+          },
+          {
+            "label": "Procurar"
+          }
+        ],
+        "label": "Comunidade e jogos"
+      },
+      {
+        "links": [
+          {
+            "label": "Perfil"
+          },
+          {
+            "label": "Pontos e conquistas"
+          },
+          {
+            "label": "Configurações"
+          },
+          {
+            "label": "Segurança"
+          },
+          {
+            "label": "Sessões"
+          },
+          {
+            "label": "Seus dados"
+          },
+          {
+            "label": "Meus pedidos"
+          },
+          {
+            "label": "Preços"
+          },
+          {
+            "label": "Termos"
+          },
+          {
+            "label": "Privacidade"
+          },
+          {
+            "label": "Contate-nos"
+          }
+        ],
+        "label": "Conta e ajuda"
+      }
+    ],
+    "intro": "Todas as páginas do LUXA em um só lugar. Toque em qualquer nome para ir direto para lá."
   }
 };

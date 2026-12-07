@@ -534,7 +534,8 @@ export const tr = {
       "pricing": "Fiyatlandırma",
       "contact": "Temas etmek",
       "rights": "© LUXA 2026",
-      "terms": "Şartlar"
+      "terms": "Şartlar",
+      "sitemap": "Site haritası"
     },
     "band": {
       "eyebrow": "Başlamaya hazır mısınız?",
@@ -2988,5 +2989,113 @@ export const tr = {
     "unpin": "Sabitlemeyi kaldır",
     "badge": "Sabitlendi",
     "pin": "Sabitle"
+  },
+  "sitemap": {
+    "groups": [
+      {
+        "links": [
+          {
+            "label": "Dersler"
+          },
+          {
+            "label": "Kütüphane"
+          },
+          {
+            "label": "Sözlük"
+          },
+          {
+            "label": "Uygulama merkezi"
+          },
+          {
+            "label": "Bilgi Kartları"
+          },
+          {
+            "label": "Gözden geçirmek"
+          },
+          {
+            "label": "hatalarım"
+          },
+          {
+            "label": "Hız mücadelesi"
+          },
+          {
+            "label": "Yerleştirme testi"
+          },
+          {
+            "label": "Seviye sınavı"
+          },
+          {
+            "label": "Bugünkü değerlendirme"
+          }
+        ],
+        "label": "Öğrenme"
+      },
+      {
+        "links": [
+          {
+            "label": "Oyunlar ve zorluklar"
+          },
+          {
+            "label": "Topluluk merkezi"
+          },
+          {
+            "label": "Topluluklar"
+          },
+          {
+            "label": "Mesajlar"
+          },
+          {
+            "label": "Öğrenci soruları"
+          },
+          {
+            "label": "Bildirimler"
+          },
+          {
+            "label": "Aramak"
+          }
+        ],
+        "label": "Topluluk ve oyunlar"
+      },
+      {
+        "links": [
+          {
+            "label": "Profil"
+          },
+          {
+            "label": "Puanlar ve başarılar"
+          },
+          {
+            "label": "Ayarlar"
+          },
+          {
+            "label": "Güvenlik"
+          },
+          {
+            "label": "Oturumlar"
+          },
+          {
+            "label": "Verileriniz"
+          },
+          {
+            "label": "Siparişlerim"
+          },
+          {
+            "label": "Fiyatlandırma"
+          },
+          {
+            "label": "Şartlar"
+          },
+          {
+            "label": "Mahremiyet"
+          },
+          {
+            "label": "Bize Ulaşın"
+          }
+        ],
+        "label": "Hesap ve yardım"
+      }
+    ],
+    "title": "Site haritası",
+    "intro": "LUXA'daki her sayfa tek bir yerde. Doğrudan oraya gitmek için herhangi bir isme dokunun."
   }
 };

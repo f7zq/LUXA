@@ -199,6 +199,9 @@ export function Landing() {
             <Link to="/support" className="text-ink2 underline-offset-4 hover:underline">
               {l.footer.contact}
             </Link>
+            <Link to="/sitemap" className="text-ink2 underline-offset-4 hover:underline">
+              {l.footer.sitemap}
+            </Link>
           </nav>
           <span>{l.footer.rights}</span>
         </div>

@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import { MOCKUPS } from './mockups';
 import { Home } from './screens/Home';
 import { Privacy, Support, Terms } from './screens/Legal';
+import { Sitemap } from './screens/Sitemap';
 import { Signup } from './screens/Signup';
 import { Signin } from './screens/Signin';
 import { Verify } from './screens/Verify';
@@ -89,6 +90,7 @@ const BUILT: Record<string, ComponentType> = {
   '/your-data': YourData,
   '/subscription': Subscription,
   '/subscription/done': SubscriptionDone,
+  '/sitemap': Sitemap,
   '/orders': Orders,
   '/welcome': Welcome,
   '/search': Search,

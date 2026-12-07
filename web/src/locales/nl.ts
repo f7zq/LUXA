@@ -534,7 +534,8 @@ export const nl = {
       "terms": "Voorwaarden",
       "pricing": "Prijzen",
       "contact": "Contact",
-      "rights": "© LUXA 2026"
+      "rights": "© LUXA 2026",
+      "sitemap": "Sitemap"
     },
     "band": {
       "title": "Jouw plaats wacht bij LUXA.",
@@ -2988,5 +2989,113 @@ export const nl = {
     "pin": "Pin",
     "badge": "Vastgezet",
     "unpin": "Losmaken"
+  },
+  "sitemap": {
+    "groups": [
+      {
+        "links": [
+          {
+            "label": "Lessen"
+          },
+          {
+            "label": "Bibliotheek"
+          },
+          {
+            "label": "Woordenboek"
+          },
+          {
+            "label": "Oefencentrum"
+          },
+          {
+            "label": "Flitskaarten"
+          },
+          {
+            "label": "Beoordeling"
+          },
+          {
+            "label": "Mijn fouten"
+          },
+          {
+            "label": "Snelheid uitdaging"
+          },
+          {
+            "label": "Plaatsingstest"
+          },
+          {
+            "label": "Niveau examen"
+          },
+          {
+            "label": "De beoordeling van vandaag"
+          }
+        ],
+        "label": "Leren"
+      },
+      {
+        "links": [
+          {
+            "label": "Spellen en uitdagingen"
+          },
+          {
+            "label": "Gemeenschapscentrum"
+          },
+          {
+            "label": "Gemeenschappen"
+          },
+          {
+            "label": "Berichten"
+          },
+          {
+            "label": "Vragen van studenten"
+          },
+          {
+            "label": "Meldingen"
+          },
+          {
+            "label": "Zoekopdracht"
+          }
+        ],
+        "label": "Gemeenschap en games"
+      },
+      {
+        "links": [
+          {
+            "label": "Profiel"
+          },
+          {
+            "label": "Punten en prestaties"
+          },
+          {
+            "label": "Instellingen"
+          },
+          {
+            "label": "Beveiliging"
+          },
+          {
+            "label": "Sessies"
+          },
+          {
+            "label": "Jouw gegevens"
+          },
+          {
+            "label": "Mijn bestellingen"
+          },
+          {
+            "label": "Prijzen"
+          },
+          {
+            "label": "Voorwaarden"
+          },
+          {
+            "label": "Privacy"
+          },
+          {
+            "label": "Neem contact met ons op"
+          }
+        ],
+        "label": "Rekening en hulp"
+      }
+    ],
+    "title": "Sitemap",
+    "intro": "Elke pagina in LUXA op één plek. Tik op een naam om er rechtstreeks naartoe te gaan."
   }
 };

@@ -539,7 +539,8 @@ export const sv = {
       "privacy": "Privatliv",
       "pricing": "Prissättning",
       "rights": "© LUXA 2026",
-      "contact": "Kontakta"
+      "contact": "Kontakta",
+      "sitemap": "Webbplatskarta"
     }
   },
   "admin": {
@@ -2988,5 +2989,113 @@ export const sv = {
     "badge": "Fäst",
     "pin": "Stift",
     "unpin": "Lossa"
+  },
+  "sitemap": {
+    "groups": [
+      {
+        "label": "Inlärning",
+        "links": [
+          {
+            "label": "Lektioner"
+          },
+          {
+            "label": "Bibliotek"
+          },
+          {
+            "label": "Ordbok"
+          },
+          {
+            "label": "Övningscenter"
+          },
+          {
+            "label": "Flashcards"
+          },
+          {
+            "label": "Recension"
+          },
+          {
+            "label": "Mina misstag"
+          },
+          {
+            "label": "Hastighetsutmaning"
+          },
+          {
+            "label": "Placeringstest"
+          },
+          {
+            "label": "Nivåprov"
+          },
+          {
+            "label": "Dagens bedömning"
+          }
+        ]
+      },
+      {
+        "links": [
+          {
+            "label": "Spel och utmaningar"
+          },
+          {
+            "label": "Gemenskapsnav"
+          },
+          {
+            "label": "gemenskaper"
+          },
+          {
+            "label": "Meddelanden"
+          },
+          {
+            "label": "Studentfrågor"
+          },
+          {
+            "label": "Aviseringar"
+          },
+          {
+            "label": "Söka"
+          }
+        ],
+        "label": "Gemenskap och spel"
+      },
+      {
+        "links": [
+          {
+            "label": "Profil"
+          },
+          {
+            "label": "Poäng och prestationer"
+          },
+          {
+            "label": "Inställningar"
+          },
+          {
+            "label": "Säkerhet"
+          },
+          {
+            "label": "Sessioner"
+          },
+          {
+            "label": "Dina data"
+          },
+          {
+            "label": "Mina beställningar"
+          },
+          {
+            "label": "Prissättning"
+          },
+          {
+            "label": "Villkor"
+          },
+          {
+            "label": "Privatliv"
+          },
+          {
+            "label": "Kontakta oss"
+          }
+        ],
+        "label": "Konto och hjälp"
+      }
+    ],
+    "title": "Webbplatskarta",
+    "intro": "Varje sida i LUXA på ett ställe. Tryck på valfritt namn för att gå direkt dit."
   }
 };

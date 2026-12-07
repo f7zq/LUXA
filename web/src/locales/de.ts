@@ -539,7 +539,8 @@ export const de = {
       "pricing": "Preise",
       "contact": "Kontakt",
       "rights": "© LUXA 2026",
-      "terms": "Bedingungen"
+      "terms": "Bedingungen",
+      "sitemap": "Sitemap"
     }
   },
   "admin": {
@@ -2988,5 +2989,113 @@ export const de = {
     "pin": "Stift",
     "badge": "Angepinnt",
     "unpin": "Lösen"
+  },
+  "sitemap": {
+    "groups": [
+      {
+        "links": [
+          {
+            "label": "Unterricht"
+          },
+          {
+            "label": "Bibliothek"
+          },
+          {
+            "label": "Wörterbuch"
+          },
+          {
+            "label": "Übungszentrum"
+          },
+          {
+            "label": "Karteikarten"
+          },
+          {
+            "label": "Rezension"
+          },
+          {
+            "label": "Meine Fehler"
+          },
+          {
+            "label": "Geschwindigkeitsherausforderung"
+          },
+          {
+            "label": "Einstufungstest"
+          },
+          {
+            "label": "Level-Prüfung"
+          },
+          {
+            "label": "Die heutige Einschätzung"
+          }
+        ],
+        "label": "Lernen"
+      },
+      {
+        "links": [
+          {
+            "label": "Spiele und Herausforderungen"
+          },
+          {
+            "label": "Community-Hub"
+          },
+          {
+            "label": "Gemeinschaften"
+          },
+          {
+            "label": "Nachrichten"
+          },
+          {
+            "label": "Studentenfragen"
+          },
+          {
+            "label": "Benachrichtigungen"
+          },
+          {
+            "label": "Suchen"
+          }
+        ],
+        "label": "Gemeinschaft und Spiele"
+      },
+      {
+        "links": [
+          {
+            "label": "Profil"
+          },
+          {
+            "label": "Punkte und Erfolge"
+          },
+          {
+            "label": "Einstellungen"
+          },
+          {
+            "label": "Sicherheit"
+          },
+          {
+            "label": "Sitzungen"
+          },
+          {
+            "label": "Ihre Daten"
+          },
+          {
+            "label": "Meine Bestellungen"
+          },
+          {
+            "label": "Preise"
+          },
+          {
+            "label": "Bedingungen"
+          },
+          {
+            "label": "Privatsphäre"
+          },
+          {
+            "label": "Kontaktieren Sie uns"
+          }
+        ],
+        "label": "Konto und Hilfe"
+      }
+    ],
+    "title": "Sitemap",
+    "intro": "Jede Seite in LUXA an einem Ort. Tippen Sie auf einen beliebigen Namen, um direkt dorthin zu gelangen."
   }
 };

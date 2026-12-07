@@ -528,6 +528,56 @@ export const en: Dict = {
     ],
   },
 },
+  sitemap: {
+    title: 'Sitemap',
+    intro: 'Every page in LUXA in one place. Tap any name to go straight there.',
+    groups: [
+      {
+        label: 'Learning',
+        links: [
+          { label: 'Lessons', to: '/learn' },
+          { label: 'Library', to: '/library' },
+          { label: 'Dictionary', to: '/dictionary' },
+          { label: 'Practice centre', to: '/practice' },
+          { label: 'Flashcards', to: '/flashcards' },
+          { label: 'Review', to: '/review' },
+          { label: 'My mistakes', to: '/mistakes' },
+          { label: 'Speed challenge', to: '/speed' },
+          { label: 'Placement test', to: '/placement' },
+          { label: 'Level exam', to: '/level-test' },
+          { label: "Today's assessment", to: '/daily-assessment' },
+        ],
+      },
+      {
+        label: 'Community and games',
+        links: [
+          { label: 'Games and challenges', to: '/games' },
+          { label: 'Community hub', to: '/community/hub' },
+          { label: 'Communities', to: '/communities' },
+          { label: 'Messages', to: '/messages' },
+          { label: 'Student questions', to: '/questions' },
+          { label: 'Notifications', to: '/notifications' },
+          { label: 'Search', to: '/search' },
+        ],
+      },
+      {
+        label: 'Account and help',
+        links: [
+          { label: 'Profile', to: '/profile' },
+          { label: 'Points and achievements', to: '/profile/achievements' },
+          { label: 'Settings', to: '/settings' },
+          { label: 'Security', to: '/security' },
+          { label: 'Sessions', to: '/sessions' },
+          { label: 'Your data', to: '/your-data' },
+          { label: 'My orders', to: '/orders' },
+          { label: 'Pricing', to: '/subscription' },
+          { label: 'Terms', to: '/terms' },
+          { label: 'Privacy', to: '/privacy' },
+          { label: 'Contact us', to: '/support' },
+        ],
+      },
+    ],
+  },
 
   landing: {
     nav: { login: 'Sign in', signIn: 'Sign in', start: 'Start for free' },
@@ -559,7 +609,7 @@ export const en: Dict = {
       ],
     },
     band: { eyebrow: 'Ready to start?', title: 'Your place is waiting at LUXA.', cta: 'Join for free', arrow: '\u2192' },
-    footer: { rights: '© LUXA 2026', terms: 'Terms', privacy: 'Privacy', pricing: 'Pricing', contact: 'Contact' },
+    footer: { rights: '© LUXA 2026', terms: 'Terms', privacy: 'Privacy', pricing: 'Pricing', contact: 'Contact', sitemap: 'Sitemap' },
   },
 
   admin: {

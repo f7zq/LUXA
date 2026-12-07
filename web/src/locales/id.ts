@@ -534,7 +534,8 @@ export const id = {
       "privacy": "Pribadi",
       "pricing": "Harga",
       "contact": "Kontak",
-      "rights": "©LUXA 2026"
+      "rights": "©LUXA 2026",
+      "sitemap": "Peta Situs"
     },
     "band": {
       "eyebrow": "Siap untuk memulai?",
@@ -2988,5 +2989,113 @@ export const id = {
     "unpin": "Membuka peniti",
     "badge": "Disematkan",
     "pin": "Pin"
+  },
+  "sitemap": {
+    "groups": [
+      {
+        "label": "Sedang belajar",
+        "links": [
+          {
+            "label": "Pelajaran"
+          },
+          {
+            "label": "Perpustakaan"
+          },
+          {
+            "label": "Kamus"
+          },
+          {
+            "label": "Pusat latihan"
+          },
+          {
+            "label": "Kartu flash"
+          },
+          {
+            "label": "Tinjauan"
+          },
+          {
+            "label": "kesalahan saya"
+          },
+          {
+            "label": "Tantangan kecepatan"
+          },
+          {
+            "label": "Tes penempatan"
+          },
+          {
+            "label": "Ujian tingkat"
+          },
+          {
+            "label": "Penilaian hari ini"
+          }
+        ]
+      },
+      {
+        "links": [
+          {
+            "label": "Permainan dan tantangan"
+          },
+          {
+            "label": "Pusat komunitas"
+          },
+          {
+            "label": "Komunitas"
+          },
+          {
+            "label": "Pesan"
+          },
+          {
+            "label": "pertanyaan siswa"
+          },
+          {
+            "label": "Pemberitahuan"
+          },
+          {
+            "label": "Mencari"
+          }
+        ],
+        "label": "Komunitas dan permainan"
+      },
+      {
+        "links": [
+          {
+            "label": "Profil"
+          },
+          {
+            "label": "Poin dan prestasi"
+          },
+          {
+            "label": "Pengaturan"
+          },
+          {
+            "label": "Keamanan"
+          },
+          {
+            "label": "Sesi"
+          },
+          {
+            "label": "Data Anda"
+          },
+          {
+            "label": "Pesanan saya"
+          },
+          {
+            "label": "Harga"
+          },
+          {
+            "label": "Ketentuan"
+          },
+          {
+            "label": "Pribadi"
+          },
+          {
+            "label": "Hubungi kami"
+          }
+        ],
+        "label": "Akun dan bantuan"
+      }
+    ],
+    "title": "Peta Situs",
+    "intro": "Setiap halaman di LUXA di satu tempat. Ketuk nama mana pun untuk langsung menuju ke sana."
   }
 };
