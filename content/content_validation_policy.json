@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed-policy-not-runtime",
+  "determinism": {
+    "same_input_and_rule_version_same_finding_ids": true,
+    "stable_finding_key": [
+      "rule",
+      "source_path",
+      "entity_id",
+      "field_path",
+      "normalized_evidence_hash"
+    ],
+    "sort_order": [
+      "severity",
+      "rule",
+      "entity_id"
+    ]
+  },
+  "severity": {
+    "critical": {
+      "meaning": "Integrity or answer-key defect that can corrupt learning or grading",
+      "blocks_import": true,
+      "blocks_publish": true
+    },
+    "high": {
+      "meaning": "Required field/reference/level defect",
+      "blocks_import": true,
+      "blocks_publish": true
+    },
+    "medium": {
+      "meaning": "Missing approval, incomplete assets, or consumer constraint",
+      "blocks_import": true,
+      "blocks_publish": true
+    },
+    "low": {
+      "meaning": "Non-blocking editorial or metadata warning",
+      "blocks_import": false,
+      "blocks_publish": false
+    },
+    "info": {
+      "meaning": "Documented limitation or informational observation",
+      "blocks_import": false,
+      "blocks_publish": false
+    }
+  },
+  "rules": [
+    "MCQ_ANSWER_KEY_INVALID",
+    "MCQ_DUPLICATE_OPTIONS",
+    "DAILY_PACK_UNKNOWN_CONTENT_ID",
+    "DAILY_PACK_DIRECT_LIMIT",
+    "STORY_LINK_TARGET_MISSING",
+    "STORY_NOT_APPROVED",
+    "STORY_EDITORIAL_REVIEW_REQUIRED",
+    "ASSET_NOT_VERIFIED",
+    "SEMANTIC_REVIEW_REQUIRED"
+  ],
+  "release_gate": {
+    "all_critical_high_zero": true,
+    "all_medium_blockers_resolved_or_approved_exception": true,
+    "all_semantic_content_human_reviewed": true,
+    "assets_verified_or_controls_hidden": true,
+    "all_exceptions_unexpired_and_scoped": true
+  },
+  "workflow": {
+    "states": [
+      "detected",
+      "triaged",
+      "quarantined",
+      "in_review",
+      "corrected_in_source",
+      "revalidated",
+      "waived",
+      "closed"
+    ],
+    "auto_fix": false,
+    "auto_delete": false,
+    "auto_publish": false,
+    "quarantine_preserves_original_payload": true,
+    "correction_requires_new_source_version": true
+  },
+  "waivers": {
+    "required_fields": [
+      "waiver_id",
+      "rule_id",
+      "entity_scope",
+      "source_version",
+      "reason",
+      "reviewer",
+      "approved_at",
+      "expires_at"
+    ],
+    "must_be_versioned": true,
+    "expiry_reopens_finding": true,
+    "never_suppress_critical_answer_key_or_identity_errors": true
+  },
+  "false_positives": {
+    "require_human_triage": true,
+    "record_reason_and_evidence": true,
+    "scoped_to_rule_entity_and_source_version": true,
+    "global_suppression_forbidden": true
+  },
+  "reproducibility": {
+    "store_source_commit_and_sha": true,
+    "store_rule_version": true,
+    "store_run_timestamp": true,
+    "stable_sort": true
+  }
+}
