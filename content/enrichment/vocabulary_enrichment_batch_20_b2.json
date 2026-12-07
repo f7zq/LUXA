@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "vocabulary-enrichment-b2-20",
+  "created_on": "2026-12-07",
+  "status": "draft_not_imported",
+  "level": "B2",
+  "count": 20,
+  "sequence": {
+    "after": "vocabulary-enrichment-b2-19",
+    "source_order_start": 340,
+    "source_order_end": 359
+  },
+  "source": "content/learn_content.json",
+  "scope": "Independent enrichment layer only; original source records and application/database are unchanged.",
+  "quality_notes": [
+    "Next 20 B2 source records in original source-array order.",
+    "Source definitions, IPA, part of speech, CEFR metadata, and learning_stage remain unchanged.",
+    "Each entry includes four collocations, two bilingual examples, and one three-option MCQ with explanation.",
+    "Arabic supplemental content requires editorial review before publication; no audio or images are included."
+  ],
+  "items": [
+    {
+      "id": "enrich-b2-341",
+      "source_item_id": "matching",
+      "word": "matching",
+      "level": "B2",
+      "meaning_ar": "متطابق في اللون أو النمط أو الأسلوب ومتناسق معًا",
+      "definition_en": "Having the same color, pattern, or style and looking good together.",
+      "ipa": "/ˈmætʃɪŋ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "matching colors",
+        "matching outfits",
+        "matching set",
+        "matching pattern"
+      ],
+      "examples": [
+        {
+          "en": "They wore matching jackets to the event.",
+          "ar": "ارتدوا سترات متطابقة في الفعالية."
+        },
+        {
+          "en": "The curtains and cushions have matching colors.",
+          "ar": "الستائر والوسائد ألوانها متناسقة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The store sells a ___ set of chairs and tables.",
+        "options": [
+          "matching",
+          "mixed",
+          "multiple"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Matching describes things that have the same or coordinated color, pattern, or style."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-342",
+      "source_item_id": "maximum",
+      "word": "maximum",
+      "level": "B2",
+      "meaning_ar": "أقصى أو أكبر مقدار أو عدد أو مستوى مسموح",
+      "definition_en": "The largest or highest amount, number, or level possible or allowed.",
+      "ipa": "/ˈmæksəməm/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "maximum speed",
+        "maximum capacity",
+        "maximum amount",
+        "maximum limit"
+      ],
+      "examples": [
+        {
+          "en": "The maximum speed on this road is 80 kilometers per hour.",
+          "ar": "السرعة القصوى على هذا الطريق 80 كيلومترًا في الساعة."
+        },
+        {
+          "en": "The room has a maximum capacity of 100 people.",
+          "ar": "السعة القصوى للغرفة 100 شخص."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The system allows a ___ of five attempts.",
+        "options": [
+          "maximum",
+          "minimum",
+          "multiple"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Maximum means the largest or highest amount or level possible or allowed."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-343",
+      "source_item_id": "means",
+      "word": "means",
+      "level": "B2",
+      "meaning_ar": "وسيلة أو طريقة للقيام بشيء؛ الموارد المالية المتاحة",
+      "definition_en": "A method, tool, or way of doing something, or the money someone has.",
+      "ipa": "/miːnz/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "by means of",
+        "means of transport",
+        "a means to an end",
+        "financial means"
+      ],
+      "examples": [
+        {
+          "en": "The internet is an important means of communication.",
+          "ar": "الإنترنت وسيلة مهمة للتواصل."
+        },
+        {
+          "en": "They traveled by means of public transport.",
+          "ar": "سافروا باستخدام وسائل النقل العام."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "A bicycle is a cheap ___ of transport.",
+        "options": [
+          "means",
+          "measurement",
+          "mission"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Means can refer to a method or tool, or to someone's financial resources."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-344",
+      "source_item_id": "measurement",
+      "word": "measurement",
+      "level": "B2",
+      "meaning_ar": "عملية القياس أو القيمة الدقيقة للطول أو الوزن أو الحجم",
+      "definition_en": "The act of measuring something, or the exact size, length, or weight found by measuring.",
+      "ipa": "/ˈmeʒɚmənt/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "accurate measurement",
+        "take measurements",
+        "measurement tools",
+        "unit of measurement"
+      ],
+      "examples": [
+        {
+          "en": "Accurate measurement is important in scientific experiments.",
+          "ar": "القياس الدقيق مهم في التجارب العلمية."
+        },
+        {
+          "en": "The tailor took my measurements before making the suit.",
+          "ar": "أخذ الخياط مقاساتي قبل صنع البدلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ showed that the table was two meters long.",
+        "options": [
+          "measurement",
+          "maximum",
+          "means"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Measurement is the act of measuring or the exact size found."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-345",
+      "source_item_id": "melt",
+      "word": "melt",
+      "level": "B2",
+      "meaning_ar": "يذوب أو يحول الحرارة المادة الصلبة إلى سائل",
+      "definition_en": "To change from a solid into a liquid because of heat, or make something do this.",
+      "ipa": "/melt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "melt ice",
+        "melt completely",
+        "melt away",
+        "melt butter"
+      ],
+      "examples": [
+        {
+          "en": "Ice begins to melt when the temperature rises.",
+          "ar": "يبدأ الجليد في الذوبان عندما ترتفع درجة الحرارة."
+        },
+        {
+          "en": "Melt the butter before adding it to the mixture.",
+          "ar": "أذب الزبدة قبل إضافتها إلى الخليط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Leave the chocolate in the sun and it will ___.",
+        "options": [
+          "melt",
+          "modify",
+          "multiply"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Melt means change from solid to liquid through heat, or cause that change."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-346",
+      "source_item_id": "military",
+      "word": "military",
+      "level": "B2",
+      "meaning_ar": "عسكري أو متعلق بالجنود والقوات المسلحة والحرب",
+      "definition_en": "Relating to soldiers, armed forces, or war; a country's armed forces (the military).",
+      "ipa": "/ˈmɪləˌteri/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "military service",
+        "military base",
+        "military equipment",
+        "military forces"
+      ],
+      "examples": [
+        {
+          "en": "He completed his military service last year.",
+          "ar": "أنهى خدمته العسكرية العام الماضي."
+        },
+        {
+          "en": "The government announced changes to military policy.",
+          "ar": "أعلنت الحكومة تغييرات في السياسة العسكرية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The country increased its ___ spending.",
+        "options": [
+          "military",
+          "minister",
+          "minor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Military describes soldiers and armed forces; the military is a country's armed forces."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-347",
+      "source_item_id": "mineral",
+      "word": "mineral",
+      "level": "B2",
+      "meaning_ar": "معدن طبيعي أو مادة يحتاجها الجسم بكميات صغيرة",
+      "definition_en": "A natural solid substance found in the earth, or a natural substance needed in small amounts by the body (like iron or calcium).",
+      "ipa": "/ˈmɪnɚəl/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "mineral water",
+        "mineral resources",
+        "essential minerals",
+        "mineral deposits"
+      ],
+      "examples": [
+        {
+          "en": "Iron is an important mineral for the human body.",
+          "ar": "الحديد معدن مهم لجسم الإنسان."
+        },
+        {
+          "en": "The region is rich in natural mineral resources.",
+          "ar": "المنطقة غنية بالموارد المعدنية الطبيعية."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Calcium is an essential ___ for healthy bones.",
+        "options": [
+          "mineral",
+          "motor",
+          "moral"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A mineral is a natural substance found in the earth or needed by the body."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-348",
+      "source_item_id": "minimum",
+      "word": "minimum",
+      "level": "B2",
+      "meaning_ar": "أدنى أو أقل مقدار أو مستوى ممكن أو مسموح",
+      "definition_en": "The smallest or lowest amount, number, or level possible or allowed.",
+      "ipa": "/ˈmɪnəməm/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "minimum wage",
+        "minimum requirement",
+        "minimum age",
+        "keep to a minimum"
+      ],
+      "examples": [
+        {
+          "en": "The minimum age for the course is sixteen.",
+          "ar": "الحد الأدنى للعمر للالتحاق بالدورة هو ستة عشر عامًا."
+        },
+        {
+          "en": "We need a minimum of three people to start the activity.",
+          "ar": "نحتاج إلى ثلاثة أشخاص على الأقل لبدء النشاط."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ payment must be made by Friday.",
+        "options": [
+          "minimum",
+          "maximum",
+          "minority"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Minimum means the smallest or lowest amount, number, or level allowed."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-349",
+      "source_item_id": "minister",
+      "word": "minister",
+      "level": "B2",
+      "meaning_ar": "وزير مسؤول عن وزارة حكومية؛ أو رجل دين في بعض الكنائس",
+      "definition_en": "A senior government official in charge of a department in many countries, or a religious leader in some Christian churches.",
+      "ipa": "/ˈmɪnɪstɚ/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "foreign minister",
+        "health minister",
+        "government minister",
+        "minister of education"
+      ],
+      "examples": [
+        {
+          "en": "The foreign minister met with international leaders.",
+          "ar": "التقى وزير الخارجية بقادة دوليين."
+        },
+        {
+          "en": "The minister announced a new education policy.",
+          "ar": "أعلن الوزير سياسة تعليمية جديدة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The ___ of health spoke at the press conference.",
+        "options": [
+          "minister",
+          "military",
+          "minor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A minister is a senior government official or, in some churches, a religious leader."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-350",
+      "source_item_id": "minor",
+      "word": "minor",
+      "level": "B2",
+      "meaning_ar": "طفيف أو صغير وغير خطير أو أقل أهمية",
+      "definition_en": "Small, not very serious, or less important compared with other things.",
+      "ipa": "/ˈmaɪnɚ/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "minor problem",
+        "minor injury",
+        "minor change",
+        "minor detail"
+      ],
+      "examples": [
+        {
+          "en": "The car has a few minor scratches.",
+          "ar": "توجد في السيارة بعض الخدوش الطفيفة."
+        },
+        {
+          "en": "We made a minor change to the schedule.",
+          "ar": "أجرينا تعديلًا بسيطًا على الجدول."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Fortunately, the accident caused only ___ injuries.",
+        "options": [
+          "minor",
+          "major",
+          "multiple"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Minor means small, not very serious, or less important."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-351",
+      "source_item_id": "minority",
+      "word": "minority",
+      "level": "B2",
+      "meaning_ar": "أقلية أو الجزء الأصغر من مجموعة",
+      "definition_en": "The smaller part or less than half of a group, or a smaller social or ethnic group within a larger society.",
+      "ipa": "/maɪˈnɔːrəti/ (or /məˈnɔːrəti/)",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "ethnic minority",
+        "minority group",
+        "minority opinion",
+        "minority rights"
+      ],
+      "examples": [
+        {
+          "en": "The proposal was supported by a small minority.",
+          "ar": "حظي المقترح بدعم أقلية صغيرة."
+        },
+        {
+          "en": "The organization works to protect minority rights.",
+          "ar": "تعمل المنظمة على حماية حقوق الأقليات."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Only a ___ of voters opposed the change.",
+        "options": [
+          "minority",
+          "majority",
+          "mission"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Minority is the smaller part of a group or a smaller social group within society."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-352",
+      "source_item_id": "mission",
+      "word": "mission",
+      "level": "B2",
+      "meaning_ar": "مهمة مهمة أو هدف أساسي؛ رحلة فضائية",
+      "definition_en": "An important job or task someone is sent to do, a space flight, or a company's main purpose.",
+      "ipa": "/ˈmɪʃən/",
+      "part_of_speech": "Noun",
+      "collocations": [
+        "important mission",
+        "mission statement",
+        "space mission",
+        "complete a mission"
+      ],
+      "examples": [
+        {
+          "en": "The rescue team was sent on a dangerous mission.",
+          "ar": "أُرسل فريق الإنقاذ في مهمة خطيرة."
+        },
+        {
+          "en": "The company's mission is to make education accessible.",
+          "ar": "تتمثل رسالة الشركة في جعل التعليم متاحًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The astronauts prepared for their next space ___.",
+        "options": [
+          "mission",
+          "minister",
+          "measurement"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Mission is an important task, a space flight, or an organization's main purpose."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-353",
+      "source_item_id": "mixed",
+      "word": "mixed",
+      "level": "B2",
+      "meaning_ar": "مختلط أو مكوّن من أنواع مختلفة؛ مشاعر تجمع الجيد والسيئ",
+      "definition_en": "Made up of different kinds of things or people, or having both good and bad feelings at the same time.",
+      "ipa": "/mɪkst/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "mixed feelings",
+        "mixed results",
+        "mixed group",
+        "mixed opinions"
+      ],
+      "examples": [
+        {
+          "en": "I have mixed feelings about moving to another city.",
+          "ar": "لدي مشاعر متضاربة بشأن الانتقال إلى مدينة أخرى."
+        },
+        {
+          "en": "The project received mixed reviews from customers.",
+          "ar": "حصل المشروع على تقييمات متباينة من العملاء."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The experiment produced ___ results.",
+        "options": [
+          "mixed",
+          "matching",
+          "moral"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Mixed describes something made of different kinds or feelings that are both positive and negative."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-354",
+      "source_item_id": "modify",
+      "word": "modify",
+      "level": "B2",
+      "meaning_ar": "يعدّل شيئًا قليلًا لتحسينه أو ليناسب غرضًا جديدًا",
+      "definition_en": "To change something slightly in order to improve it or make it fit a new purpose.",
+      "ipa": "/ˈmɑːdəfaɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "modify a design",
+        "slightly modify",
+        "modify behavior",
+        "modify the settings"
+      ],
+      "examples": [
+        {
+          "en": "We had to modify the plan because of the weather.",
+          "ar": "اضطررنا إلى تعديل الخطة بسبب الطقس."
+        },
+        {
+          "en": "You can modify the settings to suit your needs.",
+          "ar": "يمكنك تعديل الإعدادات لتناسب احتياجاتك."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The engineer will ___ the design before production.",
+        "options": [
+          "modify",
+          "monitor",
+          "mount"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Modify means make a small change to improve or adapt something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-355",
+      "source_item_id": "monitor",
+      "word": "monitor",
+      "level": "B2",
+      "meaning_ar": "شاشة كمبيوتر أو جهاز مراقبة؛ يراقب شيئًا باستمرار",
+      "definition_en": "A computer screen or medical device that checks vital signs; to watch and check something carefully over time.",
+      "ipa": "/ˈmɑːnɪtɚ/",
+      "part_of_speech": "Noun, Verb",
+      "collocations": [
+        "computer monitor",
+        "monitor progress",
+        "monitor health",
+        "closely monitor"
+      ],
+      "examples": [
+        {
+          "en": "The nurse will monitor the patient's condition.",
+          "ar": "ستراقب الممرضة حالة المريض."
+        },
+        {
+          "en": "I bought a larger monitor for my computer.",
+          "ar": "اشتريت شاشة أكبر لحاسوبي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Teachers should ___ students' progress throughout the course.",
+        "options": [
+          "monitor",
+          "motor",
+          "modify"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Monitor can be a screen or device, or a verb meaning watch and check carefully."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-356",
+      "source_item_id": "moral",
+      "word": "moral",
+      "level": "B2",
+      "meaning_ar": "أخلاقي أو متعلق بالصواب والخطأ؛ العبرة من قصة",
+      "definition_en": "Connected with what is right and wrong in behavior; a lesson taught by a story, or (plural) standards of good behavior.",
+      "ipa": "/ˈmɔːrəl/",
+      "part_of_speech": "Adjective, Noun",
+      "collocations": [
+        "moral values",
+        "moral responsibility",
+        "moral lesson",
+        "moral standards"
+      ],
+      "examples": [
+        {
+          "en": "The story teaches an important moral lesson.",
+          "ar": "تعلمنا القصة درسًا أخلاقيًا مهمًا."
+        },
+        {
+          "en": "People may disagree about what is morally right.",
+          "ar": "قد يختلف الناس حول ما هو صحيح أخلاقيًا."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "Honesty is an important ___ value.",
+        "options": [
+          "moral",
+          "military",
+          "minor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Moral relates to right and wrong behavior; a moral can be a lesson from a story."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-357",
+      "source_item_id": "motor",
+      "word": "motor",
+      "level": "B2",
+      "meaning_ar": "محرك؛ آلة تستخدم الوقود أو الكهرباء للحركة",
+      "definition_en": "A machine that uses electricity or fuel to make something move or work; powered by a motor, or involving body movement.",
+      "ipa": "/ˈmoʊtɚ/",
+      "part_of_speech": "Noun, Adjective",
+      "collocations": [
+        "electric motor",
+        "motor vehicle",
+        "motor industry",
+        "motor skills"
+      ],
+      "examples": [
+        {
+          "en": "The electric motor stopped working suddenly.",
+          "ar": "توقف المحرك الكهربائي عن العمل فجأة."
+        },
+        {
+          "en": "Children develop motor skills through play.",
+          "ar": "يطور الأطفال المهارات الحركية من خلال اللعب."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The mechanic replaced the car's ___.",
+        "options": [
+          "motor",
+          "mineral",
+          "monitor"
+        ],
+        "correct_index": 0,
+        "explanation_en": "A motor is a machine that uses electricity or fuel to make something move."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-358",
+      "source_item_id": "mount",
+      "word": "mount",
+      "level": "B2",
+      "meaning_ar": "يثبّت شيئًا على سطح أو إطار؛ يصعد على حصان أو دراجة",
+      "definition_en": "To fix something onto a wall or frame, climb onto a horse or bike, or gradually increase.",
+      "ipa": "/maʊnt/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "mount a camera",
+        "mount a display",
+        "mount a horse",
+        "mount a screen"
+      ],
+      "examples": [
+        {
+          "en": "They will mount the television on the wall.",
+          "ar": "سيثبتون التلفزيون على الحائط."
+        },
+        {
+          "en": "The photographer mounted the camera on a tripod.",
+          "ar": "ثبت المصور الكاميرا على حامل ثلاثي."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "We need to ___ the shelves securely to the wall.",
+        "options": [
+          "mount",
+          "melt",
+          "modify"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Mount means attach something to a surface or climb onto an animal or vehicle."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-359",
+      "source_item_id": "multiple",
+      "word": "multiple",
+      "level": "B2",
+      "meaning_ar": "متعدد أو يشمل أشخاصًا أو أشياء أو مرات كثيرة",
+      "definition_en": "Including or involving many different people, items, or times.",
+      "ipa": "/ˈmʌltəpəl/",
+      "part_of_speech": "Adjective",
+      "collocations": [
+        "multiple reasons",
+        "multiple choices",
+        "multiple locations",
+        "multiple tasks"
+      ],
+      "examples": [
+        {
+          "en": "The system can handle multiple requests at once.",
+          "ar": "يمكن للنظام التعامل مع طلبات متعددة في الوقت نفسه."
+        },
+        {
+          "en": "There are multiple ways to solve this problem.",
+          "ar": "هناك طرق متعددة لحل هذه المشكلة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "The project involves ___ teams from different countries.",
+        "options": [
+          "multiple",
+          "maximum",
+          "matching"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Multiple means involving many different people, items, or times."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-360",
+      "source_item_id": "multiply",
+      "word": "multiply",
+      "level": "B2",
+      "meaning_ar": "يضرب رقمًا في رقم آخر؛ يتضاعف أو يزداد بسرعة",
+      "definition_en": "To add a number to itself a certain number of times (e.g., 3 × 4 = 12), or to increase rapidly in number.",
+      "ipa": "/ˈmʌltəplaɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "multiply by ten",
+        "multiply two numbers",
+        "multiply rapidly",
+        "multiply the risk"
+      ],
+      "examples": [
+        {
+          "en": "Multiply the number of students by three.",
+          "ar": "اضرب عدد الطلاب في ثلاثة."
+        },
+        {
+          "en": "The bacteria can multiply quickly in warm conditions.",
+          "ar": "يمكن للبكتيريا أن تتكاثر بسرعة في الظروف الدافئة."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "To find the total, ___ the price by the number of items.",
+        "options": [
+          "multiply",
+          "modify",
+          "melt"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Multiply means perform multiplication or increase rapidly in number."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
+    }
+  ]
+}
