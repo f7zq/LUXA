@@ -41,6 +41,10 @@
 | 49 | [Adaptive Pacing & Composite Planner](49_adaptive_pacing_and_composite_planner.md) | Preserve atomic tasks while fitting workload and day gates |
 | 50 | [Mouth Coach Viseme Synchronization](50_mouth_coach_viseme_synchronization.md) | Align reviewed phoneme/viseme timeline with audio playback |
 
+## Catalogue audit
+
+- [Algorithm catalogue audit, dependency hypotheses, runtime requirements and test matrix](ALGORITHM_CATALOGUE_AUDIT.md)
+
 ## Shared design rules
 - Eligibility, authorization, privacy and safety gates run before ranking or optimization.
 - Client events are not authoritative proof of mastery, delivery, fairness or completion.
@@ -53,4 +57,4 @@
 Each specification contains purpose, inputs, processing, output contract, failure/privacy handling, metrics and acceptance tests. These are design contracts only. No executable algorithm, API, React code, SQL, migration, Supabase setting or live data was changed. Runtime implementation and tests must wait for the separately supplied new-site/backend contract.
 
 ## Sequence note
-The wider roadmap references earlier algorithms 01–23 and later groups 33–50. The 24–50 sequence is now documented here. The names for 33–47 were recovered from the original roadmap and preserved in order.
+The wider roadmap references earlier algorithms 01–23 and later groups 33–50. The 24–50 sequence is documented here. The v0.8 changelog explicitly names 48–50; specifications 24–47 are draft additions whose canonical numbering and dependencies must be reconciled against the original v0.5–v0.7 roadmap. Algorithms 01–23 are not present in this folder and must be recovered from their source.
