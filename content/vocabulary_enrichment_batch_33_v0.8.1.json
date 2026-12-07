@@ -1,0 +1,649 @@
+{
+  "schema_version": "0.8.1",
+  "status": "vocabulary-enrichment-patch-not-merged",
+  "purpose": "Thirty-third controlled batch enriching the next 20 uncovered vocabulary sense IDs after criticism in canonical alphabetical ID order.",
+  "source_file": "content/learn_content.json",
+  "source_rows": 20,
+  "records": [
+    {
+      "item_id": "criticize",
+      "word": "criticize",
+      "level": "B2",
+      "source_definition": "To point out faults or mistakes, or to judge something carefully.",
+      "source_ar": "ينتقد / يوجه نقدًا",
+      "collocations": [
+        {
+          "en": "constructively criticize",
+          "ar": "ينتقد بشكل بنّاء; criticize a decision"
+        },
+        {
+          "en": "Try not to criticize people without understanding their situation."
+        }
+      ],
+      "additional_example": {
+        "en": "حاول ألا تنتقد الناس دون فهم ظروفهم.",
+        "ar": "What does it mean to criticize an idea?"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "to point out problems or give a judgment",
+        "answer": [
+          "to point out problems or give a judgment",
+          "to make something more expensive",
+          "to agree with every detail",
+          "to hide it from everyone"
+        ],
+        "options": "Criticize means express disapproval or give a careful judgment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crop",
+      "word": "crop",
+      "level": "B2",
+      "source_definition": "A plant grown by farmers for food or sale, or the amount harvested.",
+      "source_ar": "محصول زراعي / محاصيل",
+      "collocations": [
+        {
+          "en": "rice crop",
+          "ar": "محصول الأرز; crop failure"
+        },
+        {
+          "en": "The farmers hope the warm weather will improve this year's crop."
+        }
+      ],
+      "additional_example": {
+        "en": "يأمل المزارعون أن يحسن الطقس الدافئ محصول هذا العام.",
+        "ar": "What is a crop?"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "a plant grown for food or sale",
+        "answer": [
+          "a plant grown for food or sale",
+          "a machine used to cook food",
+          "a building for storing cars",
+          "a tool for measuring distance"
+        ],
+        "options": "A crop is a plant grown and harvested, often for food."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cross",
+      "word": "cross",
+      "level": "A2",
+      "source_definition": "To go from one side to another, or to place one thing over another; also a mark made by two crossing lines.",
+      "source_ar": "يعبر / يتقاطع؛ علامة X أو صليب",
+      "collocations": [
+        {
+          "en": "cross the street",
+          "ar": "يعبر الشارع; cross your arms"
+        },
+        {
+          "en": "Wait for the green light before you cross the road."
+        }
+      ],
+      "additional_example": {
+        "en": "انتظر الإشارة الخضراء قبل أن تعبر الطريق.",
+        "ar": "If you cross a bridge, you…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "go from one side to the other",
+        "answer": [
+          "go from one side to the other",
+          "stay in the same place",
+          "build a new road",
+          "close the bridge"
+        ],
+        "options": "Cross as a verb often means move from one side to the other."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crowd",
+      "word": "crowd",
+      "level": "A2",
+      "source_definition": "A large number of people gathered together in one place.",
+      "source_ar": "حشد / جمع كبير من الناس",
+      "collocations": [
+        {
+          "en": "a large crowd",
+          "ar": "حشد كبير; crowd of people"
+        },
+        {
+          "en": "A crowd gathered outside the stadium before the match."
+        }
+      ],
+      "additional_example": {
+        "en": "تجمع حشد خارج الاستاد قبل المباراة.",
+        "ar": "A crowd is…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "a large group of people in one place",
+        "answer": [
+          "a large group of people in one place",
+          "a small piece of furniture",
+          "a kind of weather",
+          "a single person"
+        ],
+        "options": "Crowd is a large group of people gathered together."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crowded",
+      "word": "crowded",
+      "level": "A2",
+      "source_definition": "Full of too many people, leaving little room to move.",
+      "source_ar": "مزدحم / مكتظ",
+      "collocations": [
+        {
+          "en": "crowded bus",
+          "ar": "حافلة مزدحمة; crowded place"
+        },
+        {
+          "en": "The train was so crowded that we had to stand."
+        }
+      ],
+      "additional_example": {
+        "en": "كان القطار مزدحمًا لدرجة أننا اضطررنا إلى الوقوف.",
+        "ar": "A crowded room has…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "many people and little free space",
+        "answer": [
+          "many people and little free space",
+          "no people at all",
+          "only one chair",
+          "a lot of empty space"
+        ],
+        "options": "Crowded describes a place with many people and little space."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "crucial",
+      "word": "crucial",
+      "level": "B2",
+      "source_definition": "Extremely important because many other things depend on it.",
+      "source_ar": "حاسم / جوهري / بالغ الأهمية",
+      "collocations": [
+        {
+          "en": "crucial role",
+          "ar": "دور حاسم; crucial decision"
+        },
+        {
+          "en": "Good communication is crucial to a successful team."
+        }
+      ],
+      "additional_example": {
+        "en": "التواصل الجيد ضروري لنجاح الفريق.",
+        "ar": "If a detail is crucial, it is…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "extremely important",
+        "answer": [
+          "extremely important",
+          "easy to forget",
+          "not connected to the result",
+          "only interesting"
+        ],
+        "options": "Crucial means extremely important to an outcome."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cruel",
+      "word": "cruel",
+      "level": "B1",
+      "source_definition": "Intentionally causing pain or suffering, or showing no kindness or pity.",
+      "source_ar": "قاسٍ / عديم الرحمة",
+      "collocations": [
+        {
+          "en": "cruel treatment",
+          "ar": "معاملة قاسية; cruel to animals"
+        },
+        {
+          "en": "It is cruel to leave an animal without food or water."
+        }
+      ],
+      "additional_example": {
+        "en": "من القسوة ترك حيوان دون طعام أو ماء.",
+        "ar": "A cruel action is one that…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "causes suffering without kindness",
+        "answer": [
+          "causes suffering without kindness",
+          "helps someone feel safe",
+          "solves a problem fairly",
+          "shows patience and care"
+        ],
+        "options": "Cruel describes behavior that causes pain or shows no pity."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cry",
+      "word": "cry",
+      "level": "A2 (verb), B2 (noun)",
+      "source_definition": "To produce tears, often because of sadness or pain, or to shout; a loud shout or the act of crying.",
+      "source_ar": "يبكي / يصرخ؛ بكاء / صرخة",
+      "collocations": [
+        {
+          "en": "cry with joy",
+          "ar": "يبكي من الفرح; cry for help"
+        },
+        {
+          "en": "The baby began to cry when the room became quiet."
+        }
+      ],
+      "additional_example": {
+        "en": "بدأ الطفل يبكي عندما أصبحت الغرفة هادئة.",
+        "ar": "If a child begins to cry, the child…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "starts producing tears",
+        "answer": [
+          "starts producing tears",
+          "starts cooking dinner",
+          "falls asleep immediately",
+          "runs a race"
+        ],
+        "options": "Cry commonly means produce tears; it can also mean shout."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cultural",
+      "word": "cultural",
+      "level": "B1",
+      "source_definition": "Relating to the customs, traditions, art, and beliefs of a society or group.",
+      "source_ar": "ثقافي / متعلق بالثقافة",
+      "collocations": [
+        {
+          "en": "cultural differences",
+          "ar": "اختلافات ثقافية; cultural event"
+        },
+        {
+          "en": "The festival celebrates the cultural traditions of the region."
+        }
+      ],
+      "additional_example": {
+        "en": "يحتفل المهرجان بالتقاليد الثقافية للمنطقة.",
+        "ar": "A cultural event is connected with…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "the traditions and arts of a group",
+        "answer": [
+          "the traditions and arts of a group",
+          "the repair of machines",
+          "the price of houses",
+          "the study of planets only"
+        ],
+        "options": "Cultural describes things related to a group's culture."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "culture",
+      "word": "culture",
+      "level": "A1",
+      "source_definition": "The customs, art, language, and way of life of a particular group or country.",
+      "source_ar": "ثقافة / حضارة / تقاليد شعب",
+      "collocations": [
+        {
+          "en": "local culture",
+          "ar": "الثقافة المحلية; cultural culture"
+        },
+        {
+          "en": "Food is an important part of many cultures."
+        }
+      ],
+      "additional_example": {
+        "en": "الطعام جزء مهم من ثقافات كثيرة.",
+        "ar": "Culture includes a group's…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "customs, art, language, and way of life",
+        "answer": [
+          "customs, art, language, and way of life",
+          "weather forecast only",
+          "roads and traffic lights",
+          "personal bank accounts"
+        ],
+        "options": "Culture refers to the shared way of life of a group."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cup",
+      "word": "cup",
+      "level": "A1",
+      "source_definition": "A small container for drinking liquids, or a trophy awarded in a competition.",
+      "source_ar": "كوب / فنجان؛ كأس بطولة",
+      "collocations": [
+        {
+          "en": "a cup of tea",
+          "ar": "كوب شاي; win the cup"
+        },
+        {
+          "en": "Would you like a cup of coffee?"
+        }
+      ],
+      "additional_example": {
+        "en": "هل ترغب في فنجان من القهوة؟",
+        "ar": "Which item is usually used for drinking tea?"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "a cup",
+        "answer": [
+          "a cup",
+          "a ladder",
+          "a pillow",
+          "a key"
+        ],
+        "options": "A cup is a drinking container; it can also mean a sports trophy."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cupboard",
+      "word": "cupboard",
+      "level": "B1",
+      "source_definition": "A piece of furniture or built-in cabinet with shelves and doors used for storage.",
+      "source_ar": "خزانة / دولاب بأرفف وأبواب",
+      "collocations": [
+        {
+          "en": "kitchen cupboard",
+          "ar": "خزانة المطبخ; cupboard door"
+        },
+        {
+          "en": "Please put the clean plates in the kitchen cupboard."
+        }
+      ],
+      "additional_example": {
+        "en": "من فضلك ضع الأطباق النظيفة في خزانة المطبخ.",
+        "ar": "Where would you usually keep plates at home?"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "in a cupboard",
+        "answer": [
+          "in a cupboard",
+          "under the shower",
+          "inside a shoe",
+          "on a window"
+        ],
+        "options": "A cupboard is a storage cabinet, often with shelves and doors."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "cure",
+      "word": "cure",
+      "level": "B2",
+      "source_definition": "To make an illness or problem go away completely; a treatment that ends an illness.",
+      "source_ar": "يشفي / يعالج تمامًا؛ علاج شافٍ",
+      "collocations": [
+        {
+          "en": "cure a disease",
+          "ar": "يشفي من مرض; a possible cure"
+        },
+        {
+          "en": "Scientists are working to find a cure for the disease."
+        }
+      ],
+      "additional_example": {
+        "en": "يعمل العلماء على إيجاد علاج للمرض.",
+        "ar": "A cure is…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "a treatment that makes an illness go away",
+        "answer": [
+          "a treatment that makes an illness go away",
+          "a symptom of an illness",
+          "a place to buy clothes",
+          "a type of exercise"
+        ],
+        "options": "Cure can be a verb meaning make healthy or a noun meaning a successful treatment."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "curly",
+      "word": "curly",
+      "level": "A2",
+      "source_definition": "Having curls or rounded bends, especially when describing hair.",
+      "source_ar": "مجعّد / ملتف",
+      "collocations": [
+        {
+          "en": "curly hair",
+          "ar": "شعر مجعد; naturally curly"
+        },
+        {
+          "en": "She has short, curly hair."
+        }
+      ],
+      "additional_example": {
+        "en": "لديها شعر قصير ومجعد.",
+        "ar": "Curly hair is…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "hair with curls or bends",
+        "answer": [
+          "hair with curls or bends",
+          "hair that is always wet",
+          "hair with no color",
+          "hair that grows very slowly"
+        ],
+        "options": "Curly describes hair or shapes that form curls."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "currency",
+      "word": "currency",
+      "level": "B1",
+      "source_definition": "The type of money used in a particular country or region.",
+      "source_ar": "عملة / نقد متداول",
+      "collocations": [
+        {
+          "en": "foreign currency",
+          "ar": "عملة أجنبية; currency exchange"
+        },
+        {
+          "en": "The shop accepts payment in the local currency."
+        }
+      ],
+      "additional_example": {
+        "en": "يقبل المتجر الدفع بالعملة المحلية.",
+        "ar": "The currency of a country is its…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "official type of money",
+        "answer": [
+          "official type of money",
+          "national language",
+          "main export product",
+          "largest city"
+        ],
+        "options": "Currency is the money used in a country or region."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "current",
+      "word": "current",
+      "level": "B1 (adjective), B2 (noun)",
+      "source_definition": "Happening or existing now; a continuous flow of water, air, or electricity.",
+      "source_ar": "حالي / جارٍ؛ تيار",
+      "collocations": [
+        {
+          "en": "current situation",
+          "ar": "الوضع الحالي; electric current"
+        },
+        {
+          "en": "Please check that your contact details are current."
+        }
+      ],
+      "additional_example": {
+        "en": "يرجى التأكد من أن بيانات الاتصال الخاصة بك حديثة.",
+        "ar": "In 'current information', current means…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "up to date or existing now",
+        "answer": [
+          "up to date or existing now",
+          "from a distant past",
+          "not correct",
+          "difficult to understand"
+        ],
+        "options": "As an adjective, current means happening or existing now; as a noun, it can mean a flow."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "currently",
+      "word": "currently",
+      "level": "B1",
+      "source_definition": "At the present time; now.",
+      "source_ar": "حاليًا / في الوقت الحاضر",
+      "collocations": [
+        {
+          "en": "currently available",
+          "ar": "متاح حاليًا; currently working"
+        },
+        {
+          "en": "I am currently learning how to use this software."
+        }
+      ],
+      "additional_example": {
+        "en": "أنا أتعلم حاليًا كيفية استخدام هذا البرنامج.",
+        "ar": "Currently means…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "at the present time",
+        "answer": [
+          "at the present time",
+          "once a long time ago",
+          "at an unknown future date",
+          "every other year"
+        ],
+        "options": "Currently is an adverb meaning now or at this time."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "curtain",
+      "word": "curtain",
+      "level": "B1",
+      "source_definition": "A piece of cloth hung over a window or across a stage.",
+      "source_ar": "ستارة",
+      "collocations": [
+        {
+          "en": "close the curtains",
+          "ar": "يغلق الستائر; shower curtain"
+        },
+        {
+          "en": "She opened the curtains to let the morning light in."
+        }
+      ],
+      "additional_example": {
+        "en": "فتحت الستائر لتسمح بدخول ضوء الصباح.",
+        "ar": "What do curtains usually cover?"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "windows or a stage",
+        "answer": [
+          "windows or a stage",
+          "the floor under a carpet",
+          "the wheels of a car",
+          "the pages of a book"
+        ],
+        "options": "A curtain is a piece of hanging cloth used for covering a window or stage."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "curve",
+      "word": "curve",
+      "level": "B2",
+      "source_definition": "A smooth, rounded bend or line; to bend smoothly without sharp angles.",
+      "source_ar": "منحنى / انحناء؛ ينحني",
+      "collocations": [
+        {
+          "en": "sharp curve",
+          "ar": "منحنى حاد; curve around"
+        },
+        {
+          "en": "The road follows a wide curve around the hill."
+        }
+      ],
+      "additional_example": {
+        "en": "يتبع الطريق منحنى واسعًا حول التل.",
+        "ar": "A curve is a line that…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "bends smoothly instead of staying straight",
+        "answer": [
+          "bends smoothly instead of staying straight",
+          "has only right angles",
+          "is always perfectly vertical",
+          "has no direction"
+        ],
+        "options": "Curve can name a rounded line or describe bending."
+      },
+      "review_status": "draft-needs-editorial-review"
+    },
+    {
+      "item_id": "curved",
+      "word": "curved",
+      "level": "B2",
+      "source_definition": "Having a rounded or bent shape rather than a straight shape.",
+      "source_ar": "منحنٍ / مقوّس",
+      "collocations": [
+        {
+          "en": "curved line",
+          "ar": "خط منحني; curved surface"
+        },
+        {
+          "en": "The designer chose a table with curved edges."
+        }
+      ],
+      "additional_example": {
+        "en": "اختار المصمم طاولة ذات حواف منحنية.",
+        "ar": "A curved object is…"
+      },
+      "retrieval_question": {
+        "type": "multiple_choice",
+        "prompt_en": "bent or rounded, not straight",
+        "answer": [
+          "bent or rounded, not straight",
+          "completely flat and straight",
+          "broken into tiny pieces",
+          "covered with sharp points"
+        ],
+        "options": "Curved is an adjective describing something with a bend or rounded shape."
+      },
+      "review_status": "draft-needs-editorial-review"
+    }
+  ]
+}
