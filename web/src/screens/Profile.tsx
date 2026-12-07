@@ -11,6 +11,7 @@ import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { imgFailed } from '../ui/img';
+import { useFocusTrap } from '../ui/FocusTrap';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
@@ -30,6 +31,8 @@ export function Profile() {
   };
   const [tab, setTab] = useState<ProfileTab>(params.get('tab') === 'stories' ? 'stories' : 'posts');
   const [commentOn, setCommentOn] = useState<string | null>(null);
+  /* The comment sheet opens over the profile and holds the keyboard while it is open. */
+  const trap = useFocusTrap(commentOn !== null, () => setCommentOn(null));
   const [draft, setDraft] = useState('');
   const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
   const { s, toggleLike, toggleSave, addComment, pinComment } = useStore();
@@ -193,6 +196,7 @@ export function Profile() {
                     and the writing box, instead of stretching the post card downwards */}
                 {commentOn === post.id ? (
                   <div
+                    ref={trap}
                     className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
                     role="dialog"
                     aria-modal="true"
