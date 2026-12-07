@@ -1763,15 +1763,7 @@ export const en: Dict = {
         many: 'days in a row',
         other: 'days in a row',
       },
-      days: [
-        'ج',
-        'خ',
-        'ر',
-        'ث',
-        'ن',
-        'ح',
-        'س',
-      ],
+      days: ['F', 'T', 'W', 'T', 'M', 'S', 'S'],
       gold: 2,
     },
     stats: [
