@@ -1262,3 +1262,14 @@ If the file cannot be updated safely, stop and report the conflict rather than f
 - Frontend manifest declares React ^19.3.1, React Router DOM ^7.18.7, Vite ^8.4.1, TypeScript ^6.0.3; this differs from the owner-supplied TypeScript 5.9 assumption. Tailwind, Framer Motion, and Radix UI are not declared in the reviewed package manifest.
 - Verification scope: GitHub source reads and JSON.parse/structural checks on the principal learning JSON files. No local build, backend suite, E2E, migration, database import, or deployment was run in this phase.
 - Next: content-only repair and requirement-to-ID mapping, resolve the composite-pack/20-item constraint, specify runtime JSON schemas, and produce the missing skills/media inventories. Wait for page ZIP/mockups before UI binding.
+
+
+## 2026-12-07 — Educational Content & Learning Engine continuation
+
+- Added `docs/learning/LUXA-SPACED-RETRIEVAL-ENGINE-SPEC.md`: deterministic reference scheduler contract with 1/3/7/14/30/60/120-day intervals, Again/Hard/Good/Easy transitions, UTC/server-time rules, correctness-vs-self-rating separation, evidence-based mastery, due-review prioritization, rescue limits, idempotency and concurrency requirements.
+- Added `content/learning_scheduler_test_vectors.json`: 12 schedule-transition vectors and 5 mastery-gate vectors.
+- Added `docs/learning/LUXA-SPACED-RETRIEVAL-ENGINE-REPORT.md` and indexed all three artifacts in `docs/learning/INDEX.md`.
+- Read back all four artifacts after commit and confirmed the index links, JSON parse, and vector counts.
+- Important limitation: these are proposed reference rules only. They have not been executed against a runtime implementation or compared exhaustively with the existing backend scheduler. The report explicitly records that no runtime test was run.
+- No frontend, backend, SQL, migration, RLS, API, database, learner-progress, or deployment files were changed. No production behavior was altered.
+- Next safe step: inspect the existing backend review ladder and test contract read-only, then reconcile the proposal and add executable pure-function tests in the content/algorithm scope only if the current ownership boundary permits it.
