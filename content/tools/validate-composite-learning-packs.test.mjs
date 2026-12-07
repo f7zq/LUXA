@@ -57,3 +57,31 @@ test("is deterministic for identical pinned inputs", () => {
   const second = buildPackManifest(input, known, source);
   assert.equal(first.manifest_checksum, second.manifest_checksum);
 });
+
+test("keeps each vocabulary checkpoint intact across segment boundaries", () => {
+  const input = {
+    ...pack(["a", "b", "c", "d"]),
+    vocabulary_checkpoints: [["a", "b", "c"], ["d"]],
+  };
+  const result = buildPackManifest(input, known, { ...source, maxChildren: 3 });
+  assert.deepEqual(result.segments.map((s) => s.child_ids), [["a", "b", "c"], ["d"]]);
+  assert.equal(result.validation.valid, true);
+});
+
+test("flags checkpoint mismatch instead of silently reordering", () => {
+  const input = {
+    ...pack(["a", "b", "c"]),
+    vocabulary_checkpoints: [["b", "a"], ["c"]],
+  };
+  const result = buildPackManifest(input, known, source);
+  assert.ok(result.validation.findings.some((f) => f.code === "VOCABULARY_CHECKPOINT_MISMATCH"));
+});
+
+test("retains an oversized atomic group in an explicitly invalid manifest", () => {
+  const ids = ["a", "b", "c", "d"];
+  const input = { ...pack(ids), vocabulary_checkpoints: [ids] };
+  const result = buildPackManifest(input, known, { ...source, maxChildren: 3 });
+  assert.equal(result.segments[0].child_count, 4);
+  assert.deepEqual(result.segments.flatMap((segment) => segment.child_ids), ids);
+  assert.ok(result.validation.findings.some((f) => f.code === "ATOMIC_GROUP_EXCEEDS_LIMIT"));
+});
