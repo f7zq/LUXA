@@ -162,7 +162,7 @@ export function Signup() {
                     }}
                     className={
                       'h-10 flex-1 rounded-[10px] border text-[12.5px] font-semibold ' +
-                      (gender === g ? 'border-gold bg-gold/10 text-goldBright' : (errors.gender ? 'border-danger text-ink2' : 'border-line text-ink2'))
+                      (gender === g ? 'border-gold bg-gold/10 font-bold text-goldBright' : (errors.gender ? 'border-danger bg-surface2 text-ink2' : 'border-line bg-surface2 text-ink2'))
                     }
                   >
                     {d[g]}

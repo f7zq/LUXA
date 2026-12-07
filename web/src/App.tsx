@@ -122,9 +122,12 @@ function Root() {
 }
 
 const BUILT: Record<string, ComponentType> = {
+  /* the same two screens answer to both spellings, so a link written either way lands on the form */
   '/register': Signup,
+  '/signup': Signup,
   '/': Root,
   '/login': Signin,
+  '/signin': Signin,
   '/verify': Verify,
   '/reset': Reset,
   '/reset/new': ResetNew,

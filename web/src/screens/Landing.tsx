@@ -94,8 +94,9 @@ export function Landing() {
           <Brand gold />
           <div className="ms-auto flex items-center gap-2 lg:gap-2.5">
             <PrefsSwitch />
+            {/* one label at both widths: the visitor's way in reads «دخول» on the phone and on the desktop */}
             <Link to="/login" className="hidden h-9 items-center rounded-full border border-line px-4 text-meta font-semibold text-ink2 lg:flex">
-              {l.nav.signIn}
+              {l.nav.login}
             </Link>
             <Link to="/register" className="hidden h-9 items-center rounded-full bg-goldgrad px-4 text-meta font-bold text-goldInk shadow-goldBtn lg:flex">
               {l.nav.start}

@@ -7,7 +7,7 @@ import { KidsLock } from '../screens/KidsLock';
    that open without one are the sign-in, the sign-up, the confirmation step inside that sign-up, the two
    password-reset screens and the three legal pages the sign-up itself links to. Every other address needs a
    session; the address a visitor asked for is kept and returned to once they have signed in. */
-const OPEN_WITHOUT_SESSION = ['/landing', '/login', '/register', '/verify', '/reset', '/reset/new', '/terms', '/privacy', '/support', '/sitemap', '/pricing'];
+const OPEN_WITHOUT_SESSION = ['/landing', '/login', '/signin', '/register', '/signup', '/verify', '/reset', '/reset/new', '/terms', '/privacy', '/support', '/sitemap', '/pricing'];
 
 export function RequireAuth({ children }: { children: React.ReactNode }) {
   const { s } = useStore();
