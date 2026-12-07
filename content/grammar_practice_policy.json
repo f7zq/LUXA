@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "luxa-grammar-practice-v1",
+  "status": "draft-not-connected-not-published",
+  "source": "content/learn_content.json",
+  "source_filter": { "ctype": "grammar" },
+  "levels": ["A1", "A2", "B1", "B2"],
+  "foundation_policy": "Do not create a standalone grammar syllabus for Foundation. Teach essential patterns implicitly through guided phrases, examples, and use.",
+  "validation": {
+    "require_matching_item_and_payload_ids": true,
+    "require_matching_level": true,
+    "require_title_and_rule_content": true,
+    "require_at_least_one_objective_question": true,
+    "require_unique_nonempty_options": true,
+    "require_answer_to_match_exactly_one_option": true,
+    "exclude_invalid_lessons_without_guessing": true
+  },
+  "practice": {
+    "supported_source_task_type": "single-choice",
+    "future_task_types": ["fill-gap", "reorder", "transform", "correct-error", "guided-production"],
+    "objective_scoring_only": true,
+    "open_production_requires_human_review": true,
+    "unanswered_counts_as_incorrect": true,
+    "unknown_or_duplicate_task_ids_rejected": true,
+    "no_implicit_partial_credit": true
+  },
+  "answer_security": {
+    "preview_must_omit_answer_keys": true,
+    "preview_must_omit_question_explanations": true,
+    "reveal_feedback_only_after_submission": true
+  },
+  "progression": {
+    "foundation_standalone_grammar": false,
+    "mastery_authority": "mastery-evidence-engine",
+    "progression_authority": "learning-path-engine",
+    "engine_must_not_write_progress": true
+  },
+  "non_goals": [
+    "no learner persistence",
+    "no database or API integration",
+    "no mastery or CEFR certification claims",
+    "no automated scoring of free production",
+    "no content approval or publication"
+  ]
+}
