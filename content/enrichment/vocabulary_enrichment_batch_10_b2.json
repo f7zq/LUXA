@@ -778,6 +778,46 @@
       "review_status": "draft_editorial_review_required",
       "audio_status": "not_recorded",
       "image_status": "not_created"
+    },
+    {
+      "id": "enrich-b2-160",
+      "source_item_id": "deny",
+      "word": "deny",
+      "level": "B2",
+      "meaning_ar": "ينكر صحة أمر أو اتهام؛ يرفض السماح بشيء",
+      "definition_en": "To say that something is not true, or to refuse to allow someone to have something.",
+      "ipa": "/dɪˈnaɪ/",
+      "part_of_speech": "Verb",
+      "collocations": [
+        "deny an accusation",
+        "deny access",
+        "strongly deny",
+        "deny responsibility"
+      ],
+      "examples": [
+        {
+          "en": "The manager denied the accusation.",
+          "ar": "أنكر المدير الاتهام."
+        },
+        {
+          "en": "The policy does not deny anyone access to education.",
+          "ar": "لا تحرم السياسة أي شخص من الوصول إلى التعليم."
+        }
+      ],
+      "practice": {
+        "type": "multiple_choice",
+        "prompt": "He continues to ___ that he was involved.",
+        "options": [
+          "deny",
+          "declare",
+          "demand"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Deny means say something is not true or refuse to allow something."
+      },
+      "review_status": "draft_editorial_review_required",
+      "audio_status": "not_recorded",
+      "image_status": "not_created"
     }
   ]
 }
