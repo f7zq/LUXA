@@ -3256,7 +3256,11 @@ export const ko = {
     "open": "계좌 개설",
     "points": "전철기",
     "level": "수준",
-    "plan": "계획",
-    "noPlan": "계획 없음"
+    "followers": "추종자"
+  },
+  "failure": {
+    "saveRetry": "다시 시도해 보세요",
+    "copyText": "링크를 복사할 수 없습니다. 다시 시도해 보세요.",
+    "saveText": "변경사항이 이 기기에 저장되지 않았습니다."
   }
 };

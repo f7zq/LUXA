@@ -57,7 +57,8 @@ export function AccountMenu() {
   const short = s.profile.firstName || name;
   const handle = s.profile.username ? HANDLE_PREFIX + s.profile.username : '';
   const level = 1 + Math.floor(s.points / 100);
-  const plan = s.planTerm ?? '';
+  /* the followers figure is the same one the profile page shows, so the two never disagree */
+  const followers = t.profile.stats.find((st) => st.id === 'followers')?.value ?? '0';
 
   const face = (size: string) => (
     <span
@@ -109,7 +110,7 @@ export function AccountMenu() {
           </div>
 
           <dl className="m-0 mt-3 flex flex-col gap-1.5 border-t border-line pt-2.5">
-            <Row label={d.plan} value={plan || d.noPlan} />
+            <Row label={d.followers} value={followers} />
             <Row label={d.points} value={String(s.points)} />
             <Row label={d.level} value={String(level)} />
           </dl>

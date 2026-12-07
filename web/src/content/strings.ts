@@ -2966,8 +2966,15 @@ export const onboarding = {
 export const accountCard = {
   open: 'افتح الحساب',
   close: 'إغلاق',
-  plan: 'الباقة',
-  noPlan: 'لا توجد باقة',
+  followers: 'المتابعين',
   points: 'النقاط',
   level: 'المستوى',
+};
+
+/* The two failures that are real in a build with no server: a change the browser refused to keep, and a link it
+   refused to copy. Each one says what happened, and the save one offers the write again. */
+export const failure = {
+  saveText: 'التغيير مش محفوظ على جهازك.',
+  saveRetry: 'حاول تاني',
+  copyText: 'مقدرناش ننسخ الرابط. حاول تاني.',
 };

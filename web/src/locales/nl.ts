@@ -3253,10 +3253,14 @@ export const nl = {
   },
   "accountCard": {
     "level": "Niveau",
-    "noPlan": "Geen plan",
     "points": "Punten",
-    "plan": "Plan",
     "close": "Dichtbij",
-    "open": "Rekening openen"
+    "open": "Rekening openen",
+    "followers": "Volgers"
+  },
+  "failure": {
+    "saveRetry": "Probeer het opnieuw",
+    "saveText": "Uw wijziging is niet opgeslagen op dit apparaat.",
+    "copyText": "We konden de link niet kopiëren. Probeer het opnieuw."
   }
 };

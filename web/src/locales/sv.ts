@@ -3255,8 +3255,12 @@ export const sv = {
     "points": "Poäng",
     "level": "Nivå",
     "close": "Nära",
-    "plan": "Planera",
-    "noPlan": "Ingen plan",
-    "open": "Öppna konto"
+    "open": "Öppna konto",
+    "followers": "Följare"
+  },
+  "failure": {
+    "saveRetry": "Försök igen",
+    "saveText": "Din ändring sparades inte på den här enheten.",
+    "copyText": "Vi kunde inte kopiera länken. Försök igen."
   }
 };

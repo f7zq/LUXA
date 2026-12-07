@@ -3252,11 +3252,15 @@ export const tr = {
     "sub": "Üç hızlı seçenek; bunları istediğiniz zaman ayarlardan değiştirebilirsiniz."
   },
   "accountCard": {
-    "plan": "Planı",
     "points": "Puanlar",
     "open": "Hesap aç",
     "close": "Kapalı",
     "level": "Seviye",
-    "noPlan": "Plan yok"
+    "followers": "Takipçiler"
+  },
+  "failure": {
+    "saveText": "Değişikliğiniz bu cihaza kaydedilmedi.",
+    "saveRetry": "Tekrar deneyin",
+    "copyText": "Bağlantıyı kopyalayamadık. Tekrar deneyin."
   }
 };

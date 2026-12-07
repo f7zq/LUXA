@@ -96,11 +96,14 @@ export function Profile() {
      someone else's name are not the reader's own, so they stay off their profile. */
   const posts: Post[] = mine;
 
+  /* the toast reports the copy when the browser refused to open a share sheet, and says so when both fail */
   const share = (id: string) => {
     const url = window.location.origin + '/profile#' + id;
-    if (navigator.share) navigator.share({ url }).catch(() => undefined);
-    else if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => undefined);
-    say(p.menu.shared);
+    const copy = () =>
+      navigator.clipboard.writeText(url).then(() => say(p.menu.copied), () => say(t.failure.copyText));
+    if (navigator.share) navigator.share({ url }).then(() => say(p.menu.shared), () => copy());
+    else if (navigator.clipboard) copy();
+    else say(t.failure.copyText);
   };
 
   return (

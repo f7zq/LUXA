@@ -3254,9 +3254,13 @@ export const pt = {
   "accountCard": {
     "points": "Pontos",
     "close": "Fechar",
-    "plan": "Plano",
     "level": "Nível",
     "open": "Abrir conta",
-    "noPlan": "Sem plano"
+    "followers": "Seguidores"
+  },
+  "failure": {
+    "saveRetry": "Tente novamente",
+    "saveText": "Sua alteração não foi salva neste dispositivo.",
+    "copyText": "Não foi possível copiar o link. Tente novamente."
   }
 };

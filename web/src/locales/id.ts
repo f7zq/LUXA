@@ -3254,9 +3254,13 @@ export const id = {
   "accountCard": {
     "points": "Poin",
     "close": "Menutup",
-    "noPlan": "Tidak ada rencana",
     "open": "Buka akun",
     "level": "Tingkat",
-    "plan": "Rencana"
+    "followers": "Pengikut"
+  },
+  "failure": {
+    "copyText": "Kami tidak dapat menyalin tautannya. Coba lagi.",
+    "saveText": "Perubahan Anda tidak disimpan di perangkat ini.",
+    "saveRetry": "Coba lagi"
   }
 };

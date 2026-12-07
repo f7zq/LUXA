@@ -2893,11 +2893,15 @@ export const en: Dict = {
     start: "Let's start",
     skip: 'Skip',
   },
+  failure: {
+    saveText: 'Your change was not saved on this device.',
+    saveRetry: 'Try again',
+    copyText: "We couldn't copy the link. Try again.",
+  },
   accountCard: {
     open: 'Open account',
     close: 'Close',
-    plan: 'Plan',
-    noPlan: 'No plan',
+    followers: 'Followers',
     points: 'Points',
     level: 'Level',
   },

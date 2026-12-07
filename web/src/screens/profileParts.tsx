@@ -31,19 +31,25 @@ export function ProfileHeader({ say }: { say: (text: string) => void }) {
         : st,
   );
 
+  /* The toast only claims what actually happened: a refused copy says so instead of thanking the reader. */
   const copyLink = () => {
     const url = window.location.origin + '/profile';
-    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => undefined);
     setMenu(false);
-    say(p.menu.copied);
+    if (!navigator.clipboard) {
+      say(t.failure.copyText);
+      return;
+    }
+    navigator.clipboard.writeText(url).then(() => say(p.menu.copied), () => say(t.failure.copyText));
   };
 
   const share = () => {
     const url = window.location.origin + '/profile';
-    if (navigator.share) navigator.share({ url }).catch(() => undefined);
-    else if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => undefined);
     setMenu(false);
-    say(p.menu.shared);
+    const copy = () =>
+      navigator.clipboard.writeText(url).then(() => say(p.menu.copied), () => say(t.failure.copyText));
+    if (navigator.share) navigator.share({ url }).then(() => say(p.menu.shared), () => copy());
+    else if (navigator.clipboard) copy();
+    else say(t.failure.copyText);
   };
 
   return (

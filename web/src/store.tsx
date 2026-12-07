@@ -162,6 +162,10 @@ function uid(prefix: string): string {
 
 export type Store = {
   s: State;
+  /** true when the browser refused to keep the last change */
+  saveError: boolean;
+  /** offers the refused write again */
+  retrySave: () => void;
   /** Marks today as an active day: the streak grows once a day and starts again after a gap. */
   touch: () => void;
   addPoints: (n: number) => void;
@@ -214,13 +218,20 @@ const StoreContext = createContext<Store | null>(null);
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [s, setS] = useState<State>(read);
 
-  useEffect(() => {
+  /* A refused write is the one failure this build can really have: the session keeps working, but nothing new is
+     kept on the device. The flag puts that on screen, with the same write offered again. */
+  const [saveError, setSaveError] = useState(false);
+  const write = useCallback((next: State) => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(s));
+      localStorage.setItem(KEY, JSON.stringify(next));
+      setSaveError(false);
     } catch {
-      /* storage can be blocked; the session still works */
+      setSaveError(true);
     }
-  }, [s]);
+  }, []);
+  useEffect(() => {
+    write(s);
+  }, [s, write]);
 
   const patch = useCallback((fn: (prev: State) => State) => setS(fn), []);
 
@@ -237,7 +248,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* The actions never read the state they are handed a copy of, so they are built once and keep the same
      identity. That matters: a screen that calls one inside an effect would otherwise loop, because every state
      change would hand it a new function. */
-  const actions = useMemo<Omit<Store, 's' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification'>>(() => {
+  const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification'>>(() => {
     const addPoints = (n: number) => patch((p) => ({ ...p, points: Math.max(0, p.points + n) }));
 
     return {
@@ -405,7 +416,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [s.account, patch]);
   const signOut = useCallback(() => patch((p) => ({ ...p, signedIn: false })), [patch]);
   const requestVerification = useCallback(() => patch((p) => p.verification.status !== 'unverified' ? p : ({ ...p, verification: { status: 'pending', requestedAt: new Date().toISOString() } })), [patch]);
-  const value = useMemo<Store>(() => ({ s, ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification }), [s, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
+  const retrySave = useCallback(() => write(s), [write, s]);
+  const value = useMemo<Store>(() => ({ s, saveError, retrySave, ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification }), [s, saveError, retrySave, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

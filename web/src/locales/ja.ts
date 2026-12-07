@@ -3252,11 +3252,15 @@ export const ja = {
     "interestsTitle": "一番興味のあることは何ですか?"
   },
   "accountCard": {
-    "plan": "プラン",
     "open": "口座開設",
     "level": "レベル",
     "close": "近い",
     "points": "ポイント",
-    "noPlan": "計画なし"
+    "followers": "フォロワー"
+  },
+  "failure": {
+    "saveRetry": "もう一度やり直してください",
+    "saveText": "変更はこのデバイスに保存されませんでした。",
+    "copyText": "リンクをコピーできませんでした。もう一度やり直してください。"
   }
 };

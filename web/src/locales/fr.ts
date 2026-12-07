@@ -3255,8 +3255,12 @@ export const fr = {
     "open": "Ouvrir un compte",
     "points": "Points",
     "level": "Niveau",
-    "noPlan": "Aucun plan",
     "close": "Fermer",
-    "plan": "Plan"
+    "followers": "Abonnés"
+  },
+  "failure": {
+    "saveRetry": "Essayer à nouveau",
+    "saveText": "Votre modification n'a pas été enregistrée sur cet appareil.",
+    "copyText": "Nous n'avons pas pu copier le lien. Essayer à nouveau."
   }
 };

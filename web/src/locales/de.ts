@@ -3252,11 +3252,15 @@ export const de = {
     "sub": "Drei schnelle Auswahlmöglichkeiten, die Sie jederzeit in den Einstellungen ändern können."
   },
   "accountCard": {
-    "plan": "Planen",
     "close": "Schließen",
-    "noPlan": "Kein Plan",
     "points": "Punkte",
     "open": "Konto eröffnen",
-    "level": "Ebene"
+    "level": "Ebene",
+    "followers": "Anhänger"
+  },
+  "failure": {
+    "saveRetry": "Versuchen Sie es erneut",
+    "copyText": "Wir konnten den Link nicht kopieren. Versuchen Sie es erneut.",
+    "saveText": "Ihre Änderung wurde nicht auf diesem Gerät gespeichert."
   }
 };

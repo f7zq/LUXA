@@ -3254,9 +3254,13 @@ export const it = {
   "accountCard": {
     "level": "Livello",
     "open": "Apri conto",
-    "plan": "Piano",
     "close": "Vicino",
     "points": "Punti",
-    "noPlan": "Nessun piano"
+    "followers": "Seguaci"
+  },
+  "failure": {
+    "saveRetry": "Riprova",
+    "copyText": "Impossibile copiare il collegamento. Riprova.",
+    "saveText": "La tua modifica non è stata salvata su questo dispositivo."
   }
 };

@@ -3253,10 +3253,14 @@ export const zh = {
   },
   "accountCard": {
     "open": "开设账户",
-    "plan": "计划",
-    "noPlan": "没有计划",
     "close": "关闭",
     "level": "等级",
-    "points": "积分"
+    "points": "积分",
+    "followers": "追随者"
+  },
+  "failure": {
+    "saveText": "您的更改未保存在此设备上。",
+    "saveRetry": "再试一次",
+    "copyText": "我们无法复制链接。再试一次。"
   }
 };

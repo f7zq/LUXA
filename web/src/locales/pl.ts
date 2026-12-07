@@ -3255,8 +3255,12 @@ export const pl = {
     "level": "Poziom",
     "close": "Zamknąć",
     "points": "Zwrotnica",
-    "plan": "Plan",
     "open": "Otwórz konto",
-    "noPlan": "Bez planu"
+    "followers": "Świta"
+  },
+  "failure": {
+    "saveRetry": "Spróbuj ponownie",
+    "saveText": "Twoja zmiana nie została zapisana na tym urządzeniu.",
+    "copyText": "Nie mogliśmy skopiować linku. Spróbuj ponownie."
   }
 };

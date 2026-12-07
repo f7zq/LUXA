@@ -3253,10 +3253,14 @@ export const he = {
   },
   "accountCard": {
     "close": "לִסְגוֹר",
-    "plan": "לְתַכְנֵן",
     "level": "רָמָה",
     "open": "פתח חשבון",
     "points": "נקודות",
-    "noPlan": "אין תוכנית"
+    "followers": "עוקבים"
+  },
+  "failure": {
+    "saveRetry": "נסה שוב",
+    "copyText": "לא הצלחנו להעתיק את הקישור. נסה שוב.",
+    "saveText": "השינוי שלך לא נשמר במכשיר זה."
   }
 };

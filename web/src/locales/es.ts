@@ -3253,10 +3253,14 @@ export const es = {
   },
   "accountCard": {
     "close": "Cerca",
-    "noPlan": "Sin plan",
-    "plan": "Plan",
     "open": "abrir cuenta",
     "level": "Nivel",
-    "points": "Agujas"
+    "points": "Agujas",
+    "followers": "Seguidores"
+  },
+  "failure": {
+    "saveRetry": "Intentar otra vez",
+    "saveText": "Su cambio no se guardó en este dispositivo.",
+    "copyText": "No pudimos copiar el enlace. Intentar otra vez."
   }
 };
