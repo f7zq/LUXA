@@ -2620,8 +2620,9 @@ export const settingsIA = {
     trusted: 'الأجهزة الموثوقة',
     log: 'سجل الدخول',
     remove: 'حذف',
-    password: 'كلمة السر',
+    password: 'كلمة المرور',
     recovery: 'رموز الاستعادة',
+    sessions: 'الجلسات النشطة',
   },
 };
 

@@ -2665,6 +2665,7 @@ export const en: Dict = {
         remove: 'Remove',
         password: 'Password',
         recovery: 'Recovery codes',
+        sessions: 'Active sessions',
       },
     },
     yourData: {

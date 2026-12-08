@@ -197,7 +197,6 @@ export function SettingsAccess() {
   const a = t.settingsIA.access;
   const s = t.profile.settings;
   const sec = t.security;
-  const ses = t.sessions;
   const nav = useNavigate();
   const { s: store, setProfile } = useStore();
   const [toast, setToast] = useState('');
@@ -317,7 +316,7 @@ export function SettingsAccess() {
       <Section title={a.devices}>
         <LinkRow
           icon="device"
-          title={ses.title}
+          title={a.sessions}
           sub={a.devicesSub}
           onClick={() => nav('/settings/access/devices')}
         />
@@ -380,7 +379,7 @@ export function SettingsAccessDevices() {
 
   return (
     <SectionPage title={a.devices}>
-      <Section title={ses.title}>
+      <Section title={a.sessions}>
         {rows.map((s) => (
           <div key={s.id} className="flex items-center gap-2.5 px-3.5 py-3">
             <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
