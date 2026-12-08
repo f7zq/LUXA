@@ -396,6 +396,12 @@ export type Store = {
   /** Loads the heavy test dataset, or clears it and puts the sample content back. */
   setStress: (on: boolean) => void;
   resetAll: () => void;
+  /** Clears the learning record alone: words, lessons, mistakes, streak and reading positions. */
+  clearLearning: () => void;
+  /** Clears what the reader wrote in public: posts, comments, messages and the counts that go with them. */
+  clearSocial: () => void;
+  /** Clears the search history the reader built up on this device. */
+  clearSearches: () => void;
 };
 
 /* Every write the kids plan refuses, in one list. The screens hide these controls as well, but this list is the
@@ -782,6 +788,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       },
       /* Deleting the account's data has to take the keys that sit outside the store with it, or the reset is
          partial: the language, the theme and the notification switches all live under their own keys. */
+      clearLearning: () =>
+        patch((p) => ({ ...p, wordsLearned: [], wordsSkipped: [], wordsSaved: [], mistakes: [], lessonsDone: [], reading: {}, streak: 0 })),
+      clearSearches: () => patch((p) => ({ ...p, recentSearches: [] })),
+      clearSocial: () =>
+        patch((p) => ({ ...p, posts: [], commentLog: [], sent: [], convos: [], comments: {}, liked: {}, pinnedComment: {}, claps: {} })),
       resetAll: () => {
         for (const k of ['luxa-theme', 'luxa-notif-prefs', 'luxa-lang']) {
           try {

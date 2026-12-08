@@ -41,7 +41,7 @@ const HOME: Partial<Record<SectionKey, string>> = {
   appearance: '/settings/appearance',
   learning: '/settings/learning',
   billing: '/settings/billing',
-  data: '/your-data',
+  data: '/settings/data',
   danger: '/profile/settings',
 };
 
@@ -1793,6 +1793,141 @@ export function SettingsBilling() {
         </button>
       </div>
       <Toast text={toast} />
+    </Shell>
+  );
+}
+
+/* T9 · بياناتك — سبعة إعدادات على /settings/data.
+   نسخة كاملة تُنزّل من بيانات الجهاز، وحذف سجل التعلّم وحذف ما كُتب في المجتمع (فعلان حقيقيان في المتجر)،
+   ومسح سجل البحث، وسياسة الاحتفاظ، وسجل الطلبات. كل حذف يمرّ بنافذة تأكيد. */
+export function SettingsData() {
+  const { t } = useI18n();
+  const a = t.settingsIA.data2;
+  const nav = useNavigate();
+  const { s: store, clearLearning, clearSocial, clearSearches } = useStore();
+  const [toast, setToast] = useState('');
+  const [state, setState] = useState<'idle' | 'preparing' | 'ready' | 'failed'>('idle');
+  const [ask, setAsk] = useState<null | 'learn' | 'social' | 'search'>(null);
+  const trap = useFocusTrap(ask !== null, () => setAsk(null));
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const status = state === 'preparing' ? a.preparing : state === 'ready' ? a.ready : state === 'failed' ? a.failed : a.idle;
+  const download = () => {
+    setState('preparing');
+    window.setTimeout(() => {
+      try {
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), store }, null, 2)], { type: 'application/json' }),
+        );
+        const el = document.createElement('a');
+        el.href = url;
+        el.download = 'luxa-data.json';
+        el.click();
+        URL.revokeObjectURL(url);
+        setState('ready');
+      } catch {
+        setState('failed');
+      }
+    }, 400);
+  };
+  const runAsk = () => {
+    if (ask === 'learn') clearLearning();
+    if (ask === 'social') clearSocial();
+    if (ask === 'search') clearSearches();
+    setAsk(null);
+    say(t.profile.settings.saved);
+  };
+  const dangerRow = (key: 'learn' | 'social', title: string, sub: string) => (
+    <div className="flex items-center gap-3 px-3.5 py-3">
+      <span className="min-w-0 flex-1">
+        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
+        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+      </span>
+      <button
+        type="button"
+        onClick={() => setAsk(key)}
+        className="h-9 flex-none rounded-full border border-danger/45 bg-surface2 px-3.5 text-[11px] font-semibold text-danger"
+      >
+        {a.clear}
+      </button>
+    </div>
+  );
+
+  return (
+    <Shell
+      path="/settings/data"
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.data}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.download}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.download}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.downloadSub}</span>
+            </span>
+            <button
+              type="button"
+              onClick={download}
+              disabled={state === 'preparing'}
+              className="h-10 w-full rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:opacity-70"
+            >
+              {state === 'preparing' ? a.preparing : a.start}
+            </button>
+            <span className={'text-[10.5px] ' + (state === 'failed' ? 'text-danger' : 'text-ink3')}>{status}</span>
+          </div>
+          {dangerRow('learn', a.learn, a.learnSub)}
+          {dangerRow('social', a.social, a.socialSub)}
+        </Section>
+
+        <Section title={a.search}>
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{a.search}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{fill(a.searchSub, { n: store.recentSearches?.length ?? 0 })}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setAsk('search')}
+              disabled={!store.recentSearches?.length}
+              className="h-9 flex-none rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2 disabled:cursor-not-allowed disabled:text-ink3"
+            >
+              {a.searchClear}
+            </button>
+          </div>
+        </Section>
+
+        <Section title={a.keep}>
+          <LinkRow icon="eyeOff" title={a.keep} sub={a.keepSub} onClick={() => nav('/privacy')} />
+          <LinkRow icon="download" title={a.orders} sub={a.ordersSub} onClick={() => nav('/orders')} />
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
+      {ask ? (
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={a.confirmTitle}>
+          <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
+            <h2 className="m-0 text-base2 font-bold text-ink">{a.confirmTitle}</h2>
+            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{a.confirmBody}</p>
+            <div className="mt-3 flex gap-2">
+              <button type="button" onClick={runAsk} className="h-10 flex-1 rounded-[10px] border border-danger/45 bg-surface2 text-sm2 font-semibold text-danger">
+                {a.clear}
+              </button>
+              <button type="button" onClick={() => setAsk(null)} className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2">
+                {a.cancel}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </Shell>
   );
 }
