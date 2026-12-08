@@ -9,6 +9,7 @@ import { Toast } from '../ui/Toast';
 import { NextSteps } from '../ui/ScreenLinks';
 import { InviteDialog } from '../ui/InviteDialog';
 import { members } from '../content/members';
+import { GamePlay, type GameId } from '../ui/GamePlay';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
    المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
@@ -29,13 +30,12 @@ export function Games() {
   const { t } = useI18n();
   const g = t.games;
   const [toast, setToast] = useState('');
-  const { addPoints, touch } = useStore();
+  const { s, addPoints, touch } = useStore();
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2000);
   };
-  const [daily, setDaily] = useState(false);
-  const [card, setCard] = useState<string | null>(null);
+  const [play, setPlay] = useState<GameId | null>(null);
   const [inviteFor, setInviteFor] = useState<string | null>(null);
   const [duels, setDuels] = useState<Duel[]>(() => g.duels.map((d) => ({ id: d.id, name: d.name, score: d.score, state: d.state })));
   const [allDuels, setAllDuels] = useState(false);
@@ -58,6 +58,9 @@ export function Games() {
   const hrefFor = (name: string, id: string) =>
     id === 'b4' ? '/profile' : handleByName[name] ? '/u/' + handleByName[name] : '';
 
+  /* the level is the points the reader holds, and the bar is what is left of the current hundred */
+  const level = 1 + Math.floor(s.points / 100);
+  const inLevel = s.points % 100;
   const top3 = g.board.slice(0, 3);
 
   return (
@@ -70,15 +73,15 @@ export function Games() {
         <section className="card p-3.5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.level.title}</b>
-              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{g.level.sub}</span>
+              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.levelNow.replace('{n}', String(level))}</b>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{g.levelSubFmt.replace('{a}', String(inLevel)).replace('{b}', '100')}</span>
             </div>
             <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
-              {g.level.chip}
+              {g.streakChip.replace('{n}', String(s.streak))}
             </span>
           </div>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
-            <span className="block h-full rounded-full bg-goldgrad" style={{ width: '75%' }} />
+            <span className="block h-full rounded-full bg-goldgrad" style={{ width: Math.round((inLevel / 100) * 100) + '%' }} />
           </div>
         </section>
 
@@ -90,20 +93,13 @@ export function Games() {
             </div>
             <button
               type="button"
-              onClick={() => setDaily((v) => !v)}
+              onClick={() => setPlay('race')}
               className="h-9 flex-none rounded-[9px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
             >
-              {daily ? g.daily.close : g.daily.start}
+              {g.daily.start}
             </button>
           </div>
-          {daily ? (
-            <p className="m-0 mt-2.5 flex items-start gap-2 border-t border-line pt-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
-              <span className="flex-none rounded-full border border-dashed border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold">
-                {g.daily.start}
-              </span>
-              {g.daily.note}
-            </p>
-          ) : null}
+
         </section>
 
         <div className="flex items-baseline justify-between">
@@ -112,44 +108,37 @@ export function Games() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
-          {g.cards.map((c) => {
-            const open = card === c.id;
-            return (
-              <div key={c.id} className={'card flex flex-col gap-1 p-3 ' + (open ? 'border-gold/45' : '')}>
+          {g.cards.map((c) => (
+            <div key={c.id} className="card flex flex-col gap-1 p-3">
+              {/* the whole card is the way in: the game opens on this tap, and the score under it is the real one */}
+              <button
+                type="button"
+                onClick={() => setPlay(c.id as GameId)}
+                className="flex flex-col items-start gap-1 text-start"
+              >
+                <span className="flex w-full items-center justify-between">
+                  <span className="text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">{c.tag}</span>
+                  <Icon name={GAME_ICON[c.id] ?? 'star'} size={15} />
+                </span>
+                <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{c.title}</b>
+                <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{c.sub}</span>
+                <span className="mt-1 flex w-full items-baseline justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                  <span>{g.section.best}</span>
+                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{s.gameBest[c.id] ?? 0}</b>
+                </span>
+              </button>
+              <div className="mt-1 flex items-center justify-between gap-1.5 border-t border-line pt-1.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                <span>{s.gamePlays[c.id] ?? 0} {g.section.plays}</span>
                 <button
                   type="button"
-                  aria-expanded={open}
-                  onClick={() => setCard(open ? null : c.id)}
-                  className="flex flex-col items-start gap-1 text-start"
+                  onClick={() => setInviteFor(c.title)}
+                  className="rounded-full border border-gold/40 bg-gold/[0.08] px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                 >
-                  <span className="flex w-full items-center justify-between">
-                    <span className="text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">{c.tag}</span>
-                    <Icon name={GAME_ICON[c.id] ?? 'star'} size={15} />
-                  </span>
-                  <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{c.title}</b>
-                  <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{c.sub}</span>
-                  <span className="mt-1 flex w-full items-baseline justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                    <span>{g.section.best}</span>
-                    <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{c.best}</b>
-                  </span>
+                  {t.invite.title}
                 </button>
-                {open ? (
-                  <div className="mt-1 flex flex-col gap-1 border-t border-line pt-1.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                    <span>
-                      {c.plays} · {g.section.last}: {c.last}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setInviteFor(c.title)}
-                      className="mt-0.5 flex h-8 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
-                    >
-                      {t.invite.title}
-                    </button>
-                  </div>
-                ) : null}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
 
         <div className="flex items-baseline justify-between">
@@ -295,6 +284,7 @@ export function Games() {
           ))}
         </ul>
       </div>
+      {play ? <GamePlay game={play} onClose={() => setPlay(null)} /> : null}
       {inviteFor ? (
         <InviteDialog
           open

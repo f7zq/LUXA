@@ -72,6 +72,9 @@ export type State = {
   plan: Plan;
   /** Set when the reader asked for deletion: the account signs out and the store is emptied after 14 days. */
   deletedAt: string | null;
+  /** Best score and play count per game, written when a round finishes. */
+  gameBest: Record<string, number>;
+  gamePlays: Record<string, number>;
   planTerm: string | null;
   planSince: string | null;
   /* The code a parent sets to step out of the kids mode. Local to this browser, like the rest of the state. */
@@ -135,6 +138,8 @@ const EMPTY: State = {
   reminder: '20:00',
   plan: 'free',
   deletedAt: null,
+  gameBest: {},
+  gamePlays: {},
   planTerm: null,
   planSince: null,
   parentCode: null,
@@ -405,6 +410,8 @@ export type Store = {
   /** Loads the heavy test dataset, or clears it and puts the sample content back. */
   setStress: (on: boolean) => void;
   resetAll: () => void;
+  /** Records a finished round: the score is kept when it beats the last best. */
+  recordGame: (id: string, score: number) => void;
   /** Requests deletion: records the date and signs out, and the data stays for the 14-day restore window. */
   requestDelete: () => void;
   /** Takes the request back: the account is signed in again with everything it held. */
@@ -765,6 +772,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           }
           return { ...next, plan: 'plus' as Plan, planTerm: 'perMonth', planSince: new Date().toISOString() };
         }),
+      recordGame: (id, score) =>
+        patch((p) => ({
+          ...p,
+          gameBest: { ...p.gameBest, [id]: Math.max(p.gameBest[id] ?? 0, score) },
+          gamePlays: { ...p.gamePlays, [id]: (p.gamePlays[id] ?? 0) + 1 },
+        })),
       requestDelete: () =>
         patch((p) => ({ ...p, deletedAt: new Date().toISOString(), signedIn: false })),
       restoreAccount: () => patch((p) => ({ ...p, deletedAt: null, signedIn: true })),

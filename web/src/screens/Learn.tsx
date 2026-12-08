@@ -8,7 +8,7 @@ import { Toast } from '../ui/Toast';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
-import { DAY_STEPS, PLAN_DAYS, planDay, stepsToday } from '../lib/progress';
+import { DAY_STEPS, PLAN_DAYS, dueWords, planDay, stepsToday } from '../lib/progress';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
    كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
@@ -227,7 +227,16 @@ export function Learn() {
   const todayIdx = [5, 4, 3, 2, 1, 0, 6][new Date().getDay()];
   const day = planDay(s.account?.createdAt);
   const steps = stepsToday(s);
-  const stats = l.stats.map((x, k) => (k === 0 ? { ...x, value: new Intl.NumberFormat(lang).format(s.streak) } : x));
+  /* every figure on this row is the reader's own: the streak from the store, the review count from the same
+     source /practice reads. The daily goal is a plan setting, not a claim about progress. */
+  const due = dueWords(s);
+  const stats = l.stats.map((x) =>
+    x.id === 's1'
+      ? { ...x, value: new Intl.NumberFormat(lang).format(s.streak) }
+      : x.id === 's3'
+        ? { ...x, value: new Intl.NumberFormat(lang).format(due) }
+        : x,
+  );
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
