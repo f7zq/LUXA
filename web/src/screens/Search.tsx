@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { SEARCH_ROWS, KINDS, type Kind, type SearchRow } from '../lib/searchIndex';
 import { members } from '../content/members';
+import { nearest } from '../lib/spell';
 import { StressResults, StressStrip } from './stressParts';
 
 /* 26 · 89 — /search. بحث واحد على كل المحتوى: كلمات ودرس ومكتبة.
@@ -49,6 +50,17 @@ export function Search() {
   }, [q, d]);
 
   const shown = useMemo(() => (kind === 'all' ? matched : matched.filter((r) => r.kind === kind)), [matched, kind]);
+
+  /* a search that finds nothing offers the nearest word the index carries, in the language on screen */
+  const suggestion = useMemo(() => {
+    if (shown.length > 0 || q.trim().length < 2) return null;
+    const words = new Set<string>();
+    for (const r of RESULTS) {
+      words.add(lang === 'ar' ? r.term : r.en.term);
+      for (const k of r.kw.split(/\s+/)) if (k) words.add(k);
+    }
+    return nearest(q, [...words]);
+  }, [shown.length, q, lang]);
 
   /* suggestions while typing: the communities the hub already lists and the members the app already shows,
      so a suggestion never names a place or a person the reader cannot open */
@@ -146,7 +158,7 @@ export function Search() {
                       <Icon name="arrowUpRight" size={12} />
                     </span>
                     <span className="min-w-0 flex-1 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{t.members[m.key].name}</span>
-                    <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{m.handle}</bdi>
+                    <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{m.handle.replace(/^UR_/, '')}</bdi>
                   </Link>
                 ))}
               </div>
@@ -155,7 +167,26 @@ export function Search() {
         ) : null}
 
         <StressStrip />
-        {s.stress ? null : (
+        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress ? ' hidden' : '')}>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.filterLabel}</span>
+          {(['all', ...KINDS] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              data-kind={k}
+              onClick={() => setKind(k)}
+              className={
+                'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                (kind === k ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
+              }
+            >
+              {k === 'all' ? d.all : d[('kind_' + k) as K]}
+              <span className={'ms-1.5 ' + (kind === k ? 'text-goldBright/70' : 'text-ink3')}>{counts[k]}</span>
+            </button>
+          ))}
+        </div>
+
+        {s.stress || shown.length === 0 ? null : (
           <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">
             {fill(d[('results_' + new Intl.PluralRules(lang).select(shown.length)) as K], { n: shown.length })}
           </span>
@@ -191,29 +222,24 @@ export function Search() {
             })}
           </section>
         ) : (
-          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-            {d.empty}
-          </p>
+          <div className="flex flex-col items-center gap-2 rounded-[10px] border border-line bg-surface px-3.5 py-4">
+            <p className="m-0 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
+            {suggestion ? (
+              <button
+                type="button"
+                data-didyoumean={suggestion}
+                onClick={() => {
+                  setQ(suggestion);
+                  field.current?.focus();
+                }}
+                className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+              >
+                {d.didYouMean} <bdi>{suggestion}</bdi>
+                {d.didYouMeanTail}
+              </button>
+            ) : null}
+          </div>
         )}
-
-        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress ? ' hidden' : '')}>
-          <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.filterLabel}</span>
-          {(['all', ...KINDS] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              data-kind={k}
-              onClick={() => setKind(k)}
-              className={
-                'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
-                (kind === k ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
-              }
-            >
-              {k === 'all' ? d.all : d[('kind_' + k) as K]}
-              <span className={'ms-1.5 ' + (kind === k ? 'text-goldBright/70' : 'text-ink3')}>{counts[k]}</span>
-            </button>
-          ))}
-        </div>
 
         {s.recentSearches.length ? (
           <div className="flex flex-wrap items-center justify-end gap-1.5">

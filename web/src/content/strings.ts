@@ -3423,6 +3423,8 @@ export const searchPage = {
   r3: 'درس · ٤ · المستوى ١٢ · ٤٢ دقيقة',
   r4: 'مقال · ٦ دقائق قراءة',
   r5: 'درس · ٩ · المستوى ١٥ · ٨١ دقيقة',
+  didYouMean: 'هل تقصد:',
+  didYouMeanTail: '؟',
   sugCommunities: 'مجتمعات',
   sugMembers: 'أعضاء',
 };
