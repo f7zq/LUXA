@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
@@ -46,7 +46,11 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
 
   /* C12 صار حالة من C9 كما في 12-SITE-IA: الملف نفسه يعرض صاحب الحساب أو عضوًا يُطلب بـ?member=،
      فلم تعد هناك صفحة ثانية للملف العام. */
-  const memberParam = params.get('member') ?? '';
+  /* A member's page keeps its own address: /u/<handle> stays in the bar and survives a refresh, and the
+     ?member= form still works for the links inside the app. */
+  const path = useLocation().pathname;
+  const fromPath = path.startsWith('/u/') ? decodeURIComponent(path.slice(3)) : '';
+  const memberParam = params.get('member') ?? fromPath;
   const member = useMemo<MemberView | null | undefined>(() => {
     if (givenMember) return givenMember;
     if (!memberParam) return undefined;

@@ -1,6 +1,6 @@
 import { Suspense, lazy, type ComponentType } from 'react';
 import { useEffect } from 'react';
-import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MOCKUPS } from './mockups';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
@@ -305,10 +305,6 @@ function Loading() {
 }
 
 /* C12: عنوان العضو يفتح الملف نفسه بحالة عضو، فلا صفحة ثانية للملف العام. */
-function ToMemberProfile() {
-  const { handle = '' } = useParams();
-  return <Navigate to={'/profile?member=' + encodeURIComponent(handle)} replace />;
-}
 
 export function App() {
   /* حجم خط القراءة يُطبَّق عند الإقلاع وعند كل تغيير من قسم المظهر. */
@@ -340,7 +336,7 @@ export function App() {
           ))}
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/rooms/:id" element={kids ? <KidsSafe /> : <Room />} />
-          <Route path="/u/:handle" element={<ToMemberProfile />} />
+          <Route path="/u/:handle" element={<Profile />} />
           <Route path="/admin/users/:id" element={<AdminGate>{kids ? <KidsSafe /> : <AdminUser />}</AdminGate>} />
           {routes.map((r) => {
             const Screen = BUILT[r];
