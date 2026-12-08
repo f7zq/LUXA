@@ -2662,6 +2662,7 @@ export const settingsIA = {
     types: 'أنواع الإشعارات',
     typesSub: 'اختر ما يصلك من كل نوع.',
     rhythm: 'الإيقاع',
+    delivery: 'طريقة الوصول',
     instant: 'فوري',
     digest: 'ملخص',
     digestSub: 'يصلك ملخص واحد في اليوم بدل كل إشعار.',

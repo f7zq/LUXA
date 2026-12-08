@@ -1076,9 +1076,9 @@ export function SettingsNotifications() {
     { key: 'instant', label: a.instant },
     { key: 'digest', label: a.digest },
   ];
-  const timeInput = (key: string, label: string) => (
+  const timeInput = (key: string, label: string, showLabel = true) => (
     <label className="flex flex-1 items-center gap-2">
-      <span className="text-[10.5px] font-semibold text-ink2">{label}</span>
+      {showLabel ? <span className="text-[10.5px] font-semibold text-ink2">{label}</span> : null}
       <input
         type="time"
         value={String(v[key])}
@@ -1152,13 +1152,13 @@ export function SettingsNotifications() {
         </Section>
 
         <Section title={a.rhythm}>
-          <PillRow title={a.rhythm} sub={a.digestSub} value={String(v.rhythm)} options={rhythmOptions} onPick={(k) => set('rhythm', k)} />
+          <PillRow title={a.delivery} sub={a.digestSub} value={String(v.rhythm)} options={rhythmOptions} onPick={(k) => set('rhythm', k)} />
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
               <b className="block text-[12.5px] font-bold text-ink">{a.digestHour}</b>
               <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.digestHourSub}</span>
             </span>
-            <div className="flex gap-2">{timeInput('digestHour', a.digestHour)}</div>
+            <div className="flex gap-2">{timeInput('digestHour', a.digestHour, false)}</div>
           </div>
         </Section>
 

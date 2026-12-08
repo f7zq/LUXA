@@ -2705,6 +2705,7 @@ export const en: Dict = {
       types: 'Notification types',
       typesSub: 'Choose what reaches you from each type.',
       rhythm: 'Rhythm',
+      delivery: 'How it arrives',
       instant: 'Instant',
       digest: 'Digest',
       digestSub: 'One summary a day instead of every notification.',
