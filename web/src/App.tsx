@@ -4,7 +4,7 @@ import { MOCKUPS } from './mockups';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { PageSkeleton } from './ui/Skeleton';
-import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword, SettingsProfile, SettingsPrivacy, SettingsNotifications } from './screens/Settings';
+import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword, SettingsProfile, SettingsPrivacy, SettingsNotifications, SettingsLearning } from './screens/Settings';
 import { SaveErrorBar } from './ui/SaveErrorBar';
 import { Birthday } from './ui/Birthday';
 import { useI18n } from './i18n';
@@ -176,6 +176,7 @@ const BUILT: Record<string, ComponentType> = {
   '/settings/profile': SettingsProfile,
   '/settings/privacy': SettingsPrivacy,
   '/settings/notifications': SettingsNotifications,
+  '/settings/learning': SettingsLearning,
   /* the profile editor keeps its old screen until T2 is built on its own path */
   '/profile/settings': () => <ProfileSettings standalone />,
   '/notifications': Notifications,
