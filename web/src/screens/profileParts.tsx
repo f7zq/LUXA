@@ -150,7 +150,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
             type="button"
             onClick={() => nav('/settings')}
             aria-label={p.editHeader}
-            className="h-10 min-w-0 max-w-full shrink-0 whitespace-nowrap rounded-[10px] bg-goldgrad px-4 text-sm2 font-bold text-goldInk shadow-goldBtn"
+            className="h-10 min-w-0 flex-1 whitespace-nowrap rounded-[10px] bg-goldgrad px-4 text-center text-sm2 font-bold text-goldInk shadow-goldBtn"
           >
             {p.edit}
           </button>
