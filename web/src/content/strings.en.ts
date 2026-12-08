@@ -2137,6 +2137,10 @@ cards: [
         label: 'posts',
       },
     ],
+    statForms: {
+      followers: { zero: 'followers', one: 'follower', two: 'followers', few: 'followers', many: 'followers', other: 'followers' },
+      posts: { zero: 'posts', one: 'post', two: 'posts', few: 'posts', many: 'posts', other: 'posts' },
+    },
     tabs: {
       posts: 'Posts',
       achievements: 'Achievements',

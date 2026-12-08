@@ -43,13 +43,20 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
   /* Latin digits in this row: the Arabic-Indic zero and one are a dot and a hairline in this font, and the row
      read as bullets between empty cells. A count the reader can see beats a convention the font cannot draw. */
   const showStat = (v: string) => (v === '' || v == null || Number.isNaN(Number(v)) ? zero(lang).dash : String(Number(v)));
+  /* A count carries the word that fits it, so a zero reads «٠ منشور» and three read «٣ منشورات». */
+  const statWord = (n: number, forms: Record<string, string>) =>
+    forms[new Intl.PluralRules(lang === 'ar' ? 'ar-EG' : 'en').select(n)] ?? forms.other ?? '';
   const stats = p.stats.map((st) => {
-    if (member) return st.id === 'posts' ? { ...st, value: String(member.posts) } : st;
-    if (st.id === 'posts') return { ...st, value: String(s.posts.length) };
-    if (st.id === 'level') return { ...st, value: String(1 + Math.floor(s.points / 100)) };
-    if (st.id === 'followers') return { ...st, value: '0' };
-    if (st.id === 'following') return { ...st, value: String(follows.length) };
-    return st;
+    const base = member
+      ? (st.id === 'posts' ? { ...st, value: String(member.posts) } : st)
+      : st.id === 'posts' ? { ...st, value: String(s.posts.length) }
+      : st.id === 'level' ? { ...st, value: String(1 + Math.floor(s.points / 100)) }
+      : st.id === 'followers' ? { ...st, value: '0' }
+      : st.id === 'following' ? { ...st, value: String(follows.length) }
+      : st;
+    const forms = (p.statForms as Record<string, Record<string, string>>)[base.id];
+    const n = Number(base.value);
+    return forms && !Number.isNaN(n) ? { ...base, label: statWord(n, forms) } : base;
   });
 
   /* The toast only claims what actually happened: a refused copy says so instead of thanking the reader. */
@@ -197,7 +204,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         </div>
         )}
 
-        <div data-num="latin" className="mt-1 grid grid-cols-4 gap-1 rounded-[9px] border border-line bg-surface2 px-1.5 py-2.5">
+        <div className="mt-1 grid grid-cols-4 gap-1 rounded-[9px] border border-line bg-surface2 px-1.5 py-2.5">
           {stats.map((st) => (
             <div key={st.id} className="flex min-w-0 items-baseline justify-center gap-1 whitespace-nowrap">
               {st.id === 'level' ? (

@@ -2075,6 +2075,11 @@ export const profile = {
       label: 'منشورات',
     },
   ],
+  /* A count carries the word that fits it: «٠ منشور»، «١ منشور»، «٣ منشورات». «يتابع» فعل فلا يتغير. */
+  statForms: {
+    followers: { zero: 'متابعة', one: 'متابعة', two: 'متابعتان', few: 'متابعات', many: 'متابعة', other: 'متابعة' },
+    posts: { zero: 'منشور', one: 'منشور', two: 'منشوران', few: 'منشورات', many: 'منشورًا', other: 'منشور' },
+  },
   tabs: {
     posts: 'المنشورات',
     achievements: 'الإنجازات',
