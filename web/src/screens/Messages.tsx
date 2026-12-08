@@ -1040,7 +1040,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                           key={r.emoji}
                           type="button"
                           data-reaction-who={r.emoji}
-                          aria-label={th.whoReacted + ' ' + r.by.join('، ')}
+                          aria-label={th.whoReacted + ' ' + r.emoji + '، ' + r.by.join('، ')}
                           onClick={() => setWhoFor(whoFor && whoFor.i === i && whoFor.emoji === r.emoji ? null : { i, emoji: r.emoji })}
                           className="hit44 rounded-full border border-line bg-surface2 px-1.5 py-px"
                         >
@@ -1053,7 +1053,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                           type="button"
                           data-mine-reaction
                           data-reaction-who={e}
-                          aria-label={th.whoReacted + ' ' + th.you}
+                          aria-label={th.whoReacted + ' ' + e + '، ' + th.you}
                           onClick={() => setWhoFor(whoFor && whoFor.i === i && whoFor.emoji === e ? null : { i, emoji: e })}
                           className="hit44 rounded-full border border-gold/50 bg-gold/10 px-1.5 py-px"
                         >
