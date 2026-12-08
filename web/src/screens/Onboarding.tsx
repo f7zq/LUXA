@@ -12,7 +12,16 @@ export function Onboarding() {
   const { t, lang } = useI18n();
   const d = t.onboarding;
   const nav = useNavigate();
-  const [level, setLevel] = useState(0);
+  /* The start screen already asked for the level, so the questions screen opens on the same answer. */
+  const [level, setLevel] = useState(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const kept = raw ? JSON.parse(raw) : null;
+      return typeof kept?.level === 'number' ? kept.level : 0;
+    } catch {
+      return 0;
+    }
+  });
   const [picked, setPicked] = useState<number[]>([0, 2]);
 
   const toggle = (i: number) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));

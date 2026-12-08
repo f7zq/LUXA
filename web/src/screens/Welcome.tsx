@@ -10,11 +10,33 @@ import { ageYears } from '../birth';
 /* الخطوة الأخيرة: كل البيانات أُخذت عند إنشاء الحساب، وهنا يختار العضو فقط ظهوره في لوحة
    المتصدرين. القاصر — بعد إقرار ولي الأمر عند التسجيل — يرى تذكير وضع الأطفال. */
 export function Welcome() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const d = t.welcome;
+  const levels = t.onboarding.levels;
+  /* The level chosen here is the same choice the questions screen asks for, so it is kept where that screen reads it. */
+  const readLevel = () => {
+    try {
+      const raw = localStorage.getItem('luxa.onboarding.v1');
+      const kept = raw ? JSON.parse(raw) : null;
+      return typeof kept?.level === 'number' ? kept.level : 0;
+    } catch {
+      return 0;
+    }
+  };
   const go = useNavigate();
   const { s, finishProfile } = useStore();
   const [hide, setHide] = useState(false);
+  const [level, setLevel] = useState(readLevel);
+  const pickLevel = (i: number) => {
+    setLevel(i);
+    try {
+      const raw = localStorage.getItem('luxa.onboarding.v1');
+      const kept = raw ? JSON.parse(raw) : {};
+      localStorage.setItem('luxa.onboarding.v1', JSON.stringify({ ...kept, level: i, lang, at: Date.now() }));
+    } catch {
+      /* storage can be off; the choice then lasts for this screen only */
+    }
+  };
 
   if (!s.account?.contactConfirmed) return <Navigate to="/register" replace />;
   if (s.signedIn && s.account?.profileComplete) return <Navigate to="/" replace />;
@@ -37,6 +59,30 @@ export function Welcome() {
         <div className="rounded-[18px] border border-line bg-surface p-5 shadow-pop">
           <AccountSteps current={3} />
           <h1 className="m-0 mt-4 text-center text-title font-bold text-ink">{d.title}</h1>
+
+          <div className="mt-5 flex flex-col gap-2">
+            <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.pickTitle}</b>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{d.pickSub}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {levels.map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={level === i}
+                  onClick={() => pickLevel(i)}
+                  className={
+                    'min-h-[44px] rounded-full border px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
+                    (level === i ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
+                  }
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">
+              {d.pickNow.replace('{level}', levels[level])} {d.pickEffect}
+            </p>
+          </div>
 
           <button
             type="button"
