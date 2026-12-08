@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useStored } from '../lib/useStored';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
@@ -67,10 +68,11 @@ export function LessonWord() {
   const { t, lang } = useI18n();
   const l = t.lessonWord;
   const nav = useNavigate();
-  const [i, setI] = useState(0);
+  /* موضع الكلمة والخطوة محفوظان على الجهاز: إغلاق الصفحة مايرجّعش القارئ لأول خطوة. */
+  const [i, setI] = useStored('luxa-lw-i', 0);
   /* The six steps are real progress: the bar, the chips and the list all follow this number, and the last
      press is the one that records the lesson. */
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useStored('luxa-lw-step', 0);
   const [picked, setPicked] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -106,6 +108,8 @@ export function LessonWord() {
     completeLesson(LESSON_ID);
     touch();
     setFinished(true);
+    setI(0);
+    setStep(0);
   };
 
   const goPractice = () => nav(nextExercise('word'), { state: { word: w.word } });
