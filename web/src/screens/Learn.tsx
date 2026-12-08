@@ -8,6 +8,7 @@ import { Toast } from '../ui/Toast';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { DAY_STEPS, PLAN_DAYS, planDay, stepsToday } from '../lib/progress';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
    كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
@@ -224,6 +225,8 @@ export function Learn() {
   const streakText =
     cat === 'one' || cat === 'two' ? (units[cat] ?? units.other) : `${new Intl.NumberFormat(lang).format(s.streak)} ${units[cat] ?? units.other}`;
   const todayIdx = [5, 4, 3, 2, 1, 0, 6][new Date().getDay()];
+  const day = planDay(s.account?.createdAt);
+  const steps = stepsToday(s);
   const stats = l.stats.map((x, k) => (k === 0 ? { ...x, value: new Intl.NumberFormat(lang).format(s.streak) } : x));
   const [toast, setToast] = useState('');
   const say = (text: string) => {
@@ -275,16 +278,16 @@ export function Learn() {
 
         <section className="card border-gold/45 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <Eyebrow ar={l.lesson.dayAr} en={l.lesson.day} />
+            <Eyebrow ar={l.lesson.dayFmtAr.replace('{d}', String(day))} en={l.lesson.dayFmt.replace('{d}', String(day))} />
             <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink2">{l.lesson.meta}</span>
           </div>
           <b className="mt-1.5 block text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{l.lesson.title}</b>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
-            <span className="block h-full rounded-full bg-goldgrad" style={{ width: '36%' }} />
+            <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${Math.round((day / PLAN_DAYS) * 100)}%` }} />
           </div>
           <div className="mt-1.5 flex items-baseline justify-between text-[calc(10px*var(--ui-scale,1))] text-ink3">
             <span>{l.lesson.path}</span>
-            <span>{l.lesson.steps}</span>
+            <span>{l.lesson.stepsFmt.replace('{a}', String(steps)).replace('{b}', String(DAY_STEPS))}</span>
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <button

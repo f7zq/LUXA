@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { dueWords } from '../lib/progress';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Questions } from './Questions';
@@ -10,12 +11,6 @@ import { useState } from 'react';
 
 /* 62 · 63 — /practice. مركز التدريب: تبويبات المسارات، اقتراح اليوم، الكلمات المحتاجة مراجعة،
    المهارة الناقصة، وتحديات إضافية على الشاشة الكبيرة. الكلمات والنِسب بيانات في الملف، مش في القاموس. */
-
-const WORDS = [
-  { id: 'w1', word: 'seldom', pct: '62%' },
-  { id: 'w2', word: 'achieve', pct: '71%' },
-  { id: 'w3', word: 'gather', pct: '74%' },
-];
 
 export function Practice() {
   const { t } = useI18n();
@@ -28,10 +23,9 @@ export function Practice() {
   /* L9 صار وضعًا داخل L8 كما في 12-SITE-IA: نفس السطح، تبديل بين مركز التدريب والأسئلة. */
   const [mode, setMode] = useState<'hub' | 'questions'>(loc.search.includes('mode=questions') ? 'questions' : 'hub');
   const mine = [...s.wordsLearned, ...s.wordsSkipped].filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
-  const rows = [
-    ...mine.map((w) => ({ id: 'mine-' + w.word, word: w.word, pct: '' })),
-    ...WORDS.filter((w) => !mine.some((m) => m.word === w.word)),
-  ];
+  /* the list is the reader's own words; this build tracks no mastery figure, so none is shown */
+  const rows = mine.map((w) => ({ id: 'mine-' + w.word, word: w.word }));
+  const due = dueWords(s);
 
   return (
     <Shell
@@ -80,7 +74,7 @@ export function Practice() {
           <section className="order-1 rounded-[12px] border border-line bg-surface p-3.5">
             <div className="flex items-start justify-between gap-2">
               <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-gold/15 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright">
-                18
+                {due}
               </span>
               <span className="flex flex-col gap-0.5">
                 <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.suggest.title}</b>
@@ -119,6 +113,9 @@ export function Practice() {
           <section className="order-2 rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:order-3">
             <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{p.words.title}</h2>
             <ul className="m-0 mt-1 flex list-none flex-col p-0">
+              {rows.length === 0 ? (
+                <li className="py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{p.words.empty}</li>
+              ) : null}
               {rows.map((w) => (
                 <li
                   key={w.id}
@@ -130,9 +127,6 @@ export function Practice() {
                   <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                     {w.word}
                   </b>
-                  <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3" dir="ltr">
-                    {w.pct}
-                  </span>
                 </li>
               ))}
             </ul>

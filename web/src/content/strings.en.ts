@@ -1797,6 +1797,9 @@ export const en: Dict = {
       },
     ],
     lesson: {
+    dayFmtAr: 'Day {d} of 90',
+    dayFmt: 'Day {d} of 90',
+    stepsFmt: '{a} of {b} steps',
       day: 'DAY 12 / 90',
       dayAr: '',
       title: 'Today: shopping and buying',
@@ -2377,7 +2380,7 @@ export const en: Dict = {
         { id: 'progress', label: 'Progress and mistakes', to: '/mistakes' },
       ],
       suggest: { title: 'Today\u2019s suggestion', note: '18 words are due for review', cta: 'Start the review' },
-      words: { title: 'Words that need review', cta: 'Practise them' },
+      words: { title: 'Words that need review', cta: 'Practise them', empty: 'No words are due for review. Words you learn or skip show up here.' },
       skill: { title: 'A skill to build', chip: 'Listening', note: 'Practice is open on the next lesson.', cta: 'Listening drills' },
       extra: {
         title: 'More challenges',
