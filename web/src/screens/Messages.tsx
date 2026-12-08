@@ -607,7 +607,19 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
     readConv(convId);
   }, [convId, readConv]);
 
-  const [draft, setDraft] = useState('');
+  /* A draft belongs to the conversation it was typed in: leaving the thread keeps it, coming back resumes it,
+     and another conversation never inherits it. Keyed by the conversation so two open threads keep two drafts. */
+  const [drafts, setDrafts] = useStored<Record<string, string>>('luxa-msg-draft', {});
+  const draft = drafts[convId] ?? '';
+  const setDraft = (next: string | ((d: string) => string)) => {
+    const value = typeof next === 'function' ? next(draft) : next;
+    setDrafts((all) => {
+      const rest = { ...all };
+      if (value) rest[convId] = value;
+      else delete rest[convId];
+      return rest;
+    });
+  };
   const [find, setFind] = useState('');
   const [lastFind, setLastFind] = useStored<Record<string, string>>('luxa-msg-find', {});
   const [findOpen, setFindOpen] = useState(false);
@@ -758,6 +770,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
       label: th.menuDelete,
       icon: 'close' as const,
       run: () => {
+        setDraft('');
         deleteConvo(convId);
         threadState.toast = th.menuDeleted;
         nav('/messages');
