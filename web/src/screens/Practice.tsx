@@ -75,9 +75,11 @@ export function Practice() {
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">
           <section className="order-1 rounded-[12px] border border-line bg-surface p-3.5">
             <div className="flex items-start justify-between gap-2">
-              <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-gold/15 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright">
-                {due}
-              </span>
+              {due > 0 ? (
+                <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-gold/15 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldBright">
+                  {num(due, lang)}
+                </span>
+              ) : null}
               <span className="flex flex-col gap-0.5">
                 <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.suggest.title}</b>
                 <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3"><SuggestNote /></span>
@@ -86,7 +88,8 @@ export function Practice() {
             <button
               type="button"
               onClick={() => nav('/review')}
-              className="mt-2.5 h-10 w-full rounded-[10px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
+              disabled={due === 0}
+              className="mt-2.5 h-10 w-full rounded-[10px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk disabled:opacity-45"
             >
               {p.suggest.cta}
             </button>
@@ -139,7 +142,8 @@ export function Practice() {
             <button
               type="button"
               onClick={() => nav('/flashcards')}
-              className="mt-1 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
+              disabled={rows.length === 0}
+              className="mt-1 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2 disabled:opacity-45"
             >
               {p.words.cta}
             </button>
