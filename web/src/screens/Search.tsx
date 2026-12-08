@@ -144,6 +144,28 @@ export function Search() {
           </div>
         </div>
 
+        {s.stress || emptyQ ? null : (
+          <div className="flex items-center gap-1.5" data-search-tabs="1">
+            {(['content', 'members'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                data-tab={v}
+                onClick={() => setView(v)}
+                className={
+                  'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                  (view === v ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
+                }
+              >
+                {v === 'content' ? d.tabContent : d.tabMembers}
+                <span className={'ms-1.5 ' + (view === v ? 'text-goldBright/70' : 'text-ink3')}>
+                  {v === 'content' ? shown.length : memberMatches.length}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
         {!s.stress && view === 'content' && (sugCommunities.length > 0 || sugMembers.length > 0) ? (
           <section className="card flex flex-col p-0" data-suggest="1">
             {sugCommunities.length ? (
@@ -192,29 +214,7 @@ export function Search() {
         ) : null}
 
         <StressStrip />
-        {s.stress || emptyQ ? null : (
-          <div className="flex items-center gap-1.5" data-search-tabs="1">
-            {(['content', 'members'] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                data-tab={v}
-                onClick={() => setView(v)}
-                className={
-                  'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
-                  (view === v ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
-                }
-              >
-                {v === 'content' ? d.tabContent : d.tabMembers}
-                <span className={'ms-1.5 ' + (view === v ? 'text-goldBright/70' : 'text-ink3')}>
-                  {v === 'content' ? shown.length : memberMatches.length}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress || emptyQ || view === 'members' ? ' hidden' : '')}>
+        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress || emptyQ || view === 'members' || shown.length === 0 ? ' hidden' : '')}>
           <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.filterLabel}</span>
           {(['all', ...KINDS] as const).map((k) => (
             <button
