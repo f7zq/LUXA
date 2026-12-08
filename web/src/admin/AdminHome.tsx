@@ -8,7 +8,7 @@ import { adminApi, adminData, type Stats } from './api';
 import { AdminStress } from './AdminStress';
 import { useAdminNotes, useAdminTickets } from './local';
 
-/* الشاشة 1 — الرئيسية. أربع بطاقات، رسم واحد للفترة المختارة، ما يحتاج إجراءً، آخر النشاط، واختصارات.
+/* الشاشة 1 — الرئيسية. أربع بطاقات، رسم واحد للفترة المختارة، ما يحتاج إجراءً، آخر نشاط، واختصارات.
    كل رقم يصل من طبقة الخدمات، والشاشة تقول ذلك في سطر واحد أسفل الرسم. */
 
 type Range = 7 | 30 | 90;

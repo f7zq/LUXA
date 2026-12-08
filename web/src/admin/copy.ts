@@ -48,7 +48,7 @@ const ar = {
     chartHint: 'التسجيلات بالخط، والإيراد بالأعمدة، خلال الفترة المختارة.',
     needs: 'يحتاج إجراءً',
     needsRows: { reports: 'بلاغات تنتظر المراجعة', tickets: 'تذاكر جديدة', payments: 'مدفوعات فاشلة' },
-    activity: 'آخر النشاط',
+    activity: 'آخر نشاط',
     activityRows: { signup: 'تسجيل جديد', subscription: 'اشتراك جديد', post: 'منشور جديد', ticket: 'تذكرة دعم' },
     shortcuts: 'اختصارات',
     shortcutRows: { lesson: 'درس جديد', announce: 'إعلان جديد', user: 'مستخدمون جدد' },
