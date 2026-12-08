@@ -66,7 +66,7 @@ export function MediaCard({
           {word}
         </b>
         <span
-          className="text-[calc(11px*var(--ui-scale,1))] text-white/80"
+          className="font-en text-[calc(11px*var(--ui-scale,1))] text-white/80"
           dir="ltr"
           style={{ unicodeBidi: 'isolate-override', direction: 'ltr' }}
         >
