@@ -12,7 +12,7 @@ const LATIN = new RegExp(`(${WORD}(?:(?:[ \\t]*[,;:\\u060C][ \\t]*|[ \\t]+)${TOK
 
 export function Latin({ children }: { children: React.ReactNode }) {
   return (
-    <bdi dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+    <bdi dir="ltr" className="font-en" style={{ unicodeBidi: 'isolate' }}>
       {children}
     </bdi>
   );

@@ -121,16 +121,24 @@ export function Mistakes() {
               <button
                 type="button"
                 data-export
+                disabled={need === 0}
                 onClick={exportCsv}
-                className="h-8 rounded-[9px] border border-line px-3 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                className={
+                  'h-8 rounded-[9px] border border-line px-3 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
+                  (need === 0 ? 'cursor-default text-ink3/60' : 'text-ink2')
+                }
               >
                 {m.exportCsv}
               </button>
             </span>
             <button
               type="button"
+              disabled={need === 0}
               onClick={() => nav('/review')}
-              className="order-last h-10 w-full rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk lg:order-none lg:w-auto lg:px-4"
+              className={
+                'order-last h-10 w-full rounded-[10px] text-[calc(11.5px*var(--ui-scale,1))] font-bold lg:order-none lg:w-auto lg:px-4 ' +
+                (need === 0 ? 'cursor-default border border-line text-ink3' : 'bg-goldgrad text-goldInk')
+              }
             >
               {m.start}
             </button>
