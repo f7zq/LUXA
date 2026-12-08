@@ -1779,7 +1779,7 @@ export const learn = {
   eyebrowAr: 'مسارك في ٩٠ يوم',
   streak: {
     label: '5 أيام متتالية',
-    week: 'الأسبوع الحالي',
+    week: 'آخر ٧ أيام',
     rule: 'السلسلة تزيد يومًا واحدًا في كل يوم تتعلم فيه، ولو فاتك يوم تبدأ من جديد.',
     ruleLink: 'كيف تُحسب؟',
     units: {
@@ -2402,6 +2402,7 @@ export const flashcards = {
   knowToast: 'سُجّلت في المحفوظات',
   playExample: 'اسمع المثال',
   cardWord: 'بطاقة',
+  cardForms: { zero: 'بطاقة', one: 'بطاقة', two: 'بطاقتان', few: 'بطاقات', many: 'بطاقة', other: 'بطاقة' },
   rowsLeft: 'متبقٍّ في الجولة',
   rowsKnown: 'أعرفها',
   rowsUnsure: 'غير متأكد',

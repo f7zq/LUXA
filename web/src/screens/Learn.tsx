@@ -215,6 +215,9 @@ export function Learn() {
     cat === 'one' || cat === 'two' ? (units[cat] ?? units.other) : `${new Intl.NumberFormat(lang).format(s.streak)} ${units[cat] ?? units.other}`;
   /* الأسبوع يبدأ السبت: العمود الأول هو السبت، ثم يمشي في اتجاه القراءة. getDay() يعطي الأحد صفرًا. */
   const todayIdx = [1, 2, 3, 4, 5, 6, 0][new Date().getDay()];
+  /* آخر سبعة أيام تنتهي بالنهارده، مش أسبوع تقويمي: السلسلة الطويلة كانت بتتقسم على حدّ الأسبوع فتظهر فجوة. */
+  const weekDays = Array.from({ length: 7 }, (_, k) => l.streak.days[(todayIdx - 6 + k + 14) % 7]);
+  const litFrom = 7 - Math.min(s.streak, 7);
   const day = planDay(s.account?.createdAt);
   const steps = stepsToday(s);
   /* every figure on this row is the reader's own: the streak from the store, the review count from the same
@@ -248,14 +251,13 @@ export function Learn() {
             <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{l.streak.week}</span>
           </div>
           <div className="mt-2.5 flex items-center justify-between gap-1">
-            {l.streak.days.map((d, i) => (
-              /* A day lights only when the streak actually covers it, so a zero streak never shows a lit day
-                 under a "0 days" line. */
+            {weekDays.map((d, i) => (
+              /* الشريط سبعة أيام تنتهي بالنهارده: الأيام المضيئة متصلة ببعضها دائمًا، وعددها هو الرقم المكتوب فوق. */
               <span
-                key={d}
+                key={i}
                 className={
                   'grid h-9 flex-1 place-items-center rounded-[9px] border text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
-                  ((todayIdx - i + 7) % 7 < s.streak
+                  (i >= litFrom
                     ? 'border-transparent bg-goldgrad text-goldInk'
                     : 'border-line bg-surface2 text-ink3')
                 }

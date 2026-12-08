@@ -9,7 +9,7 @@ import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
 import { NextSteps } from '../ui/ScreenLinks';
 import { speak } from '../lib/speech';
-import { num } from '../lib/numbers';
+import { num, count } from '../lib/numbers';
 
 /* 58 · 59 — /flashcards. البطاقة والكلمة، المعنى والمثال، وحالة المجموعة، وزرارين.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -276,11 +276,11 @@ export function Flashcards() {
 
             <RowsCard
               title={f.collection}
-              kicker={`${num(deck.length, lang)} ${f.cardWord}`}
+              kicker={count(deck.length, lang, f.cardForms)}
               rows={[
-                { id: 'left', label: f.rowsLeft, value: `${num(deck.length - i, lang)} ${f.cardWord}` },
-                { id: 'known', label: f.rowsKnown, value: `${num(known, lang)} ${f.cardWord}` },
-                { id: 'unsure', label: f.rowsUnsure, value: `${num(unsure, lang)} ${f.cardWord}` },
+                { id: 'left', label: f.rowsLeft, value: count(deck.length - i, lang, f.cardForms) },
+                { id: 'known', label: f.rowsKnown, value: count(known, lang, f.cardForms) },
+                { id: 'unsure', label: f.rowsUnsure, value: count(unsure, lang, f.cardForms) },
               ]}
             />
 

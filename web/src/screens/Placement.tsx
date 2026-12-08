@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
-import { num } from '../lib/numbers';
+import { num, ofCount } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { LevelTest } from './LevelTest';
@@ -11,8 +11,6 @@ import { useLocation } from 'react-router-dom';
 /* 68 · 69 — /placement. اختبار تحديد المستوى: سؤال اختيار من متعدد بعدّاد جولة وشريط تقدم،
    وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
 
-const fill = (s: string, v: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 
 const ITEMS = [
   { id: 'p1', sentence: 'She ____ to the market every morning.', options: ['go', 'goes', 'going', 'gone'], right: 1 },
@@ -86,7 +84,7 @@ export function Placement() {
 
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-              {fill(p.progress, { n: step })}
+              {ofCount(step, TOTAL, lang)}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{p.roundChip}</span>
           </div>
@@ -151,7 +149,7 @@ export function Placement() {
             <li className="flex items-center justify-between gap-3 py-2">
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{p.about.left}</span>
               <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
-                {TOTAL - step}
+                {num(TOTAL - step, lang)}
               </b>
             </li>
             <li className="flex items-center justify-between gap-3 py-2">

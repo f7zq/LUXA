@@ -10,7 +10,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { InviteDialog } from '../ui/InviteDialog';
 import { members } from '../content/members';
 import { GamePlay, type GameId } from '../ui/GamePlay';
-import { num } from '../lib/numbers';
+import { num, count } from '../lib/numbers';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
    المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
@@ -33,7 +33,7 @@ function playsLabel(n: number, lang: string) {
   if (lang !== 'ar') return n === 1 ? '1 play' : `${n} plays`;
   if (n === 1) return 'مرة واحدة';
   if (n === 2) return 'مرتين';
-  return n >= 3 && n <= 10 ? `${num(n, lang)} مرات` : `${num(n, lang)} مرة`;
+  return count(n, lang, { zero: 'مرة', one: 'مرة', two: 'مرتين', few: 'مرات', many: 'مرة', other: 'مرة' });
 }
 
 export function Games() {

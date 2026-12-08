@@ -1849,7 +1849,7 @@ cards: [
     eyebrowAr: '',
     streak: {
       label: '5 days in a row',
-      week: 'This week',
+      week: 'Last 7 days',
       rule: 'The streak grows by one day for every day you learn, and starts again after a day off.',
       ruleLink: 'How is it counted?',
       units: {
@@ -2458,6 +2458,7 @@ cards: [
       knowToast: 'Added to your saved words',
       playExample: 'Play the example',
       cardWord: 'cards',
+      cardForms: { zero: 'cards', one: 'card', two: 'cards', few: 'cards', many: 'cards', other: 'cards' },
       rowsLeft: 'Left in the round',
       rowsKnown: 'Known',
       rowsUnsure: 'Not sure',

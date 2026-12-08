@@ -13,6 +13,13 @@ export function ofCount(a: number | string, b: number | string, lang: string): s
   return lang === 'ar' ? `${num(a, lang)} من ${num(b, lang)}` : `${num(a, lang)} / ${num(b, lang)}`;
 }
 
+/** رقم ومعدوده في صيغة واحدة: «٤ بطاقات»، «بطاقتان»، «١١ بطاقة»، «2 cards». الجمع يتبع الرقم لا يخالفه. */
+export function count(n: number, lang: string, forms: Record<string, string>): string {
+  const cat = new Intl.PluralRules(lang === 'ar' ? 'ar-EG' : 'en').select(n);
+  const word = forms[cat] ?? forms.other ?? '';
+  return `${num(n, lang)} ${word}`.trim();
+}
+
 /** نسبة مئوية: «٨٠٪» في العربي و«80%» في الإنجليزي، فالعلامة تتبع الرقم في لغته. */
 export function pct(value: number | string, lang: string): string {
   return num(value, lang) + (lang === 'ar' ? '٪' : '%');
