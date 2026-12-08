@@ -101,7 +101,7 @@ export function Placement() {
   };
 
   return (
-    <Shell path="/placement" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{p.title}</h1>}>
+    <Shell path="/placement" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{mode === 'level' ? t.levelTest.title : p.title}</h1>}>
       <ul className="m-0 mb-3 grid list-none grid-cols-2 gap-2 p-0">
         {[
           { key: 'hub' as const, label: p.title },

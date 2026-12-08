@@ -6,6 +6,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { ofCount, pct, num } from '../lib/numbers';
 import { Link } from 'react-router-dom';
+import { LatinText } from '../ui/Latin';
 
 /* 70 · 71 — /level-test. قائمة وحدات المستوى الحالي بحالة كل وحدة، وكارت يفتح اختبار المستوى،
    وتفاصيل الاختبار على الديسكتوب. أسماء الوحدات والمستويات بيانات في الملف، مش في القاموس. */
@@ -112,7 +113,15 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
 
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3.5">
             <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.ctaTitle}</h2>
-            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{fill(l.ctaBody, { to: NEXT })}</p>
+            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">
+              <LatinText
+                text={
+                  DONE >= UNITS.length
+                    ? fill(l.ctaBody, { to: NEXT })
+                    : fill(l.ctaBodyPending, { left: num(UNITS.length - DONE, lang), to: NEXT })
+                }
+              />
+            </p>
             <button
               type="button"
               onClick={() => say(l.startToast)}

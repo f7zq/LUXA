@@ -8,7 +8,6 @@ import { useStore } from '../store';
 import { ofCount, pct, num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
-import { imgFailed } from '../ui/img';
 
 /* 72 · 73 — /daily-assessment. سؤال اليوم: صورة ومشغل، جملة ناقصة وأربع اختيارات،
    والاختيار بيسجل والزر بينقل للسؤال اللي بعده، والنقاط تحت بتتحرك مع التقدم.
@@ -102,16 +101,16 @@ export function DailyAssessment() {
           </div>
 
           <section className="overflow-hidden rounded-[12px] border border-line bg-surface">
-            <div className="relative h-[152px] w-full lg:h-[190px]">
-              <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
+            <div className="flex items-center justify-between gap-2 px-3.5 pt-3">
               <button
                 type="button"
                 onClick={speak}
-                aria-label={d.listen}
-                className="absolute top-3 start-3 grid h-9 w-9 place-items-center rounded-full border border-gold/60 bg-bg/70 text-goldBright"
+                className="flex h-9 items-center gap-2 rounded-full border border-gold/60 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
               >
-                <Icon name="play" size={14} />
+                <Icon name="play" size={12} />
+                {d.listen}
               </button>
+              <span className="text-[calc(9px*var(--ui-scale,1))] text-ink3">{d.audioNote}</span>
             </div>
             <div className="px-3.5 py-3">
               <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.prompt}</span>
@@ -119,15 +118,6 @@ export function DailyAssessment() {
                 {item.sentence}
               </p>
             </div>
-          </section>
-
-          <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
-            <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.yesterdayTitle}</b>
-            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
-              {yesterday
-                ? fill(d.yesterdayDone, { n: num(yesterday.answered, lang), total: num(TOTAL, lang) })
-                : d.yesterdayNone}
-            </p>
           </section>
 
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -165,6 +155,15 @@ export function DailyAssessment() {
           >
             {d.next}
           </button>
+
+          <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+            <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.yesterdayTitle}</b>
+            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
+              {yesterday
+                ? fill(d.yesterdayDone, { n: num(yesterday.answered, lang), total: num(TOTAL, lang) })
+                : d.yesterdayNone}
+            </p>
+          </section>
 
           <div className="flex items-center justify-center gap-1.5 pb-1">
             {ITEMS.map((it, i) => (
