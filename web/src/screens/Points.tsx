@@ -65,6 +65,8 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
               </li>
             ))}
           </ul>
+          <p className="m-0 mt-2 border-t border-line pt-2 text-meta leading-[1.9] text-ink3">{d.keep}</p>
+          <p className="m-0 text-meta leading-[1.9] text-ink3">{d.cap}</p>
         </section>
 
         <section className="card p-4">

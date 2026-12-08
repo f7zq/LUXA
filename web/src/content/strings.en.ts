@@ -3878,6 +3878,8 @@ cards: [
     "next": "{n} points to the next level",
     "how": "How points are earned",
     "history": "Recent activity",
+    "keep": "Points are never taken away once earned, and no action lowers your balance.",
+    "cap": "Practice has a daily limit set by your plan, shown before you start.",
     "empty": "Nothing yet. Start a lesson or a game and it shows here.",
     "earned": { "word": "New word", "practice": "Practice", "game": "Game", "lesson": "Lesson", "assessment": "Assessment" },
     "local": "Points are counted and kept in this browser only.",
