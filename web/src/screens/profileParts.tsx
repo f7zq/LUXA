@@ -4,6 +4,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { isBirthdayToday } from '../lib/birthday';
 import { useStore } from '../store';
+import { initialsOf } from '../lib/initials';
 import { useStored } from '../lib/useStored';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { HANDLE_PREFIX } from '../accountCrypto';
@@ -34,7 +35,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
   const name = member ? member.name : s.profile.name || p.name;
   /* a new account has no bio, and the screen says nothing instead of borrowing the sample one */
   const bio = member ? member.bio : s.profile.bio;
-  const initial = member ? member.initials : name.slice(0, 1);
+  const initial = member ? member.initials : initialsOf(name);
   const handle = member ? member.handle : s.profile.username ? HANDLE_PREFIX + s.profile.username : '';
   /* the reader's own numbers are counted from what this device holds: posts written, points earned, and a
      follower graph this build does not have, so those two read zero rather than a sample figure */

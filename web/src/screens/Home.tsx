@@ -15,6 +15,7 @@ import { UserAvatar } from '../ui/UserAvatar';
 import { EmojiPanel, emojiLabelsOf } from '../ui/EmojiPanel';
 import { handleOf as accountHandle } from '../accountCrypto';
 import { useStore, type OwnPost } from '../store';
+import { initialsOf } from '../lib/initials';
 import { storyRings } from '../content/storyData';
 import { CAPS, nearCap } from '../lib/caps';
 import { kidsMode } from '../lib/kidsPlan';
@@ -337,7 +338,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
             className="absolute inset-x-0 top-0 z-20 flex items-center gap-2.5 p-3"
           >
             <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/60 bg-black/45 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright backdrop-blur-sm">
-              {name.slice(0, 1)}
+              {initialsOf(name)}
             </span>
             <span className="flex min-w-0 flex-col items-start">
               <b className="truncate text-sm2 font-bold text-[#f7f2e7] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{name}</b>

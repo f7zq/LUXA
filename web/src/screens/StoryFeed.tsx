@@ -7,6 +7,7 @@ import { MentionField, MentionText } from '../ui/Mention';
 import { startWithMention } from '../lib/mentions';
 import { handleOf } from '../content/members';
 import { useStore } from '../store';
+import { initialsOf } from '../lib/initials';
 import { kidsMode } from '../lib/kidsPlan';
 
 /* «صحّح لي» — the community hub tab where a member posts a line of their own and the others answer in the two
@@ -89,7 +90,7 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
   /* the kids plan reads the feed and writes nothing: no line of its own, no answer, no clap */
   const kids = kidsMode(s);
   const me = s.profile.name || d.you;
-  const myInitial = me.slice(0, 1);
+  const myInitial = initialsOf(me);
   const [draft, setDraft] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [text, setText] = useState('');

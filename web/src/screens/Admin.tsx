@@ -6,6 +6,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { initialsOf } from '../lib/initials';
 import { num, ofCount } from '../lib/numbers';
 import { Toast } from '../ui/Toast';
 
@@ -400,7 +401,7 @@ function UsersModule({ users, setUsers, say, push }: ModProps & { users: UserRow
           <li key={r.id} className="flex flex-col gap-2 border-b border-line py-2.5 last:border-0">
             <div className="flex items-start gap-2">
               <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">
-                {r.name.slice(0, 1)}
+                {initialsOf(r.name)}
               </span>
               <div className="min-w-0 flex-1">
                 <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{r.name}</b>
