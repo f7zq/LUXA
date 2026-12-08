@@ -142,7 +142,7 @@ export function AdminCommunity() {
                   <tbody>
                     {posts.map((row) => (
                       <tr key={row.id} className="border-b border-line last:border-0">
-                        <td className="max-w-[140px] truncate p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.author}</td>
+                        <td dir="ltr" className="max-w-[140px] truncate p-2 font-en text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{'#PS-' + row.id.replace(/^p-/, '')}</td>
                         <td className="p-2 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">{row.body}</td>
                         <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 sm:table-cell">{row.section}</td>
                         <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{dateTimeLabel(row.at, lang)}</td>
@@ -192,7 +192,7 @@ export function AdminCommunity() {
                     <tbody>
                       {banned.map((row) => (
                         <tr key={row.id} className="border-b border-line last:border-0">
-                          <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.name}</td>
+                          <td dir="ltr" className="p-2 font-en text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{'#BN-' + row.id.replace(/^b-/, '')}</td>
                           <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.until}</td>
                           <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.reason}</td>
                         </tr>

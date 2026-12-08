@@ -126,7 +126,7 @@ export function AdminBilling() {
                         {subList.map((r) => (
                           <tr key={r.id} className="border-b border-line last:border-0">
                             <td className="max-w-[180px] p-2">
-                              <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{r.name}</b>
+                              <b dir="ltr" className="block truncate font-en text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{'#SB-' + r.id.replace(/^s-/, '')}</b>
                             </td>
                             <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{c.users.plans[r.plan]}</td>
                             <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.subStates[r.state]}</td>
