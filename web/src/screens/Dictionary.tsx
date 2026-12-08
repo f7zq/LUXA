@@ -59,6 +59,21 @@ const WORDS: Word[] = [
 
 const SAMPLE_QUERY = 'gather';
 
+/* مسافة الحروف بين كلمتين: البحث بيستخدمها يقترح أقرب كلمة لما الكتابة فيها خطأ. */
+const lev = (x: string, y: string): number => {
+  const row = Array.from({ length: y.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= x.length; i += 1) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= y.length; j += 1) {
+      const keep = prev + (x[i - 1] === y[j - 1] ? 0 : 1);
+      prev = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, keep);
+    }
+  }
+  return row[y.length];
+};
+
 const WEEK = {
   word: 'harvest',
   phonetic: '/ˈhɑːvɪst/',
@@ -90,6 +105,12 @@ export function Dictionary() {
 
   const query = q.trim().toLowerCase();
   const shown = query.length >= 2 ? WORDS.filter((w) => w.word.toLowerCase().includes(query)) : WORDS;
+  /* إن لم يجد البحث شيئًا، يقترح أقرب كلمة في القاموس بدل أن يقف على «لا توجد نتائج» فقط. */
+  const nearest =
+    shown.length === 0 && query.length >= 2
+      ? WORDS.map((w) => ({ w, d: lev(query, w.word.toLowerCase()) })).sort((x, y) => x.d - y.d)[0]
+      : null;
+  const suggestion = nearest && nearest.d <= 2 ? nearest.w : null;
 
   /* Asked once per render: whether this browser can read a word aloud at all. */
   const speechOk = canSpeak();
@@ -199,9 +220,23 @@ export function Dictionary() {
             </div>
 
             {shown.length === 0 ? (
-              <p className="m-0 rounded-[12px] border border-line bg-surface px-3.5 py-6 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-                {d.empty}
-              </p>
+              <div className="rounded-[12px] border border-line bg-surface px-3.5 py-6 text-center">
+                <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
+                {suggestion ? (
+                  <button
+                    type="button"
+                    data-suggest={suggestion.word}
+                    onClick={() => setQ(suggestion.word)}
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-gold/55 bg-gold/10 px-3 py-1.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+                  >
+                    {d.suggest.split('{word}')[0]}
+                    <b className="font-en" dir="ltr">
+                      {suggestion.word}
+                    </b>
+                    {d.suggest.split('{word}')[1]}
+                  </button>
+                ) : null}
+              </div>
             ) : (
               <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                 {shown.map((w) => (

@@ -4,11 +4,10 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
-import { num } from '../lib/numbers';
+import { count, num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
-import { zero } from '../lib/zero';
 
 /* 78 · 79 — /library. فلتر بالتصنيف فوق القائمة، صفوف على الموبايل وكروت بصور متدرجة على الديسكتوب،
    وكارت «كمل القراءة» اللي بيوصل لمكان الوقوف. العناوين والمستويات والدقايق بيانات في الملف. */
@@ -46,6 +45,9 @@ export function Library() {
   const L = t.library;
   const nav = useNavigate();
   const [filter, setFilter] = useState<'all' | Kind>('all');
+  /* المحفوظات تبويب مستقل، وله عدّاد ظاهر على التبويب وعلى رأس القائمة. */
+  const [tab, setTab] = useState<'reading' | 'saved'>('reading');
+  const [savedQ, setSavedQ] = useState('');
   const { s, toggleSavedWord, openLibraryItem } = useStore();
   /* The day's library number comes from the plan; the piece opens only while there is room left today. */
   const open = (id: string) => {
@@ -74,6 +76,24 @@ export function Library() {
     { key: 'article', label: L.articles },
   ];
 
+  const savedShown = s.wordsSaved.filter((w) => {
+    const q = savedQ.trim().toLowerCase();
+    if (!q) return true;
+    return w.word.toLowerCase().includes(q) || (lang === 'ar' ? w.ar : w.en).toLowerCase().includes(q);
+  });
+  const exportSaved = () => {
+    const esc = (v: string) => '"' + v.replace(/"/g, '""') + '"';
+    const lines = ['word,phonetic,ar,en'].concat(
+      savedShown.map((w) => [w.word, w.phonetic, w.ar, w.en].map(esc).join(',')),
+    );
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const el = document.createElement('a');
+    el.href = URL.createObjectURL(blob);
+    el.download = 'luxa-saved-words.csv';
+    el.click();
+    URL.revokeObjectURL(el.href);
+  };
+
   const meta = (i: Item) => (
     <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
       {kindName(i.kind)} · {fill(L.levelValue, { l: i.level })} · {fill(L.minutes, { n: i.minutes })}
@@ -85,6 +105,39 @@ export function Library() {
       <div className="flex flex-col gap-3">
         <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{L.subtitle}</p>
 
+        <div className="flex items-center gap-2" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'reading'}
+            onClick={() => setTab('reading')}
+            className={
+              'rounded-full px-3.5 py-1.5 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
+              (tab === 'reading' ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2 hover:text-ink')
+            }
+          >
+            {L.tabReading}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'saved'}
+            data-saved-tab
+            onClick={() => setTab('saved')}
+            className={
+              'flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
+              (tab === 'saved' ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2 hover:text-ink')
+            }
+          >
+            {L.tabSaved}
+            <span data-saved-count className="rounded-full border border-line px-1.5 text-[calc(9px*var(--ui-scale,1))] font-semibold">
+              {count(s.wordsSaved.length, lang, L.savedForms)}
+            </span>
+          </button>
+        </div>
+
+        {tab === 'reading' ? (
+        <>
         <section className="card-warm hidden items-center gap-4 px-4 py-3.5 lg:flex">
           <div className="min-w-0 flex-1">
             <Eyebrow ar={currentPct === null ? L.startKicker : finished ? L.doneKicker : L.continueKickerAr} en={currentPct === null ? L.startKicker : finished ? L.doneKicker : L.continueKicker} />
@@ -210,37 +263,73 @@ export function Library() {
           </>
         )}
 
-        <section className="card flex flex-col p-0">
-          <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
-            <span className="font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{s.wordsSaved.length === 0 ? zero(lang).dash : s.wordsSaved.length}</span>
-            <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{L.savedTitle}</h2>
-          </div>
-          {s.wordsSaved.length === 0 ? (
-            <p className="m-0 px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{L.savedEmpty}</p>
-          ) : (
-            <ul className="m-0 flex list-none flex-col p-0">
-              {s.wordsSaved.map((w, i) => (
-                <li key={w.word} className={'flex items-center gap-2.5 px-3.5 py-2.5 ' + (i ? 'border-t border-line' : '')}>
+          </>
+        ) : (
+          <section className="card flex flex-col p-0">
+            <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                {savedShown.length === s.wordsSaved.length
+                  ? ''
+                  : fill(L.savedShownOf, { n: num(savedShown.length, lang), total: num(s.wordsSaved.length, lang) })}
+              </span>
+              <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{L.savedTitle}</h2>
+            </div>
+            {s.wordsSaved.length === 0 ? (
+              <p className="m-0 px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{L.savedEmpty}</p>
+            ) : (
+              <>
+                <div className="px-3.5 py-2.5">
+                  <input
+                    value={savedQ}
+                    onChange={(e) => setSavedQ(e.target.value)}
+                    placeholder={L.savedSearch}
+                    aria-label={L.savedSearch}
+                    data-saved-search
+                    className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3"
+                  />
+                </div>
+                {savedShown.length === 0 ? (
+                  <p className="m-0 px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{L.savedFilteredEmpty}</p>
+                ) : (
+                  <ul className="m-0 flex list-none flex-col p-0">
+                    {savedShown.map((w, i) => (
+                      <li key={w.word} className={'flex items-center gap-2.5 px-3.5 py-2.5 ' + (i ? 'border-t border-line' : '')}>
+                        <button
+                          type="button"
+                          data-unsave={w.word}
+                          onClick={() => toggleSavedWord(w)}
+                          aria-label={w.word}
+                          className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line text-ink3"
+                        >
+                          <Icon name="close" size={12} />
+                        </button>
+                        <span className="min-w-0 flex-1 text-end">
+                          <b className="block font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
+                            {w.word}
+                          </b>
+                          <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="border-t border-line px-3.5 py-2.5">
                   <button
                     type="button"
-                    data-unsave={w.word}
-                    onClick={() => toggleSavedWord(w)}
-                    aria-label={w.word}
-                    className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line text-ink3"
+                    data-saved-export
+                    onClick={exportSaved}
+                    disabled={savedShown.length === 0}
+                    className="flex h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2 disabled:opacity-50"
                   >
-                    <Icon name="close" size={12} />
+                    <Icon name="download" size={13} />
+                    {L.savedExport}
                   </button>
-                  <span className="min-w-0 flex-1 text-end">
-                    <b className="block font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
-                      {w.word}
-                    </b>
-                    <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+                </div>
+              </>
+            )}
+          </section>
+        )}
+
       </div>
       <NextSteps
         rows={[

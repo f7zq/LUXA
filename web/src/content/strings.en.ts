@@ -2870,6 +2870,7 @@ cards: [
       quizRight: 'Correct: {meaning}',
       quizWrong: 'The right meaning: {meaning}',
       quizClose: 'Close the test',
+      suggest: 'Did you mean: {word}?',
     },
     library: {
       title: 'Library',
@@ -2897,6 +2898,13 @@ cards: [
       reading: 'In progress',
       savedTitle: 'Words you saved',
       savedEmpty: 'Nothing saved yet. Save a word from the dictionary and it lands here.',
+      tabReading: 'Library',
+      tabSaved: 'Saved',
+      savedForms: { zero: 'saved word', one: 'saved word', two: 'saved words', few: 'saved words', many: 'saved words', other: 'saved words' },
+      savedSearch: 'Search your saved words',
+      savedFilteredEmpty: 'No saved word matches this search. Clear it to see them all.',
+      savedExport: 'Export saved words as CSV',
+      savedShownOf: 'Showing {n} of {total}',
     },
     story: {
       kicker: 'LIBRARY · STORY',
