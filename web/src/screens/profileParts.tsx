@@ -92,13 +92,10 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
             ) : null}
               <VerifiedBadge memberId={member ? member.handle : 'self'} />
             </span>
-            {member ? (
-              member.plus ? (
-                <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-bold text-goldBright">{p.plus}</span>
-              ) : null
-            ) : (
+            {/* the Plus badge follows the plan the account actually holds, on the reader's own profile too */}
+            {(member ? member.plus : s.plan === 'plus') ? (
               <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-bold text-goldBright">{p.plus}</span>
-            )}
+            ) : null}
           </div>
         </div>
 
