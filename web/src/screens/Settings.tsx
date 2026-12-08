@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
@@ -6,6 +6,10 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
+import { downscaleAvatar } from '../avatar';
+import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
+import { LANGS } from '../locales';
+import { imgFailed } from '../ui/img';
 
 /* 11 · الإعدادات — أربعة فصول وأحد عشر قسمًا، ولكل قسم مساره كما في 11-SETTINGS-IA.
    الشكل لم يتغيّر: البطاقة والصف والمفتاح والوسم والأزرار هي نفسها المستخدمة في الشاشات التي جاءت منها
@@ -27,7 +31,7 @@ const CHAPTERS: { key: 'you' | 'limits' | 'learn' | 'money'; sections: SectionKe
    and one with no home yet is shown but cannot be pressed, so no row on this page can land on a missing page. */
 const HOME: Partial<Record<SectionKey, string>> = {
   access: '/settings/access',
-  profile: '/profile/settings',
+  profile: '/settings/profile',
   privacy: '/profile/settings',
   notifications: '/notifications',
   community: '/profile/settings',
@@ -521,5 +525,259 @@ export function SettingsAccessPassword() {
       </Section>
       {toast ? <Toast text={toast} /> : null}
     </SectionPage>
+  );
+}
+
+/* T2 · الملف والشخصية — تسعة إعدادات على /settings/profile.
+   العناصر منقولة بترميزها من شاشة الملف الشخصي القديمة: نفس الدائرة، نفس الحقول، نفس زر الحفظ،
+   ونفس أزرار الاختيار الدائرية — لا عنصر جديد ولا شكل جديد. */
+export function SettingsProfile() {
+  const { t, lang } = useI18n();
+  const a = t.settingsIA.profile;
+  const pf = t.profile.settings.profileForm;
+  const af = t.accountFlow;
+  const s = t.profile.settings;
+  const nav = useNavigate();
+  const { s: store, setProfile } = useStore();
+  const [toast, setToast] = useState('');
+  const [name, setName] = useState(store.profile.name);
+  const [bio, setBio] = useState(store.profile.bio);
+  const [uname, setUname] = useState(store.profile.username);
+  const [native, setNative] = useStored('luxa-native-lang', lang);
+  const [cover, setCover] = useStored('luxa-cover', '');
+  const [showLevel, setShowLevel] = useStored('luxa-show-level', true);
+  const [showAch, setShowAch] = useStored('luxa-show-ach', true);
+  const [who, setWho] = useStored('luxa-who-profile', 'everyone');
+  const avatarFile = useRef<HTMLInputElement>(null);
+  const coverFile = useRef<HTMLInputElement>(null);
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const pick = (ref: React.RefObject<HTMLInputElement | null>) => ref.current?.click();
+
+  return (
+    <Shell
+      path="/settings/profile"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.profile}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={pf.title}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span className="text-[10px] leading-[1.8] text-ink3">{pf.sub}</span>
+            <div className="flex items-center gap-3">
+              <span className="grid h-14 w-14 flex-none place-items-center overflow-hidden rounded-full border border-gold/50 bg-surface2 text-goldBright">
+                {store.profile.avatar ? (
+                  <img loading="lazy" decoding="async" onError={imgFailed} src={store.profile.avatar} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <Icon name="user" size={20} />
+                )}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => pick(avatarFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
+                  {a.add}
+                </button>
+                {store.profile.avatar ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfile({ avatar: '' });
+                      say(pf.saved);
+                    }}
+                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2"
+                  >
+                    {a.remove}
+                  </button>
+                ) : null}
+                <input
+                  ref={avatarFile}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!f) return;
+                    if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type) || f.size > 2_000_000) {
+                      say(a.bad);
+                      return;
+                    }
+                    downscaleAvatar(f)
+                      .then((url) => {
+                        setProfile({ avatar: url });
+                        say(pf.saved);
+                      })
+                      .catch(() => say(a.bad));
+                  }}
+                />
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <span className="text-[10.5px] font-semibold text-ink2">{a.cover}</span>
+              <span className="block h-[74px] w-full overflow-hidden rounded-[10px] border border-line bg-surface2">
+                {cover ? <img loading="lazy" decoding="async" onError={imgFailed} src={cover} alt="" className="h-full w-full object-cover" /> : null}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => pick(coverFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
+                  {a.add}
+                </button>
+                {cover ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCover('');
+                      say(pf.saved);
+                    }}
+                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2"
+                  >
+                    {a.remove}
+                  </button>
+                ) : null}
+                <input
+                  ref={coverFile}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = '';
+                    if (!f) return;
+                    if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type) || f.size > 2_000_000) {
+                      say(a.bad);
+                      return;
+                    }
+                    downscaleAvatar(f)
+                      .then((url) => {
+                        setCover(url);
+                        say(pf.saved);
+                      })
+                      .catch(() => say(a.bad));
+                  }}
+                />
+              </div>
+            </div>
+            <label className="flex flex-col gap-1">
+              <span className="text-[10.5px] font-semibold text-ink2">{pf.name}</span>
+              <input
+                data-pf="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={pf.name}
+                className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[10.5px] font-semibold text-ink2">{pf.bio}</span>
+              <textarea
+                data-pf="bio"
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                rows={3}
+                placeholder={pf.bio}
+                className="w-full resize-none rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[11.5px] leading-[1.8] text-ink outline-none placeholder:text-ink3"
+              />
+            </label>
+            <button
+              type="button"
+              data-pf="save"
+              onClick={() => {
+                setProfile({ name: name.trim(), bio: bio.trim() });
+                say(pf.saved);
+              }}
+              className="h-10 w-full rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+            >
+              {pf.save}
+            </button>
+          </div>
+        </Section>
+
+        <Section title={af.settingsTitle}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span className="text-[10px] font-semibold text-ink2">{af.username}</span>
+            <span className="flex items-center overflow-hidden rounded-[10px] border border-line bg-surface2 focus-within:border-gold" dir="ltr">
+              <b className="px-3 text-[12px] text-goldBright">{HANDLE_PREFIX}</b>
+              <input
+                value={uname}
+                onChange={(e) => setUname(cleanUsername(e.target.value.replace(/\s/g, '')))}
+                maxLength={20}
+                aria-label={af.username}
+                className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[12px] text-ink outline-none"
+              />
+            </span>
+            <span role="status" className={'text-[10px] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
+              {checkUsername(uname) === 'ok' ? af.usernameRules : checkUsername(uname) === 'reserved' ? af.usernameReserved : af.usernameInvalid}
+            </span>
+            <button
+              type="button"
+              disabled={checkUsername(uname) !== 'ok' || uname === store.profile.username}
+              onClick={() => {
+                setProfile({ username: uname });
+                say(af.usernameSaved);
+              }}
+              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+            >
+              {checkUsername(uname) === 'ok' && uname === store.profile.username ? af.usernameSaved : pf.save}
+            </button>
+          </div>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.native}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.nativeSub}</span>
+            </span>
+            <select
+              value={native}
+              onChange={(e) => {
+                setNative(e.target.value as typeof native);
+                say(pf.saved);
+              }}
+              aria-label={a.native}
+              className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none"
+            >
+              {LANGS.map((v) => (
+                <option key={v.code} value={v.code}>
+                  {v.native}
+                </option>
+              ))}
+            </select>
+          </div>
+          <ToggleRow title={a.level} sub={a.levelSub} on={showLevel} onChange={() => setShowLevel(!showLevel)} />
+          <ToggleRow title={a.ach} sub={a.achSub} on={showAch} onChange={() => setShowAch(!showAch)} />
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.who}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.whoSub}</span>
+            </span>
+            <div className="flex gap-1.5">
+              {(['everyone', 'followers', 'me'] as const).map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  aria-pressed={who === opt}
+                  onClick={() => {
+                    setWho(opt);
+                    say(s.saved);
+                  }}
+                  className={
+                    'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+                    (who === opt ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
+                  }
+                >
+                  {a[opt]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
+    </Shell>
   );
 }
