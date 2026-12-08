@@ -68,7 +68,7 @@ export function Communities() {
       {/* C2 صار تبويبًا داخل C1 كما في 12-SITE-IA: نفس السطح، وصف الأقراص هو الموجود أصلًا. */}
       <ul className="mt-3 grid list-none grid-cols-2 gap-2 p-0">
         {[
-          { key: 'list' as const, label: c.title },
+          { key: 'list' as const, label: c.yourTitle },
           { key: 'hub' as const, label: t.communityHub.title },
         ].map((m) => (
           <li key={m.key}>
