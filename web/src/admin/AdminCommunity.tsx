@@ -103,16 +103,16 @@ export function AdminCommunity() {
                           <span className="rounded-full border border-danger/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-danger">
                             {d.reason}: {tr(item.reason)}
                           </span>
-                          <button type="button" onClick={() => act(item.id)} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.keep + ': ' + item.author} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.keep}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-danger/45 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-danger">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.remove + ': ' + item.author} className="h-7 rounded-[7px] border border-danger/45 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-danger">
                             {d.remove}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.warn + ': ' + item.author} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.warn}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.ban + ': ' + item.author} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.ban}
                           </button>
                         </div>

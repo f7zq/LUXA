@@ -257,6 +257,7 @@ export function AdminContent() {
                               <button
                                 type="button"
                                 onClick={() => setDraft(l)}
+                                aria-label={d.editLesson + ': ' + (tr(l.title) || '—')}
                                 className="whitespace-nowrap text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                               >
                                 {d.editLesson}
