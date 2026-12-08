@@ -3990,5 +3990,5 @@ export const moderation = {
   spoiler: 'حرق الأحداث',
   sensitive: 'محتوى حساس',
   covered: 'مخفية',
-    reveal: 'اكشف الجملة',
+  reveal: 'اكشف الجملة',
 };

@@ -376,7 +376,8 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
               </button>
             </div>
 
-            <div className={'grid gap-2.5 md:grid-cols-2' + (modMode ? ' hidden' : '')}>
+            {/* The answers under a covered post would give away what the cover hides, so they wait with it. */}
+            <div className={'grid gap-2.5 md:grid-cols-2' + (modMode || covered ? ' hidden' : '')}>
               {(['good', 'fix'] as const).map((kind) => {
                 const list = kind === 'good' ? good : fix;
                 const key = story.id + ':' + kind;

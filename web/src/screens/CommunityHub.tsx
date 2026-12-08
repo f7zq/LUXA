@@ -249,18 +249,19 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
 
         <div ref={refs.fix}>
           {canModerate ? (
-            <div className="mb-2 flex items-center justify-end gap-2">
+            <div className="mb-2 flex items-center justify-start gap-2">
               <button
                 type="button"
                 data-mod-toggle="1"
                 aria-pressed={modMode}
                 onClick={() => setModMode((v) => !v)}
                 className={
-                  'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
-                  (modMode ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                  'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                  (modMode ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line bg-surface2 text-ink')
                 }
               >
-                {modMode ? t.moderation.on : t.moderation.title}
+                <Icon name="shield" size={12} />
+                <span>{modMode ? t.moderation.on : t.moderation.title}</span>
               </button>
             </div>
           ) : null}
