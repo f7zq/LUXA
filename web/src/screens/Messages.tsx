@@ -410,9 +410,11 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
                     aria-expanded={menuFor === c.id}
                     data-row-menu={c.id}
                     onClick={() => setMenuFor(menuFor === c.id ? null : c.id)}
-                    className="me-1 grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2 hover:bg-surface3"
+                    className="me-1 grid h-8 w-8 flex-none place-items-center rounded-full text-ink2 hover:bg-surface2"
                   >
-                    <Icon name="dots" size={16} />
+                    <span className="rotate-90">
+                      <Icon name="dots" size={16} />
+                    </span>
                   </button>
                 </div>
 
