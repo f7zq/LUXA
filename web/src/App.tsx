@@ -253,6 +253,9 @@ function Loading() {
       </div>
     );
   }
+  /* The admin band has its own shell, so the member frame is never shown while an admin screen is on its way:
+     the band draws its own background and nothing else for the frame it takes. */
+  if (pathname.startsWith('/admin')) return <div className="min-h-screen bg-bg" />;
   return (
     <Shell path={pathname}>
       <PageSkeleton />

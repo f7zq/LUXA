@@ -35,8 +35,9 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('touchstart', onPointer, { capture: true, passive: true });
 }
 
-/* The boot shell stays up until the screen the address asks for is in hand, so the app draws once, complete. */
-const draw = () =>
+/* The boot shell stays up until the screen the address asks for is in hand, so the app draws once, complete.
+   It is taken down two frames after that first commit, which is when the browser has painted it. */
+const draw = () => {
   createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>
@@ -52,6 +53,21 @@ const draw = () =>
     </StoreProvider>
   </StrictMode>,
   );
+  /* The shell comes down when the screen behind it has drawn text, not on a timer: a frame that commits an empty
+     placeholder would otherwise uncover an empty page. Three seconds is the cap, so a failure never traps anyone
+     behind the shell. */
+  let left = 180;
+  const handOver = () => {
+    const root = document.getElementById('root');
+    if ((root && (root.textContent || '').trim().length > 0) || left <= 0) {
+      document.documentElement.classList.add('app-ready');
+      return;
+    }
+    left -= 1;
+    requestAnimationFrame(handOver);
+  };
+  requestAnimationFrame(handOver);
+};
 
 const target = resolveRoute(window.location.pathname);
 if (target !== window.location.pathname) {

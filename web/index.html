@@ -6,6 +6,7 @@
       /* The boot shell is in <head> so it is styled on the very first paint, and it reads the same palette
          tokens the app uses, so the first frame is already the stored theme rather than a fixed dark one. */
       html{background:rgb(var(--luxa-page, 12 12 13))}
+      html.app-ready .boot{display:none}
       .boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgb(var(--luxa-page, 12 12 13))}
       .boot-mark{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;border:1px solid rgb(var(--luxa-gold, 201 162 74) / .4);color:rgb(var(--luxa-gold-bright, 232 200 119));font:700 24px/1 system-ui,sans-serif}
       .boot-name{color:rgb(var(--luxa-ink, 245 242 235));font:700 15px/1 system-ui,sans-serif;letter-spacing:.18em}
@@ -117,13 +118,15 @@
     </script>
   </head>
   <body>
-    <div id="root">
-      <div class="boot" aria-hidden="true">
-        <span class="boot-mark">K</span>
-        <span class="boot-name">Kalimira</span>
-        <span class="boot-bar"><i></i></span>
-      </div>
+    <!-- The shell sits beside #root, not inside it: React empties the container it renders into before its
+         first commit, and a shell in there left the page blank for a few frames. It is hidden by a class the app
+         adds once it has painted, so the handover is one frame with the screen already behind it. -->
+    <div class="boot" id="boot" aria-hidden="true">
+      <span class="boot-mark">K</span>
+      <span class="boot-name">Kalimira</span>
+      <span class="boot-bar"><i></i></span>
     </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
