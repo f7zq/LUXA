@@ -891,6 +891,8 @@ export const en: Dict = {
       { initials: 'M', name: 'Mariam El Gendy', preview: 'That article was really useful', time: 'Thursday', unread: 0, online: false, active: false },
     ],
     thread: {
+      noConvoTitle: 'No conversation is open.',
+      noConvoSub: 'Pick one from the list or start a new conversation.',
       initials: 'S',
       name: 'Salwa Abdel Rahman',
       pinned: 'Pinned',
@@ -2372,6 +2374,8 @@ cards: [
         { id: 'r2', label: 'Times missed', value: 'Twice' },
         { id: 'r3', label: 'Due', value: 'Today' },
       ],
+      never: 'Not reviewed yet',
+      timesWord: 'times',
       forgot: 'I forgot it',
       keep: 'Keep it back',
       note: 'If you forget it, it comes back tomorrow; if you know it, it spaces out by 4 days.',

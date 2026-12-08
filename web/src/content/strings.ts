@@ -694,6 +694,8 @@ export const messages = {
     { initials: 'م', name: 'مريم الجندي', preview: 'المقال كان مفيدًا جدًا', time: 'الخميس', unread: 0, online: false, active: false },
   ],
   thread: {
+    noConvoTitle: 'لا توجد محادثة مفتوحة.',
+    noConvoSub: 'اختر محادثة من القائمة أو ابدأ محادثة جديدة.',
     initials: 'س',
     name: 'سلوى عبد الرحمن',
     pinned: 'مفضّل عندي',
@@ -2315,6 +2317,8 @@ export const review = {
     { id: 'r2', label: 'اختلاف فيها', value: 'مرتين' },
     { id: 'r3', label: 'موعدها', value: 'اليوم' },
   ],
+  never: 'لم تُراجع بعد',
+  timesWord: 'مرة',
   forgot: 'نسيتها',
   keep: 'أتذكرها',
   note: 'إن نسيتها فستعود إليك غدًا، وإن عرفتها فستتباعد 4 أيام.',

@@ -278,7 +278,9 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
         admin: false,
         reactions: [],
       }))) as unknown as Bubble[];
-  const mine: Bubble[] = s.sent
+  /* A thread that has no conversation behind it shows nothing, so a stray sent line cannot appear above the
+     list's empty state. */
+  const mine: Bubble[] = (convo || heavyThread ? s.sent : [])
     .filter((m) => m.conv === convId)
     .map((m) => ({
       mine: true,
@@ -457,7 +459,12 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
 
   const target = reply === null ? null : list[reply];
 
-  const pane = (
+  const pane = !convo && !heavyThread ? (
+    <section className="card grid place-items-center p-6 text-center">
+      <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{th.noConvoTitle}</b>
+      <span className="mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{th.noConvoSub}</span>
+    </section>
+  ) : (
         <section className="card relative flex h-[calc(100dvh-176px)] flex-col overflow-hidden p-0 lg:h-full lg:min-h-0">
           <header className="relative flex items-center gap-2.5 border-b border-line px-3 py-2.5">
             <span className="relative flex-none">

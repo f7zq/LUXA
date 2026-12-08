@@ -6,6 +6,7 @@ import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { REWARD, useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { speak } from '../lib/speech';
+import { num } from '../lib/numbers';
 import { Link } from 'react-router-dom';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
@@ -66,7 +67,17 @@ export function Review() {
         <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={() => speak(card.word)} playLabel={r.title} />
         <p className="m-0 text-center text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>
 
-        <RowsCard title={r.question} kicker={`${cards.length}`} rows={r.rows} />
+        {/* Only what the store knows: the word's due today, how many times it was missed, and the honest
+            answer for a word that has no review behind it yet. */}
+        <RowsCard
+          title={r.question}
+          kicker={`${cards.length}`}
+          rows={[
+            { id: 'last', label: r.rows[0].label, value: r.never },
+            { id: 'miss', label: r.rows[1].label, value: `${num(s.mistakes.filter((m) => m.word === card.word).length, lang)} · ${r.timesWord}` },
+            { id: 'due', label: r.rows[2].label, value: r.rows[2].value },
+          ]}
+        />
 
         <TrainActions
           left={{
