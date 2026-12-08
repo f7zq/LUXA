@@ -3439,6 +3439,10 @@ cards: [
       minorNote: 'Under 18, kids mode is on: chat and public posting are closed.',
       save: 'Save and continue',
     },
+    moderationNote: {
+      label: 'Moderation:',
+      text: 'Managed, and every post is read before it is published.',
+    },
     spaces: {
       title: 'The community spaces',
       note: 'These spaces are read before joining, not after.',

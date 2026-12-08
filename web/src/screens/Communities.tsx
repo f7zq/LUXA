@@ -179,6 +179,14 @@ export function Communities() {
               </span>
             ))}
           </div>
+          <div className="flex items-start gap-1.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3" data-moderation="1">
+            <span className="mt-0.5 flex-none text-goldBright">
+              <Icon name="shield" size={11} />
+            </span>
+            <span className="min-w-0">
+              <b className="font-semibold text-ink2">{t.moderationNote.label}</b> {t.moderationNote.text}
+            </span>
+          </div>
           <ClampText text={c.featured.body} className="text-sm2 leading-[1.8] text-ink2" />
           <div className="flex items-center gap-2">
             <span className="flex -space-x-1.5 rtl:space-x-reverse">

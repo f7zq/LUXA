@@ -3949,3 +3949,10 @@ export const spaces = {
     { name: 'قصص النجاح', desc: 'ما نجح معك، ليقرأه من يبدأ الآن.', rules: 'تُراجع القصة قبل نشرها.', open: false },
   ],
 };
+
+/* The community card says the place is moderated before anyone writes in it: the number of moderators is in the
+   stats row, and this line says what that means for a post. */
+export const moderationNote = {
+  label: 'حالة الإشراف:',
+  text: 'مُدار، وكل منشور يُقرأ قبل نشره.',
+};
