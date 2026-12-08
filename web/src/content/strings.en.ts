@@ -2082,7 +2082,7 @@ export const en: Dict = {
     settings: {
       title: 'Settings',
       email: {
-        title: 'Your email',
+        title: 'Email address',
         private: 'Not visible to anyone',
         value: 'mostafa@example.com',
         ph: 'New email',
@@ -2661,6 +2661,7 @@ export const en: Dict = {
         devices: 'Devices and sessions',
         devicesSub: 'Where you are signed in, the sign-in log, and trusted devices',
         trusted: 'Trusted devices',
+        log: 'Sign-in log',
         remove: 'Remove',
         password: 'Password',
         recovery: 'Recovery codes',

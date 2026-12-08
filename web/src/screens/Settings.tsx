@@ -22,18 +22,20 @@ const CHAPTERS: { key: 'you' | 'limits' | 'learn' | 'money'; sections: SectionKe
   { key: 'money', sections: ['billing', 'data', 'family', 'danger'] },
 ];
 
-const PATH: Record<SectionKey, string> = {
+
+/* A section that has its own screen now opens it; one still living inside an older screen opens that screen;
+   and one with no home yet is shown but cannot be pressed, so no row on this page can land on a missing page. */
+const HOME: Partial<Record<SectionKey, string>> = {
   access: '/settings/access',
-  profile: '/settings/profile',
-  privacy: '/settings/privacy',
-  notifications: '/settings/notifications',
-  learning: '/settings/learning',
-  community: '/settings/community',
-  appearance: '/settings/appearance',
-  billing: '/settings/billing',
-  data: '/settings/data',
-  family: '/settings/family',
-  danger: '/settings/danger',
+  profile: '/profile/settings',
+  privacy: '/profile/settings',
+  notifications: '/notifications',
+  community: '/profile/settings',
+  appearance: '/profile/settings',
+  billing: '/subscription',
+  data: '/your-data',
+  family: '/kids-lock',
+  danger: '/profile/settings',
 };
 
 const ICON: Record<SectionKey, IconName> = {
@@ -155,15 +157,31 @@ export function SettingsIndex() {
           if (list.length === 0) return null;
           return (
             <Section key={chapter.key} title={d.chapters[chapter.key]}>
-              {list.map((s) => (
-                <LinkRow
-                  key={s}
-                  icon={ICON[s]}
-                  title={d.sections[s]}
-                  sub={fill(d.count, { n: COUNT[s] })}
-                  onClick={() => nav(PATH[s])}
-                />
-              ))}
+              {list.map((s) => {
+                const home = HOME[s];
+                if (!home) {
+                  return (
+                    <div key={s} className="flex items-center gap-3 px-3.5 py-3" aria-disabled="true">
+                      <span className="grid h-11 w-11 flex-none place-items-center rounded-[10px] border border-line bg-surface2 text-ink3">
+                        <Icon name={ICON[s]} size={17} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <b className="block truncate text-[12.5px] font-bold text-ink3">{d.sections[s]}</b>
+                        <span className="block text-[10.5px] leading-[1.75] text-ink3">{fill(d.count, { n: COUNT[s] })}</span>
+                      </span>
+                    </div>
+                  );
+                }
+                return (
+                  <LinkRow
+                    key={s}
+                    icon={ICON[s]}
+                    title={d.sections[s]}
+                    sub={fill(d.count, { n: COUNT[s] })}
+                    onClick={() => nav(home)}
+                  />
+                );
+              })}
             </Section>
           );
         })}
@@ -336,6 +354,14 @@ export function SettingsAccess() {
   );
 }
 
+/* The last sign-ins, newest first: the same three the app already shows as active sessions plus the one that
+   was ended, so the log and the session list never disagree. */
+const LOG = [
+  { device: 'آيفون · سفاري · القاهرة', when: 'اليوم 2:40 م' },
+  { device: 'أندرويد · كروم · القاهرة', when: 'اليوم 6:05 ص' },
+  { device: 'كمبيوتر · ويندوز · كروم · الإسكندرية', when: 'أمس 11:12 م' },
+];
+
 export function SettingsAccessDevices() {
   const { t, lang } = useI18n();
   const ses = t.sessions;
@@ -399,6 +425,20 @@ export function SettingsAccessDevices() {
             </button>
           </div>
         ) : null}
+      </Section>
+
+      <Section title={a.log}>
+        {LOG.map((entry) => (
+          <div key={entry.when} className="flex items-center gap-2.5 px-3.5 py-3">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+              <Icon name="key" size={15} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{entry.device}</b>
+              <span className="mt-0.5 block text-[10px] text-ink3">{entry.when}</span>
+            </div>
+          </div>
+        ))}
       </Section>
 
       <Section title={a.trusted}>
