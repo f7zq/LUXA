@@ -20,7 +20,6 @@ const ITEMS = [
   { id: 'p3', sentence: 'They ____ the report before the meeting.', options: ['finish', 'finished', 'finishing', 'finishes'], right: 1 },
 ];
 const TOTAL = 15;
-const START = 7;
 
 export function Placement() {
   const { t, lang } = useI18n();
@@ -29,7 +28,7 @@ export function Placement() {
   /* L12 صار وضعًا داخل L11 كما في 12-SITE-IA: نفس السطح، تبديل بين الاختبار وبين تحديد المستوى. */
   const [mode, setMode] = useState<'hub' | 'level'>(loc.search.includes('mode=level') ? 'level' : 'hub');
   const [idx, setIdx] = useState(0);
-  const [step, setStep] = useState(START);
+  const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [toast, setToast] = useState('');
   const say = (text: string) => {
@@ -46,6 +45,10 @@ export function Placement() {
     [],
   );
   const unitOf = (r: number, a: number) => Math.min(5, Math.max(1, 1 + Math.floor((r / Math.max(a, 1)) * 4)));
+  /* المستوى المعروض هو آخر سطر في السجل، فالتغيير اليدوي بينعكس على نفس الكارت. */
+  const last = history[0];
+  const level = last ? last.unit : null;
+  const showCard = level !== null && (done || step === 0);
 
   const choose = (i: number) => {
     if (picked !== null || done) return;
@@ -55,8 +58,9 @@ export function Placement() {
     setRight(nextRight);
     setAnswered(nextAnswered);
     window.setTimeout(() => {
-      if (step >= TOTAL) {
+      if (step + 1 >= TOTAL) {
         const unit = unitOf(nextRight, nextAnswered);
+        setStep(TOTAL);
         setDone(true);
         setHistory([{ at: new Date().toISOString(), unit, right: nextRight, answered: nextAnswered }, ...history].slice(0, 3));
         setPicked(null);
@@ -101,11 +105,13 @@ export function Placement() {
 
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-              {ofCount(step, TOTAL, lang)}
+              {ofCount(Math.min(step, TOTAL), TOTAL, lang)}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{p.roundChip}</span>
           </div>
 
+          {done ? null : (
+          <>
           <div className="flex h-1 w-full overflow-hidden rounded-full bg-surface2">
             <div className="h-full rounded-full bg-goldgrad" style={{ width: (step / TOTAL) * 100 + '%' }} />
           </div>
@@ -145,23 +151,31 @@ export function Placement() {
             ))}
           </ul>
 
-          {done ? (
+          </>
+          )}
+
+          {showCard && last ? (
             <section className="rounded-[12px] border border-gold/40 bg-gold/[0.08] px-3.5 py-3">
               <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.resultTitle}</h2>
               <b className="mt-1 block text-[calc(14px*var(--ui-scale,1))] font-bold text-goldBright">
-                {p.resultStart.replace('{u}', num(unitOf(right, answered), lang))}
+                {p.resultStart.replace('{u}', num(last.unit, lang))}
+                <span className="ms-2 rounded-full border border-gold/40 px-2 py-0.5 align-middle text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">
+                  {last.manual ? p.manualChip : p.measureChip}
+                </span>
               </b>
               <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">
-                {p.resultWhy
-                  .replace('{r}', num(right, lang))
-                  .replace('{a}', num(answered, lang))
-                  .replace('{u}', num(unitOf(right, answered), lang))}
+                {last.manual
+                  ? p.manualWhy.replace('{u}', num(last.unit, lang))
+                  : p.resultWhy
+                      .replace('{r}', num(last.right, lang))
+                      .replace('{a}', num(last.answered, lang))
+                      .replace('{u}', num(last.unit, lang))}
               </p>
               <Link
                 to="/lesson"
                 className="mt-2 grid h-10 place-items-center rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
               >
-                {p.resultCta.replace('{u}', num(unitOf(right, answered), lang))}
+                {p.resultCta.replace('{u}', num(last.unit, lang))}
               </Link>
             </section>
           ) : null}
@@ -169,7 +183,7 @@ export function Placement() {
           <div className="flex flex-col gap-2 rounded-[12px] border border-line bg-surface px-3.5 py-3">
             <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{p.manualTitle}</b>
             <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{p.manualNote}</span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-5 gap-1.5">
               {[1, 2, 3, 4, 5].map((u) => (
                 <button
                   key={u}
@@ -179,7 +193,10 @@ export function Placement() {
                     setHistory([{ at: new Date().toISOString(), unit: u, right: 0, answered: 0, manual: true }, ...history].slice(0, 3));
                     say(p.manualDone.replace('{u}', num(u, lang)));
                   }}
-                  className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
+                  className={
+                    'h-9 rounded-[9px] border text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
+                    (level === u && last?.manual ? 'border-gold bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink2')
+                  }
                 >
                   {p.unitWord.replace('{u}', num(u, lang))}
                 </button>
@@ -206,7 +223,7 @@ export function Placement() {
               data-remeasure
               onClick={() => {
                 setDone(false);
-                setStep(START);
+                setStep(0);
                 setIdx(0);
                 setRight(0);
                 setAnswered(0);
@@ -218,6 +235,7 @@ export function Placement() {
               {p.again}
             </button>
           </div>
+
 
           <button
             type="button"
