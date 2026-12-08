@@ -614,8 +614,12 @@ export function SettingsProfile() {
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-[10.5px] font-semibold text-ink2">{a.cover}</span>
-              <span className="block h-[74px] w-full overflow-hidden rounded-[10px] border border-line bg-surface2">
-                {cover ? <img loading="lazy" decoding="async" onError={imgFailed} src={cover} alt="" className="h-full w-full object-cover" /> : null}
+              <span className="grid h-[74px] w-full place-items-center overflow-hidden rounded-[10px] border border-line bg-surface2">
+                {cover ? (
+                  <img loading="lazy" decoding="async" onError={imgFailed} src={cover} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="px-3 text-center text-[10px] leading-[1.7] text-ink3">{a.coverSub}</span>
+                )}
               </span>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => pick(coverFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
@@ -724,21 +728,26 @@ export function SettingsProfile() {
               <b className="block text-[12.5px] font-bold text-ink">{a.native}</b>
               <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.nativeSub}</span>
             </span>
-            <select
-              value={native}
-              onChange={(e) => {
-                setNative(e.target.value as typeof native);
-                say(pf.saved);
-              }}
-              aria-label={a.native}
-              className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none"
-            >
-              {LANGS.map((v) => (
-                <option key={v.code} value={v.code}>
-                  {v.native}
-                </option>
-              ))}
-            </select>
+            <span className="relative flex items-center">
+              <select
+                value={native}
+                onChange={(e) => {
+                  setNative(e.target.value as typeof native);
+                  say(pf.saved);
+                }}
+                aria-label={a.native}
+                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 pe-9 text-sm2 text-ink outline-none"
+              >
+                {LANGS.map((v) => (
+                  <option key={v.code} value={v.code}>
+                    {v.native}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute end-3 rotate-90 text-ink3" aria-hidden="true">
+                <Icon name="chevron" size={13} />
+              </span>
+            </span>
           </div>
           <ToggleRow title={a.level} sub={a.levelSub} on={showLevel} onChange={() => setShowLevel(!showLevel)} />
           <ToggleRow title={a.ach} sub={a.achSub} on={showAch} onChange={() => setShowAch(!showAch)} />

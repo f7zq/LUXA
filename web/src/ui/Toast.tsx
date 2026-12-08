@@ -4,6 +4,8 @@ import type { IconName } from './icons';
 /* One toast for the whole app: thin gold icon, then the line. The icon carries the meaning of the action, so every
    screen passes the one that fits and the stroke weight stays the same everywhere. */
 export function Toast({ text, icon = 'check' }: { text: string; icon?: IconName }) {
+  /* Nothing said, nothing drawn: an empty pill used to sit on the screen as a gold ring with a tick in it. */
+  if (!text) return null;
   return (
     <p
       role="status"
