@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
@@ -20,6 +20,23 @@ export function ProfileAchievements({ embedded = false }: { embedded?: boolean }
   const nav = useNavigate();
   const [toast, setToast] = useState('');
   const [all, setAll] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  /* Progress only where the store really counts the thing. Units and mastered words are not tracked here, so
+     those badges show their condition and no figure. */
+  const measure: Record<string, { have: number; need: number } | undefined> = {
+    b1: { have: s.lessonsDone.length, need: 1 },
+    b2: { have: s.lessonsDone.length, need: 10 },
+    b4: { have: s.lessonsDone.length, need: 50 },
+    b7: { have: s.streak, need: 3 },
+    b8: { have: s.streak, need: 7 },
+    b9: { have: s.points, need: 500 },
+  };
+  /* Where each badge is earned: the screen that does the counting. No route means no honest link, so none shows. */
+  const where: Record<string, string | undefined> = {
+    b1: '/lesson', b2: '/lesson', b3: '/lesson', b4: '/lesson', b5: '/review', b6: '/lesson',
+    b7: '/daily-assessment', b8: '/daily-assessment', b9: '/games',
+  };
+  const picked = a.badges.find((b) => b.id === open) ?? null;
 
   const say = (text: string) => {
     setToast(text);
@@ -106,9 +123,13 @@ export function ProfileAchievements({ embedded = false }: { embedded?: boolean }
           </div>
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
             {a.badges.map((b) => (
-              <div
+              <button
+                type="button"
                 key={b.id}
-                className="flex flex-col items-center gap-1.5 rounded-[10px] border border-line bg-surface2 px-1.5 py-3 text-center"
+                data-badge={b.id}
+                aria-pressed={open === b.id}
+                onClick={() => setOpen(open === b.id ? null : b.id)}
+                className={'flex min-h-[44px] flex-col items-center gap-1.5 rounded-[10px] border bg-surface2 px-1.5 py-3 text-center ' + (open === b.id ? 'border-gold' : 'border-line')}
               >
                 <span
                   data-badge-ring={b.tier}
@@ -120,9 +141,31 @@ export function ProfileAchievements({ embedded = false }: { embedded?: boolean }
                   <Icon name={b.icon as IconName} size={15} />
                 </span>
                 <span className="text-[calc(10px*var(--ui-scale,1))] leading-tight text-ink2">{b.label}</span>
-              </div>
+              </button>
             ))}
           </div>
+          {picked ? (
+            <div data-badge-cond className="flex flex-col gap-1.5 rounded-[10px] border border-gold/30 bg-surface2 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <b className="text-sm2 text-ink">{picked.label}</b>
+                <button type="button" onClick={() => setOpen(null)} className="hit44 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
+                  {a.closeCond}
+                </button>
+              </div>
+              <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{a.condTitle}</span>
+              <p className="m-0 text-meta leading-[1.9] text-ink2">{picked.cond}</p>
+              {measure[picked.id] && measure[picked.id]!.have > 0 ? (
+                <bdi className="text-meta font-semibold text-goldBright">
+                  {a.progressOf.replace('{a}', num(Math.min(measure[picked.id]!.have, measure[picked.id]!.need), lang)).replace('{b}', num(measure[picked.id]!.need, lang))}
+                </bdi>
+              ) : null}
+              {where[picked.id] ? (
+                <Link to={where[picked.id]!} className="inline-flex min-h-[44px] items-center self-start text-meta font-semibold text-goldBright">
+                  {a.goTrain}
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
         </section>
       </div>
       {toast ? <Toast text={toast} /> : null}
