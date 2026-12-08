@@ -49,7 +49,9 @@ const DEST: Record<string, string> = {
 export function Notifications() {
   const { t, lang } = useI18n();
   const n = t.notifications;
-  const { s, readNotifs, setReminder } = useStore();
+  const { s, readNotifs } = useStore();
+  /* The reminder hour is the learning settings' own value, so this card and that screen show the same time. */
+  const [learn, setLearn] = useStored<{ hour?: string; reminder?: boolean }>('luxa-learn-ia', {});
   /* The same key the settings write and the pop-ups read: the column, the pop-ups and the settings never disagree. */
   const [prefs, setPrefs] = useStored<{ quietOn?: boolean; quietFrom?: string; quietTo?: string; types?: Record<string, boolean> }>('luxa-notif-ia', {});
   type Row = { id: string; name: string; text: string; sub?: string; time: string; unread: boolean; kind?: string; handle?: string };
@@ -76,7 +78,7 @@ export function Notifications() {
   const [shown, setShown] = useState(60);
   /* The notices that name a member point at that member, so the name and the mark above it open the member's page. */
   const quiet = prefs.quietOn !== false;
-  const reminder = s.reminder;
+  const reminder = learn.hour ?? '19:00';
   const [toast, setToast] = useState('');
 
   const say = (text: string) => {
@@ -123,7 +125,7 @@ export function Notifications() {
             type="button"
             aria-pressed={reminder === slot}
             onClick={() => {
-              setReminder(slot);
+              setLearn({ ...learn, hour: slot, reminder: true });
               say(n.reminder.saved);
             }}
             className={

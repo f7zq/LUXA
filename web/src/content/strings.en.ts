@@ -2416,6 +2416,8 @@ cards: [
       title: 'Study reminder',
       sub: 'Pick the time you want the lesson reminder, once a day.',
       saved: 'Reminder time saved',
+      fireTitle: 'Study time',
+      fireBody: 'It is time for your daily lesson.',
     },
   },
     lesson: {
@@ -3138,6 +3140,7 @@ cards: [
       min: '{n} minutes',
       reminder: 'Daily reminder',
       reminderSub: 'A nudge at the time you pick.',
+      reminderNote: 'The reminder shows while the site is open in the browser.',
       hour: 'Its hour',
       days: 'Learning days',
       daysSub: 'The days the reminder appears.',

@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './icons';
-import { onPopup, type NotifyPayload } from '../notify';
+import { learningReminderDue, markLearningReminder, onPopup, pushNotification, type NotifyPayload } from '../notify';
+import { useI18n } from '../i18n';
 
 /* الباب-أب اللي جوه الموقع: بيطلع في الركن بنفس ستايل التوست الذهبي، بيقفل لوحده، وبيودّي
    على صفحة الإشعارات لما تدوس عليه. */
 
 export function NotifyHost() {
   const [item, setItem] = useState<NotifyPayload | null>(null);
+  const { t } = useI18n();
+  const r = t.notifications.reminder;
+
 
   useEffect(() => {
     let timer = 0;
@@ -20,6 +24,23 @@ export function NotifyHost() {
       window.clearTimeout(timer);
     };
   }, []);
+
+  /* The reminder is checked every twenty seconds while the shell is open. A day that is quiet, paused or off
+     does not use up the reminder: it is marked shown only when the notice was allowed to appear. */
+  useEffect(() => {
+    const tick = () => {
+      if (!learningReminderDue()) return;
+      /* Marked shown only when the notice really appeared: a paused or quiet hour does not use up the day. */
+      if (pushNotification({ id: 'reminder-' + Date.now(), title: r.fireTitle, body: r.fireBody, kind: 'learning' })) markLearningReminder();
+    };
+    /* After the listener above is registered, so the first check can show its notice. */
+    const first = window.setTimeout(tick, 1200);
+    const id = window.setInterval(tick, 20000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+    };
+  }, [r.fireTitle, r.fireBody]);
 
   if (!item) return null;
 

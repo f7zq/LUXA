@@ -1530,7 +1530,17 @@ export function SettingsLearning() {
             options={[10, 15, 20, 30, 45].map((n) => ({ key: String(n), label: fill(a.min, { n }) }))}
             onPick={(k) => set('goal', Number(k))}
           />
-          <ToggleRow title={a.reminder} sub={a.reminderSub} on={Boolean(v.reminder)} onChange={() => set('reminder', !v.reminder)} />
+          <ToggleRow
+            title={a.reminder}
+            sub={a.reminderSub}
+            on={Boolean(v.reminder)}
+            onChange={() => {
+              /* The browser's own permission is asked once, at the moment the reminder is turned on. */
+              if (!v.reminder && permissionState() === 'default') void askPermission();
+              set('reminder', !v.reminder);
+            }}
+          />
+          <p className="m-0 px-3.5 pb-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.reminderNote}</p>
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{a.hour}</span>
             <input

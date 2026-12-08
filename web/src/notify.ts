@@ -1,7 +1,7 @@
 /* إشعارات النظام الحقيقية: نوتيفيكيشن من المتصفح لما التاب مش في المقدمة، وباب-أب جوه الموقع
    لكل حدث. النوع بيحترم تفضيلات الإشعارات المحفوظة، فلو النوع مقفول مفيش باب-أب ولا نوتيفيكيشن. */
 
-export type NotifyKind = 'comments' | 'followers' | 'likes' | 'messages' | 'announce';
+export type NotifyKind = 'comments' | 'followers' | 'likes' | 'messages' | 'announce' | 'learning';
 export type NotifyPayload = { id: string; title: string; body: string; kind: NotifyKind };
 
 type Listener = (payload: NotifyPayload) => void;
@@ -76,7 +76,7 @@ export function notifAllowed(type: NotifType, at: Date = new Date()): boolean {
   return true;
 }
 
-const KIND_TYPE: Record<NotifyKind, NotifType> = { comments: 'comments', followers: 'followers', likes: 'likes', messages: 'messages', announce: 'announce' };
+const KIND_TYPE: Record<NotifyKind, NotifType> = { comments: 'comments', followers: 'followers', likes: 'likes', messages: 'messages', announce: 'announce', learning: 'learning' };
 
 export function permissionState(): 'unsupported' | 'default' | 'granted' | 'denied' {
   if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
@@ -89,8 +89,8 @@ export async function askPermission(): Promise<'unsupported' | 'default' | 'gran
   return result as 'default' | 'granted' | 'denied';
 }
 
-export function pushNotification(payload: NotifyPayload) {
-  if (!notifAllowed(KIND_TYPE[payload.kind])) return;
+export function pushNotification(payload: NotifyPayload): boolean {
+  if (!notifAllowed(KIND_TYPE[payload.kind])) return false;
   listeners.forEach((fn) => fn(payload));
   if (permissionState() === 'granted' && document.hidden) {
     const system = new Notification(payload.title, {
@@ -103,5 +103,35 @@ export function pushNotification(payload: NotifyPayload) {
       system.close();
       window.location.assign('/notifications');
     };
+  }
+  return true;
+}
+
+/* The daily learning reminder. One time (luxa-learn-ia hour), one switch (reminder) and the chosen weekdays
+   (luxa-learn-days, 0 = Sunday), all written by the learning settings. It fires once a day, inside the hour that
+   starts at the chosen time, and only while the site is open. */
+export function learningReminderDue(at: Date = new Date()): boolean {
+  try {
+    const raw = window.localStorage.getItem('luxa-learn-ia');
+    const learn = raw ? (JSON.parse(raw) as { reminder?: boolean; hour?: string }) : {};
+    if (learn.reminder === false) return false;
+    const daysRaw = window.localStorage.getItem('luxa-learn-days');
+    const days = daysRaw ? (JSON.parse(daysRaw) as number[]) : [0, 1, 2, 3, 4, 5, 6];
+    if (!days.includes(at.getDay())) return false;
+    const start = minutes(learn.hour, 19 * 60);
+    const now = at.getHours() * 60 + at.getMinutes();
+    if (!(now >= start && now < start + 60)) return false;
+    const today = at.toLocaleDateString('en-CA');
+    return window.localStorage.getItem('luxa-reminder-last') !== today;
+  } catch {
+    return false;
+  }
+}
+
+export function markLearningReminder(at: Date = new Date()) {
+  try {
+    window.localStorage.setItem('luxa-reminder-last', at.toLocaleDateString('en-CA'));
+  } catch {
+    /* a browser that refuses storage simply asks again next minute */
   }
 }
