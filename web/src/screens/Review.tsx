@@ -115,19 +115,19 @@ export function Review() {
           <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
             <li className="flex items-baseline justify-between gap-2">
               <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{r.capLabel}</span>
-              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+              <b className="text-[calc(13.5px*var(--ui-scale,1))] font-bold text-ink">
                 {cap === null ? r.capNone : count(cap, lang, r.cardForms)}
               </b>
             </li>
             <li className="flex items-baseline justify-between gap-2">
               <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{r.usedLabel}</span>
-              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+              <b className="text-[calc(13.5px*var(--ui-scale,1))] font-bold text-ink">
                 {used === 0 ? zero(lang).none : count(used, lang, r.cardForms)}
               </b>
             </li>
             <li className="flex items-baseline justify-between gap-2">
               <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{r.tomorrowLabel}</span>
-              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+              <b className="text-[calc(13.5px*var(--ui-scale,1))] font-bold text-ink">
                 {missedNow === 0 ? zero(lang).none : count(missedNow, lang, r.cardForms)}
               </b>
             </li>

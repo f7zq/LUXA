@@ -65,10 +65,12 @@ export function Lesson() {
                       : l.levelProgress.replace('{a}', num(finished, lang)).replace('{b}', num(PER_LEVEL, lang))
                     : l.levelLocked;
               return (
-                <li key={v.id} className="flex items-center gap-2">
+                <li key={v.id} className={'flex items-center gap-2 ' + (note === l.levelLocked ? 'opacity-55' : '')}>
                   <span className="w-[74px] flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">{v.name}</span>
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface2">
-                    <div className="h-full rounded-full bg-goldgrad" style={{ width: Math.round((finished / PER_LEVEL) * 100) + '%' }} />
+                    {note === l.levelLocked ? null : (
+                      <div className="h-full rounded-full bg-goldgrad" style={{ width: Math.round((finished / PER_LEVEL) * 100) + '%' }} />
+                    )}
                   </div>
                   <span className="w-[68px] flex-none text-end text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{note}</span>
                 </li>

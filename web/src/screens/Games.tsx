@@ -99,7 +99,7 @@ export function Games() {
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{inLevel === 0 ? zero(lang).notStarted : g.levelSubFmt.replace('{a}', num(inLevel, lang)).replace('{b}', num(100, lang))}</span>
             </div>
             <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
-              {s.streak > 0 ? g.streakChip.replace('{n}', num(s.streak, lang)) : null}
+              {s.streak > 0 ? g.streakChip.replace('{n}', count(s.streak, lang, g.streakForms)) : null}
             </span>
           </div>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">

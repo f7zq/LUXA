@@ -7,7 +7,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Icon } from '../ui/icons';
 import { useStore } from '../store';
-import { num } from '../lib/numbers';
+import { count, num } from '../lib/numbers';
 
 /* 74 · 75 — /unit/3. صفحة الوحدة: أنشطتها الأربعة بحالتها، اختبار الوحدة، ومفردات الوحدة.
    الأرقام والكلمات نفسها بيانات في الملف ده، مش في القاموس، فمابتمرّش على الترجمة. */
@@ -116,7 +116,7 @@ export function Unit3() {
             <>
               <b className="mt-1 block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{u.est.fmt.replace('{n}', num(estMin, lang))}</b>
               <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
-                {u.est.source.replace('{s}', num(Math.round(per), lang)).replace('{c}', num(logged.length, lang))}
+                {u.est.source.replace('{s}', count(Math.round(per), lang, u.est.secForms)).replace('{c}', count(logged.length, lang, u.est.stepForms))}
               </p>
             </>
           ) : (

@@ -1683,7 +1683,8 @@ export const en: Dict = {
     levelSubFmt: '{a} of {b} points to the next level',
     yourPoints: 'Your points',
     howPoints: 'How points are earned?',
-    streakChip: '{n} days',
+    streakChip: '{n}',
+    streakForms: { zero: 'days', one: 'day', two: 'days', few: 'days', many: 'days', other: 'days' },
     level: {
       title: 'Level 7 · active player',
       sub: '450 of 600 points to the next level',
@@ -2029,7 +2030,8 @@ cards: [
     },
     review: {
       title: 'Review due',
-      dueFmt: '{n} words due today',
+      dueFmt: '{n} due today',
+      dueForms: { zero: 'words', one: 'word', two: 'words', few: 'words', many: 'words', other: 'words' },
       dueNone: 'Nothing is due today',
       cta: 'Review now',
     },
@@ -2440,6 +2442,8 @@ cards: [
         source: 'Worked out from the average {s} seconds between two steps in your own log ({c} steps), not from one fixed number for everyone.',
         none: 'No estimate until you finish your first step: the estimate is worked out from your log, not from a fixed number.',
         rule: 'The estimate recalculates every time you finish a step.',
+        secForms: { zero: 'seconds', one: 'second', two: 'seconds', few: 'seconds', many: 'seconds', other: 'seconds' },
+        stepForms: { zero: 'steps', one: 'step', two: 'steps', few: 'steps', many: 'steps', other: 'steps' },
       },
       gram: {
         title: 'Grammar notes',

@@ -1605,7 +1605,8 @@ export const games = {
   levelSubFmt: '{a} من {b} نقطة للمستوى التالي',
   yourPoints: 'نقاطك',
   howPoints: 'كيف تُكسب النقاط؟',
-  streakChip: '{n} يوم',
+  streakChip: '{n}',
+  streakForms: { zero: 'يوم', one: 'يوم', two: 'يومان', few: 'أيام', many: 'يوم', other: 'يوم' },
   level: {
     title: 'المستوى ٧ · لاعب نشط',
     sub: '٤٥٠ من ٦٠٠ نقطة للمستوى التالي',
@@ -1961,7 +1962,8 @@ export const learn = {
   },
   review: {
     title: 'مراجعة مستحقة',
-    dueFmt: '{n} كلمة مستحقة اليوم',
+    dueFmt: '{n} مستحقة اليوم',
+    dueForms: { zero: 'كلمة', one: 'كلمة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', other: 'كلمة' },
     dueNone: 'لا شيء مستحق اليوم',
     cta: '⟦راجع|راجعي⟧ الآن',
   },
@@ -2376,6 +2378,8 @@ export const unit = {
     source: 'محسوب من متوسط {s} ثانية بين كل خطوتين في سجلك ({c} خطوة)، لا من رقم ثابت للجميع.',
     none: 'لا تقدير قبل أن تُنهي أول خطوة، فالتقدير يُحسب من سجلك لا من رقم ثابت.',
     rule: 'التقدير يعيد حساب نفسه كل مرة تُنهي فيها خطوة.',
+    secForms: { zero: 'ثانية', one: 'ثانية', two: 'ثانيتين', few: 'ثوانٍ', many: 'ثانية', other: 'ثانية' },
+    stepForms: { zero: 'خطوة', one: 'خطوة', two: 'خطوتين', few: 'خطوات', many: 'خطوة', other: 'خطوة' },
   },
   gram: {
     title: 'ملاحظات القواعد',

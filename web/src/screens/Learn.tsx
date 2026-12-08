@@ -9,7 +9,7 @@ import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { DAY_STEPS, PLAN_DAYS, dueWords, planDay, stepsToday } from '../lib/progress';
-import { num } from '../lib/numbers';
+import { count, num } from '../lib/numbers';
 import { zero } from '../lib/zero';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
@@ -163,7 +163,7 @@ function Review({ onOpen }: { onOpen: () => void }) {
     <section className="card flex items-center justify-between gap-2.5 p-3">
       <div className="min-w-0">
         <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{r.title}</b>
-        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{due > 0 ? r.dueFmt.replace('{n}', num(due, lang)) : r.dueNone}</span>
+        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{due > 0 ? r.dueFmt.replace('{n}', count(due, lang, r.dueForms)) : r.dueNone}</span>
       </div>
       <button
         type="button"
