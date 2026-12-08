@@ -233,6 +233,7 @@ export const ROUTE_REDIRECTS: Record<string, string> = {
   '/questions': '/practice?mode=questions',
   /* 12-SITE-IA · طبقة المجتمع: C10 وC11 صارا تبويبين داخل C9، وC12 حالة منه. */
   '/community/hub': '/communities?tab=hub',
+  '/community': '/communities',
   '/messages/reply': '/messages/thread?mode=reply',
   '/messages/emoji': '/messages/thread?mode=emoji',
   '/points': '/profile?tab=points',

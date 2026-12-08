@@ -2128,6 +2128,7 @@ cards: [
       },
       twofa: {
         title: 'Two-step verification',
+        unavailable: 'Not available in this build: no server checks the code, and there is no key to pair with an app.',
         off: 'Off · protects your account with a code from your authenticator app',
         on: 'On · protects your account with a code from your authenticator app',
         enabled: 'Two-step verification is on',

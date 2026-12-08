@@ -232,7 +232,7 @@ export function SettingsIndex() {
 }
 
 export function SettingsAccess() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const a = t.settingsIA.access;
   const s = t.profile.settings;
   const sec = t.security;
@@ -244,10 +244,8 @@ export function SettingsAccess() {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
   };
-  const [twoFa, setTwoFa] = useStored('luxa-2fa', false);
   const [newDevice, setNewDevice] = useStored('luxa-alert-device', true);
   const [recheck, setRecheck] = useStored('luxa-recheck', true);
-  const [codes, setCodes] = useState(8);
   const [apps, setApps] = useState([a.appGoogle, a.appApple]);
   const [email, setEmail] = useState(store.profile.email || s.email.value);
   const [editing, setEditing] = useState(false);
@@ -310,15 +308,17 @@ export function SettingsAccess() {
           <LinkRow icon="mail" title={s.email.title} sub={`${email} · ${s.email.private}`} onClick={() => setEditing(true)} />
         )}
         <LinkRow icon="shield" title={a.password} sub={s.password.sub} onClick={() => nav('/settings/access/password')} />
-        <ToggleRow
-          title={s.twofa.title}
-          sub={twoFa ? s.twofa.on : s.twofa.off}
-          on={twoFa}
-          onChange={() => {
-            setTwoFa(!twoFa);
-            say(twoFa ? s.twofa.disabled : s.twofa.enabled);
-          }}
-        />
+        {/* A switch here would promise a second factor this build cannot enforce: there is no secret in the store and
+            no server to check a code, so the row states that instead of flipping to «on» and claiming protection. */}
+        <div className="flex items-start gap-2.5 px-3.5 py-3">
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+            <Icon name="shield" size={15} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s.twofa.title}</b>
+            <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{s.twofa.unavailable}</span>
+          </div>
+        </div>
         <LinkRow icon="key" title={a.passkeys} sub={a.passkeysSub} onClick={() => say(a.noKey)} />
         <div className="flex items-center gap-2.5 px-3.5 py-3">
           <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
@@ -329,20 +329,8 @@ export function SettingsAccess() {
             <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{sec.recoverySub}</span>
           </div>
           <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
-            {fill(sec.codesLeft, { n: codes })}
+            {lang === 'ar' ? 'غير متاحة' : 'Unavailable'}
           </span>
-        </div>
-        <div className="px-3.5 py-3">
-          <button
-            type="button"
-            onClick={() => {
-              setCodes(8);
-              say(fill(sec.regenDone, { n: 8 }));
-            }}
-            className="min-h-11 w-full rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
-          >
-            {sec.regen}
-          </button>
         </div>
         <ToggleRow
           title={a.newDevice}

@@ -6,6 +6,7 @@ import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
 import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
@@ -130,8 +131,8 @@ export function LessonWord() {
           <h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">
             {unit}
           </h1>
-          <span className="ms-auto flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-            3 / 6
+          <span className="ms-auto flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
+            {num(i + 1, lang)} / {num(WORDS.length, lang)}
           </span>
         </>
       }

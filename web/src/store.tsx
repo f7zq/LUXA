@@ -858,12 +858,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         patch((p) => ({ ...p, posts: [], commentLog: [], comments: {}, liked: {}, pinnedComment: {}, claps: {} })),
       clearMessages: () => patch((p) => ({ ...p, sent: [], convos: [] })),
       resetAll: () => {
-        for (const k of ['luxa-theme', 'luxa-notif-prefs', 'luxa-lang']) {
-          try {
-            localStorage.removeItem(k);
-          } catch {
-            /* nothing to do */
-          }
+        /* Full deletion takes every key this app wrote, not a hand-kept list of three: the billing profile, the
+           language, the appearance, the admin drafts and the plan limits all live under their own `luxa-` keys,
+           and a name and a tax number left behind are still the reader's data. */
+        try {
+          for (const k of Object.keys(localStorage)) if (k.startsWith('luxa')) localStorage.removeItem(k);
+        } catch {
+          /* storage unavailable: the state below is still cleared */
         }
         setS(EMPTY);
       },
