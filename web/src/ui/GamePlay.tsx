@@ -239,10 +239,12 @@ function Sentence({ words, onScore, onFinish }: BodyProps) {
   return (
     <div className="flex flex-col gap-2.5">
       <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{p.arrange}</span>
-      <div className="min-h-[42px] rounded-[10px] border border-line bg-surface2 px-2 py-2 font-en text-[calc(11.5px*var(--ui-scale,1))] text-ink" dir="ltr">
+      <div className="min-h-[42px] rounded-[10px] border border-line bg-surface2 px-2 py-2 text-start font-en text-[calc(11.5px*var(--ui-scale,1))] text-ink" dir="ltr">
         {picked.join(' ')}
       </div>
-      <div className="flex flex-wrap gap-1.5">
+      {/* The English words read left to right even inside the RTL page, so the pool carries its own direction and the
+          sentence is built in the order the reader taps, not in the order the chips happen to be laid out. */}
+      <div dir="ltr" className="flex flex-wrap justify-start gap-1.5">
         {pool.map((x) => (
           <button
             key={x.k}

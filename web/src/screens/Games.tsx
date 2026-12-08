@@ -28,7 +28,7 @@ const GAME_ICON: Record<string, IconName> = {
 
 /* Arabic counts a small number differently from a large one, so the play count is worded, not glued to a noun. */
 function playsLabel(n: number, lang: string) {
-  if (n === 0) return lang === 'ar' ? 'لسه ما اتلعبتش' : 'not played yet';
+  if (n === 0) return lang === 'ar' ? 'لم تُلعب بعد' : 'not played yet';
   if (lang !== 'ar') return n === 1 ? '1 play' : `${n} plays`;
   if (n === 1) return 'مرة واحدة';
   if (n === 2) return 'مرتين';
