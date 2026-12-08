@@ -1729,6 +1729,7 @@ export const en: Dict = {
       sameBest: 'The same as your best round ({prev}).',
       belowBest: 'Below your best round ({prev}) by {diff}.',
       earned: 'You added {n} points to your balance.',
+      pointForms: { zero: 'points', one: 'point', two: 'points', twoAcc: 'points', few: 'points', many: 'points', other: 'points' },
       again: 'Play again',
       spellingHint: 'Write the English word that means this.',
       hear: 'Hear the word',

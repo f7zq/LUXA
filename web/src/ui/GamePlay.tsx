@@ -4,7 +4,7 @@ import { useStore, REWARD } from '../store';
 import { Icon } from './icons';
 import { deck, shuffle, type GameWord } from '../content/gameDeck';
 import { canSpeak, speak } from '../lib/speech';
-import { num } from '../lib/numbers';
+import { count, num } from '../lib/numbers';
 
 export type GameId = 'spelling' | 'race' | 'listening' | 'sentence' | 'guess' | 'duel';
 
@@ -54,15 +54,15 @@ export function GamePlay({ game, reward, onClose }: { game: GameId; reward?: num
           </button>
         </div>
         <div className="flex items-center justify-between text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-          <span>{p.score}: <b className="text-ink2">{num(score, lang)}</b></span>
-          <span>{p.best}: <b className="text-ink2">{num(best, lang)}</b></span>
+          <span>{p.score}: <b className="text-ink2">{count(score, lang, p.pointForms)}</b></span>
+          <span>{p.best}: <b className="text-ink2">{best === 0 ? '—' : num(best, lang)}</b></span>
         </div>
 
         {over ? (
           <div className="flex flex-col items-center gap-2 py-4 text-center">
             {/* A bare zero is a dot on the screen: the number carries its label here. */}
             <b className="text-[calc(15px*var(--ui-scale,1))] font-bold text-goldBright">
-              {p.score}: {num(score, lang)}
+              {p.score}: {count(score, lang, p.pointForms)}
             </b>
             <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{p.finished}</span>
             <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2" data-round-read="1">
