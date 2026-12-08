@@ -2750,6 +2750,7 @@ export const en: Dict = {
       normal: 'Normal',
       heavy: 'Heavy',
       interval: 'Resulting interval: {n} days',
+      pronSec: 'Pronunciation',
       pron: 'Automatic pronunciation',
       pronSub: 'Speaks the word as it appears; its speed sits below.',
       speedT: 'Speaking speed',

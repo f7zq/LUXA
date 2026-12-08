@@ -866,12 +866,14 @@ function PillRow({
   value,
   options,
   onPick,
+  cols = 0,
 }: {
   title: string;
   sub: string;
   value: string;
   options: { key: string; label: string }[];
   onPick: (key: string) => void;
+  cols?: number;
 }) {
   return (
     <div className="flex flex-col gap-2 px-3.5 py-3">
@@ -879,7 +881,7 @@ function PillRow({
         <b className="block text-[12.5px] font-bold text-ink">{title}</b>
         <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
       </span>
-      <div className="flex gap-1.5">
+      <div className={cols === 2 ? 'grid grid-cols-2 gap-1.5' : 'flex gap-1.5'}>
         {options.map((o) => (
           <button
             key={o.key}
@@ -1314,7 +1316,7 @@ export function SettingsLearning() {
           <p className="m-0 px-3.5 pb-3 text-[10.5px] font-semibold text-goldBright">{fill(a.interval, { n: GAP[String(v.pace)] ?? 2 })}</p>
         </Section>
 
-        <Section title={a.exercise}>
+        <Section title={a.pronSec}>
           <ToggleRow title={a.pron} sub={a.pronSub} on={Boolean(v.pron)} onChange={() => set('pron', !v.pron)} />
           <PillRow
             title={a.speedT}
@@ -1327,6 +1329,9 @@ export function SettingsLearning() {
             ]}
             onPick={(k) => set('speed', k)}
           />
+        </Section>
+
+        <Section title={a.exercise}>
           <PillRow
             title={a.exercise}
             sub={a.exerciseSub}
@@ -1337,6 +1342,7 @@ export function SettingsLearning() {
               { key: 'listen', label: a.listen },
               { key: 'cards', label: a.cards },
             ]}
+            cols={2}
             onPick={(k) => set('exercise', k)}
           />
         </Section>
