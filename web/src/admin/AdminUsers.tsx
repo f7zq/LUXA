@@ -171,7 +171,8 @@ export function AdminUsers() {
         <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0">
           {(['owner', 'admin', 'editor', 'moderator'] as Role[]).map((r) => (
             <li key={r} className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
-              <b className="font-semibold text-ink2">{u.roles[r]}</b> · {ROLE_SECTIONS[r].map((k) => c.nav[k]).join('، ')}
+              <b className="font-semibold text-ink2">{u.roles[r]}</b> · {u.roleDef[r]}
+              <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3/80">{ROLE_SECTIONS[r].map((k) => c.nav[k]).join('، ')}</span>
             </li>
           ))}
         </ul>
