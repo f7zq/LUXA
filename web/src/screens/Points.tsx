@@ -20,6 +20,9 @@ const RULES: { key: 'word' | 'practice' | 'game' | 'lesson' | 'assessment'; n: n
 /** One level is 100 points: the same step the account card already uses. */
 const LEVEL_STEP = 100;
 
+/* Points come from learning activity, never from posts, so each row opens the screen that earned it. */
+const SOURCE = { word: '/lesson/new-word', practice: '/review', game: '/games', lesson: '/lesson', assessment: '/daily-assessment' } as const;
+
 export function Points({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, lang } = useI18n();
   const d = t.pointsPage;
@@ -71,13 +74,12 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
           ) : (
             <ul className="m-0 mt-2 flex list-none flex-col p-0">
               {log.slice(0, 12).map((e, i) => (
-                <li
-                  key={e.id}
-                  className={'flex items-center gap-2 py-2 text-sm2 ' + (i ? 'border-t border-line' : '')}
-                >
-                  <span className="min-w-0 flex-1 truncate text-ink2">{d.earned[e.label]}</span>
-                  <span className="flex-none font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{when(e.at)}</span>
-                  <b className="flex-none font-en text-goldBright">+{num(e.n, lang)}</b>
+                <li key={e.id} className={i ? 'border-t border-line' : ''}>
+                  <Link to={SOURCE[e.label]} className="flex min-h-[44px] items-center gap-2 py-2 text-sm2 no-underline">
+                    <span className="min-w-0 flex-1 truncate text-ink2">{d.earned[e.label]}</span>
+                    <span className="flex-none font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{when(e.at)}</span>
+                    <b className="flex-none font-en text-goldBright">+{num(e.n, lang)}</b>
+                  </Link>
                 </li>
               ))}
             </ul>
