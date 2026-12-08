@@ -2762,7 +2762,7 @@ export const placement = {
   kickerAr: 'اختبار تحديد المستوى',
   subtitle: '⟦حدد|حددي⟧ مستواك أولًا',
   subtitleSet: 'مستواك الحالي: الوحدة {u}',
-  roundChip: 'الجولة ٣',
+  roundChip: 'الجولة الثالثة',
   progress: '{n} / 15',
   prompt: '⟦اختر|اختاري⟧ الكلمة الصحيحة',
   easier: '⟦اختر|اختاري⟧ مستوى أسهل بدرجة',
@@ -2783,6 +2783,7 @@ export const placement = {
   manualDone: 'تم ضبط مستواك على الوحدة {u}',
   historyTitle: 'آخر النتائج',
   unitWord: 'الوحدة {u}',
+  unitWords: ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة'],
   manualChip: 'يدوي',
   measureChip: 'قياس',
   about: {

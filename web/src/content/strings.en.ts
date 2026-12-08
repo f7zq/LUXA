@@ -2812,7 +2812,7 @@ cards: [
       kickerAr: '',
       subtitle: 'Set your level first',
       subtitleSet: 'Your current level: unit {u}',
-      roundChip: 'Round 3',
+      roundChip: 'Round three',
       progress: '{n} / 15',
       prompt: 'Pick the right word',
       easier: 'Choose a level one step easier',
@@ -2833,6 +2833,7 @@ cards: [
       manualDone: 'Your level is now unit {u}',
       historyTitle: 'Last results',
       unitWord: 'Unit {u}',
+      unitWords: ['One', 'Two', 'Three', 'Four', 'Five'],
       manualChip: 'by hand',
       measureChip: 'measured',
       about: {

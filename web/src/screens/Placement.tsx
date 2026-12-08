@@ -73,6 +73,8 @@ export function Placement() {
   /* المستوى المعروض هو آخر سطر في السجل، فالتغيير اليدوي بينعكس على نفس الكارت. */
   const last = history[0];
   const level = last ? last.unit : null;
+  /* أرقام الوحدات من واحد لخمسة تتكتب بالكلمات: ٥ في خط الواجهة بيتقري صفر. */
+  const uWord = (u: number): string => (p.unitWords && p.unitWords[u - 1]) || num(u, lang);
   const showCard = level !== null && (done || step === 0);
 
   const choose = (i: number) => {
@@ -195,24 +197,24 @@ export function Placement() {
             <section className="rounded-[12px] border border-gold/40 bg-gold/[0.08] px-3.5 py-3">
               <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.resultTitle}</h2>
               <b className="mt-1 block text-[calc(14px*var(--ui-scale,1))] font-bold text-goldBright">
-                {p.resultStart.replace('{u}', num(last.unit, lang))}
+                {p.resultStart.replace('{u}', uWord(last.unit))}
                 <span className="ms-2 rounded-full border border-gold/40 px-2 py-0.5 align-middle text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">
                   {last.manual ? p.manualChip : p.measureChip}
                 </span>
               </b>
               <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">
                 {last.manual
-                  ? p.manualWhy.replace('{u}', num(last.unit, lang))
+                  ? p.manualWhy.replace('{u}', uWord(last.unit))
                   : p.resultWhy
                       .replace('{r}', num(last.right, lang))
                       .replace('{a}', num(last.answered, lang))
-                      .replace('{u}', num(last.unit, lang))}
+                      .replace('{u}', uWord(last.unit))}
               </p>
               <Link
                 to="/lesson"
                 className="mt-2 grid h-10 place-items-center rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
               >
-                {p.resultCta.replace('{u}', num(last.unit, lang))}
+                {p.resultCta.replace('{u}', uWord(last.unit))}
               </Link>
             </section>
           ) : null}
@@ -228,14 +230,14 @@ export function Placement() {
                   data-manual={u}
                   onClick={() => {
                     setHistory([{ at: new Date().toISOString(), unit: u, right: 0, answered: 0, manual: true }, ...history].slice(0, 3));
-                    say(p.manualDone.replace('{u}', num(u, lang)));
+                    say(p.manualDone.replace('{u}', uWord(u)));
                   }}
                   className={
                     'h-9 rounded-[9px] border text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                     (level === u && last?.manual ? 'border-gold bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink2')
                   }
                 >
-                  {p.unitWord.replace('{u}', num(u, lang))}
+                  {p.unitWord.replace('{u}', uWord(u))}
                 </button>
               ))}
             </div>
@@ -245,7 +247,7 @@ export function Placement() {
                 <ul className="m-0 flex list-none flex-col gap-1 p-0">
                   {history.map((h) => (
                     <li key={h.at} className="flex items-baseline justify-between gap-2 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                      <span>{p.unitWord.replace('{u}', num(h.unit, lang))}</span>
+                      <span>{p.unitWord.replace('{u}', uWord(h.unit))}</span>
                       <span>
                         {h.manual ? p.manualChip : p.measureChip} ·{' '}
                         {new Date(h.at).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' })}
