@@ -56,6 +56,17 @@ const P = {
 export type IconName = keyof typeof P;
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  /* The three dots are drawn as filled circles: as stroke segments they were a hairline at 15px and the button
+     read as an empty square. */
+  if (name === 'dots') {
+    return (
+      <svg viewBox='0 0 24 24' width={size} height={size} aria-hidden='true' fill='currentColor' stroke='none'>
+        <circle cx='6' cy='12' r='1.9' />
+        <circle cx='12' cy='12' r='1.9' />
+        <circle cx='18' cy='12' r='1.9' />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
       <path d={P[name]} />
