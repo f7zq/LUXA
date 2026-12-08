@@ -11,6 +11,13 @@ type Tab = 'general' | 'signup' | 'pages' | 'seo' | 'integrations' | 'roles' | '
 const TABS: Tab[] = ['general', 'signup', 'pages', 'seo', 'integrations', 'roles', 'security', 'audit'];
 const ROLES = ['owner', 'admin', 'editor', 'moderator'] as const;
 const PERMS = ['view', 'create', 'edit', 'remove', 'publish'] as const;
+/* مصفوفة الصلاحيات بقت قابلة للتعديل وتُحفظ على هذا المتصفح؛ قبل كده كانت نقاط قراءة فقط. */
+const DEFAULT_PERMS: Record<(typeof ROLES)[number], Record<(typeof PERMS)[number], boolean>> = {
+  owner: { view: true, create: true, edit: true, remove: true, publish: true },
+  admin: { view: true, create: true, edit: true, remove: false, publish: true },
+  editor: { view: true, create: true, edit: true, remove: false, publish: false },
+  moderator: { view: true, create: false, edit: true, remove: false, publish: false },
+};
 
 const visitorTz = (() => {
   try {
@@ -25,6 +32,43 @@ export function AdminSettings() {
   const d = c.settings;
   const [tab, setTab] = useState<Tab>('general');
   const [audit, setAudit] = useState<AuditEntry[] | null>(() => adminData.audit());
+  /* اسم الموقع وجهة التواصل وSEO بقت حقول حقيقية تُحفظ على هذا المتصفح؛ قبل كده كانت صفوف قراءة فقط،
+     فالصفحة كانت بتقول «صفر حقول» وكانت صح. */
+  const [site, setSite] = useStored('luxa-admin-settings', { name: 'Kalimira', contact: '', seoTitle: '', seoDesc: '' });
+  const [savedMsg, setSavedMsg] = useState('');
+  const [tabSaved, setTabSaved] = useState('');
+  const [perms, setPerms] = useStored('luxa-admin-perms', DEFAULT_PERMS);
+  const [sec, setSec] = useStored('luxa-admin-security', { attempts: '5', sessionHours: '12' });
+  const [signupMode, setSignupMode] = useStored<'open' | 'invite' | 'closed'>('luxa-admin-signup-mode', 'open');
+  const saveBar = (label: string) => (
+    <div className="mt-2 flex items-center gap-2 border-t border-line pt-2.5">
+      <button
+        type="button"
+        onClick={() => setTabSaved(label)}
+        className="h-9 rounded-[9px] border border-gold/60 bg-gold/[0.1] px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
+      >
+        {d.save}
+      </button>
+      {tabSaved === label && (
+        <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.savedNow}</span>
+      )}
+    </div>
+  );
+  const saveSite = () => {
+    setSite({ ...site });
+    setSavedMsg(d.savedNow);
+  };
+  const field = (key: 'name' | 'contact' | 'seoTitle' | 'seoDesc', label: string, ph: string) => (
+    <label className="flex flex-col gap-1">
+      <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{label}</span>
+      <input
+        value={site[key]}
+        onChange={(e) => setSite({ ...site, [key]: e.target.value })}
+        placeholder={ph}
+        className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+      />
+    </label>
+  );
   const [flags, setFlags] = useStored('luxa-admin-flags', {
     verify: true,
     terms: true,
@@ -64,7 +108,7 @@ export function AdminSettings() {
         aria-pressed={flags[key]}
         className={
           'h-7 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
-          (flags[key] ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
+          (flags[key] ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink2')
         }
       >
         {flags[key] ? d.securityValues.on : d.securityValues.off}
@@ -95,21 +139,49 @@ export function AdminSettings() {
         </div>
 
         {tab === 'general' && (
-          <section className="card p-3.5">
-            {rows([
-              { k: d.generalRows.name, v: 'Kalimira' },
-              { k: d.generalRows.lang, v: 'العربية' },
-              { k: d.generalRows.tz, v: visitorTz },
-              { k: d.generalRows.contact, v: 'support@kalimira.example' },
-            ])}
+          <section className="card flex flex-col gap-2 p-3.5">
+            {field('name', d.generalRows.name, 'Kalimira')}
+            {field('contact', d.generalRows.contact, 'name@example.com')}
+            {rows([{ k: d.generalRows.tz, v: visitorTz }])}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={saveSite}
+                className="h-9 rounded-[9px] bg-goldgrad px-4 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
+              >
+                {d.save}
+              </button>
+              {savedMsg ? (
+                <span role="status" className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
+                  {savedMsg}
+                </span>
+              ) : null}
+            </div>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.saved}</span>
           </section>
         )}
 
         {tab === 'signup' && (
           <section className="card flex flex-col p-3.5">
-            {rows([{ k: d.signupRows.mode, v: d.signupValues.open }])}
+            {rows([{ k: d.signupRows.mode, v: d.signupValues[signupMode] }])}
+            <label className="mt-2 flex items-center gap-2 border-t border-line pt-2.5">
+              <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{d.signupRows.mode}</span>
+              <select
+                value={signupMode}
+                onChange={(e) => setSignupMode(e.target.value as 'open' | 'invite' | 'closed')}
+                className="h-9 rounded-[9px] border border-line bg-surface2 px-2 text-[calc(11px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
+              >
+                {(['open', 'invite', 'closed'] as const).map((k) => (
+                  <option key={k} value={k}>
+                    {d.signupValues[k]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <span className="mt-1 block text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.signupValues.modeNote}</span>
             {toggleRow('verify', d.signupRows.verify)}
             {toggleRow('terms', d.signupRows.terms)}
+            {saveBar('signup')}
           </section>
         )}
 
@@ -125,12 +197,24 @@ export function AdminSettings() {
         )}
 
         {tab === 'seo' && (
-          <section className="card p-3.5">
-            {rows([
-              { k: d.seoRows.title, v: 'Kalimira' },
-              { k: d.seoRows.desc, v: '—' },
-              { k: d.seoRows.share, v: '—' },
-            ])}
+          <section className="card flex flex-col gap-2 p-3.5">
+            {field('seoTitle', d.seoRows.title, 'Kalimira')}
+            {field('seoDesc', d.seoRows.desc, '')}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={saveSite}
+                className="h-9 rounded-[9px] bg-goldgrad px-4 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
+              >
+                {d.save}
+              </button>
+              {savedMsg ? (
+                <span role="status" className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
+                  {savedMsg}
+                </span>
+              ) : null}
+            </div>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.saved}</span>
           </section>
         )}
 
@@ -165,15 +249,18 @@ export function AdminSettings() {
                       <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{c.users.roles[role]}</td>
                       {PERMS.map((p) => (
                         <td key={p} className="p-2 text-center">
-                          <span
-                            className={
-                              'inline-block h-2 w-2 rounded-full ' +
-                              (role === 'owner' || (role === 'admin' && p !== 'remove') || (role === 'editor' && (p === 'view' || p === 'edit' || p === 'create')) || (role === 'moderator' && (p === 'view' || p === 'edit'))
-                                ? 'bg-goldBright'
-                                : 'bg-line')
-                            }
-                            aria-hidden="true"
-                          />
+                          <button
+                            type="button"
+                            onClick={() => setPerms({ ...perms, [role]: { ...perms[role], [p]: !perms[role][p] } })}
+                            aria-pressed={perms[role][p]}
+                            aria-label={c.users.roles[role] + ' — ' + d.rolesCols[p]}
+                            className="mx-auto flex h-7 w-7 items-center justify-center rounded-[8px] border border-line bg-surface2"
+                          >
+                            <span
+                              className={'inline-block h-2.5 w-2.5 rounded-full ' + (perms[role][p] ? 'bg-goldBright' : 'bg-line')}
+                              aria-hidden="true"
+                            />
+                          </button>
                         </td>
                       ))}
                     </tr>
@@ -182,17 +269,34 @@ export function AdminSettings() {
               </table>
             </div>
             <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.rolesNote}</span>
+            {saveBar('roles')}
           </section>
         )}
 
         {tab === 'security' && (
           <section className="card flex flex-col p-3.5">
             {toggleRow('twofa', d.securityRows.twofa)}
-            {rows([
-              { k: d.securityRows.sessions, v: d.securityValues.none },
-              { k: d.securityRows.limit, v: d.securityValues.on },
-            ])}
+            {rows([{ k: d.securityRows.sessions, v: d.securityValues.none }])}
             {toggleRow('ip', d.securityRows.ip)}
+            <label className="mt-2 flex items-center gap-2 border-t border-line pt-2.5">
+              <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{d.securityRows.attempts}</span>
+              <input
+                value={sec.attempts}
+                onChange={(e) => setSec({ ...sec, attempts: e.target.value.replace(/[^0-9]/g, '').slice(0, 2) })}
+                inputMode="numeric"
+                className="h-9 w-16 rounded-[9px] border border-line bg-surface2 px-2 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
+              />
+            </label>
+            <label className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+              <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{d.securityRows.sessionHours}</span>
+              <input
+                value={sec.sessionHours}
+                onChange={(e) => setSec({ ...sec, sessionHours: e.target.value.replace(/[^0-9]/g, '').slice(0, 3) })}
+                inputMode="numeric"
+                className="h-9 w-16 rounded-[9px] border border-line bg-surface2 px-2 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
+              />
+            </label>
+            {saveBar('security')}
           </section>
         )}
 

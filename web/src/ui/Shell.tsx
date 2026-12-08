@@ -137,14 +137,14 @@ function BarSearch() {
       <Link
         to="/search"
         aria-label={t.app.search}
-        className="order-1 grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink3 lg:hidden"
+        className="order-1 grid h-10 w-10 flex-none place-items-center rounded-[13px] border border-line bg-surface2 text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 lg:hidden"
       >
-        <Icon name="search" size={17} />
+        <Icon name="search" size={18} />
       </Link>
       <div ref={box} className="relative order-1 hidden lg:mx-auto lg:block lg:h-9 lg:max-w-[520px] lg:flex-1">
         <div className="flex h-9 items-center gap-2 rounded-full border border-line bg-surface3 px-3">
           <span className="flex-none text-ink3">
-            <Icon name="search" size={17} />
+            <Icon name="search" size={18} />
           </span>
           <input
             ref={field}
@@ -249,7 +249,11 @@ export function TopBar() {
      screen instead of stacking a second, dead one above it. The control's own box stays behind as an empty slot,
      because it is what holds the two marks at the far edge: without it the account and messages jump across the
      bar on that one screen. Every screen therefore draws the same bar, with the same height and inset. */
-  const onSearch = useLocation().pathname === '/search';
+  const here = useLocation().pathname;
+  const onSearch = here === '/search';
+  /* the mark for the screen you are on is lit, the way a pressed control reads: same capsule, gold edge and
+     gold glyph, so the row never grows a second shape. */
+  const onNotif = here === '/notifications';
   const unread = s.stress ? t.notifications.items.filter((n) => n.unread && !s.notifRead.includes(n.id)).length : 0;
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
@@ -267,7 +271,7 @@ export function TopBar() {
           direction mirrors the group, so the order classes give that shape in Arabic and English alike without
           a second set of rules. At lg the group dissolves into the row, so the search field centres between the
           brand and the account as the desktop mockup draws it. */}
-      <div className="ms-auto flex items-center gap-2.5 lg:contents">
+      <div className="ms-auto flex items-center gap-2 lg:contents">
         {/* A member sees their account and their notifications; a visitor sees the two ways in, so the site can be
             read first and the account made after. The sign-in link waits for a wide phone to keep the bar on one
             line at 320, and the sign-up button is the one gold mark the bar carries. */}
@@ -279,16 +283,19 @@ export function TopBar() {
             <Link
               to="/messages"
               aria-label={t.app.messages}
-              className="order-2 hidden h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:order-2 lg:grid"
+              className="order-2 hidden h-10 w-10 flex-none place-items-center rounded-[13px] border border-line bg-surface2 text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 lg:order-2 lg:grid"
             >
-              <Icon name="message" size={17} />
+              <Icon name="message" size={18} />
             </Link>
             <Link
               to="/notifications"
               aria-label={t.app.notifications}
-              className="order-3 relative grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface3 text-ink2 lg:hidden"
+              className={
+                'order-3 relative grid h-10 w-10 flex-none place-items-center rounded-[13px] border transition-colors lg:hidden ' +
+                (onNotif ? 'border-gold/50 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink2 hover:bg-surface3 active:bg-surface3')
+              }
             >
-              <Icon name="bell" size={17} />
+              <Icon name="bell" size={18} />
               {unread ? (
                 <span className="absolute -top-0.5 end-0 grid h-[15px] min-w-[15px] place-items-center rounded-full bg-gold px-[3px] font-en text-[calc(9px*var(--ui-scale,1))] font-bold text-goldInk">
                   {unread}

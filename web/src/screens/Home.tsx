@@ -299,7 +299,11 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           {/* The author sits over the picture instead of in a band of their own, which hands that band's height to
               the picture. The scrim keeps the name readable on a dark frame without hiding the image. */}
           <span className="pointer-events-none absolute inset-x-0 top-0 block h-24 bg-gradient-to-b from-black/65 via-black/25 to-transparent" />
-          <span className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-2.5 p-3">
+          <Link
+            to={'/u/' + handleOf(name)}
+            aria-label={name}
+            className="absolute inset-x-0 top-0 flex items-center gap-2.5 p-3"
+          >
             <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/60 bg-black/45 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright backdrop-blur-sm">
               {name.slice(0, 1)}
             </span>
@@ -307,7 +311,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               <b className="truncate text-sm2 font-bold text-[#f7f2e7] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{name}</b>
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-[#f7f2e7]/75">{when}</span>
             </span>
-          </span>
+          </Link>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-3 p-4 text-base2 font-semibold text-[#f7f2e7] [overflow-wrap:anywhere]">{caption}</span>
           {paused ? (
             <span className="pointer-events-none absolute inset-0 grid place-items-center">
@@ -570,7 +574,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
             {draft.length} / {CAPS.post}
           </span>
         ) : null}
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-center gap-2">
           {[
             { icon: 'image' as const, label: t.home.composer.image },
             { icon: 'video' as const, label: t.home.composer.video },
@@ -582,7 +586,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
               disabled
               aria-disabled="true"
               title={t.home.composer.disabledHint}
-              className="inline-flex cursor-not-allowed items-center gap-1.5 text-meta text-ink3/60 [&_svg]:h-[17px] [&_svg]:w-[17px] [&_svg]:stroke-ink3/60"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-line bg-surface2 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 disabled:cursor-not-allowed disabled:bg-surface3 disabled:text-ink3 [&_svg]:h-[15px] [&_svg]:w-[15px]"
             >
               <Icon name={item.icon} />
               <span>{item.label}</span>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from './icons';
 import { UserAvatar } from './UserAvatar';
 import { useI18n } from '../i18n';
@@ -63,7 +63,7 @@ export function AccountMenu() {
   const face = (size: string) => (
     <span
       className={
-        'grid ' + size + ' flex-none place-items-center overflow-hidden rounded-full border border-gold/40 bg-avatarGold text-goldBright'
+        'grid ' + size + ' flex-none place-items-center overflow-hidden rounded-[13px] bg-avatarGold text-goldBright'
       }
     >
       {s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : <UserAvatar className={size + ' rounded-full border-0'} />}
@@ -72,17 +72,16 @@ export function AccountMenu() {
 
   return (
     <div ref={wrap} className="relative order-2 flex-none lg:order-3">
-      <button
-        ref={trigger}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-haspopup="dialog"
+      {/* The mark is the way into the account: one press on the picture opens the profile page from any screen
+          that carries the bar. It used to open a card instead, which left the name and the picture doing nothing
+          on the way to the page the reader was after. */}
+      <Link
+        to="/settings/profile"
         aria-label={name}
-        className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-surface2"
+        className="grid h-10 w-10 place-items-center rounded-[13px] transition-opacity hover:opacity-90 active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
-        {face('h-9 w-9')}
-      </button>
+        {face('h-10 w-10')}
+      </Link>
 
       {open ? (
         <div

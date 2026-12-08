@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { adminApi, adminData, type Lesson, type MediaFile, type Question, type Tag } from './api';
+import { useStored } from '../lib/useStored';
 
 /* الشاشة 3 — المحتوى التعليمي. خمسة تبويبات: المسارات، الدروس، بنك الأسئلة، المكتبة، التصنيفات.
    الترتيب والحفظ يغيّران الشاشة فقط، والشاشة تقول ذلك في سطر واحد. */
@@ -18,7 +19,9 @@ export function AdminContent() {
   const [tab, setTab] = useState<Tab>('lessons');
   const [rows, setRows] = useState<Lesson[] | null>(() => adminData.lessons());
   const [questions, setQuestions] = useState<Question[]>(() => adminData.questions());
-  const [media, setMedia] = useState<MediaFile[]>(() => adminData.media());
+  /* المكتبة بقت على الستور المحلي: تُضاف عناصر وتُحذف وتفضل بعد الريلود. */
+  const [media, setMedia] = useStored<MediaFile[]>('luxa-admin-media', []);
+  const [draftMedia, setDraftMedia] = useState<{ name: string; kind: MediaFile['kind'] }>({ name: '', kind: 'image' });
   const [tags, setTags] = useState<Tag[]>(() => adminData.tags());
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('');
@@ -28,11 +31,10 @@ export function AdminContent() {
 
   const load = useCallback(() => {
     setFailed(false);
-    Promise.all([adminApi.lessons(), adminApi.questions(), adminApi.media(), adminApi.tags()])
-      .then(([ls, qs, md, tg]) => {
+    Promise.all([adminApi.lessons(), adminApi.questions(), adminApi.tags()])
+      .then(([ls, qs, tg]) => {
         setRows(ls);
         setQuestions(qs);
-        setMedia(md);
         setTags(tg);
       })
       .catch(() => setFailed(true));
@@ -330,6 +332,49 @@ export function AdminContent() {
             )}
 
             {tab === 'media' && (
+              <div className="card flex flex-col gap-2 p-3.5">
+                <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.mediaNew}</b>
+                <div className="grid grid-cols-3 gap-1.5">
+                  <input
+                    value={draftMedia.name}
+                    onChange={(e) => setDraftMedia({ ...draftMedia, name: e.target.value })}
+                    placeholder={d.mediaPh.name}
+                    className="col-span-2 h-9 w-full rounded-[8px] border border-line bg-surface2 px-2 text-[calc(11px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+                  />
+                  <select
+                    value={draftMedia.kind}
+                    onChange={(e) => setDraftMedia({ ...draftMedia, kind: e.target.value as MediaFile['kind'] })}
+                    className="h-9 w-full rounded-[8px] border border-line bg-surface2 px-2 text-[calc(11px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
+                  >
+                    {(['image', 'audio', 'video'] as const).map((k) => (
+                      <option key={k} value={k}>
+                        {d.kinds[k]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const name = draftMedia.name.trim();
+                      if (!name) return;
+                      setMedia([...media, { id: 'm-' + Date.now(), name, kind: draftMedia.kind, size: '—' }]);
+                      setDraftMedia({ name: '', kind: 'image' });
+                    }}
+                    className="h-9 rounded-[9px] border border-gold/60 bg-gold/[0.1] px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
+                  >
+                    {d.mediaAdd}
+                  </button>
+                  <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.mediaSaved}</span>
+                </div>
+                {media.length === 0 && (
+                  <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.mediaEmpty}</span>
+                )}
+              </div>
+            )}
+
+            {tab === 'media' && media.length > 0 && (
               <div className="card overflow-hidden p-0">
                 <table className="w-full border-collapse">
                   <thead>
@@ -337,6 +382,7 @@ export function AdminContent() {
                       <th className="p-2 text-start font-semibold">{d.mCols.name}</th>
                       <th className="p-2 text-start font-semibold">{d.mCols.kind}</th>
                       <th className="p-2 text-start font-semibold">{d.mCols.size}</th>
+                      <th className="p-2" aria-hidden="true" />
                     </tr>
                   </thead>
                   <tbody>
@@ -348,6 +394,15 @@ export function AdminContent() {
                         <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.kinds[row.kind]}</td>
                         <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                           {row.size}
+                        </td>
+                        <td className="p-2">
+                          <button
+                            type="button"
+                            onClick={() => setMedia(media.filter((x) => x.id !== row.id))}
+                            className="h-7 rounded-full border border-line px-2.5 text-[calc(10px*var(--ui-scale,1))] text-ink3"
+                          >
+                            {d.mediaRemove}
+                          </button>
                         </td>
                       </tr>
                     ))}

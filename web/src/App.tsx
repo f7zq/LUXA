@@ -1,4 +1,5 @@
 import { Suspense, lazy, type ComponentType } from 'react';
+import { useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MOCKUPS } from './mockups';
@@ -93,6 +94,7 @@ const Communities = screen(() => import('./screens/Communities'), 'Communities')
 const Games = screen(() => import('./screens/Games'), 'Games');
 const Learn = screen(() => import('./screens/Learn'), 'Learn');
 const Profile = screen(() => import('./screens/Profile'), 'Profile');
+const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
 const ProfileAchievements = screen(() => import('./screens/ProfileAchievements'), 'ProfileAchievements');
 const Notifications = screen(() => import('./screens/Notifications'), 'Notifications');
 const AdminHome = screen(() => import('./admin/AdminHome'), 'AdminHome');
@@ -304,7 +306,14 @@ function Loading() {
   );
 }
 
-/* C12: عنوان العضو يفتح الملف نفسه بحالة عضو، فلا صفحة ثانية للملف العام. */
+/* C12: عنوان العضو يفتح الملف نفسه بحالة عضو، فلا صفحة ثانية للملف العام.
+   /u/<handle> كان بيعرض ملف القارئ نفسه أيا كان العنوان، فالضغط على اسم صاحب المنشور كان بيفتح ملفك أنت.
+   دلوقتي العنوان بيفتح صاحب العنوان، ولو العنوان هو اسمك بيفتح ملفك بضوابطه. */
+function MemberRoute() {
+  const { handle = '' } = useParams();
+  const own = useStore().s.profile.username;
+  return handle && own && handle === own ? <Profile /> : <MemberProfile />;
+}
 
 export function App() {
   /* حجم خط القراءة يُطبَّق عند الإقلاع وعند كل تغيير من قسم المظهر. */
@@ -336,7 +345,7 @@ export function App() {
           ))}
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/rooms/:id" element={kids ? <KidsSafe /> : <Room />} />
-          <Route path="/u/:handle" element={<Profile />} />
+          <Route path="/u/:handle" element={<MemberRoute />} />
           <Route path="/admin/users/:id" element={<AdminGate>{kids ? <KidsSafe /> : <AdminUser />}</AdminGate>} />
           {routes.map((r) => {
             const Screen = BUILT[r];

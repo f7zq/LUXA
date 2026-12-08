@@ -2934,6 +2934,7 @@ export const settingsIA = {
     pin: 'رمز PIN للولي',
     pinSub: 'الرمز الذي يُخرجك من وضع الأطفال.',
     pinSet: 'الرمز محفوظ.',
+    pinSave: 'حفظ الرمز',
     pinNone: 'لم يُضبط بعد.',
     set: 'اضبط',
     sections: 'الأقسام المقفلة',

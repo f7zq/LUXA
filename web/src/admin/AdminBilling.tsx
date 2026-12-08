@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { adminApi, adminData, type Coupon, type Subscriber, type Transaction } from './api';
+import { useStored } from '../lib/useStored';
 import { usePrices, type PlanId } from '../lib/prices';
 import { LIMIT_KEYS, useLimits } from '../lib/limits';
 import { useI18n } from '../i18n';
@@ -20,7 +21,9 @@ export function AdminBilling() {
   const [tab, setTab] = useState<Tab>('subs');
   const [subs, setSubs] = useState<Subscriber[] | null>(() => adminData.subscribers());
   const [tx, setTx] = useState<Transaction[] | null>(() => adminData.transactions());
-  const [coupons, setCoupons] = useState<Coupon[]>(() => adminData.coupons());
+  /* الكوبونات بقت على الستور المحلي: تُضاف وتُحذف هنا وتفضل بعد الريلود. */
+  const [coupons, setCoupons] = useStored<Coupon[]>('luxa-admin-coupons', []);
+  const [draftCoupon, setDraftCoupon] = useState({ code: '', off: '', cap: '' });
   const [failed, setFailed] = useState(false);
   const [subState, setSubState] = useState<Subscriber['state'] | 'all'>('all');
   const [txState, setTxState] = useState<Transaction['state'] | 'all'>('all');
@@ -29,11 +32,10 @@ export function AdminBilling() {
 
   const load = useCallback(() => {
     setFailed(false);
-    Promise.all([adminApi.subscribers(), adminApi.transactions(), adminApi.coupons()])
-      .then(([s, t, k]) => {
+    Promise.all([adminApi.subscribers(), adminApi.transactions()])
+      .then(([s, t]) => {
         setSubs(s);
         setTx(t);
-        setCoupons(k);
       })
       .catch(() => setFailed(true));
   }, []);
@@ -253,6 +255,42 @@ export function AdminBilling() {
             )}
 
             {tab === 'coupons' && (
+              <div className="card flex flex-col gap-2 p-3.5">
+                <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.couponNew}</b>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {(['code', 'off', 'cap'] as const).map((k) => (
+                    <input
+                      key={k}
+                      value={draftCoupon[k]}
+                      onChange={(e) =>
+                        setDraftCoupon({ ...draftCoupon, [k]: k === 'code' ? e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12) : e.target.value.replace(/[^0-9]/g, '').slice(0, 5) })
+                      }
+                      placeholder={d.couponPh[k]}
+                      dir={k === 'code' ? 'ltr' : undefined}
+                      className="h-9 w-full rounded-[8px] border border-line bg-surface2 px-2 text-[calc(11px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const code = draftCoupon.code.trim();
+                      if (!code || coupons.some((x) => x.code === code)) return;
+                      setCoupons([...coupons, { code, off: Number(draftCoupon.off || 0), used: 0, cap: Number(draftCoupon.cap || 0), expiresAt: '—' }]);
+                      setDraftCoupon({ code: '', off: '', cap: '' });
+                    }}
+                    className="h-9 rounded-[9px] border border-gold/60 bg-gold/[0.1] px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
+                  >
+                    {d.couponAdd}
+                  </button>
+                  <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.couponSaved}</span>
+                </div>
+                {coupons.length === 0 && <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.couponEmpty}</span>}
+              </div>
+            )}
+
+            {tab === 'coupons' && coupons.length > 0 && (
               <div className="card overflow-hidden p-0">
                 <table className="w-full border-collapse">
                   <thead>
@@ -261,6 +299,7 @@ export function AdminBilling() {
                       <th className="p-2 text-start font-semibold">{d.couponCols.off}</th>
                       <th className="p-2 text-start font-semibold">{d.couponCols.used}</th>
                       <th className="p-2 text-start font-semibold">{d.couponCols.expires}</th>
+                      <th className="p-2" aria-hidden="true" />
                     </tr>
                   </thead>
                   <tbody>
@@ -269,12 +308,21 @@ export function AdminBilling() {
                         <td dir="ltr" className="p-2 font-en text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
                           {r.code}
                         </td>
-                        <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{r.off}%</td>
-                        <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
+                        <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{r.off}%</td>
+                        <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                           {r.used} / {r.cap}
                         </td>
                         <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           {r.expiresAt}
+                        </td>
+                        <td className="p-2">
+                          <button
+                            type="button"
+                            onClick={() => setCoupons(coupons.filter((x) => x.code !== r.code))}
+                            className="h-7 rounded-full border border-line px-2.5 text-[calc(10px*var(--ui-scale,1))] text-ink3"
+                          >
+                            {d.couponRemove}
+                          </button>
                         </td>
                       </tr>
                     ))}

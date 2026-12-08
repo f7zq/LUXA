@@ -2977,6 +2977,7 @@ cards: [
       pin: 'Parent PIN',
       pinSub: 'The code that takes you out of kids mode.',
       pinSet: 'The code is saved.',
+      pinSave: 'Save code',
       pinNone: 'Not set yet.',
       set: 'Set it',
       sections: 'Locked sections',

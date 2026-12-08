@@ -4,6 +4,7 @@ import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { adminApi, adminData, type Stats } from './api';
 import { AdminStress } from './AdminStress';
+import { useAdminNotes, useAdminTickets } from './local';
 
 /* الشاشة 1 — الرئيسية. أربع بطاقات، رسم واحد للفترة المختارة، ما يحتاج إجراءً، آخر النشاط، واختصارات.
    كل رقم يصل من طبقة الخدمات، والشاشة تقول ذلك في سطر واحد أسفل الرسم. */
@@ -48,12 +49,18 @@ export function AdminHome() {
   const series = useMemo(() => (stats ? stats.series.slice(-range) : []), [stats, range]);
   const fmt = (n: number) => n.toLocaleString('en-US');
 
+  /* كل رقم في البطاقات من هذا الجهاز: التذاكر المفتوحة من صندوق الدعم، والملاحظات من ملفات المستخدمين،
+     والحساب الواحد هو الحساب المسجّل هنا. الأرقام التجريبية (تسجيلات اليوم، نسبة الإتمام) اتشالت. */
+  const [tickets] = useAdminTickets();
+  const [notes] = useAdminNotes();
+  const openTickets = tickets.filter((t) => t.state !== 'closed').length;
+  const noteCount = Object.values(notes).filter((v) => (v || '').trim().length > 0).length;
   const cards = stats
     ? [
-        { key: 'signups' as const, value: fmt(stats.signupsToday) },
-        { key: 'subs' as const, value: fmt(stats.activeSubs) },
+        { key: 'tickets' as const, value: fmt(openTickets) },
+        { key: 'notes' as const, value: fmt(noteCount) },
+        { key: 'members' as const, value: fmt(1) },
         { key: 'revenue' as const, value: stats.monthRevenue === null ? null : fmt(stats.monthRevenue) },
-        { key: 'completion' as const, value: fmt(stats.completion) + '٪' },
       ]
     : [];
 
@@ -111,12 +118,11 @@ export function AdminHome() {
             <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{c.home.needs}</b>
             {stats === null ? null : (
               <ul className="m-0 flex list-none flex-col p-0">
-                {stats.needsAction.map((row) => (
-                  <li key={row.key} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
-                    <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{c.home.needsRows[row.key]}</span>
-                    <b className="font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright">{fmt(row.count)}</b>
-                  </li>
-                ))}
+                {/* العدّاد من صندوق التذاكر الحقيقي؛ البلاغات والمدفوعات ماكانتش من الستور فاتشالت */}
+                <li className="flex items-center gap-2 border-b border-line py-2 last:border-0">
+                  <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{c.home.needsRows.tickets}</span>
+                  <b className="font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright">{fmt(openTickets)}</b>
+                </li>
               </ul>
             )}
           </section>

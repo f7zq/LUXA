@@ -2241,6 +2241,14 @@ export function SettingsFamily() {
   const [toast, setToast] = useState('');
   const [pin, setPin] = useStored('luxa-parent-pin', '');
   const [typed, setTyped] = useState('');
+  const [pinEditing, setPinEditing] = useState(false);
+  const commitPin = () => {
+    if (typed.length < 4) return;
+    setPin(typed);
+    setTyped('');
+    setPinEditing(false);
+    say(a.pinSet);
+  };
   const [locked, setLocked] = useStored<number[]>('luxa-locked-sections', [0, 1, 2]);
   const [v, setV] = useStored<Record<string, number | string>>('luxa-family-ia', { time: 30, level: 'kid' });
   const say = (text: string) => {
@@ -2265,27 +2273,40 @@ export function SettingsFamily() {
               <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.pinSub}</span>
             </span>
             <div className="flex gap-2">
-              <input
-                value={typed}
-                onChange={(e) => setTyped(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                inputMode="numeric"
-                aria-label={a.pin}
-                placeholder="••••"
-                dir="ltr"
-                className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
-              />
-              <button
-                type="button"
-                disabled={typed.length < 4}
-                onClick={() => {
-                  setPin(typed);
-                  setTyped('');
-                  say(a.pinSet);
-                }}
-                className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
-              >
-                {a.set}
-              </button>
+              {!pinEditing ? (
+                <button
+                  type="button"
+                  onClick={() => setPinEditing(true)}
+                  className="h-10 w-full rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+                >
+                  {a.set}
+                </button>
+              ) : (
+                <>
+                  <input
+                    autoFocus
+                    value={typed}
+                    onChange={(e) => setTyped(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') commitPin();
+                    }}
+                    onBlur={commitPin}
+                    inputMode="numeric"
+                    aria-label={a.pin}
+                    placeholder="••••"
+                    dir="ltr"
+                    className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+                  />
+                  <button
+                    type="button"
+                    disabled={typed.length < 4}
+                    onClick={commitPin}
+                    className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+                  >
+                    {a.pinSave}
+                  </button>
+                </>
+              )}
             </div>
             <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{pin ? a.pinSet : a.pinNone}</span>
           </div>

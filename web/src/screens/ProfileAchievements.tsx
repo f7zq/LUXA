@@ -26,15 +26,20 @@ export function ProfileAchievements({ embedded = false }: { embedded?: boolean }
       <>
       <div className="flex flex-col gap-3">
 
-        <ProfileHeader say={say} />
-
-        <ProfileTabs
-          active="achievements"
-          onPick={(k) => {
-            if (k === 'posts') nav('/profile');
-            else if (k === 'stories') nav('/profile?tab=stories');
-          }}
-        />
+        {/* الهيدر والتابات بيترسموا مرة واحدة في صفحة الملف؛ لما الشاشة تتحط جوه تاب الإنجازات مش بترسمهم
+            تاني، وكانت بترسمهم فالملف كان بيطلع هيدرين ورا بعض. */}
+        {embedded ? null : (
+          <>
+            <ProfileHeader say={say} />
+            <ProfileTabs
+              active="achievements"
+              onPick={(k) => {
+                if (k === 'posts') nav('/profile');
+                else if (k === 'stories') nav('/profile?tab=stories');
+              }}
+            />
+          </>
+        )}
 
         <section className="card flex flex-col gap-2 p-3.5">
           <div className="flex items-center justify-between gap-2">
