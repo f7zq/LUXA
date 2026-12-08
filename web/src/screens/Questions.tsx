@@ -173,7 +173,11 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
             ))}
           </div>
           <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
-            {shown.length === 0 ? q.filterEmpty : q.filterCount.replace('{n}', count(shown.length, lang, q.qForms))}
+            {shown.length === 0
+              ? q.filterEmpty
+              : q.filterCount
+                  .replace('{n}', count(shown.length, lang, q.qForms))
+                  .replace('{m}', count(shown.length, lang, q.matchForms))}
           </span>
         </section>
 

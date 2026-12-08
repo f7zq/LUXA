@@ -2602,6 +2602,7 @@ cards: [
         noteNone: 'No words are due today',
         cta: 'Start the review',
         reasonFmt: 'The suggestion is built on {n} you got wrong in review or practice:',
+        logTitle: 'Suggestion history',
         wordForms: { zero: 'word', one: 'word', two: 'words', few: 'words', many: 'words', other: 'words' },
       },
       schedule: {
@@ -2642,7 +2643,8 @@ cards: [
       fSolved: 'Solved',
       fOpen: 'No answer',
       filterEmpty: 'No question matches this filter.',
-      filterCount: '{n} matching',
+      filterCount: '{n} {m}',
+      matchForms: { zero: 'matching', one: 'matching', two: 'matching', few: 'matching', many: 'matching', other: 'matching' },
       qForms: { zero: 'questions', one: 'question', two: 'questions', few: 'questions', many: 'questions', other: 'questions' },
       viewForms: { zero: 'times', one: 'time', two: 'times', few: 'times', many: 'times', other: 'times' },
       seenNone: 'Not opened yet',
@@ -2718,6 +2720,10 @@ cards: [
       start: 'Start the mistakes review',
       mineTitle: 'From your words',
   mineEmpty: 'Nothing here yet. A word you get wrong in review shows up here.',
+      repeatBadge: 'Repeated',
+      wordForms: { zero: 'words', one: 'one word', two: 'two words', few: 'words', many: 'words', other: 'words' },
+      slowListen: 'Hear it slowly',
+      repeatNote: 'A repeated mistake sits at the end of the list and is read more slowly, not treated like a single slip.',
       mastered: 'I know it now',
       masteredToast: 'Moved out of your mistakes',
       summary: {

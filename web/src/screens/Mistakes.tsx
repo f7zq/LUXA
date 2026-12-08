@@ -4,7 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
-import { num } from '../lib/numbers';
+import { count, num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -25,6 +25,9 @@ export function Mistakes() {
   /* One row per word: a word missed twice is one word, and the number above the list is the number of rows the
      list actually draws. */
   const rows = s.mistakes.filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
+  /* الخطأ المتكرر يُعامل معاملة خاصة: يُعرض آخر القائمة، وله شارة، ونطقه يُقرأ أبطأ. */
+  const missCount = (word: string) => s.mistakes.filter((x) => x.word === word).length;
+  const ordered = [...rows].sort((a, b) => (missCount(a.word) >= 2 ? 1 : 0) - (missCount(b.word) >= 2 ? 1 : 0));
   const need = rows.length;
   const countText =
     lang === 'ar'
@@ -46,10 +49,11 @@ export function Mistakes() {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
   };
-  const speak = (word: string) => {
+  const speak = (word: string, slow = false) => {
     try {
       const u = new SpeechSynthesisUtterance(word);
       u.lang = 'en-GB';
+      if (slow) u.rate = 0.65;
       window.speechSynthesis.speak(u);
     } catch {
       /* no speech in this browser */
@@ -69,21 +73,36 @@ export function Mistakes() {
             <div className="flex items-center justify-between gap-2">
               <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.mineTitle}</b>
               <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                {rows.length === 0 ? zero(lang).none : num(rows.length, lang)}
+                {rows.length === 0 ? zero(lang).none : count(rows.length, lang, m.wordForms)}
               </span>
             </div>
             {rows.length === 0 ? (
               <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink3">{m.mineEmpty}</p>
             ) : (
               <ul className="m-0 mt-1.5 flex list-none flex-col gap-1.5 p-0">
-                {rows.map((w) => (
+                {ordered.map((w) => (
                   <li key={w.word} className="flex items-center gap-2 rounded-[10px] border border-line bg-surface2 px-2.5 py-2">
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                         {w.word}
                       </b>
                       <span className="block truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                      {missCount(w.word) >= 2 ? (
+                        <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
+                          {m.repeatBadge} · {num(missCount(w.word), lang)}
+                        </span>
+                      ) : null}
                     </span>
+                    {missCount(w.word) >= 2 ? (
+                      <button
+                        type="button"
+                        data-slow={w.word}
+                        onClick={() => speak(w.word, true)}
+                        className="h-8 flex-none rounded-[8px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                      >
+                        {m.slowListen}
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       data-master={w.word}
@@ -116,7 +135,7 @@ export function Mistakes() {
 
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
             {/* البطاقات من نفس صفوف المتجر: مفيش كروت تجريبية تحت عدّاد بيقول صفر، ومفيش صورة مكررة بتوحي إنها صورة الكلمة */}
-            {rows.map((w) => (
+            {ordered.map((w) => (
               <li key={w.word}>
                 <article className="overflow-hidden rounded-[12px] border border-line bg-surface">
                   <div className="flex items-start gap-3 p-3">

@@ -7,7 +7,8 @@ import { count, num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Questions } from './Questions';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useStored } from '../lib/useStored';
 
 /* 62 · 63 — /practice. مركز التدريب: تبويبات المسارات، اقتراح اليوم، الكلمات المحتاجة مراجعة،
    المهارة الناقصة، وتحديات إضافية على الشاشة الكبيرة. الكلمات والنِسب بيانات في الملف، مش في القاموس. */
@@ -28,6 +29,14 @@ export function Practice() {
   const rows = mine.map((w) => ({ id: 'mine-' + w.word, word: w.word }));
   /* سبب الاقتراح: أخطاء القارئ نفسه، مش جملة عامة. */
   const missed = s.mistakes;
+  /* سبب الاقتراح يتسجّل مرة في اليوم، فيرجع القارئ له بعدين بدل ما يظهر لحظة الاقتراح ويختفي. */
+  const [log, setLog] = useStored<{ at: string; words: string[] }[]>('luxa-suggest-log', []);
+  useEffect(() => {
+    if (missed.length === 0) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (log[0] && log[0].at.slice(0, 10) === today) return;
+    setLog([{ at: new Date().toISOString(), words: Array.from(new Set(missed.map((w) => w.word))).slice(0, 4) }, ...log].slice(0, 10));
+  }, [missed, log, setLog]);
 
   return (
     <Shell
@@ -106,6 +115,23 @@ export function Practice() {
             >
               {p.suggest.cta}
             </button>
+            {log.length > 0 ? (
+              <>
+                <p className="m-0 mt-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2">{p.suggest.logTitle}</p>
+                <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0">
+                  {log.slice(0, 3).map((row) => (
+                    <li key={row.at} className="flex items-baseline justify-between gap-2 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                      <span className="truncate" dir="ltr">
+                        {row.words.join(' · ')}
+                      </span>
+                      <span className="flex-none">
+                        {new Date(row.at).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </section>
 
           <section className="order-3 rounded-[12px] border border-line bg-surface p-3.5 lg:order-2">

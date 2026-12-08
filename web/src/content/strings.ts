@@ -2542,6 +2542,7 @@ export const practice = {
     noteNone: 'لا توجد كلمات مستحقة اليوم',
     cta: '⟦ابدأ|ابدئي⟧ المراجعة',
     reasonFmt: 'الاقتراح مبني على {n} أخطأت فيها في المراجعة أو التدريب:',
+    logTitle: 'سجل الاقتراحات',
     wordForms: { zero: 'كلمة', one: 'كلمة', two: 'كلمتين', few: 'كلمات', many: 'كلمة', other: 'كلمة' },
   },
   schedule: {
@@ -2583,7 +2584,8 @@ export const questions = {
   fSolved: 'تم الحل',
   fOpen: 'بلا إجابة',
   filterEmpty: 'لا سؤال يطابق هذه التصفية.',
-  filterCount: '{n} مطابقًا',
+  filterCount: '{n} {m}',
+  matchForms: { zero: 'مطابق', one: 'مطابق', two: 'مطابقان', few: 'مطابقة', many: 'مطابقًا', other: 'مطابق' },
   qForms: { zero: 'سؤال', one: 'سؤال', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا', other: 'سؤال' },
   viewForms: { zero: 'مرة', one: 'مرة', two: 'مرتين', few: 'مرات', many: 'مرة', other: 'مرة' },
   seenNone: 'لم تُشاهد بعد',
@@ -2660,6 +2662,10 @@ export const mistakes = {
   start: '⟦ابدأ|ابدئي⟧ مراجعة الأخطاء',
   mineTitle: 'من كلماتك',
   mineEmpty: 'لا توجد كلمة أخطأت فيها بعد. أي كلمة تخطئ فيها في المراجعة تظهر هنا.',
+  repeatBadge: 'متكرر',
+  wordForms: { zero: 'كلمة', one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', other: 'كلمة' },
+  slowListen: 'اسمع ببطء',
+  repeatNote: 'الخطأ المتكرر يُعرض آخر القائمة، ونطقه يُقرأ أبطأ — لا يُعامل مثل خطأ واحد.',
   mastered: 'أتقنتها',
   masteredToast: 'شيلناها من الأخطاء',
   summary: {
