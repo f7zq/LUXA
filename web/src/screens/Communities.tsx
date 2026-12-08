@@ -16,6 +16,7 @@ import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { kidsMode } from '../lib/kidsPlan';
 import { handleOf as accountHandle } from '../accountCrypto';
 import { useStore } from '../store';
+import { useStored } from '../lib/useStored';
 import { ClampText } from '../ui/ClampText';
 import { StressFeed, StressStrip } from './stressParts';
 import { imgFailed } from '../ui/img';
@@ -48,7 +49,8 @@ export function Communities() {
   /* The new-community sheet holds the keyboard while it is open. */
   const trap = useFocusTrap(sheet, () => setSheet(false));
   const [name, setName] = useState('');
-  const [made, setMade] = useState<string[]>([]);
+  /* المجتمع الجديد محفوظ بمفتاحه على الجهاز، فبيفضل بعد الريفريش بدل ما يختفي */
+  const [made, setMade] = useStored<string[]>('luxa-made-communities', []);
   const [toast, setToast] = useState('');
 
   /* an activity row names a person the member directory already knows, so the row can open that person's page
@@ -61,7 +63,8 @@ export function Communities() {
   };
 
   const cards = [...c.cards.map((card, i) => ({ ...card, image: IMAGES[i % IMAGES.length] })), ...made.map((n, i) => ({ name: n, sub: c.sheet.title, pinned: false, image: IMAGES[(i + 3) % IMAGES.length] }))];
-  const shown = cards.slice(0, explore ? cards.length : 3);
+  /* المجتمع اللي أنشأه القارئ بيتعرض دايمًا، مش مستخبي ورا «استكشف»: أول تلاتة وبعده مجتمعاته */
+  const shown = cards.slice(0, explore || made.length > 0 ? cards.length : 3);
   const posts = s.stress ? [] : c.activity.items.filter(() => filter !== 'comments');
 
   return (
@@ -155,9 +158,10 @@ export function Communities() {
                   key={key}
                   to={'/u/' + handleOf(key)}
                   aria-label={t.members[key].name}
-                  className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[calc(9px*var(--ui-scale,1))] font-bold text-ink2"
+                  className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface3 text-[calc(10px*var(--ui-scale,1))] font-bold text-ink2"
                 >
-                  {t.members[key].initials}
+                  {/* حرف واحد في دايرة أوسع: حرفين مضغوطين في ٢٤ بكسل مش مقروءين */}
+                  {t.members[key].name.trim().charAt(0)}
                 </Link>
               ))}
             </span>

@@ -858,3 +858,12 @@ body {
     min-height: 44px;
   }
 }
+
+/* زرار معطّل يبان معطّل في الموقع كله: خلفية سطح غامق ونص رمادي مقروء بدل رمادي فوق ذهبي */
+button:disabled {
+  background-image: none;
+  background-color: rgb(var(--luxa-surface3));
+  color: rgb(var(--luxa-ink3));
+  box-shadow: none;
+  cursor: not-allowed;
+}

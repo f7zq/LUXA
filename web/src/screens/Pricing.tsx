@@ -3,6 +3,7 @@ import { LegalLayout } from '../ui/LegalLayout';
 import { BackLink } from '../ui/ScreenLinks';
 import { useI18n } from '../i18n';
 import { discountOf, monthsOf, priceText, usePrices, type PlanId } from '../lib/prices';
+import { LIMIT_KEYS, useLimits } from '../lib/limits';
 
 /* /pricing — the plans that live inside the account, in the open. A visitor compares them before signing up;
    the payment itself still happens inside the account, where the wallet number is served. */
@@ -25,6 +26,7 @@ export function Pricing() {
   const p = t.pricingPage;
   const s = t.subscription;
   const [prices] = usePrices();
+  const [limits] = useLimits();
   const PLANS: Plan[] = TERMS.map((x) => ({
     ...x,
     price: prices[x.id],
@@ -37,42 +39,38 @@ export function Pricing() {
       <h1 className="m-0 mt-3 text-hero font-bold">{p.title}</h1>
       <p className="mb-0 mt-3 max-w-[62ch] text-base2 leading-[1.95] text-ink2">{p.intro}</p>
 
-      {PLANS.every((plan) => plan.price === null) ? null : (
-        <h2 className="m-0 mt-8 text-base2 font-bold text-ink">{p.plansTitle}</h2>
-      )}
+      <h2 className="m-0 mt-8 text-base2 font-bold text-ink">{p.plansTitle}</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        {PLANS.filter((plan) => plan.price !== null).map((plan) => {
-          const best = plan.id === 'y1';
-          return (
-            <div
-              key={plan.id}
-              className={
-                'relative flex flex-col gap-1.5 rounded-[12px] border p-4 ' +
-                (best ? 'border-gold/60 bg-surface2' : 'border-line bg-surface2')
-              }
-            >
-              {best ? (
-                <span className="absolute -top-2 start-3 rounded-full bg-goldgrad px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldInk">
-                  {s.best}
-                </span>
-              ) : null}
+        {PLANS.map((plan) => (
+          <div
+            key={plan.id}
+            className={'relative flex flex-col gap-1.5 rounded-[12px] border p-4 ' + (plan.id === 'y1' ? 'border-gold/60 bg-surface2' : 'border-line bg-surface2')}
+          >
+            <span className="flex items-baseline justify-between gap-2">
               <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s[plan.months]}</b>
-              {plan.price === null ? null : (
-                <span className="flex items-baseline gap-1">
-                  <b className="font-en text-[calc(24px*var(--ui-scale,1))] font-bold leading-none text-ink">{priceText(plan.price)}</b>
-                  <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{s.currency}</span>
-                </span>
-              )}
-              {plan.off === null ? null : (
-                <span className="min-h-4 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">{fill(s.off, { n: plan.off })}</span>
-              )}
-            </div>
-          );
-        })}
+              <span className="flex items-baseline gap-1">
+                {/* السعر من المالك وحده: مفيش رقم افتراضي، والفقرة الفاضية بتظهر «—» لحد ما يحدده */}
+                <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-ink">{plan.price === null ? '—' : priceText(plan.price)}</b>
+                {plan.price === null ? null : <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{s.currency}</span>}
+              </span>
+            </span>
+            {plan.price === null ? (
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{s.priceUnset}</span>
+            ) : plan.off === null ? null : (
+              <span className="min-h-4 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">{fill(s.off, { n: plan.off })}</span>
+            )}
+            <ul className="m-0 flex list-none flex-col gap-1 p-0">
+              {LIMIT_KEYS.map((k) => (
+                <li key={k} className="flex items-center justify-between gap-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8]">
+                  <span className="text-ink3">{s.limitRows[k]}</span>
+                  <b className="font-en text-ink2">{limits[plan.id][k] === null ? s.noLimit : String(limits[plan.id][k])}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      {PLANS.every((plan) => plan.price === null) ? null : (
-        <p className="mb-0 mt-2.5 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{s.pricesNote}</p>
-      )}
+      <p className="mb-0 mt-2.5 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{s.pricesNote}</p>
 
       <h2 className="m-0 mt-8 text-base2 font-bold text-ink">{p.stepsTitle}</h2>
       <ol className="m-0 mt-3 list-none space-y-2.5 p-0">

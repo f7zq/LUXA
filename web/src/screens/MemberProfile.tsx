@@ -27,7 +27,7 @@ export function MemberProfile() {
     );
   }
 
-  const posts = (t.home.posts as unknown as { handle?: string }[]).filter((x) => x.handle === member.handle).length;
+  const posts = (t.communities.activity.items as unknown as { name?: string }[]).filter((x) => x.name === info.name).length;
 
   return (
     <Profile

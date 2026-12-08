@@ -401,7 +401,7 @@ export type Store = {
   /** Pinning a comment replaces whatever was pinned on that post; passing null unpins. */
   pinComment: (key: string, commentId: string | null) => void;
   send: (conv: string, text: string, quote?: { name: string; text: string } | null) => void;
-  addConvo: (name: string) => Convo;
+  addConvo: (name: string, initials?: string) => Convo;
   deleteConvo: (id: string) => void;
   readConv: (conv: string) => void;
   readNotifs: (ids: string[]) => void;
@@ -752,8 +752,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         }),
       send: (conv, text, quote = null) =>
         patch((p) => ({ ...p, sent: [...p.sent, { conv, id: uid('msg'), text, at: new Date().toISOString(), quote }] })),
-      addConvo: (name) => {
-        const convo: Convo = { id: uid('convo'), name, initials: name.trim().slice(0, 1) || '؟' };
+      addConvo: (name, initials) => {
+        const convo: Convo = { id: uid('convo'), name, initials: initials ?? (name.trim().slice(0, 2) || '؟') };
         patch((p) => ({ ...p, convos: [convo, ...p.convos] }));
         return convo;
       },

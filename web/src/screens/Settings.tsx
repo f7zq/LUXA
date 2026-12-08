@@ -9,7 +9,7 @@ import { luxaSnapshot } from '../lib/storage';
 import { READ_SCALE_EVENT } from '../lib/readScale';
 import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
-import { downscaleAvatar } from '../avatar';
+import { ImageCropper } from '../ui/ImageCropper';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { LANGS } from '../locales';
 import { communityName } from '../content/communities';
@@ -17,6 +17,8 @@ import { imgFailed } from '../ui/img';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { askPermission, permissionState } from '../notify';
 import { useTheme, THEME_CHOICES } from '../theme';
+import { discountOf, monthsOf, priceText, usePrices, type PlanId } from '../lib/prices';
+import { LIMIT_KEYS, useLimits } from '../lib/limits';
 
 /* 11 · الإعدادات — أربعة فصول وأحد عشر قسمًا، ولكل قسم مساره كما في 11-SETTINGS-IA.
    الشكل لم يتغيّر: البطاقة والصف والمفتاح والوسم والأزرار هي نفسها المستخدمة في الشاشات التي جاءت منها
@@ -131,7 +133,8 @@ function LinkRow({ icon, title, sub, onClick }: { icon: IconName; title: string;
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1.5">
-      <h2 className="m-0 px-1 text-[calc(11px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2>
+      {/* عنوان القسم فوق الكارت بيظهر بس لما الكارت نفسه مش بيحمل عنوانه: مفيش عنوان مرتين على نفس الشاشة */}
+      {title ? <h2 className="m-0 px-1 text-[calc(11px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2> : null}
       <div className="card divide-y divide-line overflow-hidden p-0">{children}</div>
     </section>
   );
@@ -386,12 +389,13 @@ export function SettingsAccess() {
         )}
       </Section>
 
-            <Section title={af.verificationTitle}>
+            <div className="card overflow-hidden p-0">
           <div className="flex flex-col gap-2 px-3.5 py-3">
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{af.verificationTitle}</b>
             <span className="flex items-center gap-2">
-              <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">
+              <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">
                 {store.verification.status === 'verified' ? af.verified : store.verification.status === 'pending' ? af.pending : af.unverified}
-              </b>
+              </span>
               <VerifiedBadge memberId="self" />
             </span>
             {store.verification.status === 'unverified' ? (
@@ -411,7 +415,7 @@ export function SettingsAccess() {
             ) : null}
             <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.verificationNote}</p>
           </div>
-        </Section>
+        </div>
       {toast ? <Toast text={toast} /> : null}
     </SectionPage>
   );
@@ -599,13 +603,22 @@ export function SettingsProfile() {
   const af = t.accountFlow;
   const s = t.profile.settings;
   const nav = useNavigate();
-  const { s: store, setProfile } = useStore();
+  const { s: store, setProfile, signOut, requestVerification } = useStore();
   const [toast, setToast] = useState('');
+  const [askOut, setAskOut] = useState(false);
+  const outTrap = useFocusTrap(askOut, () => setAskOut(false));
   const [name, setName] = useState(store.profile.name);
   const [bio, setBio] = useState(store.profile.bio);
   const [uname, setUname] = useState(store.profile.username);
+  /* الصورة معاينة لحد «حفظ»: اختيارها مايغيّرش الستور، و«تجاهل» بيرجّع اللي كانت */
+  const [avatarDraft, setAvatarDraft] = useState<string | null>(null);
+  const [coverDraft, setCoverDraft] = useState<string | null>(null);
+  /* محرر القص: الصورة المختارة بتفتح جواه، والناتج بس هو اللي بيتحوّل لمعاينة */
+  const [crop, setCrop] = useState<{ kind: 'avatar' | 'cover'; src: string } | null>(null);
+  const shownAvatar = avatarDraft ?? store.profile.avatar;
   const [native, setNative] = useStored('luxa-native-lang', lang);
   const [cover, setCover] = useStored('luxa-cover', '');
+  const shownCover = coverDraft ?? cover;
   const [showLevel, setShowLevel] = useStored('luxa-show-level', true);
   const [showAch, setShowAch] = useStored('luxa-show-ach', true);
   const [who, setWho] = useStored('luxa-who-profile', 'everyone');
@@ -618,10 +631,12 @@ export function SettingsProfile() {
   };
   const pick = (ref: React.RefObject<HTMLInputElement | null>) => ref.current?.click();
   /* النمط B: زر الحفظ معطّل حتى يتغيّر شيء، وشريط ثابت يظهر مع التغيير ويحمل حفظ وتجاهل. */
-  const dirty = name.trim() !== store.profile.name || bio.trim() !== store.profile.bio;
+  const dirty = name.trim() !== store.profile.name || bio.trim() !== store.profile.bio || avatarDraft !== null || coverDraft !== null;
   const resetForm = () => {
     setName(store.profile.name);
     setBio(store.profile.bio);
+    setAvatarDraft(null);
+    setCoverDraft(null);
   };
 
   return (
@@ -635,8 +650,8 @@ export function SettingsProfile() {
             <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{pf.sub}</span>
             <div className="flex items-center gap-3">
               <span className="grid h-14 w-14 flex-none place-items-center overflow-hidden rounded-full border border-gold/50 bg-surface2 text-goldBright">
-                {store.profile.avatar ? (
-                  <img loading="lazy" decoding="async" onError={imgFailed} src={store.profile.avatar} alt="" className="h-full w-full object-cover" />
+                {shownAvatar ? (
+                  <img loading="lazy" decoding="async" onError={imgFailed} src={shownAvatar} alt="" className="h-full w-full object-cover" />
                 ) : (
                   <Icon name="user" size={20} />
                 )}
@@ -645,13 +660,10 @@ export function SettingsProfile() {
                 <button type="button" onClick={() => pick(avatarFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">
                   {a.add}
                 </button>
-                {store.profile.avatar ? (
+                {shownAvatar ? (
                   <button
                     type="button"
-                    onClick={() => {
-                      setProfile({ avatar: '' });
-                      say(pf.saved);
-                    }}
+                    onClick={() => setAvatarDraft('')}
                     className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
                     {a.remove}
@@ -670,12 +682,7 @@ export function SettingsProfile() {
                       say(a.bad);
                       return;
                     }
-                    downscaleAvatar(f)
-                      .then((url) => {
-                        setProfile({ avatar: url });
-                        say(pf.saved);
-                      })
-                      .catch(() => say(a.bad));
+                    setCrop({ kind: 'avatar', src: URL.createObjectURL(f) });
                   }}
                 />
               </div>
@@ -683,8 +690,8 @@ export function SettingsProfile() {
             <div className="flex flex-col gap-2">
               <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{a.cover}</span>
               <span className="grid h-[74px] w-full place-items-center overflow-hidden rounded-[10px] border border-line bg-surface2">
-                {cover ? (
-                  <img loading="lazy" decoding="async" onError={imgFailed} src={cover} alt="" className="h-full w-full object-cover" />
+                {shownCover ? (
+                  <img loading="lazy" decoding="async" onError={imgFailed} src={shownCover} alt="" className="h-full w-full object-cover" />
                 ) : (
                   <span className="px-3 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{a.coverSub}</span>
                 )}
@@ -693,13 +700,10 @@ export function SettingsProfile() {
                 <button type="button" onClick={() => pick(coverFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">
                   {a.addCover}
                 </button>
-                {cover ? (
+                {shownCover ? (
                   <button
                     type="button"
-                    onClick={() => {
-                      setCover('');
-                      say(pf.saved);
-                    }}
+                    onClick={() => setCoverDraft('')}
                     className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
                     {a.remove}
@@ -718,12 +722,7 @@ export function SettingsProfile() {
                       say(a.bad);
                       return;
                     }
-                    downscaleAvatar(f)
-                      .then((url) => {
-                        setCover(url);
-                        say(pf.saved);
-                      })
-                      .catch(() => say(a.bad));
+                    setCrop({ kind: 'cover', src: URL.createObjectURL(f) });
                   }}
                 />
               </div>
@@ -754,7 +753,10 @@ export function SettingsProfile() {
               data-pf="save"
               disabled={!dirty}
               onClick={() => {
-                setProfile({ name: name.trim(), bio: bio.trim() });
+                setProfile({ name: name.trim(), bio: bio.trim(), ...(avatarDraft !== null ? { avatar: avatarDraft } : {}) });
+                if (coverDraft !== null) setCover(coverDraft);
+                setAvatarDraft(null);
+                setCoverDraft(null);
                 say(pf.saved);
               }}
               className="h-10 w-full rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-surface3 disabled:text-ink3 disabled:shadow-none"
@@ -777,9 +779,12 @@ export function SettingsProfile() {
                 className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[calc(12px*var(--ui-scale,1))] text-ink outline-none"
               />
             </span>
+            {/* سطر الحالة يظهر بس لما يكون فيه حاجة تتقال: اسم متغيّر أو خطأ، مش نص ثابت على صفحة ما اتلمستش */}
+            {uname === store.profile.username && checkUsername(uname) === 'ok' ? null : (
             <span role="status" className={'text-[calc(10px*var(--ui-scale,1))] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
               {checkUsername(uname) === 'ok' ? af.usernameRules : checkUsername(uname) === 'reserved' ? af.usernameReserved : af.usernameInvalid}
             </span>
+            )}
             <button
               type="button"
               disabled={checkUsername(uname) !== 'ok' || uname === store.profile.username}
@@ -789,7 +794,7 @@ export function SettingsProfile() {
               }}
               className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
             >
-              {checkUsername(uname) === 'ok' && uname === store.profile.username ? af.usernameSaved : pf.save}
+              {pf.save}
             </button>
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
@@ -839,6 +844,42 @@ export function SettingsProfile() {
           </div>
         </Section>
 
+        <div className="card overflow-hidden p-0">
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{af.verificationTitle}</b>
+            <span className="flex items-center gap-2">
+              <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">
+                {store.verification.status === 'verified' ? af.verified : store.verification.status === 'pending' ? af.pending : af.unverified}
+              </span>
+              <VerifiedBadge memberId="self" />
+            </span>
+            {store.verification.status === 'unverified' ? (
+              <button
+                type="button"
+                onClick={() => {
+                  requestVerification();
+                  say(af.saved);
+                }}
+                className="h-10 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+              >
+                {af.request}
+              </button>
+            ) : null}
+            {store.verification.status === 'pending' ? (
+              <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.pendingNote}</p>
+            ) : null}
+            <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.verificationNote}</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setAskOut(true)}
+          className="h-11 w-full rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink"
+        >
+          {s.signout}
+        </button>
+
                 <button
           type="button"
           onClick={() => nav('/settings')}
@@ -847,6 +888,30 @@ export function SettingsProfile() {
           {t.settingsIA.title}
         </button>
       </div>
+
+      {askOut ? (
+        <div ref={outTrap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.signoutTitle}>
+          <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
+            <h2 className="m-0 text-base2 font-bold text-ink">{s.signoutTitle}</h2>
+            <p className="m-0 mt-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{s.signoutBody}</p>
+            <div className="mt-4 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  nav('/login');
+                }}
+                className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+              >
+                {s.signoutConfirm}
+              </button>
+              <button type="button" onClick={() => setAskOut(false)} className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2">
+                {s.cancel}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
       <LangDialog
         open={langOpen}
         value={String(native)}
@@ -857,6 +922,21 @@ export function SettingsProfile() {
           say(pf.saved);
         }}
       />
+
+      {crop ? (
+        <ImageCropper
+          src={crop.src}
+          aspect={crop.kind === 'avatar' ? 1 : 390 / 74}
+          outWidth={crop.kind === 'avatar' ? 256 : 1040}
+          outHeight={crop.kind === 'avatar' ? 256 : 197}
+          onCancel={() => setCrop(null)}
+          onDone={(url) => {
+            if (crop.kind === 'avatar') setAvatarDraft(url);
+            else setCoverDraft(url);
+            setCrop(null);
+          }}
+        />
+      ) : null}
 
       {dirty ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur">
@@ -1632,15 +1712,13 @@ export function SettingsAppearance() {
       head={<Head title={t.settingsIA.sections.appearance} n={COUNT.appearance} />}
     >
       <div className="flex flex-col gap-4">
-        <Section title={a.theme}>
+        <Section title="">
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <span>
-              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.theme}</b>
-              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.themeSub}</span>
-            </span>
+            {/* صف واحد: الاسم «السمة» على اليمين والقيمة الحالية على الشمال — مش صفّين بيتقروا كخيارين */}
             <button
               type="button"
               data-theme-current={themeChoice}
+              aria-expanded={themeOpen}
               onClick={() => setThemeOpen((x) => !x)}
               className={
                 'flex w-full items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-start ' +
@@ -1648,7 +1726,8 @@ export function SettingsAppearance() {
               }
             >
               <span aria-hidden="true" className="h-5 w-5 flex-none rounded-full border border-line" style={{ background: THEME_SWATCH[themeChoice] }} />
-              <b className="min-w-0 flex-1 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{t.themeModes[themeChoice]}</b>
+              <b className="min-w-0 flex-1 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{a.theme}</b>
+              <span className="flex-none text-[calc(11px*var(--ui-scale,1))] text-ink3">{t.themeModes[themeChoice]}</span>
               <span className={'flex-none text-ink3 transition-transform ' + (themeOpen ? 'rotate-180' : '')}>
                 <Icon name="chevron" size={13} />
               </span>
@@ -1790,6 +1869,18 @@ export function SettingsBilling() {
   const { s: store, cancelPlus } = useStore();
   const [toast, setToast] = useState('');
   const [askCancel, setAskCancel] = useState(false);
+  /* «عرض الخطط» كان بيحوّل على /subscription، وده عنوان بقى يوجّه على نفس صفحة الفواتير، فالضغط مكانش
+     بيعمل حاجة. دلوقتي بيفتح قائمة الخطط هنا: اسم كل مدة ومزاياها، والسعر «—» لحد ما صاحبه يحدده. */
+  const [plansOpen, setPlansOpen] = useState(false);
+  const plansTrap = useFocusTrap(plansOpen, () => setPlansOpen(false));
+  const [prices] = usePrices();
+  const [limits] = useLimits();
+  const sb = t.subscription;
+  const TERMS: { id: PlanId; months: 'perMonth' | 'perTwoMonths' | 'perYear' }[] = [
+    { id: 'm1', months: 'perMonth' },
+    { id: 'm2', months: 'perTwoMonths' },
+    { id: 'y1', months: 'perYear' },
+  ];
   const [v, setV] = useStored<Record<string, string | boolean>>('luxa-billing-ia', {
     renew: true,
     name: '',
@@ -1866,7 +1957,7 @@ export function SettingsBilling() {
               </span>
               <button
                 type="button"
-                onClick={() => nav('/subscription')}
+                onClick={() => setPlansOpen(true)}
                 className="h-9 flex-none rounded-full border border-gold/45 bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
               >
                 {a.seePlans}
@@ -1947,6 +2038,51 @@ export function SettingsBilling() {
           {t.settingsIA.title}
         </button>
       </div>
+
+      {plansOpen ? (
+        <div ref={plansTrap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={a.seePlans}>
+          <div className="flex max-h-[82vh] w-full max-w-[380px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
+            <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+              <h2 className="m-0 text-base2 font-bold text-ink">{a.seePlans}</h2>
+              <button type="button" onClick={() => setPlansOpen(false)} className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
+                {a.cancelNo}
+              </button>
+            </div>
+            <div className="flex flex-col gap-2 overflow-y-auto p-3">
+              {TERMS.map((x) => {
+                const price = prices[x.id];
+                const off = discountOf(price, prices.m1, monthsOf(x.id));
+                return (
+                  <div key={x.id} className={'relative flex flex-col gap-1.5 rounded-[12px] border p-3 ' + (x.id === 'y1' ? 'border-gold/60 bg-surface2 pt-4' : 'border-line bg-surface2')}>
+                    <span className="flex items-baseline justify-between gap-2">
+                      <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{sb[x.months]}</b>
+                      <span className="flex items-baseline gap-1">
+                        <b className="font-en text-[calc(18px*var(--ui-scale,1))] font-bold leading-none text-ink">{price === null ? '—' : priceText(price)}</b>
+                        {price === null ? null : <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{sb.currency}</span>}
+                      </span>
+                    </span>
+                    {price === null ? (
+                      <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{sb.priceUnset}</span>
+                    ) : off === null ? null : (
+                      <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">{sb.off.replace('{n}', String(off))}</span>
+                    )}
+                    <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                      {LIMIT_KEYS.map((k) => (
+                        <li key={k} className="flex items-center justify-between gap-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8]">
+                          <span className="text-ink3">{sb.limitRows[k]}</span>
+                          <b className="font-en text-ink2">{limits[x.id][k] === null ? sb.noLimit : String(limits[x.id][k])}</b>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+              <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{sb.pricesNote}</p>
+              <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{sb.limitsServer}</p>
+            </div>
+          </div>
+        </div>
+      ) : null}
       <Toast text={toast} />
     </Shell>
   );

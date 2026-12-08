@@ -443,6 +443,9 @@ export const rooms = {
   speakers: 'متحدثون',
   listeners: 'مستمعون',
   create: 'إنشاء غرفة',
+  nameLabel: 'اسم الغرفة',
+  namePlaceholder: 'مثال: غرفة المحادثة',
+  submit: 'إنشاء',
   join: 'انضم',
   open: 'افتح الغرفة',
   createNote: 'تُفتح الغرفة الجديدة على جهازك في هذه النسخة، ولا تظهر لبقية المستخدمين قبل توصيل الخادم.',
@@ -681,6 +684,8 @@ export const messages = {
   emptyCta: 'ابدأ محادثة',
   noMessages: 'لا رسائل بعد',
   newMessage: 'محادثة جديدة',
+  newConvoHint: 'اسم عضو من القائمة',
+  newConvoUnknown: 'لا يوجد عضو بهذا الاسم. اختر اسمًا من القائمة.',
   search: '⟦ابحث|ابحثي⟧ في المحادثات...',
   tabs: { all: 'الكل', unread: 'غير مقروءة', groups: 'مجموعات' },
   note: 'الرسائل الخاصة بين طرفين اثنين فقط.',
@@ -811,11 +816,11 @@ export const communities = {
     title: 'مجتمع القراءة اليومي',
     stats: [
       { value: '٤', label: 'مشرفين' },
-      { value: '٤٨٠', label: 'عضوًا' },
-      { value: '١٥', label: 'متواجد' },
+      { value: '٤٨', label: 'عضوًا' },
+      { value: '١٠', label: 'متواجد' },
     ],
     body: 'نقرأ مقالًا قصيرًا كل يوم، ونناقش الكلمات الجديدة قبل أن نكتب بها. المناقشة اليوم عن عادات القراءة.',
-    moreMembers: 'و ٤٤ عضوًا آخرون',
+    moreMembers: 'و٤٤ عضوًا آخر',
     join: '⟦انضم|انضمي⟧',
     joined: 'عضو',
     open: '⟦افتح|افتحي⟧ المجتمع',
@@ -3425,6 +3430,16 @@ export const mentions = {
   remove: 'إزالة الإشارة',
 };
 
+export const cropper = {
+  title: 'اضبط الصورة',
+  hint: 'اسحب الصورة أو كبّرها بإصبعين، واللي جوه الإطار هو اللي بيتحفظ.',
+  cancel: 'إلغاء',
+  done: 'تم',
+  zoomIn: 'تكبير',
+  zoomOut: 'تصغير',
+  center: 'توسيط',
+};
+
 export const memberProfile = {
   back: 'رجوع',
   title: 'ملف عضو',
@@ -3434,6 +3449,11 @@ export const memberProfile = {
   notFound: 'لا يوجد عضو بهذا الاسم في هذه النسخة.',
   notFoundNote: 'قائمة الأعضاء هنا من بيانات تجريبية محلية فقط.',
   mentionHint: 'للإشارة إليه في تعليق، اكتب @ ثم اختر اسمه من القائمة.',
+  follow: 'متابعة',
+  following: 'تتابعه',
+  unfollow: 'إلغاء المتابعة',
+  followed: 'بدأت متابعته.',
+  unfollowed: 'أوقفت متابعته.',
 };
 
 /* Comments from the sample members under the sample posts and the community feed. The author is a member key, so

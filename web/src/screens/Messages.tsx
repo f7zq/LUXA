@@ -43,6 +43,22 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
   const [q, setQ] = useState('');
   const [compose, setCompose] = useState(false);
   const [name, setName] = useState('');
+  const [composeMsg, setComposeMsg] = useState('');
+  /* الحقل بيسأل عن عضو من القائمة، مش عن عنوان: الاسم لازم يطابق عضوًا معروفًا، وإلا بيقول كده ومابيعملش محادثة */
+  const submitConvo = () => {
+    const typed = name.trim();
+    if (!typed) return;
+    const hit = members.find((mm) => t.members[mm.key].name.trim() === typed || t.members[mm.key].name.includes(typed));
+    if (!hit) {
+      setComposeMsg(m.newConvoUnknown);
+      return;
+    }
+    const label = t.members[hit.key].name;
+    addConvo(label, label.trim().slice(0, 2));
+    setName('');
+    setComposeMsg('');
+    setCompose(false);
+  };
 
   /* the empty pane on the right asks the list to open a new conversation */
   useEffect(() => {
@@ -122,33 +138,38 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
 
 
       {compose ? (
-        <div className="flex items-center gap-1.5">
-          <input
-            autoFocus
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key !== 'Enter' || !name.trim()) return;
-              addConvo(name.trim());
-              setName('');
-              setCompose(false);
-            }}
-            placeholder={m.newMessage}
-            aria-label={m.newMessage}
-            className="h-10 min-w-0 flex-1 rounded-[10px] border border-gold/45 bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
-          />
-          <button
-            type="button"
-            disabled={!name.trim()}
-            onClick={() => {
-              addConvo(name.trim());
-              setName('');
-              setCompose(false);
-            }}
-            className="h-10 flex-none rounded-[10px] bg-goldgrad px-3.5 text-sm2 font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
-          >
-            {m.thread.send}
-          </button>
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center gap-1.5">
+            <input
+              autoFocus
+              list="luxa-member-names"
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                setComposeMsg('');
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') submitConvo();
+              }}
+              placeholder={m.newConvoHint}
+              aria-label={m.newConvoHint}
+              className="h-10 min-w-0 flex-1 rounded-[10px] border border-gold/45 bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
+            />
+            <datalist id="luxa-member-names">
+              {members.map((mm) => (
+                <option key={mm.key} value={t.members[mm.key].name} />
+              ))}
+            </datalist>
+            <button
+              type="button"
+              disabled={!name.trim()}
+              onClick={submitConvo}
+              className="h-10 flex-none rounded-[10px] bg-goldgrad px-3.5 text-sm2 font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
+            >
+              {m.thread.send}
+            </button>
+          </div>
+          {composeMsg ? <p className="m-0 text-[calc(10px*var(--ui-scale,1))] text-danger">{composeMsg}</p> : null}
         </div>
       ) : null}
 
@@ -531,7 +552,6 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                   <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{th.badgeBlocked}</span>
                 ) : null}
               </h1>
-              <span className="truncate text-[calc(11px*var(--ui-scale,1))] text-ink3">{th.pinned}</span>
             </div>
             <button
               type="button"
@@ -702,10 +722,6 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
               }}
             />
             )}
-            <div className="flex items-center gap-2 pt-1 text-[calc(11px*var(--ui-scale,1))] text-ink3">
-              <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[calc(9px*var(--ui-scale,1))] font-bold">{th.initials}</span>
-              {th.typing}
-            </div>
             {fresh > 0 ? (
               <button
                 type="button"

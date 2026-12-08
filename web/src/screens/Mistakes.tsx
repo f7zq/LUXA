@@ -8,14 +8,13 @@ import { num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
-import { imgFailed } from '../ui/img';
 
 /* 66 · 67 — /mistakes. أخطائي: كل كلمة غلطت فيها بصوتها وصورتها ومعناها وبديلها،
    وملخص الأخطاء وتصدير البطاقات على الشاشة الكبيرة. الأعداد في الملف مش في القاموس. */
 
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
-const SUMMARY_VALUES: Record<string, number> = { need: 3, week: 3, fixed: 11 };
+
 
 export function Mistakes() {
   const { t, lang } = useI18n();
@@ -35,6 +34,9 @@ export function Mistakes() {
           : fill(m.count, { n: num(need, lang) })
       : fill(m.count, { n: String(need) });
   const [toast, setToast] = useState('');
+  /* «أتقنتها» عدد حقيقي من الضغط على الزر في الجلسة، مش رقم مكتوب في الملف */
+  const [fixed, setFixed] = useState(0);
+  const summary: Record<string, number> = { need: rows.length, week: rows.length, fixed };
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -62,7 +64,7 @@ export function Mistakes() {
             <div className="flex items-center justify-between gap-2">
               <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.mineTitle}</b>
               <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                {num(s.mistakes.length, lang)}
+                {num(rows.length, lang)}
               </span>
             </div>
             {rows.length === 0 ? (
@@ -82,6 +84,7 @@ export function Mistakes() {
                       data-master={w.word}
                       onClick={() => {
                         masterWord(w.word);
+                        setFixed((n) => n + 1);
                         say(m.masteredToast);
                       }}
                       className="h-8 flex-none rounded-[8px] border border-gold/55 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
@@ -107,22 +110,17 @@ export function Mistakes() {
           </div>
 
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-            {m.words.map((w) => (
-              <li key={w.id}>
+            {/* البطاقات من نفس صفوف المتجر: مفيش كروت تجريبية تحت عدّاد بيقول صفر، ومفيش صورة مكررة بتوحي إنها صورة الكلمة */}
+            {rows.map((w) => (
+              <li key={w.word}>
                 <article className="overflow-hidden rounded-[12px] border border-line bg-surface">
                   <div className="flex items-start gap-3 p-3">
-                    <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-[78px] w-[90px] flex-none rounded-[8px] object-cover" />
-                    <div className="flex flex-1 flex-col gap-0.5">
-                      <b className="text-[calc(15px*var(--ui-scale,1))] font-bold leading-tight text-ink" dir="ltr">
+                    <span className="min-w-0 flex-1">
+                      <b className="block truncate text-[calc(15px*var(--ui-scale,1))] font-bold leading-tight text-ink" dir="ltr">
                         {w.word}
                       </b>
-                      <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3" dir="ltr">
-                        {w.phonetic}
-                      </span>
-                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                        {w.unit} · {w.topic}
-                      </span>
-                    </div>
+                      <span className="block truncate text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                    </span>
                     <button
                       type="button"
                       onClick={() => speak(w.word)}
@@ -131,19 +129,6 @@ export function Mistakes() {
                     >
                       <Icon name="play" size={13} />
                     </button>
-                  </div>
-                  <div className="border-t border-line px-3 py-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-                        {m.meaningLabel} <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{w.meaning}</b>
-                      </span>
-                      <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-                        {m.insteadOf} <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">{w.instead}</b>
-                      </span>
-                    </div>
-                    <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2" dir="ltr">
-                      {w.sentence}
-                    </p>
                   </div>
                 </article>
               </li>
@@ -159,7 +144,7 @@ export function Mistakes() {
                 <li key={row.id} className="flex items-center justify-between gap-3 py-2">
                   <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{row.label}</span>
                   <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
-                    {SUMMARY_VALUES[row.id]}
+                    {num(summary[row.id] ?? 0, lang)}
                   </b>
                 </li>
               ))}

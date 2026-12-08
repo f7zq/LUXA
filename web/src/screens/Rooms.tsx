@@ -3,13 +3,20 @@ import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { Icon } from '../ui/icons';
+import { useStored } from '../lib/useStored';
 
 /* The voice rooms list. The speaker and listener counts are the length of the member lists the build already
    carries, so nothing here is a number someone made up. */
 export function Rooms() {
   const { t } = useI18n();
   const r = t.rooms;
-  const [note, setNote] = useState(false);
+  /* النموذج ظاهر بدل سطر الإفصاح: اسم الغرفة وزر إنشاء، والغرفة الجديدة تتخزن بمفتاحها وتظهر في القايمة */
+  const [form, setForm] = useState(false);
+  const [roomName, setRoomName] = useState('');
+  const [made, setMade] = useStored<{ id: string; name: string }[]>('luxa-made-rooms', []);
+  const created = made.map((m) => ({ id: m.id, name: m.name, topic: '', state: 'scheduled' as const, when: '', speakers: [] as string[], listeners: [] as string[] }));
+  type Row = { id: string; name: string; topic: string; state: string; when: string; speakers: readonly string[]; listeners: readonly string[] };
+  const rooms: Row[] = [...created, ...(r.list as unknown as Row[])];
 
   return (
     <Shell
@@ -21,24 +28,48 @@ export function Rooms() {
         <div className="flex justify-start">
           <button
             type="button"
-            onClick={() => setNote((v) => !v)}
+            aria-expanded={form}
+            onClick={() => setForm((v) => !v)}
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/45 bg-gold/[0.08] px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
           >
-            <Icon name="plus" size={13} />
+            <Icon name={form ? 'close' : 'plus'} size={13} />
             {r.create}
           </button>
         </div>
-        {note ? (
-          <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
-            {r.createNote}
-          </p>
+        {form ? (
+          <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 p-3">
+            <label className="flex flex-col gap-1">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{r.nameLabel}</span>
+              <input
+                value={roomName}
+                onChange={(e) => setRoomName(e.target.value)}
+                placeholder={r.namePlaceholder}
+                className="h-10 w-full rounded-[9px] border border-line bg-surface3 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+            </label>
+            <button
+              type="button"
+              disabled={!roomName.trim()}
+              onClick={() => {
+                const label = roomName.trim();
+                if (!label) return;
+                setMade([{ id: 'own-' + Date.now(), name: label }, ...made]);
+                setRoomName('');
+                setForm(false);
+              }}
+              className="h-10 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
+            >
+              {r.submit}
+            </button>
+            <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{r.createNote}</p>
+          </div>
         ) : null}
 
-        {(r.list as readonly unknown[]).length === 0 ? (
+        {rooms.length === 0 ? (
           <p className="m-0 text-meta text-ink3">{r.empty}</p>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:grid lg:grid-cols-2">
-            {r.list.map((room) => (
+            {rooms.map((room) => (
               <li key={room.id} className="card flex flex-col gap-2 p-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

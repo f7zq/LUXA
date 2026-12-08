@@ -4,6 +4,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { isBirthdayToday } from '../lib/birthday';
 import { useStore } from '../store';
+import { useStored } from '../lib/useStored';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { HANDLE_PREFIX } from '../accountCrypto';
 import { imgFailed } from '../ui/img';
@@ -25,6 +26,9 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
   /* The name, the line under it and the two counts that can be known without a server come from the store, so a
      profile edited anywhere shows the same here. Everything a server owns keeps the approved sample value. */
   const { s } = useStore();
+  /* المتابعة محفوظة على الجهاز بمفتاحها الخاص، فزر «متابعة» بيفضل متابَع بعد الريفريش، والعدّاد بيقرأ منها */
+  const [follows, setFollows] = useStored<string[]>('luxa-follows', []);
+  const isFollowing = member ? follows.includes(member.handle) : false;
   const name = member ? member.name : s.profile.name || p.name;
   /* a new account has no bio, and the screen says nothing instead of borrowing the sample one */
   const bio = member ? member.bio : s.profile.bio;
@@ -36,7 +40,8 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
     if (member) return st.id === 'posts' ? { ...st, value: String(member.posts) } : st;
     if (st.id === 'posts') return { ...st, value: String(s.posts.length) };
     if (st.id === 'level') return { ...st, value: String(1 + Math.floor(s.points / 100)) };
-    if (st.id === 'followers' || st.id === 'following') return { ...st, value: '0' };
+    if (st.id === 'followers') return { ...st, value: '0' };
+    if (st.id === 'following') return { ...st, value: String(follows.length) };
     return st;
   });
 
@@ -102,7 +107,30 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         {handle ? <span className="self-start text-[calc(10.5px*var(--ui-scale,1))] text-ink3" dir="ltr">{handle}</span> : null}
         {bio ? <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{bio}</p> : null}
 
-        {member ? null : (
+        {member ? (
+          <div className="mt-1 flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={isFollowing}
+              onClick={() => {
+                if (!member) return;
+                if (isFollowing) {
+                  setFollows(follows.filter((h) => h !== member.handle));
+                  say(t.memberProfile.unfollowed);
+                } else {
+                  setFollows([...follows, member.handle]);
+                  say(t.memberProfile.followed);
+                }
+              }}
+              className={
+                'h-10 flex-1 rounded-[10px] text-sm2 font-bold ' +
+                (isFollowing ? 'border border-line bg-surface2 text-ink2' : 'bg-goldgrad text-goldInk shadow-goldBtn')
+              }
+            >
+              {isFollowing ? t.memberProfile.following : t.memberProfile.follow}
+            </button>
+          </div>
+        ) : (
         <div className="mt-1 flex items-center gap-1.5">
           <button
             type="button"

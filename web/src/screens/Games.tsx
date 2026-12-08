@@ -77,7 +77,12 @@ export function Games() {
   /* the level is the points the reader holds, and the bar is what is left of the current hundred */
   const level = 1 + Math.floor(s.points / 100);
   const inLevel = s.points % 100;
-  const top3 = g.board.slice(0, 3);
+  /* صف «أنت» بيقرا من الحساب: الاسم من الملف والنقاط من المتجر، ولو مفيش حساب الصف مايتعرضش خالص */
+  const meName = (s.profile.name || '').trim();
+  const board = g.board
+    .map((r) => (r.id === 'b4' ? { ...r, name: meName || r.name, points: s.points } : r))
+    .filter((r) => (r.id === 'b4' ? Boolean(meName) : true));
+  const top3 = board.slice(0, 3);
 
   return (
     <Shell
@@ -255,7 +260,7 @@ export function Games() {
         </div>
 
         <ul className={'card m-0 list-none p-0 px-3 ' + (allBoard ? 'block' : 'hidden lg:block')}>
-          {g.board.map((r) => (
+          {board.map((r) => (
             <li key={r.id} className="border-b border-line last:border-0">
               <div className="flex w-full items-center gap-2 py-2 text-start">
                 <span className="w-3 flex-none text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink3">{num(r.rank, lang)}</span>

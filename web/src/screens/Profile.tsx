@@ -22,7 +22,7 @@ import { PLUS_MEMBER_NAMES } from '../admin/api';
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
    كل زرار بيعمل حاجة: إعجاب، حفظ، مشاركة، تعليق، وقائمة «...» بتنسخ رابط الملف. */
 
-type Post = { id: string; name: string; time: string; body: string; word: string; wordLabel: string; wordsChip: string; image: string | null; likes: string; comments: string; shares: string; own?: boolean };
+type Post = { id: string; name: string; initials?: string; time: string; body: string; word: string; wordLabel: string; wordsChip: string; image: string | null; likes: string; comments: string; shares: string; own?: boolean };
 
 export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
   const { t, lang } = useI18n();
@@ -60,7 +60,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
     const m = memberByHandle(memberParam);
     const info = m ? t.members[m.key] : null;
     if (!m || !info) return null;
-    const count = (t.home.posts as unknown as { handle?: string }[]).filter((x) => x.handle === m.handle).length;
+    const count = (t.communities.activity.items as unknown as { name?: string }[]).filter((x) => x.name === info.name).length;
     return {
       name: info.name,
       handle: m.handle,
@@ -77,6 +77,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
     id: x.id,
     own: true,
     name: s.profile.name || t.home.composer.you,
+    initials: (s.profile.name || t.home.composer.you).trim().charAt(0),
     time: when(x.at),
     body: x.body,
     word: '',
@@ -92,19 +93,29 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
   /* Someone else's profile draws their sample posts in the same cards, so the page reads the same either way. */
   const theirs: Post[] = useMemo(() => {
     if (!member) return [];
-    const all = t.home.posts as unknown as { handle?: string; meta?: string; body?: string; like?: number; comments?: number; initials?: string; name?: string }[];
+    /* نفس مصدر /communities: منشور العضو اللي بيقراه في الفيد هو نفسه اللي بيظهر في ملفه، فالعدد مايتناقضش */
+    const all = (t.communities.activity.items ?? []) as unknown as {
+      name?: string;
+      place?: string;
+      time?: string;
+      text?: string;
+      likes?: number;
+      comments?: number;
+    }[];
     return all
-      .filter((x) => x.handle === member.handle)
+      .filter((x) => x.name === member.name)
       .map((x, i) => ({
-        id: member.handle + '-' + i,
+        id: member.handle + '-act-' + i,
         name: member.name,
-        time: x.meta ?? '',
-        body: x.body ?? '',
+        initials: member.initials,
+        /* الوقت وحده: «في مجتمع القراءة · قبل ٣٥ دقيقة» كان بيكرر الوقت ويكسر الجملة */
+        time: x.time ?? '',
+        body: x.text ?? '',
         word: '',
         wordLabel: '',
         wordsChip: '',
         image: null,
-        likes: String(x.like ?? 0),
+        likes: String(x.likes ?? 0),
         comments: String(x.comments ?? 0),
         shares: '',
       }));
@@ -142,7 +153,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
     >
       <div className="flex flex-col gap-3">
 
-        <ProfileHeader say={say} member={member ?? undefined} />
+        <ProfileHeader say={say} member={member ? { ...member, posts: theirs.length } : undefined} />
 
         <ProfileTabs
           active={tab}
@@ -193,7 +204,8 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
                 <article className="card flex flex-col gap-2 p-3.5">
                   <div className="flex items-center gap-2">
                     <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">
-                      {p.avatar}
+                      {/* الحرف من اسم صاحب المنشور نفسه، مش حرف ثابت مالوش علاقة بالاسم */}
+                      {post.initials || (post.name || '?').trim().charAt(0)}
                     </span>
                     <span className="min-w-0 flex-1">
                       <b className="flex items-center gap-1 truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">

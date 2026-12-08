@@ -32,11 +32,10 @@
     <link rel="manifest" href="/site.webmanifest?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-v2.png" />
     <meta name="msapplication-TileColor" content="#0b0b0d" />
-    <!-- The faces the first screen needs, fetched before the stylesheet asks for them, so the first paint is
-         already in the real face instead of a fallback that reflows when the font lands. -->
-    <link rel="preload" href="/fonts/noto-kufi-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/noto-kufi-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The faces are not preloaded here on purpose. A preload competes with the screen's own code for the
+         connection, and on a slow link that pushed the first content back by seconds: the code is what draws the
+         page. The faces are still fetched the moment the text that uses them is on screen, and font-display: swap
+         paints the words immediately instead of waiting for them. -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Kalimira" />

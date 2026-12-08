@@ -8,7 +8,8 @@ import { useStore } from './store';
 export type ThemeChoice = 'auto' | 'dark' | 'light' | 'turquoise' | 'amoled' | 'contrast' | 'warm' | 'sepia' | 'midnight' | 'softgreen' | 'rose' | 'grayscale';
 export type ResolvedTheme = Exclude<ThemeChoice, 'auto'>;
 
-export const THEME_CHOICES: ThemeChoice[] = ['auto', 'dark', 'light', 'turquoise', 'amoled', 'contrast', 'warm', 'sepia', 'midnight', 'softgreen', 'rose', 'grayscale'];
+/* ستة بس: هوية الموقع أسود وذهبي، والألوان التانية (فيروزي، أزرق ليلي، أخضر هادئ، سيبيا) مكانها الإدارة مش إعدادات القارئ */
+export const THEME_CHOICES: ThemeChoice[] = ['auto', 'dark', 'light', 'amoled', 'contrast', 'warm'];
 
 export function isThemeChoice(v: string | null | undefined): v is ThemeChoice {
   return !!v && (THEME_CHOICES as string[]).includes(v);
