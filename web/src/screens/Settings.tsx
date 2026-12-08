@@ -801,6 +801,9 @@ export function SettingsProfile() {
               {checkUsername(uname) === 'ok' ? af.usernameRules : checkUsername(uname) === 'reserved' ? af.usernameReserved : af.usernameInvalid}
             </span>
             )}
+            {checkUsername(uname) === 'ok' && uname !== store.profile.username ? (
+              <span data-username-warn className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold leading-[1.8] text-goldBright">{af.usernameChangeWarn}</span>
+            ) : null}
             <button
               type="button"
               disabled={checkUsername(uname) !== 'ok' || uname === store.profile.username}

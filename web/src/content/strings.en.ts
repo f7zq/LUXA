@@ -68,6 +68,7 @@ export const en: Dict = {
     "male": "Male",
     "genderRequired": "Choose a gender so the interface can address you correctly.",
     "username": "Username",
+    "usernameChangeWarn": "Changing your username changes your profile link, so old links will no longer open your profile after you save.",
     "usernameRules": "3 to 20 characters: lowercase English letters, numbers and underscores, starting with a letter. No spaces.",
     "usernameInvalid": "That format is not valid. Use 3 to 20 characters starting with a letter, with no spaces.",
     "usernameReserved": "That name is reserved. Choose another.",

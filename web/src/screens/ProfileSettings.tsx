@@ -11,7 +11,7 @@ import { askPermission, permissionState, pushNotification } from '../notify';
 import { LANGS } from '../locales';
 import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
-import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
+import { checkUsername, cleanUsername } from '../accountCrypto';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { loadPhoto, renderAvatar } from '../avatar';
 import { SettingsTabs } from '../ui/ScreenLinks';
@@ -399,13 +399,12 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               className="flex items-center overflow-hidden rounded-[10px] border border-line bg-surface2 focus-within:border-gold"
               dir="ltr"
             >
-              <b className="px-3 text-[calc(12px*var(--ui-scale,1))] text-goldBright">{HANDLE_PREFIX}</b>
               <input
                 value={uname}
                 onChange={(e) => setUname(cleanUsername(e.target.value.replace(/\s/g, '')))}
                 maxLength={20}
                 aria-label={af.username}
-                className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[calc(12px*var(--ui-scale,1))] text-ink outline-none"
+                className="h-10 min-w-0 flex-1 bg-transparent px-3 text-[calc(12px*var(--ui-scale,1))] text-ink outline-none"
               />
             </span>
             <span role="status" className={'text-[calc(10px*var(--ui-scale,1))] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
