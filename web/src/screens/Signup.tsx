@@ -8,7 +8,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { LANGS, type LangCode } from '../locales';
-import { passwordRules, contactValid, checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
+import { passwordRules, contactValid, checkUsername, cleanUsername } from '../accountCrypto';
 import { daysInMonth, isoFromParts, validBirthDate, ageYears } from '../birth';
 import { readConsent, saveConsent } from '../consent';
 import { TermsDialog } from '../ui/TermsDialog';
@@ -280,7 +280,6 @@ export function Signup() {
                 }
                 dir="ltr"
               >
-                <b className="px-3 text-[calc(13px*var(--ui-scale,1))] text-goldBright">{HANDLE_PREFIX}</b>
                 <input
                   value={username}
                   onChange={(e) => {
