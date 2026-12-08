@@ -3466,6 +3466,8 @@ cards: [
       r3: 'Lesson · 4 · Level 12 · 42 minutes',
       r4: 'Article · 6 minutes to read',
       r5: 'Lesson · 9 · Level 15 · 81 minutes',
+      sugCommunities: 'Communities',
+      sugMembers: 'Members',
     },
     communityHub: {
       title: 'Community hub',

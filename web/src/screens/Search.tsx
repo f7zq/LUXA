@@ -6,6 +6,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { SEARCH_ROWS, KINDS, type Kind, type SearchRow } from '../lib/searchIndex';
+import { members } from '../content/members';
 import { StressResults, StressStrip } from './stressParts';
 
 /* 26 · 89 — /search. بحث واحد على كل المحتوى: كلمات ودرس ومكتبة.
@@ -49,6 +50,21 @@ export function Search() {
 
   const shown = useMemo(() => (kind === 'all' ? matched : matched.filter((r) => r.kind === kind)), [matched, kind]);
 
+  /* suggestions while typing: the communities the hub already lists and the members the app already shows,
+     so a suggestion never names a place or a person the reader cannot open */
+  const sugCommunities = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    if (term.length < 2) return [];
+    return t.communities.cards.filter((c) => (c.name + ' ' + c.sub).toLowerCase().includes(term)).slice(0, 3);
+  }, [q, t]);
+  const sugMembers = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    if (term.length < 2) return [];
+    return members
+      .filter((m) => (t.members[m.key].name + ' ' + m.handle).toLowerCase().includes(term))
+      .slice(0, 3);
+  }, [q, t]);
+
   const counts = useMemo(() => {
     const byKind = { all: matched.length, word: 0, lesson: 0, library: 0 } as Record<Kind | 'all', number>;
     for (const r of matched) byKind[r.kind] += 1;
@@ -90,6 +106,53 @@ export function Search() {
             ) : null}
           </div>
         </div>
+
+        {!s.stress && (sugCommunities.length > 0 || sugMembers.length > 0) ? (
+          <section className="card flex flex-col p-0" data-suggest="1">
+            {sugCommunities.length ? (
+              <div className="flex flex-col">
+                <span className="px-3.5 pb-1 pt-2.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
+                  {d.sugCommunities}
+                </span>
+                {sugCommunities.map((c) => (
+                  <Link
+                    key={c.name}
+                    to="/communities?tab=hub"
+                    data-sug-community={c.name}
+                    className="flex items-center gap-2.5 px-3.5 py-2.5"
+                  >
+                    <span className="flex-none text-ink3">
+                      <Icon name="arrowUpRight" size={12} />
+                    </span>
+                    <span className="min-w-0 flex-1 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{c.name}</span>
+                    <span className="flex-none text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{c.sub}</span>
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+            {sugMembers.length ? (
+              <div className={'flex flex-col' + (sugCommunities.length ? ' border-t border-line' : '')}>
+                <span className="px-3.5 pb-1 pt-2.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
+                  {d.sugMembers}
+                </span>
+                {sugMembers.map((m) => (
+                  <Link
+                    key={m.handle}
+                    to={'/u/' + m.handle}
+                    data-sug-member={m.handle}
+                    className="flex items-center gap-2.5 px-3.5 py-2.5"
+                  >
+                    <span className="flex-none text-ink3">
+                      <Icon name="arrowUpRight" size={12} />
+                    </span>
+                    <span className="min-w-0 flex-1 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{t.members[m.key].name}</span>
+                    <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{m.handle}</bdi>
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
         <StressStrip />
         {s.stress ? null : (
