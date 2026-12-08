@@ -4,6 +4,7 @@ import { useStore, REWARD } from '../store';
 import { Icon } from './icons';
 import { deck, shuffle, type GameWord } from '../content/gameDeck';
 import { canSpeak, speak } from '../lib/speech';
+import { num } from '../lib/numbers';
 
 export type GameId = 'spelling' | 'race' | 'listening' | 'sentence' | 'guess' | 'duel';
 
@@ -12,8 +13,8 @@ const ROUNDS = 6;
 /* One round engine for the six games: each game draws its question from the same deck and reports the score it
    earned, and the shell records the result. Nothing is simulated: a game the reader does not finish records
    nothing, and a card that cannot be played says so instead of opening an empty screen. */
-export function GamePlay({ game, onClose }: { game: GameId; onClose: () => void }) {
-  const { t } = useI18n();
+export function GamePlay({ game, reward, onClose }: { game: GameId; reward?: number; onClose: () => void }) {
+  const { t, lang } = useI18n();
   const p = t.games.play;
   const { s, recordGame, addPoints } = useStore();
   const words = useMemo(() => shuffle(deck(s)), [s]);
@@ -36,7 +37,7 @@ export function GamePlay({ game, onClose }: { game: GameId; onClose: () => void 
   const finish = () => {
     setOver(true);
     recordGame(game, scoreRef.current);
-    addPoints(REWARD.game, 'game');
+    addPoints(reward ?? REWARD.game, 'game');
   };
   const best = s.gameBest[game] ?? 0;
 
@@ -50,13 +51,13 @@ export function GamePlay({ game, onClose }: { game: GameId; onClose: () => void 
           </button>
         </div>
         <div className="flex items-center justify-between text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-          <span>{p.score}: <b className="text-ink2">{score}</b></span>
-          <span>{p.best}: <b className="text-ink2">{best}</b></span>
+          <span>{p.score}: <b className="text-ink2">{num(score, lang)}</b></span>
+          <span>{p.best}: <b className="text-ink2">{num(best, lang)}</b></span>
         </div>
 
         {over ? (
           <div className="flex flex-col items-center gap-2 py-4 text-center">
-            <b className="text-[calc(15px*var(--ui-scale,1))] font-bold text-goldBright">{score}</b>
+            <b className="text-[calc(15px*var(--ui-scale,1))] font-bold text-goldBright">{num(score, lang)}</b>
             <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{p.finished}</span>
             <div className="mt-2 flex w-full gap-2">
               <button type="button" onClick={restart} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk">
@@ -135,7 +136,7 @@ function Spelling({ words, onScore, onFinish }: BodyProps) {
 
 /* 2 · race: the clock is the game, one meaning per question. */
 function Race({ words, onScore, onFinish }: BodyProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.games.play;
   const [left, setLeft] = useState(45);
   const [i, setI] = useState(0);
@@ -155,7 +156,7 @@ function Race({ words, onScore, onFinish }: BodyProps) {
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-        <span>{p.timeLeft}: <b className="text-ink2">{left}</b></span>
+        <span>{p.timeLeft}: <b className="text-ink2">{num(left, lang)}</b></span>
       </div>
       <b className="font-en text-[calc(17px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">{word.word}</b>
       {options.map((o) => (
@@ -293,7 +294,7 @@ function Guess({ words, onScore, onFinish }: BodyProps) {
   }, [solved, lost]);
   return (
     <div className="flex flex-col gap-2.5">
-      <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{p.guessHint.replace('{n}', String(6 - wrong))}</span>
+      <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{p.guessHint.replace('{n}', num(6 - wrong, lang))}</span>
       <b className="text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{word.ar}</b>
       <div className="flex justify-center gap-1 font-en text-[calc(18px*var(--ui-scale,1))] font-bold tracking-[0.12em] text-ink" dir="ltr">
         {letters.map((l, k) => (
@@ -320,7 +321,7 @@ function Guess({ words, onScore, onFinish }: BodyProps) {
 
 /* 6 · duel: the same questions against a bot that answers on a timer. The result is a comparison, not a prize. */
 function Duel({ words, onScore, onFinish }: BodyProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.games.play;
   const [i, setI] = useState(0);
   const [bot, setBot] = useState(0);
@@ -345,8 +346,8 @@ function Duel({ words, onScore, onFinish }: BodyProps) {
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink3">
-        <span>{p.you}: <b className="text-goldBright">{you}</b></span>
-        <span>{p.bot}: <b className="text-ink2">{bot}</b></span>
+        <span>{p.you}: <b className="text-goldBright">{num(you, lang)}</b></span>
+        <span>{p.bot}: <b className="text-ink2">{num(bot, lang)}</b></span>
       </div>
       <b className="font-en text-[calc(16px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">{word.word}</b>
       {options.map((o) => (

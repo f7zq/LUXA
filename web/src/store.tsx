@@ -596,12 +596,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     };
 
     const addPoints = (n: number, label?: PointEntry['label']) => {
-      if (label === 'game' || label === 'practice') {
-        const key = label === 'game' ? 'games' : 'reviews';
-        if (blockedByLimit(sRef.current, key)) {
-          setLimitNotice(key);
-          return false;
-        }
+      /* A finished game pays what the screen promised. The plan's game row stays a number the admin sets, but it
+         no longer eats the reward after the work is done: a round that records a score and pays nothing is a
+         broken promise. Reviews keep their daily gate, which is shown before the work starts. */
+      if (label === 'practice' && blockedByLimit(sRef.current, 'reviews')) {
+        setLimitNotice('reviews');
+        return false;
       }
       patch((p) => ({
         ...p,
@@ -902,4 +902,4 @@ export function useStore(): Store {
 }
 
 /** The points a screen shows for a finished piece of work, in one place so every screen agrees. */
-export const REWARD = { word: 10, practice: 5, game: 20, lesson: 15, assessment: 25 };
+export const REWARD = { word: 10, practice: 5, game: 20, dailyGame: 50, lesson: 15, assessment: 25 };

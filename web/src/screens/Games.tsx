@@ -10,6 +10,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { InviteDialog } from '../ui/InviteDialog';
 import { members } from '../content/members';
 import { GamePlay, type GameId } from '../ui/GamePlay';
+import { num } from '../lib/numbers';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
    المبارزات، ولوحة المتصدرين. الحالة محلية: فتح تفاصيل لعبة، دور في مبارزة، وتفاصيل صف في اللوحة.
@@ -32,7 +33,7 @@ function playsLabel(n: number, lang: string) {
   if (lang !== 'ar') return n === 1 ? '1 play' : `${n} plays`;
   if (n === 1) return 'مرة واحدة';
   if (n === 2) return 'مرتين';
-  return n >= 3 && n <= 10 ? `${n} مرات` : `${n} مرة`;
+  return n >= 3 && n <= 10 ? `${num(n, lang)} مرات` : `${num(n, lang)} مرة`;
 }
 
 export function Games() {
@@ -44,7 +45,7 @@ export function Games() {
     setToast(text);
     window.setTimeout(() => setToast(''), 2000);
   };
-  const [play, setPlay] = useState<GameId | null>(null);
+  const [play, setPlay] = useState<{ game: GameId; reward: number } | null>(null);
   const [inviteFor, setInviteFor] = useState<string | null>(null);
   const [duels, setDuels] = useState<Duel[]>(() => g.duels.map((d) => ({ id: d.id, name: d.name, score: d.score, state: d.state })));
   const [allDuels, setAllDuels] = useState(false);
@@ -82,11 +83,11 @@ export function Games() {
         <section className="card p-3.5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.levelNow.replace('{n}', String(level))}</b>
-              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{g.levelSubFmt.replace('{a}', String(inLevel)).replace('{b}', '100')}</span>
+              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.levelNow.replace('{n}', num(level, lang))}</b>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{g.levelSubFmt.replace('{a}', num(inLevel, lang)).replace('{b}', num(100, lang))}</span>
             </div>
             <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
-              {g.streakChip.replace('{n}', String(s.streak))}
+              {g.streakChip.replace('{n}', num(s.streak, lang))}
             </span>
           </div>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
@@ -102,7 +103,7 @@ export function Games() {
             </div>
             <button
               type="button"
-              onClick={() => setPlay('race')}
+              onClick={() => setPlay({ game: 'race', reward: REWARD.dailyGame })}
               className="h-9 flex-none rounded-[9px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
             >
               {g.daily.start}
@@ -122,7 +123,7 @@ export function Games() {
               {/* the whole card is the way in: the game opens on this tap, and the score under it is the real one */}
               <button
                 type="button"
-                onClick={() => setPlay(c.id as GameId)}
+                onClick={() => setPlay({ game: c.id as GameId, reward: REWARD.game })}
                 className="flex flex-col items-start gap-1 text-start"
               >
                 <span className="flex w-full items-center justify-between">
@@ -133,7 +134,7 @@ export function Games() {
                 <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{c.sub}</span>
                 <span className="mt-1 flex w-full items-baseline justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                   <span>{g.section.best}</span>
-                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{s.gamePlays[c.id] ? (s.gameBest[c.id] ?? 0) : '—'}</b>
+                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{s.gamePlays[c.id] ? num(s.gameBest[c.id] ?? 0, lang) : '—'}</b>
                 </span>
               </button>
               <div className="mt-1 flex items-center justify-between gap-1.5 border-t border-line pt-1.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
@@ -241,7 +242,7 @@ export function Games() {
                     r.name
                   )}
                 </b>
-                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{r.points}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{num(r.points, lang)}</span>
               </div>
             </div>
           ))}
@@ -251,7 +252,7 @@ export function Games() {
           {g.board.map((r) => (
             <li key={r.id} className="border-b border-line last:border-0">
               <div className="flex w-full items-center gap-2 py-2 text-start">
-                <span className="w-3 flex-none text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink3">{r.rank}</span>
+                <span className="w-3 flex-none text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink3">{num(r.rank, lang)}</span>
                 {hrefFor(r.name, r.id) ? (
                   <Link
                     to={hrefFor(r.name, r.id)}
@@ -276,9 +277,9 @@ export function Games() {
                     )}
                     {r.id === 'b4' ? <span className="ms-1.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">{g.me}</span> : null}
                   </b>
-                  {row === r.id ? <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{r.detail}</span> : null}
+                  {row === r.id ? <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{num(r.detail, lang)}</span> : null}
                 </span>
-                <b className="flex-none text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{r.points}</b>
+                <b className="flex-none text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{num(r.points, lang)}</b>
                 <button
                   type="button"
                   aria-expanded={row === r.id}
@@ -293,7 +294,7 @@ export function Games() {
           ))}
         </ul>
       </div>
-      {play ? <GamePlay game={play} onClose={() => setPlay(null)} /> : null}
+      {play ? <GamePlay game={play.game} reward={play.reward} onClose={() => setPlay(null)} /> : null}
       {inviteFor ? (
         <InviteDialog
           open
