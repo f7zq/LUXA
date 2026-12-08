@@ -214,9 +214,9 @@ export function EmojiPanel({ labels, onPick, onClose }: { labels: EmojiLabels; o
 
       <div className="mt-1.5">
         <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{labels.quick}</span>
-        <div className="mt-0.5 flex items-center gap-0.5">
+        <div className="mt-0.5 grid grid-cols-6 gap-0.5">
           {QUICK.map((c) => (
-            <button key={c} type="button" data-emoji-quick={c} onClick={() => onPick(c)} className="hit44 grid h-7 w-7 place-items-center rounded-full hover:bg-surface3">
+            <button key={c} type="button" data-emoji-quick={c} onClick={() => onPick(c)} className="hit44 grid h-8 w-8 place-items-center rounded-[8px] hover:bg-surface3">
               <span className="font-emoji text-[15px] leading-none">{c}</span>
             </button>
           ))}

@@ -540,7 +540,7 @@ type Bubble = {
   quote: { name: string; text: string } | null;
   replies: number;
   admin: boolean;
-  reactions: { emoji: string; count: number }[];
+  reactions: { emoji: string; by: string[] }[];
 };
 
 export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embedded?: boolean }) {
@@ -652,6 +652,8 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   /* A long run of answers is folded after the first few, so reading a thread never becomes one endless
      chain: the reader opens the rest when they want them. */
   const [allReplies, setAllReplies] = useState<Record<string, boolean>>({});
+  /* A reaction is a list of people, so pressing it opens who they are instead of leaving a bare figure. */
+  const [whoFor, setWhoFor] = useState<{ i: number; emoji: string } | null>(null);
   const indexOf = query
     ? list.map((msg, i) => (msg.text.toLowerCase().includes(query) ? i : -1)).filter((i) => i >= 0)
     : list.map((_, i) => i).filter((i) => !list[i].parent);
@@ -1044,15 +1046,48 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                         </span>
                       ) : null}
                       {m.reactions.map((r) => (
-                        <span key={r.emoji} className="rounded-full border border-line bg-surface2 px-1.5 py-px">
-                          <Emoji char={r.emoji} size={13} /> {r.count}
-                        </span>
+                        <button
+                          key={r.emoji}
+                          type="button"
+                          data-reaction-who={r.emoji}
+                          aria-label={th.whoReacted + ' ' + r.by.join('، ')}
+                          onClick={() => setWhoFor(whoFor && whoFor.i === i && whoFor.emoji === r.emoji ? null : { i, emoji: r.emoji })}
+                          className="hit44 rounded-full border border-line bg-surface2 px-1.5 py-px"
+                        >
+                          <Emoji char={r.emoji} size={13} /> {num(r.by.length, lang)}
+                        </button>
                       ))}
                       {(added[i] ?? []).map((e, k) => (
-                        <span key={e + k} data-mine-reaction className="rounded-full border border-gold/50 bg-gold/10 px-1.5 py-px">
+                        <button
+                          key={e + k}
+                          type="button"
+                          data-mine-reaction
+                          data-reaction-who={e}
+                          aria-label={th.whoReacted + ' ' + th.you}
+                          onClick={() => setWhoFor(whoFor && whoFor.i === i && whoFor.emoji === e ? null : { i, emoji: e })}
+                          className="hit44 rounded-full border border-gold/50 bg-gold/10 px-1.5 py-px"
+                        >
                           <Emoji char={e} size={13} /> ١
-                        </span>
+                        </button>
                       ))}
+                      {whoFor && whoFor.i === i ? (
+                        <span data-reaction-list className="absolute bottom-full end-0 z-20 mb-1 flex w-max max-w-[220px] flex-col gap-0.5 rounded-[10px] border border-line bg-surface2 px-2 py-1.5 shadow-pop">
+                          <b className="text-[calc(9.5px*var(--ui-scale,1))] font-bold text-ink2">
+                            <Emoji char={whoFor.emoji} size={12} /> {th.whoReacted}
+                          </b>
+                          {(added[i] ?? []).includes(whoFor.emoji)
+                            ? [th.you].map((n) => (
+                                <span key={n} className="text-[calc(10.5px*var(--ui-scale,1))] text-ink">
+                                  {n}
+                                </span>
+                              ))
+                            : (m.reactions.find((r) => r.emoji === whoFor.emoji)?.by ?? []).map((n) => (
+                                <span key={n} className="text-[calc(10.5px*var(--ui-scale,1))] text-ink">
+                                  {n}
+                                </span>
+                              ))}
+                        </span>
+                      ) : null}
                     </div>
                     {(replyMap[m.id] ?? []).length && openReplies[m.id] ? (
                       <ul data-thread-replies={m.id} className="m-0 flex w-full list-none flex-col gap-1 p-0">

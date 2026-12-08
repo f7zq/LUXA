@@ -995,6 +995,7 @@ export const en: Dict = {
       emojiHearts: 'Hearts',
       emojiThings: 'Things',
       react: 'React',
+      whoReacted: 'Reacted by',
       menuProfile: 'View profile',
       menuReport: 'Report',
       menuMute: 'Mute notifications',
