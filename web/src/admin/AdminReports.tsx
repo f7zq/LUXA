@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { num } from '../lib/numbers';
+import { useI18n } from '../i18n';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { useAdminNotes, useAdminTickets } from './local';
@@ -14,6 +16,7 @@ type Range = 7 | 30 | 90;
 const TABS: Tab[] = ['growth', 'revenue', 'learning', 'community'];
 
 export function AdminReports() {
+  const { lang } = useI18n();
   const c = useAdminCopy();
   const d = c.reports;
   const [tab, setTab] = useState<Tab>('growth');
@@ -168,7 +171,7 @@ export function AdminReports() {
                 <span className="pt-1 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.noData}</span>
               ) : (
                 <span className="pt-1 text-[calc(22px*var(--ui-scale,1))] font-bold leading-[1.25] text-ink">
-                  {card.value === 0 ? '—' : card.value} {d.units[card.key]}
+                  {num(card.value, lang)} {d.units[card.key]}
                 </span>
               )}
             </div>

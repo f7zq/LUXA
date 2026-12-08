@@ -25,6 +25,14 @@ export function count(n: number, lang: string, forms: Record<string, string>): s
   return `${num(n, lang)} ${word}`.trim();
 }
 
+/** صف قيمته عدد وحده: كل صيغة جملة كاملة، والصفر يُنفى بكلمة («لا تذاكر مفتوحة»)، والواحد يُكتب بلا رقم.
+   الرقم المفرد في هذا الخط يُقرأ كأنه فاصل، فالصف لا يعرض رقمًا بلا معدوده. */
+export function countRow(n: number, lang: string, forms: Record<string, string>): string {
+  const cat = new Intl.PluralRules(lang === 'ar' ? 'ar-EG' : 'en').select(n);
+  const tpl = forms[cat] ?? forms.other ?? '';
+  return tpl.replace('{n}', num(n, lang));
+}
+
 /** تاريخ ووقت معًا بالصيغة نفسها المستخدمة في الموقع: «٧ ديسمبر ٢٠٢٦، ٩:١٢ ص». */
 export function dateTimeLabel(iso: string, lang: string): string {
   const d = new Date(String(iso).replace(' ', 'T'));

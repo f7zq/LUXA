@@ -22,7 +22,7 @@ export function Brand({
      lockup keeps its weight without turning into a badge. */
   const mark = size === 'lg' ? 'h-[30px] w-[30px]' : 'h-[22px] w-[22px]';
   return (
-    <Link to="/" className={'flex items-center gap-2 ' + (center ? 'justify-center' : '')} aria-label={t.app.name}>
+    <Link to="/" className={'hit44 flex items-center gap-2 ' + (center ? 'justify-center' : '')} aria-label={t.app.name}>
       <span className={(gold ? 'text-goldBright' : 'text-gold') + ' [&_svg]:block ' + mark}>
         <LogoMark />
       </span>

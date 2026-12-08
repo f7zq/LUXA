@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { useI18n } from '../i18n';
-import { dateTimeLabel } from '../lib/numbers';
+import { countRow, dateTimeLabel, num } from '../lib/numbers';
 import { adminApi, adminData, type Stats } from './api';
 import { AdminStress } from './AdminStress';
 import { useAdminNotes, useAdminTickets } from './local';
@@ -51,6 +51,13 @@ export function AdminHome() {
 
   const series = useMemo(() => (stats ? stats.series.slice(-range) : []), [stats, range]);
   const fmt = (n: number) => n.toLocaleString('en-US');
+  /* بطاقة قيمتها عدد تُكتب بعددها ومعدوده («حساب واحد»، «٣ ملاحظات»): رقم وحده في هذا الخط يُقرأ كأنه فاصل.
+     والإيراد مبلغ، فصفرُه يُقال بكلمة لا بشرطة. */
+  const cardText = (key: string, n: number) =>
+    key === 'tickets' ? countRow(n, lang, c.home.counts.tickets)
+    : key === 'notes' ? countRow(n, lang, c.home.counts.notes)
+    : key === 'members' ? countRow(n, lang, c.home.counts.members)
+    : n === 0 ? c.home.revenueNone : num(n, lang);
 
   /* كل رقم في البطاقات من هذا الجهاز: التذاكر المفتوحة من صندوق الدعم، والملاحظات من ملفات المستخدمين،
      والحساب الواحد هو الحساب المسجّل هنا. الأرقام التجريبية (تسجيلات اليوم، نسبة الإتمام) اتشالت. */
@@ -95,7 +102,7 @@ export function AdminHome() {
                 return (
                   <Link key={card.key} to={to} className="card flex flex-col gap-1 p-3 hover:border-gold/50">
                     <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{c.home.cards[card.key]}</span>
-                    <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-ink">{Number(card.value) === 0 ? '—' : card.value}</b>
+                    <b className="text-[calc(13px*var(--ui-scale,1))] font-bold leading-[1.6] text-ink">{cardText(card.key, Number(card.value))}</b>
                   </Link>
                 );
               })}
@@ -133,7 +140,7 @@ export function AdminHome() {
                 {/* العدّاد من صندوق التذاكر الحقيقي؛ البلاغات والمدفوعات ماكانتش من الستور فاتشالت */}
                 <li className="flex items-center gap-2 border-b border-line py-2 last:border-0">
                   <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{c.home.needsRows.tickets}</span>
-                  <b className="font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright">{openTickets === 0 ? '—' : fmt(openTickets)}</b>
+                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldBright">{countRow(openTickets, lang, c.home.counts.ticketsRow)}</b>
                 </li>
               </ul>
             )}

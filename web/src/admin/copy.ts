@@ -45,6 +45,14 @@ const ar = {
     previewNote: 'اللوحة لدور الإدارة فقط: الحساب العادي يرى بطاقة تشرح ذلك ولا تُركَّب له أي شاشة إدارية. الصلاحيات الحقيقية تُفرض من الخادم حين يوجد، لا من هذه الواجهة.',
     range: { d7: '٧ أيام', d30: '٣٠ يومًا', d90: '٩٠ يومًا' },
     cards: { signups: 'تسجيلات اليوم', subs: 'مشتركون نشطون', revenue: 'إيراد الشهر', completion: 'إكمال الدروس', tickets: 'تذاكر مفتوحة', notes: 'ملاحظات داخلية', members: 'حساب على هذا الجهاز' },
+    /* بطاقة قيمتها عدد: الصفر يُكتب بكلمة تنفيه، والواحد بلا رقم، وما فوقه رقم ومعدوده. */
+    counts: {
+      tickets: { zero: 'لا تذاكر مفتوحة', one: 'تذكرة واحدة', two: 'تذكرتان', few: '{n} تذاكر', many: '{n} تذكرة', other: '{n} تذكرة' },
+      notes: { zero: 'لا ملاحظات داخلية', one: 'ملاحظة واحدة', two: 'ملاحظتان', few: '{n} ملاحظات', many: '{n} ملاحظة', other: '{n} ملاحظة' },
+      members: { zero: 'لا حساب على هذا الجهاز', one: 'حساب واحد', two: 'حسابان', few: '{n} حسابات', many: '{n} حسابًا', other: '{n} حساب' },
+      ticketsRow: { zero: 'لا شيء', one: 'تذكرة واحدة', two: 'تذكرتان', few: '{n} تذاكر', many: '{n} تذكرة', other: '{n} تذكرة' },
+    },
+    revenueNone: 'لا إيراد مسجّل هذا الشهر',
     chart: 'التسجيلات والإيراد',
     chartHint: 'التسجيلات بالخط، والإيراد بالأعمدة، خلال الفترة المختارة.',
     needs: 'يحتاج إجراءً',
@@ -352,6 +360,13 @@ const en: typeof ar = {
     previewNote: 'The panel is for the admin role only: a regular account sees a card that says so, and no admin screen is mounted for it. Real permissions are enforced by the server when there is one, not by this interface.',
     range: { d7: '7 days', d30: '30 days', d90: '90 days' },
     cards: { signups: 'Sign-ups today', subs: 'Active subscribers', revenue: 'Revenue this month', completion: 'Lesson completion', tickets: 'Open tickets', notes: 'Internal notes', members: 'Accounts on this device' },
+    counts: {
+      tickets: { zero: 'No open tickets', one: 'One open ticket', two: 'Two open tickets', few: '{n} open tickets', many: '{n} open tickets', other: '{n} open tickets' },
+      notes: { zero: 'No internal notes', one: 'One note', two: 'Two notes', few: '{n} notes', many: '{n} notes', other: '{n} notes' },
+      members: { zero: 'No account on this device', one: 'One account', two: 'Two accounts', few: '{n} accounts', many: '{n} accounts', other: '{n} accounts' },
+      ticketsRow: { zero: 'None', one: 'One ticket', two: 'Two tickets', few: '{n} tickets', many: '{n} tickets', other: '{n} tickets' },
+    },
+    revenueNone: 'No revenue recorded this month',
     chart: 'Sign-ups and revenue',
     chartHint: 'Sign-ups as a line, revenue as bars, over the chosen range.',
     needs: 'Needs action',

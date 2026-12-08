@@ -142,8 +142,8 @@ function BarSearch() {
       >
         <Icon name="search" size={18} />
       </Link>
-      <div ref={box} className="relative order-1 hidden lg:mx-auto lg:block lg:h-9 lg:max-w-[520px] lg:flex-1">
-        <div className="flex h-9 items-center gap-2 rounded-full border border-line bg-surface3 px-3">
+      <div ref={box} className="relative order-1 hidden lg:mx-auto lg:block lg:h-[44px] lg:max-w-[520px] lg:flex-1">
+        <div onClick={() => field.current?.focus()} className="flex h-[44px] cursor-text items-center gap-2 rounded-full border border-line bg-surface3 px-3">
           <span className="flex-none text-ink3">
             <Icon name="search" size={18} />
           </span>
@@ -163,7 +163,7 @@ function BarSearch() {
             }}
             placeholder={d.placeholder}
             aria-label={d.label}
-            className="min-w-0 flex-1 bg-transparent text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70"
+            className="h-full min-w-0 flex-1 bg-transparent text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70"
           />
           {q ? (
             <button
@@ -402,7 +402,7 @@ export function TabBar({ path }: { path: string }) {
               key={tab.to}
               to={target(tab.to)}
               aria-current={on ? 'page' : undefined}
-              className={'relative flex flex-col items-center gap-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
+              className={'hit44 relative flex flex-col items-center gap-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
             >
               {on ? <span className="absolute top-0 h-[3px] w-[26px] rounded-full bg-gold" /> : null}
               <Icon name={icon(tab.to)} />
@@ -414,7 +414,7 @@ export function TabBar({ path }: { path: string }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className={'flex flex-col items-center gap-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (open ? 'text-gold' : 'text-ink3')}
+          className={'hit44 relative flex flex-col items-center gap-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (open ? 'text-gold' : 'text-ink3')}
         >
           <Icon name="dots" />
           <span>{t.nav.more}</span>
@@ -462,7 +462,7 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
                   to={target(it.to)}
                   aria-current={on ? 'page' : undefined}
                   className={
-                    'flex h-11 items-center gap-3 rounded-md border px-3.5 text-base2 font-semibold [&_svg]:h-5 [&_svg]:w-5 ' +
+                    'flex min-h-[44px] items-center gap-3 rounded-md border px-3.5 text-base2 font-semibold [&_svg]:h-5 [&_svg]:w-5 ' +
                     (on
                       ? 'border-gold/40 bg-navActive text-goldBright'
                       : 'border-transparent text-ink2')
