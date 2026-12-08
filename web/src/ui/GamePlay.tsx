@@ -40,6 +40,9 @@ export function GamePlay({ game, reward, onClose }: { game: GameId; reward?: num
     addPoints(reward ?? REWARD.game, 'game');
   };
   const best = s.gameBest[game] ?? 0;
+  /* The board is written as the round ends, so the result has to compare against what stood before it: this ref
+     is taken at mount and is the only honest "before" the interpretation can use. */
+  const before = useRef({ best: s.gameBest[game] ?? 0, plays: s.gamePlays[game] ?? 0 });
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-bg/85 p-4" role="dialog" aria-modal="true" aria-label={t.games.cards.find((c) => c.id === game)?.title}>
@@ -57,8 +60,25 @@ export function GamePlay({ game, reward, onClose }: { game: GameId; reward?: num
 
         {over ? (
           <div className="flex flex-col items-center gap-2 py-4 text-center">
-            <b className="text-[calc(15px*var(--ui-scale,1))] font-bold text-goldBright">{num(score, lang)}</b>
+            {/* A bare zero is a dot on the screen: the number carries its label here. */}
+            <b className="text-[calc(15px*var(--ui-scale,1))] font-bold text-goldBright">
+              {p.score}: {num(score, lang)}
+            </b>
             <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{p.finished}</span>
+            <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2" data-round-read="1">
+              {before.current.plays === 0
+                ? p.firstRound
+                : score > before.current.best
+                  ? p.newBest.replace('{prev}', num(before.current.best, lang))
+                  : score === before.current.best
+                    ? p.sameBest.replace('{prev}', num(before.current.best, lang))
+                    : p.belowBest
+                        .replace('{prev}', num(before.current.best, lang))
+                        .replace('{diff}', num(before.current.best - score, lang))}
+            </span>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
+              {p.earned.replace('{n}', num(reward ?? REWARD.game, lang))}
+            </span>
             <div className="mt-2 flex w-full gap-2">
               <button type="button" onClick={restart} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk">
                 {p.again}
