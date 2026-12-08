@@ -107,7 +107,7 @@ export function Library() {
             onClick={() => open(current.id)}
             className="h-10 flex-none rounded-[10px] border border-lineWarm bg-surface px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink"
           >
-            {L.continueCta}
+            {currentPct === null ? L.startCta : L.continueCta}
           </button>
         </section>
 

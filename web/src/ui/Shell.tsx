@@ -5,6 +5,7 @@ import { Icon, type IconName } from './icons';
 import { Brand } from './Brand';
 import { AccountMenu } from './AccountCard';
 import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 import { MoreProvider, MoreRows } from './ScreenLinks';
 import { NotifyHost } from './NotifyHost';
 import { useStore } from '../store';
@@ -176,7 +177,7 @@ function BarSearch() {
               <Icon name="close" size={12} />
             </button>
           ) : (
-            <kbd className="flex-none rounded-[5px] border border-line px-1.5 py-px font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">⌘K</kbd>
+            <kbd dir="ltr" className="flex-none rounded-[5px] border border-line px-1.5 py-px font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">⌘K</kbd>
           )}
         </div>
         {open && term ? (
@@ -488,7 +489,12 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
 }
 
 export function SideColumn() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const { s } = useStore();
+  /* The bar is the reader's own progress: twelve lessons, and the number beside it says where they are. */
+  const doneLessons = s.lessonsDone.length;
+  const totalLessons = 12;
+  const lessonPct = Math.min(100, Math.round((doneLessons / totalLessons) * 100));
   return (
     <aside className="sticky top-[92px] hidden h-[calc(100dvh-116px)] flex-col gap-4 overflow-y-auto pb-2 xl:flex">
       <section className="card-warm p-3.5">
@@ -498,9 +504,14 @@ export function SideColumn() {
           {t.side.learningKicker}
         </span>
         <LearningLine />
-        <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-surface2">
-          <i className="block h-full w-[62%] rounded-full bg-goldgrad" />
+        <div className="mb-1 h-1.5 overflow-hidden rounded-full bg-surface2">
+          <i className="block h-full rounded-full bg-goldgrad" style={{ width: lessonPct + '%' }} />
         </div>
+        <span className="mb-3 block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+          {doneLessons === 0
+            ? t.side.learningNone
+            : t.side.learningSteps.replace('{a}', num(doneLessons, lang)).replace('{b}', num(totalLessons, lang))}
+        </span>
         <Link
           to="/learn"
           className="flex h-[38px] items-center justify-between rounded-[10px] border border-gold/40 bg-gold/[0.08] px-3.5 text-sm2 font-semibold text-goldBright"

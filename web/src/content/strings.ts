@@ -59,6 +59,8 @@ export const side = {
   startFirst: 'ابدأ أول درس',
   learningFmt: 'أنت في اليوم {d} من ٩٠. درس اليوم ١٥ دقيقة، ولديك {n} كلمة مستحقة للمراجعة.',
   learningCta: '⟦افتح|افتحي⟧ مسارك',
+  learningNone: 'لم تبدأ بعد',
+  learningSteps: '{a} من {b} خطوة',
   discover: 'اكتشف Kalimira',
   discoverRows: [
     { title: 'الألعاب', sub: '⟦تعلّم|تعلّمي⟧ بالمنافسة', to: '/games' },
@@ -2599,6 +2601,7 @@ export const library = {
   finished: 'اكتملت ١٠٠٪',
   stoppedAt: 'توقفت عند {n}%',
   continueCta: '⟦كمل|كملي⟧ القراءة',
+  startCta: 'اقرأ القصة',
   typeLabel: 'نوع المادة',
   read: 'خلصتها',
   reading: 'قيد القراءة',

@@ -166,6 +166,8 @@ export const en: Dict = {
     startFirst: 'Start your first lesson',
     learningFmt: "You are on day {d} of 90. Today's lesson is 15 minutes, and you have {n} words due for review.",
     learningCta: 'Open your path',
+    learningNone: 'Not started yet',
+    learningSteps: '{a} of {b} steps',
     discover: 'Discover Kalimira',
     discoverRows: [
       { title: 'Games', sub: 'Learn by competing', to: '/games' },
@@ -2646,6 +2648,7 @@ cards: [
       continueKickerAr: '',
       stoppedAt: 'Stopped at {n}%',
       continueCta: 'Keep reading',
+      startCta: 'Read the story',
       typeLabel: 'Kind of text',
       read: 'Read',
       reading: 'In progress',
