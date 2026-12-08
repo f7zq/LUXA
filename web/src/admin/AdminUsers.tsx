@@ -37,6 +37,8 @@ export function AdminUsers() {
   const c = useAdminCopy();
   const { lang } = useI18n();
   const u = c.users;
+  /* لا أسماء مخترعة على الشاشة: صاحب الحساب يُعرَّف بمرجع حسابه، والمالك وحده باسمه لأنه هو. */
+  const who = (r: AdminUser) => (r.role === 'owner' ? r.name : '#U-' + r.id.replace(/^u-/, ''));
   const [rows, setRows] = useState<AdminUser[] | null>(() => adminData.users());
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('');
@@ -119,7 +121,7 @@ export function AdminUsers() {
           onClick={() =>
             save('luxa-users.csv', [
               ['name', 'email', 'role', 'plan', 'state', 'joined', 'lastSeen', 'lessons'],
-              ...list.map((r) => [r.name, r.email, r.role, r.plan, r.state, r.joinedAt, r.lastSeenAt, String(r.lessonsDone)]),
+              ...list.map((r) => [who(r), r.email, r.role, r.plan, r.state, r.joinedAt, r.lastSeenAt, String(r.lessonsDone)]),
             ])
           }
           className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
@@ -279,12 +281,12 @@ export function AdminUsers() {
                           type="checkbox"
                           checked={picked.includes(r.id)}
                           onChange={() => toggle(r.id)}
-                          aria-label={r.name}
+                          aria-label={who(r)}
                           className="h-3.5 w-3.5 accent-[#c9a227]"
                         />
                       </td>
                       <td className="max-w-[190px] p-2">
-                        <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{r.name}</b>
+                        <b dir={r.role === 'owner' ? undefined : 'ltr'} className={'block truncate font-bold text-ink ' + (r.role === 'owner' ? '' : 'font-en ') + 'text-[calc(11.5px*var(--ui-scale,1))]'}>{who(r)}</b>
                         <span dir="ltr" className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                           {r.email}
                         </span>
@@ -317,11 +319,11 @@ export function AdminUsers() {
                       type="checkbox"
                       checked={picked.includes(r.id)}
                       onChange={() => toggle(r.id)}
-                      aria-label={r.name}
+                      aria-label={who(r)}
                       className="mt-1 h-3.5 w-3.5 flex-none accent-[#c9a227]"
                     />
                     <div className="min-w-0 flex-1">
-                      <b className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{r.name}</b>
+                      <b dir={r.role === 'owner' ? undefined : 'ltr'} className={'block truncate font-bold text-ink ' + (r.role === 'owner' ? '' : 'font-en ') + 'text-[calc(12px*var(--ui-scale,1))]'}>{who(r)}</b>
                       <span dir="ltr" className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                         {r.email}
                       </span>
