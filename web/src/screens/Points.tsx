@@ -1,6 +1,7 @@
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
+import { num } from '../lib/numbers';
 
 /* The points screen: what the reader holds, how it is earned, and what moved it lately. Every figure comes from
    the store and the award table the rest of the build already uses, so nothing here is a made-up number. With no
@@ -32,14 +33,14 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
         <section className="card p-4">
           <span className="text-meta text-ink3">{d.balance}</span>
           <div className="mt-1 flex items-end gap-2">
-            <b className="font-en text-[calc(34px*var(--ui-scale,1))] font-bold leading-none text-ink">{s.points}</b>
+            <b className="font-en text-[calc(34px*var(--ui-scale,1))] font-bold leading-none text-ink">{num(s.points, lang)}</b>
             <span className="pb-1 text-meta text-ink3">{d.unit}</span>
           </div>
           <div className="mt-3 flex items-center justify-between gap-2 text-meta text-ink2">
             <span>
-              {d.level} <b className="font-en">{level}</b>
+              {d.level} <b>{num(level, lang)}</b>
             </span>
-            <span className="min-w-0 truncate">{d.next.replace('{n}', String(LEVEL_STEP - into))}</span>
+            <span className="min-w-0 truncate">{d.next.replace('{n}', num(LEVEL_STEP - into, lang))}</span>
           </div>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface2">
             <i className="block h-full rounded-full bg-goldgrad" style={{ width: into + '%' }} />
@@ -55,7 +56,7 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
                 className={'flex items-center justify-between gap-2 py-2 text-sm2 ' + (i ? 'border-t border-line' : '')}
               >
                 <span className="text-ink2">{d.earned[r.key]}</span>
-                <b className="flex-none font-en text-goldBright">+{r.n}</b>
+                <b className="flex-none font-en text-goldBright">+{num(r.n, lang)}</b>
               </li>
             ))}
           </ul>
