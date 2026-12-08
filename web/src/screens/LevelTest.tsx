@@ -27,7 +27,7 @@ const UNITS = [
 ];
 const DONE = UNITS.filter((u) => u.done).length;
 
-export function LevelTest() {
+export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, lang } = useI18n();
   const l = t.levelTest;
   const [toast, setToast] = useState('');
@@ -42,8 +42,8 @@ export function LevelTest() {
     { id: 'f3', label: l.pass, value: PASS },
   ];
 
-  return (
-    <Shell path="/level-test" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{l.title}</h1>}>
+  const inner = (
+    <>
       <div className="flex flex-col gap-3 lg:gap-4">
         <Eyebrow ar="" en={l.kicker} />
 
@@ -119,6 +119,12 @@ export function LevelTest() {
             { to: '/learn', icon: 'book', label: t.learn.title },
         ]}
       />
+    </>
+  );
+  if (embedded) return inner;
+  return (
+    <Shell path="/level-test" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{l.title}</h1>}>
+      {inner}
     </Shell>
   );
 }

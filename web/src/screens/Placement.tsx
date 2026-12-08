@@ -4,6 +4,8 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { LevelTest } from './LevelTest';
+import { useLocation } from 'react-router-dom';
 
 /* 68 · 69 — /placement. اختبار تحديد المستوى: سؤال اختيار من متعدد بعدّاد جولة وشريط تقدم،
    وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
@@ -22,6 +24,9 @@ const START = 7;
 export function Placement() {
   const { t } = useI18n();
   const p = t.placement;
+  const loc = useLocation();
+  /* L12 صار وضعًا داخل L11 كما في 12-SITE-IA: نفس السطح، تبديل بين الاختبار وبين تحديد المستوى. */
+  const [mode, setMode] = useState<'hub' | 'level'>(loc.search.includes('mode=level') ? 'level' : 'hub');
   const [idx, setIdx] = useState(0);
   const [step, setStep] = useState(START);
   const [picked, setPicked] = useState<number | null>(null);
@@ -49,6 +54,28 @@ export function Placement() {
 
   return (
     <Shell path="/placement" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}>
+      <ul className="m-0 mb-3 grid list-none grid-cols-2 gap-2 p-0">
+        {[
+          { key: 'hub' as const, label: p.title },
+          { key: 'level' as const, label: t.levelTest.title },
+        ].map((m) => (
+          <li key={m.key}>
+            <button
+              type="button"
+              aria-pressed={mode === m.key}
+              onClick={() => setMode(m.key)}
+              className={
+                'h-10 w-full rounded-[10px] px-2 text-[11px] font-semibold ' +
+                (mode === m.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
+              }
+            >
+              {m.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {mode === 'level' ? <LevelTest embedded /> : (
       <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1fr_260px] lg:items-start lg:gap-5">
         <div className="flex flex-col gap-3">
           <header className="flex flex-col items-end gap-1 pt-1">
@@ -136,6 +163,7 @@ export function Placement() {
           <p className="m-0 mt-1 text-[9.5px] leading-[1.8] text-ink3">{p.about.note}</p>
         </section>
       </div>
+      )}
       {toast ? <Toast text={toast} /> : null}
       <NextSteps
         rows={[

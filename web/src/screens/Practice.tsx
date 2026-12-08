@@ -4,6 +4,8 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { Questions } from './Questions';
+import { useState } from 'react';
 
 /* 62 · 63 — /practice. مركز التدريب: تبويبات المسارات، اقتراح اليوم، الكلمات المحتاجة مراجعة،
    المهارة الناقصة، وتحديات إضافية على الشاشة الكبيرة. الكلمات والنِسب بيانات في الملف، مش في القاموس. */
@@ -22,6 +24,8 @@ export function Practice() {
   const { s } = useStore();
   /* The word the reader just finished on the lesson screen is the one this screen opens on. */
   const arrived = (loc.state as { word?: string } | null)?.word ?? '';
+  /* L9 صار وضعًا داخل L8 كما في 12-SITE-IA: نفس السطح، تبديل بين مركز التدريب والأسئلة. */
+  const [mode, setMode] = useState<'hub' | 'questions'>(loc.search.includes('mode=questions') ? 'questions' : 'hub');
   const mine = [...s.wordsLearned, ...s.wordsSkipped].filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
   const rows = [
     ...mine.map((w) => ({ id: 'mine-' + w.word, word: w.word, pct: '' })),
@@ -36,22 +40,40 @@ export function Practice() {
       <div className="flex flex-col gap-3">
         <Eyebrow ar={p.kickerAr} en="" />
 
-        <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 lg:grid-cols-4">
+        <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 lg:grid-cols-5">
           {p.tabs.map((tab, i) => (
             <li key={tab.id}>
               <button
                 type="button"
-                onClick={() => nav(tab.to)}
+                onClick={() => {
+                  setMode('hub');
+                  nav(tab.to);
+                }}
                 className={
                   'h-10 w-full rounded-[10px] px-2 text-[11px] font-semibold ' +
-                  (i === 0 ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
+                  (i === 0 && mode === 'hub' ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
                 }
               >
                 {tab.label}
               </button>
             </li>
           ))}
+          <li>
+            <button
+              type="button"
+              aria-pressed={mode === 'questions'}
+              onClick={() => setMode('questions')}
+              className={
+                'h-10 w-full rounded-[10px] px-2 text-[11px] font-semibold ' +
+                (mode === 'questions' ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
+              }
+            >
+              {t.questions.title}
+            </button>
+          </li>
         </ul>
+
+        {mode === 'questions' ? <Questions embedded /> : (
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">
           <section className="order-1 rounded-[12px] border border-line bg-surface p-3.5">
@@ -139,6 +161,7 @@ export function Practice() {
             </ul>
           </section>
         </div>
+        )}
       </div>
       <NextSteps
         rows={[

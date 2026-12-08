@@ -222,6 +222,12 @@ const ADMIN_CHUNKS: [string, () => Promise<unknown>][] = [
 /* Addresses that only forward. The move happens before the first render, so a bookmarked address lands on its
    screen in one step instead of drawing a frame and then replacing it. */
 export const ROUTE_REDIRECTS: Record<string, string> = {
+  /* 12-SITE-IA · طبقة الدخول: لكل سطح عنوان واحد. */
+  '/signup': '/register',
+  '/signin': '/login',
+  /* 12-SITE-IA · طبقة التعلّم: L9 صار وضعًا داخل L8، وL12 وضعًا داخل L11. */
+  '/questions': '/practice?mode=questions',
+  '/level-test': '/placement?mode=level',
   '/admin/hub': '/admin',
   '/admin/hub/reports': '/admin/reports',
   '/security': '/settings/access',
@@ -282,7 +288,9 @@ function Loading() {
 }
 
 export function App() {
-  const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)]));
+  const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)])).filter(
+    (r) => !(r in ROUTE_REDIRECTS),
+  );
   /* On the kids plan the sections that need a grown-up never render: the address lands on the lock screen
      instead of the screen behind it, so hiding an entry point is not what holds the mode up. */
   const { s } = useStore();
@@ -296,6 +304,9 @@ export function App() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/support" element={<Support />} />
+          {Object.entries(ROUTE_REDIRECTS).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/rooms/:id" element={kids ? <KidsSafe /> : <Room />} />
           <Route path="/u/:handle" element={<MemberProfile />} />

@@ -70,8 +70,11 @@ const draw = () => {
 };
 
 const target = resolveRoute(window.location.pathname);
-if (target !== window.location.pathname) {
-  window.history.replaceState(null, '', target + window.location.search + window.location.hash);
+/* An address that moves to a mode keeps the query the map gives it: '/questions' lands on
+   '/practice?mode=questions', so the mode is part of the address rather than a hidden state. */
+const full = target.includes('?') ? target : target + window.location.search + window.location.hash;
+if (full !== window.location.pathname + window.location.search + window.location.hash) {
+  window.history.replaceState(null, '', full);
 }
 
-void Promise.race([preloadRoute(target), new Promise((r) => setTimeout(r, 1200))]).finally(draw);
+void Promise.race([preloadRoute(target.split('?')[0]), new Promise((r) => setTimeout(r, 1200))]).finally(draw);

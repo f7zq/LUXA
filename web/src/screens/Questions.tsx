@@ -15,7 +15,7 @@ import { Eyebrow } from '../ui/Eyebrow';
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 
-export function Questions() {
+export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
   const { t } = useI18n();
   const q = t.questions;
   const [open, setOpen] = useState<string | null>(null);
@@ -49,8 +49,8 @@ export function Questions() {
     say(q.compose.sent);
   };
 
-  return (
-    <Shell path="/questions" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{q.title}</h1>}>
+  const inner = (
+    <>
       <div className="flex flex-col gap-3">
         <Eyebrow ar="" en={q.kicker} />
 
@@ -214,6 +214,13 @@ export function Questions() {
             { to: '/community/hub', icon: 'users', label: t.communityHub.title },
         ]}
       />
+    </>
+  );
+  /* داخل «التدريب» يظهر المحتوى وحده بلا ترويسة ثانية: الوثيقة تجعله وضعًا في L8 لا سطحًا. */
+  if (embedded) return inner;
+  return (
+    <Shell path="/questions" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{q.title}</h1>}>
+      {inner}
     </Shell>
   );
 }
