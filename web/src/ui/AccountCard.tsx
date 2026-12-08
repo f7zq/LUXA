@@ -7,6 +7,7 @@ import { useStore } from '../store';
 import { HANDLE_PREFIX } from '../accountCrypto';
 import { imgFailed } from './img';
 import { stripHandle } from '../lib/mentions';
+import { smallCount, smallOrdinal } from '../lib/numbers';
 
 /* The account mark in the top bar: the picture with the name beside it. A tap opens a small card under it with
    who is signed in, the handle, the plan, the points and the level, and one gold way into the account. Every
@@ -23,7 +24,7 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 export function AccountMenu() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const d = t.accountCard;
   const { s } = useStore();
   const nav = useNavigate();
@@ -110,8 +111,8 @@ export function AccountMenu() {
 
           <dl className="m-0 mt-3 flex flex-col gap-1.5 border-t border-line pt-2.5">
             <Row label={d.followers} value={followers === '0' ? '—' : followers} />
-            <Row label={d.points} value={String(s.points)} />
-            <Row label={d.level} value={String(level)} />
+            <Row label={d.points} value={smallCount(s.points, lang)} />
+            <Row label={d.level} value={smallOrdinal(level, lang)} />
           </dl>
 
           <button

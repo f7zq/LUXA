@@ -135,7 +135,7 @@ export function Search() {
               }}
               placeholder={d.placeholder}
               aria-label={d.placeholder}
-              className="min-w-0 flex-1 bg-transparent text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70"
+              className="min-w-0 flex-1 -my-[11px] bg-transparent py-[11px] text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70"
             />
             {q ? (
               <button type="button" onClick={() => setQ('')} aria-label={d.clear} className="flex-none text-ink3">

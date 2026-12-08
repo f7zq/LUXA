@@ -44,6 +44,16 @@ export function count(n: number, lang: string, forms: Record<string, string>): s
   return `${num(n, lang)} ${word}`.trim();
 }
 
+/** قيمة عدد صغيرة وحدها في صف: من واحد لعشرة بالكلمات، وما فوقها رقمًا. */
+export function smallCount(n: number, lang: string): string {
+  return lang === 'ar' && Number.isInteger(n) && n >= 1 && n <= 10 ? AR_CARD[n] : num(n, lang);
+}
+
+/** رتبة صغيرة وحدها («المستوى الخامس»): من واحد لعشرة بالكلمات، وما فوقها رقمًا. */
+export function smallOrdinal(n: number, lang: string): string {
+  return lang === 'ar' && Number.isInteger(n) && n >= 1 && n <= 10 ? AR_ORD[n] : num(n, lang);
+}
+
 /** صف قيمته عدد وحده: كل صيغة جملة كاملة، والصفر يُنفى بكلمة («لا تذاكر مفتوحة»)، والواحد يُكتب بلا رقم.
    الرقم المفرد في هذا الخط يُقرأ كأنه فاصل، فالصف لا يعرض رقمًا بلا معدوده. */
 export function countRow(n: number, lang: string, forms: Record<string, string>): string {
