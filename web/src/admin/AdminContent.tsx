@@ -374,6 +374,7 @@ export function AdminContent() {
                       const kind = kindOf(name);
                       if (!kind) {
                         setMediaError(d.mediaBadExt);
+                        setDraftMedia({ name: '', kind: 'image' });
                         return;
                       }
                       setMediaError('');

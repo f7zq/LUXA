@@ -83,14 +83,21 @@ export function AdminReports() {
   const chart = (
     <div className="flex flex-col gap-1">
       {hasSeries ? (
-        <svg viewBox="0 0 100 34" className="h-[110px] w-full" preserveAspectRatio="none" role="img" aria-hidden="true">
-          {series.map((p, i) => {
-            const max = Math.max(1, ...series.map((x) => x.count));
-            const h = (p.count / max) * 30;
-            const bw = 100 / Math.max(1, series.length);
-            return <rect key={i} x={i * bw + bw * 0.2} y={34 - h} width={bw * 0.6} height={h} className="fill-gold/40" />;
-          })}
-        </svg>
+        <>
+          <svg viewBox="0 0 100 34" className="h-[110px] w-full" preserveAspectRatio="none" role="img" aria-hidden="true">
+            {series.map((p, i) => {
+              const max = Math.max(1, ...series.map((x) => x.count));
+              const h = p.count === 0 ? 0 : Math.max(1.6, (p.count / max) * 28);
+              const bw = 100 / Math.max(1, series.length);
+              return <rect key={i} x={i * bw + bw * 0.2} y={31 - h} width={bw * 0.6} height={h} className="fill-gold/70" rx={0.6} />;
+            })}
+            <line x1="0" y1="31" x2="100" y2="31" className="stroke-line" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <div className="flex justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3" dir="ltr">
+            <span>{series[0]?.day.slice(5).replace('-', '/')}</span>
+            <span>{series[series.length - 1]?.day.slice(5).replace('-', '/')}</span>
+          </div>
+        </>
       ) : (
         <div className="flex h-[110px] items-center justify-center rounded-[9px] border border-line bg-surface2">
           <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{d.noData}</span>
@@ -156,7 +163,7 @@ export function AdminReports() {
           {cardsFor().map((card) => (
             <div key={card.key} className="card flex flex-col gap-1 p-3">
               <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.cards[card.key]}</span>
-              <b className="font-en text-[calc(20px*var(--ui-scale,1))] font-bold leading-none text-ink">
+              <b className="block pt-1 text-[calc(24px*var(--ui-scale,1))] font-bold leading-[1.15] text-ink">
                 {card.value === null ? (
                   <span className="text-[calc(10.5px*var(--ui-scale,1))] font-normal text-ink3">{d.noData}</span>
                 ) : (
