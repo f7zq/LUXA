@@ -484,6 +484,7 @@ function WordCard() {
           <span className="absolute inset-0 bg-storyTop" />
         </span>
         <span className="absolute start-3.5 top-3 z-[2] text-[calc(11px*var(--ui-scale,1))] text-goldBright">{t.home.word.kicker}</span>
+        {t.home.word.term ? (
         <button
           type="button"
           onClick={() => setPlaying((v) => !v)}
@@ -496,6 +497,7 @@ function WordCard() {
         >
           <Icon name={playing ? 'stop' : 'play'} />
         </button>
+        ) : null}
         {playing ? (
           <motion.span
             aria-hidden="true"
@@ -504,17 +506,27 @@ function WordCard() {
             transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }}
           />
         ) : null}
-        <div className="relative z-[2] flex items-baseline gap-2.5">
-          <b className="relative z-[2] font-en text-[calc(36px*var(--ui-scale,1))] font-bold leading-[1.1] text-ink">{t.home.word.term}</b>
-          <i dir="ltr" className="font-en text-[calc(15px*var(--ui-scale,1))] not-italic text-ink2">{t.home.word.ipa}</i>
-        </div>
-        <p className="relative z-[2] m-0 text-center text-base2">{t.home.word.gloss}</p>
+        {t.home.word.term ? (
+          <>
+            <div className="relative z-[2] flex items-baseline gap-2.5">
+              <b className="relative z-[2] font-en text-[calc(36px*var(--ui-scale,1))] font-bold leading-[1.1] text-ink">{t.home.word.term}</b>
+              {t.home.word.ipa ? (
+                <i dir="ltr" className="font-en text-[calc(15px*var(--ui-scale,1))] not-italic text-ink2">{t.home.word.ipa}</i>
+              ) : null}
+            </div>
+            {t.home.word.gloss ? <p className="relative z-[2] m-0 text-center text-base2">{t.home.word.gloss}</p> : null}
+          </>
+        ) : (
+          <p className="relative z-[2] m-0 text-center text-base2 text-ink2">{t.home.word.empty}</p>
+        )}
       </div>
       <div className="flex items-center justify-between gap-2.5 border-t border-line bg-wordFoot px-4 py-[11px]">
-        <span className="text-meta text-ink3">{t.home.word.foot}</span>
-        <Link to="/lesson/new-word" className="inline-flex items-center gap-1.5 text-sm2 font-semibold text-goldBright">
-          {t.home.word.cta} <span aria-hidden="true">←</span>
-        </Link>
+        <span className="text-meta text-ink3">{t.home.word.term ? t.home.word.foot : t.home.word.emptyNote}</span>
+        {t.home.word.term ? (
+          <Link to="/lesson/new-word" className="inline-flex items-center gap-1.5 text-sm2 font-semibold text-goldBright">
+            {t.home.word.cta} <span aria-hidden="true">←</span>
+          </Link>
+        ) : null}
       </div>
     </section>
   );
