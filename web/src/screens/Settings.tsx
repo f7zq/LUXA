@@ -42,6 +42,7 @@ const HOME: Partial<Record<SectionKey, string>> = {
   learning: '/settings/learning',
   billing: '/settings/billing',
   data: '/settings/data',
+  family: '/settings/family',
   danger: '/profile/settings',
 };
 
@@ -1928,6 +1929,137 @@ export function SettingsData() {
           </div>
         </div>
       ) : null}
+    </Shell>
+  );
+}
+
+/* T10 · الحماية العائلية — خمسة إعدادات على /settings/family.
+   رمز الولي، والأقسام المقفلة، وحدود الوقت، ومستوى المحتوى، وسجل المحاولات. نفس مفردات الشاشات القائمة:
+   صندوق إدخال، كبسولات، وسطر ملاحظة. الاختيارات محفوظة على المتصفح والشاشة تقولها. */
+export function SettingsFamily() {
+  const { t } = useI18n();
+  const a = t.settingsIA.fam;
+  const nav = useNavigate();
+  const [toast, setToast] = useState('');
+  const [pin, setPin] = useStored('luxa-parent-pin', '');
+  const [typed, setTyped] = useState('');
+  const [locked, setLocked] = useStored<number[]>('luxa-locked-sections', [0, 1, 2]);
+  const [v, setV] = useStored<Record<string, number | string>>('luxa-family-ia', { time: 30, level: 'kid' });
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const set = (k: string, val: number | string) => {
+    setV({ ...v, [k]: val });
+    say(t.profile.settings.saved);
+  };
+
+  return (
+    <Shell
+      path="/settings/family"
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.family}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.pin}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.pin}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.pinSub}</span>
+            </span>
+            <div className="flex gap-2">
+              <input
+                value={typed}
+                onChange={(e) => setTyped(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                inputMode="numeric"
+                aria-label={a.pin}
+                placeholder="••••"
+                dir="ltr"
+                className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+              <button
+                type="button"
+                disabled={typed.length < 4}
+                onClick={() => {
+                  setPin(typed);
+                  setTyped('');
+                  say(a.pinSet);
+                }}
+                className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+              >
+                {a.set}
+              </button>
+            </div>
+            <span className="text-[10.5px] text-ink3">{pin ? a.pinSet : a.pinNone}</span>
+          </div>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.sections}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.sectionsSub}</span>
+            </span>
+            <div className="grid grid-cols-2 gap-1.5">
+              {a.locked.map((label, i) => {
+                const on = locked.includes(i);
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setLocked(on ? locked.filter((x) => x !== i) : [...locked, i].sort());
+                      say(t.profile.settings.saved);
+                    }}
+                    className={
+                      'h-8 rounded-full text-[10.5px] font-semibold ' +
+                      (on ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
+                    }
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </Section>
+
+        <Section title={a.time}>
+          <PillRow
+            title={a.time}
+            sub={a.timeSub}
+            value={String(v.time)}
+            options={[15, 30, 45, 60].map((n) => ({ key: String(n), label: fill(a.min, { n }) }))}
+            onPick={(k) => set('time', Number(k))}
+          />
+          <PillRow
+            title={a.level}
+            sub={a.levelSub}
+            value={String(v.level)}
+            options={[
+              { key: 'kid', label: a.kid },
+              { key: 'teen', label: a.teen },
+              { key: 'all', label: a.all },
+            ]}
+            onPick={(k) => set('level', k)}
+          />
+        </Section>
+
+        <Section title={a.log}>
+          <div className="flex flex-col gap-1 px-3.5 py-3">
+            <b className="text-[12.5px] font-bold text-ink">{a.log}</b>
+            <span className="text-[10.5px] leading-[1.75] text-ink3">{a.logSub}</span>
+            <span className="mt-1 text-[11px] text-ink2">{a.logEmpty}</span>
+          </div>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
     </Shell>
   );
 }
