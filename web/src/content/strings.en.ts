@@ -3520,6 +3520,18 @@ cards: [
       empty: 'No request with that number.',
       footnote: 'A rejected request does not stop you from trying again.',
     },
+  whyOff: {
+    needAgree: 'The button opens after you accept the terms and the privacy policy.',
+    needGuardian: 'A guardian consent is needed before the account is created.',
+    profileClean: 'Nothing has changed yet; saving opens after one field is edited.',
+    usernameSame: 'This is your current handle, so there is nothing to save.',
+    usernameInvalid: 'It opens on an available handle: Latin letters and digits, no spaces.',
+    addWord: 'It opens after the word is written.',
+    allRead: 'Every notification is already read.',
+    noMistakes: 'No mistakes are recorded, so nothing can be exported and no review starts.',
+    ticketSubject: 'It opens after the ticket subject is written.',
+    stressOff: 'It opens after the heavy data set is loaded.',
+  },
   updateBar: {
     text: 'The site has an update.',
     action: 'Reload now',

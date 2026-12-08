@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { DisabledNote } from '../ui/DisabledNote';
 import { Link, useNavigate } from 'react-router-dom';
 import { Brand } from '../ui/Brand';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
@@ -495,6 +496,9 @@ export function Signup() {
             >
               {busy ? d.busy : t.auth.register.submit}
             </button>
+            {!busy && (!agreed || (minor && !guardian)) ? (
+              <DisabledNote text={!agreed ? t.whyOff.needAgree : t.whyOff.needGuardian} />
+            ) : null}
           </form>
 
           <p className="mt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">

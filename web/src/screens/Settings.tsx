@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { DisabledNote } from '../ui/DisabledNote';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
@@ -792,6 +793,7 @@ export function SettingsProfile() {
             >
               {pf.save}
             </button>
+            {!dirty ? <DisabledNote text={t.whyOff.profileClean} /> : null}
           </div>
         </Section>
 
@@ -828,6 +830,9 @@ export function SettingsProfile() {
             >
               {pf.save}
             </button>
+            {checkUsername(uname) !== 'ok' || uname === store.profile.username ? (
+              <DisabledNote text={uname === store.profile.username ? t.whyOff.usernameSame : t.whyOff.usernameInvalid} />
+            ) : null}
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
@@ -1252,6 +1257,7 @@ export function SettingsPrivacy() {
                 {a.add}
               </button>
             </div>
+            {!word.trim() ? <DisabledNote text={t.whyOff.addWord} /> : null}
             <div className="flex flex-wrap gap-1.5">
               {muted.length === 0 ? <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{a.mutedEmpty}</span> : null}
               {muted.map((w) => (

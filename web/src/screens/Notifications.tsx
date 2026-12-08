@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { DisabledNote } from '../ui/DisabledNote';
 import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
@@ -186,6 +187,7 @@ export function Notifications() {
           ))}
         </div>
         </div>
+        {unread === 0 ? <DisabledNote text={t.whyOff.allRead} /> : null}
 
         {tab === 'activity' ? (
           <>

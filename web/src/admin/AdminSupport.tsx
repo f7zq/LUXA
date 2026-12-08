@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DisabledNote } from '../ui/DisabledNote';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { useI18n } from '../i18n';
@@ -224,6 +225,7 @@ export function AdminSupport() {
                   >
                     {d.create}
                   </button>
+                  {subject.trim().length === 0 ? <DisabledNote text={d.subjectNote} /> : null}
                 </section>
 
                 <div className="flex flex-wrap items-center gap-1">

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DisabledNote } from '../ui/DisabledNote';
 import { Link } from 'react-router-dom';
 import { useAdminCopy } from './copy';
 import { useStore } from '../store';
@@ -96,6 +97,7 @@ export function AdminStress() {
           </Link>
         ) : null}
       </div>
+      {!on && busy === null ? <DisabledNote text={d.offNote} /> : null}
       {ms !== null ? (
         <span dir="rtl" className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
           {fill(d.built, { ms })}

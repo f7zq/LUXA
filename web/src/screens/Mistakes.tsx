@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DisabledNote } from '../ui/DisabledNote';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
@@ -142,6 +143,7 @@ export function Mistakes() {
             >
               {m.start}
             </button>
+            {need === 0 ? <DisabledNote text={t.whyOff.noMistakes} /> : null}
           </div>
 
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
