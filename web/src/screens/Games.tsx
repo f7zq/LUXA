@@ -238,6 +238,24 @@ export function Games() {
           </button>
         </div>
 
+        {/* The rules of the board are read before a round, not discovered after it: how a point is counted,
+            when the board starts over, and whether a mistake costs anything. */}
+        <section className="flex flex-col gap-1.5 rounded-[10px] border border-line bg-surface2 p-3" data-board-rules="1">
+          <b className="text-end text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{g.section.rules}</b>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
+            {[
+              g.section.rulePoint.replace('{n}', num(REWARD.game, lang)).replace('{d}', num(REWARD.dailyGame, lang)),
+              g.section.ruleReset,
+              g.section.ruleMiss,
+            ].map((line) => (
+              <li key={line} className="flex items-start gap-1.5 text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink2">
+                <span className="mt-1.5 h-1 w-1 flex-none rounded-full bg-gold/70" />
+                <span className="min-w-0 flex-1">{line}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <div className={'grid grid-cols-3 items-stretch gap-2 ' + (allBoard ? 'hidden' : 'lg:hidden')}>
           {top3.map((r) => (
             <div key={r.id} className="flex h-full flex-col items-center gap-1">
