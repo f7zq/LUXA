@@ -2260,6 +2260,8 @@ cards: [
         short: 'At least 8 characters',
         bad: 'The two passwords do not match',
         done: 'Password updated',
+        rule: 'At least 8 characters.',
+        unavailable: 'Changing your password is not available in this build: there is no server to save it, and nothing you type here is kept.',
       },
       browser: {
         title: 'Browser notifications on this device',

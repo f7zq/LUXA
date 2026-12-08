@@ -540,7 +540,8 @@ export function SettingsAccessPassword() {
   const nav = useNavigate();
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
   const [err, setErr] = useState('');
-  const [toast, setToast] = useState('');
+  /* الحفظ بيقف عند الشرط وبس: مفيش خادم يحفظ كلمة المرور، فالشاشة بتقول كده بدل ما تدّعي نجاح */
+  const [tried, setTried] = useState(false);
   const save = () => {
     if (pw.next.length < 8) {
       setErr(s.password.short);
@@ -551,29 +552,43 @@ export function SettingsAccessPassword() {
       return;
     }
     setErr('');
-    setPw({ current: '', next: '', confirm: '' });
-    setToast(s.password.done);
-    window.setTimeout(() => setToast(''), 2200);
+    setTried(true);
   };
   return (
     <SectionPage title={s.password.title}>
-      <Section title={s.password.title}>
-        <div className="flex flex-col gap-2 px-3.5 py-3">
+      <p className="m-0 px-1 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{s.password.sub}</p>
+      <Section title="">
+        <div className="flex flex-col gap-3 px-3.5 py-3">
           {(['current', 'next', 'confirm'] as const).map((field) => (
-            <input
-              key={field}
-              type="password"
-              value={pw[field]}
-              onChange={(e) => {
-                setPw({ ...pw, [field]: e.target.value });
-                setErr('');
-              }}
-              aria-label={s.password[field]}
-              placeholder={s.password[field]}
-              className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
-            />
+            <label key={field} className="flex flex-col gap-1">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{s.password[field]}</span>
+              <input
+                type="password"
+                value={pw[field]}
+                onChange={(e) => {
+                  setPw({ ...pw, [field]: e.target.value });
+                  setErr('');
+                  setTried(false);
+                }}
+                aria-label={s.password[field]}
+                autoComplete={field === 'current' ? 'current-password' : 'new-password'}
+                className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+              />
+              {field === 'next' ? (
+                <span className="-mt-0.5 mb-1.5 text-[calc(10px*var(--ui-scale,1))] text-ink3">{s.password.rule}</span>
+              ) : null}
+            </label>
           ))}
           {err ? <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] text-danger">{err}</p> : null}
+          <p
+            data-pw-note
+            className={
+              'm-0 rounded-[10px] border px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] ' +
+              (tried ? 'border-gold/45 bg-gold/10 text-goldBright' : 'border-line bg-surface2 text-ink2')
+            }
+          >
+            {s.password.unavailable}
+          </p>
           <div className="mt-1 flex items-center gap-2">
             <button type="button" onClick={save} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
               {s.password.save}
@@ -588,7 +603,6 @@ export function SettingsAccessPassword() {
           </div>
         </div>
       </Section>
-      {toast ? <Toast text={toast} /> : null}
     </SectionPage>
   );
 }
