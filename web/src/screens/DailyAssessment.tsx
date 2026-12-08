@@ -5,6 +5,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStored } from '../lib/useStored';
 import { useStore } from '../store';
+import { Link } from 'react-router-dom';
 import { ofCount, pct, num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -42,6 +43,9 @@ export function DailyAssessment() {
     setLog({ ...log, [today]: { answered: Math.max(answered, log[today]?.answered ?? 0), done: done || (log[today]?.done ?? false) } });
   const [picked, setPicked] = useState<number | null>(null);
   const [toast, setToast] = useState('');
+  /* عدد مرات السماع مقيس من ضغطات الزر نفسه، والنتيجة بتسمّي المهارة اللي تراجعت، مش كلمة «تراجعت» سايبة. */
+  const [listens, setListens] = useState(0);
+  const [result, setResult] = useState<{ listens: number; answered: number } | null>(null);
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -49,6 +53,7 @@ export function DailyAssessment() {
   const item = ITEMS[idx];
 
   const speak = () => {
+    setListens((n) => n + 1);
     try {
       const u = new SpeechSynthesisUtterance(item.sentence.replace('____', 'blank'));
       u.lang = 'en-GB';
@@ -67,6 +72,7 @@ export function DailyAssessment() {
       /* إنهاء التقييم بيسجّل اليوم في السلسلة، والسجل بيثبت إن اليوم خلص. */
       touch();
       logToday(TOTAL, true);
+      setResult({ listens, answered: TOTAL });
       say(d.doneToast);
       setPicked(null);
       setIdx(0);
@@ -164,6 +170,28 @@ export function DailyAssessment() {
                 : d.yesterdayNone}
             </p>
           </section>
+
+          {result ? (
+            <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+              <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.resultTitle}</b>
+              <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
+                {result.listens === 0
+                  ? fill(d.listeningZero, { total: num(result.answered, lang) })
+                  : result.listens < Math.ceil(result.answered / 2)
+                    ? fill(d.listeningDown, { n: num(result.listens, lang), total: num(result.answered, lang) })
+                    : fill(d.listeningFine, { n: num(result.listens, lang) })}
+              </p>
+              {result.listens < Math.ceil(result.answered / 2) || result.listens === 0 ? (
+                <Link
+                  to="/practice"
+                  data-listen-drill
+                  className="mt-2 grid h-10 place-items-center rounded-[10px] bg-goldgrad text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk"
+                >
+                  {d.listenDrill}
+                </Link>
+              ) : null}
+            </section>
+          ) : null}
 
           <div className="flex items-center justify-center gap-1.5 pb-1">
             {ITEMS.map((it, i) => (
