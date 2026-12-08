@@ -27,6 +27,8 @@ function kindOf(name: string): MediaFile['kind'] | null {
 export function AdminContent() {
   const c = useAdminCopy();
   const d = c.content;
+  /* نصوص البيانات التجريبية تُترجم مع الواجهة، عشان ما يفضلش عربي في واجهة إنجليزية */
+  const tr = (v: string) => (d.sample as Record<string, string>)[v] ?? v;
   const [tab, setTab] = useState<Tab>('lessons');
   const [rows, setRows] = useState<Lesson[] | null>(() => adminData.lessons());
   const [questions, setQuestions] = useState<Question[]>(() => adminData.questions());
@@ -244,10 +246,10 @@ export function AdminContent() {
                         {list.map((l) => (
                           <tr key={l.id} className="border-b border-line last:border-0">
                             <td className="max-w-[240px] p-2">
-                              <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{l.title || '—'}</b>
-                              <span className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3 sm:hidden">{l.unit}</span>
+                              <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{tr(l.title) || '—'}</b>
+                              <span className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3 sm:hidden">{tr(l.unit)}</span>
                             </td>
-                            <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2 sm:table-cell">{l.unit}</td>
+                            <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2 sm:table-cell">{tr(l.unit)}</td>
                             <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{l.level}</td>
                             <td className="p-2">{statePill(l.state)}</td>
                             <td className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{l.minutes}</td>
@@ -273,7 +275,7 @@ export function AdminContent() {
               <div className="flex flex-col gap-2">
                 {units.map(([unit, items]) => (
                   <section key={unit} className="card flex flex-col gap-1 p-3">
-                    <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{unit}</b>
+                    <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{tr(unit)}</b>
                     <ul className="m-0 flex list-none flex-col p-0">
                       {items.map((l, i) => (
                         <li
@@ -290,7 +292,7 @@ export function AdminContent() {
                           <span className="cursor-grab select-none text-ink3" aria-hidden="true">
                             ⠿
                           </span>
-                          <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{l.title}</span>
+                          <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{tr(l.title)}</span>
                           {statePill(l.state)}
                           <button
                             type="button"

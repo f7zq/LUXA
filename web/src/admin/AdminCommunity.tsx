@@ -12,6 +12,7 @@ const TABS: Tab[] = ['queue', 'posts', 'sections', 'banned', 'rules'];
 export function AdminCommunity() {
   const c = useAdminCopy();
   const d = c.community;
+  const tr = (v: string) => (c.content.sample as Record<string, string>)[v] ?? v;
   const [tab, setTab] = useState<Tab>('queue');
   const [queue, setQueue] = useState<QueueItem[] | null>(() => adminData.queue());
   const [sections, setSections] = useState<ForumSection[]>(() => adminData.sections());
@@ -89,7 +90,7 @@ export function AdminCommunity() {
                         <div className="flex items-start gap-2">
                           <div className="min-w-0 flex-1">
                             <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{item.author}</b>
-                            <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.85] text-ink2">{item.body}</span>
+                            <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.85] text-ink2">{tr(item.body)}</span>
                           </div>
                           <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                             {d.reports} {item.reports}
@@ -97,7 +98,7 @@ export function AdminCommunity() {
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="rounded-full border border-danger/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-danger">
-                            {d.reason}: {item.reason}
+                            {d.reason}: {tr(item.reason)}
                           </span>
                           <button type="button" onClick={() => act(item.id)} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.keep}

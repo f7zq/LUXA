@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { Toast } from '../ui/Toast';
+import { useStored } from '../lib/useStored';
 import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
@@ -29,21 +30,44 @@ const threadState = { muted: false, blocked: false, deleted: false, toast: '' };
 
 /* The third sample conversation is the daily reading community, so it is what the groups tab shows. */
 
-type Row = { id: string; name: string; initials: string; preview: string; time: string; unread: number; online: boolean; active: boolean; group: boolean; handle: string };
+type Row = { id: string; name: string; initials: string; preview: string; time: string; unread: number; online: boolean; active: boolean; group: boolean; handle: string; notify: Notify; archived: boolean; blocked: boolean };
 
 /* The sample conversations are the same members the rest of the app shows, so their names and avatars open the
    member page. A conversation the reader starts locally has no member behind it and stays a plain chat row. */
 const CONVO_HANDLE: Record<number, string> = { 0: 'UR_salma_r', 1: 'UR_yousef_k', 3: 'UR_nourhan_s', 4: 'UR_karim_f', 5: 'UR_mariam_g' };
 
+type Notify = 'all' | 'mentions' | 'mute';
+type RowPref = { notify: Notify; archived: boolean; blocked: boolean };
+const NO_PREF: RowPref = { notify: 'all', archived: false, blocked: false };
+type Tab = 'all' | 'unread' | 'groups' | 'requests';
+
 function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
   const { t, lang } = useI18n();
   const m = t.messages;
+  const rm = m.rowMenu;
   const { s, addConvo } = useStore();
   const [toast, setToast] = useState(threadState.toast);
   const [q, setQ] = useState('');
   const [compose, setCompose] = useState(false);
   const [name, setName] = useState('');
   const [composeMsg, setComposeMsg] = useState('');
+  /* Which list the reader is looking at. Requests from people outside their communities never reach the main
+     inbox, so they get their own tab instead of a row in it. */
+  const [tab, setTab] = useState<Tab>('all');
+  /* Who may write to the reader, and how loudly each conversation notifies: kept on the device like every other
+     setting that no server owns, so a reload shows what was chosen. */
+  const [privacy, setPrivacy] = useStored<'all' | 'friends' | 'none'>('luxa-msg-privacy', 'friends');
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [prefs, setPrefs] = useStored<Record<string, RowPref>>('luxa-msg-prefs', {});
+  const [doneReq, setDoneReq] = useStored<string[]>('luxa-msg-requests-done', []);
+  const [showArchived, setShowArchived] = useState(false);
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  const prefOf = (id: string): RowPref => prefs[id] ?? NO_PREF;
+  const setPref = (id: string, patch: Partial<RowPref>) =>
+    setPrefs((p) => ({ ...p, [id]: { ...(p[id] ?? NO_PREF), ...patch } }));
+  const num = (v: number) => new Intl.NumberFormat(lang).format(v);
+  const privacyLabel = privacy === 'all' ? m.privacy.all : privacy === 'friends' ? m.privacy.friends : m.privacy.none;
+  const requests = m.requests.items.filter((r) => !doneReq.includes(r.name));
   /* الحقل بيسأل عن عضو من القائمة، مش عن عنوان: الاسم لازم يطابق عضوًا معروفًا، وإلا بيقول كده ومابيعملش محادثة */
   const submitConvo = () => {
     const typed = name.trim();
@@ -58,6 +82,18 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
     setName('');
     setComposeMsg('');
     setCompose(false);
+  };
+
+  /* a request the reader accepts becomes a conversation in the main list */
+  const acceptRequest = (r: { name: string; initials: string }) => {
+    addConvo(r.name, r.initials);
+    setDoneReq((d) => [...d, r.name]);
+    setTab('all');
+    setToast(m.requests.accepted);
+  };
+  const declineRequest = (r: { name: string }) => {
+    setDoneReq((d) => [...d, r.name]);
+    setToast(m.requests.declined);
   };
 
   /* the empty pane on the right asks the list to open a new conversation */
@@ -87,6 +123,9 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         active: false,
         group: th.group,
         handle: th.author.handle,
+        notify: 'all',
+        archived: false,
+        blocked: false,
       }))
     : [];
   /* The list is the reader's own conversations and nothing else: a new account has none, so it opens on the
@@ -94,6 +133,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
   const clock = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
   const rows: Row[] = s.stress ? heavyRows : s.convos.map((c) => {
     const last = lastOf(c.id);
+    const pref = prefOf(c.id);
     return {
       id: c.id,
       name: c.name,
@@ -105,12 +145,58 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
       active: false,
       group: false,
       handle: '',
+      notify: pref.notify,
+      archived: pref.archived,
+      blocked: pref.blocked,
     };
   });
-  const shown = rows.filter((r) => (q.trim() ? r.name.includes(q.trim()) || r.preview.includes(q.trim()) : true));
+  const searched = rows.filter((r) => (q.trim() ? r.name.includes(q.trim()) || r.preview.includes(q.trim()) : true));
+  const archivedCount = searched.filter((r) => r.archived).length;
+  const visible = searched.filter((r) => showArchived || !r.archived);
+  const shown = tab === 'unread' ? visible.filter((r) => r.unread > 0) : tab === 'groups' ? visible.filter((r) => r.group) : visible;
 
   return (
     <section className="card flex flex-col gap-3 p-3 lg:h-full lg:min-h-0">
+      {/* من يستطيع مراسلتك: سطر واحد يقود إلى تغييره بضغطة */}
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <span className="text-ink3">
+          <Icon name="shield" size={13} />
+        </span>
+        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{m.privacy.label}:</span>
+        <b data-privacy-value className="text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink">
+          {privacyLabel}
+        </b>
+        <button
+          type="button"
+          aria-expanded={privacyOpen}
+          onClick={() => setPrivacyOpen((v) => !v)}
+          className="ms-auto text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+        >
+          {m.privacy.change}
+        </button>
+      </div>
+      {privacyOpen ? (
+        <div className="flex flex-wrap gap-1.5">
+          {(['all', 'friends', 'none'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={privacy === k}
+              onClick={() => {
+                setPrivacy(k);
+                setToast(m.privacy.saved);
+              }}
+              className={
+                'h-8 rounded-full border px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
+                (privacy === k ? 'border-gold/60 bg-gold/10 text-goldBright' : 'border-line bg-surface2 text-ink2')
+              }
+            >
+              {k === 'all' ? m.privacy.all : k === 'friends' ? m.privacy.friends : m.privacy.none}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
       <div className="flex items-center gap-2">
         <div className="relative min-w-0 flex-1">
           <input
@@ -136,6 +222,29 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         </button>
       </div>
 
+      <div className="grid grid-cols-4 gap-1 rounded-[10px] border border-line bg-surface3 p-1">
+        {(['all', 'unread', 'groups', 'requests'] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={tab === k}
+            data-tab={k}
+            onClick={() => {
+              setTab(k);
+              setMenuFor(null);
+            }}
+            className={
+              'h-8 truncate rounded-[8px] px-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
+              (tab === k ? 'bg-surface2 text-ink shadow-sm' : 'text-ink3')
+            }
+          >
+            {k === 'all' ? m.tabs.all : k === 'unread' ? m.tabs.unread : k === 'groups' ? m.tabs.groups : m.tabs.requests}
+            {k === 'requests' && requests.length > 0 ? (
+              <span className="ms-1 font-en text-[calc(9.5px*var(--ui-scale,1))] text-goldBright">{num(requests.length)}</span>
+            ) : null}
+          </button>
+        ))}
+      </div>
 
       {compose ? (
         <div className="flex flex-col gap-1.5">
@@ -173,57 +282,219 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         </div>
       ) : null}
 
-      {shown.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed border-line px-3 py-6 text-center">
-          <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.emptyTitle}</b>
-          <span className="max-w-[280px] text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{m.emptySub}</span>
-          <button
-            type="button"
-            onClick={() => setCompose(true)}
-            className="mt-1 h-9 rounded-full border border-gold/45 bg-surface2 px-4 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
-          >
-            {m.emptyCta}
-          </button>
+      {tab === 'requests' ? (
+        <div className="flex flex-col gap-2">
+          <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{m.requests.note}</p>
+          {privacy === 'none' ? (
+            <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-6 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
+              {m.privacy.noneNote}
+            </p>
+          ) : requests.length === 0 ? (
+            <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-6 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
+              {m.requests.empty}
+            </p>
+          ) : (
+            <ul className="m-0 flex list-none flex-col gap-1 p-0">
+              {requests.map((r) => (
+                <li key={r.name} className="flex items-center gap-2 rounded-[10px] border border-line px-2 py-2">
+                  <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-sm2 font-bold text-goldBright">
+                    {r.initials}
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="flex items-baseline justify-between gap-2">
+                      <b className="min-w-0 truncate text-sm2 font-bold text-ink">{r.name}</b>
+                      <span className="flex-none text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{r.time}</span>
+                    </span>
+                    <span className="line-clamp-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{r.text}</span>
+                  </span>
+                  <span className="flex flex-none flex-col gap-1">
+                    <button
+                      type="button"
+                      onClick={() => acceptRequest(r)}
+                      className="h-8 min-w-[62px] rounded-full bg-goldgrad px-3 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldInk"
+                    >
+                      {m.requests.accept}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => declineRequest(r)}
+                      className="h-8 min-w-[62px] rounded-full border border-line bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                    >
+                      {m.requests.decline}
+                    </button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       ) : null}
 
-      <ul className="m-0 flex list-none flex-col gap-1 p-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
-        {shown
-          .map((c) => (
-          <li key={c.id}>
-            {/* The row is the conversation: the avatar, the name, the preview, the time and the badge all open the
-                thread. A person's name is a label here, not a second destination: the profile opens from the thread
-                header instead, so a tap on a conversation never lands somewhere else. */}
-            <Link
-              to="/messages/thread"
-              state={{ conv: c.id }}
-              data-open-conv={c.id}
-              className={'flex items-center gap-3 rounded-[10px] px-2 py-2.5 ' + (c.active ? 'bg-surface2' : 'hover:bg-surface2')}
+      {tab !== 'requests' && shown.length === 0 ? (
+        tab === 'all' ? (
+          <div className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed border-line px-3 py-6 text-center">
+            <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.emptyTitle}</b>
+            <span className="max-w-[280px] text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{m.emptySub}</span>
+            <button
+              type="button"
+              onClick={() => setCompose(true)}
+              className="mt-1 h-9 rounded-full border border-gold/45 bg-surface2 px-4 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
-              <span className="relative grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-sm2 font-bold text-goldBright">
-                {c.initials}
-                {c.online ? (
-                  <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
-                ) : null}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="flex items-baseline justify-between gap-2">
-                  <b className="min-w-0 truncate text-sm2 font-bold text-ink">{c.name}</b>
-                  <span className="flex-none text-[calc(11px*var(--ui-scale,1))] text-ink3">{c.time}</span>
-                </span>
-                <span className="flex items-center justify-between gap-2">
-                  <span className="truncate text-meta text-ink3">{c.preview || c.name}</span>
-                  {c.unread > 0 ? (
-                    <span className="grid h-5 min-w-5 flex-none place-items-center rounded-full bg-gold px-1 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk">
-                      {c.unread}
+              {m.emptyCta}
+            </button>
+          </div>
+        ) : (
+          <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-6 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
+            {tab === 'unread' ? m.emptyUnread : m.emptyGroups}
+          </p>
+        )
+      ) : null}
+
+      {tab !== 'requests' ? (
+        <ul className="m-0 flex list-none flex-col gap-1 p-0 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
+          {shown.map((c) => {
+            const pref = prefOf(c.id);
+            return (
+              <li key={c.id} className="relative">
+                <div className={'flex items-center rounded-[10px] ' + (c.active ? 'bg-surface2' : 'hover:bg-surface2')}>
+                  {/* The row is the conversation: the avatar, the name, the preview, the time and the badge all open
+                      the thread. A person's name is a label here, not a second destination: the profile opens from
+                      the thread header instead, so a tap on a conversation never lands somewhere else. */}
+                  <Link
+                    to="/messages/thread"
+                    state={{ conv: c.id }}
+                    data-open-conv={c.id}
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] px-2 py-2.5"
+                  >
+                    <span className="relative grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-sm2 font-bold text-goldBright">
+                      {c.initials}
+                      {c.online ? (
+                        <span className="absolute -bottom-0.5 -start-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-ok" />
+                      ) : null}
                     </span>
-                  ) : null}
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="flex items-baseline justify-between gap-2">
+                        <b className="min-w-0 truncate text-sm2 font-bold text-ink">{c.name}</b>
+                        <span className="flex flex-none items-center gap-1 text-[calc(11px*var(--ui-scale,1))] text-ink3">
+                          {pref.notify === 'mute' ? (
+                            <span data-muted-icon className="text-ink3">
+                              <Icon name="bellOff" size={12} />
+                            </span>
+                          ) : null}
+                          {c.time}
+                        </span>
+                      </span>
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="truncate text-meta text-ink3">{c.preview || c.name}</span>
+                        {pref.blocked ? (
+                          <span data-blocked-chip className="flex-none rounded-[4px] bg-surface3 px-1.5 py-px text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">
+                            {m.thread.badgeBlocked}
+                          </span>
+                        ) : null}
+                        {c.unread > 0 ? (
+                          <span className="grid h-5 min-w-5 flex-none place-items-center rounded-full bg-gold px-1 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk">
+                            {c.unread}
+                          </span>
+                        ) : null}
+                      </span>
+                    </span>
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={rm.open}
+                    aria-expanded={menuFor === c.id}
+                    data-row-menu={c.id}
+                    onClick={() => setMenuFor(menuFor === c.id ? null : c.id)}
+                    className="me-1 grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-ink2 hover:bg-surface3"
+                  >
+                    <Icon name="dots" size={16} />
+                  </button>
+                </div>
+
+                {menuFor === c.id ? (
+                  <>
+                    <span className="fixed inset-0 z-20" onClick={() => setMenuFor(null)} />
+                    <div
+                      data-row-panel={c.id}
+                      className="absolute end-1 top-[calc(100%-6px)] z-30 w-[200px] rounded-[12px] border border-line bg-surface2 p-1.5 shadow-lg"
+                    >
+                      <p className="m-0 px-2 pb-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] font-bold text-ink3">{rm.notify}</p>
+                      {(['all', 'mentions', 'mute'] as const).map((k) => (
+                        <button
+                          key={k}
+                          type="button"
+                          aria-pressed={pref.notify === k}
+                          data-notify={k}
+                          onClick={() => {
+                            setPref(c.id, { notify: k });
+                            setMenuFor(null);
+                            setToast(k === 'mute' ? m.thread.menuMuted : m.thread.menuUnmuted);
+                          }}
+                          className="flex h-9 w-full items-center justify-between rounded-[8px] px-2 text-start text-[calc(11px*var(--ui-scale,1))] text-ink hover:bg-surface3"
+                        >
+                          <span>{k === 'all' ? rm.notifyAll : k === 'mentions' ? rm.notifyMentions : rm.notifyMute}</span>
+                          {pref.notify === k ? (
+                            <span className="text-goldBright">
+                              <Icon name="check" size={13} />
+                            </span>
+                          ) : null}
+                        </button>
+                      ))}
+                      <div className="my-1 h-px bg-line" />
+                      <button
+                        type="button"
+                        data-row-action="archive"
+                        onClick={() => {
+                          setPref(c.id, { archived: !pref.archived });
+                          setMenuFor(null);
+                          setToast(pref.archived ? rm.unarchived : rm.archived);
+                        }}
+                        className="flex h-9 w-full items-center rounded-[8px] px-2 text-start text-[calc(11px*var(--ui-scale,1))] text-ink hover:bg-surface3"
+                      >
+                        {pref.archived ? rm.unarchive : rm.archive}
+                      </button>
+                      <button
+                        type="button"
+                        data-row-action="report"
+                        onClick={() => {
+                          setMenuFor(null);
+                          setToast(rm.reported);
+                        }}
+                        className="flex h-9 w-full items-center rounded-[8px] px-2 text-start text-[calc(11px*var(--ui-scale,1))] text-ink hover:bg-surface3"
+                      >
+                        {rm.report}
+                      </button>
+                      <button
+                        type="button"
+                        data-row-action="block"
+                        onClick={() => {
+                          setPref(c.id, { blocked: !pref.blocked, ...(pref.blocked ? {} : { notify: 'mute' as Notify }) });
+                          setMenuFor(null);
+                          setToast(pref.blocked ? rm.unblocked : rm.blocked);
+                        }}
+                        className="flex h-9 w-full items-center rounded-[8px] px-2 text-start text-[calc(11px*var(--ui-scale,1))] text-danger hover:bg-surface3"
+                      >
+                        {pref.blocked ? rm.unblock : rm.block}
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+
+      {tab !== 'requests' && archivedCount > 0 ? (
+        <button
+          type="button"
+          data-archived-toggle
+          onClick={() => setShowArchived((v) => !v)}
+          className="m-0 text-center text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
+        >
+          {showArchived ? rm.hideArchived : rm.showArchived} ({num(archivedCount)})
+        </button>
+      ) : null}
 
       <p className="m-0 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">{m.note}</p>
       {toast ? <Toast text={toast} /> : null}
@@ -322,6 +593,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
 
   const [draft, setDraft] = useState('');
   const [find, setFind] = useState('');
+  const [lastFind, setLastFind] = useStored<Record<string, string>>('luxa-msg-find', {});
   const [findOpen, setFindOpen] = useState(false);
   /* A search over this conversation narrows what the list shows. The index is kept beside each match so a reply
      still points at the message itself, not at its place in the narrowed list. */
@@ -558,8 +830,13 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
               aria-label={th.findLabel}
               aria-expanded={findOpen}
               onClick={() => {
-                setFindOpen((v) => !v);
-                if (findOpen) setFind('');
+                if (findOpen) {
+                  setFind('');
+                  setFindOpen(false);
+                } else {
+                  setFind(lastFind[convId] ?? '');
+                  setFindOpen(true);
+                }
               }}
               className={'grid h-9 w-9 flex-none place-items-center rounded-full border border-line bg-surface2 ' + (findOpen ? 'text-goldBright' : 'text-ink2')}
             >
@@ -581,7 +858,10 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
               <input
                 autoFocus
                 value={find}
-                onChange={(e) => setFind(e.target.value)}
+                onChange={(e) => {
+                  setFind(e.target.value);
+                  setLastFind((f) => ({ ...f, [convId]: e.target.value }));
+                }}
                 aria-label={th.findLabel}
                 placeholder={th.find}
                 className="h-9 min-w-0 flex-1 rounded-full border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
@@ -659,7 +939,10 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                         </span>
                       ) : null}
                       <AutoText text={m.text} />
-                      <span className={'mt-1 block text-[calc(10px*var(--ui-scale,1))] ' + (m.mine ? 'text-goldInk/70' : 'text-ink3')}>{m.time}</span>
+                      <span className={'mt-1 block text-[calc(10px*var(--ui-scale,1))] ' + (m.mine ? 'text-goldInk/70' : 'text-ink3')}>
+                        {m.time}
+                        {m.mine ? <span data-msg-state className="ms-1">· {th.state.sent}</span> : null}
+                      </span>
                     </div>
 
                     <div className="flex items-center gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink3">
