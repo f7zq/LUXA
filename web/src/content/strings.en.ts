@@ -1865,6 +1865,7 @@ cards: [
       },
     ],
     me: 'You',
+    member: 'Member',
   },
   learn: {
     title: 'Learn',

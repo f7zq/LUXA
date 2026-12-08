@@ -1174,9 +1174,9 @@ export function SettingsPrivacy() {
             options={[
               { key: 'name', label: a.boardName },
               { key: 'alias', label: a.boardAlias },
-              { key: 'hidden', label: a.boardHidden },
+              { key: 'anonymous', label: a.boardHidden },
             ]}
-            onPick={(k) => setBoardName(k as 'name' | 'alias' | 'hidden')}
+            onPick={(k) => setBoardName(k as 'name' | 'alias' | 'anonymous')}
           />
           {store.boardName === 'alias' ? (
             <label className="flex flex-col gap-1 px-3.5 pb-3">

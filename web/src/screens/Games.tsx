@@ -73,7 +73,13 @@ export function Games() {
      the reader's own row opens their profile */
   const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
   const hrefFor = (name: string, id: string) =>
-    id === 'b4' ? '/profile' : handleByName[name] ? '/u/' + handleByName[name] : '';
+    id === 'b4'
+      ? s.boardName === 'anonymous'
+        ? ''
+        : '/profile'
+      : handleByName[name]
+        ? '/u/' + handleByName[name]
+        : '';
 
   /* the level is the points the reader holds, and the bar is what is left of the current hundred */
   const level = 1 + Math.floor(s.points / 100);
@@ -81,8 +87,14 @@ export function Games() {
   /* صف «أنت» بيقرا من الحساب: الاسم من الملف والنقاط من المتجر، ولو مفيش حساب الصف مايتعرضش خالص */
   /* The board shows the name the reader chose in settings: their own, a pseudonym, or none at all. */
   const boardMode = s.boardName ?? 'name';
+  /* «بلا اسم» keeps the row and drops the name: the reader is still on the board, just not named. Leaving the
+     board altogether is the stats switch, not this choice. */
   const meName =
-    boardMode === 'hidden' ? '' : boardMode === 'alias' ? (s.boardAlias || '').trim() : (s.profile.name || '').trim();
+    boardMode === 'anonymous'
+      ? g.member
+      : boardMode === 'alias'
+        ? (s.boardAlias || '').trim() || g.member
+        : (s.profile.name || '').trim();
   const board = g.board
     .map((r) => (r.id === 'b4' ? { ...r, name: meName || r.name, points: s.points } : r))
     .filter((r) => (r.id === 'b4' ? Boolean(meName) : true));
