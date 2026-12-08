@@ -882,7 +882,7 @@ export const communities = {
     open: '⟦افتح|افتحي⟧ المجتمع',
   },
   activity: {
-    title: 'آخر النشاط في مجتمعاتك',
+    title: 'آخر نشاط في مجتمعاتك',
     filters: { all: 'الكل', posts: 'المنشورات', comments: 'التعليقات' },
     items: [
       {

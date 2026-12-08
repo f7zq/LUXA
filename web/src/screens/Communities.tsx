@@ -179,14 +179,12 @@ export function Communities() {
               </span>
             ))}
           </div>
-          <div className="flex items-start gap-1.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3" data-moderation="1">
-            <span className="mt-0.5 flex-none text-goldBright">
+          <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3" data-moderation="1">
+            <span className="me-1 inline-block align-[-2px] text-goldBright">
               <Icon name="shield" size={11} />
             </span>
-            <span className="min-w-0">
-              <b className="font-semibold text-ink2">{t.moderationNote.label}</b> {t.moderationNote.text}
-            </span>
-          </div>
+            <b className="font-semibold text-ink2">{t.moderationNote.label}</b> {t.moderationNote.text}
+          </p>
           <ClampText text={c.featured.body} className="text-sm2 leading-[1.8] text-ink2" />
           <div className="flex items-center gap-2">
             <span className="flex -space-x-1.5 rtl:space-x-reverse">
@@ -205,37 +203,30 @@ export function Communities() {
             <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{c.featured.moreMembers}</span>
           </div>
           <div className="mt-1 flex items-center gap-2">
-            <button
-              type="button"
-              aria-pressed={joined}
-              disabled={kids}
-              onClick={
-                kids
-                  ? undefined
-                  : () => {
-                      if (joined) {
-                        toggleJoin('featured');
-                        return;
-                      }
-                      setStep(0);
-                      setRole(null);
-                      setInterests([]);
-                      setJoining(true);
-                    }
-              }
-              className={
-                'h-10 w-[86px] flex-none rounded-[10px] border text-sm2 font-semibold disabled:cursor-not-allowed disabled:opacity-55 ' +
-                (joined ? 'border-gold/60 bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink')
-              }
-            >
-              {joined ? c.featured.joined : c.featured.join}
-            </button>
-            <Link
-              to="/community/hub"
-              className="grid h-10 flex-1 place-items-center rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
-            >
-              {c.featured.open}
-            </Link>
+            {/* a member sees the way in; someone who is not a member sees the way to join, and never both */}
+            {joined ? (
+              <Link
+                to="/community/hub"
+                data-open-community="1"
+                className="grid h-10 flex-1 place-items-center rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+              >
+                {c.featured.open}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                disabled={kids}
+                onClick={() => {
+                  setStep(0);
+                  setRole(null);
+                  setInterests([]);
+                  setJoining(true);
+                }}
+                className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:opacity-55"
+              >
+                {c.featured.join}
+              </button>
+            )}
           </div>
         </div>
       </section>
