@@ -49,6 +49,19 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
       return null;
     }
   })();
+  /* الأعداد مع الاسم المعدود: واحد مفرد، اثنان مثنى، ٣-١٠ جمع، ١١+ مفرد. */
+  const leftText = (n: number) =>
+    lang === 'ar'
+      ? n === 1
+        ? 'وحدة واحدة'
+        : n === 2
+          ? 'وحدتين'
+          : n <= 10
+            ? `${num(n, lang)} وحدات`
+            : `${num(n, lang)} وحدة`
+      : n === 1
+        ? 'one unit'
+        : `${n} units`;
   const facts = [
     { id: 'f1', label: l.questions, value: fill(l.questionValue, { n: QUESTIONS }) },
     { id: 'f2', label: l.minutes, value: fill(l.minuteValue, { n: MINUTES }) },
@@ -118,7 +131,7 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
                 text={
                   DONE >= UNITS.length
                     ? fill(l.ctaBody, { to: NEXT })
-                    : fill(l.ctaBodyPending, { left: num(UNITS.length - DONE, lang), to: NEXT })
+                    : fill(l.ctaBodyPending, { left: leftText(UNITS.length - DONE), to: NEXT })
                 }
               />
             </p>

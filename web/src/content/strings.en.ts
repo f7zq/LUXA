@@ -2804,7 +2804,7 @@ cards: [
       lockedToast: 'Unit 6 opens from the learning path',
       ctaTitle: 'Level exam',
       ctaBody: 'You have finished every unit at this level. Pass the exam to move to {to}.',
-      ctaBodyPending: 'You still have {left} units in this level before the test that opens {to}.',
+      ctaBodyPending: 'You still have {left} before the test that opens {to}.',
       start: 'Start the level exam',
       startToast: 'The level exam has started',
       details: 'Exam details',
