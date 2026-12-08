@@ -17,7 +17,7 @@ export function Welcome() {
   const [hide, setHide] = useState(false);
 
   if (!s.account?.contactConfirmed) return <Navigate to="/register" replace />;
-  if (s.signedIn) return <Navigate to="/" replace />;
+  if (s.signedIn && s.account?.profileComplete) return <Navigate to="/" replace />;
 
   const minor = ageYears(s.profile.birthDate) < 18 && !!s.profile.birthDate;
 

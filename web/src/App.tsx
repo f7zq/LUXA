@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-do
 import { MOCKUPS } from './mockups';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
+import { AdminGate } from './ui/AdminGate';
 import { PageSkeleton } from './ui/Skeleton';
 import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword, SettingsProfile, SettingsPrivacy, SettingsNotifications, SettingsLearning, SettingsCommunity, SettingsAppearance, SettingsBilling, SettingsData, SettingsFamily, SettingsDanger, SettingsInvoices } from './screens/Settings';
 import { SaveErrorBar } from './ui/SaveErrorBar';
@@ -231,6 +232,10 @@ export const ROUTE_REDIRECTS: Record<string, string> = {
   '/messages/reply': '/messages/thread?mode=reply',
   '/messages/emoji': '/messages/thread?mode=emoji',
   '/points': '/profile?tab=points',
+  /* قرار ٨ ديسمبر: مدخل واحد لكل إعداد — الاشتراك والحماية العائلية والبيانات صارت في /settings. */
+  '/subscription': '/settings/billing',
+  '/kids-lock': '/settings/family',
+  '/your-data': '/settings/data',
   '/profile/achievements': '/profile?tab=achievements',
   '/level-test': '/placement?mode=level',
   '/admin/hub': '/admin',
@@ -321,11 +326,12 @@ export function App() {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/rooms/:id" element={kids ? <KidsSafe /> : <Room />} />
           <Route path="/u/:handle" element={<ToMemberProfile />} />
-          <Route path="/admin/users/:id" element={kids ? <KidsSafe /> : <AdminUser />} />
+          <Route path="/admin/users/:id" element={<AdminGate>{kids ? <KidsSafe /> : <AdminUser />}</AdminGate>} />
           {routes.map((r) => {
             const Screen = BUILT[r];
             if (!Screen) return <Route key={r} path={r} element={<Pending route={r} />} />;
-            return <Route key={r} path={r} element={kids && blockedForKids(r) ? <KidsSafe /> : <Screen />} />;
+            const el = kids && blockedForKids(r) ? <KidsSafe /> : <Screen />;
+            return <Route key={r} path={r} element={r.startsWith('/admin') ? <AdminGate>{el}</AdminGate> : el} />;
           })}
           <Route path="*" element={<NotFound />} />
         </Routes>

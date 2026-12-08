@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
+import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
@@ -95,7 +96,7 @@ export function LessonWord() {
     learnWord(rec);
     addPoints(REWARD.word, 'word');
     touch();
-    nav('/practice', { state: { word: w.word } });
+    nav(nextExercise('word'), { state: { word: w.word } });
   };
 
   const aheadCard = (

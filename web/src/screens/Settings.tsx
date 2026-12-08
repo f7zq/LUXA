@@ -362,7 +362,12 @@ export function SettingsAccess() {
               >
                 {a.revoke}
               </button>
-      <Section title={af.verificationTitle}>
+      </div>
+          ))
+        )}
+      </Section>
+
+            <Section title={af.verificationTitle}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span className="flex items-center gap-2">
               <b className="text-[12.5px] font-bold text-ink">
@@ -388,11 +393,6 @@ export function SettingsAccess() {
             <p className="m-0 text-[10px] leading-[1.8] text-ink3">{af.verificationNote}</p>
           </div>
         </Section>
-
-      </div>
-          ))
-        )}
-      </Section>
       {toast ? <Toast text={toast} /> : null}
     </SectionPage>
   );

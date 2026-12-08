@@ -38,4 +38,6 @@ export function checkUsername(value: string): UsernameCheck {
   if (!/^[a-z][a-z0-9_]{2,19}$/.test(v)) return 'invalid';
   return RESERVED.includes(v) ? 'reserved' : 'ok';
 }
-export const handleOf = (username: string) => HANDLE_PREFIX + username;
+/* الشكل الواحد للمقبض: الاسم المخزَّن بلا بادئة، والمعروض بالبادئة، والروابط تُبنى من هنا وحدها. */
+export const handleOf = (username: string) => (username ? HANDLE_PREFIX + username : '');
+export const bareHandle = (handle: string) => (handle.startsWith(HANDLE_PREFIX) ? handle.slice(HANDLE_PREFIX.length) : handle);

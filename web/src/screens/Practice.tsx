@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
+import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
@@ -108,7 +109,7 @@ export function Practice() {
             <p className="m-0 mt-2 text-[10px] leading-[1.8] text-ink3">{p.skill.note}</p>
             <button
               type="button"
-              onClick={() => nav('/learn')}
+              onClick={() => nav(nextExercise('listening'))}
               className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
             >
               {p.skill.cta}

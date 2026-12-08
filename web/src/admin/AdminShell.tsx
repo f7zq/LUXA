@@ -101,6 +101,10 @@ export function AdminShell({ section, title, children }: { section: Section; tit
             <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-semibold text-goldBright">
               {c.brand}
             </span>
+            {/* علامة ظاهرة في كل شاشة إدارية: ما تراه معاينة، لا لوحة متصلة بخادم. */}
+            <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-ink3">
+              {c.preview}
+            </span>
           </span>
           <div className="relative ms-auto hidden max-w-[320px] flex-1 md:block">
             <input

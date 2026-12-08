@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
+import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -32,7 +33,7 @@ export function Lesson() {
             </div>
             <button
               type="button"
-              onClick={() => nav('/learn')}
+              onClick={() => nav(nextExercise('lesson'))}
               className="mt-1 flex h-10 items-center justify-center gap-2 rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
             >
               {l.hero.resume}

@@ -11,6 +11,7 @@ import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
+import { handleOf as accountHandle } from '../accountCrypto';
 import { useStore, type OwnPost } from '../store';
 import { storyRings } from '../content/storyData';
 import { CAPS, nearCap } from '../lib/caps';
@@ -619,7 +620,7 @@ function PostMenu({
   }, [toast]);
   const saved = s.saved[id] === true;
   const hidden = s.hidden[id] === true;
-  const self = s.profile.username ? 'UR_' + s.profile.username : '';
+  const self = accountHandle(s.profile.username);
   const other = Boolean(author && author.handle && author.handle !== self);
   const muted = author ? s.muted.includes(author.handle) : false;
   const blocked = author ? s.blocked.includes(author.handle) : false;
@@ -741,7 +742,7 @@ function PostActions({
   /* the comment this draft answers, if any: it travels with the posted reply so the list can hang it under
      the comment it was written on */
   const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
-  const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
+  const selfHandle = accountHandle(s.profile.username);
   const thread = (s.commentLog ?? []).filter((c) => c.key === id);
   const rows = [
     ...sampleRows(t, id),

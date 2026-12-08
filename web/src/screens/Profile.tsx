@@ -15,6 +15,7 @@ import { useFocusTrap } from '../ui/FocusTrap';
 import { ProfileAchievements } from './ProfileAchievements';
 import { Points } from './Points';
 import { memberByHandle } from '../content/members';
+import { handleOf } from '../accountCrypto';
 import { PLUS_MEMBER_NAMES } from '../admin/api';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
@@ -49,6 +50,9 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
   const member = useMemo<MemberView | null | undefined>(() => {
     if (givenMember) return givenMember;
     if (!memberParam) return undefined;
+    /* مقبض صاحب الحساب يفتح ملفه هو، ولو لم يكن في بيانات العرض. */
+    if (s.profile.username && (memberParam === handleOf(s.profile.username) || memberParam === s.profile.username))
+      return undefined;
     const m = memberByHandle(memberParam);
     const info = m ? t.members[m.key] : null;
     if (!m || !info) return null;
@@ -61,7 +65,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
       plus: PLUS_MEMBER_NAMES.includes(info.name),
       bio: t.memberProfile.localNote,
     };
-  }, [givenMember, memberParam, t]);
+  }, [givenMember, memberParam, t, s.profile.username]);
 
   /* What the reader wrote on the home screen is on their profile too: one feed, two views. */
   const when = (iso: string) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
@@ -164,7 +168,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
             {posts.map((post) => {
               const isLiked = s.liked[post.id] === true;
               const isSaved = s.saved[post.id] === true;
-              const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
+              const selfHandle = handleOf(s.profile.username);
               const list = [
                 ...sampleRows(t, post.id),
                 ...(s.commentLog ?? [])

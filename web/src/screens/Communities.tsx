@@ -14,6 +14,7 @@ import { useI18n } from '../i18n';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { kidsMode } from '../lib/kidsPlan';
+import { handleOf as accountHandle } from '../accountCrypto';
 import { useStore } from '../store';
 import { ClampText } from '../ui/ClampText';
 import { StressFeed, StressStrip } from './stressParts';
@@ -33,7 +34,7 @@ export function Communities() {
   const { s, toggleJoin, addComment } = useStore();
   /* the kids plan keeps communities open for reading: no new community, no join, no like, no comment */
   const kids = kidsMode(s);
-  const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
+  const selfHandle = accountHandle(s.profile.username);
   const joined = s.joined.includes('featured');
   const [params] = useSearchParams();
   const [mode, setMode] = useState<'list' | 'hub'>(params.get('tab') === 'hub' ? 'hub' : 'list');

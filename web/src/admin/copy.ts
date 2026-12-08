@@ -3,6 +3,12 @@ import { useI18n } from '../i18n';
 /* The admin panel's own words, in both languages, in one place. Screens hold no literals. */
 const ar = {
   brand: 'لوحة التحكم',
+  preview: 'معاينة',
+  gate: {
+    title: 'هذه اللوحة لدور الإدارة',
+    body: 'حسابك حساب عضو، فلا تُعرض له لوحة التحكم. الصلاحية تُفرض من الخادم أيضًا حين يوجد، لا من هذه الواجهة وحدها.',
+    back: 'رجوع إلى ملفي',
+  },
   back: 'رجوع',
   menu: 'الأقسام',
   mockNote: 'بيانات تجريبية من طبقة الخدمات. لا خادم بعد، ولا شيء هنا يُحفظ أو يُنفَّذ فعليًا.',
@@ -252,6 +258,12 @@ const ar = {
 
 const en: typeof ar = {
   brand: 'Admin',
+  preview: 'Preview',
+  gate: {
+    title: 'This panel belongs to staff',
+    body: 'Your account is a member account, so the admin panel is not shown. Permissions are enforced by the server too, once one exists, not by this interface alone.',
+    back: 'Back to my profile',
+  },
   back: 'Back',
   menu: 'Sections',
   mockNote: 'Sample data from the services layer. No server yet, and nothing here is saved or actually carried out.',

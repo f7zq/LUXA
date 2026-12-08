@@ -819,7 +819,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const confirmContact = useCallback((code: string) => {
     const typed = code.trim().toUpperCase();
     if (!s.account || !typed || s.account.code !== typed || Date.now() > s.account.expiresAt) return false;
-    patch((p) => p.account ? ({ ...p, account: { ...p.account, contactConfirmed: true, code: '', expiresAt: 0 } }) : p);
+    /* بعد تأكيد الرمز يصبح الحساب داخلًا: لا يُطلب منه كلمة المرور التي كتبها قبل ثوانٍ. */
+    patch((p) => p.account ? ({ ...p, signedIn: true, account: { ...p.account, contactConfirmed: true, code: '', expiresAt: 0 } }) : p);
     return true;
   }, [s.account, patch]);
   const newCode = useCallback(() => {
