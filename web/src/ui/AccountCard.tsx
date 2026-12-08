@@ -78,7 +78,7 @@ export function AccountMenu() {
       <Link
         to="/settings/profile"
         aria-label={name}
-        className="grid h-10 w-10 place-items-center rounded-[13px] transition-opacity hover:opacity-90 active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="grid h-10 w-10 hit44 place-items-center rounded-[13px] transition-opacity hover:opacity-90 active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
         {face('h-10 w-10')}
       </Link>

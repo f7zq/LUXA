@@ -562,6 +562,18 @@
 }
 
 @layer components {
+  /* A 44x44 touch target without redrawing the control: the drawn box keeps its
+     mockup size, the invisible ::after reaches the minimum a finger needs. */
+  .hit44 { position: relative; }
+  .hit44::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+  }
   /* surfaces */
   .card { @apply rounded-lg border border-line bg-surface; }
   .card-warm { @apply rounded-lg border border-lineWarm bg-surface; }

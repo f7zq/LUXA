@@ -137,7 +137,7 @@ function BarSearch() {
       <Link
         to="/search"
         aria-label={t.app.search}
-        className="order-1 grid h-10 w-10 flex-none place-items-center rounded-[13px] border border-line bg-surface2 text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 lg:hidden"
+        className="order-1 grid h-10 w-10 hit44 flex-none place-items-center rounded-[13px] border border-line bg-surface2 text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 lg:hidden"
       >
         <Icon name="search" size={18} />
       </Link>
@@ -283,7 +283,7 @@ export function TopBar() {
             <Link
               to="/messages"
               aria-label={t.app.messages}
-              className="order-2 hidden h-10 w-10 flex-none place-items-center rounded-[13px] border border-line bg-surface2 text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 lg:order-2 lg:grid"
+              className="order-2 hidden h-10 w-10 hit44 flex-none place-items-center rounded-[13px] border border-line bg-surface2 text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 lg:order-2 lg:grid"
             >
               <Icon name="message" size={18} />
             </Link>
@@ -291,7 +291,7 @@ export function TopBar() {
               to="/notifications"
               aria-label={t.app.notifications}
               className={
-                'order-3 relative grid h-10 w-10 flex-none place-items-center rounded-[13px] border transition-colors lg:hidden ' +
+                'order-3 relative grid h-10 w-10 hit44 flex-none place-items-center rounded-[13px] border transition-colors lg:hidden ' +
                 (onNotif ? 'border-gold/50 bg-gold/[0.1] text-goldBright' : 'border-line bg-surface2 text-ink2 hover:bg-surface3 active:bg-surface3')
               }
             >
