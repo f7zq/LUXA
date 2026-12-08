@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { useI18n } from '../i18n';
-import { countRow, dateTimeLabel, num } from '../lib/numbers';
+import { countRow, dateLabel, dateTimeLabel, num } from '../lib/numbers';
 import { adminApi, adminData, type Stats } from './api';
 import { AdminStress } from './AdminStress';
 import { useAdminNotes, useAdminTickets } from './local';
@@ -80,6 +80,16 @@ export function AdminHome() {
       ]
     : [];
 
+  /* #150: لوحة واحدة تجمع كل ما ينتظر قرارًا، مرتّبة بالأولوية: المال، ثم الإشراف، ثم الدعم، ثم المحتوى.
+     كل سطر يقود إلى شاشته المفلترة، والقائمة من بيانات اللوحة نفسها لا من نص ثابت. */
+  const attention = [
+    ...adminData.transactions().filter((r) => r.state === 'failed').map((r) => ({ key: `f-${r.id}`, rank: 1, what: c.home.attention.failedPay, who: r.user, when: r.at, to: '/admin/billing' })),
+    ...adminData.transactions().filter((r) => r.state === 'pending').map((r) => ({ key: `p-${r.id}`, rank: 2, what: c.home.attention.pendingPay, who: r.user, when: r.at, to: '/admin/billing' })),
+    ...adminData.queue().map((q) => ({ key: `q-${q.id}`, rank: 3, what: c.home.attention.report, who: q.author, when: q.at, to: '/admin/community' })),
+    ...tickets.filter((t) => t.state !== 'closed').map((t) => ({ key: `t-${t.id}`, rank: 4, what: c.home.attention.ticket, who: t.subject, when: t.at, to: '/admin/support?state=open' })),
+    ...adminData.lessons().filter((l) => l.state === 'draft').map((l) => ({ key: `d-${l.id}`, rank: 5, what: c.home.attention.draft, who: l.title, when: l.updatedAt, to: '/admin/content' })),
+  ].sort((x, y) => x.rank - y.rank);
+
   return (
     <AdminShell section="home" title={c.home.title}>
       <div className="flex flex-col gap-3">
@@ -87,6 +97,31 @@ export function AdminHome() {
         <p className="m-0 rounded-[9px] border border-gold/40 bg-gold/[0.06] px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
           {c.home.previewNote}
         </p>
+
+        <section aria-labelledby="admin-attention" className="card flex flex-col gap-2 p-3.5">
+          <b id="admin-attention" className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{c.home.attention.title}</b>
+          <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{c.home.attention.lead}</span>
+          {attention.length === 0 ? (
+            <span className="rounded-[9px] border border-line bg-surface2 px-3 py-2 text-[calc(11px*var(--ui-scale,1))] text-ink2">{c.home.attention.empty}</span>
+          ) : (
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+              {attention.map((r) => (
+                <li key={r.key} className="rounded-[9px] border border-line bg-surface2">
+                  {/* الصف كله هو الهدف: مساحته ٤٤ ارتفاعًا، والزر المرسوم صغير داخله */}
+                  <Link to={r.to} className="flex min-h-11 items-center justify-between gap-2 px-2.5 py-1.5 hover:bg-surface3">
+                    <span className="min-w-0">
+                      <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink">{r.what}</b>
+                      <span className="block truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">{r.who} · {dateLabel(r.when, lang)}</span>
+                    </span>
+                    <span className="flex-none rounded-full border border-gold/50 bg-gold/10 px-2.5 py-1 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
+                      {c.home.attention.go}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
         <AdminStress />
 
