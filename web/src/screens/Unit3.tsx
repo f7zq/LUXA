@@ -13,16 +13,7 @@ import { count, num } from '../lib/numbers';
 /* 74 · 75 — /unit/3. صفحة الوحدة: أنشطتها الأربعة بحالتها، اختبار الوحدة، ومفردات الوحدة.
    الأرقام والكلمات نفسها بيانات في الملف ده، مش في القاموس، فمابتمرّش على الترجمة. */
 
-const WORDS = [
-  { en: 'so', ar: 'لذلك', gloss: 'therefore' },
-  { en: 'because', ar: 'لأن', gloss: 'for that reason' },
-  { en: 'but', ar: 'لكن', gloss: 'however' },
-  { en: 'and', ar: 'و', gloss: 'plus' },
-  { en: 'unless', ar: 'إلا إذا', gloss: 'except if' },
-  { en: 'however', ar: 'لكن مع ذلك', gloss: 'nevertheless' },
-  { en: 'while', ar: 'بينما', gloss: 'at the same time as' },
-  { en: 'although', ar: 'رغم أن', gloss: 'even though' },
-];
+const WORDS: { en: string; ar: string; gloss: string }[] = [];
 
 export function Unit3() {
   const { t, lang } = useI18n();
@@ -132,16 +123,20 @@ export function Unit3() {
             <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{u.words.title}</h2>
             <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{u.words.kicker}</span>
           </div>
-          <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 lg:grid-cols-4">
-            {WORDS.map((w) => (
-              <li key={w.en} className="flex flex-col gap-0.5 rounded-[11px] border border-line bg-surface px-3 py-2.5">
-                <b className="text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
-                  {w.en}
-                </b>
-                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.gloss}</span>
-              </li>
-            ))}
-          </ul>
+          {WORDS.length === 0 ? (
+            <p className="card m-0 p-4 text-center text-base2 text-ink2">{u.words.empty}</p>
+          ) : (
+            <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 lg:grid-cols-4">
+              {WORDS.map((w) => (
+                <li key={w.en} className="flex flex-col gap-0.5 rounded-[11px] border border-line bg-surface px-3 py-2.5">
+                  <b className="text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
+                    {w.en}
+                  </b>
+                  <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.gloss}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
         {/* ملاحظات القواعد في سياق الوحدة: قاعدة كل مجموعة مع الكلمات التي تستخدمها هنا. */}
         <section className="flex flex-col gap-2">

@@ -95,6 +95,7 @@ export function LessonSub() {
 export function LessonStep() {
   const { t, lang } = useI18n();
   const { done } = useLive();
+  if (!t.lesson.hero.stepFmt) return null;
   return (
     <>
       {t.lesson.hero.stepFmt

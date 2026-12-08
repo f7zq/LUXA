@@ -126,6 +126,7 @@ export function Games() {
           </div>
         </section>
 
+        {g.daily.title ? (
         <section className="card p-3.5">
           <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0">
@@ -142,10 +143,13 @@ export function Games() {
           </div>
 
         </section>
+        ) : null}
 
         <div className="flex items-baseline justify-between">
           <h2 className="m-0 text-sm2 font-bold text-ink">{g.section.games}</h2>
-          <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{g.section.count}</span>
+          {g.section.count ? (
+            <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{g.section.count}</span>
+          ) : null}
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">

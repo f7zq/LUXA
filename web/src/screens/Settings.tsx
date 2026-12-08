@@ -1297,7 +1297,7 @@ export function SettingsNotifications() {
   const nav = useNavigate();
   const [toast, setToast] = useState('');
   const [perm, setPerm] = useState(permissionState());
-  const [v, setV] = useStored<Record<string, any>>('luxa-notif-ia', {
+  const [v, setV] = useStored<Record<string, boolean | string | Record<string, boolean>>>('luxa-notif-ia', {
     inapp: true,
     quietOn: true,
     email: true,
@@ -1310,7 +1310,7 @@ export function SettingsNotifications() {
   });
   /* The twelve types live inside the same key the notices read, so one write changes what shows. */
   const types = (v.types ?? {}) as Record<string, boolean>;
-  const setTypes = (next: Record<string, boolean>) => setV({ ...v, types: next } as typeof v);
+  const setTypes = (next: Record<string, boolean>) => setV({ ...v, types: next });
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);

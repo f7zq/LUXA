@@ -43,7 +43,7 @@ const lev = (x: string, y: string): number => {
 };
 
 const WEEK = {
-  word: 'harvest',
+  word: '',
   phonetic: '/ˈhɑːvɪst/',
   ar: 'الحصاد · موسم جمع المحصول.',
   en: 'Harvest · the grain-collecting season.',
@@ -125,6 +125,8 @@ export function Dictionary() {
               </button>
             </div>
 
+            {WEEK.word ? (
+            <>
             <section className="relative h-[168px] overflow-hidden rounded-[12px] border border-line">
               <img loading="lazy" decoding="async" onError={imgFailed} src={WEEK.img} alt="" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/30 to-bg/40" />
@@ -142,6 +144,7 @@ export function Dictionary() {
               </div>
             </section>
 
+
             <span className="text-end text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? WEEK.ar : WEEK.en}</span>
 
             <div className="flex items-center gap-2.5 rounded-[12px] border border-line bg-surface p-2.5">
@@ -154,6 +157,8 @@ export function Dictionary() {
               </div>
               {playButton(WEEK.sentence, 'plain')}
             </div>
+            </>
+            ) : null}
 
             <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
               <div className="flex items-center justify-between gap-3">

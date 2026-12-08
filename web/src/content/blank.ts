@@ -2,6 +2,7 @@
    Screens read these arrays and show their real empty state. Structural navigation is kept. */
 const KEEP = new Set([
   'nav.groups',
+  'sitemap.groups',
   'nav.tabs',
   'side.discoverRows',
   'practice.tabs',

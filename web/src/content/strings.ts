@@ -894,15 +894,15 @@ export const communities = {
     { name: 'المتعلمين', sub: 'نحن نتعلم', pinned: true },
   ],
   featured: {
-    badge: 'مجتمع مميز',
-    title: 'مجتمع القراءة اليومي',
+    badge: '',
+    title: '',
     stats: [
       { value: '٤', label: 'مشرفين' },
       { value: '٤٨', label: 'عضوًا' },
       { value: '١٠', label: 'متواجد' },
     ],
-    body: 'نقرأ مقالًا قصيرًا كل يوم، ونناقش الكلمات الجديدة قبل أن نكتب بها. المناقشة اليوم عن عادات القراءة.',
-    moreMembers: 'و٤٤ عضوًا آخر',
+    body: '',
+    moreMembers: '',
     join: '⟦انضم|انضمي⟧',
     joined: 'عضو',
     open: '⟦افتح|افتحي⟧ المجتمع',
@@ -1643,15 +1643,15 @@ export const games = {
   daily: {
     kicker: 'تحدي اليوم',
     kickerAr: 'تحدي اليوم',
-    title: 'تحدي اليوم: سباق الكلمات',
-    meta: '١٠ أسئلة · ٣ دقائق · +٥٠ نقطة',
+    title: '',
+    meta: '',
     start: '⟦ابدأ|ابدئي⟧',
     note: 'أسئلة التحدي نفسها ليست جزءًا من هذه الشاشة.',
     close: 'إغلاق',
   },
   section: {
     games: 'ألعاب تعليمية',
-    count: '٦ ألعاب',
+    count: '',
     best: 'أفضل نتيجة',
     plays: 'مرة',
     last: 'آخر مرة',
@@ -1878,11 +1878,11 @@ export const learn = {
     stepsFmt: '{a} من {b} خطوة',
     day: 'اليوم ١٢ / ٩٠',
     dayAr: 'اليوم ١٢ من ٩٠',
-    title: 'درس اليوم: التسوق والشراء',
-    meta: '١٥ دقيقة · مفردات + استماع',
+    title: '',
+    meta: '',
     start: '⟦ابدأ|ابدئي⟧ الدرس',
     review: 'مراجعة اليوم',
-    path: 'مسار: بثّ ٢',
+    path: '',
     steps: '٤ من ١١ خطوة',
     sheetTitle: 'خطوات الدرس',
     sheetNote: 'ستُبنى شاشة الدرس الكاملة (/lesson) في الدورة القادمة.',
@@ -1948,9 +1948,9 @@ export const learn = {
   word: {
     kicker: 'كلمة اليوم',
     kickerAr: 'كلمة اليوم',
-    word: 'bargain',
-    phonetic: '/ˈbɑː.ɡɪn/',
-    meaning: 'صفقة رابحة · شيء بسعر أقل من قيمته',
+    word: '',
+    phonetic: '',
+    meaning: '',
     quote: '"I got this jacket at a bargain." — اشتريت هذه السترة بسعر مناسب جدًا.',
     save: '⟦احفظ|احفظي⟧ الكلمة',
     saved: 'محفوظة',
@@ -2379,10 +2379,10 @@ export const lesson = {
   hero: {
     kicker: 'CONTINUE WHERE YOU LEFT OFF',
     kickerAr: 'كمّل من حيث وقفت',
-    unit: 'الوحدة ٣ · التسوق والشراء',
-    subFmt: 'درس اليوم ١٥ دقيقة عن التسوق والشراء، ولديك {n} للمراجعة.',
-    subNone: 'درس اليوم ١٥ دقيقة عن التسوق والشراء، ولا كلمات مستحقة للمراجعة.',
-    stepFmt: 'درس {a} من {b}',
+    unit: '',
+    subFmt: '',
+    subNone: '',
+    stepFmt: '',
     resume: '⟦كمّل|كمّلي⟧ الدرس',
     reviewFmt: '⟦راجع|راجعي⟧ {n}',
     reviewNone: 'لا كلمات مستحقة اليوم',
@@ -2453,7 +2453,7 @@ export const unit = {
       { id: 'unless / while', ar: '«unless» شرط استثنائي بمعنى «إلا إذا»، و«while» تجمع حدثين في وقت واحد.', en: '“unless” is an exceptive condition meaning “except if”, and “while” joins two events at one time.' },
     ],
   },
-  words: { title: 'مفردات الوحدة', kicker: '٨ كلمات · من الشرح' },
+  words: { title: 'مفردات الوحدة', kicker: 'من الشرح', empty: 'لا توجد كلمات في هذه الوحدة بعد' },
   open: 'الدرس فتح',
   lockedToast: 'هذا الدرس مقفول حتى تكمل الذي قبله.',
 };
@@ -4165,7 +4165,7 @@ blankData(pending);
 blankData(legal);
 blankData(rooms);
 blankData(room);
-blankData(sitemap);
+blankData(sitemap, 'sitemap');
 blankData(kidsLock);
 blankData(pricingPage);
 blankData(landing);

@@ -162,6 +162,7 @@ export function Communities() {
         ))}
       </section>
 
+      {c.featured.title ? (
       <section className="card mt-3 overflow-hidden">
         <div className="relative h-[132px]">
           <img loading="lazy" decoding="async" onError={imgFailed} src={IMAGES[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -231,6 +232,7 @@ export function Communities() {
           </div>
         </div>
       </section>
+      ) : null}
 
       <div className="mt-4 flex items-center justify-between gap-2">
         <h2 className="m-0 text-base2 font-bold text-ink">{c.activity.title}</h2>

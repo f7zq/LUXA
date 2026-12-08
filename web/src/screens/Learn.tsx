@@ -62,6 +62,16 @@ function WordCard({ say }: { say: (s: string) => void }) {
   const speaker = useSpeaker(say, t.failure.speakNone);
   const speak = () => speaker.toggle('word', w.word);
 
+  if (!w.word) {
+    return (
+      <section className="card flex flex-col gap-1.5 p-3.5">
+        <Eyebrow ar={w.kickerAr} en={w.kicker} />
+        <p className="m-0 text-base2 text-ink2">{t.home.word.empty}</p>
+        <p className="m-0 text-meta text-ink3">{t.home.word.emptyNote}</p>
+      </section>
+    );
+  }
+
   return (
     <section className="card flex flex-col gap-1.5 p-3.5">
       <div className="flex items-start justify-between gap-2">
@@ -292,6 +302,7 @@ export function Learn() {
           ))}
         </div>
 
+        {l.lesson.title ? (
         <section className="card border-gold/45 p-3.5">
           <div className="flex items-center justify-between gap-2">
             <Eyebrow ar={l.lesson.dayFmtAr.replace('{d}', num(day, lang))} en={l.lesson.dayFmt.replace('{d}', num(day, lang))} />
@@ -322,6 +333,7 @@ export function Learn() {
             </button>
           </div>
         </section>
+        ) : null}
 
         {sheet ? <StepsSheet onClose={() => setSheet(false)} /> : null}
 
