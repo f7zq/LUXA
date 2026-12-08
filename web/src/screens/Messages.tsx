@@ -311,7 +311,10 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   const shown = indexOf.map((i) => list[i]);
   const [reply, setReply] = useState<number | null>(start === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
   const [picker, setPicker] = useState(start === 'emoji');
-  const [liked, setLiked] = useState<number[]>([]);
+  /* One message can carry a reaction: the heart opens the picker for that message, and what is picked is added
+     to that message alone. */
+  const [reactFor, setReactFor] = useState<number | null>(null);
+  const [added, setAdded] = useState<Record<number, string[]>>({});
   const [menu, setMenu] = useState(false);
   const [muted, setMuted] = useState(threadState.muted);
   const [blocked, setBlocked] = useState(threadState.blocked);
@@ -646,9 +649,9 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       <button
                         type="button"
                         aria-label={th.react}
-                        aria-pressed={liked.includes(i)}
-                        onClick={() => setLiked((l) => (l.includes(i) ? l.filter((x) => x !== i) : [...l, i]))}
-                        className={'grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2 ' + (liked.includes(i) ? 'text-goldBright' : '')}
+                        aria-expanded={reactFor === i}
+                        onClick={() => setReactFor(reactFor === i ? null : i)}
+                        className={'grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2 ' + (reactFor === i ? 'text-goldBright' : '')}
                       >
                         <Icon name="heart" size={12} />
                       </button>
@@ -662,7 +665,29 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                           <Emoji char={r.emoji} size={13} /> {r.count}
                         </span>
                       ))}
+                      {(added[i] ?? []).map((e, k) => (
+                        <span key={e + k} data-mine-reaction className="rounded-full border border-gold/50 bg-gold/10 px-1.5 py-px">
+                          <Emoji char={e} size={13} /> ١
+                        </span>
+                      ))}
                     </div>
+                    {reactFor === i ? (
+                      <div data-react-picker className="flex flex-wrap gap-1 rounded-[10px] border border-line bg-surface2 p-1.5">
+                        {EMOJI.map((e) => (
+                          <button
+                            key={e}
+                            type="button"
+                            onClick={() => {
+                              setAdded((a) => ({ ...a, [i]: [...(a[i] ?? []), e] }));
+                              setReactFor(null);
+                            }}
+                            className="grid h-7 w-7 place-items-center rounded-full hover:bg-surface3"
+                          >
+                            <Emoji char={e} size={15} />
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                   {m.mine ? (
                     <span className="mt-auto w-7 flex-none">
