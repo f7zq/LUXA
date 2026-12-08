@@ -12,6 +12,7 @@ import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { LANGS } from '../locales';
 import { imgFailed } from '../ui/img';
 import { askPermission, permissionState } from '../notify';
+import { useTheme, THEME_CHOICES } from '../theme';
 
 /* 11 · الإعدادات — أربعة فصول وأحد عشر قسمًا، ولكل قسم مساره كما في 11-SETTINGS-IA.
    الشكل لم يتغيّر: البطاقة والصف والمفتاح والوسم والأزرار هي نفسها المستخدمة في الشاشات التي جاءت منها
@@ -37,7 +38,7 @@ const HOME: Partial<Record<SectionKey, string>> = {
   privacy: '/settings/privacy',
   notifications: '/settings/notifications',
   community: '/settings/community',
-  appearance: '/profile/settings',
+  appearance: '/settings/appearance',
   learning: '/settings/learning',
   billing: '/subscription',
   data: '/your-data',
@@ -552,8 +553,6 @@ export function SettingsProfile() {
   const [showAch, setShowAch] = useStored('luxa-show-ach', true);
   const [who, setWho] = useStored('luxa-who-profile', 'everyone');
   const [langOpen, setLangOpen] = useState(false);
-  const [langQuery, setLangQuery] = useState('');
-  const langTrap = useFocusTrap(langOpen, () => setLangOpen(false));
   const avatarFile = useRef<HTMLInputElement>(null);
   const coverFile = useRef<HTMLInputElement>(null);
   const say = (text: string) => {
@@ -785,77 +784,93 @@ export function SettingsProfile() {
         </button>
       </div>
       <Toast text={toast} />
-      {langOpen ? (
-        <div
-          ref={langTrap}
-          className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={s.lang.pick}
-        >
-          <div className="flex max-h-[78vh] w-full max-w-[360px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
-            <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
-              <h2 className="m-0 text-base2 font-bold text-ink">{s.lang.pick}</h2>
-              <button type="button" onClick={() => setLangOpen(false)} className="text-[10.5px] font-semibold text-goldBright">
-                {s.lang.close}
-              </button>
-            </div>
-            <div className="border-b border-line px-3.5 py-2">
-              <input
-                autoFocus
-                value={langQuery}
-                onChange={(e) => setLangQuery(e.target.value)}
-                aria-label={s.lang.search}
-                placeholder={s.lang.search}
-                className="h-9 w-full rounded-[9px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
-              />
-            </div>
-            <ul className="m-0 flex list-none flex-col overflow-y-auto p-0">
-              {[
-                { key: 'popular', label: s.lang.popular, rows: LANGS.filter((v) => v.popular) },
-                { key: 'other', label: s.lang.other, rows: LANGS.filter((v) => !v.popular) },
-              ].map((group) => {
-                const q = langQuery.trim().toLowerCase();
-                const rows = group.rows.filter(
-                  (v) => !q || v.native.toLowerCase().includes(q) || v.english.toLowerCase().includes(q) || v.code.includes(q),
-                );
-                if (!rows.length) return null;
-                return (
-                  <li key={group.key} className="border-b border-line last:border-b-0">
-                    <p className="m-0 px-3.5 pb-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
-                    <ul className="m-0 flex list-none flex-col p-0">
-                      {rows.map((v) => (
-                        <li key={v.code}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setNative(v.code as typeof native);
-                              setLangOpen(false);
-                              say(pf.saved);
-                            }}
-                            className="flex w-full items-center gap-2.5 px-3.5 py-2 text-start"
-                          >
-                            <span className="flex min-w-0 flex-1 flex-col">
-                              <b className={'text-[12.5px] font-bold ' + (native === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
-                              <span className="text-[10px] text-ink3">{v.english}</span>
-                            </span>
-                            {native === v.code ? (
-                              <span className="flex-none text-goldBright">
-                                <Icon name="check" size={14} />
-                              </span>
-                            ) : null}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      ) : null}
+      <LangDialog
+        open={langOpen}
+        value={String(native)}
+        onClose={() => setLangOpen(false)}
+        onPick={(code) => {
+          setNative(code as typeof native);
+          setLangOpen(false);
+          say(pf.saved);
+        }}
+      />
     </Shell>
+  );
+}
+
+
+/* نافذة اختيار اللغة: نفس نافذة لغة الواجهة في الشاشة القديمة، تُستعمل للغة الأم وللغة الواجهة. */
+function LangDialog({
+  open,
+  value,
+  onClose,
+  onPick,
+}: {
+  open: boolean;
+  value: string;
+  onClose: () => void;
+  onPick: (code: string) => void;
+}) {
+  const { t } = useI18n();
+  const s = t.profile.settings;
+  const [query, setQuery] = useState('');
+  const trap = useFocusTrap(open, onClose);
+  if (!open) return null;
+  return (
+    <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={s.lang.pick}>
+      <div className="flex max-h-[78vh] w-full max-w-[360px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
+        <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+          <h2 className="m-0 text-base2 font-bold text-ink">{s.lang.pick}</h2>
+          <button type="button" onClick={onClose} className="text-[10.5px] font-semibold text-goldBright">
+            {s.lang.close}
+          </button>
+        </div>
+        <div className="border-b border-line px-3.5 py-2">
+          <input
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label={s.lang.search}
+            placeholder={s.lang.search}
+            className="h-9 w-full rounded-[9px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+          />
+        </div>
+        <ul className="m-0 flex list-none flex-col overflow-y-auto p-0">
+          {[
+            { key: 'popular', label: s.lang.popular, rows: LANGS.filter((v) => v.popular) },
+            { key: 'other', label: s.lang.other, rows: LANGS.filter((v) => !v.popular) },
+          ].map((group) => {
+            const q = query.trim().toLowerCase();
+            const rows = group.rows.filter(
+              (v) => !q || v.native.toLowerCase().includes(q) || v.english.toLowerCase().includes(q) || v.code.includes(q),
+            );
+            if (!rows.length) return null;
+            return (
+              <li key={group.key} className="border-b border-line last:border-b-0">
+                <p className="m-0 px-3.5 pb-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
+                <ul className="m-0 flex list-none flex-col p-0">
+                  {rows.map((v) => (
+                    <li key={v.code}>
+                      <button type="button" onClick={() => onPick(v.code)} className="flex w-full items-center gap-2.5 px-3.5 py-2 text-start">
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <b className={'text-[12.5px] font-bold ' + (value === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
+                          <span className="text-[10px] text-ink3">{v.english}</span>
+                        </span>
+                        {value === v.code ? (
+                          <span className="flex-none text-goldBright">
+                            <Icon name="check" size={14} />
+                          </span>
+                        ) : null}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -1467,6 +1482,203 @@ export function SettingsCommunity() {
         </button>
       </div>
       <Toast text={toast} />
+    </Shell>
+  );
+}
+
+/* ألوان عيّنات السمة: نفس خريطة الشاشة القديمة. */
+const THEME_SWATCH: Record<string, string> = {
+  auto: 'linear-gradient(90deg,#111 0 50%,#f5efe2 50% 100%)',
+  dark: '#111114',
+  light: '#f7f2e6',
+  turquoise: '#40e0d0',
+  amoled: '#000000',
+  contrast: '#ffffff',
+  warm: '#f3e6cf',
+  sepia: '#c4905c',
+  midnight: '#0e1630',
+  softgreen: '#8cc896',
+  rose: '#e880a0',
+  grayscale: '#c8c8c8',
+};
+
+/* T7 · المظهر واللغة والوصول — سبعة إعدادات على /settings/appearance.
+   منتقي السمة منقول بترميزه من الشاشة القديمة (العيّنة والاسم والوصف وعلامة الصح)، واللغة تفتح نفس نافذة
+   اللغات، والباقي كبسولات وصفوف مفاتيح وصندوق اختيار. */
+export function SettingsAppearance() {
+  const { t, lang, setLang } = useI18n();
+  const a = t.settingsIA.appear;
+  const nav = useNavigate();
+  const { choice: themeChoice, setTheme } = useTheme();
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [toast, setToast] = useState('');
+  const [v, setV] = useStored<Record<string, string | boolean>>('luxa-appearance-ia', {
+    size: 'normal',
+    motion: false,
+    tz: 'Africa/Cairo',
+    week: 'sun',
+  });
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const set = (k: string, val: string | boolean) => {
+    setV({ ...v, [k]: val });
+    say(t.profile.settings.saved);
+  };
+  const highContrast = themeChoice === 'contrast';
+  const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [String(v.tz)];
+
+  return (
+    <Shell
+      path="/settings/appearance"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.appearance}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.theme}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.theme}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.themeSub}</span>
+            </span>
+            <button
+              type="button"
+              data-theme-current={themeChoice}
+              onClick={() => setThemeOpen((x) => !x)}
+              className={
+                'flex w-full items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-start ' +
+                (themeOpen ? 'border-gold/45 bg-gold/[0.06]' : 'border-line bg-surface2')
+              }
+            >
+              <span aria-hidden="true" className="h-5 w-5 flex-none rounded-full border border-line" style={{ background: THEME_SWATCH[themeChoice] }} />
+              <b className="min-w-0 flex-1 text-[12px] font-bold text-ink">{t.themeModes[themeChoice]}</b>
+              <span className={'flex-none text-ink3 transition-transform ' + (themeOpen ? 'rotate-180' : '')}>
+                <Icon name="chevron" size={13} />
+              </span>
+            </button>
+            {themeOpen ? (
+              <div className="flex max-h-[52vh] flex-col gap-[3px] overflow-y-auto">
+                {THEME_CHOICES.map((mode) => {
+                  const active = themeChoice === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={active}
+                      data-theme-mode={mode}
+                      onClick={() => {
+                        setTheme(mode);
+                        say(t.profile.settings.saved);
+                        setThemeOpen(false);
+                      }}
+                      className={
+                        'flex w-full items-center gap-2 rounded-[9px] border px-2.5 py-1 text-start ' +
+                        (active ? 'border-gold bg-gold/10' : 'border-line bg-surface2')
+                      }
+                    >
+                      <span aria-hidden="true" className="h-4 w-4 flex-none rounded-full border border-line" style={{ background: THEME_SWATCH[mode] }} />
+                      <b className={'flex-none text-[11.5px] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
+                      <span className="min-w-0 flex-1 text-[10px] leading-[1.5] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
+                      <span className={'flex-none ' + (active ? 'text-goldBright' : 'text-transparent')} aria-hidden={!active}>
+                        <Icon name="check" size={13} />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+          <PillRow
+            title={a.reading}
+            sub={a.readingSub}
+            value={String(v.size)}
+            options={[
+              { key: 'small', label: a.small },
+              { key: 'normal', label: a.normal },
+              { key: 'large', label: a.large },
+            ]}
+            onPick={(k) => set('size', k)}
+          />
+          <ToggleRow title={a.motion} sub={a.motionSub} on={Boolean(v.motion)} onChange={() => set('motion', !v.motion)} />
+          <ToggleRow
+            title={a.contrast}
+            sub={a.contrastSub}
+            on={highContrast}
+            onChange={() => {
+              setTheme(highContrast ? 'dark' : 'contrast');
+              say(t.profile.settings.saved);
+            }}
+          />
+        </Section>
+
+        <Section title={a.langTime}>
+          <button type="button" onClick={() => setLangOpen(true)} className="flex w-full items-center gap-3 px-3.5 py-3 text-start">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{a.lang}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.langSub}</span>
+            </span>
+            <span className="flex-none text-[11px] font-semibold text-goldBright">{LANGS.find((x) => x.code === lang)?.native}</span>
+            <span className="flex-none text-ink3">
+              <Icon name="chevron" size={13} />
+            </span>
+          </button>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.tz}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.tzSub}</span>
+            </span>
+            <span className="relative flex items-center">
+              <select
+                value={String(v.tz)}
+                onChange={(e) => set('tz', e.target.value)}
+                aria-label={a.tz}
+                dir="ltr"
+                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 pe-9 text-sm2 text-ink outline-none"
+              >
+                {zones.map((z) => (
+                  <option key={z} value={z}>
+                    {z}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute end-3 rotate-90 text-ink3" aria-hidden="true">
+                <Icon name="chevron" size={13} />
+              </span>
+            </span>
+          </div>
+          <PillRow
+            title={a.week}
+            sub={a.weekSub}
+            value={String(v.week)}
+            options={[
+              { key: 'sat', label: a.sat },
+              { key: 'sun', label: a.sun },
+              { key: 'mon', label: a.mon },
+            ]}
+            onPick={(k) => set('week', k)}
+          />
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
+      <LangDialog
+        open={langOpen}
+        value={lang}
+        onClose={() => setLangOpen(false)}
+        onPick={(code) => {
+          setLang(code as typeof lang);
+          setLangOpen(false);
+        }}
+      />
     </Shell>
   );
 }
