@@ -2784,6 +2784,9 @@ export const settingsIA = {
   },
   bill: {
     plan: 'الخطة الحالية',
+    planFree: 'الأساسية',
+    planPro: 'Kalimira Plus',
+    planKids: 'باقة الأطفال',
     planSub: 'ما أنت عليه الآن وحدوده.',
     renew: 'التجديد التلقائي',
     renewSub: 'يتجدد الاشتراك تلقائيًا في تاريخه.',

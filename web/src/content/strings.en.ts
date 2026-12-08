@@ -2827,6 +2827,9 @@ export const en: Dict = {
     },
     bill: {
       plan: 'Current plan',
+      planFree: 'Essential',
+      planPro: 'Kalimira Plus',
+      planKids: 'Kids plan',
       planSub: 'What you are on now and what it allows.',
       renew: 'Automatic renewal',
       renewSub: 'The subscription renews on its date.',

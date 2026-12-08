@@ -40,7 +40,7 @@ const HOME: Partial<Record<SectionKey, string>> = {
   community: '/settings/community',
   appearance: '/settings/appearance',
   learning: '/settings/learning',
-  billing: '/subscription',
+  billing: '/settings/billing',
   data: '/your-data',
   danger: '/profile/settings',
 };
@@ -1679,6 +1679,120 @@ export function SettingsAppearance() {
           setLangOpen(false);
         }}
       />
+    </Shell>
+  );
+}
+
+/* T8 · الاشتراك والفواتير — سبعة إعدادات على /settings/billing.
+   الخطة والتجديد وطريقة الدفع وبيانات الفاتورة والعملة والفواتير والإلغاء. الخطة والتجديد يُقرآن من المتجر
+   (plan وplanSince)، وإدارة الدفع والإلغاء يفتحان شاشة الاشتراك القائمة، وبيانات الفاتورة والعملة محفوظة
+   على المتصفح والشاشة تقول ذلك. */
+export function SettingsBilling() {
+  const { t, lang } = useI18n();
+  const a = t.settingsIA.bill;
+  const nav = useNavigate();
+  const { s: store } = useStore();
+  const [toast, setToast] = useState('');
+  const [v, setV] = useStored<Record<string, string | boolean>>('luxa-billing-ia', {
+    renew: true,
+    name: '',
+    address: '',
+    tax: '',
+    currency: 'EGP',
+  });
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const set = (k: string, val: string | boolean) => {
+    setV({ ...v, [k]: val });
+    say(t.profile.settings.saved);
+  };
+  /* اسم الباقة كما يعرفه المنتج: الأساسية وPlus وباقة الأطفال. */
+  const PLAN_NAME: Record<string, string> = { free: a.planFree, pro: a.planPro, kids: a.planKids };
+  /* تاريخ التجديد: سنة من بداية الاشتراك، وإلا فسنة من اليوم. */
+  const base = store.planSince ? new Date(store.planSince) : new Date();
+  const renewAt = new Date(base.getFullYear() + 1, base.getMonth(), base.getDate());
+  const renewLabel = new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(renewAt);
+  const field = (key: string, label: string) => (
+    <label className="flex flex-col gap-1">
+      <span className="text-[10.5px] font-semibold text-ink2">{label}</span>
+      <input
+        value={String(v[key])}
+        onChange={(e) => set(key, e.target.value)}
+        aria-label={label}
+        placeholder={label}
+        className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+      />
+    </label>
+  );
+
+  return (
+    <Shell
+      path="/settings/billing"
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.billing}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.plan}>
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{a.plan}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.planSub}</span>
+            </span>
+            <span className="flex-none rounded-full border border-gold/45 bg-surface2 px-3 py-1 text-[10.5px] font-bold text-goldBright">
+              {PLAN_NAME[store.plan] ?? PLAN_NAME.free}
+            </span>
+          </div>
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{a.renew}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+                {v.renew ? fill(a.renewOn, { d: renewLabel }) : a.renewOff}
+              </span>
+            </span>
+            <Switch on={Boolean(v.renew)} label={a.renew} onChange={() => set('renew', !v.renew)} />
+          </div>
+          <LinkRow icon="grad" title={a.pay} sub={a.paySub} onClick={() => nav('/subscription')} />
+        </Section>
+
+        <Section title={a.invoiceData}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.invoiceData}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.invoiceSub}</span>
+            </span>
+            {field('name', a.name)}
+            {field('address', a.address)}
+            {field('tax', a.tax)}
+          </div>
+          <PillRow
+            title={a.currency}
+            sub={a.currencySub}
+            value={String(v.currency)}
+            options={[
+              { key: 'EGP', label: 'EGP' },
+              { key: 'USD', label: 'USD' },
+              { key: 'SAR', label: 'SAR' },
+            ]}
+            onPick={(k) => set('currency', k)}
+          />
+        </Section>
+
+        <Section title={a.invoices}>
+          <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/orders')} />
+          <LinkRow icon="flag" title={a.cancel} sub={a.cancelSub} onClick={() => nav('/subscription')} />
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
     </Shell>
   );
 }
