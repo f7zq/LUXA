@@ -36,8 +36,19 @@ export async function askPermission(): Promise<'unsupported' | 'default' | 'gran
   return result as 'default' | 'granted' | 'denied';
 }
 
+/* The pause chosen in settings: until that moment nothing pops up and nothing reaches the system tray. */
+function paused() {
+  try {
+    const raw = window.localStorage.getItem('luxa-notif-ia');
+    const until = raw ? (JSON.parse(raw) as { pauseUntil?: string }).pauseUntil : '';
+    return Boolean(until) && new Date(until as string).getTime() > Date.now();
+  } catch {
+    return false;
+  }
+}
+
 export function pushNotification(payload: NotifyPayload) {
-  if (!kindEnabled(payload.kind)) return;
+  if (!kindEnabled(payload.kind) || paused()) return;
   listeners.forEach((fn) => fn(payload));
   if (permissionState() === 'granted' && document.hidden) {
     const system = new Notification(payload.title, {

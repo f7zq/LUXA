@@ -1272,7 +1272,7 @@ export function SettingsPrivacy() {
    القنوات، والأنواع، والإيقاع، وساعة الملخص، وساعات الهدوء، والإيقاف المؤقت، والأمان والفواتير، والنشرة.
    نفس مفردات الشاشة القديمة: صف المفتاح، كبسولة الاختيار، صندوق الإدخال، وسطر الملاحظة. */
 export function SettingsNotifications() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const a = t.settingsIA.notif;
   const nav = useNavigate();
   const [toast, setToast] = useState('');
@@ -1302,10 +1302,24 @@ export function SettingsNotifications() {
   const keys = ['comments', 'likes', 'followers', 'mentions', 'messages', 'friends', 'rooms', 'community', 'challenges', 'learning', 'announce', 'invoices'];
   const pauseOptions = [
     { key: 'off', label: a.pauseOff },
-    { key: 'day', label: a.day },
-    { key: 'week', label: a.week },
-    { key: 'month', label: a.month },
+    { key: '30', label: a.pause30 },
+    { key: '60', label: a.pause60 },
+    { key: 'tomorrow', label: a.pauseTomorrow },
+    { key: 'date', label: a.pauseDate },
   ];
+  /* The pause is a real moment, not a label: notify.ts reads pauseUntil and holds every pop-up until then. */
+  const startOfTomorrow = () => {
+    const d = new Date();
+    d.setHours(24, 0, 0, 0);
+    return d;
+  };
+  const pickPause = (k: string) => {
+    const now = Date.now();
+    const until = k === '30' ? new Date(now + 30 * 60000) : k === '60' ? new Date(now + 60 * 60000) : k === 'tomorrow' ? startOfTomorrow() : null;
+    setV({ ...v, pause: k, pauseUntil: until ? until.toISOString() : k === 'date' ? String(v.pauseUntil ?? '') : '' });
+    say(t.profile.settings.saved);
+  };
+  const pausedTo = typeof v.pauseUntil === 'string' && v.pauseUntil && new Date(v.pauseUntil).getTime() > Date.now() ? new Date(v.pauseUntil) : null;
   const rhythmOptions = [
     { key: 'instant', label: a.instant },
     { key: 'digest', label: a.digest },
@@ -1407,7 +1421,25 @@ export function SettingsNotifications() {
               {timeInput('quietTo', a.to)}
             </div>
           </div>
-          <PillRow title={a.pause} sub={a.pauseSub} value={String(v.pause)} options={pauseOptions} onPick={(k) => set('pause', k)} />
+          <PillRow title={a.pause} sub={a.pauseSub} value={String(v.pause)} options={pauseOptions} onPick={pickPause} />
+          {v.pause === 'date' ? (
+            <div className="flex px-3.5 pb-3">
+              <input
+                type="date"
+                aria-label={a.pauseDateLabel}
+                dir="ltr"
+                min={new Date().toISOString().slice(0, 10)}
+                value={typeof v.pauseUntil === 'string' && v.pauseUntil ? new Date(v.pauseUntil).toLocaleDateString('en-CA') : ''}
+                onChange={(e) => setV({ ...v, pauseUntil: e.target.value ? new Date(e.target.value + 'T00:00:00').toISOString() : '' })}
+                className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none"
+              />
+            </div>
+          ) : null}
+          {pausedTo && v.pause !== 'off' ? (
+            <p role="status" className="m-0 px-3.5 pb-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
+              {fill(a.pausedUntil, { when: new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(pausedTo) })}
+            </p>
+          ) : null}
         </Section>
 
         <Section title={a.fixed}>
