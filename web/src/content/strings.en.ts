@@ -3333,6 +3333,20 @@ cards: [
       logEmpty: 'No attempts.',
       local: 'These choices are saved in this browser only.',
       locked: ['Messages', 'Community', 'Purchases', 'Profile'],
+      dataTitle: 'What is held about the child, and how it is deleted',
+      dataCollectedTitle: 'What is held',
+      dataCollected: [
+        'The name and date of birth given at sign-up.',
+        'The child progress: lessons finished, points, mistakes and saved words.',
+        'No location and no contacts are asked for.',
+      ],
+      dataDeletedTitle: 'How it is deleted',
+      dataDeleted: [
+        'Deleting the account from the data page wipes this data from this browser.',
+        'An account that is never activated is deleted 72 hours after sign-up.',
+      ],
+      dataNote: 'In this build the data stays in this browser only and is not sent anywhere outside it.',
+      dataLink: 'Go to the data page and account deletion',
     },
     danger2: {
     deleted: 'Account scheduled for deletion',

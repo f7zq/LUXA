@@ -2473,6 +2473,29 @@ export function SettingsFamily() {
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
+        <Section title={a.dataTitle}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{a.dataCollectedTitle}</b>
+            <ul className="m-0 flex list-disc flex-col gap-1 ps-4 text-[calc(11px*var(--ui-scale,1))] leading-[1.85] text-ink2">
+              {a.dataCollected.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+          </div>
+          <div className="flex flex-col gap-2 border-t border-line px-3.5 py-3">
+            <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{a.dataDeletedTitle}</b>
+            <ul className="m-0 flex list-disc flex-col gap-1 ps-4 text-[calc(11px*var(--ui-scale,1))] leading-[1.85] text-ink2">
+              {a.dataDeleted.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+          </div>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.dataNote}</p>
+          <button
+            type="button"
+            onClick={() => nav('/settings/data')}
+            className="min-h-[44px] w-full border-t border-line px-3.5 py-3 text-start text-[calc(12px*var(--ui-scale,1))] font-semibold text-goldBright"
+          >
+            {a.dataLink}
+          </button>
+        </Section>
+
         <button
           type="button"
           onClick={() => nav('/settings')}
