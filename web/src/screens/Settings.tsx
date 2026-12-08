@@ -34,7 +34,6 @@ const HOME: Partial<Record<SectionKey, string>> = {
   appearance: '/profile/settings',
   billing: '/subscription',
   data: '/your-data',
-  family: '/kids-lock',
   danger: '/profile/settings',
 };
 
