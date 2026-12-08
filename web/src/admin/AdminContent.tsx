@@ -13,6 +13,17 @@ type LessonState = Lesson['state'];
 const TABS: Tab[] = ['paths', 'lessons', 'questions', 'media', 'tags'];
 const STATES: LessonState[] = ['draft', 'scheduled', 'published', 'archived'];
 
+/* النوع بيتحدد من امتداد الملف نفسه، مش من آخر اختيار في القائمة. */
+const MEDIA_EXT: Record<string, MediaFile['kind']> = {
+  jpg: 'image', jpeg: 'image', png: 'image', webp: 'image', gif: 'image', svg: 'image',
+  mp3: 'audio', wav: 'audio', m4a: 'audio', ogg: 'audio',
+  mp4: 'video', webm: 'video', mov: 'video',
+};
+function kindOf(name: string): MediaFile['kind'] | null {
+  const ext = name.split('.').pop()?.toLowerCase() ?? '';
+  return MEDIA_EXT[ext] ?? null;
+}
+
 export function AdminContent() {
   const c = useAdminCopy();
   const d = c.content;
@@ -22,6 +33,7 @@ export function AdminContent() {
   /* المكتبة بقت على الستور المحلي: تُضاف عناصر وتُحذف وتفضل بعد الريلود. */
   const [media, setMedia] = useStored<MediaFile[]>('luxa-admin-media', []);
   const [draftMedia, setDraftMedia] = useState<{ name: string; kind: MediaFile['kind'] }>({ name: '', kind: 'image' });
+  const [mediaError, setMediaError] = useState('');
   const [tags, setTags] = useState<Tag[]>(() => adminData.tags());
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('');
@@ -359,7 +371,13 @@ export function AdminContent() {
                     onClick={() => {
                       const name = draftMedia.name.trim();
                       if (!name) return;
-                      setMedia([...media, { id: 'm-' + Date.now(), name, kind: draftMedia.kind, size: '—' }]);
+                      const kind = kindOf(name);
+                      if (!kind) {
+                        setMediaError(d.mediaBadExt);
+                        return;
+                      }
+                      setMediaError('');
+                      setMedia([...media, { id: 'm-' + Date.now(), name, kind, size: '—' }]);
                       setDraftMedia({ name: '', kind: 'image' });
                     }}
                     className="h-9 rounded-[9px] border border-gold/60 bg-gold/[0.1] px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
@@ -368,6 +386,9 @@ export function AdminContent() {
                   </button>
                   <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.mediaSaved}</span>
                 </div>
+                {mediaError ? (
+                  <span role="alert" className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-danger">{mediaError}</span>
+                ) : null}
                 {media.length === 0 && (
                   <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.mediaEmpty}</span>
                 )}

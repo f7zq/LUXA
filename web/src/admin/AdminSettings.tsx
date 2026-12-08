@@ -163,7 +163,6 @@ export function AdminSettings() {
 
         {tab === 'signup' && (
           <section className="card flex flex-col p-3.5">
-            {rows([{ k: d.signupRows.mode, v: d.signupValues[signupMode] }])}
             <label className="mt-2 flex items-center gap-2 border-t border-line pt-2.5">
               <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{d.signupRows.mode}</span>
               <select
@@ -254,12 +253,15 @@ export function AdminSettings() {
                             onClick={() => setPerms({ ...perms, [role]: { ...perms[role], [p]: !perms[role][p] } })}
                             aria-pressed={perms[role][p]}
                             aria-label={c.users.roles[role] + ' — ' + d.rolesCols[p]}
-                            className="mx-auto flex h-7 w-7 items-center justify-center rounded-[8px] border border-line bg-surface2"
+                            className="mx-auto flex h-8 w-8 items-center justify-center rounded-[8px] border border-line bg-surface2"
                           >
-                            <span
-                              className={'inline-block h-2.5 w-2.5 rounded-full ' + (perms[role][p] ? 'bg-goldBright' : 'bg-line')}
-                              aria-hidden="true"
-                            />
+                            {perms[role][p] ? (
+                              <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+                                <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="text-goldBright" />
+                              </svg>
+                            ) : (
+                              <span className="inline-block h-[2px] w-3 rounded-full bg-line" aria-hidden="true" />
+                            )}
                           </button>
                         </td>
                       ))}

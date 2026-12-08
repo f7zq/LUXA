@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, adminData, type Stats } from './api';
+import { useAdminNotes, useAdminTickets } from './local';
+import { useStored } from '../lib/useStored';
+import { useStore } from '../store';
+import type { Coupon, MediaFile } from './api';
 
-/* الشاشة 6 — التقارير. أربعة تبويبات، ولكل واحد مرشح فترة ومقارنة بالفترة السابقة وتصدير CSV.
-   كل رقم من طبقة الخدمات، والشاشة تقول ذلك في سطر واحد. */
+/* الشاشة 6 — التقارير. كل رقم هنا محسوب من التخزين المحلي على هذا الجهاز: التذاكر والملاحظات
+   والكوبونات والمكتبة وما كتبه القارئ. مفيش أي رقم تجريبي، ولو الستور فاضي تظهر «لا توجد بيانات بعد». */
 
 type Tab = 'growth' | 'revenue' | 'learning' | 'community';
 type Range = 7 | 30 | 90;
@@ -15,64 +18,60 @@ export function AdminReports() {
   const d = c.reports;
   const [tab, setTab] = useState<Tab>('growth');
   const [range, setRange] = useState<Range>(30);
-  const [stats, setStats] = useState<Stats | null>(() => adminData.stats());
+  const [tickets] = useAdminTickets();
+  const [notes] = useAdminNotes();
+  const [coupons] = useStored<Coupon[]>('luxa-admin-coupons', []);
+  const [media] = useStored<MediaFile[]>('luxa-admin-media', []);
+  const { s } = useStore();
 
-  useEffect(() => {
-    let alive = true;
-    void adminApi.stats().then((s) => {
-      if (alive) setStats(s);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const open = tickets.filter((t) => t.state !== 'closed').length;
+  const notesCount = Object.values(notes).filter((v) => typeof v === 'string' && v.trim()).length;
+  const couponUses = coupons.reduce((t, k) => t + (Number(k.used) || 0), 0);
 
-  const slice = useMemo(() => (stats ? stats.series.slice(-range) : []), [stats, range]);
-  const prev = useMemo(() => (stats ? stats.series.slice(-range * 2, -range) : []), [stats, range]);
-  const sum = (rows: { signups: number }[]) => rows.reduce((t, r) => t + r.signups, 0);
+  const series = useMemo(() => {
+    const out: { day: string; count: number }[] = [];
+    const today = new Date();
+    for (let i = range - 1; i >= 0; i--) {
+      const d0 = new Date(today);
+      d0.setDate(today.getDate() - i);
+      const key = d0.toISOString().slice(0, 10);
+      out.push({ day: key, count: tickets.filter((t) => t.at === key).length });
+    }
+    return out;
+  }, [tickets, range]);
+  const hasSeries = series.some((p) => p.count > 0);
 
-  const change = (now: number, before: number): { dir: 'up' | 'down' | 'flat'; pct: number } => {
-    if (before === 0) return { dir: now === 0 ? 'flat' : 'up', pct: 0 };
-    const pct = Math.round(((now - before) / before) * 100);
-    return { dir: pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat', pct: Math.abs(pct) };
-  };
-
-  const fmt = (n: number | null) => (n === null ? null : n.toLocaleString('en-US'));
-
-  const cardsFor = (): { key: keyof typeof d.cards; value: string | null }[] => {
-    if (!stats) return [];
+  const cardsFor = (): { key: keyof typeof d.cards; value: number | null }[] => {
     if (tab === 'growth') {
-      const now = sum(slice);
-      const ch = change(now, sum(prev));
       return [
-        { key: 'signups', value: fmt(now) },
-        { key: 'activeWeek', value: fmt(stats.activeSubs) },
-        { key: 'retained', value: prev.length === 0 ? d.noPrev : ch.dir === 'flat' ? d.flat : (ch.dir === 'up' ? d.up : d.down) + ' ' + ch.pct + '٪' },
+        { key: 'signups', value: tickets.length },
+        { key: 'activeWeek', value: open },
+        { key: 'retained', value: notesCount },
       ];
     }
     if (tab === 'revenue') {
       return [
-        { key: 'mrr', value: fmt(stats.monthRevenue) },
-        { key: 'churn', value: null },
+        { key: 'mrr', value: coupons.length },
+        { key: 'churn', value: couponUses },
         { key: 'arpu', value: null },
       ];
     }
     if (tab === 'learning') {
       return [
-        { key: 'completion', value: fmt(stats.completion) },
+        { key: 'completion', value: media.length },
         { key: 'lessons', value: null },
         { key: 'dropOff', value: null },
       ];
     }
     return [
-      { key: 'reports', value: fmt(stats.needsAction.find((n) => n.key === 'reports')?.count ?? 0) },
-      { key: 'posts', value: null },
-      { key: 'response', value: null },
+      { key: 'reports', value: s.posts.length },
+      { key: 'posts', value: s.convos.length },
+      { key: 'response', value: s.sent.length },
     ];
   };
 
   const exportRows = () => {
-    const rows = [['day', 'signups', 'revenue'], ...slice.map((r) => [r.day, String(r.signups), String(r.revenue)])];
+    const rows = [['day', 'tickets'], ...series.map((r) => [r.day, String(r.count)])];
     const url = URL.createObjectURL(new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
@@ -82,15 +81,22 @@ export function AdminReports() {
   };
 
   const chart = (
-    <svg viewBox="0 0 100 34" className="h-[110px] w-full" preserveAspectRatio="none" role="img" aria-hidden="true">
-      {slice.map((p, i) => {
-        const max = Math.max(1, ...slice.map((x) => (tab === 'revenue' ? x.revenue : x.signups)));
-        const v = tab === 'revenue' ? p.revenue : p.signups;
-        const h = (v / max) * 30;
-        const bw = 100 / Math.max(1, slice.length);
-        return <rect key={i} x={i * bw + bw * 0.2} y={34 - h} width={bw * 0.6} height={h} className="fill-gold/40" />;
-      })}
-    </svg>
+    <div className="flex flex-col gap-1">
+      {hasSeries ? (
+        <svg viewBox="0 0 100 34" className="h-[110px] w-full" preserveAspectRatio="none" role="img" aria-hidden="true">
+          {series.map((p, i) => {
+            const max = Math.max(1, ...series.map((x) => x.count));
+            const h = (p.count / max) * 30;
+            const bw = 100 / Math.max(1, series.length);
+            return <rect key={i} x={i * bw + bw * 0.2} y={34 - h} width={bw * 0.6} height={h} className="fill-gold/40" />;
+          })}
+        </svg>
+      ) : (
+        <div className="flex h-[110px] items-center justify-center rounded-[9px] border border-line bg-surface2">
+          <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{d.noData}</span>
+        </div>
+      )}
+    </div>
   );
 
   return (
@@ -136,7 +142,8 @@ export function AdminReports() {
             <button
               type="button"
               onClick={exportRows}
-              className="ms-auto h-8 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+              disabled={!hasSeries}
+              className="ms-auto h-8 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:text-ink3"
             >
               {d.export}
             </button>
@@ -146,16 +153,18 @@ export function AdminReports() {
         </div>
 
         <div className="grid gap-2.5 sm:grid-cols-3">
-          {stats === null
-            ? [0, 1, 2].map((i) => <div key={i} className="card h-[74px] animate-pulse p-3" aria-hidden="true" />)
-            : cardsFor().map((card) => (
-                <div key={card.key} className="card flex flex-col gap-1 p-3">
-                  <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.cards[card.key]}</span>
-                  <b className="font-en text-[calc(20px*var(--ui-scale,1))] font-bold leading-none text-ink">
-                    {card.value === null ? <span className="text-[calc(10.5px*var(--ui-scale,1))] font-normal text-ink3">{d.noData}</span> : card.value}
-                  </b>
-                </div>
-              ))}
+          {cardsFor().map((card) => (
+            <div key={card.key} className="card flex flex-col gap-1 p-3">
+              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.cards[card.key]}</span>
+              <b className="font-en text-[calc(20px*var(--ui-scale,1))] font-bold leading-none text-ink">
+                {card.value === null ? (
+                  <span className="text-[calc(10.5px*var(--ui-scale,1))] font-normal text-ink3">{d.noData}</span>
+                ) : (
+                  card.value
+                )}
+              </b>
+            </div>
+          ))}
         </div>
 
         <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.compare}</p>

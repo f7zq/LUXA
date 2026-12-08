@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
-import { adminApi, adminData, type Coupon, type Subscriber, type Transaction } from './api';
+import { type Coupon, type Subscriber, type Transaction } from './api';
 import { useStored } from '../lib/useStored';
 import { usePrices, type PlanId } from '../lib/prices';
 import { LIMIT_KEYS, useLimits } from '../lib/limits';
@@ -19,28 +19,20 @@ export function AdminBilling() {
   const { t } = useI18n();
   const d = c.billing;
   const [tab, setTab] = useState<Tab>('subs');
-  const [subs, setSubs] = useState<Subscriber[] | null>(() => adminData.subscribers());
-  const [tx, setTx] = useState<Transaction[] | null>(() => adminData.transactions());
+  /* المشتركون والمعاملات من التخزين المحلي: مفيش أرقام مخترعة، ولو الستور فاضي يظهر empty state. */
+  const [subs] = useStored<Subscriber[]>('luxa-admin-subs', []);
+  const [tx] = useStored<Transaction[]>('luxa-admin-tx', []);
   /* الكوبونات بقت على الستور المحلي: تُضاف وتُحذف هنا وتفضل بعد الريلود. */
   const [coupons, setCoupons] = useStored<Coupon[]>('luxa-admin-coupons', []);
   const [draftCoupon, setDraftCoupon] = useState({ code: '', off: '', cap: '' });
-  const [failed, setFailed] = useState(false);
   const [subState, setSubState] = useState<Subscriber['state'] | 'all'>('all');
   const [txState, setTxState] = useState<Transaction['state'] | 'all'>('all');
   const [prices, setPrices] = usePrices();
   const [limits, setLimits] = useLimits();
 
-  const load = useCallback(() => {
-    setFailed(false);
-    Promise.all([adminApi.subscribers(), adminApi.transactions()])
-      .then(([s, t]) => {
-        setSubs(s);
-        setTx(t);
-      })
-      .catch(() => setFailed(true));
-  }, []);
-
-  useEffect(load, [load]);
+  /* مفيش خادم يُسأل، فمفيش حالة فشل: المصدر هو التخزين المحلي. */
+  const [failed] = useState(false);
+  const load = useCallback(() => {}, []);
 
   const subList = useMemo(
     () => (subs ?? []).filter((s) => subState === 'all' || s.state === subState),
