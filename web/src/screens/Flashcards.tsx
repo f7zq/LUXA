@@ -160,7 +160,7 @@ export function Flashcards() {
                   }
                 >
                   {c.label}
-                  <span className="font-en ms-1 opacity-70" dir="ltr">
+                  <span className="font-en ms-1 opacity-70">
                     {num(countOf(c.key), lang)}
                   </span>
                 </button>
