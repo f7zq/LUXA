@@ -189,12 +189,11 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         </div>
         )}
 
-        <div className="mt-1 grid grid-cols-2 gap-2">
+        <div className="mt-1 grid grid-cols-4 gap-1 rounded-[9px] border border-line bg-surface2 px-2 py-2.5">
           {stats.map((st) => (
-            <div key={st.id} className="flex flex-col items-center gap-0.5 rounded-[9px] border border-line bg-surface2 py-2">
-              <span className="text-[calc(18px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">
-                {st.value} {st.label}
-              </span>
+            <div key={st.id} className="flex min-w-0 flex-col items-center gap-0.5">
+              <b className="text-[calc(18px*var(--ui-scale,1))] font-bold leading-[1.15] text-ink">{st.value}</b>
+              <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.2] text-ink3">{st.label}</span>
             </div>
           ))}
         </div>

@@ -1954,14 +1954,9 @@ export const profile = {
   },
   stats: [
     {
-      id: 'posts',
-      value: '24',
-      label: 'منشور',
-    },
-    {
-      id: 'followers',
-      value: '312',
-      label: 'متابع',
+      id: 'level',
+      value: '7',
+      label: 'المستوى',
     },
     {
       id: 'following',
@@ -1969,9 +1964,14 @@ export const profile = {
       label: 'يتابع',
     },
     {
-      id: 'level',
-      value: '7',
-      label: 'المستوى',
+      id: 'followers',
+      value: '312',
+      label: 'متابعة',
+    },
+    {
+      id: 'posts',
+      value: '24',
+      label: 'منشورات',
     },
   ],
   tabs: {

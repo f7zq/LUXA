@@ -2015,14 +2015,9 @@ cards: [
     },
     stats: [
       {
-        id: 'posts',
-        value: '24',
-        label: 'posts',
-      },
-      {
-        id: 'followers',
-        value: '312',
-        label: 'followers',
+        id: 'level',
+        value: '7',
+        label: 'level',
       },
       {
         id: 'following',
@@ -2030,9 +2025,14 @@ cards: [
         label: 'following',
       },
       {
-        id: 'level',
-        value: '7',
-        label: 'level',
+        id: 'followers',
+        value: '312',
+        label: 'followers',
+      },
+      {
+        id: 'posts',
+        value: '24',
+        label: 'posts',
       },
     ],
     tabs: {
