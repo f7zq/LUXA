@@ -633,6 +633,9 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
     return acc;
   }, {} as Record<string, Bubble[]>);
   const [openReplies, setOpenReplies] = useState<Record<string, boolean>>({});
+  /* A long run of answers is folded after the first few, so reading a thread never becomes one endless
+     chain: the reader opens the rest when they want them. */
+  const [allReplies, setAllReplies] = useState<Record<string, boolean>>({});
   const indexOf = query
     ? list.map((msg, i) => (msg.text.toLowerCase().includes(query) ? i : -1)).filter((i) => i >= 0)
     : list.map((_, i) => i).filter((i) => !list[i].parent);
@@ -1037,13 +1040,33 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                     </div>
                     {(replyMap[m.id] ?? []).length && openReplies[m.id] ? (
                       <ul data-thread-replies={m.id} className="m-0 flex w-full list-none flex-col gap-1 p-0">
-                        {(replyMap[m.id] ?? []).map((a) => (
+                        {(allReplies[m.id] ? (replyMap[m.id] ?? []) : (replyMap[m.id] ?? []).slice(0, 3)).map((a) => (
                           <li key={a.id} className="rounded-[10px] border border-line bg-surface3 px-2 py-1 text-start">
                             <b className="block text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{a.name}</b>
                             <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.7] text-ink"><AutoText text={a.text} /></span>
                             <span className="block text-[calc(9px*var(--ui-scale,1))] text-ink3">{a.time}</span>
                           </li>
                         ))}
+                        {(replyMap[m.id] ?? []).length > 3 ? (
+                          <li>
+                            <button
+                              type="button"
+                              data-replies-more={m.id}
+                              aria-expanded={Boolean(allReplies[m.id])}
+                              onClick={() => setAllReplies((o) => ({ ...o, [m.id]: !o[m.id] }))}
+                              className="hit44 inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+                            >
+                              {allReplies[m.id] ? (
+                                th.showFewerReplies
+                              ) : (
+                                <>
+                                  {th.showMoreReplies}
+                                  <bdi className="font-en">{(replyMap[m.id] ?? []).length - 3}</bdi>
+                                </>
+                              )}
+                            </button>
+                          </li>
+                        ) : null}
                       </ul>
                     ) : null}
                     {reactFor === i ? (

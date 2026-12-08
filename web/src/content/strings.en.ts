@@ -980,6 +980,8 @@ export const en: Dict = {
       closeReply: 'Cancel reply',
       admin: 'Moderator',
       reply: 'Reply',
+      showMoreReplies: 'Show the rest',
+      showFewerReplies: 'Fold replies',
       react: 'React',
       menuProfile: 'View profile',
       menuReport: 'Report',

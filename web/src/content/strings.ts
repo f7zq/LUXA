@@ -781,6 +781,8 @@ export const messages = {
     closeReply: 'إلغاء الرد',
     admin: 'مشرف',
     reply: 'رد',
+    showMoreReplies: 'عرض بقية الردود',
+    showFewerReplies: 'طيّ الردود',
     react: 'تفاعل',
     menuProfile: 'عرض الملف الشخصي',
     menuReport: 'إبلاغ',
