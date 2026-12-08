@@ -74,7 +74,14 @@ export function Review() {
             answer for a word that has no review behind it yet. */}
         <RowsCard
           title={r.question}
-          kicker={`${cards.length}`}
+          kicker={count(cards.length, lang, {
+            zero: 'بطاقة',
+            one: 'بطاقة',
+            two: 'بطاقتان',
+            few: 'بطاقات',
+            many: 'بطاقة',
+            other: 'بطاقة',
+          })}
           rows={[
             { id: 'last', label: r.rows[0].label, value: r.never },
             { id: 'miss', label: r.rows[1].label, value:
