@@ -1,10 +1,10 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
-import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { dueWords } from '../lib/progress';
 import { SuggestNote } from '../ui/LiveNumbers';
+import { num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Questions } from './Questions';
@@ -14,11 +14,12 @@ import { useState } from 'react';
    المهارة الناقصة، وتحديات إضافية على الشاشة الكبيرة. الكلمات والنِسب بيانات في الملف، مش في القاموس. */
 
 export function Practice() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.practice;
   const nav = useNavigate();
   const loc = useLocation();
   const { s } = useStore();
+  const listenBest = s.gameBest.listening ?? 0;
   /* The word the reader just finished on the lesson screen is the one this screen opens on. */
   const arrived = (loc.state as { word?: string } | null)?.word ?? '';
   /* L9 صار وضعًا داخل L8 كما في 12-SITE-IA: نفس السطح، تبديل بين مركز التدريب والأسئلة. */
@@ -98,13 +99,17 @@ export function Practice() {
               </span>
               <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.skill.title}</b>
             </div>
+            {/* The bar and the number are the reader's own best in the listening game, not a fixed share: an empty
+                account shows nothing earned yet instead of a made-up percentage. */}
             <div className="mt-2 flex h-1 w-full overflow-hidden rounded-full bg-surface2">
-              <div className="h-full rounded-full bg-goldgrad" style={{ width: '38%' }} />
+              <div className="h-full rounded-full bg-goldgrad" style={{ width: Math.min(100, listenBest) + '%' }} />
             </div>
-            <p className="m-0 mt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{p.skill.note}</p>
+            <p className="m-0 mt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+              {p.skill.note} {listenBest > 0 ? `${p.skill.bestFmt.replace('{n}', num(listenBest, lang))}` : p.skill.noneYet}
+            </p>
             <button
               type="button"
-              onClick={() => nav(nextExercise('listening'))}
+              onClick={() => nav('/games?play=listening')}
               className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
             >
               {p.skill.cta}

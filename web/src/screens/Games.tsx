@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
@@ -45,7 +45,13 @@ export function Games() {
     setToast(text);
     window.setTimeout(() => setToast(''), 2000);
   };
-  const [play, setPlay] = useState<{ game: GameId; reward: number } | null>(null);
+  /* A card elsewhere can point at one game by name (`/games?play=listening`), so the promise made on that card
+     opens the game itself instead of the hub. */
+  const [params] = useSearchParams();
+  const asked = params.get('play');
+  const [play, setPlay] = useState<{ game: GameId; reward: number } | null>(() =>
+    asked && GAME_ICON[asked] ? { game: asked as GameId, reward: REWARD.game } : null,
+  );
   const [inviteFor, setInviteFor] = useState<string | null>(null);
   const [duels, setDuels] = useState<Duel[]>(() => g.duels.map((d) => ({ id: d.id, name: d.name, score: d.score, state: d.state })));
   const [allDuels, setAllDuels] = useState(false);

@@ -2411,7 +2411,7 @@ cards: [
       ],
       suggest: { title: 'Today\u2019s suggestion', noteFmt: '{n} words are due for review', noteNone: 'No words are due today', cta: 'Start the review' },
       words: { title: 'Words that need review', cta: 'Practise them', empty: 'No words are due for review. Words you learn or skip show up here.' },
-      skill: { title: 'A skill to build', chip: 'Listening', note: 'Practice is open on the next lesson.', cta: 'Listening drills' },
+      skill: { title: 'A skill to build', chip: 'Listening', note: 'The listening game: hear a word, then pick its meaning.', cta: 'Start the listening game', bestFmt: 'Your best so far: {n}.', noneYet: 'You have not played it yet.' },
       extra: {
         title: 'More challenges',
         rows: [
