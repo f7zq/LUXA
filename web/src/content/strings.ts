@@ -2167,7 +2167,6 @@ export const profile = {
       { id: 'b7', icon: 'flame', label: '٣ أيام متتالية', tier: 'bronze', cond: 'أن تتعلّم ثلاثة أيام متتالية.' },
       { id: 'b8', icon: 'calendar', label: 'أسبوع متتالي', tier: 'silver', cond: 'أن تتعلّم سبعة أيام متتالية.' },
       { id: 'b9', icon: 'trophy', label: '٥٠٠ نقطة', tier: 'gold', cond: 'أن يبلغ رصيدك خمسمئة نقطة.' },
-      { id: 'b10', icon: 'moon', label: 'بومة الليل', tier: 'gold', cond: 'لم يُحدَّد شرط هذه الشارة بعد.' },
     ],
   },
   settings: {

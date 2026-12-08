@@ -2228,7 +2228,6 @@ cards: [
         { id: 'b7', icon: 'flame', label: '3-day streak', tier: 'bronze', cond: 'Learn three days in a row.' },
         { id: 'b8', icon: 'calendar', label: 'Week streak', tier: 'silver', cond: 'Learn seven days in a row.' },
         { id: 'b9', icon: 'trophy', label: '500 points', tier: 'gold', cond: 'Reach a balance of five hundred points.' },
-        { id: 'b10', icon: 'moon', label: 'Night owl', tier: 'gold', cond: 'This badge\'s condition has not been set yet.' },
       ],
     },
     settings: {
