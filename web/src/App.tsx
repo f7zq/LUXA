@@ -4,7 +4,7 @@ import { MOCKUPS } from './mockups';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { PageSkeleton } from './ui/Skeleton';
-import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword, SettingsProfile, SettingsPrivacy, SettingsNotifications, SettingsLearning, SettingsCommunity, SettingsAppearance, SettingsBilling, SettingsData, SettingsFamily, SettingsDanger } from './screens/Settings';
+import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword, SettingsProfile, SettingsPrivacy, SettingsNotifications, SettingsLearning, SettingsCommunity, SettingsAppearance, SettingsBilling, SettingsData, SettingsFamily, SettingsDanger, SettingsInvoices } from './screens/Settings';
 import { SaveErrorBar } from './ui/SaveErrorBar';
 import { Birthday } from './ui/Birthday';
 import { useI18n } from './i18n';
@@ -89,7 +89,6 @@ const Games = screen(() => import('./screens/Games'), 'Games');
 const Learn = screen(() => import('./screens/Learn'), 'Learn');
 const Profile = screen(() => import('./screens/Profile'), 'Profile');
 const ProfileAchievements = screen(() => import('./screens/ProfileAchievements'), 'ProfileAchievements');
-const ProfileSettings = screen(() => import('./screens/ProfileSettings'), 'ProfileSettings');
 const Notifications = screen(() => import('./screens/Notifications'), 'Notifications');
 const AdminHome = screen(() => import('./admin/AdminHome'), 'AdminHome');
 const AdminUsers = screen(() => import('./admin/AdminUsers'), 'AdminUsers');
@@ -183,8 +182,8 @@ const BUILT: Record<string, ComponentType> = {
   '/settings/data': SettingsData,
   '/settings/family': SettingsFamily,
   '/settings/danger': SettingsDanger,
+  '/settings/billing/invoices': SettingsInvoices,
   /* the profile editor keeps its old screen until T2 is built on its own path */
-  '/profile/settings': () => <ProfileSettings standalone />,
   '/notifications': Notifications,
   '/admin': AdminHome,
   '/admin/users': AdminUsers,
@@ -227,6 +226,8 @@ export const ROUTE_REDIRECTS: Record<string, string> = {
   '/admin/hub/reports': '/admin/reports',
   '/security': '/settings/access',
   '/sessions': '/settings/access/devices',
+  '/orders': '/settings/billing/invoices',
+  '/profile/settings': '/settings/profile',
 };
 
 export const resolveRoute = (path: string) => ROUTE_REDIRECTS[path] ?? path;

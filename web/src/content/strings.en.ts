@@ -2916,6 +2916,13 @@ export const en: Dict = {
       kept: 'What stays after deletion: the invoice record the law requires, and nothing else.',
       done: 'The request is in. You have 14 days to recover it.',
     },
+  inv: {
+    title: 'Invoices and history',
+    sub: 'Every invoice issued to you, with its state and date.',
+    empty: 'No invoices yet.',
+    back: 'Back to billing',
+    id: 'Order number',
+  },
       sections: {
         access: 'Sign-in and devices',
         profile: 'Profile and identity',

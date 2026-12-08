@@ -11,6 +11,7 @@ import { downscaleAvatar } from '../avatar';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { LANGS } from '../locales';
 import { imgFailed } from '../ui/img';
+import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { askPermission, permissionState } from '../notify';
 import { useTheme, THEME_CHOICES } from '../theme';
 
@@ -206,8 +207,9 @@ export function SettingsAccess() {
   const a = t.settingsIA.access;
   const s = t.profile.settings;
   const sec = t.security;
+  const af = t.accountFlow;
   const nav = useNavigate();
-  const { s: store, setProfile } = useStore();
+  const { s: store, setProfile, requestVerification } = useStore();
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
@@ -352,7 +354,34 @@ export function SettingsAccess() {
               >
                 {a.revoke}
               </button>
-            </div>
+      <Section title={af.verificationTitle}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span className="flex items-center gap-2">
+              <b className="text-[12.5px] font-bold text-ink">
+                {store.verification.status === 'verified' ? af.verified : store.verification.status === 'pending' ? af.pending : af.unverified}
+              </b>
+              <VerifiedBadge memberId="self" />
+            </span>
+            {store.verification.status === 'unverified' ? (
+              <button
+                type="button"
+                onClick={() => {
+                  requestVerification();
+                  say(af.saved);
+                }}
+                className="h-10 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+              >
+                {af.request}
+              </button>
+            ) : null}
+            {store.verification.status === 'pending' ? (
+              <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{af.pendingNote}</p>
+            ) : null}
+            <p className="m-0 text-[10px] leading-[1.8] text-ink3">{af.verificationNote}</p>
+          </div>
+        </Section>
+
+      </div>
           ))
         )}
       </Section>
@@ -776,7 +805,7 @@ export function SettingsProfile() {
           </div>
         </Section>
 
-        <button
+                <button
           type="button"
           onClick={() => nav('/settings')}
           className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
@@ -1514,6 +1543,7 @@ export function SettingsAppearance() {
   const [themeOpen, setThemeOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [toast, setToast] = useState('');
+  const [sound, setSound] = useStored('luxa-sound', { effects: true, haptics: true });
   const [v, setV] = useStored<Record<string, string | boolean>>('luxa-appearance-ia', {
     size: 'normal',
     motion: false,
@@ -1662,6 +1692,27 @@ export function SettingsAppearance() {
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
+        <Section title={t.profile.settings.sections.sound}>
+          <ToggleRow
+            title={t.profile.settings.sound.effects.title}
+            sub={t.profile.settings.sound.effects.sub}
+            on={sound.effects}
+            onChange={() => {
+              setSound({ ...sound, effects: !sound.effects });
+              say(t.profile.settings.saved);
+            }}
+          />
+          <ToggleRow
+            title={t.profile.settings.sound.haptics.title}
+            sub={t.profile.settings.sound.haptics.sub}
+            on={sound.haptics}
+            onChange={() => {
+              setSound({ ...sound, haptics: !sound.haptics });
+              say(t.profile.settings.saved);
+            }}
+          />
+        </Section>
+
         <button
           type="button"
           onClick={() => nav('/settings')}
@@ -1780,7 +1831,7 @@ export function SettingsBilling() {
         </Section>
 
         <Section title={a.invoices}>
-          <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/orders')} />
+          <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/settings/billing/invoices')} />
           <LinkRow icon="flag" title={a.cancel} sub={a.cancelSub} onClick={() => nav('/subscription')} />
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
@@ -1901,7 +1952,7 @@ export function SettingsData() {
 
         <Section title={a.keep}>
           <LinkRow icon="eyeOff" title={a.keep} sub={a.keepSub} onClick={() => nav('/privacy')} />
-          <LinkRow icon="download" title={a.orders} sub={a.ordersSub} onClick={() => nav('/orders')} />
+          <LinkRow icon="download" title={a.orders} sub={a.ordersSub} onClick={() => nav('/settings/billing/invoices')} />
         </Section>
 
         <button
@@ -2169,6 +2220,58 @@ export function SettingsDanger() {
           </div>
         </div>
       ) : null}
+    </Shell>
+  );
+}
+
+/* T8 · صفحة الفواتير — /settings/billing/invoices.
+   كل طلب في المتجر صار سطرًا: رقمه وتاريخه ومبلغه وحالته. لا صفوف مُختلقة: القائمة من `store.orders` وحدها. */
+export function SettingsInvoices() {
+  const { t, lang } = useI18n();
+  const a = t.settingsIA.inv;
+  const d = t.orders;
+  const nav = useNavigate();
+  const { s: store } = useStore();
+  const status: Record<string, string> = { review: d.status_review, paid: d.status_active, canceled: d.status_canceled };
+  const when = (iso: string) => new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(new Date(iso));
+  return (
+    <Shell
+      path="/settings/billing/invoices"
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{a.title}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.title}>
+          {store.orders.length === 0 ? (
+            <div className="flex flex-col gap-1 px-3.5 py-3">
+              <b className="text-[12.5px] font-bold text-ink">{a.title}</b>
+              <span className="text-[10.5px] leading-[1.75] text-ink3">{a.sub}</span>
+              <span className="mt-1 text-[11px] text-ink2">{a.empty}</span>
+            </div>
+          ) : (
+            store.orders.map((o) => (
+              <div key={o.id} className="flex items-center gap-3 px-3.5 py-3">
+                <span className="min-w-0 flex-1">
+                  <b className="block truncate text-[12.5px] font-bold text-ink">{o.term}</b>
+                  <span dir="ltr" className="mt-0.5 block text-[10px] text-ink3">
+                    {o.id} · {when(o.at)}
+                  </span>
+                </span>
+                <span className="flex-none text-[11.5px] font-bold text-goldBright">{o.total}</span>
+                <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink3">
+                  {status[o.status] ?? o.status}
+                </span>
+              </div>
+            ))
+          )}
+        </Section>
+        <button
+          type="button"
+          onClick={() => nav('/settings/billing')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {a.back}
+        </button>
+      </div>
     </Shell>
   );
 }
