@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -48,8 +49,8 @@ export function Mistakes() {
           <section className="rounded-[12px] border border-line bg-surface p-3.5">
             <div className="flex items-center justify-between gap-2">
               <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.mineTitle}</b>
-              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3" dir="ltr">
-                {s.mistakes.length}
+              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
+                {num(s.mistakes.length, lang)}
               </span>
             </div>
             {s.mistakes.length === 0 ? (

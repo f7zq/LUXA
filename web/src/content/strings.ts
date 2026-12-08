@@ -1949,12 +1949,12 @@ export const profile = {
     {
       id: 'posts',
       value: '24',
-      label: 'منشورا',
+      label: 'منشور',
     },
     {
       id: 'followers',
       value: '312',
-      label: 'متابعا',
+      label: 'متابع',
     },
     {
       id: 'following',
@@ -2314,7 +2314,7 @@ export const review = {
   question: 'لماذا ظهرت اليوم؟',
   rows: [
     { id: 'r1', label: 'آخر مرة راجعتها', value: 'قبل 4 أيام' },
-    { id: 'r2', label: 'اختلاف فيها', value: 'مرتين' },
+    { id: 'r2', label: 'أخطأت فيها', value: 'مرتين' },
     { id: 'r3', label: 'موعدها', value: 'اليوم' },
   ],
   never: 'لم تُراجع بعد',

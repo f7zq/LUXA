@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 import { MentionField, MentionText } from '../ui/Mention';
 import { startWithMention } from '../lib/mentions';
 import { handleOf } from '../content/members';
@@ -21,7 +22,8 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
   const [open, setOpen] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);
   const [draft, setDraft] = useState('');
-  const [mine, setMine] = useState<{ id: string; text: string; solved: boolean; helpful: number; answers: never[] }[]>([]);
+  /* The reader's own questions live in the store, so a published question survives a reload. */
+  const { s: store, askQuestion } = useStore();
   /* Answers are sample content, so a reply is kept here in the browser: the answer it belongs to, and the text
      with the author's handle at its head. */
   const [replies, setReplies] = useState<Record<string, string[]>>({});
@@ -33,6 +35,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
     window.setTimeout(() => setToast(''), 2200);
   };
 
+  const mine = store.questions.map((x) => ({ id: x.id, text: x.text, solved: x.solved, helpful: 0, answers: [] as never[] }));
   const list = [...mine, ...q.list];
   const meta = (n: number, helpful: number) =>
     n > 0 ? fill(q.meta, { a: n, h: helpful }) : q.noAnswers + ' · ' + fill(q.helpful, { h: helpful });
@@ -43,7 +46,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
       say(q.compose.needText);
       return;
     }
-    setMine((rows) => [{ id: 'mine-' + rows.length, text, solved: false, helpful: 0, answers: [] }, ...rows]);
+    askQuestion(text);
     setDraft('');
     setComposing(false);
     say(q.compose.sent);

@@ -2371,7 +2371,7 @@ cards: [
       question: 'Why did it show up today?',
       rows: [
         { id: 'r1', label: 'Last reviewed', value: '4 days ago' },
-        { id: 'r2', label: 'Times missed', value: 'Twice' },
+        { id: 'r2', label: 'Got it wrong', value: 'Twice' },
         { id: 'r3', label: 'Due', value: 'Today' },
       ],
       never: 'Not reviewed yet',

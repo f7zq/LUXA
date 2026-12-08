@@ -56,6 +56,7 @@ export type State = {
   /** Words the reader got wrong in review; «أتقنتها» takes one back out. */
   mistakes: Word[];
   lessonsDone: string[];
+  questions: { id: string; text: string; at: string; solved: boolean }[];
   /** Lesson steps the reader actually finished, with the time each one happened. The path counter reads this and
       nothing else, so playing a game cannot move it. */
   stepLog: { id: string; kind: 'word' | 'lesson'; at: string }[];
@@ -130,6 +131,7 @@ const EMPTY: State = {
   wordsSaved: [],
   mistakes: [],
   lessonsDone: [],
+  questions: [],
   stepLog: [],
   libraryOpens: [],
   posts: [],
@@ -380,6 +382,7 @@ export type Store = {
   missWord: (w: Word) => void;
   masterWord: (word: string) => void;
   completeLesson: (id: string) => void;
+  askQuestion: (text: string) => void;
   publish: (body: string) => void;
   editPost: (id: string, body: string) => void;
   deletePost: (id: string) => void;
@@ -745,6 +748,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         patch((p) => ({ ...p, convos: [convo, ...p.convos] }));
         return convo;
       },
+      /* A question the reader publishes is kept with the account, so it is still there after a reload. */
+      askQuestion: (text) =>
+        patch((p) => ({
+          ...p,
+          questions: [{ id: uid('q'), text, at: new Date().toISOString(), solved: false }, ...p.questions],
+        })),
       /* A conversation the reader deletes takes its messages with it: the list row and the thread both read the
          store, so nothing is left behind in `sent`. */
       deleteConvo: (id) =>
