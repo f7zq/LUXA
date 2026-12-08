@@ -9,6 +9,7 @@ import { speak } from '../lib/speech';
 import { num } from '../lib/numbers';
 import { Link } from 'react-router-dom';
 import { useStored } from '../lib/useStored';
+import { zero } from '../lib/zero';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -76,7 +77,7 @@ export function Review() {
           kicker={`${cards.length}`}
           rows={[
             { id: 'last', label: r.rows[0].label, value: r.never },
-            { id: 'miss', label: r.rows[1].label, value: `${num(s.mistakes.filter((m) => m.word === card.word).length, lang)} · ${r.timesWord}` },
+            { id: 'miss', label: r.rows[1].label, value: s.mistakes.filter((m) => m.word === card.word).length === 0 ? zero(lang).noMistake : `${num(s.mistakes.filter((m) => m.word === card.word).length, lang)} · ${r.timesWord}` },
             { id: 'due', label: r.rows[2].label, value: r.rows[2].value },
           ]}
         />

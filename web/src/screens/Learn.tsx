@@ -10,6 +10,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { DAY_STEPS, PLAN_DAYS, dueWords, planDay, stepsToday } from '../lib/progress';
 import { num } from '../lib/numbers';
+import { zero } from '../lib/zero';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
    كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
@@ -143,7 +144,7 @@ function Skills() {
     <section className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="m-0 text-sm2 font-bold text-ink">{p.title}</h2>
-        <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{p.fmt.replace('{a}', num(done, lang)).replace('{b}', num(total, lang))}</span>
+        <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{done === 0 ? zero(lang).noLessons : p.fmt.replace('{a}', num(done, lang)).replace('{b}', num(total, lang))}</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface3">
         <span className="block h-full rounded-full bg-goldgrad" style={{ width: pct + '%' }} />
@@ -297,7 +298,7 @@ export function Learn() {
           </div>
           <div className="mt-1.5 flex items-baseline justify-between text-[calc(10px*var(--ui-scale,1))] text-ink3">
             <span>{l.lesson.path}</span>
-            <span>{l.lesson.stepsFmt.replace('{a}', num(steps, lang)).replace('{b}', num(DAY_STEPS, lang))}</span>
+            <span>{steps === 0 ? zero(lang).notStarted : l.lesson.stepsFmt.replace('{a}', num(steps, lang)).replace('{b}', num(DAY_STEPS, lang))}</span>
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <button

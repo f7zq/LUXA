@@ -3046,6 +3046,7 @@ cards: [
       postsSub: 'What you published in the community and your comments on it. This cannot be undone.',
       search: 'Search history',
       searchSub: 'What you searched for on this device: {n}.',
+    searchSubNone: 'You have not searched for anything on this device yet.',
       searchClear: 'Clear the history',
       searchNone: 'There is no search history to clear.',
       clear: 'Delete',

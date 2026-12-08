@@ -2109,7 +2109,7 @@ export function SettingsBilling() {
    نسخة كاملة تُنزّل من بيانات الجهاز، وحذف سجل التعلّم وحذف ما كُتب في المجتمع (فعلان حقيقيان في المتجر)،
    ومسح سجل البحث، وسياسة الاحتفاظ، وسجل الطلبات. كل حذف يمرّ بنافذة تأكيد. */
 export function SettingsData() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const a = t.settingsIA.data2;
   const nav = useNavigate();
   const { s: store, clearLearning, clearPosts, clearMessages, clearSearches } = useStore();
@@ -2196,7 +2196,7 @@ export function SettingsData() {
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
               <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.search}</b>
-              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{fill(a.searchSub, { n: store.recentSearches?.length ?? 0 })}</span>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{(store.recentSearches?.length ?? 0) === 0 ? a.searchSubNone : fill(a.searchSub, { n: num(store.recentSearches?.length ?? 0, lang) })}</span>
             </span>
             <button
               type="button"

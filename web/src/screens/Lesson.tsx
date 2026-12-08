@@ -9,6 +9,7 @@ import { Eyebrow } from '../ui/Eyebrow';
 import { LessonStep, LessonSub } from '../ui/LiveNumbers';
 import { useStore } from '../store';
 import { num } from '../lib/numbers';
+import { zero } from '../lib/zero';
 
 /* 11 · 25 — /lesson. رحلتك التعليمية: هيرو «تابع من حيث وقفت»، المستويات، والوحدات بخطوات الدروس
    (عيب 18: الأرقام بترتيبها الصح، وعيب 32: كل وحدة بتفتح خطواتها). */
@@ -59,7 +60,9 @@ export function Lesson() {
                 finished >= PER_LEVEL
                   ? l.levelDone
                   : current || finished > 0
-                    ? l.levelProgress.replace('{a}', num(finished, lang)).replace('{b}', num(PER_LEVEL, lang))
+                    ? finished === 0
+                      ? zero(lang).notStarted
+                      : l.levelProgress.replace('{a}', num(finished, lang)).replace('{b}', num(PER_LEVEL, lang))
                     : l.levelLocked;
               return (
                 <li key={v.id} className="flex items-center gap-2">

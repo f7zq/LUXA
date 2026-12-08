@@ -108,7 +108,7 @@ export function AccountMenu() {
           </div>
 
           <dl className="m-0 mt-3 flex flex-col gap-1.5 border-t border-line pt-2.5">
-            <Row label={d.followers} value={followers} />
+            <Row label={d.followers} value={followers === '0' ? '—' : followers} />
             <Row label={d.points} value={String(s.points)} />
             <Row label={d.level} value={String(level)} />
           </dl>

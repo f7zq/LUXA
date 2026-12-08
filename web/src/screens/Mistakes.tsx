@@ -8,6 +8,7 @@ import { num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { zero } from '../lib/zero';
 
 /* 66 · 67 — /mistakes. أخطائي: كل كلمة غلطت فيها بصوتها وصورتها ومعناها وبديلها،
    وملخص الأخطاء وتصدير البطاقات على الشاشة الكبيرة. الأعداد في الملف مش في القاموس. */
@@ -68,7 +69,7 @@ export function Mistakes() {
             <div className="flex items-center justify-between gap-2">
               <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.mineTitle}</b>
               <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                {num(rows.length, lang)}
+                {rows.length === 0 ? zero(lang).none : num(rows.length, lang)}
               </span>
             </div>
             {rows.length === 0 ? (
@@ -148,7 +149,7 @@ export function Mistakes() {
                 <li key={row.id} className="flex items-center justify-between gap-3 py-2">
                   <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{row.label}</span>
                   <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
-                    {num(summary[row.id] ?? 0, lang)}
+                    {(summary[row.id] ?? 0) === 0 ? zero(lang).dash : num(summary[row.id] ?? 0, lang)}
                   </b>
                 </li>
               ))}

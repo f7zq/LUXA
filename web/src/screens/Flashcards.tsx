@@ -10,6 +10,7 @@ import { useStored } from '../lib/useStored';
 import { NextSteps } from '../ui/ScreenLinks';
 import { speak } from '../lib/speech';
 import { num, count } from '../lib/numbers';
+import { zero } from '../lib/zero';
 
 /* 58 · 59 — /flashcards. البطاقة والكلمة، المعنى والمثال، وحالة المجموعة، وزرارين.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -286,9 +287,9 @@ export function Flashcards() {
               title={f.collection}
               kicker={count(deck.length, lang, f.cardForms)}
               rows={[
-                { id: 'left', label: f.rowsLeft, value: count(deck.length - i, lang, f.cardForms) },
-                { id: 'known', label: f.rowsKnown, value: count(known, lang, f.cardForms) },
-                { id: 'unsure', label: f.rowsUnsure, value: count(unsure, lang, f.cardForms) },
+                { id: 'left', label: f.rowsLeft, value: deck.length - i === 0 ? zero(lang).none : count(deck.length - i, lang, f.cardForms) },
+                { id: 'known', label: f.rowsKnown, value: known === 0 ? zero(lang).none : count(known, lang, f.cardForms) },
+                { id: 'unsure', label: f.rowsUnsure, value: unsure === 0 ? zero(lang).none : count(unsure, lang, f.cardForms) },
               ]}
             />
 

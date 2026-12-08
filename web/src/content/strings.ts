@@ -3002,6 +3002,7 @@ export const settingsIA = {
     postsSub: 'ما نشرته في المجتمع وتعليقاتك عليه. لا يمكن الرجوع.',
     search: 'سجل البحث',
     searchSub: 'ما بحثت عنه على هذا الجهاز: {n}.',
+    searchSubNone: 'لم تبحث عن شيء على هذا الجهاز بعد.',
     searchClear: 'امسح السجل',
     searchNone: 'لا يوجد سجل بحث لمسحه.',
     clear: 'احذف',
