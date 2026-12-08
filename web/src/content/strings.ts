@@ -2368,7 +2368,8 @@ export const speed = {
   resume: '⟦كمّل|كمّلي⟧ التحدي',
   correct: 'صح',
   wrong: 'خطأ',
-  over: 'خلص الوقت',
+  over: 'انتهى الوقت',
+  again: 'جولة أخرى',
 };
 
 export const practice = {

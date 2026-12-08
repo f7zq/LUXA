@@ -2424,6 +2424,7 @@ cards: [
       correct: 'Right',
       wrong: 'Wrong',
       over: 'Time is up',
+      again: 'Another round',
     },
     practice: {
       title: 'Practice centre',

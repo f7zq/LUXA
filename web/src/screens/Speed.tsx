@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
 import { NextSteps } from '../ui/ScreenLinks';
@@ -35,10 +36,13 @@ const ROUNDS = [
 export function Speed() {
   const { t, lang } = useI18n();
   const s = t.speed;
-  const [left, setLeft] = useState(42);
+  const [left, setLeft] = useState(60);
   const [paused, setPaused] = useState(false);
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
+  /* The three cells are the session's own numbers: they start empty and move with every answer. */
+  const [answers, setAnswers] = useState<{ right: boolean; ms: number }[]>([]);
+  const [shownAt, setShownAt] = useState(() => Date.now());
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -53,15 +57,34 @@ export function Speed() {
   };
 
   const card = ROUNDS[round % ROUNDS.length];
+  const over = left <= 0;
 
   const pick = (id: string, right: boolean) => {
-    if (paused) return;
+    if (paused || left <= 0) return;
     setPicked(id);
+    setAnswers((rows) => [...rows, { right, ms: Date.now() - shownAt }]);
     say(right ? s.correct : s.wrong);
     window.setTimeout(() => {
       setPicked(null);
-      setRound((v) => (v + 1) % 20);
+      setRound((v) => v + 1);
+      setShownAt(Date.now());
     }, 550);
+  };
+
+  const answered = answers.length;
+  /* The series is the longest run of right answers in this session, counted from the answers themselves. */
+  const best = answers.reduce((acc, a) => {
+    const run = a.right ? acc.run + 1 : 0;
+    return { run, best: Math.max(acc.best, run) };
+  }, { run: 0, best: 0 }).best;
+  const right = answers.filter((a) => a.right).length;
+  const fastest = answered ? Math.min(...answers.map((a) => a.ms)) / 1000 : null;
+  const restart = () => {
+    setLeft(60);
+    setRound(0);
+    setAnswers([]);
+    setPaused(false);
+    setShownAt(Date.now());
   };
 
   return (
@@ -75,16 +98,16 @@ export function Speed() {
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-baseline gap-1">
             <b className="text-[calc(20px*var(--ui-scale,1))] font-bold text-goldBright" dir="ltr">
-              {left}
+              {num(left, lang)}
             </b>
             <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{s.seconds}</span>
           </span>
           <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-            {round + 7} / 20
+            {num(Math.min(round, 20), lang)} / {num(20, lang)}
           </span>
         </div>
         <div className="h-1 w-full overflow-hidden rounded-full bg-surface2">
-          <div className="h-full rounded-full bg-goldgrad transition-[width]" style={{ width: ((round + 7) / 20) * 100 + '%' }} />
+          <div className="h-full rounded-full bg-goldgrad transition-[width]" style={{ width: (Math.min(round, 20) / 20) * 100 + '%' }} />
         </div>
 
         <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={() => say(card.word)} playLabel={s.title} />
@@ -119,9 +142,9 @@ export function Speed() {
 
         <ul className="m-0 grid list-none grid-cols-3 gap-2 p-0">
           {[
-            { id: 's1', value: '5', label: s.series },
-            { id: 's2', value: '1.2s', label: s.fastest },
-            { id: 's3', value: '86%', label: s.accuracy },
+            { id: 's1', value: answered ? num(best, lang) : '—', label: s.series },
+            { id: 's2', value: fastest === null ? '—' : num(Math.round(fastest * 10) / 10, lang) + 's', label: s.fastest },
+            { id: 's3', value: answered ? num(Math.round((right / answered) * 100), lang) + '%' : '—', label: s.accuracy },
           ].map((cell) => (
             <li key={cell.id} className="flex flex-col items-center gap-0.5 rounded-[11px] border border-line bg-surface py-2">
               <b className="text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
@@ -132,13 +155,23 @@ export function Speed() {
           ))}
         </ul>
 
-        <button
-          type="button"
-          onClick={() => setPaused((v) => !v)}
-          className="h-11 w-full rounded-[11px] border border-line bg-surface2 text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink2"
-        >
-          {paused ? s.resume : s.pause}
-        </button>
+        {over ? (
+          <button
+            type="button"
+            onClick={restart}
+            className="h-11 w-full rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
+          >
+            {s.again}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPaused((v) => !v)}
+            className="h-11 w-full rounded-[11px] border border-line bg-surface2 text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink2"
+          >
+            {paused ? s.resume : s.pause}
+          </button>
+        )}
       </div>
 
       {toast ? <Toast text={toast} /> : null}

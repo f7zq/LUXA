@@ -88,8 +88,7 @@ export function Practice() {
             <button
               type="button"
               onClick={() => nav('/review')}
-              disabled={due === 0}
-              className="mt-2.5 h-10 w-full rounded-[10px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk disabled:opacity-45"
+              className="mt-2.5 h-10 w-full rounded-[10px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
             >
               {p.suggest.cta}
             </button>
