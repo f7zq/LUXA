@@ -150,6 +150,14 @@ export function SettingsIndex() {
   const nav = useNavigate();
   const [q, setQ] = useState('');
   const term = q.trim();
+  /* البحث يطابق اسم القسم أو اسم أي إعداد جوّاه، فكتابة «كلمة» توصل للدخول والأجهزة. */
+  const WORDS: Record<SectionKey, unknown> = {
+    access: d.access, profile: d.profile, privacy: d.privacy2, notifications: d.notif, learning: d.learn,
+    community: d.comm, appearance: d.appear, billing: [d.bill, d.inv], data: d.data2, family: d.fam, danger: d.danger2,
+  };
+  const flat = (v: unknown): string[] =>
+    typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(flat) : v && typeof v === 'object' ? Object.values(v).flatMap(flat) : [];
+  const hit = (s: SectionKey) => term === '' || d.sections[s].includes(term) || flat(WORDS[s]).some((w) => w.includes(term));
   return (
     <Shell path="/settings" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
@@ -162,7 +170,7 @@ export function SettingsIndex() {
           className="h-9 w-full min-w-0 rounded-[9px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
         />
         {CHAPTERS.map((chapter) => {
-          const list = chapter.sections.filter((s) => term === '' || d.sections[s].includes(term));
+          const list = chapter.sections.filter((s) => hit(s));
           if (list.length === 0) return null;
           return (
             <Section key={chapter.key} title={d.chapters[chapter.key]}>
@@ -194,7 +202,7 @@ export function SettingsIndex() {
             </Section>
           );
         })}
-        {term !== '' && CHAPTERS.every((c) => c.sections.every((s) => !d.sections[s].includes(term))) ? (
+        {term !== '' && CHAPTERS.every((c) => c.sections.every((s) => !hit(s))) ? (
           <p className="m-0 px-1 text-[11px] text-ink3">{d.noMatch}</p>
         ) : null}
       </div>
@@ -1665,7 +1673,7 @@ export function SettingsAppearance() {
                 onChange={(e) => set('tz', e.target.value)}
                 aria-label={a.tz}
                 dir="ltr"
-                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 pe-9 text-sm2 text-ink outline-none"
+                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 pl-9 pr-3 text-sm2 text-ink outline-none"
               >
                 {zones.map((z) => (
                   <option key={z} value={z}>
@@ -1673,7 +1681,7 @@ export function SettingsAppearance() {
                   </option>
                 ))}
               </select>
-              <span className="pointer-events-none absolute end-3 rotate-90 text-ink3" aria-hidden="true">
+              <span className="pointer-events-none absolute left-3 text-ink2" aria-hidden="true" style={{ transform: 'rotate(90deg)' }}>
                 <Icon name="chevron" size={13} />
               </span>
             </span>
@@ -2251,8 +2259,8 @@ export function SettingsInvoices() {
               <div key={o.id} className="flex items-center gap-3 px-3.5 py-3">
                 <span className="min-w-0 flex-1">
                   <b className="block truncate text-[12.5px] font-bold text-ink">{o.term}</b>
-                  <span dir="ltr" className="mt-0.5 block text-[10px] text-ink3">
-                    {o.id} · {when(o.at)}
+                  <span className="mt-0.5 block text-[10px] text-ink3">
+                    <span dir="ltr">{o.id}</span> · {when(o.at)}
                   </span>
                 </span>
                 <span className="flex-none text-[11.5px] font-bold text-goldBright">{o.total}</span>
