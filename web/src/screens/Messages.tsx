@@ -36,13 +36,11 @@ type Row = { id: string; name: string; initials: string; preview: string; time: 
 const CONVO_HANDLE: Record<number, string> = { 0: 'UR_salma_r', 1: 'UR_yousef_k', 3: 'UR_nourhan_s', 4: 'UR_karim_f', 5: 'UR_mariam_g' };
 
 function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
-  const nav = useNavigate();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const m = t.messages;
   const { s, addConvo } = useStore();
   const [toast, setToast] = useState(threadState.toast);
   const [q, setQ] = useState('');
-  const [tab, setTab] = useState<'all' | 'unread' | 'groups'>('all');
   const [compose, setCompose] = useState(false);
   const [name, setName] = useState('');
 
@@ -75,24 +73,25 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         handle: th.author.handle,
       }))
     : [];
-  const rows: Row[] = s.stress ? heavyRows : [
-    ...s.convos.map((c) => ({
+  /* The list is the reader's own conversations and nothing else: a new account has none, so it opens on the
+     empty state, and the preview of a conversation is the last line actually sent in it. */
+  const clock = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
+  const rows: Row[] = s.stress ? heavyRows : s.convos.map((c) => {
+    const last = lastOf(c.id);
+    return {
       id: c.id,
       name: c.name,
       initials: c.initials,
-      preview: lastOf(c.id)?.text ?? '',
-      time: '',
+      preview: last?.text ?? m.noMessages,
+      time: last ? clock.format(new Date(last.at)) : '',
       unread: 0,
       online: false,
       active: false,
       group: false,
       handle: '',
-    })),
-  ];
-  const shown = rows
-    .filter((r) => !(r.id === 'c0' && threadState.deleted))
-    .filter((r) => (tab === 'unread' ? r.unread > 0 : tab === 'groups' ? r.group : true))
-    .filter((r) => (q.trim() ? r.name.includes(q.trim()) || r.preview.includes(q.trim()) : true));
+    };
+  });
+  const shown = rows.filter((r) => (q.trim() ? r.name.includes(q.trim()) || r.preview.includes(q.trim()) : true));
 
   return (
     <section className="card flex flex-col gap-3 p-3 lg:h-full lg:min-h-0">
@@ -114,28 +113,13 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
           aria-label={m.newMessage}
           aria-expanded={compose}
           onClick={() => setCompose((v) => !v)}
-          className="grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/40 bg-surface2 text-goldBright"
+          className="flex h-11 flex-none items-center gap-1.5 rounded-full border border-gold/40 bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
         >
           <Icon name={compose ? 'close' : 'plus'} size={16} />
+          <span className="hidden sm:inline">{m.newMessage}</span>
         </button>
       </div>
 
-      <div className="flex items-center gap-1 rounded-[10px] border border-line bg-surface2 p-1">
-        {(['all', 'unread', 'groups'] as const).map((k) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={tab === k}
-            onClick={() => setTab(k)}
-            className={
-              'h-9 flex-1 rounded-[8px] text-sm2 font-semibold ' +
-              (tab === k ? 'bg-goldgrad text-goldInk shadow-goldBtn' : 'text-ink2')
-            }
-          >
-            {(m.tabs as Record<string, string>)[k]}
-          </button>
-        ))}
-      </div>
 
       {compose ? (
         <div className="flex items-center gap-1.5">
@@ -174,7 +158,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
           <span className="max-w-[280px] text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{m.emptySub}</span>
           <button
             type="button"
-            onClick={() => nav('/communities')}
+            onClick={() => setCompose(true)}
             className="mt-1 h-9 rounded-full border border-gold/45 bg-surface2 px-4 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
           >
             {m.emptyCta}
@@ -268,22 +252,22 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   const th = t.messages.thread;
   const loc = useLocation();
   const convId = (loc.state as { conv?: string } | null)?.conv ?? 'c0';
-  const { s, send: storeSend, readConv } = useStore();
+  const { s, send: storeSend, readConv, deleteConvo } = useStore();
   /* One thread per conversation: the sample thread belongs to the first row, the rest start empty and grow
      from what the reader sends. Opening it marks it read, which is what the badge in the list follows. */
   const convo = s.convos.find((c) => c.id === convId);
-  const sample = convId.startsWith('c') ? t.messages.conversations[Number(convId.slice(1))] : undefined;
+
   /* A thread of the heavy set draws its own records; the sample thread keeps its own. */
   const heavyThread = s.stress ? stressData().threads.find((x) => x.id === convId) : undefined;
   const bubbleTime = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
-  const name = convo?.name ?? sample?.name ?? heavyThread?.author.name ?? th.name;
+  const name = convo?.name ?? heavyThread?.author.name ?? th.name;
   /* A sample conversation belongs to a member, so the name and the initials in the header open that member's page.
      A chat the reader started locally has nobody behind it and the header stays plain text. */
   const handle = convId.startsWith('c') ? (CONVO_HANDLE[Number(convId.slice(1))] ?? '') : heavyThread?.author.handle ?? '';
-  const initials = convo?.initials ?? sample?.initials ?? heavyThread?.author.initials ?? th.initials;
-  const base = (convId === 'c0'
-    ? th.messages
-    : (heavyThread?.messages ?? []).map((msg) => ({
+  const initials = convo?.initials ?? heavyThread?.author.initials ?? th.initials;
+  /* The thread shows what was actually written in this conversation on this device. There is no sample thread:
+     an empty conversation is empty. */
+  const base = ((heavyThread?.messages ?? []).map((msg) => ({
         mine: msg.from === 'me',
         name: msg.from === 'me' ? th.you : heavyThread?.author.name ?? '',
         initials: msg.from === 'me' ? th.youInitial : heavyThread?.author.initials ?? '',
@@ -453,7 +437,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
       label: th.menuDelete,
       icon: 'close' as const,
       run: () => {
-        threadState.deleted = true;
+        deleteConvo(convId);
         threadState.toast = th.menuDeleted;
         nav('/messages');
       },

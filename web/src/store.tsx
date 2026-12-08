@@ -390,6 +390,7 @@ export type Store = {
   pinComment: (key: string, commentId: string | null) => void;
   send: (conv: string, text: string, quote?: { name: string; text: string } | null) => void;
   addConvo: (name: string) => Convo;
+  deleteConvo: (id: string) => void;
   readConv: (conv: string) => void;
   readNotifs: (ids: string[]) => void;
   setQuiet: (on: boolean) => void;
@@ -744,6 +745,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         patch((p) => ({ ...p, convos: [convo, ...p.convos] }));
         return convo;
       },
+      /* A conversation the reader deletes takes its messages with it: the list row and the thread both read the
+         store, so nothing is left behind in `sent`. */
+      deleteConvo: (id) =>
+        patch((p) => ({
+          ...p,
+          convos: p.convos.filter((c) => c.id !== id),
+          sent: p.sent.filter((m) => m.conv !== id),
+          readConvs: Object.fromEntries(Object.entries(p.readConvs).filter(([k]) => k !== id)),
+        })),
       readConv: (conv) =>
         patch((p) => (p.readConvs[conv] ? p : { ...p, readConvs: { ...p.readConvs, [conv]: true } })),
       readNotifs: (ids) => patch((p) => ({ ...p, notifRead: Array.from(new Set([...p.notifRead, ...ids])) })),
