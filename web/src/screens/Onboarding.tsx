@@ -23,15 +23,36 @@ export function Onboarding() {
       return 0;
     }
   });
-  const [picked, setPicked] = useState<number[]>([0, 2]);
+  /* الأقسام تُقرأ من الحفظ نفسه، فما يُعدَّل في الإعدادات يظهر هنا لا يُلغى باختيار قديم. */
+  const [picked, setPicked] = useState<number[]>(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const kept = raw ? JSON.parse(raw) : null;
+      return Array.isArray(kept?.interests) ? kept.interests : [0, 2];
+    } catch {
+      return [0, 2];
+    }
+  });
   /* الخطة اليومية: المدة المختارة تُكتب في الخلاصة، ويُحفظ الاختيار مع بقية إجابات التعريف. */
-  const [minutes, setMinutes] = useState(10);
+  /* المدة هي نفس «الهدف اليومي» في /settings/learning: تُقرأ منه وتُكتب فيه، فلا رقمان لخطة واحدة. */
+  const [minutes, setMinutes] = useState(() => {
+    try {
+      const raw = localStorage.getItem('luxa-learn-ia');
+      const kept = raw ? JSON.parse(raw) : null;
+      return typeof kept?.goal === 'number' ? kept.goal : 15;
+    } catch {
+      return 15;
+    }
+  });
 
   const toggle = (i: number) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));
 
   const finish = (go: string) => {
     try {
       localStorage.setItem(KEY, JSON.stringify({ level, interests: picked, minutes, lang, at: Date.now() }));
+      const rawLearn = localStorage.getItem('luxa-learn-ia');
+      const keptLearn = rawLearn ? JSON.parse(rawLearn) : {};
+      localStorage.setItem('luxa-learn-ia', JSON.stringify({ ...keptLearn, goal: minutes }));
     } catch {
       /* storage can be off; the choices then last for this screen only */
     }

@@ -1496,6 +1496,18 @@ export function SettingsLearning() {
   const a = t.settingsIA.learn;
   const nav = useNavigate();
   const [toast, setToast] = useState('');
+  /* إجابات التعريف نفسها، محفوظة في مفتاحها، فما يُعدَّل هنا هو ما تقرأه شاشة التعريف بعد ذلك. */
+  const [plan, setPlan] = useStored<{ level?: number; interests?: number[] }>('luxa.onboarding.v1', { level: 0, interests: [] });
+  const planLevel = typeof plan.level === 'number' ? plan.level : 0;
+  const planInterests = Array.isArray(plan.interests) ? plan.interests : [];
+  const setPlanLevel = (i: number) => {
+    setPlan({ ...plan, level: i });
+    say(t.profile.settings.saved);
+  };
+  const togglePlanInterest = (i: number) => {
+    setPlan({ ...plan, interests: planInterests.includes(i) ? planInterests.filter((x) => x !== i) : [...planInterests, i] });
+    say(t.profile.settings.saved);
+  };
   const [v, setV] = useStored<Record<string, string | number | boolean>>('luxa-learn-ia', {
     goal: 15,
     reminder: true,
@@ -1531,6 +1543,37 @@ export function SettingsLearning() {
       head={<Head title={t.settingsIA.sections.learning} n={COUNT.learning} />}
     >
       <div className="flex flex-col gap-4">
+        <Section title={a.planTitle}>
+          <PillRow
+            title={a.planLevel}
+            sub={a.planLevelSub}
+            value={String(planLevel)}
+            options={t.onboarding.levels.map((label, i) => ({ key: String(i), label }))}
+            onPick={(k) => setPlanLevel(Number(k))}
+          />
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">{a.planInterests}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {t.onboarding.interests.map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={planInterests.includes(i)}
+                  onClick={() => togglePlanInterest(i)}
+                  className={
+                    'rounded-full border px-3 py-1.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
+                    (planInterests.includes(i) ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
+                  }
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.planInterestsSub}</p>
+          </div>
+          <p className="m-0 px-3.5 pb-3 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.planNote}</p>
+        </Section>
+
         <Section title={a.goal}>
           <PillRow
             title={a.goal}
