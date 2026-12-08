@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -56,7 +57,9 @@ export function Library() {
   /* Where to continue is whatever the reader was last in; with nothing read yet it is the sample card. */
   const lastRead = Object.entries(s.reading).sort((a, b) => b[1].at.localeCompare(a[1].at))[0];
   const current = ITEMS.find((i) => i.id === (lastRead?.[0] ?? CONTINUE.id)) ?? ITEMS[0];
-  const currentPct = lastRead ? lastRead[1].pct : CONTINUE.pct;
+  /* No reading history means no percentage: the card invites a start instead of inventing 42%. */
+  const currentPct = lastRead ? lastRead[1].pct : null;
+  const finished = (currentPct ?? 0) >= 100;
   const state = (id: string) => {
     const r = s.reading[id];
     if (!r) return '';
@@ -83,13 +86,21 @@ export function Library() {
 
         <section className="card-warm hidden items-center gap-4 px-4 py-3.5 lg:flex">
           <div className="min-w-0 flex-1">
-            <Eyebrow ar={L.continueKickerAr} en={L.continueKicker} />
+            <Eyebrow ar={currentPct === null ? L.startKicker : finished ? L.doneKicker : L.continueKickerAr} en={currentPct === null ? L.startKicker : finished ? L.doneKicker : L.continueKicker} />
             <b className="mt-0.5 block text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{title(current)}</b>
             <div className="mt-1">{meta(current)}</div>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
-              <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${currentPct}%` }} />
-            </div>
-            <span className="mt-0.5 block text-end text-[calc(9px*var(--ui-scale,1))] text-ink3">{fill(L.stoppedAt, { n: currentPct })}</span>
+            {currentPct === null ? (
+              <span className="mt-1 block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{L.notStarted}</span>
+            ) : (
+              <>
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
+                  <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${currentPct}%` }} />
+                </div>
+                <span className="mt-0.5 block text-end text-[calc(9px*var(--ui-scale,1))] text-ink3">
+                  {finished ? L.finished : fill(L.stoppedAt, { n: num(currentPct, lang) })}
+                </span>
+              </>
+            )}
           </div>
           <button
             type="button"
