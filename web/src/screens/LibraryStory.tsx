@@ -8,7 +8,7 @@ import { copyText } from '../lib/copy';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
-import { speak } from '../lib/speech';
+import { useSpeaker } from '../lib/speech';
 
 /* 80 · 81 — /library/story. صفحة القراءة: الغلاف بصوته، نص القصة، كلمات القصة بمعانيها،
    وجملة نموذجية تتقرأ. «شارك» بينسخ الرابط، و«احفظ PDF» بيفتح نافذة الطباعة للحفظ كـ PDF.
@@ -170,27 +170,26 @@ export function LibraryStory() {
     );
   const sentences = body.map((par) => par.split(/(?<=[.!؟])\s+/).filter((x) => x.trim().length > 0));
   const flatSentences = sentences.flat();
+  const speaker = useSpeaker(say, t.failure.speakNone);
   const speakStory = () => {
     setSaid(0);
-    try {
-      const u = new SpeechSynthesisUtterance(flatSentences.join(' '));
-      u.lang = lang === 'ar' ? 'ar-EG' : 'en-GB';
-      /* الحدود اللي المتصفح بيعلنها هي اللي بتحرّك التظليل، مش مؤقت مخمّن. */
-      u.onboundary = (e: SpeechSynthesisEvent) => {
+    speaker.toggle(
+      'story',
+      flatSentences.join(' '),
+      lang === 'ar' ? 'ar-EG' : 'en-GB',
+      /* الحدود التي يعلنها المتصفح هي التي تحرّك التظليل، لا مؤقت مخمّن. */
+      (charIndex) => {
         let acc = 0;
         for (let i = 0; i < flatSentences.length; i += 1) {
           acc += flatSentences[i].length + 1;
-          if (e.charIndex < acc) {
+          if (charIndex < acc) {
             setSaid(i);
             return;
           }
         }
-      };
-      u.onend = () => setSaid(null);
-      window.speechSynthesis.speak(u);
-    } catch {
-      setSaid(null);
-    }
+      },
+      () => setSaid(null),
+    );
   };
 
   const toCards = () => {
@@ -206,8 +205,10 @@ export function LibraryStory() {
   const play = (text: string, tone: 'plain' | 'solid') => (
     <button
       type="button"
-      onClick={() => speak(text)}
-      aria-label={S.listen}
+      onClick={() => speaker.toggle(text, text)}
+      data-speak={speaker.active === text ? 'on' : 'off'}
+      aria-pressed={speaker.active === text}
+      aria-label={speaker.active === text ? t.failure.speakStop : S.listen}
       className={
         'grid flex-none place-items-center rounded-full ' +
         (tone === 'solid'
@@ -215,7 +216,7 @@ export function LibraryStory() {
           : 'h-8 w-8 border border-line bg-surface2 text-ink2')
       }
     >
-      <Icon name="play" size={tone === 'solid' ? 16 : 13} />
+      <Icon name={speaker.active === text ? 'stop' : 'play'} size={tone === 'solid' ? 16 : 13} />
     </button>
   );
 
@@ -235,10 +236,12 @@ export function LibraryStory() {
                   type="button"
                   data-story-play
                   onClick={speakStory}
-                  aria-label={S.listen}
+                  data-speak={speaker.active === 'story' ? 'on' : 'off'}
+                  aria-pressed={speaker.active === 'story'}
+                  aria-label={speaker.active === 'story' ? t.failure.speakStop : S.listen}
                   className="grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/60 bg-bg/60 text-goldBright backdrop-blur"
                 >
-                  <Icon name="play" size={16} />
+                  <Icon name={speaker.active === 'story' ? 'stop' : 'play'} size={16} />
                 </button>
               </span>
               <div className="absolute inset-x-0 bottom-2.5 flex flex-col items-start gap-0.5 px-3">

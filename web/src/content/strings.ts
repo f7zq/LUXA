@@ -3880,6 +3880,8 @@ export const failure = {
   recoveredClose: 'فهمت',
   saveRetry: 'حاول مرة أخرى',
   copyText: 'لم نتمكن من نسخ الرابط. حاول مرة أخرى.',
+  speakNone: 'لا يتوفر صوت للنطق على هذا الجهاز.',
+  speakStop: 'إيقاف النطق',
   limitText: 'وصلت حدّ اليوم لهذا النشاط. الحدود تُحفظ على هذا الجهاز.',
   limitClose: 'إغلاق',
 };

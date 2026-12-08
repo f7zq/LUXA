@@ -3845,6 +3845,8 @@ cards: [
     recoveredClose: 'Got it',
     saveRetry: 'Try again',
     copyText: "We couldn't copy the link. Try again.",
+    speakNone: "No voice is available on this device.",
+    speakStop: "Stop speaking",
     limitText: "You have reached today's limit for this activity. Limits are kept on this device.",
     limitClose: 'Close',
   },

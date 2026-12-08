@@ -10,6 +10,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { DAY_STEPS, PLAN_DAYS, dueWords, planDay, stepsToday } from '../lib/progress';
 import { count, num } from '../lib/numbers';
+import { useSpeaker } from '../lib/speech';
 import { zero } from '../lib/zero';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
@@ -58,15 +59,8 @@ function WordCard({ say }: { say: (s: string) => void }) {
   const saved = s.wordsSaved.some((x) => x.word === w.word);
   const [more, setMore] = useState(false);
 
-  const speak = () => {
-    try {
-      const u = new SpeechSynthesisUtterance(w.word);
-      u.lang = 'en-GB';
-      window.speechSynthesis.speak(u);
-    } catch {
-      say(t.learn.speakFail);
-    }
-  };
+  const speaker = useSpeaker(say, t.failure.speakNone);
+  const speak = () => speaker.toggle('word', w.word);
 
   return (
     <section className="card flex flex-col gap-1.5 p-3.5">
@@ -75,10 +69,12 @@ function WordCard({ say }: { say: (s: string) => void }) {
         <button
           type="button"
           onClick={speak}
-          aria-label={w.listen}
+          data-speak={speaker.active === 'word' ? 'on' : 'off'}
+          aria-pressed={speaker.active === 'word'}
+          aria-label={speaker.active === 'word' ? t.failure.speakStop : w.listen}
           className="grid h-8 w-8 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2"
         >
-          <Icon name="video" size={14} />
+          <Icon name={speaker.active === 'word' ? 'stop' : 'play'} size={14} />
         </button>
       </div>
       <div className="flex flex-col items-start">
@@ -113,9 +109,11 @@ function WordCard({ say }: { say: (s: string) => void }) {
         <button
           type="button"
           onClick={speak}
-          className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink"
+          data-speak={speaker.active === 'word' ? 'on' : 'off'}
+          aria-pressed={speaker.active === 'word'}
+          className={'min-h-[44px] rounded-[9px] border px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' + (speaker.active === 'word' ? 'border-gold bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink')}
         >
-          {w.listen}
+          {speaker.active === 'word' ? t.failure.speakStop : w.listen}
         </button>
         <button
           type="button"

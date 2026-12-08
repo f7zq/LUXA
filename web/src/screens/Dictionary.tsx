@@ -6,7 +6,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
-import { canSpeak, speak } from '../lib/speech';
+import { canSpeak, useSpeaker } from '../lib/speech';
 import { count, num } from '../lib/numbers';
 
 /* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
@@ -110,15 +110,16 @@ export function Dictionary() {
 
   /* Asked once per render: whether this browser can read a word aloud at all. */
   const speechOk = canSpeak();
+  const speaker = useSpeaker(say, t.failure.speakNone);
   const playButton = (text: string, tone: 'plain' | 'solid') => (
     <button
       type="button"
-      onClick={() => speak(text)}
-      /* A browser without speech synthesis gets a disabled button that says why, instead of a tap that does
-         nothing. */
-      disabled={!speechOk}
-      title={speechOk ? undefined : d.noAudio}
-      aria-label={speechOk ? d.listen : d.noAudio}
+      data-speak={speaker.active === text ? 'on' : 'off'}
+      aria-pressed={speaker.active === text}
+      onClick={() => speaker.toggle(text, text)}
+      /* A browser without speech keeps a live button: the tap answers with the reason on screen, because a
+         disabled button says nothing on a touch screen. */
+      aria-label={speechOk ? (speaker.active === text ? t.failure.speakStop : d.listen) : d.noAudio}
       className={
         'grid flex-none place-items-center rounded-full ' +
         (tone === 'solid'
@@ -127,7 +128,7 @@ export function Dictionary() {
         (speechOk ? '' : ' cursor-not-allowed opacity-45')
       }
     >
-      <Icon name="play" size={13} />
+      <Icon name={speaker.active === text ? 'stop' : 'play'} size={13} />
     </button>
   );
 
