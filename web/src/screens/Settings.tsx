@@ -36,7 +36,7 @@ const HOME: Partial<Record<SectionKey, string>> = {
   profile: '/settings/profile',
   privacy: '/settings/privacy',
   notifications: '/settings/notifications',
-  community: '/profile/settings',
+  community: '/settings/community',
   appearance: '/profile/settings',
   learning: '/settings/learning',
   billing: '/subscription',
@@ -1235,8 +1235,11 @@ export function SettingsLearning() {
     setV({ ...v, [k]: val });
     say(t.profile.settings.saved);
   };
-  /* الفاصل الناتج يتبع الوتيرة: خفيفة ٣ أيام، متوسطة ٢، مكثّفة ١. */
+  /* الفاصل الناتج يتبع الوتيرة: خفيفة ٣ أيام، متوسطة يومان، مكثّفة يوم واحد.
+     والعربية تعدّ غير المعدود: واحد، مثنى، جمع ٣–١٠، ثم «يومًا» من ١١. */
   const GAP: Record<string, number> = { light: 3, normal: 2, heavy: 1 };
+  const dayWord = (n: number) =>
+    n === 1 ? a.dayOne : n === 2 ? a.dayTwo : n <= 10 ? fill(a.dayMany, { n }) : fill(a.dayPlus, { n });
 
   return (
     <Shell
@@ -1269,7 +1272,7 @@ export function SettingsLearning() {
               <b className="block text-[12.5px] font-bold text-ink">{a.days}</b>
               <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.daysSub}</span>
             </span>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {a.week.map((label, i) => {
                 const on = days.includes(i);
                 return (
@@ -1282,7 +1285,7 @@ export function SettingsLearning() {
                       say(t.profile.settings.saved);
                     }}
                     className={
-                      'h-8 flex-1 rounded-full text-[10.5px] font-semibold ' +
+                      'h-8 rounded-full px-2.5 text-[10.5px] font-semibold ' +
                       (on ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
                     }
                   >
@@ -1313,7 +1316,7 @@ export function SettingsLearning() {
             ]}
             onPick={(k) => set('pace', k)}
           />
-          <p className="m-0 px-3.5 pb-3 text-[10.5px] font-semibold text-goldBright">{fill(a.interval, { n: GAP[String(v.pace)] ?? 2 })}</p>
+          <p className="m-0 px-3.5 pb-3 text-[10.5px] font-semibold text-goldBright">{fill(a.interval, { v: dayWord(GAP[String(v.pace)] ?? 2) })}</p>
         </Section>
 
         <Section title={a.pronSec}>
@@ -1362,6 +1365,96 @@ export function SettingsLearning() {
           <ToggleRow title={a.spelling} sub={a.spellingSub} on={Boolean(v.spelling)} onChange={() => set('spelling', !v.spelling)} />
           <ToggleRow title={a.tashkeel} sub={a.tashkeelSub} on={Boolean(v.tashkeel)} onChange={() => set('tashkeel', !v.tashkeel)} />
           <ToggleRow title={a.retry} sub={a.retrySub} on={Boolean(v.retry)} onChange={() => set('retry', !v.retry)} />
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
+    </Shell>
+  );
+}
+
+/* T6 · المجتمع والعضويات — أربعة إعدادات على /settings/community.
+   مجتمعاتي وأدواري منها، وإشعارات كل مجتمع على حدة، وسجل بلاغاتي. الأسماء تأتي من قائمة الانضمام
+   الحقيقية في المتجر، والدور الوحيد الموجود في المنتج اليوم هو «عضو»، فالسطر يقول ذلك بلا اختلاق. */
+export function SettingsCommunity() {
+  const { t } = useI18n();
+  const a = t.settingsIA.comm;
+  const nav = useNavigate();
+  const { s: store } = useStore();
+  const [toast, setToast] = useState('');
+  const [prefs, setPrefs] = useStored<Record<string, string>>('luxa-community-notif', {});
+  const joined = store.joined ?? [];
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const options = [
+    { key: 'all', label: a.all },
+    { key: 'mentions', label: a.mentions },
+    { key: 'none', label: a.none },
+  ];
+
+  return (
+    <Shell
+      path="/settings/community"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.community}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.mine}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span className="text-[10px] leading-[1.8] text-ink3">{a.mineSub}</span>
+            {joined.length === 0 ? <span className="text-[11px] text-ink2">{a.empty}</span> : null}
+            {joined.map((name) => (
+              <div key={name} className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 px-3 py-2.5">
+                <span className="flex items-baseline justify-between gap-2">
+                  <b className="min-w-0 truncate text-[12.5px] font-bold text-ink">{name}</b>
+                  <span className="flex-none text-[10px] font-semibold text-ink3">{fill(a.role, { r: a.member })}</span>
+                </span>
+                <div className="flex gap-1.5">
+                  {options.map((o) => (
+                    <button
+                      key={o.key}
+                      type="button"
+                      aria-pressed={(prefs[name] ?? 'all') === o.key}
+                      onClick={() => {
+                        setPrefs({ ...prefs, [name]: o.key });
+                        say(t.profile.settings.saved);
+                      }}
+                      className={
+                        'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+                        ((prefs[name] ?? 'all') === o.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
+                      }
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => nav('/communities')}
+              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[11.5px] font-semibold text-goldBright"
+            >
+              {a.browse}
+            </button>
+          </div>
+        </Section>
+
+        <Section title={a.reports}>
+          <div className="flex flex-col gap-1 px-3.5 py-3">
+            <b className="text-[12.5px] font-bold text-ink">{a.reports}</b>
+            <span className="text-[10.5px] leading-[1.75] text-ink3">{a.reportsSub}</span>
+            <span className="mt-1 text-[11px] text-ink2">{a.reportsEmpty}</span>
+          </div>
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
