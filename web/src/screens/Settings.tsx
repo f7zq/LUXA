@@ -2243,7 +2243,6 @@ export function SettingsInvoices() {
         <Section title={a.title}>
           {store.orders.length === 0 ? (
             <div className="flex flex-col gap-1 px-3.5 py-3">
-              <b className="text-[12.5px] font-bold text-ink">{a.title}</b>
               <span className="text-[10.5px] leading-[1.75] text-ink3">{a.sub}</span>
               <span className="mt-1 text-[11px] text-ink2">{a.empty}</span>
             </div>
