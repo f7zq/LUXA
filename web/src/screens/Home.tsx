@@ -48,32 +48,51 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
   const rings = useMemo(() => storyRings(), []);
   const own = store.stories ?? [];
   const [ringIdx, setRingIdx] = useState(index);
+  /* وضع «قصصك» حالة مش خاصية: العارض بيكمّل من قصصك لقصص غيرك زي أي حلقة، بدل ما يقفل لوحده. */
+  const [ownMode, setOwnMode] = useState(mine);
   const ring = rings[ringIdx];
-  const total = mine ? Math.max(1, own.length) : Math.max(1, ring?.stories.length ?? 1);
+  const total = ownMode ? Math.max(1, own.length) : Math.max(1, ring?.stories.length ?? 1);
   const [i, setI] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
   const [open, setOpen] = useState(false);
   const [reactOpen, setReactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLSpanElement>(null);
+  /* قائمة الخيارات تقف مع القصة: ضغطة برة تقفلها، وقطعة جديدة تقفلها، والقصة ترجع تمشي لما تقفل. */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const down = (e: PointerEvent) => {
+      const el = menuRef.current;
+      if (el && e.target instanceof Node && el.contains(e.target)) return;
+      setMenuOpen(false);
+      setPaused(false);
+    };
+    window.addEventListener('pointerdown', down);
+    return () => window.removeEventListener('pointerdown', down);
+  }, [menuOpen]);
+  useEffect(() => {
+    setMenuOpen(false);
+    setPaused(false);
+  }, [i, ringIdx]);
   const [draft, setDraft] = useState('');
   const [note, setNote] = useState('');
   const [reacted, setReacted] = useState('');
   /* The name and the line at the foot come from the record, not from a fixed sentence. */
   const member = ring ? (t.members as Record<string, { name: string }>)[ring.key] : undefined;
-  const piece = mine ? undefined : ring?.stories[i];
-  const name = mine ? t.home.storyMine : member?.name ?? '';
-  const when = mine
+  const piece = ownMode ? undefined : ring?.stories[i];
+  const name = ownMode ? t.home.storyMine : member?.name ?? '';
+  const when = ownMode
     ? t.home.storyNow
     : piece
       ? new Date(piece.at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
       : '';
-  const caption = mine ? own[i]?.body ?? t.home.storyMine : piece?.body ?? '';
+  const caption = ownMode ? own[i]?.body ?? t.home.storyMine : piece?.body ?? '';
 
   /* Opening a ring marks it read, and the mark is kept for the next visit. */
   useEffect(() => {
-    if (!mine && ring) markStorySeen(ring.key);
-  }, [mine, ring, markStorySeen]);
+    if (!ownMode && ring) markStorySeen(ring.key);
+  }, [ownMode, ring, markStorySeen]);
 
   useEffect(() => {
     if (!note) return;
@@ -97,7 +116,8 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
       setElapsed(0);
       return true;
     }
-    if (!mine && ringIdx + 1 < rings.length) {
+    if (ringIdx + 1 < rings.length) {
+      if (ownMode) setOwnMode(false);
       setRingIdx(ringIdx + 1);
       setI(0);
       setElapsed(0);
@@ -112,7 +132,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
       setElapsed(0);
       return true;
     }
-    if (!mine && ringIdx > 0) {
+    if (ringIdx > 0) {
       const prev = rings[ringIdx - 1];
       setRingIdx(ringIdx - 1);
       setI(Math.max(0, (prev?.stories.length ?? 1) - 1));
@@ -218,12 +238,16 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
 
   return (
     <div ref={trap} className="fixed inset-0 z-50 flex flex-col bg-bg/95 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={caption}>
-      <div className="relative mx-auto flex w-full max-w-[430px] flex-col gap-2.5 px-3.5 pt-3.5">
+      <div className="relative z-40 mx-auto flex w-full max-w-[430px] flex-col gap-2.5 px-3.5 pt-3.5">
         <div className="flex items-center gap-2.5">
-          <span className="relative flex-none">
+          <span ref={menuRef} className="relative flex-none">
             <button
               type="button"
-              onClick={() => setMenuOpen((v) => !v)}
+              onClick={() => {
+                const next = !menuOpen;
+                setMenuOpen(next);
+                setPaused(next);
+              }}
               aria-label={t.home.storyMenu}
               aria-expanded={menuOpen}
               className="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface text-ink2"
@@ -231,13 +255,16 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               <Icon name="dots" size={16} />
             </button>
             {menuOpen ? (
-              <div className="absolute start-0 top-full z-20 mt-2.5 w-52 rounded-[12px] border border-line bg-surface2 p-2 shadow-pop">
-                {[
-                  { label: t.home.storyReport, done: t.home.storyReported, icon: 'flag' as const },
-                  { label: t.home.storyHide, done: t.home.storyHidden, icon: 'eyeOff' as const },
-                  { label: t.home.storyMute, done: t.home.storyMuted, icon: 'bellOff' as const },
-                  { label: t.home.storyCopyLink, done: t.home.storyLinkCopied, icon: 'link' as const },
-                ].map(({ label, done, icon }) => (
+              <div className="absolute start-0 top-full z-50 mt-2.5 w-52 rounded-[12px] border border-line bg-surface2 p-2 shadow-pop">
+                {(ownMode
+                  ? [{ label: t.home.storyCopyLink, done: t.home.storyLinkCopied, icon: 'link' as const }]
+                  : [
+                      { label: t.home.storyReport, done: t.home.storyReported, icon: 'flag' as const },
+                      { label: t.home.storyHide, done: t.home.storyHidden, icon: 'eyeOff' as const },
+                      { label: t.home.storyMute, done: t.home.storyMuted, icon: 'bellOff' as const },
+                      { label: t.home.storyCopyLink, done: t.home.storyLinkCopied, icon: 'link' as const },
+                    ]
+                ).map(({ label, done, icon }) => (
                   <button
                     key={label}
                     type="button"
@@ -287,7 +314,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           held down on either half stops the clock until it lifts. */}
       <div className="relative mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2">
         <div className="relative h-full overflow-hidden rounded-xl border border-lineWarm bg-surface">
-          {mine ? (
+          {ownMode ? (
             <span className="absolute inset-0 grid place-items-center bg-surface2">
               <span className="grid h-14 w-14 place-items-center rounded-full border border-gold/40 text-gold">
                 <Icon name="plus" size={22} />
