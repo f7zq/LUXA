@@ -61,22 +61,19 @@ const AHEAD = [
 
 const STEPS = ['word', 'meaning', 'example', 'drill', 'sound', 'review'] as const;
 type LK = keyof typeof import('../content/strings.en').en.lessonWord;
-const STATUS: Record<(typeof STEPS)[number], 'done' | 'none' | 'now' | 'later'> = {
-  word: 'done',
-  meaning: 'none',
-  example: 'now',
-  drill: 'later',
-  sound: 'later',
-  review: 'later',
-};
+const LESSON_ID = 'lesson-new-word';
 
 export function LessonWord() {
   const { t, lang } = useI18n();
   const l = t.lessonWord;
   const nav = useNavigate();
   const [i, setI] = useState(0);
+  /* The six steps are real progress: the bar, the chips and the list all follow this number, and the last
+     press is the one that records the lesson. */
+  const [step, setStep] = useState(0);
+  const [finished, setFinished] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const { learnWord, skipWord, addPoints, touch } = useStore();
+  const { learnWord, skipWord, addPoints, touch, completeLesson } = useStore();
   const w = WORDS[i % WORDS.length];
   const rec = { word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en };
   const ahead = AHEAD.filter((a) => a.word !== w.word);
@@ -87,18 +84,30 @@ export function LessonWord() {
     skipWord(rec);
     touch();
     setI((v) => v + 1);
+    setStep(0);
+    setFinished(false);
     setToast(l.skippedToast);
     window.setTimeout(() => setToast(null), 2000);
   };
 
-  /* The next step carries the word with it, so the practice screen opens on the word just learned and the
-     reader's points and streak move once, here. */
+  /* Each press moves one step of the six. The last press saves the word, pays the lesson once, records the
+     lesson in the store, and shows the completion card instead of walking the reader to another screen. */
   const next = () => {
+    if (finished) return;
+    if (step < STEPS.length - 1) {
+      setStep(step + 1);
+      return;
+    }
     learnWord(rec);
-    addPoints(REWARD.word, 'word');
+    addPoints(REWARD.lesson, 'lesson');
+    completeLesson(LESSON_ID);
     touch();
-    nav(nextExercise('word'), { state: { word: w.word } });
+    setFinished(true);
   };
+
+  const goPractice = () => nav(nextExercise('word'), { state: { word: w.word } });
+
+  const stepState = (k: number) => (finished || k < step ? 'done' : k === step ? 'now' : 'later');
 
   const aheadCard = (
     <section className="rounded-[12px] border border-line bg-surface p-0">
@@ -140,7 +149,7 @@ export function LessonWord() {
       <div className="flex flex-col gap-3">
         <div className="flex gap-1">
           {STEPS.map((s, k) => (
-            <span key={s} className={'h-1 flex-1 rounded-full ' + (k < 3 ? 'bg-goldgrad' : 'bg-surface2')} />
+            <span key={s} className={'h-1 flex-1 rounded-full ' + (finished || k <= step ? 'bg-goldgrad' : 'bg-surface2')} />
           ))}
         </div>
 
@@ -150,7 +159,7 @@ export function LessonWord() {
               key={s}
               className={
                 'rounded-full border px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
-                (STATUS[s] === 'now'
+                (stepState(STEPS.indexOf(s)) === 'now'
                   ? 'border-gold/50 bg-gold/10 text-goldBright'
                   : 'border-line text-ink3')
               }
@@ -198,31 +207,62 @@ export function LessonWord() {
 
             <div className="lg:hidden">{aheadCard}</div>
 
-            <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
-              <button
-                type="button"
-                data-next
-                onClick={next}
-                className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
-              >
-                {l.next}
-              </button>
-              <button
-                type="button"
-                data-skip
-                onClick={skip}
-                className="mx-auto text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
-              >
-                {l.skip}
-              </button>
-            </div>
+            {finished ? (
+              <section data-done className="rounded-[12px] border border-gold/40 bg-gold/[0.07] px-3.5 py-3">
+                <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{l.doneTitle}</h2>
+                <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink2">
+                  {l.doneBody.replace('{n}', num(REWARD.lesson, lang))}
+                </p>
+                <div className="mt-2.5 flex flex-col gap-2 lg:flex-row lg:items-center">
+                  <button
+                    type="button"
+                    data-next
+                    onClick={goPractice}
+                    className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
+                  >
+                    {l.doneCta}
+                  </button>
+                  <button
+                    type="button"
+                    data-skip
+                    onClick={() => {
+                      setI((v) => v + 1);
+                      setStep(0);
+                      setFinished(false);
+                    }}
+                    className="mx-auto text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
+                  >
+                    {l.nextWord}
+                  </button>
+                </div>
+              </section>
+            ) : (
+              <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+                <button
+                  type="button"
+                  data-next
+                  onClick={next}
+                  className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
+                >
+                  {step === STEPS.length - 1 ? l.finish : l.next}
+                </button>
+                <button
+                  type="button"
+                  data-skip
+                  onClick={skip}
+                  className="mx-auto text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
+                >
+                  {l.skip}
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="hidden flex-col gap-3 lg:flex">
             <section className="rounded-[12px] border border-line bg-surface p-0">
               <div className="flex items-baseline justify-between gap-2 border-b border-line px-3.5 py-2.5">
                 <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.stepsTitle}</h2>
-                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{l.stepsCount}</span>
+                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{num(step + 1, lang)} / {num(STEPS.length, lang)}</span>
               </div>
               {STEPS.map((s, k) => (
                 <div
@@ -230,13 +270,13 @@ export function LessonWord() {
                   className={
                     'flex items-center gap-2.5 px-3.5 py-2 ' +
                     (k ? 'border-t border-line ' : '') +
-                    (STATUS[s] === 'now' ? 'bg-gold/[0.06]' : '')
+                    (stepState(k) === 'now' ? 'bg-gold/[0.06]' : '')
                   }
                 >
                   <span
                     className={
                       'grid h-6 w-6 flex-none place-items-center rounded-full border text-[calc(9px*var(--ui-scale,1))] font-bold ' +
-                      (STATUS[s] === 'now' ? 'border-gold/60 text-goldBright' : 'border-line text-ink3')
+                      (stepState(k) === 'now' ? 'border-gold/60 text-goldBright' : 'border-line text-ink3')
                     }
                   >
                     {k + 1}
@@ -245,12 +285,12 @@ export function LessonWord() {
                   <span
                     className={
                       'flex-none rounded-full border px-1.5 py-0.5 text-[calc(8.5px*var(--ui-scale,1))] font-semibold ' +
-                      (STATUS[s] === 'now'
+                      (stepState(k) === 'now'
                         ? 'border-gold/50 bg-gold/10 text-goldBright'
                         : 'border-line text-ink3')
                     }
                   >
-                    {l[('status_' + STATUS[s]) as LK]}
+                    {l[('status_' + stepState(k)) as LK]}
                   </span>
                 </div>
               ))}
