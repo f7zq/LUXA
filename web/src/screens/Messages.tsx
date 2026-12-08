@@ -28,7 +28,6 @@ const EMOJI = ['❤', '😂', '😮', '😢', '👍', '👌', '😍', '😀', '�
 const threadState = { muted: false, blocked: false, deleted: false, toast: '' };
 
 /* The third sample conversation is the daily reading community, so it is what the groups tab shows. */
-const GROUP_ROWS = [2];
 
 type Row = { id: string; name: string; initials: string; preview: string; time: string; unread: number; online: boolean; active: boolean; group: boolean; handle: string };
 
@@ -37,6 +36,7 @@ type Row = { id: string; name: string; initials: string; preview: string; time: 
 const CONVO_HANDLE: Record<number, string> = { 0: 'UR_salma_r', 1: 'UR_yousef_k', 3: 'UR_nourhan_s', 4: 'UR_karim_f', 5: 'UR_mariam_g' };
 
 function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
+  const nav = useNavigate();
   const { t } = useI18n();
   const m = t.messages;
   const { s, addConvo } = useStore();
@@ -87,18 +87,6 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
       active: false,
       group: false,
       handle: '',
-    })),
-    ...m.conversations.map((c, i) => ({
-      id: 'c' + i,
-      name: c.name,
-      initials: c.initials,
-      preview: lastOf('c' + i)?.text ?? c.preview,
-      time: c.time,
-      unread: s.readConvs['c' + i] ? 0 : c.unread,
-      online: c.online,
-      active: c.active,
-      group: GROUP_ROWS.includes(i),
-      handle: CONVO_HANDLE[i] ?? '',
     })),
   ];
   const shown = rows
@@ -176,6 +164,20 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
             className="h-10 flex-none rounded-[10px] bg-goldgrad px-3.5 text-sm2 font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
           >
             {m.thread.send}
+          </button>
+        </div>
+      ) : null}
+
+      {shown.length === 0 ? (
+        <div className="flex flex-col items-center gap-2 rounded-[10px] border border-dashed border-line px-3 py-6 text-center">
+          <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.emptyTitle}</b>
+          <span className="max-w-[280px] text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{m.emptySub}</span>
+          <button
+            type="button"
+            onClick={() => nav('/communities')}
+            className="mt-1 h-9 rounded-full border border-gold/45 bg-surface2 px-4 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
+          >
+            {m.emptyCta}
           </button>
         </div>
       ) : null}
