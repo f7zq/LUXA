@@ -53,6 +53,9 @@ export type State = {
   /** Words the reader got wrong in review; «أتقنتها» takes one back out. */
   mistakes: Word[];
   lessonsDone: string[];
+  /** Lesson steps the reader actually finished, with the time each one happened. The path counter reads this and
+      nothing else, so playing a game cannot move it. */
+  stepLog: { id: string; kind: 'word' | 'lesson'; at: string }[];
   /** Library pieces opened, one row each, so the plan's daily library limit has something to count. */
   libraryOpens?: { id: string; at: string }[];
   posts: OwnPost[];
@@ -123,6 +126,7 @@ const EMPTY: State = {
   wordsSaved: [],
   mistakes: [],
   lessonsDone: [],
+  stepLog: [],
   libraryOpens: [],
   posts: [],
   liked: {},
@@ -655,7 +659,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         patch((p) =>
           p.wordsLearned.some((x) => x.word === w.word)
             ? p
-            : { ...p, wordsLearned: [w, ...p.wordsLearned], wordsSkipped: p.wordsSkipped.filter((x) => x.word !== w.word) },
+            : {
+                ...p,
+                wordsLearned: [w, ...p.wordsLearned],
+                wordsSkipped: p.wordsSkipped.filter((x) => x.word !== w.word),
+                stepLog: [{ id: uid('step'), kind: 'word' as const, at: new Date().toISOString() }, ...(p.stepLog ?? [])].slice(0, 400),
+              },
         ),
       skipWord: (w) =>
         patch((p) =>
@@ -676,7 +685,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         ),
       masterWord: (word) => patch((p) => ({ ...p, mistakes: p.mistakes.filter((x) => x.word !== word) })),
       completeLesson: (id) =>
-        patch((p) => (p.lessonsDone.includes(id) ? p : { ...p, lessonsDone: [id, ...p.lessonsDone] })),
+        patch((p) =>
+          p.lessonsDone.includes(id)
+            ? p
+            : {
+                ...p,
+                lessonsDone: [id, ...p.lessonsDone],
+                stepLog: [{ id: uid('step'), kind: 'lesson' as const, at: new Date().toISOString() }, ...(p.stepLog ?? [])].slice(0, 400),
+              },
+        ),
       publish: (body) =>
         patch((p) => ({
           ...p,

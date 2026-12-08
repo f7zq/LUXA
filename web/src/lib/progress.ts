@@ -29,8 +29,9 @@ export function dueWords(s: State): number {
   return seen.size;
 }
 
-/** Steps finished today, counted from today's points log, capped at the day's plan. */
+/** Steps finished today, counted from the lesson steps the reader completed (a word learned, a lesson finished).
+    Games and reviews earn points but they are not lesson steps, so they cannot move this number. */
 export function stepsToday(s: State): number {
   const today = todayKey();
-  return Math.min(s.pointLog.filter((p) => dayOf(p.at) === today).length, DAY_STEPS);
+  return Math.min((s.stepLog ?? []).filter((p) => dayOf(p.at) === today).length, DAY_STEPS);
 }

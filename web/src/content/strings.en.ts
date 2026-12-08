@@ -2351,6 +2351,12 @@ cards: [
       lockedToast: 'This lesson opens after the one before it.',
     },
     review: {
+      empty: {
+        title: 'Nothing to review yet',
+        note: 'The review queue comes from the lesson: every word you learn or skip joins it, and its due date decides when it returns.',
+        learn: 'Start the lesson',
+        cards: 'Open the flashcards',
+      },
       title: 'Today\u2019s review',
       kicker: 'REVIEW',
       kickerAr: '',

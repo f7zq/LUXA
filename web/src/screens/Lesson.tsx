@@ -85,7 +85,10 @@ export function Lesson() {
                     onClick={() => setOpen(isOpen ? null : u.id)}
                     className="flex w-full items-center gap-2 px-2.5 py-2 text-start"
                   >
+                    {/* The circle repeats the unit number the name already carries, so it is decoration for a screen
+                        reader, not a second fact. */}
                     <span
+                      aria-hidden="true"
                       className={
                         'grid h-7 w-7 flex-none place-items-center rounded-full border text-[calc(10px*var(--ui-scale,1))] font-bold ' +
                         (u.state === 'done'

@@ -41,7 +41,7 @@ const ar = {
   home: {
     title: 'الرئيسية',
     lead: 'ما يحدث في الموقع اليوم، وما يحتاج إجراءً منك.',
-    previewNote: 'اللوحة مفتوحة للمعاينة لأي حساب مسجَّل. الصلاحيات الحقيقية تُفرض من الخادم، لا من هذه الواجهة.',
+    previewNote: 'اللوحة لدور الإدارة فقط: الحساب العادي يرى بطاقة تشرح ذلك ولا تُركَّب له أي شاشة إدارية. الصلاحيات الحقيقية تُفرض من الخادم حين يوجد، لا من هذه الواجهة.',
     range: { d7: '٧ أيام', d30: '٣٠ يومًا', d90: '٩٠ يومًا' },
     cards: { signups: 'تسجيلات اليوم', subs: 'مشتركون نشطون', revenue: 'إيراد الشهر', completion: 'إكمال الدروس' },
     chart: 'التسجيلات والإيراد',
@@ -296,7 +296,7 @@ const en: typeof ar = {
   home: {
     title: 'Home',
     lead: 'What is happening on the site today, and what needs you.',
-    previewNote: 'The panel is open for preview to any signed-in account. Real permissions are enforced by the server, not by this interface.',
+    previewNote: 'The panel is for the admin role only: a regular account sees a card that says so, and no admin screen is mounted for it. Real permissions are enforced by the server when there is one, not by this interface.',
     range: { d7: '7 days', d30: '30 days', d90: '90 days' },
     cards: { signups: 'Sign-ups today', subs: 'Active subscribers', revenue: 'Revenue this month', completion: 'Lesson completion' },
     chart: 'Sign-ups and revenue',

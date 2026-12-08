@@ -6,15 +6,11 @@ import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { REWARD, useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { speak } from '../lib/speech';
+import { Link } from 'react-router-dom';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
 
-const CARDS = [
-  { word: 'harvest', phonetic: '/ˈhɑː.vɪst/', ar: 'يحصد · يجمع المحصول من الأرض', en: 'to gather a crop from the ground' },
-  { word: 'bargain', phonetic: '/ˈbɑː.ɡɪn/', ar: 'صفقة رخيصة · شيء بسعر أقل من قيمته', en: 'something bought for less than it is worth' },
-  { word: 'fluent', phonetic: '/ˈfluː.ənt/', ar: 'يتحدث بطلاقة', en: 'able to speak easily and smoothly' },
-];
 
 export function Review() {
   const { t, lang } = useI18n();
@@ -25,8 +21,8 @@ export function Review() {
   /* The reader's own words come first: what they skipped or finished in the lesson is what today's review
      is made of. The sample cards stay behind them so the queue is never empty. */
   const own = [...s.wordsSkipped, ...s.wordsLearned].map((w) => ({ word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en }));
-  const cards = [...own.filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k), ...CARDS];
-  const card = cards[i % cards.length];
+  const cards = own.filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
+  const card = cards[i % Math.max(cards.length, 1)];
 
   const say = (text: string) => {
     setToast(text);
@@ -42,6 +38,25 @@ export function Review() {
     setI((v) => (v + 1) % cards.length);
   };
 
+
+  /* An account with no words yet gets a screen that says so and a way to start. A sample word would be reviewed
+     as if the reader had learned it, and the count above it would be a number nothing stands behind. */
+  if (cards.length === 0) {
+    return (
+      <Shell path="/review" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{r.title}</h1>}>
+        <div className="card flex flex-col items-center gap-2 px-4 py-6 text-center">
+          <b className="text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{r.empty.title}</b>
+          <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{r.empty.note}</span>
+          <Link to="/learn" className="mt-1 grid h-10 w-full place-items-center rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk">
+            {r.empty.learn}
+          </Link>
+          <Link to="/flashcards" className="grid h-10 w-full place-items-center rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2">
+            {r.empty.cards}
+          </Link>
+        </div>
+      </Shell>
+    );
+  }
 
   return (
     <Shell path="/review" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{r.title}</h1>}>
