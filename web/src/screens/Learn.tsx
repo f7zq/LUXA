@@ -167,7 +167,10 @@ function Review({ onOpen }: { onOpen: () => void }) {
         type="button"
         onClick={onOpen}
         disabled={due === 0}
-        className="h-9 flex-none rounded-[9px] bg-goldgrad px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn disabled:opacity-45"
+        className={
+          'min-h-[44px] flex-none rounded-[9px] px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-bold ' +
+          (due === 0 ? 'cursor-not-allowed border border-line bg-surface2 text-ink3' : 'bg-goldgrad text-goldInk shadow-goldBtn')
+        }
       >
         {r.cta}
       </button>

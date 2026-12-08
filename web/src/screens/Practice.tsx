@@ -178,14 +178,16 @@ export function Practice() {
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              onClick={() => nav('/flashcards')}
-              disabled={rows.length === 0}
-              className="mt-1 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2 disabled:opacity-45"
-            >
-              {p.words.cta}
-            </button>
+            {/* With nothing to practise there is no button at all: the line above already says why. */}
+            {rows.length === 0 ? null : (
+              <button
+                type="button"
+                onClick={() => nav('/flashcards')}
+                className="mt-1 h-11 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
+              >
+                {p.words.cta}
+              </button>
+            )}
           </section>
 
           <section className="order-5 rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:order-4">

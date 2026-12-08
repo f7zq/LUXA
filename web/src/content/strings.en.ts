@@ -2063,7 +2063,7 @@ cards: [
       title: 'Review due',
       dueFmt: '{n} due today',
       dueForms: { zero: 'words', one: 'word', two: 'words', few: 'words', many: 'words', other: 'words' },
-      dueNone: 'Nothing is due today',
+      dueNone: 'No words are due for review right now.',
       cta: 'Review now',
     },
     progress: { title: 'Your progress through the plan', fmt: '{a} of {b} lessons finished' },
