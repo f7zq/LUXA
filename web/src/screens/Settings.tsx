@@ -1634,7 +1634,7 @@ export function SettingsAppearance() {
                 onChange={(e) => set('tz', e.target.value)}
                 aria-label={a.tz}
                 dir="ltr"
-                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 ps-9 text-sm2 text-ink outline-none"
+                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 pe-9 text-sm2 text-ink outline-none"
               >
                 {zones.map((z) => (
                   <option key={z} value={z}>
@@ -1642,7 +1642,7 @@ export function SettingsAppearance() {
                   </option>
                 ))}
               </select>
-              <span className="pointer-events-none absolute start-3 rotate-90 text-ink3" aria-hidden="true">
+              <span className="pointer-events-none absolute end-3 rotate-90 text-ink3" aria-hidden="true">
                 <Icon name="chevron" size={13} />
               </span>
             </span>
