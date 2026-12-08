@@ -14,5 +14,6 @@ export function readScale(): number {
 }
 
 export function applyReadScale() {
-  document.documentElement.style.setProperty('--read-scale', String(readScale()));
+  const scale = readScale();
+  document.documentElement.style.setProperty('--read-scale', String(scale));
 }
