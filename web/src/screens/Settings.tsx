@@ -146,9 +146,9 @@ function countText(n: number, c: { one: string; two: string; few: string; many: 
 function Head({ title, n }: { title: string; n: number }) {
   const { t } = useI18n();
   return (
-    <h1 className="m-0 flex min-w-0 flex-wrap items-baseline gap-x-2 text-title font-bold leading-[1.25] text-ink">
-      <span className="min-w-0">{title}</span>
-      <span className="flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">{' '}{countText(n, t.settingsIA.counts)}</span>
+    <h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">
+      {title}{' '}
+      <span className="whitespace-nowrap text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">{countText(n, t.settingsIA.counts)}</span>
     </h1>
   );
 }
@@ -1809,6 +1809,8 @@ export function SettingsBilling() {
   /* اسم الباقة كما يعرفه المنتج: الأساسية وPlus وباقة الأطفال. */
   const PLAN_NAME: Record<string, string> = { free: a.planFree, pro: a.planPro, kids: a.planKids };
   /* تاريخ التجديد: سنة من بداية الاشتراك، وإلا فسنة من اليوم. */
+  /* no subscription means no renewal date to show, so the date is only computed for a paid plan */
+  const subscribed = store.plan !== 'free';
   const base = store.planSince ? new Date(store.planSince) : new Date();
   const renewAt = new Date(base.getFullYear() + 1, base.getMonth(), base.getDate());
   const renewLabel = new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(renewAt);
@@ -1841,16 +1843,34 @@ export function SettingsBilling() {
               {PLAN_NAME[store.plan] ?? PLAN_NAME.free}
             </span>
           </div>
-          <div className="flex items-center gap-3 px-3.5 py-3">
-            <span className="min-w-0 flex-1">
-              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.renew}</b>
-              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">
-                {v.renew ? fill(a.renewOn, { d: renewLabel }) : a.renewOff}
+          {subscribed ? (
+            <>
+              <div className="flex items-center gap-3 px-3.5 py-3">
+                <span className="min-w-0 flex-1">
+                  <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.renew}</b>
+                  <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">
+                    {v.renew ? fill(a.renewOn, { d: renewLabel }) : a.renewOff}
+                  </span>
+                </span>
+                <Switch on={Boolean(v.renew)} label={a.renew} onChange={() => set('renew', !v.renew)} />
+              </div>
+              <LinkRow icon="grad" title={a.pay} sub={a.paySub} onClick={() => nav('/subscription')} />
+            </>
+          ) : (
+            <div className="flex items-center gap-3 border-t border-line px-3.5 py-3">
+              <span className="min-w-0 flex-1">
+                <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.noSub}</b>
+                <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.noSubSub}</span>
               </span>
-            </span>
-            <Switch on={Boolean(v.renew)} label={a.renew} onChange={() => set('renew', !v.renew)} />
-          </div>
-          <LinkRow icon="grad" title={a.pay} sub={a.paySub} onClick={() => nav('/subscription')} />
+              <button
+                type="button"
+                onClick={() => nav('/subscription')}
+                className="h-9 flex-none rounded-full border border-gold/45 bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
+              >
+                {a.seePlans}
+              </button>
+            </div>
+          )}
         </Section>
 
         <Section title={a.invoiceData}>

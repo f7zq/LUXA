@@ -26,16 +26,19 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
      profile edited anywhere shows the same here. Everything a server owns keeps the approved sample value. */
   const { s } = useStore();
   const name = member ? member.name : s.profile.name || p.name;
-  const bio = member ? member.bio : s.profile.bio || p.bio;
+  /* a new account has no bio, and the screen says nothing instead of borrowing the sample one */
+  const bio = member ? member.bio : s.profile.bio;
   const initial = member ? member.initials : name.slice(0, 1);
-  const handle = member ? member.handle : s.profile.username ? HANDLE_PREFIX + s.profile.username : p.handle;
-  const stats = p.stats.map((st) =>
-    st.id === 'posts'
-      ? { ...st, value: String(member ? member.posts : s.posts.length + p.posts.length) }
-      : st.id === 'level'
-        ? { ...st, value: String(member ? st.value : 1 + Math.floor(s.points / 100)) }
-        : st,
-  );
+  const handle = member ? member.handle : s.profile.username ? HANDLE_PREFIX + s.profile.username : '';
+  /* the reader's own numbers are counted from what this device holds: posts written, points earned, and a
+     follower graph this build does not have, so those two read zero rather than a sample figure */
+  const stats = p.stats.map((st) => {
+    if (member) return st.id === 'posts' ? { ...st, value: String(member.posts) } : st;
+    if (st.id === 'posts') return { ...st, value: String(s.posts.length) };
+    if (st.id === 'level') return { ...st, value: String(1 + Math.floor(s.points / 100)) };
+    if (st.id === 'followers' || st.id === 'following') return { ...st, value: '0' };
+    return st;
+  });
 
   /* The toast only claims what actually happened: a refused copy says so instead of thanking the reader. */
   const copyLink = () => {
@@ -99,7 +102,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
           </div>
         </div>
 
-        <span className="self-start text-[calc(10.5px*var(--ui-scale,1))] text-ink3" dir="ltr">{handle}</span>
+        {handle ? <span className="self-start text-[calc(10.5px*var(--ui-scale,1))] text-ink3" dir="ltr">{handle}</span> : null}
         {bio ? <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{bio}</p> : null}
 
         {member ? null : (

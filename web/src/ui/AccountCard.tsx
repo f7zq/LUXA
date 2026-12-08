@@ -57,7 +57,8 @@ export function AccountMenu() {
   const handle = s.profile.username ? HANDLE_PREFIX + s.profile.username : '';
   const level = 1 + Math.floor(s.points / 100);
   /* the followers figure is the same one the profile page shows, so the two never disagree */
-  const followers = t.profile.stats.find((st) => st.id === 'followers')?.value ?? '0';
+  /* the follower figure is the profile's own: this build has no follower graph, so it is zero */
+  const followers = '0';
 
   const face = (size: string) => (
     <span
