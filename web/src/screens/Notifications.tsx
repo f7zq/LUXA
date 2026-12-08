@@ -72,7 +72,7 @@ export function Notifications() {
       kind: x.kind,
       handle: x.handle,
     }));
-  }, [s.stress, s.notifRead, n.items, prefs, lang]);
+  }, [s.stress, s.notifRead, prefs, lang]);
   const [tab, setTab] = useState<'activity' | 'prefs'>('activity');
   /* Sixty notices at a time, with the next sixty a press away: a thousand rows do not all have to be in the page
      for the reader to reach the end of them. */

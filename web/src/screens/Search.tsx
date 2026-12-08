@@ -103,12 +103,6 @@ export function Search() {
   /* the number the count line and the tab chips both read */
   const countN = view === 'content' ? shown.length : memberMatches.length;
 
-  const counts = useMemo(() => {
-    const byKind = { all: matched.length, word: 0, lesson: 0, library: 0 } as Record<Kind | 'all', number>;
-    for (const r of matched) byKind[r.kind] += 1;
-    return byKind;
-  }, [matched]);
-
   return (
     <Shell path="/search" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
@@ -144,6 +138,10 @@ export function Search() {
             ) : null}
           </div>
         </div>
+
+        {emptyQ ? (
+          <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.searchHint}</p>
+        ) : null}
 
         {s.stress || emptyQ ? null : (
           <div className="flex items-center gap-1.5" data-search-tabs="1">
@@ -229,7 +227,6 @@ export function Search() {
               }
             >
               {k === 'all' ? d.all : d[('kind_' + k) as K]}
-              <span className={'ms-1.5 ' + (kind === k ? 'text-goldBright/70' : 'text-ink3')}>{counts[k]}</span>
             </button>
           ))}
         </div>

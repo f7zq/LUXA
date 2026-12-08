@@ -15,12 +15,8 @@ import { Link } from 'react-router-dom';
    وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
 
 
-const ITEMS = [
-  { id: 'p1', sentence: 'She ____ to the market every morning.', options: ['go', 'goes', 'going', 'gone'], right: 1 },
-  { id: 'p2', sentence: 'I ____ here since 2020.', options: ['live', 'lived', 'have lived', 'living'], right: 2 },
-  { id: 'p3', sentence: 'They ____ the report before the meeting.', options: ['finish', 'finished', 'finishing', 'finishes'], right: 1 },
-];
-const TOTAL = 15;
+const ITEMS: { id: string; sentence: string; options: string[]; right: number }[] = [];
+const TOTAL = ITEMS.length;
 
 export function Placement() {
   const { t, lang } = useI18n();
@@ -48,7 +44,7 @@ export function Placement() {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
   };
-  const item = ITEMS[idx];
+  const item = ITEMS.length ? ITEMS[idx] : null;
   /* نتيجة مفهومة: عدد الصحيح من اللي أجابه، ومنه وحدة البداية — بلا رموز. */
   const [right, setRight] = useState(snap?.right ?? 0);
   const [answered, setAnswered] = useState(snap?.answered ?? 0);
@@ -78,7 +74,7 @@ export function Placement() {
   const showCard = level !== null && (done || step === 0);
 
   const choose = (i: number) => {
-    if (picked !== null || done) return;
+    if (picked !== null || done || !item) return;
     setPicked(i);
     const wasRight = i === item.right;
     const nextRight = right + (wasRight ? 1 : 0);
@@ -155,6 +151,8 @@ export function Placement() {
             <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{p.adaptive}</span>
           </div>
 
+          {item ? (
+          <>
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-4">
             <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{p.prompt}</span>
             <p className="m-0 mt-2 text-center text-[calc(12.5px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
@@ -189,6 +187,10 @@ export function Placement() {
               </li>
             ))}
           </ul>
+          </>
+          ) : (
+            <p className="card m-0 p-4 text-center text-base2 text-ink2">{p.empty}</p>
+          )}
 
           </>
           )}

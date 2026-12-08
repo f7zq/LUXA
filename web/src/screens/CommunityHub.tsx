@@ -56,7 +56,7 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
     refs[k].current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const options = [d.opt1, d.opt2, d.opt3, d.opt4];
+  const options: string[] = [];
 
   const body = (
       <>
@@ -89,9 +89,9 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
           <section className="card flex flex-col gap-2.5 p-3.5">
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.dailyTitle}</h2>
-              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.dailyLabel}</span>
+              {d.dailyQ ? <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.dailyLabel}</span> : null}
             </div>
-            <p className="m-0 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.dailyQ}</p>
+            <p className="m-0 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.dailyQ || d.dailyEmpty}</p>
             <div className="flex flex-col gap-1.5">
               {options.map((o, i) => {
                 const on = picked === i;
@@ -127,10 +127,10 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
         <div ref={refs.discuss} className="grid gap-3 md:grid-cols-2">
           <section className="card flex flex-col gap-2 p-3.5">
             <h2 className="m-0 text-end text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.discussTitle}</h2>
-            <span className="text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.discussLine}</span>
+            <span className="text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.discussLine || d.discussEmpty}</span>
             <div className="flex items-center justify-end gap-1.5">
-              <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{d.day}</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{d.time}</span>
+              {d.day ? <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{d.day}</span> : null}
+              {d.time ? <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{d.time}</span> : null}
             </div>
             <Link
               to="/rooms"

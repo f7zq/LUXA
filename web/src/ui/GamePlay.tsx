@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
 import { Icon } from './icons';
@@ -300,18 +300,18 @@ function Guess({ words, onScore, onFinish }: BodyProps) {
   const wrong = tried.filter((l) => !letters.includes(l)).length;
   const solved = letters.every((l) => !/[a-z]/.test(l) || tried.includes(l));
   const lost = wrong >= 6;
-  const next = () => {
+  const next = useCallback(() => {
     setTried([]);
     if (i + 1 >= ROUNDS) onFinish();
     else setI(i + 1);
-  };
+  }, [i, onFinish]);
   useEffect(() => {
     if (solved || lost) {
       if (solved) onScore(10);
       const id = window.setTimeout(next, 900);
       return () => window.clearTimeout(id);
     }
-  }, [solved, lost]);
+  }, [solved, lost, next, onScore]);
   return (
     <div className="flex flex-col gap-2.5">
       <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{p.guessHint.replace('{n}', num(6 - wrong, lang))}</span>

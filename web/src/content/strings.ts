@@ -2759,6 +2759,7 @@ export const mistakes = {
 };
 
 export const placement = {
+  empty: 'لا يوجد سؤال بعد',
   title: 'اختبار تحديد المستوى',
   kicker: 'PLACEMENT TEST',
   kickerAr: 'اختبار تحديد المستوى',
@@ -3536,6 +3537,7 @@ export const welcome = {
 };
 
 export const searchPage = {
+  searchHint: 'اكتب للبحث',
   title: 'البحث',
   kicker: 'ONE SEARCH ACROSS ALL THE CONTENT',
   kickerAr: 'بحث واحد في كل المحتوى',
@@ -3585,17 +3587,19 @@ export const communityHub = {
   tab_stories: 'قصص النجاح',
   dailyTitle: 'سؤال اليوم',
   dailyLabel: 'إجابة النموذج',
-  dailyQ: 'ما الفرق بين context و content؟',
-  opt1: 'context = السياق الذي تظهر فيه الكلمة',
-  opt2: 'content = المحتوى نفسه',
-  opt3: 'الاثنان واحد',
-  opt4: 'لا أجد وقتًا للقراءة عن الاستخدام',
+  dailyEmpty: 'لا يوجد سؤال اليوم',
+  dailyQ: '',
+  opt1: '',
+  opt2: '',
+  opt3: '',
+  opt4: '',
   hint: 'ستظهر الإجابة بعد اختيارك.',
   chosen: 'تم اختيار إجابتك.',
   discussTitle: 'نقاش الأسبوع',
-  discussLine: 'ورقة النقاش: الخميس ٨:٠٠ مساء · غرفة الصوت',
-  day: 'الخميس',
-  time: '٨:٠٠ مساء',
+  discussEmpty: 'لا يوجد نقاش هذا الأسبوع',
+  discussLine: '',
+  day: '',
+  time: '',
   memberTitle: 'عضو الشهر',
   memberLine: 'يتم اختياره من فريق المجتمع كل أول شهر',
   memberChip: 'لم يُحدَّد بعد',
