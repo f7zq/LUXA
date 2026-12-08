@@ -421,7 +421,7 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
                               {f.member ? (
                                 <button
                                   type="button"
-                                  aria-label={t.mentions.replyTo.replace('{name}', f.author)}
+                                  aria-label={t.mentions.replyOnAnswer.replace('{name}', f.author).replace('{author}', story.author).replace('{text}', f.text.length > 30 ? f.text.slice(0, 30) + '…' : f.text)}
                                   onClick={() => {
                                     setText((v) => startWithMention(v, handleOf(f.member!)));
                                     setOpen(key);
@@ -469,6 +469,7 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
                       <button
                         type="button"
                         data-add={kind}
+                        aria-label={(kind === 'good' ? d.goodPh : d.fixPh) + ' · ' + story.author + ': ' + (story.body.length > 30 ? story.body.slice(0, 30) + '…' : story.body)}
                         onClick={() => {
                           setText('');
                           setOpen(key);

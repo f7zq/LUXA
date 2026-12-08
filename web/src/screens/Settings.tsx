@@ -779,6 +779,7 @@ export function SettingsProfile() {
             <button
               type="button"
               data-pf="save"
+              aria-label={pf.saveProfile}
               disabled={!dirty}
               onClick={() => {
                 setProfile({ name: name.trim(), bio: bio.trim(), ...(avatarDraft !== null ? { avatar: avatarDraft } : {}) });
@@ -822,6 +823,7 @@ export function SettingsProfile() {
                 setProfile({ username: uname });
                 say(af.usernameSaved);
               }}
+              aria-label={pf.saveUsername}
               className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
             >
               {pf.save}
@@ -985,6 +987,7 @@ export function SettingsProfile() {
                 setProfile({ name: name.trim(), bio: bio.trim() });
                 say(pf.saved);
               }}
+              aria-label={pf.savePending}
               className="h-10 flex-none rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
             >
               {pf.save}

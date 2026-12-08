@@ -140,7 +140,7 @@ export function AdminUsers() {
               (role === r ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
             }
           >
-            {r === 'all' ? u.all : u.roles[r]}
+            {r === 'all' ? u.allRoles : u.roles[r]}
           </button>
         ))}
       </div>
@@ -157,7 +157,7 @@ export function AdminUsers() {
               (state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
             }
           >
-            {s === 'all' ? u.all : u.states[s]}
+            {s === 'all' ? u.allStates : u.states[s]}
           </button>
         ))}
       </div>

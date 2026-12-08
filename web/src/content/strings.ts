@@ -2045,6 +2045,8 @@ export const profile = {
   handle: 'UR_mostafa · انضم في ٢٠٢٥',
   bio: 'أتعلم الإنجليزية كل يوم وأشارك ما أتعلمه. مهتم بالتصميم والمجتمعات، وأحب خوض تحدّي المفردات قبل النوم.',
   edit: 'تعديل الملف',
+  editHeader: 'تعديل الملف من الترويسة',
+  editTab: 'تعديل الملف من التابات',
   menu: {
     copy: 'نسخ رابط الملف',
     share: 'مشاركة الملف',
@@ -2227,6 +2229,9 @@ export const profile = {
     name: 'الاسم',
     bio: 'نبذة',
     save: 'حفظ',
+    saveProfile: 'حفظ بيانات الملف',
+    saveUsername: 'حفظ اسم المستخدم',
+    savePending: 'حفظ التغييرات غير المحفوظة',
     saved: 'تم حفظ الملف',
     unsaved: 'لديك تغييرات غير محفوظة',
     discard: 'تجاهل',
@@ -3778,6 +3783,8 @@ export const mentions = {
   hint: 'اكتب @ لإشارة عضو',
   reply: 'رد',
   replyTo: 'الرد على {name}',
+  replyOnPost: 'الرد على منشور {author}: {text}',
+  replyOnAnswer: 'الرد على {name} في منشور {author}: {text}',
   remove: 'إزالة الإشارة',
 };
 

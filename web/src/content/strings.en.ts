@@ -2107,6 +2107,8 @@ cards: [
     handle: 'UR_mostafa · joined 2025',
     bio: 'I learn English every day and share what I learn. I care about design and communities, and I like a vocabulary challenge before I sleep.',
     edit: 'Edit profile',
+    editHeader: 'Edit profile from the header',
+    editTab: 'Edit profile from the tabs',
     menu: {
       copy: 'Copy the profile link',
       share: 'Share the profile',
@@ -2289,6 +2291,9 @@ cards: [
       name: 'Name',
       bio: 'Bio',
       save: 'Save',
+      saveProfile: 'Save profile details',
+      saveUsername: 'Save username',
+      savePending: 'Save unsaved changes',
       saved: 'Profile saved',
       unsaved: 'You have unsaved changes',
       discard: 'Discard',
@@ -3781,6 +3786,8 @@ cards: [
     hint: 'Type @ to mention a member',
     reply: 'Reply',
     replyTo: 'Reply to {name}',
+    replyOnPost: 'Reply to a post by {author}: {text}',
+    replyOnAnswer: 'Reply to {name} on a post by {author}: {text}',
     remove: 'Remove the mention',
   },
   cropper: {

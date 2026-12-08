@@ -138,6 +138,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
           <button
             type="button"
             onClick={() => nav('/settings')}
+            aria-label={p.editHeader}
             className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
           >
             {p.edit}
@@ -184,7 +185,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
           <button
             type="button"
             onClick={() => nav('/settings')}
-            aria-label={p.edit}
+            aria-label={p.editTab}
             className="grid h-10 w-10 flex-none place-items-center rounded-[10px] border border-line bg-surface2 text-ink2"
           >
             <Icon name="settings" size={15} />
