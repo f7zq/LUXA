@@ -130,7 +130,7 @@ export function AdminContent() {
           : s === 'scheduled'
             ? 'border-gold/25 text-goldBright/70'
             : 'border-line text-ink2';
-    return <span className={'rounded-full border px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' + tone}>{d.states[s]}</span>;
+    return <span className={'whitespace-nowrap rounded-full border px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' + tone}>{d.states[s]}</span>;
   };
 
   return (
@@ -236,8 +236,8 @@ export function AdminContent() {
                         <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           <th className="p-2 text-start font-semibold">{d.cols.title}</th>
                           <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.unit}</th>
-                          <th className="p-2 text-start font-semibold">{d.cols.level}</th>
-                          <th className="p-2 text-start font-semibold">{d.cols.state}</th>
+                          <th className="w-[42px] whitespace-nowrap p-1.5 text-start font-semibold sm:p-2">{d.cols.level}</th>
+                          <th className="whitespace-nowrap p-1.5 text-start font-semibold sm:p-2">{d.cols.state}</th>
                           <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.minutes}</th>
                           <th className="w-14 p-2" />
                         </tr>
@@ -245,15 +245,15 @@ export function AdminContent() {
                       <tbody>
                         {list.map((l) => (
                           <tr key={l.id} className="border-b border-line last:border-0">
-                            <td className="max-w-[240px] p-2">
+                            <td className="max-w-[150px] min-w-0 p-1.5 sm:max-w-[240px] sm:p-2">
                               <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{tr(l.title) || '—'}</b>
                               <span className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3 sm:hidden">{tr(l.unit)}</span>
                             </td>
                             <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2 sm:table-cell">{tr(l.unit)}</td>
-                            <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{l.level}</td>
-                            <td className="p-2">{statePill(l.state)}</td>
+                            <td className="whitespace-nowrap p-1.5 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink2 sm:p-2">{l.level}</td>
+                            <td className="whitespace-nowrap p-1.5 sm:p-2">{statePill(l.state)}</td>
                             <td className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{l.minutes}</td>
-                            <td className="p-2 text-end">
+                            <td className="w-12 whitespace-nowrap p-1.5 text-end sm:w-14 sm:p-2">
                               <button
                                 type="button"
                                 onClick={() => setDraft(l)}

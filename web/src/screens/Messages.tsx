@@ -101,6 +101,11 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
     if (composeSignal > 0) setCompose(true);
   }, [composeSignal]);
 
+  /* the requests tab only exists while a request is waiting: once the last one is handled the list goes back */
+  useEffect(() => {
+    if (tab === 'requests' && requests.length === 0) setTab('all');
+  }, [tab, requests.length]);
+
   useEffect(() => {
     if (!toast) return;
     threadState.toast = '';
@@ -222,8 +227,8 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         </button>
       </div>
 
-      <div className="grid grid-cols-4 gap-1 rounded-[10px] border border-line bg-surface3 p-1">
-        {(['all', 'unread', 'groups', 'requests'] as const).map((k) => (
+      <div className={'grid gap-1 rounded-[10px] border border-line bg-surface3 p-1 ' + (requests.length > 0 ? 'grid-cols-4' : 'grid-cols-3')}>
+        {(requests.length > 0 ? (['all', 'unread', 'groups', 'requests'] as const) : (['all', 'unread', 'groups'] as const)).map((k) => (
           <button
             key={k}
             type="button"
@@ -240,7 +245,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
           >
             {k === 'all' ? m.tabs.all : k === 'unread' ? m.tabs.unread : k === 'groups' ? m.tabs.groups : m.tabs.requests}
             {k === 'requests' && requests.length > 0 ? (
-              <span className="ms-1 font-en text-[calc(9.5px*var(--ui-scale,1))] text-goldBright">{num(requests.length)}</span>
+              <span className="ms-1 rounded-full bg-surface3 px-1 font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{num(requests.length)}</span>
             ) : null}
           </button>
         ))}
@@ -416,7 +421,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
                     <span className="fixed inset-0 z-20" onClick={() => setMenuFor(null)} />
                     <div
                       data-row-panel={c.id}
-                      className="absolute end-1 top-[calc(100%-6px)] z-30 w-[200px] rounded-[12px] border border-line bg-surface2 p-1.5 shadow-lg"
+                      className="absolute end-1 top-full z-30 mt-1 w-[200px] rounded-[12px] border border-line bg-surface2 p-1.5 shadow-lg"
                     >
                       <p className="m-0 px-2 pb-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] font-bold text-ink3">{rm.notify}</p>
                       {(['all', 'mentions', 'mute'] as const).map((k) => (
@@ -867,7 +872,16 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                 className="h-9 min-w-0 flex-1 rounded-full border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
               />
               <span className="flex-none text-[calc(11px*var(--ui-scale,1))] text-ink3">
-                {th.findResults} · <span className="font-en">{shown.length}</span>
+                {indexOf.length === 0 ? (
+                  th.findNone
+                ) : (
+                  <>
+                    {th.findResults}
+                    <span className="ms-1.5 rounded-full bg-surface3 px-1.5 text-[calc(10px*var(--ui-scale,1))] text-ink2">
+                      {new Intl.NumberFormat(lang, { useGrouping: false }).format(indexOf.length)}
+                    </span>
+                  </>
+                )}
               </span>
               <button
                 type="button"

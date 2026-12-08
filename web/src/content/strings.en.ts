@@ -950,6 +950,7 @@ export const en: Dict = {
       findLabel: 'Search conversation',
       findResults: 'matches',
       findEmpty: 'No message in this conversation matches your search.',
+    findNone: 'No results',
       findClose: 'Close search',
       back: 'Back',
       menu: 'Conversation options',

@@ -756,6 +756,7 @@ export const messages = {
     findLabel: 'البحث في المحادثة',
     findResults: 'رسالة مطابقة',
     findEmpty: 'لا توجد رسالة في هذه المحادثة تطابق بحثك.',
+    findNone: 'لا توجد نتائج',
     findClose: 'إغلاق البحث',
     typing: 'يكتب الآن...',
     placeholder: '⟦اكتب|اكتبي⟧ رسالة...',
