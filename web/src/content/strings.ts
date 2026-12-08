@@ -3484,7 +3484,7 @@ export const orders = {
 };
 
 export const welcome = {
-  title: '⟦كمّل بياناتك|كمّلي بياناتك|استكمال البيانات⟧',
+  title: '⟦أكمل بياناتك|أكملي بياناتك|استكمال البيانات⟧',
   photoLabel: 'صورتك',
   changePhoto: 'تغيير الصورة',
   nameLabel: 'الاسم الذي سيظهر',
@@ -3498,7 +3498,7 @@ export const welcome = {
   pickSub: 'اختر مستوى واحدًا، ويُفتح لك أول درس يناسبه.',
   pickNow: 'اختيارك الآن: {level}.',
   pickEffect: 'أول درس يبدأ من هذا المستوى، وتستطيع تغييره من الإعدادات في أي وقت.',
-  save: 'حفظ وكمّل',
+  save: 'حفظ ومتابعة',
 };
 
 export const searchPage = {
@@ -3889,14 +3889,14 @@ export const errorPage = {
 /* The three choices the member makes once, right after the account steps: interface language, what they
    want to see first, and the level they start from. Local only, like everything else on this build. */
 export const onboarding = {
-  title: 'خلّينا نظبّط تجربتك',
-  sub: 'ثلاث اختيارات سريعة، وتقدر تغيّرها في أي وقت من الإعدادات.',
+  title: 'لنضبط تجربتك',
+  sub: 'ثلاثة اختيارات سريعة، ويمكنك تغييرها في أي وقت من الإعدادات.',
   langTitle: 'لغة الواجهة',
   interestsTitle: 'ما الذي يهمك أكثر؟',
-  levelTitle: 'مستواك في الإنجليزي',
+  levelTitle: 'مستواك في اللغة الإنجليزية',
   levels: ['مبتدئ', 'متوسط', 'متقدم'],
   interests: ['القراءة', 'الاستماع', 'المحادثة', 'المفردات', 'الألعاب', 'المجتمع'],
-  start: 'يلا نبدأ',
+  start: 'لنبدأ',
   skip: 'تخطّي',
 };
 
