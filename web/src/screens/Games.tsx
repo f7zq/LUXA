@@ -95,9 +95,13 @@ export function Games() {
       : boardMode === 'alias'
         ? (s.boardAlias || '').trim() || g.member
         : (s.profile.name || '').trim();
+  /* A board is a ranking: the most points first, and the printed rank is the row's place after sorting, so a
+     reader with no points sits last instead of above someone with more. */
   const board = g.board
     .map((r) => (r.id === 'b4' ? { ...r, name: meName || r.name, points: s.points } : r))
-    .filter((r) => (r.id === 'b4' ? Boolean(meName) : true));
+    .filter((r) => (r.id === 'b4' ? Boolean(meName) : true))
+    .sort((a, b) => Number(b.points) - Number(a.points))
+    .map((r, i) => ({ ...r, rank: i + 1 }));
   const top3 = board.slice(0, 3);
 
   return (
