@@ -40,6 +40,9 @@ const KIND_ICON: Record<Kind, IconName> = { story: 'book', dialog: 'message', ar
 /* الكارت اللي فوق: نفس القصة الأولى، متوقفة عند 42% */
 const CONTINUE = { id: 'a1', pct: 42 };
 
+/* مستوى الحساب الحالي كما هو في /level-test؛ المقارنة في القائمة تُبنى عليه. */
+const READER_LEVEL = 'A2';
+
 export function Library() {
   const { t, lang } = useI18n();
   const L = t.library;
@@ -105,9 +108,23 @@ export function Library() {
     URL.revokeObjectURL(el.href);
   };
 
+  /* المستوى يُشرح بمقارنة بما يعرفه القارئ، لا بحرف رمز وحده؛ والمدة بالكلمات حتى لا يُقرأ ٥ كأنه ٥٠. */
+  const minutesWords = ['', 'دقيقة واحدة', 'دقيقتان', 'ثلاث دقائق', 'أربع دقائق', 'خمس دقائق', 'ست دقائق', 'سبع دقائق', 'ثماني دقائق', 'تسع دقائق', 'عشر دقائق'];
+  const minutesText = (n: number) => (lang === 'ar' && n >= 1 && n <= 10 ? minutesWords[n] : count(n, lang, L.minuteForms));
+  const compare = (lv: string) => {
+    const order = ['A1', 'A2', 'B1', 'B2', 'C1'];
+    const here = order.indexOf(READER_LEVEL);
+    const there = order.indexOf(lv);
+    if (there === here) return L.levelSame;
+    return there < here ? L.levelEasier : L.levelHarder;
+  };
   const meta = (i: Item) => (
     <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-      {kindName(i.kind)} · {fill(L.levelValue, { l: i.level })} · {count(i.minutes, lang, L.minuteForms)}
+      {kindName(i.kind)} · {L.levelLead}{' '}
+      <bdi dir="ltr" className="font-en">
+        {i.level}
+      </bdi>
+      : {compare(i.level)} · {minutesText(i.minutes)}
     </span>
   );
 
@@ -274,7 +291,9 @@ export function Library() {
                       style={{ background: 'radial-gradient(120% 90% at 82% 0%, rgba(212,175,55,0.16), transparent 62%)' }}
                     />
                     <span className="absolute start-2.5 top-2 rounded-full border border-gold/40 px-1.5 py-0.5 text-[calc(8.5px*var(--ui-scale,1))] font-semibold text-goldBright">
-                      {fill(L.levelValue, { l: i.level })}
+                      <bdi dir="ltr" className="font-en">
+                        {i.level}
+                      </bdi>
                     </span>
                     <span className="grid h-10 w-10 place-items-center rounded-[10px] border border-gold/35 bg-bg/50 text-goldBright">
                       <Icon name={KIND_ICON[i.kind]} size={17} />
