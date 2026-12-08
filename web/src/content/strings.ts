@@ -1931,6 +1931,7 @@ export const profile = {
   tabs: {
     posts: 'المنشورات',
     achievements: 'الإنجازات',
+    points: 'النقاط',
     stories: 'القصص',
   },
   emptyPosts: 'لا توجد منشورات على ملفك بعد. كل ما تكتبه في الرئيسية يظهر هنا.',

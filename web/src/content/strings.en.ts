@@ -1992,6 +1992,7 @@ export const en: Dict = {
     tabs: {
       posts: 'Posts',
       achievements: 'Achievements',
+      points: 'Points',
       stories: 'Stories',
     },
     emptyPosts: 'Nothing on your profile yet. Anything you write on the home screen shows up here.',

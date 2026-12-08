@@ -17,7 +17,7 @@ const RULES: { key: 'word' | 'practice' | 'game' | 'lesson' | 'assessment'; n: n
 /** One level is 100 points: the same step the account card already uses. */
 const LEVEL_STEP = 100;
 
-export function Points() {
+export function Points({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, lang } = useI18n();
   const d = t.pointsPage;
   const { s } = useStore();
@@ -27,8 +27,7 @@ export function Points() {
   const when = (at: string) =>
     new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(at));
 
-  return (
-    <Shell path="/points" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+  const body = (
       <div className="flex flex-col gap-3">
         <section className="card p-4">
           <span className="text-meta text-ink3">{d.balance}</span>
@@ -84,6 +83,11 @@ export function Points() {
 
         <p className="m-0 text-[10px] leading-[1.9] text-ink3">{d.local}</p>
       </div>
+    );
+  if (embedded) return body;
+  return (
+    <Shell path="/points" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+      {body}
     </Shell>
   );
 }

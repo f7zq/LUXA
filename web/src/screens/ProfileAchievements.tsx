@@ -9,7 +9,7 @@ import { ProfileHeader, ProfileTabs } from './profileParts';
 /* 08 · 21 — الملف الشخصي · الإنجازات. نفس هيدر الملف الشخصي بالظبط (إصلاح عيب الموكاب 17)،
    وبعده ميداليات الأسبوع والشارات. «عرض الكل» بيفرد الميداليات بشرح كل واحدة. */
 
-export function ProfileAchievements() {
+export function ProfileAchievements({ embedded = false }: { embedded?: boolean } = {}) {
   const { t } = useI18n();
   const p = t.profile;
   const a = p.achPage;
@@ -22,11 +22,8 @@ export function ProfileAchievements() {
     window.setTimeout(() => setToast(''), 2000);
   };
 
-  return (
-    <Shell
-      path="/profile/achievements"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}
-    >
+  const body = (
+      <>
       <div className="flex flex-col gap-3">
 
         <ProfileHeader say={say} />
@@ -90,6 +87,15 @@ export function ProfileAchievements() {
         </section>
       </div>
       {toast ? <Toast text={toast} /> : null}
+      </>
+    );
+  if (embedded) return body;
+  return (
+    <Shell
+      path="/profile/achievements"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}
+    >
+      {body}
     </Shell>
   );
 }

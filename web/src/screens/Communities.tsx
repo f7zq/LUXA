@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { CommunityHub } from './CommunityHub';
 import { Link } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Shell } from '../ui/Shell';
@@ -33,6 +35,8 @@ export function Communities() {
   const kids = kidsMode(s);
   const selfHandle = s.profile.username ? 'UR_' + s.profile.username : '';
   const joined = s.joined.includes('featured');
+  const [params] = useSearchParams();
+  const [mode, setMode] = useState<'list' | 'hub'>(params.get('tab') === 'hub' ? 'hub' : 'list');
   const [filter, setFilter] = useState<'all' | 'posts' | 'comments'>('all');
   const [liked, setLiked] = useState(false);
   const [commenting, setCommenting] = useState(false);
@@ -61,7 +65,30 @@ export function Communities() {
 
   return (
     <Shell path="/communities" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{c.title}</h1>}>
+      {/* C2 صار تبويبًا داخل C1 كما في 12-SITE-IA: نفس السطح، وصف الأقراص هو الموجود أصلًا. */}
+      <ul className="mt-3 grid list-none grid-cols-2 gap-2 p-0">
+        {[
+          { key: 'list' as const, label: c.title },
+          { key: 'hub' as const, label: t.communityHub.title },
+        ].map((m) => (
+          <li key={m.key}>
+            <button
+              type="button"
+              aria-pressed={mode === m.key}
+              onClick={() => setMode(m.key)}
+              className={
+                'h-10 w-full rounded-[10px] px-2 text-[11px] font-semibold ' +
+                (mode === m.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
+              }
+            >
+              {m.label}
+            </button>
+          </li>
+        ))}
+      </ul>
 
+      {mode === 'hub' ? <CommunityHub embedded /> : (
+      <>
       <div className="mt-3 flex items-baseline justify-between gap-2">
         <h2 className="m-0 text-base2 font-bold text-ink">{c.yourTitle}</h2>
         <span className="text-[11px] text-ink3">
@@ -365,6 +392,8 @@ export function Communities() {
           </div>
         </div>
       ) : null}
+      </>
+      )}
     </Shell>
   );
 }

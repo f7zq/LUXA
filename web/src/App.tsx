@@ -1,5 +1,5 @@
 import { Suspense, lazy, type ComponentType } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MOCKUPS } from './mockups';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
@@ -100,7 +100,6 @@ const AdminReportsPanel = screen(() => import('./admin/AdminReports'), 'AdminRep
 const AdminMessages = screen(() => import('./admin/AdminMessages'), 'AdminMessages');
 const AdminSupport = screen(() => import('./admin/AdminSupport'), 'AdminSupport');
 const AdminSettings = screen(() => import('./admin/AdminSettings'), 'AdminSettings');
-const MemberProfile = screen(() => import('./screens/MemberProfile'), 'MemberProfile');
 const NotFound = screen(() => import('./screens/NotFound'), 'NotFound');
 const Rooms = screen(() => import('./screens/Rooms'), 'Rooms');
 const Room = screen(() => import('./screens/Room'), 'Room');
@@ -227,6 +226,12 @@ export const ROUTE_REDIRECTS: Record<string, string> = {
   '/signin': '/login',
   /* 12-SITE-IA · طبقة التعلّم: L9 صار وضعًا داخل L8، وL12 وضعًا داخل L11. */
   '/questions': '/practice?mode=questions',
+  /* 12-SITE-IA · طبقة المجتمع: C10 وC11 صارا تبويبين داخل C9، وC12 حالة منه. */
+  '/community/hub': '/communities?tab=hub',
+  '/messages/reply': '/messages/thread?mode=reply',
+  '/messages/emoji': '/messages/thread?mode=emoji',
+  '/points': '/profile?tab=points',
+  '/profile/achievements': '/profile?tab=achievements',
   '/level-test': '/placement?mode=level',
   '/admin/hub': '/admin',
   '/admin/hub/reports': '/admin/reports',
@@ -287,6 +292,12 @@ function Loading() {
   );
 }
 
+/* C12: عنوان العضو يفتح الملف نفسه بحالة عضو، فلا صفحة ثانية للملف العام. */
+function ToMemberProfile() {
+  const { handle = '' } = useParams();
+  return <Navigate to={'/profile?member=' + encodeURIComponent(handle)} replace />;
+}
+
 export function App() {
   const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)])).filter(
     (r) => !(r in ROUTE_REDIRECTS),
@@ -309,7 +320,7 @@ export function App() {
           ))}
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/rooms/:id" element={kids ? <KidsSafe /> : <Room />} />
-          <Route path="/u/:handle" element={<MemberProfile />} />
+          <Route path="/u/:handle" element={<ToMemberProfile />} />
           <Route path="/admin/users/:id" element={kids ? <KidsSafe /> : <AdminUser />} />
           {routes.map((r) => {
             const Screen = BUILT[r];

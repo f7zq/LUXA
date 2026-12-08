@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
@@ -255,6 +255,11 @@ type Bubble = {
 };
 
 export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embedded?: boolean }) {
+  /* C7 وC8 حالتان داخل C6 كما في 12-SITE-IA: الردّ ومُنتقي الرموز يفتحان داخل المحادثة نفسها،
+     والعنوان القديم يهبط على الحالة عبر ?mode=. */
+  const [qs] = useSearchParams();
+  const asked = qs.get('mode');
+  const start: Mode = mode !== 'base' ? mode : asked === 'reply' || asked === 'emoji' ? (asked as Mode) : 'base';
   const { t, lang } = useI18n();
   /* A quoted line names the member who wrote it, so that name opens their page too. */
   const handleByName = Object.fromEntries(members.map((m) => [t.members[m.key].name, m.handle]));
@@ -316,8 +321,8 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
     ? list.map((msg, i) => (msg.text.toLowerCase().includes(query) ? i : -1)).filter((i) => i >= 0)
     : list.map((_, i) => i);
   const shown = indexOf.map((i) => list[i]);
-  const [reply, setReply] = useState<number | null>(mode === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
-  const [picker, setPicker] = useState(mode === 'emoji');
+  const [reply, setReply] = useState<number | null>(start === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
+  const [picker, setPicker] = useState(start === 'emoji');
   const [liked, setLiked] = useState<number[]>([]);
   const [menu, setMenu] = useState(false);
   const [muted, setMuted] = useState(threadState.muted);

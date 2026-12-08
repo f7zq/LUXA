@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
@@ -12,6 +12,10 @@ import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { imgFailed } from '../ui/img';
 import { useFocusTrap } from '../ui/FocusTrap';
+import { ProfileAchievements } from './ProfileAchievements';
+import { Points } from './Points';
+import { memberByHandle } from '../content/members';
+import { PLUS_MEMBER_NAMES } from '../admin/api';
 
 /* 07 · 20 — الملف الشخصي. الغلاف والإحصاء والتابات والمنشورات بأرقام الموكاب المعتمد.
    موكاب 20 كان بيعرض أرقام مختلفة عن موكاب 07 (18/246/132 والمستوى A2)، فاتوحّدت على أرقام موكاب 07.
@@ -19,23 +23,45 @@ import { useFocusTrap } from '../ui/FocusTrap';
 
 type Post = { id: string; name: string; time: string; body: string; word: string; wordLabel: string; wordsChip: string; image: string | null; likes: string; comments: string; shares: string; own?: boolean };
 
-export function Profile({ member }: { member?: MemberView } = {}) {
+export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
   const { t, lang } = useI18n();
   const p = t.profile;
-  const nav = useNavigate();
   const [params] = useSearchParams();
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2000);
   };
-  const [tab, setTab] = useState<ProfileTab>(params.get('tab') === 'stories' ? 'stories' : 'posts');
+  const tabParam = params.get('tab');
+  const [tab, setTab] = useState<ProfileTab>(
+    tabParam === 'stories' || tabParam === 'achievements' || tabParam === 'points' ? tabParam : 'posts',
+  );
   const [commentOn, setCommentOn] = useState<string | null>(null);
   /* The comment sheet opens over the profile and holds the keyboard while it is open. */
   const trap = useFocusTrap(commentOn !== null, () => setCommentOn(null));
   const [draft, setDraft] = useState('');
   const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
   const { s, toggleLike, toggleSave, addComment, pinComment } = useStore();
+
+  /* C12 صار حالة من C9 كما في 12-SITE-IA: الملف نفسه يعرض صاحب الحساب أو عضوًا يُطلب بـ?member=،
+     فلم تعد هناك صفحة ثانية للملف العام. */
+  const memberParam = params.get('member') ?? '';
+  const member = useMemo<MemberView | null | undefined>(() => {
+    if (givenMember) return givenMember;
+    if (!memberParam) return undefined;
+    const m = memberByHandle(memberParam);
+    const info = m ? t.members[m.key] : null;
+    if (!m || !info) return null;
+    const count = (t.home.posts as unknown as { handle?: string }[]).filter((x) => x.handle === m.handle).length;
+    return {
+      name: info.name,
+      handle: m.handle,
+      initials: info.initials,
+      posts: count,
+      plus: PLUS_MEMBER_NAMES.includes(info.name),
+      bio: t.memberProfile.localNote,
+    };
+  }, [givenMember, memberParam, t]);
 
   /* What the reader wrote on the home screen is on their profile too: one feed, two views. */
   const when = (iso: string) => new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
@@ -87,6 +113,20 @@ export function Profile({ member }: { member?: MemberView } = {}) {
     else say(t.failure.copyText);
   };
 
+  if (member === null) {
+    return (
+      <Shell
+        path="/profile"
+        head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.memberProfile.title}</h1>}
+      >
+        <section className="card flex flex-col gap-1.5 p-4">
+          <h1 className="m-0 text-[14px] font-bold text-ink">{t.memberProfile.notFound}</h1>
+          <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{t.memberProfile.notFoundNote}</p>
+        </section>
+      </Shell>
+    );
+  }
+
   return (
     <Shell
       path="/profile"
@@ -94,14 +134,11 @@ export function Profile({ member }: { member?: MemberView } = {}) {
     >
       <div className="flex flex-col gap-3">
 
-        <ProfileHeader say={say} member={member} />
+        <ProfileHeader say={say} member={member ?? undefined} />
 
         <ProfileTabs
           active={tab}
-          onPick={(k) => {
-            if (k === 'achievements' && !member) nav('/profile/achievements');
-            else setTab(k);
-          }}
+          onPick={(k) => setTab(k)}
         />
 
         {tab === 'posts' ? (
@@ -291,6 +328,10 @@ export function Profile({ member }: { member?: MemberView } = {}) {
             <p className="m-0 text-meta text-ink3">{t.memberProfile.localNote}</p>
           </section>
         ) : null}
+
+        {tab === 'achievements' && !member ? <ProfileAchievements embedded /> : null}
+
+        {tab === 'points' && !member ? <Points embedded /> : null}
 
         {tab === 'stories' ? (
           <section className="card flex flex-col items-center gap-1 p-6">

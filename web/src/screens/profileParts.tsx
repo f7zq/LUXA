@@ -11,7 +11,7 @@ import { imgFailed } from '../ui/img';
 /* الرأس المشترك لصفحات الملف الشخصي (07 · 08 · 09 / 20 · 21 · 22): الغلاف والأفاتار والاسم
    والإحصاء والتابات، عشان التلات تابات يبقى لهم نفس الهيدر بالظبط. */
 
-export type ProfileTab = 'posts' | 'achievements' | 'stories';
+export type ProfileTab = 'posts' | 'achievements' | 'points' | 'stories';
 
 /* Someone else's profile is the reader's own profile with the personal controls taken out: the same cover, the
    same header block, the same counts, so a visitor reads one page shape either way. */
@@ -179,7 +179,7 @@ export function ProfileTabs({ active, onPick }: { active: ProfileTab | null; onP
   const p = t.profile;
   return (
     <div className="flex gap-1.5 rounded-full border border-line bg-surface2 p-1">
-      {(['posts', 'achievements', 'stories'] as const).map((k) => (
+      {(['posts', 'achievements', 'points', 'stories'] as const).map((k) => (
         <button
           key={k}
           type="button"

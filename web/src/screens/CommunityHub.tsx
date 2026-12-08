@@ -26,7 +26,7 @@ const CLUBS: { name: string; sub: string; icon: IconName }[] = [
   { name: 'club3', sub: 'club3sub', icon: 'pencil' },
 ];
 
-export function CommunityHub() {
+export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) {
   const { t } = useI18n();
   const { s } = useStore();
   /* the kids plan reads the hub and writes nothing: no answer, no club join, no suggestion */
@@ -53,11 +53,8 @@ export function CommunityHub() {
 
   const options = [d.opt1, d.opt2, d.opt3, d.opt4];
 
-  return (
-    <Shell
-      path="/community/hub"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}
-    >
+  const body = (
+      <>
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-2">
@@ -240,6 +237,15 @@ export function CommunityHub() {
             { to: '/profile', icon: 'user', label: t.profile.title },
         ]}
       />
+      </>
+  );
+  if (embedded) return body;
+  return (
+    <Shell
+      path="/community/hub"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}
+    >
+      {body}
     </Shell>
   );
 }
