@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { useStore } from '../store';
+import { useStored } from '../lib/useStored';
 import { NextSteps } from '../ui/ScreenLinks';
 import { speak } from '../lib/speech';
 import { num } from '../lib/numbers';
@@ -19,9 +20,15 @@ import { num } from '../lib/numbers';
 export function Flashcards() {
   const { t, lang } = useI18n();
   const f = t.flashcards;
-  const [i, setI] = useState(0);
-  const [known, setKnown] = useState(0);
-  const [unsure, setUnsure] = useState(0);
+  /* The round survives a reload: the position in the deck and the two counts are kept on the device, so a
+     reader who comes back finds the round where they left it instead of at 1 of 2. */
+  const [round, setRound] = useStored<{ i: number; known: number; unsure: number }>('luxa-fc-round', { i: 0, known: 0, unsure: 0 });
+  const i = round.i;
+  const known = round.known;
+  const unsure = round.unsure;
+  const setI = (v: number | ((n: number) => number)) => setRound((r) => ({ ...r, i: typeof v === 'function' ? v(r.i) : v }));
+  const setKnown = (v: number | ((n: number) => number)) => setRound((r) => ({ ...r, known: typeof v === 'function' ? v(r.known) : v }));
+  const setUnsure = (v: number | ((n: number) => number)) => setRound((r) => ({ ...r, unsure: typeof v === 'function' ? v(r.unsure) : v }));
   const [toast, setToast] = useState<string | null>(null);
   const { s, masterWord, missWord, touch } = useStore();
   /* Saved and learned words join the deck, so a word kept on the lesson or dictionary screen comes back here. */
@@ -30,11 +37,7 @@ export function Flashcards() {
   /* A round ends when the deck ends. No wrap-around, and the counter can never pass the deck size. */
   const ended = cards.length > 0 && i >= cards.length;
   const card = ended || !cards.length ? null : cards[i];
-  const round = () => {
-    setI(0);
-    setKnown(0);
-    setUnsure(0);
-  };
+  const again = () => setRound({ i: 0, known: 0, unsure: 0 });
 
   const say = (text: string) => {
     setToast(text);
@@ -76,7 +79,7 @@ export function Flashcards() {
             <div className="mt-2.5 flex flex-col gap-2 lg:flex-row lg:items-center">
               <button
                 type="button"
-                onClick={round}
+                onClick={again}
                 className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
               >
                 {f.roundCta}
