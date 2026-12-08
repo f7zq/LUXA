@@ -7,6 +7,8 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { LevelTest } from './LevelTest';
 import { useLocation } from 'react-router-dom';
+import { useStored } from '../lib/useStored';
+import { Link } from 'react-router-dom';
 
 /* 68 · 69 — /placement. اختبار تحديد المستوى: سؤال اختيار من متعدد بعدّاد جولة وشريط تقدم،
    وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
@@ -35,13 +37,28 @@ export function Placement() {
     window.setTimeout(() => setToast(''), 2200);
   };
   const item = ITEMS[idx];
+  /* نتيجة مفهومة: عدد الصحيح من اللي أجابه، ومنه وحدة البداية — بلا رموز. */
+  const [right, setRight] = useState(0);
+  const [answered, setAnswered] = useState(0);
+  const [done, setDone] = useState(false);
+  const [history, setHistory] = useStored<{ at: string; unit: number; right: number; answered: number; manual?: boolean }[]>(
+    'luxa-placements',
+    [],
+  );
+  const unitOf = (r: number, a: number) => Math.min(5, Math.max(1, 1 + Math.floor((r / Math.max(a, 1)) * 4)));
 
   const choose = (i: number) => {
-    if (picked !== null) return;
+    if (picked !== null || done) return;
     setPicked(i);
+    const nextRight = right + (i === item.right ? 1 : 0);
+    const nextAnswered = answered + 1;
+    setRight(nextRight);
+    setAnswered(nextAnswered);
     window.setTimeout(() => {
       if (step >= TOTAL) {
-        say(p.doneToast);
+        const unit = unitOf(nextRight, nextAnswered);
+        setDone(true);
+        setHistory([{ at: new Date().toISOString(), unit, right: nextRight, answered: nextAnswered }, ...history].slice(0, 3));
         setPicked(null);
         return;
       }
@@ -127,6 +144,80 @@ export function Placement() {
               </li>
             ))}
           </ul>
+
+          {done ? (
+            <section className="rounded-[12px] border border-gold/40 bg-gold/[0.08] px-3.5 py-3">
+              <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.resultTitle}</h2>
+              <b className="mt-1 block text-[calc(14px*var(--ui-scale,1))] font-bold text-goldBright">
+                {p.resultStart.replace('{u}', num(unitOf(right, answered), lang))}
+              </b>
+              <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">
+                {p.resultWhy
+                  .replace('{r}', num(right, lang))
+                  .replace('{a}', num(answered, lang))
+                  .replace('{u}', num(unitOf(right, answered), lang))}
+              </p>
+              <Link
+                to="/lesson"
+                className="mt-2 grid h-10 place-items-center rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
+              >
+                {p.resultCta.replace('{u}', num(unitOf(right, answered), lang))}
+              </Link>
+            </section>
+          ) : null}
+
+          <div className="flex flex-col gap-2 rounded-[12px] border border-line bg-surface px-3.5 py-3">
+            <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{p.manualTitle}</b>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{p.manualNote}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {[1, 2, 3, 4, 5].map((u) => (
+                <button
+                  key={u}
+                  type="button"
+                  data-manual={u}
+                  onClick={() => {
+                    setHistory([{ at: new Date().toISOString(), unit: u, right: 0, answered: 0, manual: true }, ...history].slice(0, 3));
+                    say(p.manualDone.replace('{u}', num(u, lang)));
+                  }}
+                  className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
+                >
+                  {p.unitWord.replace('{u}', num(u, lang))}
+                </button>
+              ))}
+            </div>
+            {history.length > 0 ? (
+              <>
+                <b className="mt-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{p.historyTitle}</b>
+                <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                  {history.map((h) => (
+                    <li key={h.at} className="flex items-baseline justify-between gap-2 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                      <span>{p.unitWord.replace('{u}', num(h.unit, lang))}</span>
+                      <span>
+                        {h.manual ? p.manualChip : p.measureChip} ·{' '}
+                        {new Date(h.at).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+            <button
+              type="button"
+              data-remeasure
+              onClick={() => {
+                setDone(false);
+                setStep(START);
+                setIdx(0);
+                setRight(0);
+                setAnswered(0);
+                setPicked(null);
+                say(p.againToast);
+              }}
+              className="h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
+            >
+              {p.again}
+            </button>
+          </div>
 
           <button
             type="button"
