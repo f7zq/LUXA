@@ -8,8 +8,13 @@ import { useStore } from './store';
 export type ThemeChoice = 'auto' | 'dark' | 'light' | 'turquoise' | 'amoled' | 'contrast' | 'warm' | 'sepia' | 'midnight' | 'softgreen' | 'rose' | 'grayscale';
 export type ResolvedTheme = Exclude<ThemeChoice, 'auto'>;
 
-/* ستة بس: هوية الموقع أسود وذهبي، والألوان التانية (فيروزي، أزرق ليلي، أخضر هادئ، سيبيا) مكانها الإدارة مش إعدادات القارئ */
-export const THEME_CHOICES: ThemeChoice[] = ['auto', 'dark', 'light', 'amoled', 'contrast', 'warm'];
+/* الاثنا عشر كلهم متاحين للقارئ: التلاتة المحايدة (auto وdark وlight) الأول، وبعدهم الألوان.
+   كل واحد ليه بلوك توكنات كامل في index.css، فالاختيار ما بيغيّرش أي حاجة غير الألوان. */
+export const THEME_CHOICES: ThemeChoice[] = ['auto', 'dark', 'light', 'amoled', 'contrast', 'warm', 'turquoise', 'sepia', 'midnight', 'softgreen', 'rose', 'grayscale'];
+export const THEME_GROUPS: ThemeChoice[][] = [
+  ['auto', 'dark', 'light'],
+  ['amoled', 'contrast', 'warm', 'turquoise', 'sepia', 'midnight', 'softgreen', 'rose', 'grayscale'],
+];
 
 export function isThemeChoice(v: string | null | undefined): v is ThemeChoice {
   return !!v && (THEME_CHOICES as string[]).includes(v);

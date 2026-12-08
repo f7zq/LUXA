@@ -172,6 +172,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(64 224 208 / 0.16);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(64 224 208 / 0.16);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.42);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 34 107 100;
+    --luxa-story-1: 20 54 51;
+    --luxa-story-2: 11 20 20;
+    --luxa-wordart-0: 24 71 67;
+    --luxa-wordart-1: 16 37 36;
+    --luxa-wordart-2: 11 18 18;
+    --luxa-media-0: 42 139 130;
+    --luxa-media-1: 29 90 85;
+    --luxa-media-2: 16 40 37;
   }
 
   /* AMOLED — true black page and bar so an OLED panel draws nothing behind the content; the gold accent is
@@ -220,6 +231,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(216 177 94 / 0.20);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(216 177 94 / 0.20);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.72);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 97 80 42;
+    --luxa-story-1: 43 35 19;
+    --luxa-story-2: 9 7 4;
+    --luxa-wordart-0: 60 50 26;
+    --luxa-wordart-1: 26 21 11;
+    --luxa-wordart-2: 6 5 3;
+    --luxa-media-0: 130 106 56;
+    --luxa-media-1: 80 65 35;
+    --luxa-media-2: 28 23 12;
   }
 
   /* High contrast — white ink on black with brighter borders and a brighter accent, so text and controls
@@ -268,6 +290,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(255 208 84 / 0.28);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(255 208 84 / 0.28);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.8);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 115 94 38;
+    --luxa-story-1: 51 42 17;
+    --luxa-story-2: 10 8 3;
+    --luxa-wordart-0: 71 58 24;
+    --luxa-wordart-1: 31 25 10;
+    --luxa-wordart-2: 8 6 3;
+    --luxa-media-0: 153 125 50;
+    --luxa-media-1: 94 77 31;
+    --luxa-media-2: 33 27 11;
   }
 
   /* Warm reading — a low-blue sepia page with dark brown ink, built for long reading. The accent deepens so
@@ -365,6 +398,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(196 144 92 / 0.18);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(196 144 92 / 0.18);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 99 73 47;
+    --luxa-story-1: 55 41 26;
+    --luxa-story-2: 27 20 13;
+    --luxa-wordart-0: 69 51 33;
+    --luxa-wordart-1: 41 30 20;
+    --luxa-wordart-2: 25 19 12;
+    --luxa-media-0: 126 92 59;
+    --luxa-media-1: 85 63 40;
+    --luxa-media-2: 43 32 21;
   }
 
   /* midnight — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
@@ -404,6 +448,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(216 177 94 / 0.18);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(216 177 94 / 0.18);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 101 85 53;
+    --luxa-story-1: 49 43 35;
+    --luxa-story-2: 15 17 23;
+    --luxa-wordart-0: 66 57 41;
+    --luxa-wordart-1: 32 30 29;
+    --luxa-wordart-2: 13 15 22;
+    --luxa-media-0: 132 110 64;
+    --luxa-media-1: 84 72 47;
+    --luxa-media-2: 34 32 30;
   }
 
   /* softgreen — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
@@ -443,6 +498,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(140 200 150 / 0.18);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(140 200 150 / 0.18);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 68 98 74;
+    --luxa-story-1: 36 51 40;
+    --luxa-story-2: 15 21 18;
+    --luxa-wordart-0: 46 66 51;
+    --luxa-wordart-1: 26 36 29;
+    --luxa-wordart-2: 14 20 16;
+    --luxa-media-0: 88 126 95;
+    --luxa-media-1: 58 83 63;
+    --luxa-media-2: 27 38 30;
   }
 
   /* rose — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
@@ -482,6 +548,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(232 128 160 / 0.18);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(232 128 160 / 0.18);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 113 63 79;
+    --luxa-story-1: 58 33 42;
+    --luxa-story-2: 24 14 18;
+    --luxa-wordart-0: 76 42 53;
+    --luxa-wordart-1: 41 23 30;
+    --luxa-wordart-2: 22 13 16;
+    --luxa-media-0: 145 80 101;
+    --luxa-media-1: 95 53 67;
+    --luxa-media-2: 43 24 31;
   }
 
   /* grayscale — a dark mode: its own surfaces and accent, same structure; the accent-filled controls take it from the gold tokens. */
@@ -521,6 +598,17 @@
     --luxa-shadow-gold: 0 6px 18px rgb(200 200 200 / 0.18);
     --luxa-shadow-gold-btn: 0 10px 30px rgb(200 200 200 / 0.18);
     --luxa-shadow-pop: 0 18px 50px rgb(0 0 0 / 0.5);
+    /* The card gradients the dark layout ships, mixed from this mode's own surface and accent so a card
+       does not fall back to the black theme's gold. */
+    --luxa-story-0: 97 97 97;
+    --luxa-story-1: 50 50 50;
+    --luxa-story-2: 20 20 20;
+    --luxa-wordart-0: 65 65 65;
+    --luxa-wordart-1: 35 35 35;
+    --luxa-wordart-2: 18 18 18;
+    --luxa-media-0: 125 125 125;
+    --luxa-media-1: 82 82 82;
+    --luxa-media-2: 36 36 36;
   }
 
   body { @apply bg-page text-body2 text-ink antialiased; margin: 0; }

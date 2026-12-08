@@ -18,7 +18,7 @@ import { communityName } from '../content/communities';
 import { imgFailed } from '../ui/img';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { askPermission, permissionState } from '../notify';
-import { useTheme, THEME_CHOICES } from '../theme';
+import { useTheme, THEME_GROUPS } from '../theme';
 import { discountOf, monthsOf, priceText, usePrices, type PlanId } from '../lib/prices';
 import { LIMIT_KEYS, useLimits } from '../lib/limits';
 import { num } from '../lib/numbers';
@@ -1882,8 +1882,13 @@ export function SettingsAppearance() {
               </span>
             </button>
             {themeOpen ? (
-              <div className="flex max-h-[52vh] flex-col gap-[3px] overflow-y-auto">
-                {THEME_CHOICES.map((mode) => {
+              <div className="flex max-h-[52vh] flex-col gap-1.5 overflow-y-auto">
+                {THEME_GROUPS.map((group, gi) => (
+                  <div key={gi} className="flex flex-col gap-[3px]">
+                    <span className="px-1 pb-0.5 pt-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
+                      {gi === 0 ? t.themeGroups.base : t.themeGroups.more}
+                    </span>
+                    {group.map((mode) => {
                   const active = themeChoice === mode;
                   return (
                     <button
@@ -1909,7 +1914,9 @@ export function SettingsAppearance() {
                       </span>
                     </button>
                   );
-                })}
+                    })}
+                  </div>
+                ))}
               </div>
             ) : null}
           </div>

@@ -3796,6 +3796,10 @@ cards: [
       playExample: 'Play the example',
       skippedToast: 'Word skipped.',
     },
+  themeGroups: {
+    base: 'Essentials',
+    more: 'More colors',
+  },
   themeModes: {
     auto: 'Automatic',
     autoSub: 'Follows your device',

@@ -3796,6 +3796,11 @@ export const accountFlow = {
 };
 
 /* Display modes: one label and one line for each, shown in Settings and in the display section. */
+export const themeGroups = {
+  base: 'الأساسية',
+  more: 'ألوان إضافية',
+};
+
 export const themeModes = {
   auto: 'تلقائي',
   autoSub: 'يتبع إعداد جهازك',
