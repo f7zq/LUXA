@@ -72,7 +72,7 @@ export function LibraryStory() {
   const nav = useNavigate();
   const S = t.story;
   const [toast, setToast] = useState('');
-  const { s, markReading } = useStore();
+  const { s, markReading, toggleSavedWord } = useStore();
   /* الموضع يُحفظ مع القراءة نفسها ويُستأنف عند الفتح، بلا زر حفظ. */
   const restored = useRef(false);
   useEffect(() => {
@@ -148,6 +148,29 @@ export function LibraryStory() {
   const title = lang === 'ar' ? STORY.titleAr : STORY.titleEn;
   const meaning = (w: Word) => (lang === 'ar' ? w.meaningAr : w.meaningEn);
 
+  /* كلمات القصة بتتظلل جوه النص، وزرار واحد في آخر القراءة بيحوّلها بطاقات. */
+  const wordList = WORDS.map((w) => w.word);
+  const pattern = new RegExp('(' + wordList.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  const highlight = (text: string) =>
+    text.split(pattern).map((part, i) =>
+      wordList.some((w) => w.toLowerCase() === part.toLowerCase()) ? (
+        <mark
+          key={i}
+          data-hl={part.toLowerCase()}
+          className="rounded bg-gold/15 px-0.5 font-semibold text-goldBright"
+        >
+          {part}
+        </mark>
+      ) : (
+        <span key={i}>{part}</span>
+      ),
+    );
+  const toCards = () => {
+    const added = WORDS.filter((w) => !s.wordsSaved.some((x) => x.word === w.word));
+    added.forEach((w) => toggleSavedWord({ word: w.word, phonetic: w.phonetic, ar: w.meaningAr, en: w.meaningEn }));
+    say(added.length ? S.cardsToast : S.cardsNone);
+  };
+
   const share = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -198,7 +221,7 @@ export function LibraryStory() {
             <section className="card flex flex-col gap-2.5 p-3.5">
               {body.map((p) => (
                 <p key={p.slice(0, 12)} className="m-0 leading-[2] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>
-                  {p}
+                  {highlight(p)}
                 </p>
               ))}
             </section>
@@ -210,7 +233,7 @@ export function LibraryStory() {
                   {S.readInEnglish}
                 </span>
                 <p className="m-0 mt-1 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
-                  {STORY.closing}
+                  {highlight(STORY.closing)}
                 </p>
               </div>
             </section>
@@ -226,6 +249,15 @@ export function LibraryStory() {
               className="min-h-11 w-full rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
             >
               {S.finish}
+            </button>
+
+            <button
+              type="button"
+              data-story-cards
+              onClick={toCards}
+              className="min-h-11 w-full rounded-[10px] border border-lineWarm bg-surface text-[calc(11px*var(--ui-scale,1))] font-bold text-ink"
+            >
+              {S.cardsCta}
             </button>
 
             <div className="flex items-center gap-2.5">
