@@ -11,7 +11,7 @@ export function AdminGate({ children }: { children: ReactNode }) {
   const { s } = useStore();
   const c = useAdminCopy();
   const nav = useNavigate();
-  if (staffRole(s.profile.email)) return <>{children}</>;
+  if (staffRole(s.role)) return <>{children}</>;
   return (
     <Shell path="/admin" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{c.gate.title}</h1>}>
       <section className="card flex flex-col items-start gap-2 p-4">

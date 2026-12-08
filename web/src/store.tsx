@@ -39,6 +39,9 @@ export type Report = { id: string; kind: 'post' | 'comment' | 'message' | 'profi
 export type Order = { id: string; term: string; total: string; amount: number; at: string; status: 'review' | 'paid' | 'canceled' };
 
 export type State = {
+  /** The staff role this account holds, set on the account itself. The admin gate reads this flag, not a list of
+      email addresses: a name in a list is not a permission, and an address is not an identity. */
+  role?: '' | 'owner' | 'admin' | 'editor' | 'moderator';
   profile: { name: string; firstName: string; familyName: string; username: string; email: string; phone: string; bio: string; birthDate: string; gender: 'female' | 'male' | ''; country: string; governorate: string; avatar: string; leaderboard: boolean };
   account: Account | null;
   signedIn: boolean;
@@ -113,6 +116,7 @@ export type State = {
 };
 
 const EMPTY: State = {
+  role: '',
   profile: { name: '', firstName: '', familyName: '', username: '', email: '', phone: '', bio: '', birthDate: '', gender: '', country: '', governorate: '', avatar: '', leaderboard: false },
   account: null,
   signedIn: false,

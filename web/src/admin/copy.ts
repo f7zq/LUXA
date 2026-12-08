@@ -11,7 +11,7 @@ const ar = {
   },
   back: 'رجوع',
   menu: 'الأقسام',
-  mockNote: 'بيانات تجريبية من طبقة الخدمات. لا خادم بعد، ولا شيء هنا يُحفظ أو يُنفَّذ فعليًا.',
+  mockNote: 'بيانات تجريبية من طبقة الخدمات. لا خادم بعد: ما تكتبه أو ترسله من هنا يبقى على هذا الجهاز، ولا يخرج إلى أي شخص.',
   stress: {
     title: 'اختبار الحمل',
     lead: 'زرّان: الأول يحمّل مجموعة بيانات ضخمة في التطبيق، والثاني يرجع الموقع إلى حجمه الطبيعي. المجموعة تُبنى داخل المتصفح، ولا شيء منها يُكتب في التخزين.',
@@ -266,7 +266,7 @@ const en: typeof ar = {
   },
   back: 'Back',
   menu: 'Sections',
-  mockNote: 'Sample data from the services layer. No server yet, and nothing here is saved or actually carried out.',
+  mockNote: 'Sample data from the services layer. No server yet: what you write or send here stays on this device and reaches no one.',
   stress: {
     title: 'Load test',
     lead: 'Two buttons: one loads a heavy dataset into the app, the other puts the site back to its normal size. The set is built in the browser, and none of it is written to storage.',

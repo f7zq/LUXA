@@ -20,7 +20,9 @@ export function AdminMessages() {
   const [body, setBody] = useState('');
   const [audience, setAudience] = useState('all');
   const [templates, setTemplates] = useState<Record<string, boolean>>({ welcome: true, renew: true, fail: false });
-  const [log, setLog] = useState<Sent[]>([]);
+  /* The log is the record of what was sent from this panel: it is kept on the device so a reload does not erase
+     the rows the panel says it sent. */
+  const [log, setLog] = useStored<Sent[]>('luxa-admin-log', []);
 
   useEffect(() => {
     document.title = d.title;

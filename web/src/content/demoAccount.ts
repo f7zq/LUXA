@@ -5,6 +5,7 @@ import type { State } from '../store';
    build, and the profile says so on screen. */
 export const DEMO_ACCOUNT: Partial<State> = {
   signedIn: true,
+  role: 'owner',
   account: {
     contact: 'demo@example.com',
     kind: 'email',

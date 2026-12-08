@@ -243,10 +243,10 @@ const STATS: Stats = {
    body becomes a real request. */
 const later = <T>(value: T, ms = 140): Promise<T> => new Promise((resolve) => setTimeout(() => resolve(value), ms));
 
-/* هل هذا البريد دور إدارة؟ اللوحة تُقفل على غير الإدارة في الواجهة، وفرض الصلاحية الحقيقي للسيرفر. */
-export function staffRole(email: string): Role | null {
-  const row = USERS.find((u) => u.email.toLowerCase() === (email || '').trim().toLowerCase());
-  return row ? row.role : null;
+/* الدور يأتي من علم على الحساب نفسه، لا من قائمة بريد: البريد ليس هوية، والقائمة ليست صلاحية.
+   الفرض الحقيقي للسيرفر حين يوجد؛ هذه بوابة الواجهة. */
+export function staffRole(role: string | null | undefined): Role | null {
+  return role === 'owner' || role === 'admin' || role === 'editor' || role === 'moderator' ? role : null;
 }
 
 export const adminApi = {
