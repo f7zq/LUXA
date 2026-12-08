@@ -1,7 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background-color: #0c0c0d">
   <head>
     <meta charset="utf-8" />
+    <!-- The canvas the browser paints before our stylesheet is ready follows the reader's own scheme: without
+         this line it is always white, which is the flash a dark-theme reader sees on a slow connection. -->
+    <meta name="color-scheme" content="dark light" />
     <style>
       /* The boot shell is in <head> so it is styled on the very first paint, and it reads the same palette
          tokens the app uses, so the first frame is already the stored theme rather than a fixed dark one. */
@@ -101,6 +104,19 @@
         if (!choice) choice = 'dark';
         var theme = choice === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice;
         document.documentElement.setAttribute('data-theme', theme);
+        /* The page colour per theme, taken from the same tokens the stylesheet defines, so the colour painted before
+           the stylesheet arrives is the stored theme's and not a fixed dark. */
+        var PAGE = {
+          dark: '#0c0c0d', light: '#f9f6f0', turquoise: '#0a0d0d', amoled: '#000000', contrast: '#000000',
+          warm: '#f6eede', sepia: '#16110c', midnight: '#080c18', softgreen: '#0b100d', rose: '#110a0d',
+          grayscale: '#0e0e0e'
+        };
+        var page = PAGE[theme] || PAGE.dark;
+        document.documentElement.style.backgroundColor = page;
+        var scheme = document.querySelector('meta[name="color-scheme"]');
+        if (scheme) scheme.setAttribute('content', theme === 'light' || theme === 'warm' ? 'light dark' : 'dark light');
+        var chrome = document.querySelector('meta[name="theme-color"]');
+        if (chrome) chrome.setAttribute('content', page);
         /* Every language the app knows, with the same directions the app's own table gives them. Anything else
            falls back to Arabic, which is what the language provider falls back to. */
         var LANGS = { ar: 'rtl', en: 'ltr', fr: 'ltr', es: 'ltr', de: 'ltr', tr: 'ltr', ru: 'ltr', zh: 'ltr', it: 'ltr', pt: 'ltr', nl: 'ltr', pl: 'ltr', uk: 'ltr', fa: 'rtl', ur: 'rtl', hi: 'ltr', id: 'ltr', ja: 'ltr', ko: 'ltr', sv: 'ltr', el: 'ltr', he: 'rtl' };

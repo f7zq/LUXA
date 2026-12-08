@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { stripHandle } from '../lib/mentions';
 import { useStore } from '../store';
 import { SEARCH_ROWS, KINDS, type Kind, type SearchRow } from '../lib/searchIndex';
 import { members } from '../content/members';
@@ -205,7 +206,7 @@ export function Search() {
                       <Icon name="arrowUpRight" size={12} />
                     </span>
                     <span className="min-w-0 flex-1 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{t.members[m.key].name}</span>
-                    <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{m.handle.replace(/^UR_/, '')}</bdi>
+                    <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{stripHandle(m.handle)}</bdi>
                   </Link>
                 ))}
               </div>
@@ -284,7 +285,7 @@ export function Search() {
                     {t.members[m.key].name}
                   </span>
                   <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                    {m.handle.replace(/^UR_/, '')}
+                    {stripHandle(m.handle)}
                   </bdi>
                 </Link>
               ))}

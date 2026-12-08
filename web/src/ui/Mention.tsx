@@ -6,7 +6,7 @@ import { VirtualList } from './Virtual';
 import { useStore } from '../store';
 import { CAPS } from '../lib/caps';
 import { handleOf, members } from '../content/members';
-import { applyMention, mentionQuery, splitMentions } from '../lib/mentions';
+import { applyMention, mentionQuery, splitMentions, stripHandle } from '../lib/mentions';
 import { ObjectMenu, type MenuItem } from './ObjectMenu';
 import { Toast } from './Toast';
 import { num } from '../lib/numbers';
@@ -238,7 +238,7 @@ export function MentionField({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink">{m.name}</span>
                   <bdi dir="ltr" className="block truncate font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                    {m.handle}
+                    {stripHandle(m.handle)}
                   </bdi>
                 </span>
               </button>

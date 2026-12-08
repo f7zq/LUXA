@@ -5,6 +5,10 @@ import { isMemberHandle } from '../content/members';
 
 export const HANDLE_RE = /UR_[A-Za-z0-9_]+/g;
 
+/** The handle a reader sees: the stored value carries the UR_ prefix, the screen never shows it. One function so
+    every surface that prints a handle drops the same prefix instead of each keeping its own copy of the rule. */
+export const stripHandle = (handle: string) => handle.replace(/^UR_/, '');
+
 export type Draft = { text: string; caret: number };
 export type Part = { text: string; mention: boolean };
 
