@@ -26,8 +26,17 @@ const GAME_ICON: Record<string, IconName> = {
   listening: 'video',
 };
 
+/* Arabic counts a small number differently from a large one, so the play count is worded, not glued to a noun. */
+function playsLabel(n: number, lang: string) {
+  if (n === 0) return lang === 'ar' ? 'لسه ما اتلعبتش' : 'not played yet';
+  if (lang !== 'ar') return n === 1 ? '1 play' : `${n} plays`;
+  if (n === 1) return 'مرة واحدة';
+  if (n === 2) return 'مرتين';
+  return n >= 3 && n <= 10 ? `${n} مرات` : `${n} مرة`;
+}
+
 export function Games() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const g = t.games;
   const [toast, setToast] = useState('');
   const { s, addPoints, touch } = useStore();
@@ -124,11 +133,11 @@ export function Games() {
                 <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{c.sub}</span>
                 <span className="mt-1 flex w-full items-baseline justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                   <span>{g.section.best}</span>
-                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{s.gameBest[c.id] ?? 0}</b>
+                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{s.gamePlays[c.id] ? (s.gameBest[c.id] ?? 0) : '—'}</b>
                 </span>
               </button>
               <div className="mt-1 flex items-center justify-between gap-1.5 border-t border-line pt-1.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                <span>{s.gamePlays[c.id] ?? 0} {g.section.plays}</span>
+                <span>{playsLabel(s.gamePlays[c.id] ?? 0, lang)}</span>
                 <button
                   type="button"
                   onClick={() => setInviteFor(c.title)}

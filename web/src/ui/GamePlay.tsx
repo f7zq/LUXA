@@ -18,17 +18,24 @@ export function GamePlay({ game, onClose }: { game: GameId; onClose: () => void 
   const { s, recordGame, addPoints } = useStore();
   const words = useMemo(() => shuffle(deck(s)), [s]);
   const [score, setScore] = useState(0);
+  /* The score the reader sees is state; the score a round records is this ref, because the last answer's points
+     land in the same tick as the finish and a plain closure would save the total from one round earlier. */
+  const scoreRef = useRef(0);
   const [over, setOver] = useState(false);
   const [tick, setTick] = useState(0);
-  const bump = (n: number) => setScore((v) => v + n);
+  const bump = (n: number) => {
+    scoreRef.current += n;
+    setScore(scoreRef.current);
+  };
   const restart = () => {
+    scoreRef.current = 0;
     setScore(0);
     setOver(false);
     setTick((v) => v + 1);
   };
   const finish = () => {
     setOver(true);
-    recordGame(game, score);
+    recordGame(game, scoreRef.current);
     addPoints(REWARD.game, 'game');
   };
   const best = s.gameBest[game] ?? 0;
