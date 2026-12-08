@@ -47,6 +47,14 @@ export function Communities() {
   const [reply, setReply] = useState<{ id: string; name: string } | null>(null);
   const [explore, setExplore] = useState(false);
   const [sheet, setSheet] = useState(false);
+  /* joining runs through three declared steps, so nobody is inside before knowing the rules, their role and what
+     they came for */
+  const [joining, setJoining] = useState(false);
+  const [step, setStep] = useState(0);
+  const [role, setRole] = useState<string | null>(null);
+  const [interests, setInterests] = useState<string[]>([]);
+  const j = t.joinSteps;
+  const joinTrap = useFocusTrap(joining, () => setJoining(false));
   /* The new-community sheet holds the keyboard while it is open. */
   const trap = useFocusTrap(sheet, () => setSheet(false));
   const [name, setName] = useState('');
@@ -173,7 +181,20 @@ export function Communities() {
               type="button"
               aria-pressed={joined}
               disabled={kids}
-              onClick={kids ? undefined : () => toggleJoin('featured')}
+              onClick={
+                kids
+                  ? undefined
+                  : () => {
+                      if (joined) {
+                        toggleJoin('featured');
+                        return;
+                      }
+                      setStep(0);
+                      setRole(null);
+                      setInterests([]);
+                      setJoining(true);
+                    }
+              }
               className={
                 'h-10 w-[86px] flex-none rounded-[10px] border text-sm2 font-semibold disabled:cursor-not-allowed disabled:opacity-55 ' +
                 (joined ? 'border-gold/60 bg-gold/15 text-goldBright' : 'border-line bg-surface2 text-ink')
@@ -352,6 +373,141 @@ export function Communities() {
         <p role="status" className="fixed inset-x-0 top-[68px] z-40 mx-auto w-fit rounded-full border border-gold/45 bg-surface2 px-4 py-2 text-sm2 font-semibold text-goldBright shadow-pop">
           {toast}
         </p>
+      ) : null}
+
+      {joining ? (
+        <div
+          ref={joinTrap}
+          className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5"
+          role="dialog"
+          aria-modal="true"
+          aria-label={j.title}
+        >
+          <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop" data-join-dialog="1">
+            <h2 className="m-0 text-base2 font-bold text-ink">{j.title}</h2>
+            <div className="mt-2 flex items-center gap-1.5" data-join-dots="1">
+              {[j.stepRules, j.stepRole, j.stepInterests].map((name, i) => (
+                <span
+                  key={name}
+                  data-join-step={i}
+                  className={
+                    'flex items-center gap-1 rounded-full border px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
+                    (i === step ? 'border-gold/50 bg-gold/10 text-goldBright' : i < step ? 'border-line text-ink2' : 'border-line text-ink3')
+                  }
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+
+            {step === 0 ? (
+              <div className="mt-3" data-join-panel="rules">
+                <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                  {j.rules.map((r) => (
+                    <li key={r} className="flex items-start gap-2 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">
+                      <span className="mt-1 flex-none text-goldBright">
+                        <Icon name="check" size={11} />
+                      </span>
+                      <span className="min-w-0 flex-1">{r}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mb-0 mt-2 text-[calc(10px*var(--ui-scale,1))] text-ink3">{j.rulesNote}</p>
+              </div>
+            ) : null}
+
+            {step === 1 ? (
+              <div className="mt-3" data-join-panel="role">
+                <p className="m-0 text-[calc(11px*var(--ui-scale,1))] text-ink2">{j.roleNote}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {j.roles.map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      data-join-role={r}
+                      onClick={() => setRole(r)}
+                      className={
+                        'min-h-8 rounded-full border px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
+                        (role === r ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
+                      }
+                    >
+                      {r}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {step === 2 ? (
+              <div className="mt-3" data-join-panel="interests">
+                <p className="m-0 text-[calc(11px*var(--ui-scale,1))] text-ink2">{j.interestsNote}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {j.interests.map((it) => (
+                    <button
+                      key={it}
+                      type="button"
+                      data-join-interest={it}
+                      onClick={() =>
+                        setInterests((list) => (list.includes(it) ? list.filter((x) => x !== it) : [...list, it]))
+                      }
+                      className={
+                        'min-h-8 rounded-full border px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
+                        (interests.includes(it) ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
+                      }
+                    >
+                      {it}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="mt-4 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setJoining(false)}
+                className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink"
+              >
+                {j.cancel}
+              </button>
+              {step > 0 ? (
+                <button
+                  type="button"
+                  data-join-back="1"
+                  onClick={() => setStep((n) => n - 1)}
+                  className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink"
+                >
+                  {j.back}
+                </button>
+              ) : null}
+              {step < 2 ? (
+                <button
+                  type="button"
+                  data-join-next="1"
+                  disabled={step === 1 && !role}
+                  onClick={() => setStep((n) => n + 1)}
+                  className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
+                >
+                  {j.next}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  data-join-enter="1"
+                  disabled={interests.length === 0}
+                  onClick={() => {
+                    toggleJoin('featured');
+                    setJoining(false);
+                    say(j.done);
+                  }}
+                  className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3 disabled:shadow-none"
+                >
+                  {j.enter}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
       ) : null}
 
       {sheet ? (

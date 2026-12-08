@@ -3907,3 +3907,27 @@ export const loadError = {
   titleEn: 'The language file could not be loaded.',
   bodyEn: 'The file did not arrive. Check the connection and try again.',
 };
+
+/* Joining a community: three declared steps, so the member knows where they are and what is asked before they are
+   inside. The rules are the community's own, the role is how they take part, the interest is what brings them. */
+export const joinSteps = {
+  title: 'الدخول إلى المجتمع',
+  stepRules: 'القواعد',
+  stepRole: 'الدور',
+  stepInterests: 'الاهتمامات',
+  rules: [
+    'اقرأ مشاركة غيرك قبل أن ترد عليها.',
+    'اكتب بالعربية الفصحى، واذكر مصدرك عندما تنقل خبرًا.',
+    'لا تنشر بيانات أحد دون إذنه.',
+  ],
+  rulesNote: 'هذه القواعد تلزم كل عضو داخل المجتمع.',
+  roleNote: 'اختر الدور الذي تشارك به.',
+  roles: ['قارئ', 'مشارك', 'منظّم'],
+  interestsNote: 'اختر اهتمامًا واحدًا على الأقل.',
+  interests: ['القراءة', 'الاستماع', 'الكتابة'],
+  next: 'التالي',
+  back: 'السابق',
+  cancel: 'إلغاء',
+  enter: 'دخول المجتمع',
+  done: 'انضممت إلى المجتمع.',
+};
