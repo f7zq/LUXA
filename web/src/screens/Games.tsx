@@ -10,7 +10,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { InviteDialog } from '../ui/InviteDialog';
 import { members } from '../content/members';
 import { GamePlay, type GameId } from '../ui/GamePlay';
-import { num, count, smallCount } from '../lib/numbers';
+import { num, count, smallCount, smallOrdinal } from '../lib/numbers';
 import { zero } from '../lib/zero';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
@@ -114,7 +114,7 @@ export function Games() {
         <section className="card p-3.5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.levelNow.replace('{n}', num(level, lang))}</b>
+              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.levelNow.replace('{n}', smallOrdinal(level, lang))}</b>
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{inLevel === 0 ? zero(lang).notStarted : g.levelSubFmt.replace('{a}', num(inLevel, lang)).replace('{b}', num(100, lang))}</span>
             </div>
             <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
