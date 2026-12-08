@@ -3444,6 +3444,7 @@ cards: [
       note: 'Read the rules, then confirm you accept them; the acceptance is recorded.',
       accept: 'I accept the rules',
       accepted: 'Your acceptance of the rules is recorded.',
+      lockedNote: 'Accept the rules first to write here.',
     },
     moderationNote: {
       label: 'Moderation:',
@@ -3471,7 +3472,7 @@ cards: [
       stepInterests: 'Interests',
       rules: [
         'Read what someone else wrote before you answer it.',
-        'Write in clear Arabic, and name your source when you pass on news.',
+        'Write in clear Arabic in the discussion spaces and in English in the correction space, and name your source when you pass on news.',
         "Do not publish anyone's details without their permission.",
       ],
       rulesNote: 'These rules bind every member inside the community.',

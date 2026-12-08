@@ -61,7 +61,7 @@ const SAMPLE_FEEDBACK: Record<string, { good: SampleNote[]; fix: SampleNote[] }>
   },
 };
 
-export function StoryFeed() {
+export function StoryFeed({ locked = false }: { locked?: boolean }) {
   const { t, lang } = useI18n();
   const d = t.communityHub.feed;
   const { s, postStory, addFeedback, toggleClap } = useStore();
@@ -128,6 +128,8 @@ export function StoryFeed() {
 
       {kids ? (
         <p className="m-0 text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+      ) : locked ? (
+        <p className="m-0 text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink3" data-feed-locked="1">{t.rulesGate.lockedNote}</p>
       ) : (
       <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 p-2.5">
         <MentionField
