@@ -22,6 +22,7 @@ import { isBirthdayToday } from '../lib/birthday';
 import { StressFeed, StressStories, StressStrip } from './stressParts';
 import { imgFailed } from '../ui/img';
 import { useFocusTrap } from '../ui/FocusTrap';
+import { LearningLine } from '../ui/LiveNumbers';
 
 /* 01 · الرئيسية (390) and 14 · الرئيسية (1440).
    Fixes applied against the approved set: the empty gradient "من مكتبة LUXA" block is gone (defect 1), the three
@@ -1088,6 +1089,18 @@ export function Home() {
   return (
     <Shell path="/" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{t.home.title}</h1>}>
       <div className="flex flex-col gap-3.5">
+        {/* the side rail is only drawn from 1280 up, so the way into the learning path sits here between */}
+        <div className="hidden lg:block xl:hidden">
+          <section className="card p-3.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{t.side.learningTitle}</h2>
+              <span className="font-en text-[calc(8.5px*var(--ui-scale,1))] font-bold uppercase tracking-[0.16em] text-gold">{t.side.learningKicker}</span>
+            </div>
+            <div className="mt-2">
+              <LearningLine />
+            </div>
+          </section>
+        </div>
         {s.stress ? <StressStories /> : <Stories onOpen={(index, mine) => setStory({ index, mine })} />}
         <StressStrip />
         <WordCard />

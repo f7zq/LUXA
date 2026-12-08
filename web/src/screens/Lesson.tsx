@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { LessonStep, LessonSub } from '../ui/LiveNumbers';
+import { useStore } from '../store';
 
 /* 11 · 25 — /lesson. رحلتك التعليمية: هيرو «تابع من حيث وقفت»، المستويات، والوحدات بخطوات الدروس
    (عيب 18: الأرقام بترتيبها الصح، وعيب 32: كل وحدة بتفتح خطواتها). */
@@ -15,6 +16,10 @@ export function Lesson() {
   const { t } = useI18n();
   const l = t.lesson;
   const nav = useNavigate();
+  const { s } = useStore();
+  /* the levels are a curriculum outline: only what the reader finished fills them in */
+  const done = s.lessonsDone.length;
+  const PER_LEVEL = 12;
   const [open, setOpen] = useState<string | null>('u3');
 
   return (
@@ -46,15 +51,25 @@ export function Lesson() {
         <section className="card p-3.5">
           <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{l.levelsTitle}</h2>
           <ul className="m-0 mt-2 flex list-none flex-col gap-2 p-0">
-            {l.levels.map((v) => (
-              <li key={v.id} className="flex items-center gap-2">
-                <span className="w-[74px] flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">{v.name}</span>
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface2">
-                  <div className="h-full rounded-full bg-goldgrad" style={{ width: v.fill + '%' }} />
-                </div>
-                <span className="w-[68px] flex-none text-end text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{v.note}</span>
-              </li>
-            ))}
+            {l.levels.map((v, i) => {
+              const finished = Math.min(Math.max(done - i * PER_LEVEL, 0), PER_LEVEL);
+              const current = Math.floor(done / PER_LEVEL) === i;
+              const note =
+                finished >= PER_LEVEL
+                  ? l.levelDone
+                  : current || finished > 0
+                    ? l.levelProgress.replace('{a}', String(finished)).replace('{b}', String(PER_LEVEL))
+                    : l.levelLocked;
+              return (
+                <li key={v.id} className="flex items-center gap-2">
+                  <span className="w-[74px] flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">{v.name}</span>
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface2">
+                    <div className="h-full rounded-full bg-goldgrad" style={{ width: Math.round((finished / PER_LEVEL) * 100) + '%' }} />
+                  </div>
+                  <span className="w-[68px] flex-none text-end text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{note}</span>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
