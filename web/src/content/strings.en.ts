@@ -1681,6 +1681,8 @@ export const en: Dict = {
     eyebrowAr: '',
     levelNow: 'Level {n}',
     levelSubFmt: '{a} of {b} points to the next level',
+    yourPoints: 'Your points',
+    howPoints: 'How points are earned?',
     streakChip: '{n} days',
     level: {
       title: 'Level 7 · active player',

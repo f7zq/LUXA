@@ -84,12 +84,21 @@ export function AdminHome() {
             ? [0, 1, 2, 3].map((i) => (
                 <div key={i} className="card h-[74px] animate-pulse p-3" aria-hidden="true" />
               ))
-            : cards.filter((card) => card.value !== null).map((card) => (
-                <div key={card.key} className="card flex flex-col gap-1 p-3">
-                  <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{c.home.cards[card.key]}</span>
-                  <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-ink">{Number(card.value) === 0 ? '—' : card.value}</b>
-                </div>
-              ))}
+            : cards.filter((card) => card.value !== null).map((card) => {
+                /* كل رقم في الرئيسية بيقود للقائمة اللي وراه، فمافيش رقم من غير طريق */
+                const to =
+                  card.key === 'tickets'
+                    ? '/admin/support'
+                    : card.key === 'revenue'
+                      ? '/admin/billing'
+                      : '/admin/users';
+                return (
+                  <Link key={card.key} to={to} className="card flex flex-col gap-1 p-3 hover:border-gold/50">
+                    <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{c.home.cards[card.key]}</span>
+                    <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-ink">{Number(card.value) === 0 ? '—' : card.value}</b>
+                  </Link>
+                );
+              })}
         </div>
 
         <section className="card flex flex-col gap-2 p-3.5">

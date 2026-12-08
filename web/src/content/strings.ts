@@ -1603,6 +1603,8 @@ export const games = {
   eyebrowAr: 'العب ونافس',
   levelNow: 'المستوى {n}',
   levelSubFmt: '{a} من {b} نقطة للمستوى التالي',
+  yourPoints: 'نقاطك',
+  howPoints: 'كيف تُكسب النقاط؟',
   streakChip: '{n} يوم',
   level: {
     title: 'المستوى ٧ · لاعب نشط',
