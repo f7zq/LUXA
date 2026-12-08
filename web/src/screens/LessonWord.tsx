@@ -74,6 +74,10 @@ export function LessonWord() {
      press is the one that records the lesson. */
   const [step, setStep] = useStored('luxa-lw-step', 0);
   const [picked, setPicked] = useState<string | null>(null);
+  /* اللي أخطأ فيه في التدريب يعود مرة أخيرة قبل ما الجلسة تقفل. */
+  const [missed, setMissed] = useState<string[]>([]);
+  const [recheck, setRecheck] = useState(false);
+  const [rePicked, setRePicked] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { learnWord, skipWord, addPoints, touch, completeLesson } = useStore();
@@ -103,6 +107,16 @@ export function LessonWord() {
       setPicked(null);
       return;
     }
+    /* خطأ واحد في التدريب معناه سؤال أخير قبل ما الدرس يقفل، فمافيش خطأ بيفضل مفتوح. */
+    if (missed.length > 0 && !recheck) {
+      setRecheck(true);
+      setRePicked(null);
+      return;
+    }
+    finish();
+  };
+
+  const finish = () => {
     learnWord(rec);
     addPoints(REWARD.lesson, 'lesson');
     completeLesson(LESSON_ID);
@@ -110,12 +124,17 @@ export function LessonWord() {
     setFinished(true);
     setI(0);
     setStep(0);
+    setMissed([]);
+    setRecheck(false);
+    setRePicked(null);
   };
 
   const goPractice = () => nav(nextExercise('word'), { state: { word: w.word } });
 
   /* Three meanings to choose between: the word's own and the other two words of the lesson. */
   const drill = [w.ar, ...WORDS.filter((x) => x.word !== w.word).map((x) => x.ar)];
+  const reWord = WORDS.find((x) => x.word === missed[0]) ?? w;
+  const reOptions = [reWord.ar, ...WORDS.filter((x) => x.word !== reWord.word).map((x) => x.ar)];
   const stepState = (k: number) => (finished || k < step ? 'done' : k === step ? 'now' : 'later');
 
   const aheadCard = (
@@ -150,7 +169,7 @@ export function LessonWord() {
             {unit}
           </h1>
           <span className="ms-auto flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
-            {ofCount(i + 1, WORDS.length, lang)}
+            {l.wordLabel} {ofCount(i + 1, WORDS.length, lang)}
           </span>
         </>
       }
@@ -239,7 +258,10 @@ export function LessonWord() {
                     <button
                       key={o}
                       type="button"
-                      onClick={() => setPicked(o)}
+                      onClick={() => {
+                        setPicked(o);
+                        if (o !== w.ar && !missed.includes(w.word)) setMissed((m) => [...m, w.word]);
+                      }}
                       className={
                         'h-10 rounded-[10px] border px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
                         (picked === null
@@ -330,6 +352,49 @@ export function LessonWord() {
                 </div>
               </section>
             ) : (
+              <>
+            {recheck && missed.length > 0 ? (
+              <section className="rounded-[12px] border border-gold/40 bg-surface px-3.5 py-3">
+                <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.recheckTitle}</h2>
+                <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink3">{l.recheckSub}</p>
+                <div className="mt-2 flex flex-col gap-1.5">
+                  {reOptions.map((o) => (
+                    <button
+                      key={o}
+                      type="button"
+                      onClick={() => setRePicked(o)}
+                      className={
+                        'h-10 rounded-[10px] border px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
+                        (rePicked === null
+                          ? 'border-line bg-surface2 text-ink2'
+                          : o === reWord.ar
+                            ? 'border-gold/60 bg-gold/10 text-goldBright'
+                            : o === rePicked
+                              ? 'border-danger/50 bg-surface2 text-danger'
+                              : 'border-line bg-surface2 text-ink3')
+                      }
+                    >
+                      {o}
+                    </button>
+                  ))}
+                </div>
+                {rePicked !== null ? (
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                      {rePicked === reWord.ar ? l.drillRight : l.drillWrong}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={finish}
+                      className="h-9 rounded-[10px] bg-goldgrad px-3 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk"
+                    >
+                      {l.recheckDone}
+                    </button>
+                  </div>
+                ) : null}
+              </section>
+            ) : null}
+
               <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
                 <button
                   type="button"
@@ -348,6 +413,7 @@ export function LessonWord() {
                   {l.skip}
                 </button>
               </div>
+              </>
             )}
           </div>
 
@@ -355,7 +421,7 @@ export function LessonWord() {
             <section className="rounded-[12px] border border-line bg-surface p-0">
               <div className="flex items-baseline justify-between gap-2 border-b border-line px-3.5 py-2.5">
                 <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.stepsTitle}</h2>
-                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{ofCount(step + 1, STEPS.length, lang)}</span>
+                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{l.stepLabel} {ofCount(step + 1, STEPS.length, lang)}</span>
               </div>
               {STEPS.map((s, k) => (
                 <div
