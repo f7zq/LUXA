@@ -66,11 +66,23 @@ type ModMark = 'remove' | 'lock' | 'highlight';
 export function StoryFeed({ locked = false, modMode = false }: { locked?: boolean; modMode?: boolean }) {
   const { t, lang } = useI18n();
   const d = t.communityHub.feed;
-  const { s, postStory, addFeedback, toggleClap, logModeration } = useStore();
+  const { s, postStory, addFeedback, toggleClap, logModeration, toggleStoryFlag } = useStore();
+  /** A flagged post keeps its place but its line waits behind a button until the reader asks for it. */
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const actionLabel = (a: string) =>
+    a === 'remove'
+      ? t.moderation.remove
+      : a === 'lock'
+        ? t.moderation.lock
+        : a === 'highlight'
+          ? t.moderation.highlight
+          : a === 'spoiler'
+            ? t.moderation.spoiler
+            : t.moderation.sensitive;
   /* the moderator's own marks, kept on this screen while the mode is on */
   const [marks, setMarks] = useState<Record<string, ModMark | undefined>>({});
   /* an action waits for its reason: nothing is carried out from this bar without one */
-  const [pending, setPending] = useState<{ story: string; action: ModMark } | null>(null);
+  const [pending, setPending] = useState<{ story: string; action: ModMark | 'spoiler' | 'sensitive' } | null>(null);
   /* the decision log is folded by default: it is a review surface, not part of the feed */
   const [logOpen, setLogOpen] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
@@ -172,6 +184,8 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
         const good = thread(story.id, 'good');
         const fix = thread(story.id, 'fix');
         const clapped = s.claps[story.id] === true;
+        const flags = s.storyFlags?.[story.id] ?? [];
+        const covered = flags.length > 0 && !revealed[story.id];
         return (
           <article key={story.id} className="flex flex-col gap-2.5 rounded-[10px] border border-line bg-surface2 p-3">
             <div className="flex items-center gap-2">
@@ -203,12 +217,29 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
               </span>
             </div>
 
-            <div className="rounded-[8px] border-s-2 border-gold/60 bg-surface3 px-3 py-2">
-              <p className="m-0 text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
-                <LatinText text={story.body} />
-              </p>
-              {story.note ? <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{story.note}</p> : null}
-            </div>
+            {covered ? (
+              <div className="flex flex-col items-end gap-1.5 rounded-[8px] border border-dashed border-line bg-surface3 px-3 py-2">
+                <span className="rounded-full border border-gold/45 bg-gold/10 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldBright" data-story-flag={flags.join(',')}>
+                  {flags.map((f) => (f === 'spoiler' ? t.moderation.spoiler : t.moderation.sensitive)).join(' · ')}
+                </span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.moderation.covered}</span>
+                <button
+                  type="button"
+                  data-story-reveal="1"
+                  onClick={() => setRevealed((r) => ({ ...r, [story.id]: true }))}
+                  className="min-h-8 rounded-full border border-line px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright"
+                >
+                  {t.moderation.reveal}
+                </button>
+              </div>
+            ) : (
+              <div className="rounded-[8px] border-s-2 border-gold/60 bg-surface3 px-3 py-2">
+                <p className="m-0 text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
+                  <LatinText text={story.body} />
+                </p>
+                {story.note ? <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{story.note}</p> : null}
+              </div>
+            )}
 
             {modMode ? (
               <div className="flex flex-wrap items-center justify-end gap-1.5" data-mod-bar={story.id}>
@@ -247,7 +278,9 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
                       disabled={!reason}
                       onClick={() => {
                         if (!reason) return;
-                        setMarks((m) => ({ ...m, [story.id]: pending.action }));
+                        const act = pending.action;
+                        if (act === 'spoiler' || act === 'sensitive') toggleStoryFlag(story.id, act);
+                        else setMarks((m) => ({ ...m, [story.id]: act }));
                         logModeration({
                           story: story.id,
                           action: pending.action,
@@ -286,6 +319,24 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
                     </button>
                   ))
                 )}
+                {(['spoiler', 'sensitive'] as const).map((f) => {
+                  const on = flags.includes(f);
+                  return (
+                    <button
+                      key={f}
+                      type="button"
+                      data-mod-flag={f}
+                      aria-pressed={on}
+                      onClick={() => (on ? toggleStoryFlag(story.id, f) : (setPending({ story: story.id, action: f }), setReason(null)))}
+                      className={
+                        'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                        (on ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-dashed border-line text-ink3')
+                      }
+                    >
+                      {f === 'spoiler' ? t.moderation.spoiler : t.moderation.sensitive}
+                    </button>
+                  );
+                })}
                 {marks[story.id] ? (
                   <>
                     <span className="rounded-full border border-gold/45 bg-gold/10 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldBright" data-mod-mark={marks[story.id]}>
@@ -463,7 +514,7 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
                         {new Date(e.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
                       </bdi>
                       <span className="text-end text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink">
-                        {e.action === 'remove' ? t.moderation.remove : e.action === 'lock' ? t.moderation.lock : t.moderation.highlight}
+                        {actionLabel(e.action)}
                         {' · '}
                         {e.reason}
                       </span>

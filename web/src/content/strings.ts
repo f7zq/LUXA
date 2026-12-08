@@ -3987,4 +3987,8 @@ export const moderation = {
   cancel: 'إلغاء',
   logTitle: 'سجل القرارات',
   logEmpty: 'لا قرارات بعد.',
+  spoiler: 'حرق الأحداث',
+  sensitive: 'محتوى حساس',
+  covered: 'مخفية',
+    reveal: 'اكشف الجملة',
 };

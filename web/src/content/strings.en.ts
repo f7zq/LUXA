@@ -3457,6 +3457,10 @@ cards: [
       cancel: 'Cancel',
       logTitle: 'Decision log',
       logEmpty: 'No decisions yet.',
+      spoiler: 'Spoiler',
+      sensitive: 'Sensitive content',
+      covered: 'Hidden',
+      reveal: 'Reveal the line',
     },
     rulesGate: {
       title: 'Before your first post',

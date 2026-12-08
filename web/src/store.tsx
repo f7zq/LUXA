@@ -98,6 +98,9 @@ export type State = {
   rulesAccepted?: Record<string, string>;
   /** Every moderation action with the reason it was taken for, newest first. No action is silent. */
   modLog?: { story: string; action: string; reason: string; at: string; author?: string; excerpt?: string }[];
+  /** How a post reads to everyone else: a spoiler or sensitive content, set per post and independently of
+      locking or removing it. A flagged post keeps its place in the feed with its line hidden until read. */
+  storyFlags?: Record<string, ('spoiler' | 'sensitive')[]>;
   /** The paths the reader opened, newest first, so the search screen offers a way back before a single letter
       is typed. Only paths the search index knows are recorded. */
   recentOpens?: { to: string; at: string }[];
@@ -435,6 +438,8 @@ export type Store = {
   markReading: (id: string, pct: number) => void;
   postStory: (body: string, author: string, initials: string) => Story;
   addFeedback: (story: string, kind: 'good' | 'fix', text: string, author: string, initials: string) => void;
+  /** Classify one post for readers. Independent of the moderator's other marks on the same post. */
+  toggleStoryFlag: (story: string, flag: 'spoiler' | 'sensitive') => void;
   toggleClap: (story: string) => void;
   setProfile: (patch: Partial<State['profile']>) => void;
   registerAccount: (contact: string, kind: 'email' | 'phone', password: string, extra: { username: string; gender: 'female' | 'male'; firstName: string; familyName: string; birthDate: string; country: string; governorate: string; guardianConsent: boolean }) => Promise<void>;
@@ -909,6 +914,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           const entry: Feedback = { id: uid('fb'), author, initials, text, at: new Date().toISOString() };
           const current = p.feedback[story] ?? { good: [], fix: [] };
           return { ...p, feedback: { ...p.feedback, [story]: { ...current, [kind]: [entry, ...current[kind]] } } };
+        }),
+      toggleStoryFlag: (story, flag) =>
+        patch((p) => {
+          const all = p.storyFlags ?? {};
+          const mine = all[story] ?? [];
+          const next = mine.includes(flag) ? mine.filter((f) => f !== flag) : [...mine, flag];
+          return { ...p, storyFlags: { ...all, [story]: next } };
         }),
       toggleClap: (story) => patch((p) => ({ ...p, claps: { ...p.claps, [story]: !p.claps[story] } })),
       setProfile: (fields) => patch((p) => ({ ...p, profile: { ...p.profile, ...fields } })),
