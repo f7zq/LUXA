@@ -812,8 +812,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           gameBest: { ...p.gameBest, [id]: Math.max(p.gameBest[id] ?? 0, score) },
           gamePlays: { ...p.gamePlays, [id]: (p.gamePlays[id] ?? 0) + 1 },
         })),
-      requestDelete: () =>
-        patch((p) => ({ ...p, deletedAt: new Date().toISOString(), signedIn: false })),
+      /* Deleting the account takes the billing profile at once: a name, an address and a tax number belong to
+         the person, and they are not part of what the fourteen-day restore window keeps. */
+      requestDelete: () => {
+        try {
+          localStorage.removeItem('luxa-billing-ia');
+        } catch {
+          /* storage unavailable */
+        }
+        patch((p) => ({ ...p, deletedAt: new Date().toISOString(), signedIn: false }));
+      },
       restoreAccount: () => patch((p) => ({ ...p, deletedAt: null, signedIn: true })),
       loadDemo: () =>
         patch((p) => ({
