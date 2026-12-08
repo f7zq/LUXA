@@ -1787,8 +1787,9 @@ export function SettingsBilling() {
   const { t, lang } = useI18n();
   const a = t.settingsIA.bill;
   const nav = useNavigate();
-  const { s: store } = useStore();
+  const { s: store, cancelPlus } = useStore();
   const [toast, setToast] = useState('');
+  const [askCancel, setAskCancel] = useState(false);
   const [v, setV] = useStored<Record<string, string | boolean>>('luxa-billing-ia', {
     renew: true,
     name: '',
@@ -1896,7 +1897,42 @@ export function SettingsBilling() {
 
         <Section title={a.invoices}>
           <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/settings/billing/invoices')} />
-          <LinkRow icon="flag" title={a.cancel} sub={a.cancelSub} onClick={() => nav('/subscription')} />
+          {store.plan && store.plan !== 'free' ? (
+            askCancel ? (
+              <div className="flex items-center gap-2 border-t border-line px-3.5 py-3">
+                <span className="min-w-0 flex-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink2">{a.cancelAsk}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    cancelPlus();
+                    setAskCancel(false);
+                    say(a.cancelled);
+                  }}
+                  className="h-9 flex-none rounded-full border border-danger/50 bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-danger"
+                >
+                  {a.cancelYes}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAskCancel(false)}
+                  className="h-9 flex-none rounded-full border border-line bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                >
+                  {a.cancelNo}
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAskCancel(true)}
+                className="flex w-full items-center gap-3 border-t border-line px-3.5 py-3 text-start"
+              >
+                <span className="min-w-0 flex-1">
+                  <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.cancel}</b>
+                  <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.cancelSub}</span>
+                </span>
+              </button>
+            )
+          ) : null}
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 

@@ -22,6 +22,18 @@ export function Mistakes() {
   const m = t.mistakes;
   const nav = useNavigate();
   const { s, masterWord } = useStore();
+  /* One row per word: a word missed twice is one word, and the number above the list is the number of rows the
+     list actually draws. */
+  const rows = s.mistakes.filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
+  const need = rows.length;
+  const countText =
+    lang === 'ar'
+      ? need === 1
+        ? m.countOne
+        : need === 2
+          ? m.countTwo
+          : fill(m.count, { n: num(need, lang) })
+      : fill(m.count, { n: String(need) });
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
@@ -53,11 +65,11 @@ export function Mistakes() {
                 {num(s.mistakes.length, lang)}
               </span>
             </div>
-            {s.mistakes.length === 0 ? (
+            {rows.length === 0 ? (
               <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink3">{m.mineEmpty}</p>
             ) : (
               <ul className="m-0 mt-1.5 flex list-none flex-col gap-1.5 p-0">
-                {s.mistakes.map((w) => (
+                {rows.map((w) => (
                   <li key={w.word} className="flex items-center gap-2 rounded-[10px] border border-line bg-surface2 px-2.5 py-2">
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
@@ -83,7 +95,7 @@ export function Mistakes() {
           </section>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{fill(m.count, { n: m.words.length + s.mistakes.length })}</b>
+            <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{countText}</b>
             <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{m.range}</span>
             <button
               type="button"
