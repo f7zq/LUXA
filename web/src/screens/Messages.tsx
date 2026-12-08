@@ -410,10 +410,10 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
                     aria-expanded={menuFor === c.id}
                     data-row-menu={c.id}
                     onClick={() => setMenuFor(menuFor === c.id ? null : c.id)}
-                    className="me-1 grid h-8 w-8 flex-none place-items-center rounded-full text-ink2 hover:bg-surface2"
+                    className="me-0.5 grid h-11 w-11 flex-none place-items-center rounded-full text-ink hover:bg-surface2"
                   >
                     <span className="rotate-90">
-                      <Icon name="dots" size={16} />
+                      <Icon name="dots" size={18} />
                     </span>
                   </button>
                 </div>
@@ -593,6 +593,8 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
       reactions: [],
     }));
   const list: Bubble[] = [...base, ...mine];
+  /* A thread between two people needs no avatar beside your own message; a group thread does. */
+  const isGroup = Boolean(heavyThread?.group);
 
   useEffect(() => {
     readConv(convId);
@@ -1009,7 +1011,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       </div>
                     ) : null}
                   </div>
-                  {m.mine ? (
+                  {m.mine && isGroup ? (
                     <span className="mt-auto w-7 flex-none">
                       {grouped ? null : (
                         <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/45 bg-surface3 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright">{m.initials}</span>
