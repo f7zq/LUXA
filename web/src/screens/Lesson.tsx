@@ -8,7 +8,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { LessonStep, LessonSub } from '../ui/LiveNumbers';
 import { useStore } from '../store';
-import { num } from '../lib/numbers';
+import { num, optMark } from '../lib/numbers';
 import { zero } from '../lib/zero';
 
 /* 11 · 25 — /lesson. رحلتك التعليمية: هيرو «تابع من حيث وقفت»، المستويات، والوحدات بخطوات الدروس
@@ -143,7 +143,7 @@ export function Lesson() {
                                       : 'border-line text-ink3')
                                 }
                               >
-                                {i + 1}
+                                {optMark(i, lang)}
                               </span>
                               <span className={'truncate text-[calc(11px*var(--ui-scale,1))] ' + (done ? 'text-ink2' : 'text-ink')}>{l.stepWord}</span>
                               <span className={'text-end text-[calc(9px*var(--ui-scale,1))] ' + (now ? 'font-semibold text-goldBright' : 'text-ink3')}>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
-import { num, ofCount } from '../lib/numbers';
+import { num, ofCount, optMark } from '../lib/numbers';
 import { zero } from '../lib/zero';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -180,7 +180,7 @@ export function Placement() {
                       (picked === i ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink3')
                     }
                   >
-                    {num(i + 1, lang)}
+                    {optMark(i, lang)}
                   </span>
                   <span className="text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink" dir="ltr">
                     {opt}

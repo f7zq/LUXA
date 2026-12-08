@@ -251,7 +251,6 @@ export function TopBar() {
      because it is what holds the two marks at the far edge: without it the account and messages jump across the
      bar on that one screen. Every screen therefore draws the same bar, with the same height and inset. */
   const here = useLocation().pathname;
-  const onSearch = here === '/search';
   /* the mark for the screen you are on is lit, the way a pressed control reads: same capsule, gold edge and
      gold glyph, so the row never grows a second shape. */
   const onNotif = here === '/notifications';
@@ -320,11 +319,7 @@ export function TopBar() {
             </Link>
           </>
         )}
-        {onSearch ? (
-          <span aria-hidden="true" className="hidden lg:block lg:mx-auto lg:h-9 lg:max-w-[520px] lg:flex-1" />
-        ) : (
-          <BarSearch />
-        )}
+        <BarSearch />
         </div>
       </div>
     </header>

@@ -44,6 +44,12 @@ export function count(n: number, lang: string, forms: Record<string, string>): s
   return `${num(n, lang)} ${word}`.trim();
 }
 
+/* حرف الاختيار: الاختبارات العربية تعلّم الإجابات أ ب ج د، فالرقم المفرد لا يقف وحده في دايرة صغيرة. */
+const AR_OPT = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+export function optMark(i: number, lang: string): string {
+  return lang === 'ar' ? AR_OPT[i] ?? String(i + 1) : String.fromCharCode(65 + i);
+}
+
 /** قيمة عدد صغيرة وحدها في صف: من واحد لعشرة بالكلمات، وما فوقها رقمًا. */
 export function smallCount(n: number, lang: string): string {
   return lang === 'ar' && Number.isInteger(n) && n >= 1 && n <= 10 ? AR_CARD[n] : num(n, lang);

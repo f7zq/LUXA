@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
-import { num } from '../lib/numbers';
+import { num, optMark } from '../lib/numbers';
 import { ofCount, pct } from '../lib/numbers';
 import { MediaCard } from './trainParts';
 import { NextSteps } from '../ui/ScreenLinks';
@@ -150,7 +150,7 @@ export function Speed() {
                       (on ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line text-ink3')
                     }
                   >
-                    {i + 1}
+                    {optMark(i, lang)}
                   </span>
                 </button>
               </li>
