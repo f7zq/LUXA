@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { LatinText } from '../ui/Latin';
 import { MentionField, MentionText } from '../ui/Mention';
 import { startWithMention } from '../lib/mentions';
 import { handleOf } from '../content/members';
@@ -193,7 +194,7 @@ export function StoryFeed() {
 
             <div className="rounded-[8px] border-s-2 border-gold/60 bg-surface3 px-3 py-2">
               <p className="m-0 text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
-                {story.body}
+                <LatinText text={story.body} />
               </p>
               {story.note ? <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{story.note}</p> : null}
             </div>

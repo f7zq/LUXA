@@ -10,6 +10,7 @@ import { applyMention, mentionQuery, splitMentions } from '../lib/mentions';
 import { ObjectMenu, type MenuItem } from './ObjectMenu';
 import { Toast } from './Toast';
 import { num } from '../lib/numbers';
+import { LatinText } from './Latin';
 
 /* The field every comment box uses. A mention is a token, not text: a handle written at the start of the value is
    lifted out of the input and drawn as a gold chip carrying the member's name, so a reply reads as being to that
@@ -266,7 +267,9 @@ export function MentionText({ text, className = '' }: { text: string; className?
             <bdi dir="ltr">{part.text}</bdi>
           </button>
         ) : (
-          <span key={i}>{part.text}</span>
+          <span key={i}>
+            <LatinText text={part.text} />
+          </span>
         ),
       )}
     </p>

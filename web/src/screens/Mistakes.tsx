@@ -4,7 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
-import { count, num } from '../lib/numbers';
+import { num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -69,58 +69,6 @@ export function Mistakes() {
             <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink3">{m.lead}</p>
           </header>
 
-          <section className="rounded-[12px] border border-line bg-surface p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.mineTitle}</b>
-              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                {rows.length === 0 ? zero(lang).none : count(rows.length, lang, m.wordForms)}
-              </span>
-            </div>
-            {rows.length === 0 ? (
-              <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink3">{m.mineEmpty}</p>
-            ) : (
-              <ul className="m-0 mt-1.5 flex list-none flex-col gap-1.5 p-0">
-                {ordered.map((w) => (
-                  <li key={w.word} className="flex items-center gap-2 rounded-[10px] border border-line bg-surface2 px-2.5 py-2">
-                    <span className="min-w-0 flex-1">
-                      <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
-                        {w.word}
-                      </b>
-                      <span className="block truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
-                      {missCount(w.word) >= 2 ? (
-                        <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
-                          {m.repeatBadge} · {num(missCount(w.word), lang)}
-                        </span>
-                      ) : null}
-                    </span>
-                    {missCount(w.word) >= 2 ? (
-                      <button
-                        type="button"
-                        data-slow={w.word}
-                        onClick={() => speak(w.word, true)}
-                        className="h-8 flex-none rounded-[8px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
-                      >
-                        {m.slowListen}
-                      </button>
-                    ) : null}
-                    <button
-                      type="button"
-                      data-master={w.word}
-                      onClick={() => {
-                        masterWord(w.word);
-                        setFixed((n) => n + 1);
-                        say(m.masteredToast);
-                      }}
-                      className="h-8 flex-none rounded-[8px] border border-gold/55 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
-                    >
-                      {m.mastered}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
           <div className="flex flex-wrap items-center justify-between gap-2">
             <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{countText}</b>
             <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{m.range}</span>
@@ -144,6 +92,43 @@ export function Mistakes() {
                         {w.word}
                       </b>
                       <span className="block truncate text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                      {missCount(w.word) >= 2 ? (
+                        <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
+                          {m.repeatBadge} · {num(missCount(w.word), lang)}
+                        </span>
+                      ) : null}
+                      <span className="mt-1.5 flex flex-wrap gap-1.5">
+                        <button
+                          type="button"
+                          data-practice={w.word}
+                          onClick={() => nav('/practice', { state: { word: w.word } })}
+                          className="h-8 rounded-[8px] border border-line bg-surface px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                        >
+                          {m.practice}
+                        </button>
+                        {missCount(w.word) >= 2 ? (
+                          <button
+                            type="button"
+                            data-slow={w.word}
+                            onClick={() => speak(w.word, true)}
+                            className="h-8 rounded-[8px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                          >
+                            {m.slowListen}
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          data-master={w.word}
+                          onClick={() => {
+                            masterWord(w.word);
+                            setFixed((n) => n + 1);
+                            say(m.masteredToast);
+                          }}
+                          className="h-8 rounded-[8px] border border-gold/55 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+                        >
+                          {m.mastered}
+                        </button>
+                      </span>
                     </span>
                     <button
                       type="button"

@@ -28,7 +28,7 @@ export function Practice() {
   /* the list is the reader's own words; this build tracks no mastery figure, so none is shown */
   const rows = mine.map((w) => ({ id: 'mine-' + w.word, word: w.word }));
   /* سبب الاقتراح: أخطاء القارئ نفسه، مش جملة عامة. */
-  const missed = s.mistakes;
+  const missed = s.mistakes.filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
   /* سبب الاقتراح يتسجّل مرة في اليوم، فيرجع القارئ له بعدين بدل ما يظهر لحظة الاقتراح ويختفي. */
   const [log, setLog] = useStored<{ at: string; words: string[] }[]>('luxa-suggest-log', []);
   useEffect(() => {

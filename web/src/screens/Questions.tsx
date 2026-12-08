@@ -9,6 +9,7 @@ import { MentionField, MentionText } from '../ui/Mention';
 import { startWithMention } from '../lib/mentions';
 import { handleOf } from '../content/members';
 import { count } from '../lib/numbers';
+import { LatinText } from '../ui/Latin';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 
@@ -232,7 +233,9 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                               </span>
                               <span className="flex flex-col gap-0.5">
                                 <b className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink">{a.name}</b>
-                                <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">{a.text}</span>
+                                <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">
+                                  <LatinText text={a.text} />
+                                </span>
                                 {member ? (
                                   <button
                                     type="button"

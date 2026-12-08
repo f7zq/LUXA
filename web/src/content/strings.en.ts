@@ -2720,6 +2720,7 @@ cards: [
       start: 'Start the mistakes review',
       mineTitle: 'From your words',
   mineEmpty: 'Nothing here yet. A word you get wrong in review shows up here.',
+      practice: 'Practise it',
       repeatBadge: 'Repeated',
       wordForms: { zero: 'words', one: 'one word', two: 'two words', few: 'words', many: 'words', other: 'words' },
       slowListen: 'Hear it slowly',

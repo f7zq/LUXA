@@ -2611,7 +2611,7 @@ export const questions = {
       solved: true,
       helpful: 3,
       answers: [
-        { id: 'a1', member: 'mariam', name: 'مريم الجندي', initials: 'م', text: 'for بتيجي مع المدة، وsince مع نقطة البداية.' },
+        { id: 'a1', member: 'mariam', name: 'مريم الجندي', initials: 'م', text: 'for بتيجي مع المدة، و since مع نقطة البداية.' },
         { id: 'a2', member: 'karim', name: 'كريم فؤاد', initials: 'ك', text: 'for three years، since ٢٠٢٠.' },
         { id: 'a3', member: 'salma_adel', name: 'سلمى عادل', initials: 'س', text: 'لو ⟦تقدر|تقدرين⟧ ⟦تسأل|تسألين⟧ «كام مدة؟» ⟦استخدم|استخدمي⟧ for.' },
         { id: 'a4', member: 'yasser_mounir', name: 'ياسر منير', initials: 'ي', text: 'since بتفضل مع المضارع التام.' },
@@ -2662,6 +2662,7 @@ export const mistakes = {
   start: '⟦ابدأ|ابدئي⟧ مراجعة الأخطاء',
   mineTitle: 'من كلماتك',
   mineEmpty: 'لا توجد كلمة أخطأت فيها بعد. أي كلمة تخطئ فيها في المراجعة تظهر هنا.',
+  practice: 'تدرّب عليها',
   repeatBadge: 'متكرر',
   wordForms: { zero: 'كلمة', one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', other: 'كلمة' },
   slowListen: 'اسمع ببطء',

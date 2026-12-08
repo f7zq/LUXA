@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { LatinText } from '../ui/Latin';
 import { ofCount, pct } from '../lib/numbers';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
@@ -346,7 +347,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-[#f7f2e7]/75">{when}</span>
             </span>
           </Link>
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-3 p-4 text-base2 font-semibold text-[#f7f2e7] [overflow-wrap:anywhere]">{caption}</span>
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-3 p-4 text-base2 font-semibold text-[#f7f2e7] [overflow-wrap:anywhere]"><LatinText text={caption} /></span>
           {paused ? (
             <span className="pointer-events-none absolute inset-0 grid place-items-center">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-black/45 text-[#f7f2e7] backdrop-blur-sm">
