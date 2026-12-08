@@ -3450,6 +3450,13 @@ cards: [
       locked: 'Locked',
       highlighted: 'Highlighted',
       undo: 'Undo',
+      reasonTitle: 'Reason for the action',
+      reasonNote: 'A reason is required before it is carried out.',
+      reasons: ['Breaks the rules', 'Repeated', 'Off topic'],
+      confirm: 'Carry out',
+      cancel: 'Cancel',
+      logTitle: 'Decision log',
+      logEmpty: 'No decisions yet.',
     },
     rulesGate: {
       title: 'Before your first post',

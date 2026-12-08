@@ -31,7 +31,7 @@ const SAMPLES: Sample[] = [
     initials: { ar: 'ي', en: 'YK' },
     when: { ar: 'قبل ساعتين', en: '2 hours ago' },
     body: 'I have went to the market yesterday and buyed three apples.',
-    note: { ar: 'يتحدث عن يوم أمس في السوق.', en: 'A line about yesterday at the market.' },
+    note: { ar: 'ذهبتُ إلى السوق أمس واشتريتُ ثلاث تفاحات.', en: 'I went to the market yesterday and bought three apples.' },
   },
   {
     id: 'story-2',
@@ -40,7 +40,7 @@ const SAMPLES: Sample[] = [
     initials: { ar: 'ن', en: 'NS' },
     when: { ar: 'قبل ٥ ساعات', en: '5 hours ago' },
     body: 'She don’t like coffee, but she drink tea every morning.',
-    note: { ar: 'جملة عن عادات حد بتحبه.', en: 'A line about someone’s habits.' },
+    note: { ar: 'هي لا تحب القهوة، لكنها تشرب الشاي كل صباح.', en: 'She does not like coffee, but she drinks tea every morning.' },
   },
 ];
 
@@ -66,9 +66,12 @@ type ModMark = 'remove' | 'lock' | 'highlight';
 export function StoryFeed({ locked = false, modMode = false }: { locked?: boolean; modMode?: boolean }) {
   const { t, lang } = useI18n();
   const d = t.communityHub.feed;
-  const { s, postStory, addFeedback, toggleClap } = useStore();
+  const { s, postStory, addFeedback, toggleClap, logModeration } = useStore();
   /* the moderator's own marks, kept on this screen while the mode is on */
   const [marks, setMarks] = useState<Record<string, ModMark | undefined>>({});
+  /* an action waits for its reason: nothing is carried out from this bar without one */
+  const [pending, setPending] = useState<{ story: string; action: ModMark } | null>(null);
+  const [reason, setReason] = useState<string | null>(null);
   /* the kids plan reads the feed and writes nothing: no line of its own, no answer, no clap */
   const kids = kidsMode(s);
   const me = s.profile.name || d.you;
@@ -163,6 +166,23 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
         <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
       ) : null}
 
+      {modMode ? (
+        <section className="flex flex-col gap-1.5 rounded-[10px] border border-line bg-surface2 p-3" data-mod-log="1">
+          <b className="text-end text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{t.moderation.logTitle}</b>
+          {(s.modLog ?? []).length ? (
+            (s.modLog ?? []).slice(0, 5).map((e, i) => (
+              <span key={i} className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">
+                {e.action === 'remove' ? t.moderation.remove : e.action === 'lock' ? t.moderation.lock : t.moderation.highlight}
+                {' · '}
+                {e.reason}
+              </span>
+            ))
+          ) : (
+            <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.moderation.logEmpty}</span>
+          )}
+        </section>
+      ) : null}
+
       {stories.map((story) => {
         const good = thread(story.id, 'good');
         const fix = thread(story.id, 'fix');
@@ -208,20 +228,73 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
             {modMode ? (
               <div className="flex flex-wrap items-center justify-end gap-1.5" data-mod-bar={story.id}>
                 <span className="me-auto text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{t.moderation.note}</span>
-                {(['remove', 'lock', 'highlight'] as const).map((a) => (
-                  <button
-                    key={a}
-                    type="button"
-                    data-mod-action={a}
-                    onClick={() => setMarks((m) => ({ ...m, [story.id]: a }))}
-                    className={
-                      'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
-                      (marks[story.id] === a ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
-                    }
-                  >
-                    {a === 'remove' ? t.moderation.remove : a === 'lock' ? t.moderation.lock : t.moderation.highlight}
-                  </button>
-                ))}
+                {pending && pending.story === story.id ? (
+                  <>
+                    <span className="me-auto text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{t.moderation.reasonNote}</span>
+                    {t.moderation.reasons.map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        data-mod-reason={r}
+                        onClick={() => setReason(r)}
+                        className={
+                          'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                          (reason === r ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                        }
+                      >
+                        {r}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      data-mod-cancel="1"
+                      onClick={() => {
+                        setPending(null);
+                        setReason(null);
+                      }}
+                      className="min-h-8 rounded-full border border-line px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3"
+                    >
+                      {t.moderation.cancel}
+                    </button>
+                    <button
+                      type="button"
+                      data-mod-confirm="1"
+                      disabled={!reason}
+                      onClick={() => {
+                        if (!reason) return;
+                        setMarks((m) => ({ ...m, [story.id]: pending.action }));
+                        logModeration({ story: story.id, action: pending.action, reason });
+                        setPending(null);
+                        setReason(null);
+                      }}
+                      className="min-h-8 rounded-full bg-goldgrad px-3 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
+                    >
+                      {t.moderation.confirm}
+                    </button>
+                  </>
+                ) : (
+                  (['remove', 'lock', 'highlight'] as const).map((a) => (
+                    <button
+                      key={a}
+                      type="button"
+                      data-mod-action={a}
+                      onClick={() => {
+                        setPending({ story: story.id, action: a });
+                        setReason(null);
+                      }}
+                      className={
+                        'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                        (marks[story.id] === a
+                        ? a === 'remove'
+                          ? 'border-line bg-surface3 text-ink'
+                          : 'border-gold/50 bg-gold/10 text-goldBright'
+                        : 'border-line text-ink2')
+                      }
+                    >
+                      {a === 'remove' ? t.moderation.remove : a === 'lock' ? t.moderation.lock : t.moderation.highlight}
+                    </button>
+                  ))
+                )}
                 {marks[story.id] ? (
                   <>
                     <span className="rounded-full border border-gold/45 bg-gold/10 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldBright" data-mod-mark={marks[story.id]}>

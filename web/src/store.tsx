@@ -96,6 +96,8 @@ export type State = {
   /** Where the rules were read and accepted, keyed by area, with the time of acceptance. A member who has
       accepted writes without being asked again. */
   rulesAccepted?: Record<string, string>;
+  /** Every moderation action with the reason it was taken for, newest first. No action is silent. */
+  modLog?: { story: string; action: string; reason: string; at: string }[];
   /** The paths the reader opened, newest first, so the search screen offers a way back before a single letter
       is typed. Only paths the search index knows are recorded. */
   recentOpens?: { to: string; at: string }[];
@@ -167,6 +169,7 @@ const EMPTY: State = {
   answers: {},
   recentSearches: [],
   rulesAccepted: {},
+  modLog: [],
   recentOpens: [],
   reading: {},
   stories: [],
@@ -426,6 +429,7 @@ export type Store = {
   setAnswer: (key: string, value: string) => void;
   rememberSearch: (q: string) => void;
   acceptRules: (area: string) => void;
+  logModeration: (entry: { story: string; action: string; reason: string }) => void;
   rememberOpen: (to: string) => void;
   forgetSearches: () => void;
   markReading: (id: string, pct: number) => void;
@@ -875,6 +879,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           return { ...p, recentSearches: [term, ...p.recentSearches.filter((x) => x !== term)].slice(0, 6) };
         }),
       forgetSearches: () => patch((p) => ({ ...p, recentSearches: [] })),
+      logModeration: (entry) =>
+        patch((p) => ({
+          ...p,
+          modLog: [{ ...entry, at: new Date().toISOString() }, ...(p.modLog ?? [])].slice(0, 40),
+        })),
       acceptRules: (area) =>
         patch((p) => ({
           ...p,

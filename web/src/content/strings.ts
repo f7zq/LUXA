@@ -3980,4 +3980,11 @@ export const moderation = {
   locked: 'مقفل',
   highlighted: 'مميز',
   undo: 'تراجع',
+  reasonTitle: 'سبب الإجراء',
+  reasonNote: 'السبب مطلوب قبل التنفيذ.',
+  reasons: ['مخالف للقواعد', 'تكرار', 'خارج الموضوع'],
+  confirm: 'نفّذ',
+  cancel: 'إلغاء',
+  logTitle: 'سجل القرارات',
+  logEmpty: 'لا قرارات بعد.',
 };
