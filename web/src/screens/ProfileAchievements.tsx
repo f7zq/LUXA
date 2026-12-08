@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
+import { num } from '../lib/numbers';
+import { zero } from '../lib/zero';
 import { Toast } from '../ui/Toast';
 import { ProfileHeader, ProfileTabs } from './profileParts';
 
@@ -10,7 +13,8 @@ import { ProfileHeader, ProfileTabs } from './profileParts';
    وبعده ميداليات الأسبوع والشارات. «عرض الكل» بيفرد الميداليات بشرح كل واحدة. */
 
 export function ProfileAchievements({ embedded = false }: { embedded?: boolean } = {}) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const { s } = useStore();
   const p = t.profile;
   const a = p.achPage;
   const nav = useNavigate();
@@ -76,13 +80,43 @@ export function ProfileAchievements({ embedded = false }: { embedded?: boolean }
               {a.badges.length} {a.badgesUnit}
             </span>
           </div>
+          {/* A visitor reads the level from three counters before reading a single badge name, and the same
+              three grades colour the badges themselves so the two views never disagree. */}
+          <div className="grid grid-cols-3 gap-2" data-badge-tiers>
+            {[
+              { key: 'gold', label: a.tierGold, cls: 'border-gold/45 text-goldBright' },
+              { key: 'silver', label: a.tierSilver, cls: 'border-ink2/40 text-ink2' },
+              { key: 'bronze', label: a.tierBronze, cls: 'border-gold/20 text-ink3' },
+            ].map((g) => (
+              <div key={g.key} data-badge-tier={g.key} className={'flex items-center justify-between gap-1 rounded-[10px] border bg-surface2 px-2 py-1.5 ' + g.cls}>
+                <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold">{g.label}</span>
+                <bdi className="font-en text-[calc(11.5px*var(--ui-scale,1))] font-bold">
+                  {num(a.badges.filter((b) => b.tier === g.key).length, lang)}
+                </bdi>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between rounded-[10px] border border-line bg-surface2 px-2 py-1.5" data-reputation>
+            <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2">{a.reputation}</span>
+            {s.points ? (
+              <bdi className="font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright">{num(s.points, lang)}</bdi>
+            ) : (
+              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{zero(lang).noPoints}</span>
+            )}
+          </div>
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-5">
             {a.badges.map((b) => (
               <div
                 key={b.id}
                 className="flex flex-col items-center gap-1.5 rounded-[10px] border border-line bg-surface2 px-1.5 py-3 text-center"
               >
-                <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 text-goldBright">
+                <span
+                  data-badge-ring={b.tier}
+                  className={
+                    'grid h-9 w-9 flex-none place-items-center rounded-full border ' +
+                    (b.tier === 'gold' ? 'border-gold/45 text-goldBright' : b.tier === 'silver' ? 'border-ink2/40 text-ink2' : 'border-gold/20 text-ink3')
+                  }
+                >
                   <Icon name={b.icon as IconName} size={15} />
                 </span>
                 <span className="text-[calc(10px*var(--ui-scale,1))] leading-tight text-ink2">{b.label}</span>
