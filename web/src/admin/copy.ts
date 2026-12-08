@@ -215,6 +215,7 @@ const ar = {
     templateState: { on: 'مفعّل', off: 'متوقف' },
     logCols: { kind: 'النوع', audience: 'الجمهور', at: 'التاريخ', state: 'الحالة' },
     logEmpty: 'لم يُرسل شيء بعد.',
+    logState: { ok: 'تم', fail: 'فشل' },
     mock: 'القوالب الثلاثة ثابتة كما في التقرير، وأي إرسال حقيقي يحتاج خادمًا.',
   },
   support: {
@@ -470,6 +471,7 @@ const en: typeof ar = {
     templateState: { on: 'On', off: 'Off' },
     logCols: { kind: 'Kind', audience: 'Audience', at: 'Date', state: 'State' },
     logEmpty: 'Nothing has been sent yet.',
+    logState: { ok: 'Sent', fail: 'Failed' },
     mock: 'The three templates are the fixed set the report names, and a real send needs a server.',
   },
   support: {

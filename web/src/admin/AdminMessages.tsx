@@ -3,7 +3,7 @@ import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { useStored } from '../lib/useStored';
 import { useI18n } from '../i18n';
-import { num } from '../lib/numbers';
+import { dateLabel } from '../lib/numbers';
 
 /* الشاشة 7 — الرسائل والإشعارات. إعلانات الموقع، والبريد، والقوالب الآلية الثلاثة، وسجل الإرسال.
    الإرسال لا يخرج من الشاشة، والشاشة تقول ذلك. */
@@ -11,7 +11,7 @@ import { num } from '../lib/numbers';
 type Tab = 'announce' | 'mail' | 'templates' | 'log';
 const TABS: Tab[] = ['announce', 'mail', 'templates', 'log'];
 
-type Sent = { id: string; kind: string; audience: string; at: string; state: string };
+type Sent = { id: string; kind: string; audience: string; at: string; ok: boolean };
 
 export function AdminMessages() {
   const { lang } = useI18n();
@@ -33,7 +33,7 @@ export function AdminMessages() {
 
   const send = (kind: string) => {
     setLog((rows) => [
-      { id: 's-' + String(Date.now()).slice(-5), kind, audience: d.audiences[audience as 'all'], at: new Date().toISOString().slice(0, 10), state: d.sentNote },
+      { id: 's-' + String(Date.now()).slice(-5), kind, audience: d.audiences[audience as 'all'], at: new Date().toISOString().slice(0, 10), ok: true },
       ...rows,
     ]);
   };
@@ -163,28 +163,58 @@ export function AdminMessages() {
           log.length === 0 ? (
             <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.logEmpty}</p>
           ) : (
-            <div className="card overflow-hidden p-0">
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                    <th className="p-2 text-start font-semibold">{d.logCols.kind}</th>
-                    <th className="p-2 text-start font-semibold">{d.logCols.audience}</th>
-                    <th className="p-2 text-start font-semibold">{d.logCols.at}</th>
-                    <th className="p-2 text-start font-semibold">{d.logCols.state}</th>
-                  </tr>
-                </thead>
-                <tbody>
+            <>
+              {/* One row per send. On a phone each send is a card, so no column has to squeeze a word or spill a
+                  sentence into its neighbour; the four-column table stays for the wide screen. */}
+              <div className="card p-0 lg:hidden">
+                <ul className="m-0 list-none p-0">
                   {log.map((row) => (
-                    <tr key={row.id} className="border-b border-line last:border-0">
-                      <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.kind}</td>
-                      <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.audience}</td>
-                      <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{num(row.at, lang)}</td>
-                      <td className="p-2 text-[calc(10px*var(--ui-scale,1))] text-ink3">{row.state}</td>
-                    </tr>
+                    <li key={row.id} className="flex items-center gap-2 border-b border-line px-3 py-2.5 last:border-0">
+                      <span className="flex min-w-0 flex-col">
+                        <b className="truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{row.kind}</b>
+                        <span className="truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">{row.audience}</span>
+                      </span>
+                      <span className="ms-auto flex flex-none items-center gap-2">
+                        <span className="flex-none text-[calc(10px*var(--ui-scale,1))] text-ink3">{dateLabel(row.at, lang)}</span>
+                        <span
+                          className={
+                            'rounded-full border px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
+                            (row.ok === false ? 'border-danger/50 text-danger' : 'border-gold/50 text-goldBright')
+                          }
+                        >
+                          {row.ok === false ? d.logState.fail : d.logState.ok}
+                        </span>
+                      </span>
+                    </li>
                   ))}
-                </tbody>
-              </table>
-            </div>
+                </ul>
+              </div>
+
+              <div className="card hidden overflow-hidden p-0 lg:block">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
+                      <th className="whitespace-nowrap p-2 text-start font-semibold">{d.logCols.kind}</th>
+                      <th className="whitespace-nowrap p-2 text-start font-semibold">{d.logCols.audience}</th>
+                      <th className="whitespace-nowrap p-2 text-start font-semibold">{d.logCols.at}</th>
+                      <th className="whitespace-nowrap p-2 text-start font-semibold">{d.logCols.state}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {log.map((row) => (
+                      <tr key={row.id} className="border-b border-line last:border-0">
+                        <td className="whitespace-nowrap p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.kind}</td>
+                        <td className="whitespace-nowrap p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.audience}</td>
+                        <td className="whitespace-nowrap p-2 text-[calc(10px*var(--ui-scale,1))] text-ink3">{dateLabel(row.at, lang)}</td>
+                        <td className="whitespace-nowrap p-2 text-[calc(10px*var(--ui-scale,1))] font-semibold">
+                          <span className={row.ok === false ? 'text-danger' : 'text-goldBright'}>{row.ok === false ? d.logState.fail : d.logState.ok}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )
         )}
       </div>
