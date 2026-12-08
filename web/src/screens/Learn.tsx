@@ -71,7 +71,7 @@ function WordCard({ say }: { say: (s: string) => void }) {
           onClick={speak}
           data-speak={speaker.active === 'word' ? 'on' : 'off'}
           aria-pressed={speaker.active === 'word'}
-          aria-label={speaker.active === 'word' ? t.failure.speakStop : w.listen}
+          aria-label={(speaker.active === 'word' ? t.failure.speakStop : w.listen) + ': ' + w.word}
           className="grid h-8 w-8 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2"
         >
           <Icon name={speaker.active === 'word' ? 'stop' : 'play'} size={14} />

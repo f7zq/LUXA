@@ -319,6 +319,7 @@ export function Communities() {
                 onClick={() => {
                   void copyText(window.location.href).then((ok) => say(ok ? c.activity.copied : t.failure.copyText));
                 }}
+                aria-label={c.activity.share + ': ' + it.name + ' · ' + it.term}
                 className="flex items-center gap-1.5"
               >
                 <Icon name="share" size={14} /> {c.activity.share}

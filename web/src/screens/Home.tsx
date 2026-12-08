@@ -638,7 +638,7 @@ function PostMenu({
     <>
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button type="button" aria-label={label} className="hit44 p-1 text-base leading-none tracking-[0.1em] text-ink3">
+        <button type="button" aria-label={author ? label + ': ' + author.name : label} className="hit44 p-1 text-base leading-none tracking-[0.1em] text-ink3">
           ···
         </button>
       </DropdownMenu.Trigger>

@@ -173,6 +173,7 @@ export function Games() {
                 <button
                   type="button"
                   onClick={() => setInviteFor(c.title)}
+                  aria-label={t.invite.title + ': ' + c.title}
                   className="rounded-full border border-gold/40 bg-gold/[0.08] px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                 >
                   {t.invite.title}

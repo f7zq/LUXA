@@ -392,6 +392,7 @@ export function SettingsAccess() {
                   setApps((list) => list.filter((x) => x !== app));
                   say(a.revoked);
                 }}
+                aria-label={a.revoke + ': ' + app}
                 className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2 hover:text-ink"
               >
                 {a.revoke}
@@ -2227,6 +2228,7 @@ export function SettingsData() {
       </span>
       <button
         type="button"
+        aria-label={a.clear + ': ' + title}
         onClick={() => setAsk(key)}
         className="h-9 flex-none rounded-full border border-danger/45 bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-danger"
       >

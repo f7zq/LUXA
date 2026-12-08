@@ -119,7 +119,7 @@ export function Dictionary() {
       onClick={() => speaker.toggle(text, text)}
       /* A browser without speech keeps a live button: the tap answers with the reason on screen, because a
          disabled button says nothing on a touch screen. */
-      aria-label={speechOk ? (speaker.active === text ? t.failure.speakStop : d.listen) : d.noAudio}
+      aria-label={(speechOk ? (speaker.active === text ? t.failure.speakStop : d.listen) : d.noAudio) + ': ' + text}
       className={
         'grid flex-none place-items-center rounded-full ' +
         (tone === 'solid'
@@ -259,7 +259,7 @@ export function Dictionary() {
                         type="button"
                         data-save={w.word}
                         aria-pressed={s.wordsSaved.some((x) => x.word === w.word)}
-                        aria-label={s.wordsSaved.some((x) => x.word === w.word) ? d.savedTo : d.saveTo}
+                        aria-label={(s.wordsSaved.some((x) => x.word === w.word) ? d.savedTo : d.saveTo) + ': ' + w.word}
                         title={s.wordsSaved.some((x) => x.word === w.word) ? d.savedTo : d.saveTo}
                         onClick={() => toggleSavedWord({ word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en })}
                         className={
@@ -274,8 +274,8 @@ export function Dictionary() {
                       <button
                         type="button"
                         data-quiz={w.word}
-                        aria-label={d.quizCta}
-                        title={d.quizCta}
+                        aria-label={d.quizCta + ': ' + w.word}
+                        title={d.quizCta + ': ' + w.word}
                         onClick={() => setQuiz(quiz?.word === w.word ? null : { word: w.word, pick: null })}
                         className={
                           'grid h-8 w-8 flex-none place-items-center rounded-full border ' +

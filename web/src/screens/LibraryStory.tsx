@@ -208,7 +208,7 @@ export function LibraryStory() {
       onClick={() => speaker.toggle(text, text)}
       data-speak={speaker.active === text ? 'on' : 'off'}
       aria-pressed={speaker.active === text}
-      aria-label={speaker.active === text ? t.failure.speakStop : S.listen}
+      aria-label={(speaker.active === text ? t.failure.speakStop : S.listen) + ': ' + text.slice(0, 40)}
       className={
         'grid flex-none place-items-center rounded-full ' +
         (tone === 'solid'

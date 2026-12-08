@@ -164,6 +164,7 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
                   <button
                     type="button"
                     data-club={c.name}
+                    aria-label={(on ? d.joined : d.join) + ': ' + c.name}
                     disabled={kids}
                     onClick={kids ? undefined : () => setJoined((p) => ({ ...p, [c.name]: !p[c.name] }))}
                     className={
