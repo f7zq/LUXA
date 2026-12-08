@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DisabledNote } from '../ui/DisabledNote';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
@@ -21,7 +22,12 @@ export function AdminSupport() {
   const [tickets, setTickets] = useAdminTickets();
   const canned = adminData.canned();
   const articles = adminData.articles();
-  const [state, setState] = useState<AdminTicket['state'] | 'all'>('all');
+  /* البطاقة في الرئيسية تفتح القائمة مفلترة، فالحالة تُقرأ من العنوان قبل الاختيار اليدوي. */
+  const [params] = useSearchParams();
+  const [state, setState] = useState<AdminTicket['state'] | 'all'>(() => {
+    const asked = params.get('state');
+    return asked === 'new' || asked === 'open' || asked === 'waiting' || asked === 'closed' ? asked : 'all';
+  });
   const [openId, setOpenId] = useState<string | null>(null);
   const [subject, setSubject] = useState('');
   const [who, setWho] = useState('');

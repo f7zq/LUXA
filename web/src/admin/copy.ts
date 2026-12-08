@@ -53,6 +53,8 @@ const ar = {
       ticketsRow: { zero: 'لا شيء', one: 'تذكرة واحدة', two: 'تذكرتان', few: '{n} تذاكر', many: '{n} تذكرة', other: '{n} تذكرة' },
     },
     revenueNone: 'لا إيراد مسجّل هذا الشهر',
+    /* كل بطاقة تقول الفترة اللي رقمها منها، والفترة تتبع المدة المختارة فوق الرسم. */
+    periods: { range: 'آخر {d} يومًا', all: 'كل الفترات', month: 'هذا الشهر' },
     chart: 'التسجيلات والإيراد',
     chartHint: 'التسجيلات بالخط، والإيراد بالأعمدة، خلال الفترة المختارة.',
     needs: 'يحتاج إجراءً',
@@ -367,6 +369,7 @@ const en: typeof ar = {
       ticketsRow: { zero: 'None', one: 'One ticket', two: 'Two tickets', few: '{n} tickets', many: '{n} tickets', other: '{n} tickets' },
     },
     revenueNone: 'No revenue recorded this month',
+    periods: { range: 'Last {d} days', all: 'All time', month: 'This month' },
     chart: 'Sign-ups and revenue',
     chartHint: 'Sign-ups as a line, revenue as bars, over the chosen range.',
     needs: 'Needs action',

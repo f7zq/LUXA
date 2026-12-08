@@ -63,7 +63,13 @@ export function AdminHome() {
      والحساب الواحد هو الحساب المسجّل هنا. الأرقام التجريبية (تسجيلات اليوم، نسبة الإتمام) اتشالت. */
   const [tickets] = useAdminTickets();
   const [notes] = useAdminNotes();
-  const openTickets = tickets.filter((t) => t.state !== 'closed').length;
+  /* المدة المختارة فوق الرسم تحكم بطاقة التذاكر أيضًا: العدد من نفس الشريحة الزمنية، والبطاقة تقول ذلك. */
+  const cutoff = Date.now() - range * 86_400_000;
+  const openTickets = tickets.filter((t) => {
+    if (t.state === 'closed') return false;
+    const ts = Date.parse(t.at);
+    return Number.isFinite(ts) ? ts >= cutoff : true;
+  }).length;
   const noteCount = Object.values(notes).filter((v) => (v || '').trim().length > 0).length;
   const cards = stats
     ? [
@@ -93,16 +99,24 @@ export function AdminHome() {
               ))
             : cards.filter((card) => card.value !== null).map((card) => {
                 /* كل رقم في الرئيسية بيقود للقائمة اللي وراه، فمافيش رقم من غير طريق */
+                /* كل رقم يقود إلى قائمته المفلترة: التذاكر تفتح على المفتوحة، والإيراد على الفواتير. */
                 const to =
                   card.key === 'tickets'
-                    ? '/admin/support'
+                    ? '/admin/support?state=open'
                     : card.key === 'revenue'
                       ? '/admin/billing'
                       : '/admin/users';
+                const period =
+                  card.key === 'tickets'
+                    ? c.home.periods.range.replace('{d}', num(range, lang))
+                    : card.key === 'revenue'
+                      ? c.home.periods.month
+                      : c.home.periods.all;
                 return (
                   <Link key={card.key} to={to} className="card flex flex-col gap-1 p-3 hover:border-gold/50">
                     <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{c.home.cards[card.key]}</span>
                     <b className="text-[calc(13px*var(--ui-scale,1))] font-bold leading-[1.6] text-ink">{cardText(card.key, Number(card.value))}</b>
+                    <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{period}</span>
                   </Link>
                 );
               })}
