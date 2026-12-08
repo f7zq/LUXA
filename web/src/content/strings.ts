@@ -3891,3 +3891,15 @@ export const stress = {
   member: 'عضو',
   post: 'منشور',
 };
+
+/* A language file that does not arrive: the screen that replaces the interface says so in both languages the build
+   ships inside the first download, so a reader on a language that was never cached offline is never left with an
+   empty screen. */
+export const loadError = {
+  title: 'تعذّر تحميل ملف اللغة.',
+  body: 'لم يصل ملف اللغة المطلوب. تحقّق من الاتصال ثم أعد المحاولة.',
+  retry: 'إعادة المحاولة',
+  arabic: 'المتابعة بالعربية',
+  titleEn: 'The language file could not be loaded.',
+  bodyEn: 'The file did not arrive. Check the connection and try again.',
+};

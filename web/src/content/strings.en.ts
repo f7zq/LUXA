@@ -3439,6 +3439,14 @@ cards: [
       minorNote: 'Under 18, kids mode is on: chat and public posting are closed.',
       save: 'Save and continue',
     },
+    loadError: {
+      title: 'The language file could not be loaded.',
+      body: 'The file did not arrive. Check the connection and try again.',
+      retry: 'Try again',
+      arabic: 'Continue in Arabic',
+      titleEn: 'The language file could not be loaded.',
+      bodyEn: 'The file did not arrive. Check the connection and try again.',
+    },
     searchPage: {
       title: 'Search',
       kicker: 'ONE SEARCH ACROSS ALL THE CONTENT',
