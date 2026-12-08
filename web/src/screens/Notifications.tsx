@@ -5,6 +5,7 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { useStore } from '../store';
 import { Icon } from '../ui/icons';
+import { typeOn, type NotifType } from '../notify';
 import { useStored } from '../lib/useStored';
 import type { IconName } from '../ui/icons';
 import { stressData } from '../content/stress';
@@ -48,21 +49,17 @@ const DEST: Record<string, string> = {
 export function Notifications() {
   const { t, lang } = useI18n();
   const n = t.notifications;
-  const { s, readNotifs, setQuiet, setReminder } = useStore();
-  const [prefs] = useStored<Record<string, boolean>>('luxa-notif-prefs', {
-    comments: true,
-    followers: true,
-    likes: true,
-    messages: true,
-    announce: true,
-  });
+  const { s, readNotifs, setReminder } = useStore();
+  /* The same key the settings write and the pop-ups read: the column, the pop-ups and the settings never disagree. */
+  const [prefs, setPrefs] = useStored<{ quietOn?: boolean; quietFrom?: string; quietTo?: string; types?: Record<string, boolean> }>('luxa-notif-ia', {});
   type Row = { id: string; name: string; text: string; sub?: string; time: string; unread: boolean; kind?: string; handle?: string };
   const items = useMemo<Row[]>(() => {
     /* A real account has no notifications until something actually happens on it, so the column is empty. */
     if (!s.stress) return [];
     /* the heavy set's thousand notices, in the shape this column already draws */
     const fmt = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: 'numeric' });
-    return stressData().notices.map((x) => ({
+    const typeOf: Record<string, NotifType> = { comment: 'comments', reply: 'comments', follow: 'followers', mention: 'mentions', system: 'announce' };
+    return stressData().notices.filter((x) => typeOn(typeOf[x.kind] ?? 'announce', prefs)).map((x) => ({
       id: x.id,
       name: x.name,
       text: x.text,
@@ -78,7 +75,7 @@ export function Notifications() {
      for the reader to reach the end of them. */
   const [shown, setShown] = useState(60);
   /* The notices that name a member point at that member, so the name and the mark above it open the member's page. */
-  const quiet = s.quiet;
+  const quiet = prefs.quietOn !== false;
   const reminder = s.reminder;
   const [toast, setToast] = useState('');
 
@@ -95,13 +92,13 @@ export function Notifications() {
       <p className="m-0 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{n.quiet.sub}</p>
       <div className="mt-1 flex items-center justify-between gap-2">
         <span className="text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2">
-          {n.quiet.from} 23:00 {n.quiet.to} 07:00
+          {n.quiet.from} <bdi dir="ltr">{prefs.quietFrom ?? '23:00'}</bdi> {n.quiet.to} <bdi dir="ltr">{prefs.quietTo ?? '07:00'}</bdi>
         </span>
         <button
           type="button"
           aria-pressed={quiet}
           onClick={() => {
-            setQuiet(!quiet);
+            setPrefs({ ...prefs, quietOn: !quiet });
             say(quiet ? n.quiet.offToast : n.quiet.onToast);
           }}
           className={

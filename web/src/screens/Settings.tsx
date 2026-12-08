@@ -103,6 +103,16 @@ function Switch({ on, label, onChange }: { on: boolean; label: string; onChange:
   );
 }
 
+/* A control with nothing behind it in this build says so in writing instead of holding a switch that does nothing. */
+function UnavailableRow({ title, sub }: { title: string; sub: string }) {
+  return (
+    <div className="flex flex-col gap-0.5 px-3.5 py-3">
+      <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
+      <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
+    </div>
+  );
+}
+
 function ToggleRow({ title, sub, on, onChange }: { title: string; sub: string; on: boolean; onChange: () => void }) {
   return (
     <div className="flex items-center gap-3 px-3.5 py-3">
@@ -1277,8 +1287,9 @@ export function SettingsNotifications() {
   const nav = useNavigate();
   const [toast, setToast] = useState('');
   const [perm, setPerm] = useState(permissionState());
-  const [v, setV] = useStored<Record<string, string | boolean>>('luxa-notif-ia', {
+  const [v, setV] = useStored<Record<string, any>>('luxa-notif-ia', {
     inapp: true,
+    quietOn: true,
     email: true,
     rhythm: 'instant',
     digestHour: '20:00',
@@ -1287,10 +1298,9 @@ export function SettingsNotifications() {
     pause: 'off',
     news: false,
   });
-  const [types, setTypes] = useStored<Record<string, boolean>>('luxa-notif-types-ia', {
-    comments: true, likes: true, followers: true, mentions: true, messages: true, friends: true,
-    rooms: false, community: true, challenges: false, learning: true, announce: true, invoices: true,
-  });
+  /* The twelve types live inside the same key the notices read, so one write changes what shows. */
+  const types = (v.types ?? {}) as Record<string, boolean>;
+  const setTypes = (next: Record<string, boolean>) => setV({ ...v, types: next } as typeof v);
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -1346,7 +1356,7 @@ export function SettingsNotifications() {
       <div className="flex flex-col gap-4">
         <Section title={a.channels}>
           <ToggleRow title={a.inapp} sub={a.inappSub} on={Boolean(v.inapp)} onChange={() => set('inapp', !v.inapp)} />
-          <ToggleRow title={a.email} sub={a.emailSub} on={Boolean(v.email)} onChange={() => set('email', !v.email)} />
+          <UnavailableRow title={a.email} sub={a.mailNone} />
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
               <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.push}</b>
@@ -1411,6 +1421,7 @@ export function SettingsNotifications() {
         </Section>
 
         <Section title={a.quiet}>
+          <ToggleRow title={a.quietOn} sub={a.quietOnSub} on={v.quietOn !== false} onChange={() => set('quietOn', v.quietOn === false)} />
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
               <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.quiet}</b>
@@ -1450,7 +1461,7 @@ export function SettingsNotifications() {
             </span>
             <Switch on label={a.fixed} onChange={() => say(a.fixedReason)} />
           </div>
-          <ToggleRow title={a.news} sub={a.newsSub} on={Boolean(v.news)} onChange={() => set('news', !v.news)} />
+          <UnavailableRow title={a.news} sub={a.mailNone} />
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
@@ -2230,6 +2241,7 @@ export function SettingsData() {
       head={<Head title={t.settingsIA.sections.data} n={COUNT.data} />}
     >
       <div className="flex flex-col gap-4">
+        <p className="m-0 px-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink2">{a.intro}</p>
         <Section title={a.download}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
@@ -2495,6 +2507,14 @@ export function SettingsDanger() {
                 <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{row.b}</span>
               </span>
             ))}
+            <button
+              type="button"
+              onClick={() => nav('/settings/data')}
+              className="min-h-[44px] w-full rounded-[10px] border border-line bg-surface2 px-3 py-1.5 text-start"
+            >
+              <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{a.dlFirst}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{a.dlFirstSub}</span>
+            </button>
             <button
               type="button"
               onClick={() => setStep(1)}

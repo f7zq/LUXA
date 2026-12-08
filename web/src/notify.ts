@@ -14,16 +14,69 @@ export function onPopup(fn: Listener) {
   };
 }
 
-function kindEnabled(kind: NotifyKind) {
+/* One key, luxa-notif-ia, written by the notification settings and read here. Nothing else decides whether a
+   notice shows: the master switch, the twelve types, the digest, the quiet hours and the timed pause all live in it. */
+export type NotifType =
+  | 'comments' | 'likes' | 'followers' | 'mentions' | 'messages' | 'friends'
+  | 'rooms' | 'community' | 'challenges' | 'learning' | 'announce' | 'invoices';
+
+type Prefs = {
+  inapp?: boolean;
+  rhythm?: string;
+  digestHour?: string;
+  quietOn?: boolean;
+  quietFrom?: string;
+  quietTo?: string;
+  pauseUntil?: string;
+  types?: Partial<Record<NotifType, boolean>>;
+};
+
+const TYPE_DEFAULTS: Record<NotifType, boolean> = {
+  comments: true, likes: true, followers: true, mentions: true, messages: true, friends: true,
+  rooms: false, community: true, challenges: false, learning: true, announce: true, invoices: true,
+};
+
+export function readPrefs(): Prefs {
   try {
-    const raw = window.localStorage.getItem('luxa-notif-prefs');
-    if (!raw) return true;
-    const prefs = JSON.parse(raw) as Record<string, boolean>;
-    return prefs[kind] !== false;
+    const raw = window.localStorage.getItem('luxa-notif-ia');
+    return raw ? (JSON.parse(raw) as Prefs) : {};
   } catch {
-    return true;
+    return {};
   }
 }
+
+const minutes = (hhmm: string | undefined, fallback: number) => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm ?? '');
+  return m ? Number(m[1]) * 60 + Number(m[2]) : fallback;
+};
+
+export function typeOn(type: NotifType, p: Prefs = readPrefs()) {
+  return (p.types?.[type] ?? TYPE_DEFAULTS[type]) !== false;
+}
+
+/** Whether a notice of this type may show at this moment. Billing notices are never held back by a pause, the
+    quiet hours or the digest, as the pause line in settings says. */
+export function notifAllowed(type: NotifType, at: Date = new Date()): boolean {
+  const p = readPrefs();
+  if (!typeOn(type, p)) return false;
+  if (p.inapp === false) return false;
+  if (type === 'invoices') return true;
+  if (p.pauseUntil && new Date(p.pauseUntil).getTime() > at.getTime()) return false;
+  const now = at.getHours() * 60 + at.getMinutes();
+  if (p.quietOn) {
+    const from = minutes(p.quietFrom, 23 * 60);
+    const to = minutes(p.quietTo, 7 * 60);
+    const inside = from <= to ? now >= from && now < to : now >= from || now < to;
+    if (inside) return false;
+  }
+  if (p.rhythm === 'digest') {
+    const start = minutes(p.digestHour, 20 * 60);
+    if (!(now >= start && now < start + 60)) return false;
+  }
+  return true;
+}
+
+const KIND_TYPE: Record<NotifyKind, NotifType> = { comments: 'comments', followers: 'followers', likes: 'likes', messages: 'messages', announce: 'announce' };
 
 export function permissionState(): 'unsupported' | 'default' | 'granted' | 'denied' {
   if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
@@ -36,19 +89,8 @@ export async function askPermission(): Promise<'unsupported' | 'default' | 'gran
   return result as 'default' | 'granted' | 'denied';
 }
 
-/* The pause chosen in settings: until that moment nothing pops up and nothing reaches the system tray. */
-function paused() {
-  try {
-    const raw = window.localStorage.getItem('luxa-notif-ia');
-    const until = raw ? (JSON.parse(raw) as { pauseUntil?: string }).pauseUntil : '';
-    return Boolean(until) && new Date(until as string).getTime() > Date.now();
-  } catch {
-    return false;
-  }
-}
-
 export function pushNotification(payload: NotifyPayload) {
-  if (!kindEnabled(payload.kind) || paused()) return;
+  if (!notifAllowed(KIND_TYPE[payload.kind])) return;
   listeners.forEach((fn) => fn(payload));
   if (permissionState() === 'granted' && document.hidden) {
     const system = new Notification(payload.title, {
