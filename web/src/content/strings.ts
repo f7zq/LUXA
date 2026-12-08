@@ -796,7 +796,7 @@ export const messages = {
     emojiHearts: 'قلوب',
     emojiThings: 'أشياء',
     react: 'تفاعل',
-    whoReacted: 'من تفاعل',
+    whoReacted: 'تفاعل بـ',
     menuProfile: 'عرض الملف الشخصي',
     menuReport: 'إبلاغ',
     menuMute: 'كتم الإشعارات',

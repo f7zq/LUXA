@@ -110,6 +110,34 @@ export type EmojiLabels = {
   things: string;
 };
 
+type LabelDict = {
+  emojiTitle: string;
+  emojiSearch: string;
+  emojiTone: string;
+  emojiQuick: string;
+  emojiEmpty: string;
+  emojiFaces: string;
+  emojiHands: string;
+  emojiHearts: string;
+  emojiThings: string;
+};
+
+/* Both the conversation and the post feed build the same labels from their own dictionary slice, so the two
+   places cannot drift into two panels. */
+export function emojiLabelsOf(m: LabelDict): EmojiLabels {
+  return {
+    title: m.emojiTitle,
+    search: m.emojiSearch,
+    tone: m.emojiTone,
+    quick: m.emojiQuick,
+    empty: m.emojiEmpty,
+    faces: m.emojiFaces,
+    hands: m.emojiHands,
+    hearts: m.emojiHearts,
+    things: m.emojiThings,
+  };
+}
+
 export function EmojiPanel({ labels, onPick, onClose }: { labels: EmojiLabels; onPick: (char: string) => void; onClose: () => void }) {
   const [tab, setTab] = useState(GROUPS[0].key);
   const [q, setQ] = useState('');

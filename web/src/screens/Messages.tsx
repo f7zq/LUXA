@@ -9,7 +9,7 @@ import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { AutoText } from '../ui/AutoText';
-import { EmojiPanel } from '../ui/EmojiPanel';
+import { EmojiPanel, emojiLabelsOf } from '../ui/EmojiPanel';
 import { VirtualList } from '../ui/Virtual';
 import { CAPS } from '../lib/caps';
 import { num } from '../lib/numbers';
@@ -612,17 +612,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
      and another conversation never inherits it. Keyed by the conversation so two open threads keep two drafts. */
   const [drafts, setDrafts] = useStored<Record<string, string>>('luxa-msg-draft', {});
   const draft = drafts[convId] ?? '';
-  const emojiLabels = {
-    title: th.emojiTitle,
-    search: th.emojiSearch,
-    tone: th.emojiTone,
-    quick: th.emojiQuick,
-    empty: th.emojiEmpty,
-    faces: th.emojiFaces,
-    hands: th.emojiHands,
-    hearts: th.emojiHearts,
-    things: th.emojiThings,
-  };
+  const emojiLabels = emojiLabelsOf(th);
   /* The folded run says how many answers are left in the words Arabic counts with, not in one flat phrase. */
   const moreLabel = (n: number) =>
     n === 1 ? th.showOneMoreReply : n === 2 ? th.showTwoMoreReplies : (n <= 10 ? th.showMoreReplies : th.showMoreRepliesMany).replace('{n}', num(n, lang));
@@ -1072,9 +1062,9 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       ))}
                       {whoFor && whoFor.i === i ? (
                         <span data-reaction-list className="absolute bottom-full end-0 z-20 mb-1 flex w-max max-w-[220px] flex-col gap-0.5 rounded-[10px] border border-line bg-surface2 px-2 py-1.5 shadow-pop">
-                          <b className="text-[calc(9.5px*var(--ui-scale,1))] font-bold text-ink2">
-                            <Emoji char={whoFor.emoji} size={12} /> {th.whoReacted}
-                          </b>
+                          <span className="grid place-items-center">
+                            <Emoji char={whoFor.emoji} size={16} />
+                          </span>
                           {(added[i] ?? []).includes(whoFor.emoji)
                             ? [th.you].map((n) => (
                                 <span key={n} className="text-[calc(10.5px*var(--ui-scale,1))] text-ink">

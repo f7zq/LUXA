@@ -12,7 +12,7 @@ import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention, stripHandle } from '../lib/mentions';
 import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
-import { Emoji } from '../ui/Emoji';
+import { EmojiPanel, emojiLabelsOf } from '../ui/EmojiPanel';
 import { handleOf as accountHandle } from '../accountCrypto';
 import { useStore, type OwnPost } from '../store';
 import { storyRings } from '../content/storyData';
@@ -36,7 +36,6 @@ import { LearningLine } from '../ui/LiveNumbers';
 
 const STORY_IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.jpg', '/images/story-4.jpg', '/images/story-5.jpg'];
 const STORY_MS = 5000;
-const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
   const { t, lang } = useI18n();
@@ -78,7 +77,6 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
   }, [i, ringIdx]);
   const [draft, setDraft] = useState('');
   const [note, setNote] = useState('');
-  const [reacted, setReacted] = useState('');
   /* The name and the line at the foot come from the record, not from a fixed sentence. */
   const member = ring ? (t.members as Record<string, { name: string }>)[ring.key] : undefined;
   const piece = ownMode ? undefined : ring?.stories[i];
@@ -231,8 +229,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
     document.body.removeChild(field);
   };
 
-  const pickReaction = (emoji: string) => {
-    setReacted(emoji);
+  const pickReaction = () => {
     setNote(t.home.storyReactSent);
     setReactOpen(false);
   };
@@ -379,22 +376,11 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
         </p>
 
         {reactOpen ? (
-          <div className="absolute inset-x-3.5 bottom-[64px] z-10 flex items-center justify-center gap-2 rounded-full border border-line bg-surface2 p-2 shadow-pop">
-            {STORY_REACTIONS.map((e) => (
-              <button
-                key={e}
-                type="button"
-                aria-label={`${t.home.storyReact} ${e}`}
-                aria-pressed={reacted === e}
-                onClick={() => pickReaction(e)}
-                className={
-                  'grid h-10 w-10 place-items-center rounded-full border text-[calc(18px*var(--ui-scale,1))] ' +
-                  (reacted === e ? 'border-gold bg-gold/15' : 'border-line bg-surface')
-                }
-              >
-                <Emoji char={e} size={20} />
-              </button>
-            ))}
+          <div className="absolute inset-x-3.5 bottom-[64px] z-10 flex justify-center">
+            <EmojiPanel labels={emojiLabelsOf(t.messages.thread)} onPick={() => {
+              pickReaction();
+              setReactOpen(false);
+            }} onClose={() => setReactOpen(false)} />
           </div>
         ) : null}
 
