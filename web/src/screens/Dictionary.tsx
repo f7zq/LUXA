@@ -7,7 +7,7 @@ import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
 import { canSpeak, speak } from '../lib/speech';
-import { count } from '../lib/numbers';
+import { count, num } from '../lib/numbers';
 
 /* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
    وأنت بتكتب، وكارت الأكثر بحثًا على الديسكتوب. الكلمات والنطق والجمل بيانات في الملف، مش في القاموس. */
@@ -182,7 +182,7 @@ export function Dictionary() {
                       <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
                     </div>
                     <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3" dir="ltr">
-                      {w.count}
+                      {num(w.count, lang)}
                     </span>
                   </li>
                 ))}

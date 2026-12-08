@@ -4,7 +4,7 @@ import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStored } from '../lib/useStored';
-import { ofCount } from '../lib/numbers';
+import { ofCount, pct } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { imgFailed } from '../ui/img';
@@ -21,7 +21,6 @@ const ITEMS = [
   { id: 'd5', sentence: 'He ____ the keys on the table.', options: ['put', 'puts', 'putting', 'putted'] },
 ];
 const TOTAL = ITEMS.length;
-const PASS = '80%';
 const TRIES = { done: 2, max: 3 };
 
 export function DailyAssessment() {
@@ -156,13 +155,13 @@ export function DailyAssessment() {
             <li className="flex items-center justify-between gap-3 py-2">
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.question}</span>
               <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
-                {idx + 1} {d.of} {TOTAL}
+                {ofCount(idx + 1, TOTAL, lang)}
               </b>
             </li>
             <li className="flex items-center justify-between gap-3 py-2">
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.toPass}</span>
-              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
-                {PASS}
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+                {pct(80, lang)}
               </b>
             </li>
             <li className="flex items-center justify-between gap-3 py-2">

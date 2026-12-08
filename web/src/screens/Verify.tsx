@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Brand } from '../ui/Brand';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
 import { AccountSteps } from '../ui/AccountSteps';
@@ -82,7 +82,12 @@ export function Verify() {
                 {error}
               </p>
             ) : null}
-            <p className="m-0 text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.codeLengthHint}</p>
+            <p className="m-0 text-[calc(10px*var(--ui-scale,1))] text-ink3">
+              {d.codeLengthHint}{' '}
+              <Link to="/support" className="font-semibold text-goldBright">
+                {d.codeHelp}
+              </Link>
+            </p>
             <button
               disabled={code.length < 8}
               className="h-12 rounded-[10px] bg-goldgrad text-[calc(13px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"

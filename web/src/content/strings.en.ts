@@ -31,6 +31,7 @@ export const en: Dict = {
     "codeLabel": "Confirmation code",
     "codeLength": "The code is 8 to 14 characters. Check that you copied all of it.",
     "codeLengthHint": "The code is 8 to 14 letters or digits; upper and lower case are treated the same.",
+    "codeHelp": "No code?",
     "codeError": "The code is incorrect or expired. Create a new code.",
     "codeExpiry": "Expires after ten minutes.",
     "newCode": "Create a new demo code",

@@ -226,7 +226,7 @@ export function Flashcards() {
               {f.roundBody
                 .replace('{k}', num(known, lang))
                 .replace('{u}', num(unsure, lang))
-                .replace('{n}', num(known + unsure, lang))}
+                .replace('{c}', count(known + unsure, lang, f.cardForms))}
             </p>
             <div className="mt-2.5 flex flex-col gap-2 lg:flex-row lg:items-center">
               <button
