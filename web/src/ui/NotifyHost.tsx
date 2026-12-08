@@ -36,8 +36,8 @@ export function NotifyHost() {
         <Icon name="bell" size={15} />
       </span>
       <span className="min-w-0 flex-1">
-        <b className="block truncate text-[12px] font-bold text-goldBright">{item.title}</b>
-        <span className="block text-[11px] leading-[1.7] text-ink2">{item.body}</span>
+        <b className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright">{item.title}</b>
+        <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.7] text-ink2">{item.body}</span>
       </span>
       <span className="mt-0.5 flex-none text-ink3" aria-hidden="true">
         <Icon name="close" size={13} />

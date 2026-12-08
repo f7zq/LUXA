@@ -109,9 +109,9 @@ export function Notifications() {
   const quietCard = (
     <section className="card flex flex-col gap-2 p-3.5">
       <h2 className="m-0 text-sm2 font-bold text-ink">{n.quiet.title}</h2>
-      <p className="m-0 text-[11px] leading-[1.9] text-ink3">{n.quiet.sub}</p>
+      <p className="m-0 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{n.quiet.sub}</p>
       <div className="mt-1 flex items-center justify-between gap-2">
-        <span className="text-[11.5px] font-semibold text-ink2">
+        <span className="text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2">
           {n.quiet.from} 23:00 {n.quiet.to} 07:00
         </span>
         <button
@@ -122,7 +122,7 @@ export function Notifications() {
             say(quiet ? n.quiet.offToast : n.quiet.onToast);
           }}
           className={
-            'h-8 rounded-full px-3 text-[11px] font-bold ' +
+            'h-8 rounded-full px-3 text-[calc(11px*var(--ui-scale,1))] font-bold ' +
             (quiet ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
           }
         >
@@ -135,7 +135,7 @@ export function Notifications() {
   const reminderCard = (
     <section className="card flex flex-col gap-2 p-3.5">
       <h2 className="m-0 text-sm2 font-bold text-ink">{n.reminder.title}</h2>
-      <p className="m-0 text-[11px] leading-[1.9] text-ink3">{n.reminder.sub}</p>
+      <p className="m-0 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{n.reminder.sub}</p>
       <div className="mt-1 flex items-center gap-2">
         {['18:00', '20:00', '22:00'].map((slot) => (
           <button
@@ -147,7 +147,7 @@ export function Notifications() {
               say(n.reminder.saved);
             }}
             className={
-              'h-8 flex-1 rounded-full text-[11px] font-bold ' +
+              'h-8 flex-1 rounded-full text-[calc(11px*var(--ui-scale,1))] font-bold ' +
               (reminder === slot ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
             }
           >
@@ -164,7 +164,7 @@ export function Notifications() {
       head={
         <>
           <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{n.title}</h1>
-          <span className="ms-auto hidden flex-none text-[11px] text-ink3 sm:inline">
+          <span className="ms-auto hidden flex-none text-[calc(11px*var(--ui-scale,1))] text-ink3 sm:inline">
             {unread} {n.unreadUnit}
           </span>
         </>
@@ -182,7 +182,7 @@ export function Notifications() {
             say(n.markedAll);
           }}
           className={
-            'h-8 flex-none rounded-full border px-3 text-[11px] font-semibold ' +
+            'h-8 flex-none rounded-full border px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
             (unread === 0 ? 'cursor-not-allowed border-line text-ink3' : 'border-gold/45 text-goldBright')
           }
         >
@@ -196,7 +196,7 @@ export function Notifications() {
               aria-pressed={tab === k}
               onClick={() => setTab(k)}
               className={
-                'h-8 flex-1 rounded-full text-[11.5px] font-semibold ' + (tab === k ? 'bg-goldgrad text-goldInk' : 'text-ink2')
+                'h-8 flex-1 rounded-full text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' + (tab === k ? 'bg-goldgrad text-goldInk' : 'text-ink2')
               }
             >
               {n.tabs[k]}
@@ -208,7 +208,7 @@ export function Notifications() {
         {tab === 'activity' ? (
           <>
             {items.length === 0 ? (
-              <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[11px] leading-[1.9] text-ink3">
+              <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">
                 {n.filtered}
               </p>
             ) : null}
@@ -233,12 +233,12 @@ export function Notifications() {
                         <Icon name={glyph} size={16} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className={'block truncate text-[12px] font-bold ' + (item.unread ? 'text-goldBright' : 'text-ink')}>
+                        <span className={'block truncate text-[calc(12px*var(--ui-scale,1))] font-bold ' + (item.unread ? 'text-goldBright' : 'text-ink')}>
                           {item.name}
                         </span>
-                        <span className="mt-0.5 block text-[11.5px] leading-[1.8] text-ink2">{item.text}</span>
-                        {item.sub ? <span className="block text-[10px] text-ink3">{item.sub}</span> : null}
-                        <span className="mt-0.5 block text-[10px] text-ink3">{item.time}</span>
+                        <span className="mt-0.5 block text-[calc(11.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">{item.text}</span>
+                        {item.sub ? <span className="block text-[calc(10px*var(--ui-scale,1))] text-ink3">{item.sub}</span> : null}
+                        <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">{item.time}</span>
                       </span>
                     </Link>
                   </div>
@@ -250,12 +250,12 @@ export function Notifications() {
               <button
                 type="button"
                 onClick={() => setShown((n) => n + 60)}
-                className="min-h-9 w-full rounded-[10px] border border-line bg-surface2 text-[11px] font-semibold text-ink2"
+                className="min-h-9 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
               >
                 {t.stress.more} · <span className="font-en text-ink3">{items.length - shown}</span>
               </button>
             ) : items.length > 60 ? (
-              <p className="m-0 text-center text-[10px] text-ink3">{t.stress.end}</p>
+              <p className="m-0 text-center text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.stress.end}</p>
             ) : null}
 
             <div className="grid gap-3 lg:grid-cols-2">

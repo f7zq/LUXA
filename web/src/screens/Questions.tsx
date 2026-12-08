@@ -56,23 +56,23 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
 
         {composing ? (
           <section className="rounded-[12px] border border-line bg-surface p-3.5">
-            <b className="text-[12px] font-bold text-ink">{q.compose.title}</b>
+            <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{q.compose.title}</b>
             <label className="mt-2 flex flex-col gap-1.5">
-              <span className="text-[10.5px] font-semibold text-ink2">{q.compose.label}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{q.compose.label}</span>
               <MentionField
                 multiline
                 rows={3}
                 value={draft}
                 onChange={setDraft}
                 placeholder={q.compose.placeholder}
-                fieldClassName="w-full rounded-[10px] border border-line bg-surface2 p-2.5 text-[12px] text-ink placeholder:text-ink3 focus:border-gold/60 focus:outline-none"
+                fieldClassName="w-full rounded-[10px] border border-line bg-surface2 p-2.5 text-[calc(12px*var(--ui-scale,1))] text-ink placeholder:text-ink3 focus:border-gold/60 focus:outline-none"
               />
             </label>
             <div className="mt-2.5 flex gap-2">
               <button
                 type="button"
                 onClick={submit}
-                className="h-10 flex-1 rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk"
+                className="h-10 flex-1 rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
               >
                 {q.compose.submit}
               </button>
@@ -82,7 +82,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                   setComposing(false);
                   setDraft('');
                 }}
-                className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+                className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
               >
                 {q.compose.cancel}
               </button>
@@ -92,7 +92,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
           <button
             type="button"
             onClick={() => setComposing(true)}
-            className="h-11 w-full rounded-[10px] bg-goldgrad text-[12.5px] font-bold text-goldInk lg:w-auto lg:self-start lg:px-6"
+            className="h-11 w-full rounded-[10px] bg-goldgrad text-[calc(12.5px*var(--ui-scale,1))] font-bold text-goldInk lg:w-auto lg:self-start lg:px-6"
           >
             {q.cta}
           </button>
@@ -110,11 +110,11 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                 >
                   <span className="flex items-start justify-between gap-2.5">
                     <span className="flex flex-col gap-1.5">
-                      <MentionText text={item.text} className="text-[12.5px] font-bold leading-[1.7] text-ink" />
-                      <span className="text-[10px] text-ink3">{meta(item.answers.length, item.helpful)}</span>
+                      <MentionText text={item.text} className="text-[calc(12.5px*var(--ui-scale,1))] font-bold leading-[1.7] text-ink" />
+                      <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{meta(item.answers.length, item.helpful)}</span>
                     </span>
                     {item.solved ? (
-                      <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9px] font-semibold text-goldBright">
+                      <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
                         {q.solved}
                       </span>
                     ) : (
@@ -127,7 +127,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
 
                 {open === item.id ? (
                   <div className="border-t border-line px-3.5 py-3">
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{q.answersTitle}</span>
+                    <span className="text-[calc(9px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.16em] text-ink3">{q.answersTitle}</span>
                     {item.answers.length ? (
                       <ul className="m-0 mt-2 flex list-none flex-col gap-2.5 p-0">
                         {item.answers.map((a) => {
@@ -135,12 +135,12 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                           const thread = replies[a.id] ?? [];
                           return (
                             <li key={a.id} className="grid grid-cols-[24px_1fr] items-start gap-2">
-                              <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2 text-[9px] font-bold text-ink2">
+                              <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2 text-[calc(9px*var(--ui-scale,1))] font-bold text-ink2">
                                 {a.initials}
                               </span>
                               <span className="flex flex-col gap-0.5">
-                                <b className="text-[10.5px] font-semibold text-ink">{a.name}</b>
-                                <span className="text-[11px] leading-[1.8] text-ink2">{a.text}</span>
+                                <b className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink">{a.name}</b>
+                                <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">{a.text}</span>
                                 {member ? (
                                   <button
                                     type="button"
@@ -149,7 +149,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                                       setReplying(a.id);
                                       setReplyDraft((d) => startWithMention(d, handleOf(member)));
                                     }}
-                                    className="mt-1 self-start rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-goldBright"
+                                    className="mt-1 self-start rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright"
                                   >
                                     {t.mentions.reply}
                                   </button>
@@ -158,7 +158,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                                   <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0">
                                     {thread.map((body, i) => (
                                       <li key={i} className="rounded-[8px] border border-line bg-surface2 px-2 py-1">
-                                        <MentionText text={body} className="text-[10.5px] leading-[1.8] text-ink2" />
+                                        <MentionText text={body} className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2" />
                                       </li>
                                     ))}
                                   </ul>
@@ -172,7 +172,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                                       value={replyDraft}
                                       onChange={setReplyDraft}
                                       placeholder={q.replyPlaceholder}
-                                      fieldClassName="w-full rounded-[8px] border border-line bg-surface2 px-2 py-1.5 text-[11px] leading-[1.8] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+                                      fieldClassName="w-full rounded-[8px] border border-line bg-surface2 px-2 py-1.5 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
                                     />
                                     <button
                                       type="button"
@@ -184,7 +184,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                                         setReplying(null);
                                         say(q.replySent);
                                       }}
-                                      className="h-8 self-end rounded-[7px] bg-goldgrad px-3 text-[10px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
+                                      className="h-8 self-end rounded-[7px] bg-goldgrad px-3 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
                                       disabled={!replyDraft.trim()}
                                     >
                                       {q.replySend}
@@ -197,7 +197,7 @@ export function Questions({ embedded = false }: { embedded?: boolean } = {}) {
                         })}
                       </ul>
                     ) : (
-                      <p className="m-0 mt-2 text-[11px] leading-[1.8] text-ink3">{q.emptyAnswer}</p>
+                      <p className="m-0 mt-2 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink3">{q.emptyAnswer}</p>
                     )}
                   </div>
                 ) : null}

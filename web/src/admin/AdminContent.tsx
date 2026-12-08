@@ -114,13 +114,13 @@ export function AdminContent() {
           : s === 'scheduled'
             ? 'border-gold/25 text-goldBright/70'
             : 'border-line text-ink2';
-    return <span className={'rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ' + tone}>{d.states[s]}</span>;
+    return <span className={'rounded-full border px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' + tone}>{d.states[s]}</span>;
   };
 
   return (
     <AdminShell section="content" title={d.title}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+        <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.lead}</p>
 
         <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
           {TABS.map((t) => (
@@ -130,7 +130,7 @@ export function AdminContent() {
               onClick={() => setTab(t)}
               aria-pressed={tab === t}
               className={
-                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                 (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
               }
             >
@@ -141,11 +141,11 @@ export function AdminContent() {
 
         {failed ? (
           <div className="card flex flex-col items-center gap-2 p-6">
-            <span className="text-[11.5px] text-ink2">{d.error}</span>
+            <span className="text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{d.error}</span>
             <button
               type="button"
               onClick={load}
-              className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+              className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {d.retry}
             </button>
@@ -166,10 +166,10 @@ export function AdminContent() {
                     onChange={(e) => setQ(e.target.value)}
                     placeholder={d.search}
                     aria-label={d.search}
-                    className="h-9 min-w-[180px] max-w-[320px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+                    className="h-9 min-w-[180px] max-w-[320px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
                   />
                 ) : (
-                  <span className="text-[10.5px] text-ink3">{d.pathsNote}</span>
+                  <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.pathsNote}</span>
                 )}
                 <button
                   type="button"
@@ -184,7 +184,7 @@ export function AdminContent() {
                       updatedAt: new Date().toISOString().slice(0, 10),
                     })
                   }
-                  className="ms-auto h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+                  className="ms-auto h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
                 >
                   {d.newLesson}
                 </button>
@@ -194,7 +194,7 @@ export function AdminContent() {
             {tab === 'lessons' && (
               <>
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className="me-1 text-[10px] text-ink3">{d.stateLabel}</span>
+                  <span className="me-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.stateLabel}</span>
                   {(['all', ...STATES] as (LessonState | 'all')[]).map((s) => (
                     <button
                       key={s}
@@ -202,7 +202,7 @@ export function AdminContent() {
                       onClick={() => setState(s)}
                       aria-pressed={state === s}
                       className={
-                        'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+                        'min-h-7 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
                         (state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
                       }
                     >
@@ -212,12 +212,12 @@ export function AdminContent() {
                 </div>
 
                 {list.length === 0 ? (
-                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.empty}</p>
+                  <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
                 ) : (
                   <div className="card overflow-hidden p-0">
                     <table className="w-full border-collapse">
                       <thead>
-                        <tr className="border-b border-line text-[10px] text-ink3">
+                        <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           <th className="p-2 text-start font-semibold">{d.cols.title}</th>
                           <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.unit}</th>
                           <th className="p-2 text-start font-semibold">{d.cols.level}</th>
@@ -230,18 +230,18 @@ export function AdminContent() {
                         {list.map((l) => (
                           <tr key={l.id} className="border-b border-line last:border-0">
                             <td className="max-w-[240px] p-2">
-                              <b className="block truncate text-[11.5px] font-bold text-ink">{l.title || '—'}</b>
-                              <span className="block truncate text-[9.5px] text-ink3 sm:hidden">{l.unit}</span>
+                              <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{l.title || '—'}</b>
+                              <span className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3 sm:hidden">{l.unit}</span>
                             </td>
-                            <td className="hidden p-2 text-[10.5px] text-ink2 sm:table-cell">{l.unit}</td>
-                            <td className="p-2 font-en text-[10.5px] text-ink2">{l.level}</td>
+                            <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2 sm:table-cell">{l.unit}</td>
+                            <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{l.level}</td>
                             <td className="p-2">{statePill(l.state)}</td>
-                            <td className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">{l.minutes}</td>
+                            <td className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{l.minutes}</td>
                             <td className="p-2 text-end">
                               <button
                                 type="button"
                                 onClick={() => setDraft(l)}
-                                className="whitespace-nowrap text-[10.5px] font-semibold text-goldBright"
+                                className="whitespace-nowrap text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                               >
                                 {d.editLesson}
                               </button>
@@ -259,7 +259,7 @@ export function AdminContent() {
               <div className="flex flex-col gap-2">
                 {units.map(([unit, items]) => (
                   <section key={unit} className="card flex flex-col gap-1 p-3">
-                    <b className="text-[11.5px] font-bold text-ink">{unit}</b>
+                    <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{unit}</b>
                     <ul className="m-0 flex list-none flex-col p-0">
                       {items.map((l, i) => (
                         <li
@@ -276,14 +276,14 @@ export function AdminContent() {
                           <span className="cursor-grab select-none text-ink3" aria-hidden="true">
                             ⠿
                           </span>
-                          <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{l.title}</span>
+                          <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{l.title}</span>
                           {statePill(l.state)}
                           <button
                             type="button"
                             onClick={() => move(unit, i, -1)}
                             disabled={i === 0}
                             aria-label={d.reorder.up}
-                            className="grid h-7 w-7 place-items-center rounded-[7px] border border-line text-[10px] text-ink2 disabled:opacity-30"
+                            className="grid h-7 w-7 place-items-center rounded-[7px] border border-line text-[calc(10px*var(--ui-scale,1))] text-ink2 disabled:opacity-30"
                           >
                             ↑
                           </button>
@@ -292,7 +292,7 @@ export function AdminContent() {
                             onClick={() => move(unit, i, 1)}
                             disabled={i === items.length - 1}
                             aria-label={d.reorder.down}
-                            className="grid h-7 w-7 place-items-center rounded-[7px] border border-line text-[10px] text-ink2 disabled:opacity-30"
+                            className="grid h-7 w-7 place-items-center rounded-[7px] border border-line text-[calc(10px*var(--ui-scale,1))] text-ink2 disabled:opacity-30"
                           >
                             ↓
                           </button>
@@ -308,7 +308,7 @@ export function AdminContent() {
               <div className="card overflow-hidden p-0">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-b border-line text-[10px] text-ink3">
+                    <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       <th className="p-2 text-start font-semibold">{d.qCols.text}</th>
                       <th className="p-2 text-start font-semibold">{d.qCols.level}</th>
                       <th className="p-2 text-start font-semibold">{d.qCols.options}</th>
@@ -318,10 +318,10 @@ export function AdminContent() {
                   <tbody>
                     {questions.map((row) => (
                       <tr key={row.id} className="border-b border-line last:border-0">
-                        <td className="p-2 text-[11.5px] text-ink2">{row.text}</td>
-                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.level}</td>
-                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.options}</td>
-                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.used}</td>
+                        <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.text}</td>
+                        <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.level}</td>
+                        <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.options}</td>
+                        <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.used}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -333,7 +333,7 @@ export function AdminContent() {
               <div className="card overflow-hidden p-0">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-b border-line text-[10px] text-ink3">
+                    <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       <th className="p-2 text-start font-semibold">{d.mCols.name}</th>
                       <th className="p-2 text-start font-semibold">{d.mCols.kind}</th>
                       <th className="p-2 text-start font-semibold">{d.mCols.size}</th>
@@ -342,11 +342,11 @@ export function AdminContent() {
                   <tbody>
                     {media.map((row) => (
                       <tr key={row.id} className="border-b border-line last:border-0">
-                        <td dir="ltr" className="p-2 font-en text-[11px] text-ink2">
+                        <td dir="ltr" className="p-2 font-en text-[calc(11px*var(--ui-scale,1))] text-ink2">
                           {row.name}
                         </td>
-                        <td className="p-2 text-[10.5px] text-ink3">{d.kinds[row.kind]}</td>
-                        <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">
+                        <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.kinds[row.kind]}</td>
+                        <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                           {row.size}
                         </td>
                       </tr>
@@ -362,13 +362,13 @@ export function AdminContent() {
                   {tags.map((t) => (
                     <span
                       key={t.id}
-                      className="rounded-full border border-line bg-surface2 px-2.5 py-1 text-[10.5px] text-ink2"
+                      className="rounded-full border border-line bg-surface2 px-2.5 py-1 text-[calc(10.5px*var(--ui-scale,1))] text-ink2"
                     >
                       {t.label} · {t.lessons}
                     </span>
                   ))}
                 </div>
-                <span className="text-[10px] leading-[1.8] text-ink3">{d.tagsNote}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.tagsNote}</span>
               </div>
             )}
           </>
@@ -376,46 +376,46 @@ export function AdminContent() {
 
         {draft ? (
           <section className="card flex flex-col gap-2.5 p-3.5">
-            <b className="text-[11.5px] font-bold text-ink">{d.editLesson}</b>
+            <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.editLesson}</b>
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="flex flex-col gap-1">
-                <span className="text-[10px] text-ink3">{d.form.title}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.form.title}</span>
                 <input
                   value={draft.title}
                   onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none focus:border-gold/60"
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[10px] text-ink3">{d.form.unit}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.form.unit}</span>
                 <input
                   value={draft.unit}
                   onChange={(e) => setDraft({ ...draft, unit: e.target.value })}
-                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none focus:border-gold/60"
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[10px] text-ink3">{d.form.level}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.form.level}</span>
                 <input
                   value={draft.level}
                   onChange={(e) => setDraft({ ...draft, level: e.target.value })}
                   dir="ltr"
-                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 font-en text-[11.5px] text-ink outline-none focus:border-gold/60"
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 font-en text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[10px] text-ink3">{d.form.minutes}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.form.minutes}</span>
                 <input
                   value={String(draft.minutes)}
                   onChange={(e) => setDraft({ ...draft, minutes: Number(e.target.value.replace(/[^\d]/g, '')) || 0 })}
                   inputMode="numeric"
                   dir="ltr"
-                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 font-en text-[11.5px] text-ink outline-none focus:border-gold/60"
+                  className="h-9 rounded-[8px] border border-line bg-surface2 px-2.5 font-en text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
                 />
               </label>
             </div>
             <div className="flex flex-wrap items-center gap-1">
-              <span className="me-1 text-[10px] text-ink3">{d.form.state}</span>
+              <span className="me-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.form.state}</span>
               {STATES.map((s) => (
                 <button
                   key={s}
@@ -423,7 +423,7 @@ export function AdminContent() {
                   onClick={() => setDraft({ ...draft, state: s })}
                   aria-pressed={draft.state === s}
                   className={
-                    'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+                    'min-h-7 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
                     (draft.state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
                   }
                 >
@@ -435,14 +435,14 @@ export function AdminContent() {
               <button
                 type="button"
                 onClick={save}
-                className="h-9 rounded-[8px] bg-goldgrad px-4 text-[11px] font-bold text-goldInk"
+                className="h-9 rounded-[8px] bg-goldgrad px-4 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk"
               >
                 {d.save}
               </button>
               <button
                 type="button"
                 onClick={() => setDraft(null)}
-                className="h-9 rounded-[8px] border border-line px-3 text-[11px] font-semibold text-ink2"
+                className="h-9 rounded-[8px] border border-line px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
               >
                 {d.cancel}
               </button>
@@ -450,7 +450,7 @@ export function AdminContent() {
           </section>
         ) : null}
 
-        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.localNote}</p>
+        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.localNote}</p>
       </div>
     </AdminShell>
   );

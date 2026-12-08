@@ -12,7 +12,7 @@ import { useI18n } from '../i18n';
 export function BackLink({ to, label }: { to: string; label?: string }) {
   const { t } = useI18n();
   return (
-    <Link to={to} className="flex items-center gap-1.5 self-start text-[11px] font-semibold text-ink2">
+    <Link to={to} className="flex items-center gap-1.5 self-start text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
       <span aria-hidden="true">→</span>
       {label ?? t.memberProfile.back}
     </Link>
@@ -99,7 +99,7 @@ export function SettingsTabs({ path }: { path: string }) {
             to={r.to}
             aria-current={on ? 'page' : undefined}
             className={
-              'flex h-8 items-center whitespace-nowrap rounded-full border px-2.5 text-[10px] font-semibold ' +
+              'flex h-8 items-center whitespace-nowrap rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
               (on ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line bg-surface2 text-ink2')
             }
           >

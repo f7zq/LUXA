@@ -65,14 +65,14 @@ export function DailyAssessment() {
         <div className="flex flex-col gap-3">
           <header className="flex flex-col items-end gap-1 pt-1">
             <Eyebrow ar="" en={d.kicker} />
-            <span className="mt-0.5 text-end text-[10.5px] leading-[1.9] text-ink3">{d.subtitle}</span>
+            <span className="mt-0.5 text-end text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.subtitle}</span>
           </header>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold text-ink2" dir="ltr">
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
               {idx + 1} / {TOTAL}
             </span>
-            <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2">
+            <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">
               {d.passChip}
             </span>
           </div>
@@ -94,8 +94,8 @@ export function DailyAssessment() {
               </button>
             </div>
             <div className="px-3.5 py-3">
-              <span className="block text-[9.5px] text-ink3">{d.prompt}</span>
-              <p className="m-0 mt-2 text-center text-[12.5px] leading-[1.9] text-ink" dir="ltr">
+              <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.prompt}</span>
+              <p className="m-0 mt-2 text-center text-[calc(12.5px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
                 {item.sentence}
               </p>
             </div>
@@ -115,13 +115,13 @@ export function DailyAssessment() {
                 >
                   <span
                     className={
-                      'grid h-5 w-5 flex-none place-items-center rounded-full text-[9.5px] font-bold ' +
+                      'grid h-5 w-5 flex-none place-items-center rounded-full text-[calc(9.5px*var(--ui-scale,1))] font-bold ' +
                       (picked === i ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink3')
                     }
                   >
                     {i + 1}
                   </span>
-                  <span className="text-[12px] font-semibold text-ink" dir="ltr">
+                  <span className="text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink" dir="ltr">
                     {opt}
                   </span>
                 </button>
@@ -132,7 +132,7 @@ export function DailyAssessment() {
           <button
             type="button"
             onClick={next}
-            className="h-11 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk"
+            className="h-11 w-full rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
           >
             {d.next}
           </button>
@@ -148,28 +148,28 @@ export function DailyAssessment() {
         </div>
 
         <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
-          <h2 className="m-0 text-[12px] font-bold text-ink">{d.title}</h2>
+          <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.title}</h2>
           <ul className="m-0 mt-1 flex list-none flex-col p-0">
             <li className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[10.5px] text-ink2">{d.question}</span>
-              <b className="text-[11px] font-bold text-ink">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.question}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
                 {idx + 1} {d.of} {TOTAL}
               </b>
             </li>
             <li className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[10.5px] text-ink2">{d.toPass}</span>
-              <b className="text-[11px] font-bold text-ink" dir="ltr">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.toPass}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                 {PASS}
               </b>
             </li>
             <li className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[10.5px] text-ink2">{d.tries}</span>
-              <b className="text-[11px] font-bold text-ink">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.tries}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
                 {TRIES.done} {d.of} {TRIES.max}
               </b>
             </li>
           </ul>
-          <p className="m-0 mt-1 text-[9.5px] leading-[1.8] text-ink3">{d.note}</p>
+          <p className="m-0 mt-1 text-[calc(9.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.note}</p>
         </section>
       </div>
       {toast ? <Toast text={toast} /> : null}

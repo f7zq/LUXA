@@ -100,16 +100,16 @@ export function Subscription() {
   return (
     <Shell path="/subscription" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[10.5px] leading-[1.7] text-ink3">{egypt ? d.sub : d.subPlain}</p>
+        <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{egypt ? d.sub : d.subPlain}</p>
 
         <SettingsTabs path="/subscription" />
 
         <section className="card flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">
-            <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[10px] font-bold text-ink3">
+            <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[calc(10px*var(--ui-scale,1))] font-bold text-ink3">
               1
             </span>
-            <b className="text-[12.5px] font-bold text-ink">{d.step1}</b>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.step1}</b>
           </div>
 
           <div className="flex gap-1 rounded-[9px] border border-line bg-surface2 p-1">
@@ -122,7 +122,7 @@ export function Subscription() {
                    colour. The plan cards below carry aria-pressed for the same reason. */
                 aria-pressed={tier === k}
                 className={
-                  'min-h-8 flex-1 rounded-[7px] px-2 text-[10.5px] font-semibold ' +
+                  'min-h-8 flex-1 rounded-[7px] px-2 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                   (tier === k ? 'bg-surface text-goldBright' : 'text-ink3')
                 }
               >
@@ -148,23 +148,23 @@ export function Subscription() {
                   }
                 >
                   {best ? (
-                    <span className="absolute -top-2 start-3 rounded-full bg-goldgrad px-2 py-0.5 text-[9px] font-bold text-goldInk">
+                    <span className="absolute -top-2 start-3 rounded-full bg-goldgrad px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldInk">
                       {d.best}
                     </span>
                   ) : null}
-                  <b className="text-[12px] font-bold text-ink">{d[p.months]}</b>
+                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d[p.months]}</b>
                   {p.price === null ? null : (
                     <span className="flex items-baseline gap-1">
-                      <b className="font-en text-[19px] font-bold leading-none text-ink">{priceText(p.price)}</b>
-                      <span className="text-[10px] text-ink3">{d.currency}</span>
+                      <b className="font-en text-[calc(19px*var(--ui-scale,1))] font-bold leading-none text-ink">{priceText(p.price)}</b>
+                      <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.currency}</span>
                     </span>
                   )}
                   {p.off === null ? null : (
-                    <span className="min-h-4 text-[10px] font-semibold text-goldBright">{fill(d.off, { n: p.off })}</span>
+                    <span className="min-h-4 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">{fill(d.off, { n: p.off })}</span>
                   )}
                   <span
                     className={
-                      'mt-0.5 h-8 rounded-[8px] text-center text-[11px] font-bold leading-8 ' +
+                      'mt-0.5 h-8 rounded-[8px] text-center text-[calc(11px*var(--ui-scale,1))] font-bold leading-8 ' +
                       (on ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink2')
                     }
                   >
@@ -174,15 +174,15 @@ export function Subscription() {
               );
             })}
           </div>
-          <span className="text-[9.5px] text-ink3">{d.pricesNote}</span>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.pricesNote}</span>
         </section>
 
         <section className="card flex flex-col gap-2 p-3.5">
-          <b className="text-[12px] font-bold text-ink">{d.limitsTitle}</b>
+          <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.limitsTitle}</b>
           <div className="-mx-1 hidden overflow-x-auto sm:block">
             <table className="w-full min-w-[520px] border-collapse">
               <thead>
-                <tr className="border-b border-line text-[10px] text-ink3">
+                <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                   <th className="p-1.5 text-start font-semibold">{d.limitsRow}</th>
                   <th className="p-1.5 text-start font-semibold">{d.freePlan}</th>
                   <th className="p-1.5 text-start font-semibold">{d.perMonth}</th>
@@ -194,9 +194,9 @@ export function Subscription() {
               <tbody>
                 {LIMIT_KEYS.map((k) => (
                   <tr key={k} className="border-b border-line last:border-0">
-                    <td className="whitespace-nowrap p-1.5 text-[10.5px] text-ink3">{d.limitRows[k]}</td>
+                    <td className="whitespace-nowrap p-1.5 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.limitRows[k]}</td>
                     {(['free', 'm1', 'm2', 'y1', 'kids'] as const).map((id) => (
-                      <td key={id} className="whitespace-nowrap p-1.5 text-[11px] font-semibold text-ink2">
+                      <td key={id} className="whitespace-nowrap p-1.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
                         {cell(id, k)}
                       </td>
                     ))}
@@ -208,10 +208,10 @@ export function Subscription() {
           <div className="flex flex-col gap-2 sm:hidden">
             {LIMIT_KEYS.map((k) => (
               <div key={k} className="rounded-[10px] border border-line bg-surface2 p-2.5">
-                <b className="text-[11px] font-bold text-ink2">{d.limitRows[k]}</b>
+                <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink2">{d.limitRows[k]}</b>
                 <div className="mt-1 flex flex-wrap gap-1">
                   {(['free', 'm1', 'm2', 'y1', 'kids'] as const).map((id) => (
-                    <span key={id} className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink3">
+                    <span key={id} className="rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                       {id === 'free' ? d.freePlan : id === 'kids' ? d.kidsPlan : d[id === 'm1' ? 'perMonth' : id === 'm2' ? 'perTwoMonths' : 'perYear']}
                       <span className="mx-1 text-line">|</span>
                       <b className="font-semibold text-ink2">{cell(id, k)}</b>
@@ -221,37 +221,37 @@ export function Subscription() {
               </div>
             ))}
           </div>
-          <span className="text-[9.5px] leading-[1.7] text-ink3">{d.kidsLimits}</span>
-          <span className="text-[9.5px] leading-[1.7] text-ink3">{d.limitsServer}</span>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.kidsLimits}</span>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.limitsServer}</span>
         </section>
 
         {egypt ? (
         <section className="card flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">
-            <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[10px] font-bold text-ink3">
+            <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[calc(10px*var(--ui-scale,1))] font-bold text-ink3">
               2
             </span>
-            <b className="text-[12.5px] font-bold text-ink">{d.step2}</b>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.step2}</b>
           </div>
           <div className="flex items-center gap-2 rounded-[9px] border border-line bg-surface2 px-3 py-2.5">
             <span className="text-ink3">
               <Icon name="device" size={14} />
             </span>
-            <span dir="ltr" className="flex-1 text-[12px] font-semibold tracking-[0.08em] text-ink">
+            <span dir="ltr" className="flex-1 text-[calc(12px*var(--ui-scale,1))] font-semibold tracking-[0.08em] text-ink">
               {WALLET}
             </span>
           </div>
           <button
             type="button"
             onClick={copy}
-            className="min-h-10 rounded-[9px] border border-line bg-surface px-4 text-[11px] font-bold text-ink"
+            className="min-h-10 rounded-[9px] border border-line bg-surface px-4 text-[calc(11px*var(--ui-scale,1))] font-bold text-ink"
           >
             {d.copy}
           </button>
-          <span className="text-[9.5px] leading-[1.7] text-ink3">{d.walletHint}</span>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.walletHint}</span>
         </section>
         ) : (
-          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-3 text-[10px] leading-[1.8] text-ink3">
+          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-3 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
             {d.notEgyptNote}
           </p>
         )}
@@ -259,10 +259,10 @@ export function Subscription() {
         {egypt ? (
         <section className="card flex flex-col gap-2.5 p-3.5">
           <div className="flex items-center gap-2">
-            <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[10px] font-bold text-ink3">
+            <span className="grid h-6 w-6 flex-none place-items-center rounded-[7px] border border-line text-[calc(10px*var(--ui-scale,1))] font-bold text-ink3">
               3
             </span>
-            <b className="text-[12.5px] font-bold text-ink">{d.step3}</b>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.step3}</b>
           </div>
 
           <label className="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border border-dashed border-line px-3 py-5">
@@ -281,22 +281,22 @@ export function Subscription() {
             <span className="text-ink3">
               <Icon name="download" size={18} />
             </span>
-            <span className="rounded-[8px] border border-line bg-surface px-4 py-2 text-[11px] font-bold text-ink">
+            <span className="rounded-[8px] border border-line bg-surface px-4 py-2 text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
               {d.pickImage}
             </span>
-            <span className="text-[9.5px] text-ink3">{proof ? proof : d.noImage}</span>
+            <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{proof ? proof : d.noImage}</span>
           </label>
-          <span className="text-[9.5px] leading-[1.7] text-ink3">{d.uploadHint}</span>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.uploadHint}</span>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-semibold text-ink3">{d.refLabel}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{d.refLabel}</span>
             <input
               type="text"
               dir="ltr"
               value={ref}
               onChange={(e) => setRef(e.target.value)}
               placeholder={d.refPlaceholder}
-              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] font-mono tracking-[0.08em] text-ink outline-none placeholder:text-ink3/60 focus:border-gold/60"
+              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] font-mono tracking-[0.08em] text-ink outline-none placeholder:text-ink3/60 focus:border-gold/60"
             />
           </label>
         </section>
@@ -305,24 +305,24 @@ export function Subscription() {
         <button
           type="button"
           onClick={submit}
-          className="min-h-11 rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+          className="min-h-11 rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
         >
           {egypt ? d.submit : d.continue}
         </button>
         {/* The kids mode is previewed here, not sold: the switch moves the local plan so the safe mode can be
             looked at, and the card says in one line that real enforcement needs a server. */}
         <section className="card flex flex-col gap-2 p-4">
-          <b className="text-[12.5px] font-bold text-ink">{t.kidsSafe.preview}</b>
-          <p className="m-0 text-[10.5px] leading-[1.85] text-ink2">{t.kidsSafe.honest}</p>
+          <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{t.kidsSafe.preview}</b>
+          <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">{t.kidsSafe.honest}</p>
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10.5px] font-semibold text-ink2">{t.kidsSafe.codeLabel}</span>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{t.kidsSafe.codeLabel}</span>
             <div className="flex gap-2">
               <input
                 value={parentDraft}
                 onChange={(e) => setParentDraft(e.target.value)}
                 placeholder={t.kidsSafe.codePlaceholder}
                 aria-label={t.kidsSafe.codeLabel}
-                className="h-10 min-w-0 flex-1 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] text-ink placeholder:text-ink3 focus:border-gold"
+                className="h-10 min-w-0 flex-1 rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] text-ink placeholder:text-ink3 focus:border-gold"
               />
               <button
                 type="button"
@@ -332,7 +332,7 @@ export function Subscription() {
                   setParentDraft('');
                   say(t.kidsSafe.codeSaved);
                 }}
-                className="h-10 flex-none rounded-[9px] border border-gold/40 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+                className="h-10 flex-none rounded-[9px] border border-gold/40 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
               >
                 {t.kidsSafe.codeSubmit}
               </button>
@@ -345,12 +345,12 @@ export function Subscription() {
               applyPlan(on ? 'teen' : 'free');
               say(on ? t.kidsSafe.previewOn : t.kidsSafe.home);
             }}
-            className="h-10 rounded-[9px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+            className="h-10 rounded-[9px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
           >
             {state.plan === 'teen' ? t.kidsSafe.previewOn : t.kidsSafe.preview}
           </button>
         </section>
-        <span className="pb-1 text-center text-[9.5px] leading-[1.7] text-ink3">{d.footnote}</span>
+        <span className="pb-1 text-center text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.footnote}</span>
       </div>
       {toast ? <Toast text={toast} /> : null}
     </Shell>

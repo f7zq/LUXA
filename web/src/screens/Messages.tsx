@@ -202,12 +202,12 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex items-baseline justify-between gap-2">
                   <b className="min-w-0 truncate text-sm2 font-bold text-ink">{c.name}</b>
-                  <span className="flex-none text-[11px] text-ink3">{c.time}</span>
+                  <span className="flex-none text-[calc(11px*var(--ui-scale,1))] text-ink3">{c.time}</span>
                 </span>
                 <span className="flex items-center justify-between gap-2">
                   <span className="truncate text-meta text-ink3">{c.preview || c.name}</span>
                   {c.unread > 0 ? (
-                    <span className="grid h-5 min-w-5 flex-none place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-goldInk">
+                    <span className="grid h-5 min-w-5 flex-none place-items-center rounded-full bg-gold px-1 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk">
                       {c.unread}
                     </span>
                   ) : null}
@@ -218,7 +218,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
         ))}
       </ul>
 
-      <p className="m-0 text-center text-[11px] text-ink3">{m.note}</p>
+      <p className="m-0 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">{m.note}</p>
       {toast ? <Toast text={toast} /> : null}
     </section>
   );
@@ -529,13 +529,13 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                   <b className="truncate text-sm2 font-bold text-ink">{name}</b>
                 )}
                 {muted ? (
-                  <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[9px] font-semibold text-ink2">{th.badgeMuted}</span>
+                  <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{th.badgeMuted}</span>
                 ) : null}
                 {blocked ? (
-                  <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[9px] font-semibold text-ink2">{th.badgeBlocked}</span>
+                  <span className="rounded-[4px] bg-surface3 px-1.5 py-px text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{th.badgeBlocked}</span>
                 ) : null}
               </h1>
-              <span className="truncate text-[11px] text-ink3">{th.pinned}</span>
+              <span className="truncate text-[calc(11px*var(--ui-scale,1))] text-ink3">{th.pinned}</span>
             </div>
             <button
               type="button"
@@ -570,7 +570,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                 placeholder={th.find}
                 className="h-9 min-w-0 flex-1 rounded-full border border-line bg-surface3 px-3 text-sm2 text-ink placeholder:text-ink3"
               />
-              <span className="flex-none text-[11px] text-ink3">
+              <span className="flex-none text-[calc(11px*var(--ui-scale,1))] text-ink3">
                 {th.findResults} · <span className="font-en">{shown.length}</span>
               </span>
               <button
@@ -588,9 +588,9 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
           ) : null}
 
           <div ref={scroller} onScroll={onScroll} className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 pb-6 pt-3">
-            <span className="mx-auto rounded-full border border-line bg-surface2 px-3 py-1 text-[11px] text-ink3">{th.today}</span>
+            <span className="mx-auto rounded-full border border-line bg-surface2 px-3 py-1 text-[calc(11px*var(--ui-scale,1))] text-ink3">{th.today}</span>
             {shown.length === 0 ? (
-              <span className="mx-auto rounded-[10px] border border-line bg-surface2 px-3 py-2 text-center text-[12px] text-ink3">{th.findEmpty}</span>
+              <span className="mx-auto rounded-[10px] border border-line bg-surface2 px-3 py-2 text-center text-[calc(12px*var(--ui-scale,1))] text-ink3">{th.findEmpty}</span>
             ) : null}
             {shown.length === 0 ? null : (
             <VirtualList
@@ -610,7 +610,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                   {m.mine ? null : (
                     <span className="mt-auto w-7 flex-none">
                       {grouped ? null : (
-                        <span className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface3 text-[10px] font-bold text-ink2">{m.initials}</span>
+                        <span className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface3 text-[calc(10px*var(--ui-scale,1))] font-bold text-ink2">{m.initials}</span>
                       )}
                     </span>
                   )}
@@ -623,30 +623,30 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       style={{ fontSize: 'calc(13px * var(--read-scale, 1))' }}
                     >
                       {m.admin ? (
-                        <span className="mb-1 inline-block rounded-[4px] bg-ok/20 px-1.5 py-px text-[9px] font-semibold text-ok">{th.admin}</span>
+                        <span className="mb-1 inline-block rounded-[4px] bg-ok/20 px-1.5 py-px text-[calc(9px*var(--ui-scale,1))] font-semibold text-ok">{th.admin}</span>
                       ) : null}
                       {m.quote ? (
                         <span className={'mb-1.5 block min-w-0 overflow-hidden border-s-2 ps-2 ' + (m.mine ? 'border-goldInk/50' : 'border-gold/60')}>
                           {handleByName[m.quote.name] ? (
                             <Link
                               to={'/u/' + handleByName[m.quote.name]}
-                              className={'block text-[10.5px] font-bold hover:underline ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}
+                              className={'block text-[calc(10.5px*var(--ui-scale,1))] font-bold hover:underline ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}
                             >
                               {m.quote.name}
                             </Link>
                           ) : (
-                            <span className={'block text-[10.5px] font-bold ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}>
+                            <span className={'block text-[calc(10.5px*var(--ui-scale,1))] font-bold ' + (m.mine ? 'text-goldInk/85' : 'text-goldBright')}>
                               {m.quote.name}
                             </span>
                           )}
-                          <span className={'block line-clamp-1 text-[11px] ' + (m.mine ? 'text-goldInk/75' : 'text-ink2')}>{m.quote.text}</span>
+                          <span className={'block line-clamp-1 text-[calc(11px*var(--ui-scale,1))] ' + (m.mine ? 'text-goldInk/75' : 'text-ink2')}>{m.quote.text}</span>
                         </span>
                       ) : null}
                       <AutoText text={m.text} />
-                      <span className={'mt-1 block text-[10px] ' + (m.mine ? 'text-goldInk/70' : 'text-ink3')}>{m.time}</span>
+                      <span className={'mt-1 block text-[calc(10px*var(--ui-scale,1))] ' + (m.mine ? 'text-goldInk/70' : 'text-ink3')}>{m.time}</span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-[11px] text-ink3">
+                    <div className="flex items-center gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink3">
                       <button type="button" aria-label={th.reply} onClick={() => setReply(i)} className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface2">
                         <Icon name="reply" size={12} />
                       </button>
@@ -674,7 +674,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                   {m.mine ? (
                     <span className="mt-auto w-7 flex-none">
                       {grouped ? null : (
-                        <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/45 bg-surface3 text-[10px] font-bold text-goldBright">{m.initials}</span>
+                        <span className="grid h-7 w-7 place-items-center rounded-full border border-gold/45 bg-surface3 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright">{m.initials}</span>
                       )}
                     </span>
                   ) : null}
@@ -683,15 +683,15 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
               }}
             />
             )}
-            <div className="flex items-center gap-2 pt-1 text-[11px] text-ink3">
-              <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold">{th.initials}</span>
+            <div className="flex items-center gap-2 pt-1 text-[calc(11px*var(--ui-scale,1))] text-ink3">
+              <span className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[calc(9px*var(--ui-scale,1))] font-bold">{th.initials}</span>
               {th.typing}
             </div>
             {fresh > 0 ? (
               <button
                 type="button"
                 onClick={() => toBottom(true)}
-                className="sticky bottom-1 z-10 mx-auto flex items-center gap-1.5 rounded-full border border-gold/50 bg-surface2 px-3 py-1.5 text-[11px] font-semibold text-goldBright shadow-pop"
+                className="sticky bottom-1 z-10 mx-auto flex items-center gap-1.5 rounded-full border border-gold/50 bg-surface2 px-3 py-1.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright shadow-pop"
               >
                 <span className="rotate-90">
                   <Icon name="chevron" size={12} />
@@ -705,7 +705,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
             <div className="mx-3 mb-2 flex items-start gap-2 rounded-[10px] border border-gold/40 bg-surface2 px-3 py-2">
               <span className="mt-0.5 h-6 w-0.5 flex-none rounded-full bg-gold" />
               <span className="flex min-w-0 flex-1 flex-col items-start">
-                <b className="flex w-full min-w-0 items-baseline gap-1 text-start text-[11px] font-bold text-goldBright">
+                <b className="flex w-full min-w-0 items-baseline gap-1 text-start text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">
                   <span className="flex-none">{th.replyTo}</span>
                   {handleByName[target.name] ? (
                     <Link to={'/u/' + handleByName[target.name]} className="min-w-0 truncate hover:underline">
@@ -715,7 +715,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                     <span className="min-w-0 truncate">{target.name}</span>
                   )}
                 </b>
-                <span className="w-full truncate text-start text-[11px] text-ink2">{target.text}</span>
+                <span className="w-full truncate text-start text-[calc(11px*var(--ui-scale,1))] text-ink2">{target.text}</span>
               </span>
               <button type="button" aria-label={th.closeReply} onClick={() => setReply(null)} className="grid h-6 w-6 flex-none place-items-center text-ink3">
                 <Icon name="close" size={14} />
@@ -733,7 +733,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       type="button"
                       aria-label={e}
                       onClick={() => setDraft((d) => d + e)}
-                      className="grid h-9 place-items-center rounded-[8px] text-[18px] hover:bg-surface3"
+                      className="grid h-9 place-items-center rounded-[8px] text-[calc(18px*var(--ui-scale,1))] hover:bg-surface3"
                     >
                       <Emoji char={e} size={22} />
                     </button>

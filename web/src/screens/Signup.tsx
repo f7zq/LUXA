@@ -65,7 +65,7 @@ export function Signup() {
   const rules = passwordRules(password);
 
   const field = (bad?: string) =>
-    'h-10 w-full rounded-[10px] border bg-field px-3 text-[13px] text-ink outline-none focus:border-gold ' +
+    'h-10 w-full rounded-[10px] border bg-field px-3 text-[calc(13px*var(--ui-scale,1))] text-ink outline-none focus:border-gold ' +
     (bad ? 'border-danger' : 'border-line');
 
   function validate(): boolean {
@@ -113,7 +113,7 @@ export function Signup() {
     }
   }
 
-  const errText = (f: Field) => (errors[f] ? <p role="alert" className="m-0 text-[10.5px] text-danger">{errors[f]}</p> : null);
+  const errText = (f: Field) => (errors[f] ? <p role="alert" className="m-0 text-[calc(10.5px*var(--ui-scale,1))] text-danger">{errors[f]}</p> : null);
 
   return (
     <div className="relative min-h-screen bg-page">
@@ -131,10 +131,10 @@ export function Signup() {
         <div className="rounded-[18px] border border-line bg-surface p-5 shadow-pop">
           <AccountSteps current={1} />
           <h1 className="m-0 mt-4 text-center text-title font-bold text-ink">{t.auth.register.title}</h1>
-          <p className="m-0 mt-1.5 text-center text-[11.5px] leading-[1.8] text-ink3">{d.signupSub}</p>
+          <p className="m-0 mt-1.5 text-center text-[calc(11.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.signupSub}</p>
 
           <form onSubmit={submit} className="mt-4 flex flex-col gap-3.5" noValidate>
-            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+            <label className="flex flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
               {d.langLabel}
               <select
                 value={lang}
@@ -150,7 +150,7 @@ export function Signup() {
             </label>
 
             <fieldset className="m-0 flex flex-col gap-1.5 border-0 p-0">
-              <legend className="mb-1.5 text-[11px] text-ink2">{d.gender}</legend>
+              <legend className="mb-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">{d.gender}</legend>
               <div className="flex gap-2">
                 {(['female', 'male'] as const).map((g) => (
                   <button
@@ -162,7 +162,7 @@ export function Signup() {
                       clear('gender');
                     }}
                     className={
-                      'h-10 flex-1 rounded-[10px] border text-[12.5px] font-semibold ' +
+                      'h-10 flex-1 rounded-[10px] border text-[calc(12.5px*var(--ui-scale,1))] font-semibold ' +
                       (gender === g ? 'border-gold bg-gold/10 font-bold text-goldBright' : (errors.gender ? 'border-danger bg-surface2 text-ink2' : 'border-line bg-surface2 text-ink2'))
                     }
                   >
@@ -170,11 +170,11 @@ export function Signup() {
                   </button>
                 ))}
               </div>
-              {errText('gender') ?? <p className="m-0 text-[10px] text-ink3">{d.genderHint}</p>}
+              {errText('gender') ?? <p className="m-0 text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.genderHint}</p>}
             </fieldset>
 
             <div className="flex gap-2">
-              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[11px] text-ink2">
+              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
                 {d.firstName}
                 <input
                   value={first}
@@ -186,7 +186,7 @@ export function Signup() {
                   className={field(errors.name)}
                 />
               </label>
-              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[11px] text-ink2">
+              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
                 {d.familyName}
                 <input
                   value={family}
@@ -202,9 +202,9 @@ export function Signup() {
             {errText('name')}
 
             <fieldset className="m-0 border-0 p-0">
-              <legend className="mb-1.5 text-[11px] text-ink2">{d.birth}</legend>
+              <legend className="mb-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">{d.birth}</legend>
               <div className="flex gap-2">
-                <label className="flex min-w-0 flex-1 flex-col gap-1 text-[10px] text-ink3">
+                <label className="flex min-w-0 flex-1 flex-col gap-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">
                   <span className="flex items-center gap-1">
                     {d.dayLabel}
                     <HelpTip label={d.dayLabel} text={d.dayHelp} />
@@ -225,7 +225,7 @@ export function Signup() {
                     ))}
                   </select>
                 </label>
-                <label className="flex min-w-0 flex-[1.4] flex-col gap-1 text-[10px] text-ink3">
+                <label className="flex min-w-0 flex-[1.4] flex-col gap-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">
                   <span className="flex items-center gap-1">
                     {d.monthLabel}
                     <HelpTip label={d.monthLabel} text={d.monthHelp} />
@@ -246,7 +246,7 @@ export function Signup() {
                     ))}
                   </select>
                 </label>
-                <label className="flex min-w-0 flex-1 flex-col gap-1 text-[10px] text-ink3">
+                <label className="flex min-w-0 flex-1 flex-col gap-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">
                   <span className="flex items-center gap-1">
                     {d.yearLabel}
                     <HelpTip label={d.yearLabel} text={d.yearHelp} />
@@ -271,7 +271,7 @@ export function Signup() {
               {errText('birth')}
             </fieldset>
 
-            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+            <label className="flex flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
               {d.username}
               <span
                 className={
@@ -280,7 +280,7 @@ export function Signup() {
                 }
                 dir="ltr"
               >
-                <b className="px-3 text-[13px] text-goldBright">{HANDLE_PREFIX}</b>
+                <b className="px-3 text-[calc(13px*var(--ui-scale,1))] text-goldBright">{HANDLE_PREFIX}</b>
                 <input
                   value={username}
                   onChange={(e) => {
@@ -289,11 +289,11 @@ export function Signup() {
                   }}
                   autoComplete="username"
                   maxLength={20}
-                  className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[13px] text-ink outline-none"
+                  className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[calc(13px*var(--ui-scale,1))] text-ink outline-none"
                 />
               </span>
               {errText('username') ?? (
-                <span role="status" className={'text-[10.5px] ' + (uname === 'ok' ? 'text-ok' : 'text-ink3')}>
+                <span role="status" className={'text-[calc(10.5px*var(--ui-scale,1))] ' + (uname === 'ok' ? 'text-ok' : 'text-ink3')}>
                   {unameText || d.usernameRules}
                   {uname === 'ok' ? ' · ' + d.usernameOkNote : ''}
                 </span>
@@ -301,7 +301,7 @@ export function Signup() {
             </label>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] text-ink2">{d.contactLabel}</span>
+              <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{d.contactLabel}</span>
               <div className="flex gap-2" role="group" aria-label={d.contactLabel}>
                 {(['email', 'phone'] as const).map((k) => (
                   <button
@@ -314,7 +314,7 @@ export function Signup() {
                       clear('contact');
                     }}
                     className={
-                      'h-9 flex-1 rounded-full border text-[12px] ' +
+                      'h-9 flex-1 rounded-full border text-[calc(12px*var(--ui-scale,1))] ' +
                       (kind === k ? 'border-gold text-goldBright' : 'border-line text-ink3')
                     }
                   >
@@ -335,10 +335,10 @@ export function Signup() {
                 className={field(errors.contact)}
                 placeholder={kind === 'email' ? 'name@example.com' : '+201000000000'}
               />
-              {errText('contact') ?? (kind === 'phone' ? <p className="m-0 text-[10px] text-ink3">{d.phoneHint}</p> : null)}
+              {errText('contact') ?? (kind === 'phone' ? <p className="m-0 text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.phoneHint}</p> : null)}
             </div>
 
-            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+            <label className="flex flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
               {t.auth.register.password}
               <span className="relative">
                 <input
@@ -362,7 +362,7 @@ export function Signup() {
                 </button>
               </span>
               {errText('password') ?? (
-                <span className="text-[10.5px] leading-[1.8] text-ink3">{d.rules}</span>
+                <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.rules}</span>
               )}
               <span className="flex gap-1" aria-hidden="true">
                 {rules.map((ok, i) => (
@@ -371,7 +371,7 @@ export function Signup() {
               </span>
             </label>
 
-            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+            <label className="flex flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
               {d.confirmPassword}
               <span className="relative">
                 <input
@@ -395,11 +395,11 @@ export function Signup() {
                 </button>
               </span>
               {errText('confirm') ??
-                (confirm && confirm === password ? <span className="text-[10.5px] text-ok">✓</span> : null)}
+                (confirm && confirm === password ? <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ok">✓</span> : null)}
             </label>
 
             <div className="flex gap-2">
-              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[11px] text-ink2">
+              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
                 {t.welcome.countryLabel}
                 <input
                   value={country}
@@ -411,7 +411,7 @@ export function Signup() {
                   className={field(errors.country)}
                 />
               </label>
-              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[11px] text-ink2">
+              <label className="flex min-w-0 flex-1 flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
                 {t.welcome.govLabel}
                 <input
                   value={gov}
@@ -426,7 +426,7 @@ export function Signup() {
             {errText('country')}
 
             <div>
-              <label className="flex items-start gap-2 text-[11px] leading-[1.8] text-ink3">
+              <label className="flex items-start gap-2 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink3">
                 <input
                   type="checkbox"
                   checked={agreed}
@@ -452,14 +452,14 @@ export function Signup() {
               {errText('terms')}
               {/* the button below stays locked until this box is ticked, so the page says why instead of
                   leaving a dead control */}
-              {!agreed ? <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{d.termsRequired}</p> : null}
+              {!agreed ? <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.termsRequired}</p> : null}
             </div>
 
             {minor ? (
               <div className="rounded-[12px] border border-gold/40 bg-gold/5 p-3">
-                <b className="block text-[11.5px] font-bold text-goldBright">{d.guardianTitle}</b>
-                <p className="m-0 mt-1 text-[10.5px] leading-[1.8] text-ink2">{d.guardianNote}</p>
-                <label className="mt-2 flex items-start gap-2 text-[11px] leading-[1.8] text-ink2">
+                <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldBright">{d.guardianTitle}</b>
+                <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">{d.guardianNote}</p>
+                <label className="mt-2 flex items-start gap-2 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">
                   <input
                     type="checkbox"
                     checked={guardian}
@@ -479,13 +479,13 @@ export function Signup() {
             <button
               type="submit"
               disabled={busy || !agreed || (minor && !guardian)}
-              className="h-12 rounded-[10px] bg-goldgrad text-[13px] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"
+              className="h-12 rounded-[10px] bg-goldgrad text-[calc(13px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"
             >
               {busy ? d.busy : t.auth.register.submit}
             </button>
           </form>
 
-          <p className="mt-4 text-center text-[11px] text-ink3">
+          <p className="mt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
             {t.auth.register.haveAccount}{' '}
             <Link to="/login" className="text-goldBright">
               {t.auth.register.signIn}

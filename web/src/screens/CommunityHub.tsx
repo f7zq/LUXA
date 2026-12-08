@@ -60,7 +60,7 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
           <div className="flex items-center justify-between gap-2">
             <Eyebrow ar="" en={d.kicker} />
           </div>
-          <span className="text-end text-[10.5px] leading-[1.7] text-ink3">{d.sub}</span>
+          <span className="text-end text-[calc(10.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.sub}</span>
         </header>
 
         <div className="flex flex-wrap items-center justify-center gap-1.5">
@@ -71,7 +71,7 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
               data-tab={k}
               onClick={() => go(k)}
               className={
-                'min-h-8 rounded-full border px-3 text-[10px] font-semibold ' +
+                'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
                 (tab === k ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
               }
             >
@@ -83,10 +83,10 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
         <div ref={refs.daily}>
           <section className="card flex flex-col gap-2.5 p-3.5">
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="m-0 text-[12.5px] font-bold text-ink">{d.dailyTitle}</h2>
-              <span className="text-[9.5px] text-ink3">{d.dailyLabel}</span>
+              <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.dailyTitle}</h2>
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.dailyLabel}</span>
             </div>
-            <p className="m-0 text-end text-[11.5px] font-bold text-ink">{d.dailyQ}</p>
+            <p className="m-0 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.dailyQ}</p>
             <div className="flex flex-col gap-1.5">
               {options.map((o, i) => {
                 const on = picked === i;
@@ -98,11 +98,11 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
                     disabled={kids}
                     onClick={kids ? undefined : () => setPicked(i)}
                     className={
-                      'flex min-h-9 items-center gap-2 rounded-[8px] border px-3 text-start text-[10.5px] disabled:cursor-not-allowed disabled:opacity-55 ' +
+                      'flex min-h-9 items-center gap-2 rounded-[8px] border px-3 text-start text-[calc(10.5px*var(--ui-scale,1))] disabled:cursor-not-allowed disabled:opacity-55 ' +
                       (on ? 'border-gold/50 bg-gold/10 text-ink' : 'border-line bg-surface2 text-ink2')
                     }
                   >
-                    <span className={'flex-none text-[10px] font-bold ' + (on ? 'text-goldBright' : 'text-ink3')}>
+                    <span className={'flex-none text-[calc(10px*var(--ui-scale,1))] font-bold ' + (on ? 'text-goldBright' : 'text-ink3')}>
                       {i + 1}
                     </span>
                     <span className="flex-1">{o}</span>
@@ -115,37 +115,37 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
                 );
               })}
             </div>
-            <span className="text-end text-[9.5px] text-ink3">{picked === null ? d.hint : d.chosen}</span>
+            <span className="text-end text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{picked === null ? d.hint : d.chosen}</span>
           </section>
         </div>
 
         <div ref={refs.discuss} className="grid gap-3 md:grid-cols-2">
           <section className="card flex flex-col gap-2 p-3.5">
-            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.discussTitle}</h2>
-            <span className="text-end text-[10px] leading-[1.7] text-ink3">{d.discussLine}</span>
+            <h2 className="m-0 text-end text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.discussTitle}</h2>
+            <span className="text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.discussLine}</span>
             <div className="flex items-center justify-end gap-1.5">
-              <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2">{d.day}</span>
-              <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2">{d.time}</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{d.day}</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2">{d.time}</span>
             </div>
             <Link
               to="/rooms"
-              className="flex h-8 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[10.5px] font-semibold text-goldBright"
+              className="flex h-8 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {t.rooms.open}
             </Link>
           </section>
           <section className="card flex flex-col gap-2 p-3.5">
-            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.memberTitle}</h2>
-            <span className="text-end text-[10px] leading-[1.7] text-ink3">{d.memberLine}</span>
+            <h2 className="m-0 text-end text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.memberTitle}</h2>
+            <span className="text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.memberLine}</span>
             <div className="flex items-center justify-end">
-              <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3">{d.memberChip}</span>
+              <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3">{d.memberChip}</span>
             </div>
           </section>
         </div>
 
         <div ref={refs.clubs}>
           <section className="card flex flex-col p-0">
-            <h2 className="m-0 border-b border-line px-3.5 py-2.5 text-end text-[12.5px] font-bold text-ink">{d.clubsTitle}</h2>
+            <h2 className="m-0 border-b border-line px-3.5 py-2.5 text-end text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.clubsTitle}</h2>
             {CLUBS.map((c, i) => {
               const on = !!joined[c.name];
               return (
@@ -162,15 +162,15 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
                     disabled={kids}
                     onClick={kids ? undefined : () => setJoined((p) => ({ ...p, [c.name]: !p[c.name] }))}
                     className={
-                      'min-h-7 flex-none rounded-full border px-2.5 text-[9.5px] font-semibold disabled:cursor-not-allowed disabled:opacity-55 ' +
+                      'min-h-7 flex-none rounded-full border px-2.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold disabled:cursor-not-allowed disabled:opacity-55 ' +
                       (on ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
                     }
                   >
                     {on ? d.joined : d.join}
                   </button>
                   <div className="min-w-0 flex-1 text-end">
-                    <b className="block text-[11.5px] font-bold text-ink">{text(d, c.name)}</b>
-                    <span className="mt-0.5 block text-[9.5px] text-ink3">{text(d, c.sub)}</span>
+                    <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{text(d, c.name)}</b>
+                    <span className="mt-0.5 block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{text(d, c.sub)}</span>
                   </div>
                   <span className="flex-none text-ink3">
                     <Icon name={c.icon} size={13} />
@@ -183,10 +183,10 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
 
         <div ref={refs.ideas}>
           <section className="card flex flex-col gap-2 p-3.5">
-            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.ideasTitle}</h2>
-            <span className="text-end text-[10px] text-ink3">{d.ideasSub}</span>
+            <h2 className="m-0 text-end text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.ideasTitle}</h2>
+            <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.ideasSub}</span>
             {kids ? (
-              <p className="m-0 text-end text-[10px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+              <p className="m-0 text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
             ) : (
             <form
               className="flex items-center gap-2"
@@ -199,7 +199,7 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
             >
               <button
                 type="submit"
-                className="min-h-9 flex-none rounded-[8px] bg-goldgrad px-3.5 text-[10.5px] font-bold text-goldInk"
+                className="min-h-9 flex-none rounded-[8px] bg-goldgrad px-3.5 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldInk"
               >
                 {d.send}
               </button>
@@ -211,11 +211,11 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
                 }}
                 placeholder={d.ideasPlaceholder}
                 aria-label={d.ideasPlaceholder}
-                className="h-9 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] text-ink outline-none placeholder:text-ink3/70"
+                className="h-9 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70"
               />
             </form>
             )}
-            {sent ? <span className="text-end text-[9.5px] text-goldBright">{d.thanks}</span> : null}
+            {sent ? <span className="text-end text-[calc(9.5px*var(--ui-scale,1))] text-goldBright">{d.thanks}</span> : null}
           </section>
         </div>
 
@@ -225,8 +225,8 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
 
         <div ref={refs.stories}>
           <section className="card flex flex-col gap-1 p-3.5">
-            <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.storiesTitle}</h2>
-            <span className="text-end text-[10px] text-ink3">{d.storiesEmpty}</span>
+            <h2 className="m-0 text-end text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.storiesTitle}</h2>
+            <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.storiesEmpty}</span>
           </section>
         </div>
       </div>

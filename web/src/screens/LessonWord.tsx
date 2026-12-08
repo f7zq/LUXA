@@ -102,19 +102,19 @@ export function LessonWord() {
   const aheadCard = (
     <section className="rounded-[12px] border border-line bg-surface p-0">
       <div className="flex items-baseline justify-between gap-2 border-b border-line px-3.5 py-2.5">
-        <h2 className="m-0 text-[12px] font-bold text-ink">{l.aheadTitle}</h2>
-        <span className="text-[9.5px] text-ink3">
+        <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.aheadTitle}</h2>
+        <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
           {ahead.length} {l.aheadCountWord}
         </span>
       </div>
       {ahead.map((a, k) => (
         <div key={a.word} className={'flex items-center gap-2.5 px-3.5 py-2 ' + (k ? 'border-t border-line' : '')}>
-          <span className="text-[9px] text-ink3">{l.laterLabel}</span>
+          <span className="text-[calc(9px*var(--ui-scale,1))] text-ink3">{l.laterLabel}</span>
           <div className="min-w-0 flex-1 text-end">
-            <b className="block text-[11.5px] font-bold text-ink" dir="ltr">
+            <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
               {a.word}
             </b>
-            <span className="mt-0.5 block text-[9.5px] text-ink3">{lang === 'ar' ? a.ar : a.en}</span>
+            <span className="mt-0.5 block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? a.ar : a.en}</span>
           </div>
           <img loading="lazy" decoding="async" onError={imgFailed} src={a.img} alt="" className="h-8 w-8 flex-none rounded-[6px] object-cover" />
         </div>
@@ -130,7 +130,7 @@ export function LessonWord() {
           <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">
             {unit}
           </h1>
-          <span className="ms-auto flex-none text-[11px] font-semibold text-ink2" dir="ltr">
+          <span className="ms-auto flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
             3 / 6
           </span>
         </>
@@ -148,7 +148,7 @@ export function LessonWord() {
             <span
               key={s}
               className={
-                'rounded-full border px-2.5 py-1 text-[9.5px] font-semibold ' +
+                'rounded-full border px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
                 (STATUS[s] === 'now'
                   ? 'border-gold/50 bg-gold/10 text-goldBright'
                   : 'border-line text-ink3')
@@ -184,13 +184,13 @@ export function LessonWord() {
                   >
                     <Icon name="play" size={11} />
                   </button>
-                  <span className="text-[11px] font-bold text-ink">{l.exampleLabel}</span>
+                  <span className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{l.exampleLabel}</span>
                 </div>
-                <p className="m-0 text-center text-[11px] leading-[1.8] text-ink2" dir="ltr">
+                <p className="m-0 text-center text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2" dir="ltr">
                   {w.example}
                 </p>
                 {lang === 'ar' ? (
-                  <p className="m-0 text-center text-[10px] leading-[1.8] text-ink3">{w.exampleAr}</p>
+                  <p className="m-0 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{w.exampleAr}</p>
                 ) : null}
               </div>
             </section>
@@ -202,7 +202,7 @@ export function LessonWord() {
                 type="button"
                 data-next
                 onClick={next}
-                className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
+                className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
               >
                 {l.next}
               </button>
@@ -210,7 +210,7 @@ export function LessonWord() {
                 type="button"
                 data-skip
                 onClick={skip}
-                className="mx-auto text-[10px] text-ink3 lg:mx-0 lg:flex-none"
+                className="mx-auto text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
               >
                 {l.skip}
               </button>
@@ -220,8 +220,8 @@ export function LessonWord() {
           <div className="hidden flex-col gap-3 lg:flex">
             <section className="rounded-[12px] border border-line bg-surface p-0">
               <div className="flex items-baseline justify-between gap-2 border-b border-line px-3.5 py-2.5">
-                <h2 className="m-0 text-[12px] font-bold text-ink">{l.stepsTitle}</h2>
-                <span className="text-[9.5px] text-ink3">{l.stepsCount}</span>
+                <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.stepsTitle}</h2>
+                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{l.stepsCount}</span>
               </div>
               {STEPS.map((s, k) => (
                 <div
@@ -234,16 +234,16 @@ export function LessonWord() {
                 >
                   <span
                     className={
-                      'grid h-6 w-6 flex-none place-items-center rounded-full border text-[9px] font-bold ' +
+                      'grid h-6 w-6 flex-none place-items-center rounded-full border text-[calc(9px*var(--ui-scale,1))] font-bold ' +
                       (STATUS[s] === 'now' ? 'border-gold/60 text-goldBright' : 'border-line text-ink3')
                     }
                   >
                     {k + 1}
                   </span>
-                  <span className="min-w-0 flex-1 text-end text-[11px] text-ink2">{l[('step_' + s) as LK]}</span>
+                  <span className="min-w-0 flex-1 text-end text-[calc(11px*var(--ui-scale,1))] text-ink2">{l[('step_' + s) as LK]}</span>
                   <span
                     className={
-                      'flex-none rounded-full border px-1.5 py-0.5 text-[8.5px] font-semibold ' +
+                      'flex-none rounded-full border px-1.5 py-0.5 text-[calc(8.5px*var(--ui-scale,1))] font-semibold ' +
                       (STATUS[s] === 'now'
                         ? 'border-gold/50 bg-gold/10 text-goldBright'
                         : 'border-line text-ink3')

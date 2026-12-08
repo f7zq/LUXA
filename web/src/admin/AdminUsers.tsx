@@ -108,7 +108,7 @@ export function AdminUsers() {
           onChange={(e) => setQ(e.target.value)}
           placeholder={u.search}
           aria-label={u.search}
-          className="h-9 min-w-[180px] max-w-[340px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+          className="h-9 min-w-[180px] max-w-[340px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
         />
         <button
           type="button"
@@ -118,14 +118,14 @@ export function AdminUsers() {
               ...list.map((r) => [r.name, r.email, r.role, r.plan, r.state, r.joinedAt, r.lastSeenAt, String(r.lessonsDone)]),
             ])
           }
-          className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+          className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
         >
           {u.export}
         </button>
       </div>
 
       <div className="flex flex-wrap items-center gap-1">
-        <span className="me-1 text-[10px] text-ink3">{u.roleLabel}</span>
+        <span className="me-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">{u.roleLabel}</span>
         {(['all', ...ROLES] as (Role | 'all')[]).map((r) => (
           <button
             key={r}
@@ -133,7 +133,7 @@ export function AdminUsers() {
             onClick={() => setRole(r)}
             aria-pressed={role === r}
             className={
-              'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+              'min-h-7 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
               (role === r ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
             }
           >
@@ -142,7 +142,7 @@ export function AdminUsers() {
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-1">
-        <span className="me-1 text-[10px] text-ink3">{u.stateLabel}</span>
+        <span className="me-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">{u.stateLabel}</span>
         {(['all', ...STATES] as (AccountState | 'all')[]).map((s) => (
           <button
             key={s}
@@ -150,7 +150,7 @@ export function AdminUsers() {
             onClick={() => setState(s)}
             aria-pressed={state === s}
             className={
-              'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+              'min-h-7 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
               (state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
             }
           >
@@ -161,14 +161,14 @@ export function AdminUsers() {
 
       {picked.length === 0 ? null : (
         <div className="flex flex-wrap items-center gap-2 rounded-[8px] border border-gold/40 bg-gold/[0.07] px-2.5 py-2">
-          <span className="text-[11px] font-semibold text-goldBright">{fill(u.selected, { n: picked.length })}</span>
+          <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">{fill(u.selected, { n: picked.length })}</span>
           <button
             type="button"
             onClick={() => {
               setStateFor(picked, 'suspended');
               setPicked([]);
             }}
-            className="ms-auto h-7 rounded-[7px] border border-line bg-surface px-2.5 text-[10.5px] font-semibold text-ink2"
+            className="ms-auto h-7 rounded-[7px] border border-line bg-surface px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
           >
             {u.suspend}
           </button>
@@ -178,14 +178,14 @@ export function AdminUsers() {
               setStateFor(picked, 'active');
               setPicked([]);
             }}
-            className="h-7 rounded-[7px] border border-line bg-surface px-2.5 text-[10.5px] font-semibold text-ink2"
+            className="h-7 rounded-[7px] border border-line bg-surface px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
           >
             {u.activate}
           </button>
           <button
             type="button"
             onClick={() => setPicked([])}
-            className="h-7 rounded-[7px] px-2 text-[10.5px] font-semibold text-ink3"
+            className="h-7 rounded-[7px] px-2 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink3"
           >
             {u.clear}
           </button>
@@ -201,22 +201,22 @@ export function AdminUsers() {
         : s === 'blocked'
           ? 'border-danger/50 text-danger'
           : 'border-line text-ink3';
-    return <span className={'rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ' + tone}>{u.states[s]}</span>;
+    return <span className={'rounded-full border px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' + tone}>{u.states[s]}</span>;
   };
 
   return (
     <AdminShell section="users" title={u.title}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{u.lead}</p>
+        <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{u.lead}</p>
         {head}
 
         {failed ? (
           <div className="card flex flex-col items-center gap-2 p-6">
-            <span className="text-[11.5px] text-ink2">{u.error}</span>
+            <span className="text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{u.error}</span>
             <button
               type="button"
               onClick={load}
-              className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright"
+              className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {u.retry}
             </button>
@@ -228,13 +228,13 @@ export function AdminUsers() {
             ))}
           </div>
         ) : list.length === 0 ? (
-          <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{u.empty}</p>
+          <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{u.empty}</p>
         ) : (
           <>
             <div className="card hidden overflow-hidden p-0 lg:block">
               <table className="w-full border-collapse text-start">
                 <thead>
-                  <tr className="border-b border-line text-[10px] text-ink3">
+                  <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                     <th className="w-8 p-2">
                       <input
                         type="checkbox"
@@ -268,22 +268,22 @@ export function AdminUsers() {
                         />
                       </td>
                       <td className="max-w-[190px] p-2">
-                        <b className="block truncate text-[11.5px] font-bold text-ink">{r.name}</b>
-                        <span dir="ltr" className="block truncate text-[9.5px] text-ink3">
+                        <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{r.name}</b>
+                        <span dir="ltr" className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                           {r.email}
                         </span>
                       </td>
-                      <td className="p-2 text-[10.5px] text-ink2">{u.roles[r.role]}</td>
-                      <td className="p-2 text-[10.5px] text-ink2">{u.plans[r.plan]}</td>
+                      <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{u.roles[r.role]}</td>
+                      <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{u.plans[r.plan]}</td>
                       <td className="p-2">{statePill(r.state)}</td>
-                      <td dir="ltr" className="p-2 font-en text-[10px] text-ink3">
+                      <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
                         {r.joinedAt}
                       </td>
-                      <td dir="ltr" className="p-2 font-en text-[10px] text-ink3">
+                      <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
                         {r.lastSeenAt}
                       </td>
                       <td className="p-2 text-end">
-                        <Link to={'/admin/users/' + r.id} className="whitespace-nowrap text-[10.5px] font-semibold text-goldBright no-underline">
+                        <Link to={'/admin/users/' + r.id} className="whitespace-nowrap text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright no-underline">
                           {u.open}
                         </Link>
                       </td>
@@ -305,14 +305,14 @@ export function AdminUsers() {
                       className="mt-1 h-3.5 w-3.5 flex-none accent-[#c9a227]"
                     />
                     <div className="min-w-0 flex-1">
-                      <b className="block truncate text-[12px] font-bold text-ink">{r.name}</b>
-                      <span dir="ltr" className="block truncate text-[9.5px] text-ink3">
+                      <b className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{r.name}</b>
+                      <span dir="ltr" className="block truncate text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                         {r.email}
                       </span>
                     </div>
                     {statePill(r.state)}
                   </div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-ink3">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[calc(10px*var(--ui-scale,1))] text-ink3">
                     <span>{u.roles[r.role]}</span>
                     <span>·</span>
                     <span>{u.plans[r.plan]}</span>
@@ -321,7 +321,7 @@ export function AdminUsers() {
                       {r.lastSeenAt}
                     </span>
                   </div>
-                  <Link to={'/admin/users/' + r.id} className="text-[10.5px] font-semibold text-goldBright no-underline">
+                  <Link to={'/admin/users/' + r.id} className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright no-underline">
                     {u.open}
                   </Link>
                 </li>
@@ -329,13 +329,13 @@ export function AdminUsers() {
             </ul>
             {pages > 1 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10.5px] text-ink3">{u.pageOf.replace('{n}', String(current + 1)).replace('{m}', String(pages))}</span>
+                <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{u.pageOf.replace('{n}', String(current + 1)).replace('{m}', String(pages))}</span>
                 <div className="ms-auto flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setPage(Math.max(0, current - 1))}
                     disabled={current === 0}
-                    className="min-h-8 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] font-semibold text-ink2 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="min-h-8 rounded-[8px] border border-line bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {u.prevPage}
                   </button>
@@ -343,7 +343,7 @@ export function AdminUsers() {
                     type="button"
                     onClick={() => setPage(Math.min(pages - 1, current + 1))}
                     disabled={current >= pages - 1}
-                    className="min-h-8 rounded-[8px] border border-line bg-surface2 px-3 text-[10.5px] font-semibold text-ink2 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="min-h-8 rounded-[8px] border border-line bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {u.nextPage}
                   </button>
@@ -353,7 +353,7 @@ export function AdminUsers() {
           </>
         )}
 
-        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{u.localNote}</p>
+        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{u.localNote}</p>
       </div>
     </AdminShell>
   );

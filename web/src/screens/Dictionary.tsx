@@ -116,7 +116,7 @@ export function Dictionary() {
   return (
     <Shell path="/dictionary" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{d.subtitle}</p>
+        <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.subtitle}</p>
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5">
           <div className="flex flex-col gap-3">
@@ -126,12 +126,12 @@ export function Dictionary() {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={SAMPLE_QUERY}
                 aria-label={d.search}
-                className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-ink3 focus:border-gold focus:outline-none"
+                className="h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface px-3 text-[calc(11.5px*var(--ui-scale,1))] text-ink placeholder:text-ink3 focus:border-gold focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => (q.trim().length >= 2 ? say(fill(d.count, { n: shown.length })) : say(d.needTwo))}
-                className="h-11 flex-none rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+                className="h-11 flex-none rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
               >
                 {d.search}
               </button>
@@ -140,49 +140,49 @@ export function Dictionary() {
             <section className="relative h-[168px] overflow-hidden rounded-[12px] border border-line">
               <img loading="lazy" decoding="async" onError={imgFailed} src={WEEK.img} alt="" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-bg/30 to-bg/40" />
-              <span className="absolute top-2.5 end-2.5 rounded-full border border-lineWarm bg-bg/70 px-2.5 py-1 text-[9px] font-semibold text-goldBright">
+              <span className="absolute top-2.5 end-2.5 rounded-full border border-lineWarm bg-bg/70 px-2.5 py-1 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
                 {d.weekWord}
               </span>
               <span className="absolute top-2.5 start-2.5">{playButton(WEEK.word, 'solid')}</span>
               <div className="absolute inset-x-0 bottom-3 flex flex-col items-center gap-0.5">
-                <b className="font-en text-[30px] font-bold leading-none text-ink" dir="ltr">
+                <b className="font-en text-[calc(30px*var(--ui-scale,1))] font-bold leading-none text-ink" dir="ltr">
                   {WEEK.word}
                 </b>
-                <span className="font-en text-[10px] text-ink2" dir="ltr">
+                <span className="font-en text-[calc(10px*var(--ui-scale,1))] text-ink2" dir="ltr">
                   {WEEK.phonetic}
                 </span>
               </div>
             </section>
 
-            <span className="text-end text-[10.5px] text-ink3">{lang === 'ar' ? WEEK.ar : WEEK.en}</span>
+            <span className="text-end text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? WEEK.ar : WEEK.en}</span>
 
             <div className="flex items-center gap-2.5 rounded-[12px] border border-line bg-surface p-2.5">
               <img loading="lazy" decoding="async" onError={imgFailed} src={WEEK.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
               <div className="min-w-0 flex-1">
-                <p className="m-0 text-[11.5px] font-semibold text-ink" dir="ltr">
+                <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink" dir="ltr">
                   {WEEK.sentence}
                 </p>
-                {lang === 'ar' && <p className="m-0 mt-0.5 text-[10px] text-ink3">{WEEK.sentenceAr}</p>}
+                {lang === 'ar' && <p className="m-0 mt-0.5 text-[calc(10px*var(--ui-scale,1))] text-ink3">{WEEK.sentenceAr}</p>}
               </div>
               {playButton(WEEK.sentence, 'plain')}
             </div>
 
             <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="m-0 text-[12px] font-bold text-ink">{d.top}</h2>
-                <span className="text-[9.5px] text-ink3">{fill(d.topKicker, { n: TOP.length })}</span>
+                <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.top}</h2>
+                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(d.topKicker, { n: TOP.length })}</span>
               </div>
               <ul className="m-0 mt-1 flex list-none flex-col p-0">
                 {TOP.map((w) => (
                   <li key={w.id} className="flex items-center gap-2.5 border-t border-line py-2">
                     <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-9 w-11 flex-none rounded-[6px] object-cover" />
                     <div className="min-w-0 flex-1">
-                      <b className="block font-en text-[11px] font-bold text-ink" dir="ltr">
+                      <b className="block font-en text-[calc(11px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                         {w.word}
                       </b>
-                      <span className="block text-[9.5px] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                      <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
                     </div>
-                    <span className="text-[10px] font-semibold text-ink3" dir="ltr">
+                    <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3" dir="ltr">
                       {w.count}
                     </span>
                   </li>
@@ -193,12 +193,12 @@ export function Dictionary() {
 
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2 lg:hidden">
-              <h2 className="m-0 text-[12px] font-bold text-ink">{d.results}</h2>
-              <span className="text-[9.5px] text-ink3">{fill(d.count, { n: shown.length })}</span>
+              <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.results}</h2>
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(d.count, { n: shown.length })}</span>
             </div>
 
             {shown.length === 0 ? (
-              <p className="m-0 rounded-[12px] border border-line bg-surface px-3.5 py-6 text-center text-[10.5px] text-ink3">
+              <p className="m-0 rounded-[12px] border border-line bg-surface px-3.5 py-6 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                 {d.empty}
               </p>
             ) : (
@@ -208,13 +208,13 @@ export function Dictionary() {
                     <div className="flex items-center gap-2.5 p-2.5">
                       <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-12 flex-none rounded-[8px] object-cover" />
                       <div className="min-w-0 flex-1">
-                        <b className="block font-en text-[12.5px] font-bold text-ink" dir="ltr">
+                        <b className="block font-en text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                           {w.word}
                         </b>
-                        <span className="mt-0.5 block font-en text-[9.5px] text-ink3" dir="ltr">
+                        <span className="mt-0.5 block font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3" dir="ltr">
                           {w.phonetic}
                         </span>
-                        <span className="mt-0.5 block text-[10px] text-ink2">{lang === 'ar' ? w.ar : w.en}</span>
+                        <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink2">{lang === 'ar' ? w.ar : w.en}</span>
                       </div>
                       <button
                         type="button"
@@ -233,11 +233,11 @@ export function Dictionary() {
                         <Icon name="bookmark" size={13} />
                       </button>
                       {playButton(w.word, 'plain')}
-                      <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3" dir="ltr">
+                      <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3" dir="ltr">
                         {w.level}
                       </span>
                     </div>
-                    <p className="m-0 border-t border-line px-3 py-2 text-center text-[10.5px] text-ink2" dir="ltr">
+                    <p className="m-0 border-t border-line px-3 py-2 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink2" dir="ltr">
                       {w.sentence}
                     </p>
                   </li>

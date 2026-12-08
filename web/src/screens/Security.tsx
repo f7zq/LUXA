@@ -49,12 +49,12 @@ export function Security() {
               <Icon name="shield" size={15} />
             </span>
             <div className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{d.title}</b>
-              <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d.twoStepSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.title}</b>
+              <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.twoStepSub}</span>
             </div>
             <span
               className={
-                'flex-none rounded-full border px-2.5 py-1 text-[9.5px] font-semibold ' +
+                'flex-none rounded-full border px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
                 (on ? 'border-gold/50 text-goldBright' : 'border-line text-ink3')
               }
             >
@@ -67,10 +67,10 @@ export function Security() {
               <Icon name="key" size={15} />
             </span>
             <div className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{d.recoveryTitle}</b>
-              <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d.recoverySub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.recoveryTitle}</b>
+              <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.recoverySub}</span>
             </div>
-            <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink3">
+            <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
               {fill(d.codesLeft, { n: codes })}
             </span>
           </div>
@@ -79,7 +79,7 @@ export function Security() {
         <button
           type="button"
           onClick={regen}
-          className="min-h-11 rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+          className="min-h-11 rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
         >
           {d.regen}
         </button>
@@ -89,7 +89,7 @@ export function Security() {
           type="button"
           onClick={toggle}
           className={
-            'min-h-11 rounded-[10px] border px-4 text-[11.5px] font-bold ' +
+            'min-h-11 rounded-[10px] border px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold ' +
             (on ? 'border-danger/50 bg-danger/[0.06] text-danger' : 'border-line bg-surface2 text-ink')
           }
         >

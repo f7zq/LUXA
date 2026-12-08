@@ -71,7 +71,7 @@ export function Library() {
   ];
 
   const meta = (i: Item) => (
-    <span className="text-[9.5px] text-ink3">
+    <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
       {kindName(i.kind)} · {fill(L.levelValue, { l: i.level })} · {fill(L.minutes, { n: i.minutes })}
     </span>
   );
@@ -79,22 +79,22 @@ export function Library() {
   return (
     <Shell path="/library" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{L.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{L.subtitle}</p>
+        <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{L.subtitle}</p>
 
         <section className="card-warm hidden items-center gap-4 px-4 py-3.5 lg:flex">
           <div className="min-w-0 flex-1">
             <Eyebrow ar={L.continueKickerAr} en={L.continueKicker} />
-            <b className="mt-0.5 block text-[14px] font-bold text-ink">{title(current)}</b>
+            <b className="mt-0.5 block text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{title(current)}</b>
             <div className="mt-1">{meta(current)}</div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
               <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${currentPct}%` }} />
             </div>
-            <span className="mt-0.5 block text-end text-[9px] text-ink3">{fill(L.stoppedAt, { n: currentPct })}</span>
+            <span className="mt-0.5 block text-end text-[calc(9px*var(--ui-scale,1))] text-ink3">{fill(L.stoppedAt, { n: currentPct })}</span>
           </div>
           <button
             type="button"
             onClick={() => open(current.id)}
-            className="h-10 flex-none rounded-[10px] border border-lineWarm bg-surface px-4 text-[11.5px] font-bold text-ink"
+            className="h-10 flex-none rounded-[10px] border border-lineWarm bg-surface px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink"
           >
             {L.continueCta}
           </button>
@@ -108,7 +108,7 @@ export function Library() {
               onClick={() => setFilter(c.key)}
               aria-pressed={filter === c.key}
               className={
-                'rounded-full px-3.5 py-1.5 text-[11px] font-semibold ' +
+                'rounded-full px-3.5 py-1.5 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                 (filter === c.key
                   ? 'bg-goldgrad text-goldInk'
                   : 'border border-line bg-surface text-ink2 hover:text-ink')
@@ -120,7 +120,7 @@ export function Library() {
         </div>
 
         {shown.length === 0 ? (
-          <p className="card m-0 p-4 text-center text-[11px] text-ink3">{L.empty}</p>
+          <p className="card m-0 p-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">{L.empty}</p>
         ) : (
           <>
             {/* الموبايل: صفوف */}
@@ -136,11 +136,11 @@ export function Library() {
                     <Icon name={KIND_ICON[i.kind]} size={15} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <b className="block text-[12.5px] font-bold text-ink">{title(i)}</b>
+                    <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title(i)}</b>
                     <span className="mt-0.5 block">{meta(i)}</span>
                   </span>
                   {state(i.id) ? (
-                    <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9px] font-semibold text-goldBright">
+                    <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
                       {state(i.id)}
                     </span>
                   ) : null}
@@ -166,11 +166,11 @@ export function Library() {
                     </span>
                   </span>
                   <span className="flex flex-col gap-1 p-3">
-                    <b className="text-[12px] font-bold text-ink">{title(i)}</b>
+                    <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{title(i)}</b>
                     <span className="flex items-center justify-between gap-2">
-                      <span className="text-[9.5px] text-ink3">{kindName(i.kind)}</span>
-                      <span className="text-[9.5px] text-ink3">{fill(L.levelValue, { l: i.level })}</span>
-                      <span className="text-[9.5px] text-ink3">{fill(L.minutes, { n: i.minutes })}</span>
+                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{kindName(i.kind)}</span>
+                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(L.levelValue, { l: i.level })}</span>
+                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(L.minutes, { n: i.minutes })}</span>
                     </span>
                   </span>
                 </button>
@@ -181,11 +181,11 @@ export function Library() {
 
         <section className="card flex flex-col p-0">
           <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
-            <span className="font-en text-[9.5px] text-ink3">{s.wordsSaved.length}</span>
-            <h2 className="m-0 text-[12.5px] font-bold text-ink">{L.savedTitle}</h2>
+            <span className="font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{s.wordsSaved.length}</span>
+            <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{L.savedTitle}</h2>
           </div>
           {s.wordsSaved.length === 0 ? (
-            <p className="m-0 px-3.5 py-4 text-center text-[10.5px] text-ink3">{L.savedEmpty}</p>
+            <p className="m-0 px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{L.savedEmpty}</p>
           ) : (
             <ul className="m-0 flex list-none flex-col p-0">
               {s.wordsSaved.map((w, i) => (
@@ -200,10 +200,10 @@ export function Library() {
                     <Icon name="close" size={12} />
                   </button>
                   <span className="min-w-0 flex-1 text-end">
-                    <b className="block font-en text-[12px] font-bold text-ink" dir="ltr">
+                    <b className="block font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                       {w.word}
                     </b>
-                    <span className="mt-0.5 block text-[10px] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                    <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
                   </span>
                 </li>
               ))}

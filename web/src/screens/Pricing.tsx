@@ -52,33 +52,33 @@ export function Pricing() {
               }
             >
               {best ? (
-                <span className="absolute -top-2 start-3 rounded-full bg-goldgrad px-2 py-0.5 text-[9px] font-bold text-goldInk">
+                <span className="absolute -top-2 start-3 rounded-full bg-goldgrad px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldInk">
                   {s.best}
                 </span>
               ) : null}
-              <b className="text-[12.5px] font-bold text-ink">{s[plan.months]}</b>
+              <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s[plan.months]}</b>
               {plan.price === null ? null : (
                 <span className="flex items-baseline gap-1">
-                  <b className="font-en text-[24px] font-bold leading-none text-ink">{priceText(plan.price)}</b>
-                  <span className="text-[11px] text-ink3">{s.currency}</span>
+                  <b className="font-en text-[calc(24px*var(--ui-scale,1))] font-bold leading-none text-ink">{priceText(plan.price)}</b>
+                  <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{s.currency}</span>
                 </span>
               )}
               {plan.off === null ? null : (
-                <span className="min-h-4 text-[10.5px] font-semibold text-goldBright">{fill(s.off, { n: plan.off })}</span>
+                <span className="min-h-4 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">{fill(s.off, { n: plan.off })}</span>
               )}
             </div>
           );
         })}
       </div>
       {PLANS.every((plan) => plan.price === null) ? null : (
-        <p className="mb-0 mt-2.5 text-[11px] leading-[1.9] text-ink3">{s.pricesNote}</p>
+        <p className="mb-0 mt-2.5 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{s.pricesNote}</p>
       )}
 
       <h2 className="m-0 mt-8 text-base2 font-bold text-ink">{p.stepsTitle}</h2>
       <ol className="m-0 mt-3 list-none space-y-2.5 p-0">
         {p.steps.map((step, index) => (
           <li key={step} className="flex items-start gap-2.5 text-base2 leading-[1.9] text-ink2">
-            <span className="mt-1 grid h-5 w-5 flex-none place-items-center rounded-full border border-line text-[10px] font-bold text-ink3">
+            <span className="mt-1 grid h-5 w-5 flex-none place-items-center rounded-full border border-line text-[calc(10px*var(--ui-scale,1))] font-bold text-ink3">
               {index + 1}
             </span>
             <span>{step}</span>
@@ -89,11 +89,11 @@ export function Pricing() {
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <Link
           to="/register"
-          className="flex h-11 items-center justify-center rounded-[10px] bg-goldgrad px-6 text-[13px] font-bold text-goldInk shadow-goldBtn"
+          className="flex h-11 items-center justify-center rounded-[10px] bg-goldgrad px-6 text-[calc(13px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
         >
           {p.cta}
         </Link>
-        <Link to="/login" className="text-[12.5px] text-goldBright underline-offset-4 hover:underline">
+        <Link to="/login" className="text-[calc(12.5px*var(--ui-scale,1))] text-goldBright underline-offset-4 hover:underline">
           {p.signin}
         </Link>
       </div>

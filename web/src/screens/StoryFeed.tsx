@@ -117,16 +117,16 @@ export function StoryFeed() {
     <section className="card flex flex-col gap-3 p-3.5">
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9px] font-semibold text-goldBright">
+          <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
             {d.badge}
           </span>
-          <h2 className="m-0 text-end text-[12.5px] font-bold text-ink">{d.title}</h2>
+          <h2 className="m-0 text-end text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.title}</h2>
         </div>
-        <span className="text-end text-[10px] leading-[1.8] text-ink3">{d.sub}</span>
+        <span className="text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.sub}</span>
       </div>
 
       {kids ? (
-        <p className="m-0 text-end text-[10px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+        <p className="m-0 text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
       ) : (
       <div className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 p-2.5">
         <MentionField
@@ -135,16 +135,16 @@ export function StoryFeed() {
           value={draft}
           onChange={setDraft}
           placeholder={d.placeholder}
-          fieldClassName="w-full rounded-[8px] border border-line bg-surface3 px-3 py-2 text-[11.5px] leading-[1.9] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+          fieldClassName="w-full rounded-[8px] border border-line bg-surface3 px-3 py-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
         />
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[9.5px] text-ink3">{posted ? d.posted : count(draft.trim().length)}</span>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{posted ? d.posted : count(draft.trim().length)}</span>
           <button
             type="button"
             data-post
             onClick={submit}
             disabled={!draft.trim()}
-            className="min-h-9 flex-none rounded-[8px] bg-goldgrad px-4 text-[10.5px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
+            className="min-h-9 flex-none rounded-[8px] bg-goldgrad px-4 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface2 disabled:text-ink3"
           >
             {d.post}
           </button>
@@ -153,7 +153,7 @@ export function StoryFeed() {
       )}
 
       {stories.length === 0 ? (
-        <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-4 text-center text-[10.5px] text-ink3">{d.empty}</p>
+        <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
       ) : null}
 
       {stories.map((story) => {
@@ -167,12 +167,12 @@ export function StoryFeed() {
                 <Link
                   to={'/u/' + handleOf(story.member)}
                   aria-label={story.author}
-                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[10.5px] font-bold text-goldBright"
+                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldBright"
                 >
                   {story.initials}
                 </Link>
               ) : (
-                <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[10.5px] font-bold text-goldBright">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldBright">
                   {story.initials}
                 </span>
               )}
@@ -180,26 +180,26 @@ export function StoryFeed() {
                 {story.member ? (
                   <Link
                     to={'/u/' + handleOf(story.member)}
-                    className="block truncate text-[11.5px] font-bold text-ink hover:underline"
+                    className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink hover:underline"
                   >
                     {story.author}
                   </Link>
                 ) : (
-                  <b className="block truncate text-[11.5px] font-bold text-ink">{story.author}</b>
+                  <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{story.author}</b>
                 )}
-                <span className="block text-[9.5px] text-ink3">{story.when}</span>
+                <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{story.when}</span>
               </span>
             </div>
 
             <div className="rounded-[8px] border-s-2 border-gold/60 bg-surface3 px-3 py-2">
-              <p className="m-0 text-[12px] leading-[1.9] text-ink" dir="ltr">
+              <p className="m-0 text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
                 {story.body}
               </p>
-              {story.note ? <p className="m-0 mt-1 text-[10px] leading-[1.8] text-ink3">{story.note}</p> : null}
+              {story.note ? <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{story.note}</p> : null}
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[9.5px] text-ink3">
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                 {good.length} {d.goodShort} · {fix.length} {d.fixShort}
               </span>
               <button
@@ -209,7 +209,7 @@ export function StoryFeed() {
                 disabled={kids}
                 onClick={kids ? undefined : () => toggleClap(story.id)}
                 className={
-                  'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-[10px] font-semibold ' +
+                  'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
                   (clapped ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
                 }
               >
@@ -232,33 +232,33 @@ export function StoryFeed() {
                     }
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-en text-[9.5px] text-ink3">{list.length}</span>
-                      <b className={'text-[10.5px] font-bold ' + (kind === 'good' ? 'text-ink' : 'text-goldBright')}>
+                      <span className="font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{list.length}</span>
+                      <b className={'text-[calc(10.5px*var(--ui-scale,1))] font-bold ' + (kind === 'good' ? 'text-ink' : 'text-goldBright')}>
                         {kind === 'good' ? d.good : d.fix}
                       </b>
                     </div>
 
                     {list.length === 0 ? (
-                      <span className="text-end text-[9.5px] leading-[1.8] text-ink3">{kind === 'good' ? d.emptyGood : d.emptyFix}</span>
+                      <span className="text-end text-[calc(9.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{kind === 'good' ? d.emptyGood : d.emptyFix}</span>
                     ) : (
                       <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
                         {list.map((f) => (
                           <li key={f.id} className="flex items-start gap-1.5">
-                            <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface2 text-[9px] font-bold text-ink2">
+                            <span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface2 text-[calc(9px*var(--ui-scale,1))] font-bold text-ink2">
                               {f.initials}
                             </span>
                             <span className="min-w-0 flex-1 text-end">
                               {f.member ? (
                                 <Link
                                   to={'/u/' + handleOf(f.member)}
-                                  className="block text-[9.5px] font-semibold text-ink2 hover:underline"
+                                  className="block text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2 hover:underline"
                                 >
                                   {f.author}
                                 </Link>
                               ) : (
-                                <b className="block text-[9.5px] font-semibold text-ink2">{f.author}</b>
+                                <b className="block text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{f.author}</b>
                               )}
-                              <MentionText text={f.text} className="block text-[10.5px] leading-[1.8] text-ink" />
+                              <MentionText text={f.text} className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink" />
                               {f.member ? (
                                 <button
                                   type="button"
@@ -267,7 +267,7 @@ export function StoryFeed() {
                                     setText((v) => startWithMention(v, handleOf(f.member!)));
                                     setOpen(key);
                                   }}
-                                  className="mt-1 rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-goldBright"
+                                  className="mt-1 rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright"
                                 >
                                   {t.mentions.reply}
                                 </button>
@@ -290,7 +290,7 @@ export function StoryFeed() {
                           onChange={setText}
                           extra={{ 'data-fb-input': kind }}
                           placeholder={kind === 'good' ? d.goodPh : d.fixPh}
-                          fieldClassName="w-full rounded-[7px] border border-line bg-surface2 px-2 py-1.5 text-[10.5px] leading-[1.8] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+                          fieldClassName="w-full rounded-[7px] border border-line bg-surface2 px-2 py-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
                         />
                         <button
                           type="button"
@@ -301,7 +301,7 @@ export function StoryFeed() {
                             setText('');
                             setOpen(null);
                           }}
-                          className="h-8 self-end rounded-[7px] bg-goldgrad px-3 text-[10px] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
+                          className="h-8 self-end rounded-[7px] bg-goldgrad px-3 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldInk disabled:cursor-not-allowed disabled:bg-none disabled:bg-surface3 disabled:text-ink3"
                         >
                           {d.send}
                         </button>
@@ -314,7 +314,7 @@ export function StoryFeed() {
                           setText('');
                           setOpen(key);
                         }}
-                        className="min-h-8 rounded-[7px] border border-line text-[10px] font-semibold text-ink2"
+                        className="min-h-8 rounded-[7px] border border-line text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2"
                       >
                         {kind === 'good' ? d.goodPh : d.fixPh}
                       </button>

@@ -23,18 +23,18 @@ export function Lesson() {
         <section className="card overflow-hidden p-0">
           <div className="flex flex-col gap-2 p-3.5">
             <Eyebrow ar="" en={l.hero.kicker} />
-            <h2 className="m-0 text-[15px] font-bold leading-snug text-ink">{l.hero.unit}</h2>
+            <h2 className="m-0 text-[calc(15px*var(--ui-scale,1))] font-bold leading-snug text-ink">{l.hero.unit}</h2>
             <p className="m-0 leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>{l.hero.sub}</p>
             <div className="mt-1 flex items-center gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface2">
                 <div className="h-full rounded-full bg-goldgrad" style={{ width: '50%' }} />
               </div>
-              <span className="text-[10px] font-semibold text-ink3">{l.hero.step}</span>
+              <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{l.hero.step}</span>
             </div>
             <button
               type="button"
               onClick={() => nav(nextExercise('lesson'))}
-              className="mt-1 flex h-10 items-center justify-center gap-2 rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
+              className="mt-1 flex h-10 items-center justify-center gap-2 rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
             >
               {l.hero.resume}
               <Icon name="chevron" size={14} />
@@ -43,22 +43,22 @@ export function Lesson() {
         </section>
 
         <section className="card p-3.5">
-          <h2 className="m-0 text-[12.5px] font-bold text-ink">{l.levelsTitle}</h2>
+          <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{l.levelsTitle}</h2>
           <ul className="m-0 mt-2 flex list-none flex-col gap-2 p-0">
             {l.levels.map((v) => (
               <li key={v.id} className="flex items-center gap-2">
-                <span className="w-[74px] flex-none text-[11px] font-semibold text-ink">{v.name}</span>
+                <span className="w-[74px] flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">{v.name}</span>
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface2">
                   <div className="h-full rounded-full bg-goldgrad" style={{ width: v.fill + '%' }} />
                 </div>
-                <span className="w-[68px] flex-none text-end text-[9.5px] text-ink3">{v.note}</span>
+                <span className="w-[68px] flex-none text-end text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{v.note}</span>
               </li>
             ))}
           </ul>
         </section>
 
         <section className="card p-3.5">
-          <h2 className="m-0 text-[12.5px] font-bold text-ink">{l.unitsTitle}</h2>
+          <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{l.unitsTitle}</h2>
           <ul className="m-0 mt-2 flex list-none flex-col gap-2 p-0">
             {l.units.map((u) => {
               const isOpen = open === u.id;
@@ -71,7 +71,7 @@ export function Lesson() {
                   >
                     <span
                       className={
-                        'grid h-7 w-7 flex-none place-items-center rounded-full border text-[10px] font-bold ' +
+                        'grid h-7 w-7 flex-none place-items-center rounded-full border text-[calc(10px*var(--ui-scale,1))] font-bold ' +
                         (u.state === 'done'
                           ? 'border-transparent bg-goldgrad text-goldInk'
                           : u.state === 'now'
@@ -82,12 +82,12 @@ export function Lesson() {
                       {u.state === 'done' ? <Icon name="check" size={11} /> : u.id.replace('u', '')}
                     </span>
                     <span className="flex min-w-0 flex-col">
-                      <b className="text-[11.5px] font-bold text-ink">{u.name}</b>
-                      <span className="truncate text-[10px] text-ink3">{u.sub}</span>
+                      <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{u.name}</b>
+                      <span className="truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">{u.sub}</span>
                     </span>
                     <span
                       className={
-                        'ms-auto flex-none rounded-full border px-2 py-0.5 text-[9px] font-semibold ' +
+                        'ms-auto flex-none rounded-full border px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold ' +
                         (u.state === 'now' ? 'border-gold/50 text-goldBright' : 'border-line text-ink3')
                       }
                     >
@@ -99,7 +99,7 @@ export function Lesson() {
                   </button>
                   {isOpen && (
                     <div className="border-t border-line px-2.5 py-2">
-                      <p className="m-0 mb-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-goldBright">
+                      <p className="m-0 mb-1.5 text-[calc(9px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.16em] text-goldBright">
                         {l.stepsTitle}
                       </p>
                       <ol className="m-0 flex list-none flex-col gap-1 p-0">
@@ -110,7 +110,7 @@ export function Lesson() {
                             <li key={i} className="grid h-7 grid-cols-[20px_1fr_52px] items-center gap-2">
                               <span
                                 className={
-                                  'grid h-[18px] w-[18px] place-items-center rounded-full border text-[8.5px] font-semibold ' +
+                                  'grid h-[18px] w-[18px] place-items-center rounded-full border text-[calc(8.5px*var(--ui-scale,1))] font-semibold ' +
                                   (done
                                     ? 'border-transparent bg-goldgrad text-goldInk'
                                     : now
@@ -120,8 +120,8 @@ export function Lesson() {
                               >
                                 {i + 1}
                               </span>
-                              <span className={'truncate text-[11px] ' + (done ? 'text-ink2' : 'text-ink')}>{l.stepWord}</span>
-                              <span className={'text-end text-[9px] ' + (now ? 'font-semibold text-goldBright' : 'text-ink3')}>
+                              <span className={'truncate text-[calc(11px*var(--ui-scale,1))] ' + (done ? 'text-ink2' : 'text-ink')}>{l.stepWord}</span>
+                              <span className={'text-end text-[calc(9px*var(--ui-scale,1))] ' + (now ? 'font-semibold text-goldBright' : 'text-ink3')}>
                                 {done ? l.stepDone : now ? l.stepNow : l.stepNext}
                               </span>
                             </li>
@@ -129,7 +129,7 @@ export function Lesson() {
                         })}
                       </ol>
                       {u.state === 'locked' && (
-                        <p className="m-0 mt-1.5 text-[10px] leading-[1.8] text-ink3">{l.lockedNote}</p>
+                        <p className="m-0 mt-1.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{l.lockedNote}</p>
                       )}
                     </div>
                   )}

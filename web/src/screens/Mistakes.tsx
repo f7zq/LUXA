@@ -42,27 +42,27 @@ export function Mistakes() {
         <div className="flex flex-col gap-3">
           <header className="flex flex-col gap-1 pt-1">
             <Eyebrow ar="" en={m.kicker} />
-            <p className="m-0 mt-1 text-[10.5px] leading-[1.85] text-ink3">{m.lead}</p>
+            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink3">{m.lead}</p>
           </header>
 
           <section className="rounded-[12px] border border-line bg-surface p-3.5">
             <div className="flex items-center justify-between gap-2">
-              <b className="text-[12px] font-bold text-ink">{m.mineTitle}</b>
-              <span className="text-[10px] text-ink3" dir="ltr">
+              <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.mineTitle}</b>
+              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3" dir="ltr">
                 {s.mistakes.length}
               </span>
             </div>
             {s.mistakes.length === 0 ? (
-              <p className="m-0 mt-1.5 text-[10.5px] leading-[1.85] text-ink3">{m.mineEmpty}</p>
+              <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink3">{m.mineEmpty}</p>
             ) : (
               <ul className="m-0 mt-1.5 flex list-none flex-col gap-1.5 p-0">
                 {s.mistakes.map((w) => (
                   <li key={w.word} className="flex items-center gap-2 rounded-[10px] border border-line bg-surface2 px-2.5 py-2">
                     <span className="min-w-0 flex-1">
-                      <b className="block truncate text-[12.5px] font-bold text-ink" dir="ltr">
+                      <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                         {w.word}
                       </b>
-                      <span className="block truncate text-[10px] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                      <span className="block truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
                     </span>
                     <button
                       type="button"
@@ -71,7 +71,7 @@ export function Mistakes() {
                         masterWord(w.word);
                         say(m.masteredToast);
                       }}
-                      className="h-8 flex-none rounded-[8px] border border-gold/55 px-2.5 text-[10.5px] font-semibold text-goldBright"
+                      className="h-8 flex-none rounded-[8px] border border-gold/55 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                     >
                       {m.mastered}
                     </button>
@@ -82,12 +82,12 @@ export function Mistakes() {
           </section>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <b className="text-[12px] font-bold text-ink">{fill(m.count, { n: m.words.length + s.mistakes.length })}</b>
-            <span className="text-[10px] text-ink3">{m.range}</span>
+            <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{fill(m.count, { n: m.words.length + s.mistakes.length })}</b>
+            <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{m.range}</span>
             <button
               type="button"
               onClick={() => nav('/review')}
-              className="order-last h-10 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk lg:order-none lg:w-auto lg:px-4"
+              className="order-last h-10 w-full rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk lg:order-none lg:w-auto lg:px-4"
             >
               {m.start}
             </button>
@@ -100,13 +100,13 @@ export function Mistakes() {
                   <div className="flex items-start gap-3 p-3">
                     <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-[78px] w-[90px] flex-none rounded-[8px] object-cover" />
                     <div className="flex flex-1 flex-col gap-0.5">
-                      <b className="text-[15px] font-bold leading-tight text-ink" dir="ltr">
+                      <b className="text-[calc(15px*var(--ui-scale,1))] font-bold leading-tight text-ink" dir="ltr">
                         {w.word}
                       </b>
-                      <span className="text-[10px] text-ink3" dir="ltr">
+                      <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3" dir="ltr">
                         {w.phonetic}
                       </span>
-                      <span className="text-[9.5px] text-ink3">
+                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                         {w.unit} · {w.topic}
                       </span>
                     </div>
@@ -121,14 +121,14 @@ export function Mistakes() {
                   </div>
                   <div className="border-t border-line px-3 py-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <span className="text-[10.5px] text-ink3">
-                        {m.meaningLabel} <b className="text-[11px] font-bold text-ink">{w.meaning}</b>
+                      <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
+                        {m.meaningLabel} <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{w.meaning}</b>
                       </span>
-                      <span className="text-[10.5px] text-ink3">
-                        {m.insteadOf} <b className="text-[11px] font-bold text-goldBright">{w.instead}</b>
+                      <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
+                        {m.insteadOf} <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">{w.instead}</b>
                       </span>
                     </div>
-                    <p className="m-0 mt-1.5 text-[10.5px] leading-[1.8] text-ink2" dir="ltr">
+                    <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2" dir="ltr">
                       {w.sentence}
                     </p>
                   </div>
@@ -140,12 +140,12 @@ export function Mistakes() {
 
         <div className="flex flex-col gap-3">
           <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
-            <h2 className="m-0 text-[12px] font-bold text-ink">{m.summary.title}</h2>
+            <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{m.summary.title}</h2>
             <ul className="m-0 mt-1 flex list-none flex-col p-0">
               {m.summary.rows.map((row) => (
                 <li key={row.id} className="flex items-center justify-between gap-3 py-2">
-                  <span className="text-[10.5px] text-ink2">{row.label}</span>
-                  <b className="text-[12px] font-bold text-ink" dir="ltr">
+                  <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{row.label}</span>
+                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                     {SUMMARY_VALUES[row.id]}
                   </b>
                 </li>
@@ -155,16 +155,16 @@ export function Mistakes() {
 
           <section className="rounded-[12px] border border-line bg-surface p-3.5">
             <div className="flex items-start justify-between gap-2">
-              <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9px] font-semibold text-goldBright">
+              <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
                 {m.cards.chip}
               </span>
-              <b className="text-[12.5px] font-bold text-ink">{m.cards.title}</b>
+              <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{m.cards.title}</b>
             </div>
-            <p className="m-0 mt-2 text-[10px] leading-[1.8] text-ink3">{m.cards.note}</p>
+            <p className="m-0 mt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{m.cards.note}</p>
             <button
               type="button"
               onClick={() => say(m.cards.sent)}
-              className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[11.5px] font-semibold text-ink2"
+              className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
             >
               {m.cards.cta}
             </button>

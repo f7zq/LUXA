@@ -96,7 +96,7 @@ export function AdminReports() {
   return (
     <AdminShell section="reports" title={d.title}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+        <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.lead}</p>
 
         <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
           {TABS.map((t) => (
@@ -106,7 +106,7 @@ export function AdminReports() {
               onClick={() => setTab(t)}
               aria-pressed={tab === t}
               className={
-                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                 (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
               }
             >
@@ -125,7 +125,7 @@ export function AdminReports() {
                   onClick={() => setRange(r)}
                   aria-pressed={range === r}
                   className={
-                    'min-h-7 rounded-[6px] px-2.5 text-[10.5px] font-semibold ' +
+                    'min-h-7 rounded-[6px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                     (range === r ? 'bg-surface text-goldBright' : 'text-ink3')
                   }
                 >
@@ -136,13 +136,13 @@ export function AdminReports() {
             <button
               type="button"
               onClick={exportRows}
-              className="ms-auto h-8 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[10.5px] font-semibold text-goldBright"
+              className="ms-auto h-8 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {d.export}
             </button>
           </div>
           {chart}
-          <span className="text-[10px] leading-[1.8] text-ink3">{d.hint}</span>
+          <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.hint}</span>
         </div>
 
         <div className="grid gap-2.5 sm:grid-cols-3">
@@ -150,15 +150,15 @@ export function AdminReports() {
             ? [0, 1, 2].map((i) => <div key={i} className="card h-[74px] animate-pulse p-3" aria-hidden="true" />)
             : cardsFor().map((card) => (
                 <div key={card.key} className="card flex flex-col gap-1 p-3">
-                  <span className="text-[10px] text-ink3">{d.cards[card.key]}</span>
-                  <b className="font-en text-[20px] font-bold leading-none text-ink">
-                    {card.value === null ? <span className="text-[10.5px] font-normal text-ink3">{d.noData}</span> : card.value}
+                  <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.cards[card.key]}</span>
+                  <b className="font-en text-[calc(20px*var(--ui-scale,1))] font-bold leading-none text-ink">
+                    {card.value === null ? <span className="text-[calc(10.5px*var(--ui-scale,1))] font-normal text-ink3">{d.noData}</span> : card.value}
                   </b>
                 </div>
               ))}
         </div>
 
-        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.compare}</p>
+        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.compare}</p>
       </div>
     </AdminShell>
   );

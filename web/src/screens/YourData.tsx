@@ -80,15 +80,15 @@ export function YourData() {
               <Icon name="download" size={15} />
             </span>
             <div className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{d.downloadTitle}</b>
-              <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d.downloadSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.downloadTitle}</b>
+              <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.downloadSub}</span>
             </div>
           </div>
           <div className="px-3.5 pb-3.5">
             <button
               type="button"
               onClick={download}
-              className="min-h-10 w-full rounded-[9px] border border-line bg-surface2 px-4 text-[11.5px] font-bold text-ink"
+              className="min-h-10 w-full rounded-[9px] border border-line bg-surface2 px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink"
             >
               {d.downloadBtn}
             </button>
@@ -101,31 +101,31 @@ export function YourData() {
               <Icon name="trash" size={15} />
             </span>
             <div className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{d.deleteTitle}</b>
-              <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d.deleteSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d.deleteTitle}</b>
+              <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.deleteSub}</span>
             </div>
           </div>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-semibold text-ink3">{d.passwordLabel}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{d.passwordLabel}</span>
             <input
               type="password"
               dir="ltr"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] text-ink outline-none focus:border-gold/60"
+              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none focus:border-gold/60"
             />
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-semibold text-ink3">{d.confirmLabel}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{d.confirmLabel}</span>
             <input
               type="text"
               dir="ltr"
               value={word}
               onChange={(e) => setWord(e.target.value)}
               placeholder={CONFIRM_WORD}
-              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] font-mono tracking-[0.08em] text-ink outline-none placeholder:text-ink3/60 focus:border-gold/60"
+              className="h-10 w-full rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] font-mono tracking-[0.08em] text-ink outline-none placeholder:text-ink3/60 focus:border-gold/60"
             />
           </label>
 
@@ -133,7 +133,7 @@ export function YourData() {
             <button
               type="button"
               onClick={reset}
-              className="min-h-10 flex-none rounded-[9px] border border-line bg-surface2 px-4 text-[11.5px] font-bold text-ink"
+              className="min-h-10 flex-none rounded-[9px] border border-line bg-surface2 px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink"
             >
               {d.cancel}
             </button>
@@ -147,7 +147,7 @@ export function YourData() {
                 }
                 void remove();
               }}
-              className="min-h-10 flex-1 rounded-[9px] border border-danger/70 bg-danger/10 px-4 text-[11.5px] font-bold text-danger disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-10 flex-1 rounded-[9px] border border-danger/70 bg-danger/10 px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-danger disabled:cursor-not-allowed disabled:opacity-60"
             >
               {d.deleteBtn}
             </button>

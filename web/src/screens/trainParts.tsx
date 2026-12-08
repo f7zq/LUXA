@@ -14,11 +14,11 @@ export function TrainHead({ kicker, index, total }: { kicker: string; index: num
   return (
     <header className="flex flex-col gap-1.5 pt-1">
       <div className="flex items-end justify-end gap-3">
-        <span className="text-[11px] font-semibold text-ink2" dir="ltr">
+        <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
           {index} / {total}
         </span>
       </div>
-      <span className={'text-[9px] font-semibold text-goldBright ' + (latin ? 'uppercase tracking-[0.18em]' : '')}>{kicker}</span>
+      <span className={'text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright ' + (latin ? 'uppercase tracking-[0.18em]' : '')}>{kicker}</span>
       <div className="mt-0.5 h-1 w-full overflow-hidden rounded-full bg-surface2">
         <div className="h-full rounded-full bg-goldgrad" style={{ width: pct + '%' }} />
       </div>
@@ -54,15 +54,15 @@ export function MediaCard({
         <Icon name="play" size={14} />
       </button>
       {level ? (
-        <span className="absolute bottom-3 end-3 rounded-full border border-white/35 bg-black/35 px-2 py-0.5 text-[9px] font-semibold text-white backdrop-blur">
+        <span className="absolute bottom-3 end-3 rounded-full border border-white/35 bg-black/35 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-white backdrop-blur">
           {level}
         </span>
       ) : null}
       <div className={"absolute inset-x-3 bottom-3 flex flex-col items-start gap-0.5 text-white" + (level ? " pe-12" : "")}>
-        <b className="text-[26px] font-bold leading-tight" dir="ltr">
+        <b className="text-[calc(26px*var(--ui-scale,1))] font-bold leading-tight" dir="ltr">
           {word}
         </b>
-        <span className="text-[11px] text-white/80" dir="ltr">
+        <span className="text-[calc(11px*var(--ui-scale,1))] text-white/80" dir="ltr">
           {phonetic}
         </span>
       </div>
@@ -82,14 +82,14 @@ export function RowsCard({
   return (
     <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="m-0 text-[12px] font-bold text-ink">{title}</h2>
-        {kicker ? <span className="text-[9.5px] text-ink3">{kicker}</span> : null}
+        <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{title}</h2>
+        {kicker ? <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{kicker}</span> : null}
       </div>
       <ul className="m-0 mt-1 flex list-none flex-col p-0">
         {rows.map((row, i) => (
           <li key={row.id} className={'flex items-center justify-between gap-3 py-2 ' + (i ? 'border-t border-line' : '')}>
-            <span className="text-[11px] text-ink3">{row.label}</span>
-            <span className="text-[11px] font-semibold text-ink2">{row.value}</span>
+            <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{row.label}</span>
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">{row.value}</span>
           </li>
         ))}
       </ul>
@@ -103,14 +103,14 @@ export function TrainActions({ left, right }: { left: { label: string; onClick: 
       <button
         type="button"
         onClick={left.onClick}
-        className="h-11 flex-1 rounded-[11px] border border-line bg-surface2 text-[12px] font-semibold text-ink2"
+        className="h-11 flex-1 rounded-[11px] border border-line bg-surface2 text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink2"
       >
         {left.label}
       </button>
       <button
         type="button"
         onClick={right.onClick}
-        className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
+        className="h-11 flex-1 rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
       >
         {right.label}
       </button>

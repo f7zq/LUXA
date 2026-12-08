@@ -189,7 +189,7 @@ export function MentionField({
         {chips.map((handle, i) => (
           <span
             key={`${handle}-${i}`}
-            className="inline-flex max-w-full flex-none items-center gap-1 rounded-[6px] bg-gold/15 px-1.5 py-0.5 text-[11px] font-semibold text-goldBright"
+            className="inline-flex max-w-full flex-none items-center gap-1 rounded-[6px] bg-gold/15 px-1.5 py-0.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
           >
             <span className="truncate">{nameOf(handle)}</span>
             <button
@@ -199,7 +199,7 @@ export function MentionField({
                 e.stopPropagation();
                 removeChip(i);
               }}
-              className="flex-none text-[12px] leading-none text-goldBright/80"
+              className="flex-none text-[calc(12px*var(--ui-scale,1))] leading-none text-goldBright/80"
             >
               ×
             </button>
@@ -230,12 +230,12 @@ export function MentionField({
                   (i === active ? 'bg-surface3' : '')
                 }
               >
-                <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-surface3 text-[10px] font-bold text-goldBright">
+                <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-surface3 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright">
                   {m.initials}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[11.5px] font-semibold text-ink">{m.name}</span>
-                  <bdi dir="ltr" className="block truncate font-en text-[10px] text-ink3">
+                  <span className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink">{m.name}</span>
+                  <bdi dir="ltr" className="block truncate font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
                     {m.handle}
                   </bdi>
                 </span>
@@ -454,11 +454,11 @@ export function CommentThread({
               const face = (
                 <>
                   {row.initials ? (
-                    <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2">
+                    <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line bg-surface3 text-[calc(9px*var(--ui-scale,1))] font-bold text-ink2">
                       {row.initials}
                     </span>
                   ) : null}
-                  <b className="truncate text-[10px] font-semibold text-ink2">{row.name}</b>
+                  <b className="truncate text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2">{row.name}</b>
                   <PlusBadge name={row.name} />
                 </>
               );
@@ -471,7 +471,7 @@ export function CommentThread({
               );
             })()}
             {isPinned ? (
-              <span className="flex-none rounded-full border border-gold/45 bg-gold/10 px-1.5 py-px text-[8.5px] font-semibold text-goldBright">
+              <span className="flex-none rounded-full border border-gold/45 bg-gold/10 px-1.5 py-px text-[calc(8.5px*var(--ui-scale,1))] font-semibold text-goldBright">
                 {pinnedLabel}
               </span>
             ) : null}
@@ -481,7 +481,7 @@ export function CommentThread({
               type="button"
               aria-pressed={isPinned}
               onClick={() => onPin?.(row.id)}
-              className="flex-none rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink2"
+              className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2"
             >
               {isPinned ? unpinLabel : pinLabel}
             </button>
@@ -491,15 +491,15 @@ export function CommentThread({
               type="button"
               aria-label={replyToLabel.replace('{name}', row.name)}
               onClick={() => onReply?.(row.handle, row)}
-              className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-goldBright"
+              className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {replyLabel}
             </button>
           ) : null}
-          <ObjectMenu label={d.menu} items={menuFor(row, isSelf)} triggerClassName="text-[13px]" />
+          <ObjectMenu label={d.menu} items={menuFor(row, isSelf)} triggerClassName="text-[calc(13px*var(--ui-scale,1))]" />
         </div>
         {nested && row.replyToName ? (
-          <span className="mt-0.5 block text-[9px] font-semibold text-goldBright">{replyToLabel.replace('{name}', row.replyToName)}</span>
+          <span className="mt-0.5 block text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">{replyToLabel.replace('{name}', row.replyToName)}</span>
         ) : null}
         {editingId === row.id ? (
           <div className="mt-1 flex items-center gap-1.5">
@@ -507,7 +507,7 @@ export function CommentThread({
               value={editDraft}
               onChange={(e) => setEditDraft(e.target.value)}
               aria-label={d.edit}
-              className="h-8 min-w-0 flex-1 rounded-md border border-line bg-surface2 px-2 text-[11px] text-ink outline-none"
+              className="h-8 min-w-0 flex-1 rounded-md border border-line bg-surface2 px-2 text-[calc(11px*var(--ui-scale,1))] text-ink outline-none"
             />
             <button
               type="button"
@@ -515,16 +515,16 @@ export function CommentThread({
                 editComment(row.id, editDraft.trim());
                 setEditingId('');
               }}
-              className="flex-none rounded-full bg-goldgrad px-2.5 py-1 text-[9.5px] font-bold text-goldInk"
+              className="flex-none rounded-full bg-goldgrad px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-bold text-goldInk"
             >
               {d.saveEdit}
             </button>
-            <button type="button" onClick={() => setEditingId('')} className="flex-none text-[9.5px] font-semibold text-ink3">
+            <button type="button" onClick={() => setEditingId('')} className="flex-none text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
               {d.cancel}
             </button>
           </div>
         ) : (
-          <MentionText text={row.text} className="mt-0.5 text-[11px] leading-[1.8] text-ink2" />
+          <MentionText text={row.text} className="mt-0.5 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2" />
         )}
       </li>
     );
@@ -556,7 +556,7 @@ export function CommentThread({
                     type="button"
                     aria-expanded={open[row.id] === true}
                     onClick={() => setOpen((o) => ({ ...o, [row.id]: !o[row.id] }))}
-                    className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold text-goldBright"
+                    className="mt-1 flex items-center gap-1.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright"
                   >
                     <span aria-hidden="true" className="h-px w-4 bg-gold/50" />
                     {open[row.id] ? hideRepliesLabel : showRepliesLabel.replace('{n}', String(answers.length))}
@@ -587,7 +587,7 @@ export function CommentThread({
                   type="button"
                   aria-expanded={open[row.id] === true}
                   onClick={() => setOpen((o) => ({ ...o, [row.id]: !o[row.id] }))}
-                  className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold text-goldBright"
+                  className="mt-1 flex items-center gap-1.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright"
                 >
                   <span aria-hidden="true" className="h-px w-4 bg-gold/50" />
                   {open[row.id]

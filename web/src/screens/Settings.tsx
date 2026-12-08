@@ -101,8 +101,8 @@ function ToggleRow({ title, sub, on, onChange }: { title: string; sub: string; o
   return (
     <div className="flex items-center gap-3 px-3.5 py-3">
       <span className="min-w-0 flex-1">
-        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
-        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+        <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
+        <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
       </span>
       <Switch on={on} label={title} onChange={onChange} />
     </div>
@@ -116,8 +116,8 @@ function LinkRow({ icon, title, sub, onClick }: { icon: IconName; title: string;
         <Icon name={icon} size={17} />
       </span>
       <span className="min-w-0 flex-1">
-        <b className="block truncate text-[12.5px] font-bold text-ink">{title}</b>
-        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+        <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
+        <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
       </span>
       <span className="flex-none text-ink3" aria-hidden="true">
         <Icon name="arrowUpRight" size={13} />
@@ -129,7 +129,7 @@ function LinkRow({ icon, title, sub, onClick }: { icon: IconName; title: string;
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1.5">
-      <h2 className="m-0 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2>
+      <h2 className="m-0 px-1 text-[calc(11px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2>
       <div className="card divide-y divide-line overflow-hidden p-0">{children}</div>
     </section>
   );
@@ -147,7 +147,7 @@ function Head({ title, n }: { title: string; n: number }) {
   return (
     <h1 className="m-0 flex min-w-0 items-baseline gap-2 text-title font-bold leading-[1.25] text-ink">
       <span className="truncate">{title}</span>
-      <span className="flex-none text-[11px] font-semibold text-ink3">{' '}{countText(n, t.settingsIA.counts)}</span>
+      <span className="flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">{' '}{countText(n, t.settingsIA.counts)}</span>
     </h1>
   );
 }
@@ -188,7 +188,7 @@ export function SettingsIndex() {
           onChange={(e) => setQ(e.target.value)}
           placeholder={d.search}
           aria-label={d.search}
-          className="h-9 w-full min-w-0 rounded-[9px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+          className="h-9 w-full min-w-0 rounded-[9px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
         />
         {CHAPTERS.map((chapter) => {
           const list = chapter.sections.filter((s) => hit(s));
@@ -204,7 +204,7 @@ export function SettingsIndex() {
                         <Icon name={ICON[s]} size={17} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <b className="block truncate text-[12.5px] font-bold text-ink3">{d.sections[s]}</b>
+                        <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink3">{d.sections[s]}</b>
                       </span>
                     </div>
                   );
@@ -223,7 +223,7 @@ export function SettingsIndex() {
           );
         })}
         {term !== '' && CHAPTERS.every((c) => c.sections.every((s) => !hit(s))) ? (
-          <p className="m-0 px-1 text-[11px] text-ink3">{d.noMatch}</p>
+          <p className="m-0 px-1 text-[calc(11px*var(--ui-scale,1))] text-ink3">{d.noMatch}</p>
         ) : null}
       </div>
     </Shell>
@@ -271,7 +271,7 @@ export function SettingsAccess() {
       <Section title={s.sections.account}>
         {editing ? (
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <b className="text-[12.5px] font-bold text-ink">{s.email.title}</b>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s.email.title}</b>
             <input
               autoFocus
               value={draft}
@@ -287,7 +287,7 @@ export function SettingsAccess() {
                 (bad ? 'border-danger' : 'border-gold/45')
               }
             />
-            {bad ? <span className="text-[10.5px] text-danger">{s.email.bad}</span> : null}
+            {bad ? <span className="text-[calc(10.5px*var(--ui-scale,1))] text-danger">{s.email.bad}</span> : null}
             <div className="flex items-center gap-2">
               <button type="button" onClick={saveEmail} className="h-9 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
                 {s.email.save}
@@ -324,10 +324,10 @@ export function SettingsAccess() {
             <Icon name="key" size={15} />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block text-[12.5px] font-bold text-ink">{sec.recoveryTitle}</b>
-            <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{sec.recoverySub}</span>
+            <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{sec.recoveryTitle}</b>
+            <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{sec.recoverySub}</span>
           </div>
-          <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink3">
+          <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
             {fill(sec.codesLeft, { n: codes })}
           </span>
         </div>
@@ -338,7 +338,7 @@ export function SettingsAccess() {
               setCodes(8);
               say(fill(sec.regenDone, { n: 8 }));
             }}
-            className="min-h-11 w-full rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+            className="min-h-11 w-full rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
           >
             {sec.regen}
           </button>
@@ -362,23 +362,23 @@ export function SettingsAccess() {
       </Section>
 
       <Section title={a.apps}>
-        <p className="m-0 px-3.5 py-3 text-[10.5px] leading-[1.75] text-ink3">{a.appsSub}</p>
+        <p className="m-0 px-3.5 py-3 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.appsSub}</p>
         {apps.length === 0 ? (
-          <p className="m-0 px-3.5 py-3 text-[11px] text-ink3">{a.revoked}</p>
+          <p className="m-0 px-3.5 py-3 text-[calc(11px*var(--ui-scale,1))] text-ink3">{a.revoked}</p>
         ) : (
           apps.map((app) => (
             <div key={app} className="flex items-center gap-2.5 px-3.5 py-3">
               <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
                 <Icon name="link" size={15} />
               </span>
-              <b className="min-w-0 flex-1 truncate text-[12.5px] font-bold text-ink">{app}</b>
+              <b className="min-w-0 flex-1 truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{app}</b>
               <button
                 type="button"
                 onClick={() => {
                   setApps((list) => list.filter((x) => x !== app));
                   say(a.revoked);
                 }}
-                className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2 hover:text-ink"
+                className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2 hover:text-ink"
               >
                 {a.revoke}
               </button>
@@ -390,7 +390,7 @@ export function SettingsAccess() {
             <Section title={af.verificationTitle}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span className="flex items-center gap-2">
-              <b className="text-[12.5px] font-bold text-ink">
+              <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">
                 {store.verification.status === 'verified' ? af.verified : store.verification.status === 'pending' ? af.pending : af.unverified}
               </b>
               <VerifiedBadge memberId="self" />
@@ -408,9 +408,9 @@ export function SettingsAccess() {
               </button>
             ) : null}
             {store.verification.status === 'pending' ? (
-              <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{af.pendingNote}</p>
+              <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.pendingNote}</p>
             ) : null}
-            <p className="m-0 text-[10px] leading-[1.8] text-ink3">{af.verificationNote}</p>
+            <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.verificationNote}</p>
           </div>
         </Section>
       {toast ? <Toast text={toast} /> : null}
@@ -452,13 +452,13 @@ export function SettingsAccessDevices() {
               <Icon name="device" size={15} />
             </span>
             <div className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{lang === 'ar' ? s.nameAr : s.nameEn}</b>
-              <span className="mt-0.5 block text-[10px] text-ink3">
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{lang === 'ar' ? s.nameAr : s.nameEn}</b>
+              <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">
                 {fill(ses.lastActive, { when: lang === 'ar' ? s.whenAr : s.whenEn })}
               </span>
             </div>
             {s.current ? (
-              <span className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[9.5px] font-semibold text-goldBright">
+              <span className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright">
                 {ses.thisDevice}
               </span>
             ) : (
@@ -468,7 +468,7 @@ export function SettingsAccessDevices() {
                   setRows((rs) => rs.filter((r) => r.id !== s.id));
                   say(ses.ended);
                 }}
-                className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2 hover:text-ink"
+                className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2 hover:text-ink"
               >
                 {ses.endSession}
               </button>
@@ -483,7 +483,7 @@ export function SettingsAccessDevices() {
                 setRows((rs) => rs.filter((r) => r.current));
                 say(ses.endedAll);
               }}
-              className="min-h-11 w-full rounded-[10px] border border-line bg-surface px-4 text-[11.5px] font-bold text-ink"
+              className="min-h-11 w-full rounded-[10px] border border-line bg-surface px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink"
             >
               {ses.endOthers}
             </button>
@@ -498,8 +498,8 @@ export function SettingsAccessDevices() {
               <Icon name="key" size={15} />
             </span>
             <div className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{entry.device}</b>
-              <span className="mt-0.5 block text-[10px] text-ink3">{entry.when}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{entry.device}</b>
+              <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">{entry.when}</span>
             </div>
           </div>
         ))}
@@ -507,18 +507,18 @@ export function SettingsAccessDevices() {
 
       <Section title={a.trusted}>
         {trusted.length === 0 ? (
-          <p className="m-0 px-3.5 py-3 text-[11px] text-ink3">—</p>
+          <p className="m-0 px-3.5 py-3 text-[calc(11px*var(--ui-scale,1))] text-ink3">—</p>
         ) : (
           trusted.map((d) => (
             <div key={d} className="flex items-center gap-2.5 px-3.5 py-3">
               <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
                 <Icon name="check" size={15} />
               </span>
-              <b className="min-w-0 flex-1 truncate text-[12.5px] font-bold text-ink">{d}</b>
+              <b className="min-w-0 flex-1 truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{d}</b>
               <button
                 type="button"
                 onClick={() => setTrusted((list) => list.filter((x) => x !== d))}
-                className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2 hover:text-ink"
+                className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2 hover:text-ink"
               >
                 {a.remove}
               </button>
@@ -570,7 +570,7 @@ export function SettingsAccessPassword() {
               className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
             />
           ))}
-          {err ? <p className="m-0 text-[10.5px] text-danger">{err}</p> : null}
+          {err ? <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] text-danger">{err}</p> : null}
           <div className="mt-1 flex items-center gap-2">
             <button type="button" onClick={save} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
               {s.password.save}
@@ -633,7 +633,7 @@ export function SettingsProfile() {
       <div className="flex flex-col gap-4">
         <Section title={pf.title}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <span className="text-[10px] leading-[1.8] text-ink3">{pf.sub}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{pf.sub}</span>
             <div className="flex items-center gap-3">
               <span className="grid h-14 w-14 flex-none place-items-center overflow-hidden rounded-full border border-gold/50 bg-surface2 text-goldBright">
                 {store.profile.avatar ? (
@@ -643,7 +643,7 @@ export function SettingsProfile() {
                 )}
               </span>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => pick(avatarFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
+                <button type="button" onClick={() => pick(avatarFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">
                   {a.add}
                 </button>
                 {store.profile.avatar ? (
@@ -653,7 +653,7 @@ export function SettingsProfile() {
                       setProfile({ avatar: '' });
                       say(pf.saved);
                     }}
-                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2"
+                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
                     {a.remove}
                   </button>
@@ -682,16 +682,16 @@ export function SettingsProfile() {
               </div>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-[10.5px] font-semibold text-ink2">{a.cover}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{a.cover}</span>
               <span className="grid h-[74px] w-full place-items-center overflow-hidden rounded-[10px] border border-line bg-surface2">
                 {cover ? (
                   <img loading="lazy" decoding="async" onError={imgFailed} src={cover} alt="" className="h-full w-full object-cover" />
                 ) : (
-                  <span className="px-3 text-center text-[10px] leading-[1.7] text-ink3">{a.coverSub}</span>
+                  <span className="px-3 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{a.coverSub}</span>
                 )}
               </span>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => pick(coverFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
+                <button type="button" onClick={() => pick(coverFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">
                   {a.addCover}
                 </button>
                 {cover ? (
@@ -701,7 +701,7 @@ export function SettingsProfile() {
                       setCover('');
                       say(pf.saved);
                     }}
-                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2"
+                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
                     {a.remove}
                   </button>
@@ -730,7 +730,7 @@ export function SettingsProfile() {
               </div>
             </div>
             <label className="flex flex-col gap-1">
-              <span className="text-[10.5px] font-semibold text-ink2">{pf.name}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{pf.name}</span>
               <input
                 data-pf="name"
                 value={name}
@@ -740,14 +740,14 @@ export function SettingsProfile() {
               />
             </label>
             <label className="flex flex-col gap-1">
-              <span className="text-[10.5px] font-semibold text-ink2">{pf.bio}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{pf.bio}</span>
               <textarea
                 data-pf="bio"
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 rows={3}
                 placeholder={pf.bio}
-                className="w-full resize-none rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[11.5px] leading-[1.8] text-ink outline-none placeholder:text-ink3"
+                className="w-full resize-none rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.8] text-ink outline-none placeholder:text-ink3"
               />
             </label>
             <button
@@ -767,18 +767,18 @@ export function SettingsProfile() {
 
         <Section title={af.settingsTitle}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <span className="text-[10px] font-semibold text-ink2">{af.username}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2">{af.username}</span>
             <span className="flex items-center overflow-hidden rounded-[10px] border border-line bg-surface2 focus-within:border-gold" dir="ltr">
-              <b className="px-3 text-[12px] text-goldBright">{HANDLE_PREFIX}</b>
+              <b className="px-3 text-[calc(12px*var(--ui-scale,1))] text-goldBright">{HANDLE_PREFIX}</b>
               <input
                 value={uname}
                 onChange={(e) => setUname(cleanUsername(e.target.value.replace(/\s/g, '')))}
                 maxLength={20}
                 aria-label={af.username}
-                className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[12px] text-ink outline-none"
+                className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[calc(12px*var(--ui-scale,1))] text-ink outline-none"
               />
             </span>
-            <span role="status" className={'text-[10px] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
+            <span role="status" className={'text-[calc(10px*var(--ui-scale,1))] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
               {checkUsername(uname) === 'ok' ? af.usernameRules : checkUsername(uname) === 'reserved' ? af.usernameReserved : af.usernameInvalid}
             </span>
             <button
@@ -788,22 +788,22 @@ export function SettingsProfile() {
                 setProfile({ username: uname });
                 say(af.usernameSaved);
               }}
-              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
             >
               {checkUsername(uname) === 'ok' && uname === store.profile.username ? af.usernameSaved : pf.save}
             </button>
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.native}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.nativeSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.native}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.nativeSub}</span>
             </span>
             <button
               type="button"
               onClick={() => setLangOpen(true)}
               className="flex items-center gap-3 rounded-[10px] border border-line bg-surface2 px-3 py-2.5 text-start"
             >
-              <span className="min-w-0 flex-1 text-[12.5px] font-semibold text-ink">
+              <span className="min-w-0 flex-1 text-[calc(12.5px*var(--ui-scale,1))] font-semibold text-ink">
                 {LANGS.find((v) => v.code === native)?.native ?? native}
               </span>
               <span className="flex-none rotate-90 text-ink3" aria-hidden="true">
@@ -815,8 +815,8 @@ export function SettingsProfile() {
           <ToggleRow title={a.ach} sub={a.achSub} on={showAch} onChange={() => setShowAch(!showAch)} />
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.who}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.whoSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.who}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.whoSub}</span>
             </span>
             <div className="flex gap-1.5">
               {(['everyone', 'followers', 'me'] as const).map((opt) => (
@@ -829,7 +829,7 @@ export function SettingsProfile() {
                     say(s.saved);
                   }}
                   className={
-                    'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+                    'h-8 flex-1 rounded-full text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                     (who === opt ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
                   }
                 >
@@ -863,11 +863,11 @@ export function SettingsProfile() {
       {dirty ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur">
           <div className="mx-auto flex max-w-[680px] items-center gap-2 px-3.5 py-2.5">
-            <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-ink2">{pf.unsaved}</span>
+            <span className="min-w-0 flex-1 truncate text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">{pf.unsaved}</span>
             <button
               type="button"
               onClick={resetForm}
-              className="h-10 flex-none rounded-[10px] border border-line bg-surface2 px-3.5 text-[11.5px] font-semibold text-ink2"
+              className="h-10 flex-none rounded-[10px] border border-line bg-surface2 px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
             >
               {pf.discard}
             </button>
@@ -877,7 +877,7 @@ export function SettingsProfile() {
                 setProfile({ name: name.trim(), bio: bio.trim() });
                 say(pf.saved);
               }}
-              className="h-10 flex-none rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+              className="h-10 flex-none rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
             >
               {pf.save}
             </button>
@@ -911,7 +911,7 @@ function LangDialog({
       <div className="flex max-h-[78vh] w-full max-w-[360px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
         <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
           <h2 className="m-0 text-base2 font-bold text-ink">{s.lang.pick}</h2>
-          <button type="button" onClick={onClose} className="text-[10.5px] font-semibold text-goldBright">
+          <button type="button" onClick={onClose} className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
             {s.lang.close}
           </button>
         </div>
@@ -937,14 +937,14 @@ function LangDialog({
             if (!rows.length) return null;
             return (
               <li key={group.key} className="border-b border-line last:border-b-0">
-                <p className="m-0 px-3.5 pb-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
+                <p className="m-0 px-3.5 pb-1 pt-2 text-[calc(9px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
                 <ul className="m-0 flex list-none flex-col p-0">
                   {rows.map((v) => (
                     <li key={v.code}>
                       <button type="button" onClick={() => onPick(v.code)} className="flex w-full items-center gap-2.5 px-3.5 py-2 text-start">
                         <span className="flex min-w-0 flex-1 flex-col">
-                          <b className={'text-[12.5px] font-bold ' + (value === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
-                          <span className="text-[10px] text-ink3">{v.english}</span>
+                          <b className={'text-[calc(12.5px*var(--ui-scale,1))] font-bold ' + (value === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
+                          <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{v.english}</span>
                         </span>
                         {value === v.code ? (
                           <span className="flex-none text-goldBright">
@@ -983,8 +983,8 @@ function PillRow({
   return (
     <div className="flex flex-col gap-2 px-3.5 py-3">
       <span>
-        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
-        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+        <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
+        <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
       </span>
       <div className={cols === 2 ? 'grid grid-cols-2 gap-1.5' : 'flex gap-1.5'}>
         {options.map((o) => (
@@ -994,7 +994,7 @@ function PillRow({
             aria-pressed={value === o.key}
             onClick={() => onPick(o.key)}
             className={
-              'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+              'h-8 flex-1 rounded-full text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
               (value === o.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
             }
           >
@@ -1079,19 +1079,19 @@ export function SettingsPrivacy() {
           <PillRow title={a.filter} sub={a.filterSub} value={String(v.filter)} options={filterOptions} onPick={(k) => set('filter', k)} />
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{a.blocked}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.blocked}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">
                 {store.blocked?.length ? fill(a.blockedSub, { n: store.blocked.length }) : a.blockedNone}
               </span>
             </span>
             {store.blocked?.length ? (
-              <span className="flex-none text-[11px] font-semibold text-ink3">{store.blocked.length}</span>
+              <span className="flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">{store.blocked.length}</span>
             ) : null}
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.muted}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.mutedSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.muted}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.mutedSub}</span>
             </span>
             <div className="flex gap-2">
               <input
@@ -1109,26 +1109,26 @@ export function SettingsPrivacy() {
                   setWord('');
                   say(t.profile.settings.saved);
                 }}
-                className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+                className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
               >
                 {a.add}
               </button>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {muted.length === 0 ? <span className="text-[10.5px] text-ink3">{a.mutedEmpty}</span> : null}
+              {muted.length === 0 ? <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{a.mutedEmpty}</span> : null}
               {muted.map((w) => (
                 <button
                   key={w}
                   type="button"
                   onClick={() => setMuted(muted.filter((x) => x !== w))}
-                  className="h-8 rounded-full border border-line bg-surface2 px-3 text-[11px] font-semibold text-ink2"
+                  className="h-8 rounded-full border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
                 >
                   {w}
                 </button>
               ))}
             </div>
           </div>
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
         <button
@@ -1188,7 +1188,7 @@ export function SettingsNotifications() {
   ];
   const timeInput = (key: string, label: string, showLabel = true) => (
     <label className="flex flex-1 items-center gap-2">
-      {showLabel ? <span className="text-[10.5px] font-semibold text-ink2">{label}</span> : null}
+      {showLabel ? <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{label}</span> : null}
       <input
         type="time"
         value={String(v[key])}
@@ -1211,8 +1211,8 @@ export function SettingsNotifications() {
           <ToggleRow title={a.email} sub={a.emailSub} on={Boolean(v.email)} onChange={() => set('email', !v.email)} />
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{a.push}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.push}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">
                 {perm === 'unsupported' ? t.profile.settings.browser.unsupported : perm === 'denied' ? t.profile.settings.browser.denied : perm === 'granted' ? t.profile.settings.browser.on : a.pushSub}
               </span>
             </span>
@@ -1234,7 +1234,7 @@ export function SettingsNotifications() {
 
         <Section title={a.types}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <span className="text-[10.5px] leading-[1.75] text-ink3">{a.typesSub}</span>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.typesSub}</span>
             <div className="grid grid-cols-3 gap-1.5">
               {a.types12.map((label, i) => {
                 const k = keys[i];
@@ -1249,7 +1249,7 @@ export function SettingsNotifications() {
                       say(t.profile.settings.saved);
                     }}
                     className={
-                      'h-8 rounded-full px-2 text-[10.5px] font-semibold ' +
+                      'h-8 rounded-full px-2 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                       (on ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
                     }
                   >
@@ -1265,8 +1265,8 @@ export function SettingsNotifications() {
           <PillRow title={a.delivery} sub={a.digestSub} value={String(v.rhythm)} options={rhythmOptions} onPick={(k) => set('rhythm', k)} />
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.digestHour}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.digestHourSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.digestHour}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.digestHourSub}</span>
             </span>
             <div className="flex gap-2">{timeInput('digestHour', a.digestHour, false)}</div>
           </div>
@@ -1275,8 +1275,8 @@ export function SettingsNotifications() {
         <Section title={a.quiet}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.quiet}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.quietSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.quiet}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.quietSub}</span>
             </span>
             <div className="flex gap-2">
               {timeInput('quietFrom', a.from)}
@@ -1289,13 +1289,13 @@ export function SettingsNotifications() {
         <Section title={a.fixed}>
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{a.fixed}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.fixedSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.fixed}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.fixedSub}</span>
             </span>
             <Switch on label={a.fixed} onChange={() => say(a.fixedReason)} />
           </div>
           <ToggleRow title={a.news} sub={a.newsSub} on={Boolean(v.news)} onChange={() => set('news', !v.news)} />
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
         <button
@@ -1364,7 +1364,7 @@ export function SettingsLearning() {
           />
           <ToggleRow title={a.reminder} sub={a.reminderSub} on={Boolean(v.reminder)} onChange={() => set('reminder', !v.reminder)} />
           <div className="flex items-center gap-3 px-3.5 py-3">
-            <span className="min-w-0 flex-1 text-[10.5px] font-semibold text-ink2">{a.hour}</span>
+            <span className="min-w-0 flex-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{a.hour}</span>
             <input
               type="time"
               value={String(v.hour)}
@@ -1376,8 +1376,8 @@ export function SettingsLearning() {
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.days}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.daysSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.days}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.daysSub}</span>
             </span>
             <div className="flex flex-wrap gap-1.5">
               {a.week.map((label, i) => {
@@ -1392,7 +1392,7 @@ export function SettingsLearning() {
                       say(t.profile.settings.saved);
                     }}
                     className={
-                      'h-8 rounded-full px-2.5 text-[10.5px] font-semibold ' +
+                      'h-8 rounded-full px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                       (on ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
                     }
                   >
@@ -1423,7 +1423,7 @@ export function SettingsLearning() {
             ]}
             onPick={(k) => set('pace', k)}
           />
-          <p className="m-0 px-3.5 pb-3 text-[10.5px] font-semibold text-goldBright">{fill(a.interval, { v: dayWord(GAP[String(v.pace)] ?? 2) })}</p>
+          <p className="m-0 px-3.5 pb-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">{fill(a.interval, { v: dayWord(GAP[String(v.pace)] ?? 2) })}</p>
         </Section>
 
         <Section title={a.pronSec}>
@@ -1472,7 +1472,7 @@ export function SettingsLearning() {
           <ToggleRow title={a.spelling} sub={a.spellingSub} on={Boolean(v.spelling)} onChange={() => set('spelling', !v.spelling)} />
           <ToggleRow title={a.tashkeel} sub={a.tashkeelSub} on={Boolean(v.tashkeel)} onChange={() => set('tashkeel', !v.tashkeel)} />
           <ToggleRow title={a.retry} sub={a.retrySub} on={Boolean(v.retry)} onChange={() => set('retry', !v.retry)} />
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
         <button
@@ -1517,13 +1517,13 @@ export function SettingsCommunity() {
       <div className="flex flex-col gap-4">
         <Section title={a.mine}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <span className="text-[10px] leading-[1.8] text-ink3">{a.mineSub}</span>
-            {joined.length === 0 ? <span className="text-[11px] text-ink2">{a.empty}</span> : null}
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.mineSub}</span>
+            {joined.length === 0 ? <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{a.empty}</span> : null}
             {joined.map((name) => (
               <div key={name} className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 px-3 py-2.5">
                 <span className="flex items-baseline justify-between gap-2">
-                  <b className="min-w-0 truncate text-[12.5px] font-bold text-ink">{name}</b>
-                  <span className="flex-none text-[10px] font-semibold text-ink3">{fill(a.role, { r: a.member })}</span>
+                  <b className="min-w-0 truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{name}</b>
+                  <span className="flex-none text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{fill(a.role, { r: a.member })}</span>
                 </span>
                 <div className="flex gap-1.5">
                   {options.map((o) => (
@@ -1536,7 +1536,7 @@ export function SettingsCommunity() {
                         say(t.profile.settings.saved);
                       }}
                       className={
-                        'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+                        'h-8 flex-1 rounded-full text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                         ((prefs[name] ?? 'all') === o.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
                       }
                     >
@@ -1549,7 +1549,7 @@ export function SettingsCommunity() {
             <button
               type="button"
               onClick={() => nav('/communities')}
-              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[11.5px] font-semibold text-goldBright"
+              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {a.browse}
             </button>
@@ -1558,11 +1558,11 @@ export function SettingsCommunity() {
 
         <Section title={a.reports}>
           <div className="flex flex-col gap-1 px-3.5 py-3">
-            <b className="text-[12.5px] font-bold text-ink">{a.reports}</b>
-            <span className="text-[10.5px] leading-[1.75] text-ink3">{a.reportsSub}</span>
-            <span className="mt-1 text-[11px] text-ink2">{a.reportsEmpty}</span>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.reports}</b>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.reportsSub}</span>
+            <span className="mt-1 text-[calc(11px*var(--ui-scale,1))] text-ink2">{a.reportsEmpty}</span>
           </div>
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
         <button
@@ -1631,8 +1631,8 @@ export function SettingsAppearance() {
         <Section title={a.theme}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.theme}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.themeSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.theme}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.themeSub}</span>
             </span>
             <button
               type="button"
@@ -1644,7 +1644,7 @@ export function SettingsAppearance() {
               }
             >
               <span aria-hidden="true" className="h-5 w-5 flex-none rounded-full border border-line" style={{ background: THEME_SWATCH[themeChoice] }} />
-              <b className="min-w-0 flex-1 text-[12px] font-bold text-ink">{t.themeModes[themeChoice]}</b>
+              <b className="min-w-0 flex-1 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{t.themeModes[themeChoice]}</b>
               <span className={'flex-none text-ink3 transition-transform ' + (themeOpen ? 'rotate-180' : '')}>
                 <Icon name="chevron" size={13} />
               </span>
@@ -1670,8 +1670,8 @@ export function SettingsAppearance() {
                       }
                     >
                       <span aria-hidden="true" className="h-4 w-4 flex-none rounded-full border border-line" style={{ background: THEME_SWATCH[mode] }} />
-                      <b className={'flex-none text-[11.5px] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
-                      <span className="min-w-0 flex-1 text-[10px] leading-[1.5] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
+                      <b className={'flex-none text-[calc(11.5px*var(--ui-scale,1))] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
+                      <span className="min-w-0 flex-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.5] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
                       <span className={'flex-none ' + (active ? 'text-goldBright' : 'text-transparent')} aria-hidden={!active}>
                         <Icon name="check" size={13} />
                       </span>
@@ -1707,18 +1707,18 @@ export function SettingsAppearance() {
         <Section title={a.langTime}>
           <button type="button" onClick={() => setLangOpen(true)} className="flex w-full items-center gap-3 px-3.5 py-3 text-start">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{a.lang}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.langSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.lang}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.langSub}</span>
             </span>
-            <span className="flex-none text-[11px] font-semibold text-goldBright">{LANGS.find((x) => x.code === lang)?.native}</span>
+            <span className="flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">{LANGS.find((x) => x.code === lang)?.native}</span>
             <span className="flex-none text-ink3">
               <Icon name="chevron" size={13} />
             </span>
           </button>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.tz}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.tzSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.tz}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.tzSub}</span>
             </span>
             <span className="relative flex items-center">
               <select
@@ -1750,7 +1750,7 @@ export function SettingsAppearance() {
             ]}
             onPick={(k) => set('week', k)}
           />
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
         <button
@@ -1808,7 +1808,7 @@ export function SettingsBilling() {
   const renewLabel = new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(renewAt);
   const field = (key: string, label: string) => (
     <label className="flex flex-col gap-1">
-      <span className="text-[10.5px] font-semibold text-ink2">{label}</span>
+      <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{label}</span>
       <input
         value={String(v[key])}
         onChange={(e) => set(key, e.target.value)}
@@ -1828,17 +1828,17 @@ export function SettingsBilling() {
         <Section title={a.plan}>
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{a.plan}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.planSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.plan}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.planSub}</span>
             </span>
-            <span className="flex-none rounded-full border border-gold/45 bg-surface2 px-3 py-1 text-[10.5px] font-bold text-goldBright">
+            <span className="flex-none rounded-full border border-gold/45 bg-surface2 px-3 py-1 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldBright">
               {PLAN_NAME[store.plan] ?? PLAN_NAME.free}
             </span>
           </div>
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{a.renew}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.renew}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">
                 {v.renew ? fill(a.renewOn, { d: renewLabel }) : a.renewOff}
               </span>
             </span>
@@ -1850,8 +1850,8 @@ export function SettingsBilling() {
         <Section title={a.invoiceData}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.invoiceData}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.invoiceSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.invoiceData}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.invoiceSub}</span>
             </span>
             {field('name', a.name)}
             {field('address', a.address)}
@@ -1873,7 +1873,7 @@ export function SettingsBilling() {
         <Section title={a.invoices}>
           <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/settings/billing/invoices')} />
           <LinkRow icon="flag" title={a.cancel} sub={a.cancelSub} onClick={() => nav('/subscription')} />
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
         <button
@@ -1935,13 +1935,13 @@ export function SettingsData() {
   const dangerRow = (key: 'learn' | 'posts' | 'messages', title: string, sub: string) => (
     <div className="flex items-center gap-3 px-3.5 py-3">
       <span className="min-w-0 flex-1">
-        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
-        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+        <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
+        <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
       </span>
       <button
         type="button"
         onClick={() => setAsk(key)}
-        className="h-9 flex-none rounded-full border border-danger/45 bg-surface2 px-3.5 text-[11px] font-semibold text-danger"
+        className="h-9 flex-none rounded-full border border-danger/45 bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-danger"
       >
         {a.clear}
       </button>
@@ -1957,8 +1957,8 @@ export function SettingsData() {
         <Section title={a.download}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.download}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.downloadSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.download}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.downloadSub}</span>
             </span>
             <button
               type="button"
@@ -1968,7 +1968,7 @@ export function SettingsData() {
             >
               {state === 'preparing' ? a.preparing : a.start}
             </button>
-            <span className={'text-[10.5px] ' + (state === 'failed' ? 'text-danger' : 'text-ink3')}>{status}</span>
+            <span className={'text-[calc(10.5px*var(--ui-scale,1))] ' + (state === 'failed' ? 'text-danger' : 'text-ink3')}>{status}</span>
           </div>
           {dangerRow('learn', a.learn, a.learnSub)}
           {dangerRow('posts', a.posts, a.postsSub)}
@@ -1978,14 +1978,14 @@ export function SettingsData() {
         <Section title={a.search}>
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{a.search}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{fill(a.searchSub, { n: store.recentSearches?.length ?? 0 })}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.search}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{fill(a.searchSub, { n: store.recentSearches?.length ?? 0 })}</span>
             </span>
             <button
               type="button"
               onClick={() => setAsk('search')}
               disabled={!store.recentSearches?.length}
-              className="h-9 flex-none rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2 disabled:cursor-not-allowed disabled:text-ink3"
+              className="h-9 flex-none rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2 disabled:cursor-not-allowed disabled:text-ink3"
             >
               {a.searchClear}
             </button>
@@ -2010,7 +2010,7 @@ export function SettingsData() {
         <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={a.confirmTitle}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{a.confirmTitle}</h2>
-            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{a.confirmBody}</p>
+            <p className="m-0 mt-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{a.confirmBody}</p>
             <div className="mt-3 flex gap-2">
               <button type="button" onClick={runAsk} className="h-10 flex-1 rounded-[10px] border border-danger/45 bg-surface2 text-sm2 font-semibold text-danger">
                 {a.clear}
@@ -2056,8 +2056,8 @@ export function SettingsFamily() {
         <Section title={a.pin}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.pin}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.pinSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.pin}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.pinSub}</span>
             </span>
             <div className="flex gap-2">
               <input
@@ -2077,17 +2077,17 @@ export function SettingsFamily() {
                   setTyped('');
                   say(a.pinSet);
                 }}
-                className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+                className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
               >
                 {a.set}
               </button>
             </div>
-            <span className="text-[10.5px] text-ink3">{pin ? a.pinSet : a.pinNone}</span>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{pin ? a.pinSet : a.pinNone}</span>
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.sections}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.sectionsSub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.sections}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.sectionsSub}</span>
             </span>
             <div className="grid grid-cols-2 gap-1.5">
               {a.locked.map((label, i) => {
@@ -2102,7 +2102,7 @@ export function SettingsFamily() {
                       say(t.profile.settings.saved);
                     }}
                     className={
-                      'h-8 rounded-full text-[10.5px] font-semibold ' +
+                      'h-8 rounded-full text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                       (on ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
                     }
                   >
@@ -2137,11 +2137,11 @@ export function SettingsFamily() {
 
         <Section title={a.log}>
           <div className="flex flex-col gap-1 px-3.5 py-3">
-            <b className="text-[12.5px] font-bold text-ink">{a.log}</b>
-            <span className="text-[10.5px] leading-[1.75] text-ink3">{a.logSub}</span>
-            <span className="mt-1 text-[11px] text-ink2">{a.logEmpty}</span>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.log}</b>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.logSub}</span>
+            <span className="mt-1 text-[calc(11px*var(--ui-scale,1))] text-ink2">{a.logEmpty}</span>
           </div>
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
         <button
@@ -2185,8 +2185,8 @@ export function SettingsDanger() {
         <Section title={a.title}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{a.title}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.sub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.title}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.sub}</span>
             </span>
             {[
               { h: a.step1, b: a.step1Body },
@@ -2194,8 +2194,8 @@ export function SettingsDanger() {
               { h: a.step3, b: a.step3Body },
             ].map((row) => (
               <span key={row.h} className="rounded-[10px] border border-line bg-surface2 px-3 py-2">
-                <b className="block text-[11.5px] font-bold text-ink">{row.h}</b>
-                <span className="block text-[10.5px] leading-[1.75] text-ink3">{row.b}</span>
+                <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{row.h}</b>
+                <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{row.b}</span>
               </span>
             ))}
             <button
@@ -2206,7 +2206,7 @@ export function SettingsDanger() {
               {a.start}
             </button>
           </div>
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.kept}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.kept}</p>
         </Section>
 
         <button
@@ -2222,7 +2222,7 @@ export function SettingsDanger() {
         <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={a.title}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{step === 1 ? a.step1 : step === 2 ? a.step2 : a.step3}</h2>
-            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{step === 1 ? a.step1Body : step === 2 ? a.step2Body : a.step3Body}</p>
+            <p className="m-0 mt-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{step === 1 ? a.step1Body : step === 2 ? a.step2Body : a.step3Body}</p>
             {step === 2 ? (
               <input
                 value={word}
@@ -2285,20 +2285,20 @@ export function SettingsInvoices() {
         <Section title={a.title}>
           {store.orders.length === 0 ? (
             <div className="flex flex-col gap-1 px-3.5 py-3">
-              <span className="text-[10.5px] leading-[1.75] text-ink3">{a.sub}</span>
-              <span className="mt-1 text-[11px] text-ink2">{a.empty}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.sub}</span>
+              <span className="mt-1 text-[calc(11px*var(--ui-scale,1))] text-ink2">{a.empty}</span>
             </div>
           ) : (
             store.orders.map((o) => (
               <div key={o.id} className="flex items-center gap-3 px-3.5 py-3">
                 <span className="min-w-0 flex-1">
-                  <b className="block truncate text-[12.5px] font-bold text-ink">{o.term}</b>
-                  <span className="mt-0.5 block text-[10px] text-ink3">
+                  <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{o.term}</b>
+                  <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">
                     <span dir="ltr">{o.id}</span> · {when(o.at)}
                   </span>
                 </span>
-                <span className="flex-none text-[11.5px] font-bold text-goldBright">{o.total}</span>
-                <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink3">
+                <span className="flex-none text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldBright">{o.total}</span>
+                <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
                   {status[o.status] ?? o.status}
                 </span>
               </div>

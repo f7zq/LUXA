@@ -69,17 +69,17 @@ export function Speed() {
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1 pt-1">
           <Eyebrow ar="" en={s.kicker} />
-          <p className="m-0 mt-1 text-[10.5px] leading-[1.8] text-ink3">{s.sub}</p>
+          <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{s.sub}</p>
         </header>
 
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-baseline gap-1">
-            <b className="text-[20px] font-bold text-goldBright" dir="ltr">
+            <b className="text-[calc(20px*var(--ui-scale,1))] font-bold text-goldBright" dir="ltr">
               {left}
             </b>
-            <span className="text-[10px] text-ink3">{s.seconds}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{s.seconds}</span>
           </span>
-          <span className="text-[10.5px] font-semibold text-ink2" dir="ltr">
+          <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
             {round + 7} / 20
           </span>
         </div>
@@ -102,10 +102,10 @@ export function Speed() {
                     (on ? 'border-gold bg-gold/10' : 'border-line bg-surface')
                   }
                 >
-                  <span className="min-w-0 flex-1 text-[12px] font-semibold text-ink">{lang === 'ar' ? opt.ar : opt.en}</span>
+                  <span className="min-w-0 flex-1 text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink">{lang === 'ar' ? opt.ar : opt.en}</span>
                   <span
                     className={
-                      'grid h-6 w-6 flex-none place-items-center rounded-full border text-[9.5px] font-semibold ' +
+                      'grid h-6 w-6 flex-none place-items-center rounded-full border text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
                       (on ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line text-ink3')
                     }
                   >
@@ -124,10 +124,10 @@ export function Speed() {
             { id: 's3', value: '86%', label: s.accuracy },
           ].map((cell) => (
             <li key={cell.id} className="flex flex-col items-center gap-0.5 rounded-[11px] border border-line bg-surface py-2">
-              <b className="text-[13px] font-bold text-ink" dir="ltr">
+              <b className="text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                 {cell.value}
               </b>
-              <span className="text-[9px] text-ink3">{cell.label}</span>
+              <span className="text-[calc(9px*var(--ui-scale,1))] text-ink3">{cell.label}</span>
             </li>
           ))}
         </ul>
@@ -135,7 +135,7 @@ export function Speed() {
         <button
           type="button"
           onClick={() => setPaused((v) => !v)}
-          className="h-11 w-full rounded-[11px] border border-line bg-surface2 text-[12px] font-semibold text-ink2"
+          className="h-11 w-full rounded-[11px] border border-line bg-surface2 text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink2"
         >
           {paused ? s.resume : s.pause}
         </button>

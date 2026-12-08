@@ -66,12 +66,12 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         <div className="profile-cover relative h-[150px] w-full lg:h-[210px]">
           <span
             aria-hidden
-            className="profile-cover-mark pointer-events-none absolute inset-0 grid select-none place-items-center ps-[0.34em] font-en text-[44px] font-bold leading-none tracking-[0.34em] lg:text-[58px]"
+            className="profile-cover-mark pointer-events-none absolute inset-0 grid select-none place-items-center ps-[0.34em] font-en text-[calc(44px*var(--ui-scale,1))] font-bold leading-none tracking-[0.34em] lg:text-[calc(58px*var(--ui-scale,1))]"
           >
             {t.app.name}
           </span>
         </div>
-        <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-gold bg-bg text-[22px] font-bold text-goldBright lg:h-20 lg:w-20">
+        <span className="absolute -bottom-7 start-4 grid h-16 w-16 place-items-center overflow-hidden rounded-full border-2 border-gold bg-bg text-[calc(22px*var(--ui-scale,1))] font-bold text-goldBright lg:h-20 lg:w-20">
           {!member && s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : initial}
         </span>
       </div>
@@ -80,9 +80,9 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         <div className="flex items-start justify-between gap-2">
           <div className="flex w-full items-center gap-3">
             <span className="flex min-w-0 items-center gap-1.5">
-              <b className="min-w-0 truncate text-[15px] font-bold text-ink">{name}</b>
+              <b className="min-w-0 truncate text-[calc(15px*var(--ui-scale,1))] font-bold text-ink">{name}</b>
             {!member && isBirthdayToday(s.profile.birthDate) ? (
-              <span className="inline-flex flex-none items-center gap-1 rounded-full border border-gold/50 bg-gold/[0.10] px-2 py-0.5 text-[9.5px] font-bold text-goldBright">
+              <span className="inline-flex flex-none items-center gap-1 rounded-full border border-gold/50 bg-gold/[0.10] px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-bold text-goldBright">
                 <Icon name="flame" size={10} />
                 {t.birthday.marker}
               </span>
@@ -91,16 +91,16 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
             </span>
             {member ? (
               member.plus ? (
-                <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
+                <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-bold text-goldBright">{p.plus}</span>
               ) : null
             ) : (
-              <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-bold text-goldBright">{p.plus}</span>
+              <span className="ms-auto flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-bold text-goldBright">{p.plus}</span>
             )}
           </div>
         </div>
 
-        <span className="self-start text-[10.5px] text-ink3" dir="ltr">{handle}</span>
-        {bio ? <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{bio}</p> : null}
+        <span className="self-start text-[calc(10.5px*var(--ui-scale,1))] text-ink3" dir="ltr">{handle}</span>
+        {bio ? <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{bio}</p> : null}
 
         {member ? null : (
         <div className="mt-1 flex items-center gap-1.5">
@@ -135,16 +135,16 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
                       setMenu(false);
                       nav(r.to);
                     }}
-                    className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink2"
+                    className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[calc(11.5px*var(--ui-scale,1))] text-ink2"
                   >
                     {r.label}
                   </button>
                 ))}
                 <div className="my-1 h-px bg-line" />
-                <button type="button" onClick={copyLink} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink">
+                <button type="button" onClick={copyLink} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[calc(11.5px*var(--ui-scale,1))] text-ink">
                   {p.menu.copy}
                 </button>
-                <button type="button" onClick={share} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[11.5px] text-ink">
+                <button type="button" onClick={share} className="block w-full rounded-[7px] px-2 py-1.5 text-start text-[calc(11.5px*var(--ui-scale,1))] text-ink">
                   {p.menu.share}
                 </button>
               </div>
@@ -164,8 +164,8 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         <div className="mt-1 grid grid-cols-4 gap-2">
           {stats.map((st) => (
             <div key={st.id} className="flex flex-col items-center gap-0.5 rounded-[9px] border border-line bg-surface2 py-2">
-              <b className="text-[14px] font-bold leading-none text-ink">{st.value}</b>
-              <span className="text-[9.5px] text-ink3">{st.label}</span>
+              <b className="text-[calc(14px*var(--ui-scale,1))] font-bold leading-none text-ink">{st.value}</b>
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{st.label}</span>
             </div>
           ))}
         </div>
@@ -186,7 +186,7 @@ export function ProfileTabs({ active, onPick }: { active: ProfileTab | null; onP
           aria-pressed={active === k}
           onClick={() => onPick(k)}
           className={
-            'h-8 flex-1 rounded-full text-[11.5px] font-semibold ' +
+            'h-8 flex-1 rounded-full text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
             (active === k ? 'bg-goldgrad text-goldInk' : 'text-ink2')
           }
         >

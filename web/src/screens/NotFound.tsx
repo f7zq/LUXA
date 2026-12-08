@@ -29,13 +29,13 @@ export function NotFound() {
           under it instead of an illustration in other colours */}
       <span className="relative mt-2 flex flex-col items-center">
         <span aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -top-6 h-28 rounded-full bg-gold/10 blur-2xl" />
-        <span dir="ltr" className="relative font-en text-[58px] font-black leading-none tracking-[0.06em] text-goldBright lg:text-[68px]">
+        <span dir="ltr" className="relative font-en text-[calc(58px*var(--ui-scale,1))] font-black leading-none tracking-[0.06em] text-goldBright lg:text-[calc(68px*var(--ui-scale,1))]">
           {d.figure}
         </span>
         <span aria-hidden="true" className="mt-2.5 h-px w-20 bg-gold/50" />
       </span>
       <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-      <p className="m-0 max-w-[300px] text-[12px] leading-[1.9] text-ink2">{d.body}</p>
+      <p className="m-0 max-w-[300px] text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.body}</p>
       {/* a wrong address is a dead end unless the reader can search from it: the field hands the term to the
           search screen, and the chips below are the five places a reader actually lands on */}
       <form
@@ -51,11 +51,11 @@ export function NotFound() {
           onChange={(e) => setTerm(e.target.value)}
           placeholder={d.searchPh}
           aria-label={d.searchPh}
-          className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-[12px] text-ink outline-none placeholder:text-ink3/70 focus-visible:border-gold/60"
+          className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-[calc(12px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70 focus-visible:border-gold/60"
         />
         <button
           type="submit"
-          className="h-10 flex-none rounded-[10px] border border-gold/45 bg-gold/[0.09] px-4 text-[12px] font-bold text-goldBright"
+          className="h-10 flex-none rounded-[10px] border border-gold/45 bg-gold/[0.09] px-4 text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright"
         >
           {d.searchGo}
         </button>
@@ -63,18 +63,18 @@ export function NotFound() {
       <button
         type="button"
         onClick={() => nav('/')}
-        className="mt-1.5 h-11 w-full rounded-[10px] bg-goldgrad px-6 text-[12.5px] font-bold text-goldInk shadow-goldBtn"
+        className="mt-1.5 h-11 w-full rounded-[10px] bg-goldgrad px-6 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
       >
         {d.home}
       </button>
       <div className="mt-2 flex w-full flex-col items-center gap-1.5">
-        <span className="text-[10px] text-ink3">{d.linksTitle}</span>
+        <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.linksTitle}</span>
         <div className="flex flex-wrap justify-center gap-1.5">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="rounded-full border border-line bg-surface2 px-3 py-1.5 text-[11px] font-semibold text-ink2"
+              className="rounded-full border border-line bg-surface2 px-3 py-1.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
             >
               {l.label}
             </Link>

@@ -15,8 +15,8 @@ import { imgFailed } from './img';
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <dt className="m-0 text-[11px] text-ink3">{label}</dt>
-      <dd className="m-0 truncate text-[11.5px] font-semibold text-ink2">{value}</dd>
+      <dt className="m-0 text-[calc(11px*var(--ui-scale,1))] text-ink3">{label}</dt>
+      <dd className="m-0 truncate text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2">{value}</dd>
     </div>
   );
 }
@@ -102,8 +102,8 @@ export function AccountMenu() {
           <div className="flex items-center gap-2.5 pe-6">
             {face('h-10 w-10')}
             <div className="min-w-0">
-              <p className="m-0 truncate text-[13px] font-bold text-ink">{name}</p>
-              {handle ? <p className="m-0 mt-0.5 truncate font-en text-[11px] font-semibold text-goldBright">{handle}</p> : null}
+              <p className="m-0 truncate text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{name}</p>
+              {handle ? <p className="m-0 mt-0.5 truncate font-en text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">{handle}</p> : null}
             </div>
           </div>
 
@@ -119,7 +119,7 @@ export function AccountMenu() {
               setOpen(false);
               nav('/profile');
             }}
-            className="mt-3 h-10 w-full rounded-[10px] bg-goldgrad text-[12px] font-bold text-goldInk shadow-goldBtn"
+            className="mt-3 h-10 w-full rounded-[10px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
           >
             {d.open}
           </button>

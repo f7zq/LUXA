@@ -66,22 +66,22 @@ export function Birthday() {
       </div>
 
       <div className="relative mx-auto flex min-h-full w-full max-w-[620px] flex-col items-center justify-center px-5 py-10 text-center">
-        <span className="font-en text-[11px] font-bold tracking-[0.34em] text-goldBright">{d.kicker}</span>
+        <span className="font-en text-[calc(11px*var(--ui-scale,1))] font-bold tracking-[0.34em] text-goldBright">{d.kicker}</span>
 
-        <h1 className="m-0 mt-4 text-[30px] font-bold leading-[1.3] text-ink lg:text-[42px]">{d.title}</h1>
-        {name ? <p className="m-0 mt-2 text-[19px] font-bold text-goldBright lg:text-[24px]">{name}</p> : null}
+        <h1 className="m-0 mt-4 text-[calc(30px*var(--ui-scale,1))] font-bold leading-[1.3] text-ink lg:text-[calc(42px*var(--ui-scale,1))]">{d.title}</h1>
+        {name ? <p className="m-0 mt-2 text-[calc(19px*var(--ui-scale,1))] font-bold text-goldBright lg:text-[calc(24px*var(--ui-scale,1))]">{name}</p> : null}
 
-        <p className="m-0 mt-4 max-w-[46ch] text-[13.5px] leading-[2] text-ink2 lg:text-base2">{d.line}</p>
+        <p className="m-0 mt-4 max-w-[46ch] text-[calc(13.5px*var(--ui-scale,1))] leading-[2] text-ink2 lg:text-base2">{d.line}</p>
 
         <div className="mt-7 w-full max-w-[360px] rounded-[16px] border border-gold/50 bg-gold/[0.07] px-5 py-4">
-          <span className="text-[10.5px] font-bold tracking-[0.16em] text-goldBright">{d.giftTitle}</span>
-          <p className="m-0 mt-1.5 text-[13px] font-semibold text-ink">{d.gift}</p>
+          <span className="text-[calc(10.5px*var(--ui-scale,1))] font-bold tracking-[0.16em] text-goldBright">{d.giftTitle}</span>
+          <p className="m-0 mt-1.5 text-[calc(13px*var(--ui-scale,1))] font-semibold text-ink">{d.gift}</p>
         </div>
 
         <button
           type="button"
           onClick={close}
-          className="mt-7 flex h-12 w-full max-w-[360px] items-center justify-center rounded-[10px] bg-goldgrad text-[13.5px] font-bold text-goldInk shadow-goldBtn"
+          className="mt-7 flex h-12 w-full max-w-[360px] items-center justify-center rounded-[10px] bg-goldgrad text-[calc(13.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
         >
           {d.cta}
         </button>

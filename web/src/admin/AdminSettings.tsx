@@ -48,8 +48,8 @@ export function AdminSettings() {
     <ul className="m-0 flex list-none flex-col p-0">
       {items.map((row) => (
         <li key={row.k} className="flex items-center gap-3 border-b border-line py-2.5 last:border-0">
-          <span className="text-[10.5px] text-ink3">{row.k}</span>
-          <b className="ms-auto min-w-0 truncate text-[11.5px] font-bold text-ink">{row.v}</b>
+          <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.k}</span>
+          <b className="ms-auto min-w-0 truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{row.v}</b>
         </li>
       ))}
     </ul>
@@ -57,13 +57,13 @@ export function AdminSettings() {
 
   const toggleRow = (key: keyof typeof flags, label: string) => (
     <div key={key} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
-      <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{label}</span>
+      <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{label}</span>
       <button
         type="button"
         onClick={() => setFlags({ ...flags, [key]: !flags[key] })}
         aria-pressed={flags[key]}
         className={
-          'h-7 rounded-full border px-3 text-[10px] font-semibold ' +
+          'h-7 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
           (flags[key] ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
         }
       >
@@ -75,7 +75,7 @@ export function AdminSettings() {
   return (
     <AdminShell section="settings" title={d.title}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+        <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.lead}</p>
 
         <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
           {TABS.map((t) => (
@@ -85,7 +85,7 @@ export function AdminSettings() {
               onClick={() => setTab(t)}
               aria-pressed={tab === t}
               className={
-                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                 (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
               }
             >
@@ -150,7 +150,7 @@ export function AdminSettings() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="border-b border-line text-[10px] text-ink3">
+                  <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                     <th className="p-2 text-start font-semibold">{d.rolesCols.role}</th>
                     {PERMS.map((p) => (
                       <th key={p} className="p-2 text-center font-semibold">
@@ -162,7 +162,7 @@ export function AdminSettings() {
                 <tbody>
                   {ROLES.map((role) => (
                     <tr key={role} className="border-b border-line last:border-0">
-                      <td className="p-2 text-[11.5px] text-ink2">{c.users.roles[role]}</td>
+                      <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{c.users.roles[role]}</td>
                       {PERMS.map((p) => (
                         <td key={p} className="p-2 text-center">
                           <span
@@ -181,7 +181,7 @@ export function AdminSettings() {
                 </tbody>
               </table>
             </div>
-            <span className="text-[10px] leading-[1.8] text-ink3">{d.rolesNote}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.rolesNote}</span>
           </section>
         )}
 
@@ -201,12 +201,12 @@ export function AdminSettings() {
             {audit === null ? (
               <div className="h-9 animate-pulse rounded-[7px] bg-surface2" aria-hidden="true" />
             ) : audit.length === 0 ? (
-              <p className="m-0 text-[11.5px] text-ink3">{d.empty}</p>
+              <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-b border-line text-[10px] text-ink3">
+                    <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       <th className="p-2 text-start font-semibold">{d.auditCols.actor}</th>
                       <th className="p-2 text-start font-semibold">{d.auditCols.action}</th>
                       <th className="p-2 text-start font-semibold">{d.auditCols.target}</th>
@@ -216,25 +216,25 @@ export function AdminSettings() {
                   <tbody>
                     {audit.map((row) => (
                       <tr key={row.id} className="border-b border-line last:border-0">
-                        <td className="p-2 text-[11.5px] text-ink2">{row.actor}</td>
-                        <td className="p-2 text-[10.5px] text-ink3">{row.action}</td>
-                        <td className="p-2 text-[10.5px] text-ink3">{row.target}</td>
-                        <td dir="ltr" className="p-2 font-en text-[10px] text-ink3">{row.at}</td>
+                        <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.actor}</td>
+                        <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.action}</td>
+                        <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.target}</td>
+                        <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{row.at}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             )}
-            <span className="text-[10px] leading-[1.8] text-ink3">{d.auditNote}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.auditNote}</span>
           </section>
         )}
 
         {tab === 'general' || tab === 'security' ? (
           <section className="card flex flex-col gap-1.5 p-3.5">
             {toggleRow('maintenance', d.maintenance)}
-            <span className="text-[10px] leading-[1.8] text-ink3">{d.maintenanceNote}</span>
-            <span className="text-[10px] leading-[1.8] text-ink3">{d.saved}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.maintenanceNote}</span>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.saved}</span>
           </section>
         ) : null}
       </div>

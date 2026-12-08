@@ -58,10 +58,10 @@ export function Welcome() {
                 }
               />
             </span>
-            <span className="text-[10.5px] text-ink2">{t.accountFlow.leaderboard}</span>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{t.accountFlow.leaderboard}</span>
           </button>
 
-          {minor ? <p className="m-0 mt-3 rounded-[10px] border border-line bg-surface2 p-2.5 text-[10px] leading-[1.8] text-ink3">{d.minorNote}</p> : null}
+          {minor ? <p className="m-0 mt-3 rounded-[10px] border border-line bg-surface2 p-2.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.minorNote}</p> : null}
 
           <button
             type="button"
@@ -69,7 +69,7 @@ export function Welcome() {
               finishProfile({ leaderboard: !hide });
               go('/onboarding');
             }}
-            className="mt-4 h-12 w-full rounded-[10px] bg-goldgrad px-4 text-[13px] font-bold text-goldInk shadow-goldBtn"
+            className="mt-4 h-12 w-full rounded-[10px] bg-goldgrad px-4 text-[calc(13px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
           >
             {d.save}
           </button>

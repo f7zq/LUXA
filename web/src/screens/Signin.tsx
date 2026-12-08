@@ -43,7 +43,7 @@ export function Signin() {
   }
 
   const field =
-    'h-11 w-full rounded-[10px] border bg-field px-3 text-[13px] text-ink outline-none focus:border-gold ';
+    'h-11 w-full rounded-[10px] border bg-field px-3 text-[calc(13px*var(--ui-scale,1))] text-ink outline-none focus:border-gold ';
 
   return (
     <div className="relative flex min-h-screen flex-col bg-page">
@@ -60,10 +60,10 @@ export function Signin() {
       <main className="relative z-10 mx-auto grid w-full max-w-[400px] flex-1 place-items-center px-5 pb-14 pt-6">
         <div className="w-full rounded-[18px] border border-line bg-surface p-6 shadow-pop">
           <h1 className="m-0 text-center text-title font-bold text-ink">{a.title}</h1>
-          <p className="m-0 mt-1.5 text-center text-[11.5px] leading-[1.8] text-ink3">{a.sub}</p>
+          <p className="m-0 mt-1.5 text-center text-[calc(11.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.sub}</p>
 
           <form onSubmit={submit} className="mt-4 flex flex-col gap-3.5" noValidate>
-            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+            <label className="flex flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
               {d.contactLabel}
               <input
                 value={contact}
@@ -78,7 +78,7 @@ export function Signin() {
                 className={field + (error ? 'border-danger' : 'border-line')}
               />
             </label>
-            <label className="flex flex-col gap-1.5 text-[11px] text-ink2">
+            <label className="flex flex-col gap-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink2">
               {a.password}
               <span className="relative">
                 <input
@@ -103,23 +103,23 @@ export function Signin() {
               </span>
             </label>
             {error ? (
-              <p role="alert" className="m-0 text-[10.5px] text-danger">
+              <p role="alert" className="m-0 text-[calc(10.5px*var(--ui-scale,1))] text-danger">
                 {error}
               </p>
             ) : null}
             <button
               type="submit"
               disabled={busy}
-              className="h-12 rounded-[10px] bg-goldgrad text-[13px] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"
+              className="h-12 rounded-[10px] bg-goldgrad text-[calc(13px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn disabled:opacity-50"
             >
               {busy ? d.busy : a.submit}
             </button>
-            <Link to="/reset" className="text-center text-[11px] text-ink2 underline">
+            <Link to="/reset" className="text-center text-[calc(11px*var(--ui-scale,1))] text-ink2 underline">
               {a.forgot}
             </Link>
           </form>
 
-          <p className="mb-0 mt-5 border-t border-line pt-4 text-center text-[11px] text-ink3">
+          <p className="mb-0 mt-5 border-t border-line pt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
             {a.noAccount}{' '}
             <Link to="/register" className="font-semibold text-goldBright">
               {a.create}

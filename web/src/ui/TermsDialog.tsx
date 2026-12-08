@@ -41,13 +41,13 @@ export function TermsDialog({ onClose, onAccept }: { onClose: () => void; onAcce
         </div>
 
         <div className="flex flex-col overflow-y-auto px-4 py-3.5">
-          <p className="m-0 text-[11px] text-ink3">{doc.updated}</p>
-          <p className="mb-0 mt-2.5 text-[12px] leading-[1.9] text-ink2">{doc.intro}</p>
+          <p className="m-0 text-[calc(11px*var(--ui-scale,1))] text-ink3">{doc.updated}</p>
+          <p className="mb-0 mt-2.5 text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink2">{doc.intro}</p>
           {doc.sections.map((section) => (
             <section key={section.title} className="mt-5">
-              <h3 className="m-0 text-[12.5px] font-bold text-ink">{section.title}</h3>
+              <h3 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{section.title}</h3>
               {section.body.map((paragraph) => (
-                <p key={paragraph} className="mb-0 mt-1.5 text-[12px] leading-[1.9] text-ink2">
+                <p key={paragraph} className="mb-0 mt-1.5 text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink2">
                   {paragraph}
                 </p>
               ))}

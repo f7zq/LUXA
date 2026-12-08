@@ -128,10 +128,10 @@ export function LibraryStory() {
               <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/5 to-bg/5" />
               <span className="absolute top-3 start-3">{play(body.join(' '), 'solid')}</span>
               <div className="absolute inset-x-0 bottom-2.5 flex flex-col items-start gap-0.5 px-3">
-                <span className="text-[10px] font-semibold text-ink">
+                <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink">
                   {fill(S.readTime, { l: STORY.level, n: STORY.minutes })}
                 </span>
-                <span className="font-en text-[10px] text-ink2" dir="ltr">
+                <span className="font-en text-[calc(10px*var(--ui-scale,1))] text-ink2" dir="ltr">
                   {STORY.titleEn}
                 </span>
               </div>
@@ -148,10 +148,10 @@ export function LibraryStory() {
             <section className="card flex items-start gap-2.5 p-3.5">
               {play(STORY.closing, 'plain')}
               <div className="min-w-0 flex-1">
-                <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-goldBright">
+                <span className="block text-[calc(9px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.16em] text-goldBright">
                   {S.readInEnglish}
                 </span>
-                <p className="m-0 mt-1 text-[11.5px] leading-[1.9] text-ink" dir="ltr">
+                <p className="m-0 mt-1 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
                   {STORY.closing}
                 </p>
               </div>
@@ -165,7 +165,7 @@ export function LibraryStory() {
                 say(S.finishedToast);
                 window.setTimeout(() => nav('/library'), 900);
               }}
-              className="min-h-11 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk shadow-goldBtn"
+              className="min-h-11 w-full rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
             >
               {S.finish}
             </button>
@@ -174,7 +174,7 @@ export function LibraryStory() {
               <button
                 type="button"
                 onClick={share}
-                className="min-h-11 flex-1 rounded-[10px] border border-line bg-surface px-2.5 py-2 text-[11px] font-bold leading-tight text-ink"
+                className="min-h-11 flex-1 rounded-[10px] border border-line bg-surface px-2.5 py-2 text-[calc(11px*var(--ui-scale,1))] font-bold leading-tight text-ink"
               >
                 {S.share}
               </button>
@@ -184,7 +184,7 @@ export function LibraryStory() {
                   say(S.print);
                   window.setTimeout(() => window.print(), 400);
                 }}
-                className="min-h-11 flex-1 rounded-[10px] border border-lineWarm bg-surface px-2.5 py-2 text-[11px] font-bold leading-tight text-ink"
+                className="min-h-11 flex-1 rounded-[10px] border border-lineWarm bg-surface px-2.5 py-2 text-[calc(11px*var(--ui-scale,1))] font-bold leading-tight text-ink"
               >
                 {S.save}
               </button>
@@ -194,8 +194,8 @@ export function LibraryStory() {
           {/* كلمات القصة */}
           <div className="flex flex-col gap-2.5 lg:pt-[180px]">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="m-0 text-[12px] font-bold text-ink">{S.wordsTitle}</h2>
-              <span className="text-[9.5px] text-ink3">{fill(S.wordsCount, { n: WORDS.length })}</span>
+              <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{S.wordsTitle}</h2>
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(S.wordsCount, { n: WORDS.length })}</span>
             </div>
 
             {WORDS.map((w) => (
@@ -203,20 +203,20 @@ export function LibraryStory() {
                 <div className="flex items-center gap-2.5">
                   <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
                   <div className="min-w-0 flex-1">
-                    <b className="block font-en text-[13px] font-bold text-ink" dir="ltr">
+                    <b className="block font-en text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                       {w.word}
                     </b>
-                    <span className="block font-en text-[9.5px] text-ink3" dir="ltr">
+                    <span className="block font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3" dir="ltr">
                       {w.phonetic}
                     </span>
-                    <span className="mt-0.5 block text-[10.5px] text-ink2">{meaning(w)}</span>
+                    <span className="mt-0.5 block text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{meaning(w)}</span>
                   </div>
                   {play(w.word, 'plain')}
-                  <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3" dir="ltr">
+                  <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3" dir="ltr">
                     {w.level}
                   </span>
                 </div>
-                <p className="m-0 mt-2 border-t border-line pt-2 text-[10px] text-ink3" dir="ltr">
+                <p className="m-0 mt-2 border-t border-line pt-2 text-[calc(10px*var(--ui-scale,1))] text-ink3" dir="ltr">
                   {w.sentence}
                 </p>
               </section>

@@ -64,7 +64,7 @@ export function Search() {
           <button
             type="button"
             onClick={submit}
-            className="grid min-h-10 flex-none place-items-center rounded-[9px] bg-goldgrad px-4 text-[11px] font-bold text-goldInk"
+            className="grid min-h-10 flex-none place-items-center rounded-[9px] bg-goldgrad px-4 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk"
           >
             {d.searchBtn}
           </button>
@@ -81,7 +81,7 @@ export function Search() {
               }}
               placeholder={d.placeholder}
               aria-label={d.placeholder}
-              className="min-w-0 flex-1 bg-transparent text-[11.5px] text-ink outline-none placeholder:text-ink3/70"
+              className="min-w-0 flex-1 bg-transparent text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70"
             />
             {q ? (
               <button type="button" onClick={() => setQ('')} aria-label={d.clear} className="flex-none text-ink3">
@@ -93,7 +93,7 @@ export function Search() {
 
         <StressStrip />
         {s.stress ? null : (
-          <span className="text-end text-[10px] text-ink3">
+          <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">
             {fill(d[('results_' + new Intl.PluralRules(lang).select(shown.length)) as K], { n: shown.length })}
           </span>
         )}
@@ -115,12 +115,12 @@ export function Search() {
                   <Icon name="arrowUpRight" size={12} />
                 </span>
                 <div className="min-w-0 flex-1 text-end">
-                  <b className="block text-[12px] font-bold text-ink">
+                  <b className="block text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">
                     {label.gloss ? label.term + ' · ' + label.gloss : label.term}
                   </b>
-                  <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{d[r.sub as K]}</span>
+                  <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d[r.sub as K]}</span>
                 </div>
-                <span className="mt-0.5 flex-none rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3">
+                <span className="mt-0.5 flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3">
                   {d[('kind_' + r.kind) as K]}
                 </span>
               </Link>
@@ -128,13 +128,13 @@ export function Search() {
             })}
           </section>
         ) : (
-          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[10.5px] text-ink3">
+          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
             {d.empty}
           </p>
         )}
 
         <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress ? ' hidden' : '')}>
-          <span className="text-[9.5px] text-ink3">{d.filterLabel}</span>
+          <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.filterLabel}</span>
           {(['all', ...KINDS] as const).map((k) => (
             <button
               key={k}
@@ -142,7 +142,7 @@ export function Search() {
               data-kind={k}
               onClick={() => setKind(k)}
               className={
-                'min-h-8 rounded-full border px-3 text-[10px] font-semibold ' +
+                'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
                 (kind === k ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
               }
             >
@@ -154,7 +154,7 @@ export function Search() {
 
         {s.recentSearches.length ? (
           <div className="flex flex-wrap items-center justify-end gap-1.5">
-            <span className="text-[9.5px] text-ink3">{d.recent}</span>
+            <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.recent}</span>
             {s.recentSearches.map((r) => (
               <button
                 key={r}
@@ -163,12 +163,12 @@ export function Search() {
                   setQ(r);
                   field.current?.focus();
                 }}
-                className="min-h-8 rounded-full border border-line px-3 text-[10px] font-semibold text-ink2"
+                className="min-h-8 rounded-full border border-line px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2"
               >
                 {r}
               </button>
             ))}
-            <button type="button" onClick={forgetSearches} className="text-[10px] font-semibold text-goldBright">
+            <button type="button" onClick={forgetSearches} className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
               {d.clearRecent}
             </button>
           </div>

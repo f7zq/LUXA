@@ -299,12 +299,12 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               the picture. The scrim keeps the name readable on a dark frame without hiding the image. */}
           <span className="pointer-events-none absolute inset-x-0 top-0 block h-24 bg-gradient-to-b from-black/65 via-black/25 to-transparent" />
           <span className="pointer-events-none absolute inset-x-0 top-0 flex items-center gap-2.5 p-3">
-            <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/60 bg-black/45 text-[11px] font-bold text-goldBright backdrop-blur-sm">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/60 bg-black/45 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright backdrop-blur-sm">
               {name.slice(0, 1)}
             </span>
             <span className="flex min-w-0 flex-col items-start">
               <b className="truncate text-sm2 font-bold text-[#f7f2e7] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{name}</b>
-              <span className="text-[10.5px] text-[#f7f2e7]/75">{when}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-[#f7f2e7]/75">{when}</span>
             </span>
           </span>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 line-clamp-3 p-4 text-base2 font-semibold text-[#f7f2e7] [overflow-wrap:anywhere]">{caption}</span>
@@ -333,7 +333,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
       </div>
 
       <div className="relative mx-auto w-full max-w-[430px] px-3.5 pb-4">
-        <p className="m-0 h-4 pb-2 text-center text-[11px] text-goldBright" role="status">
+        <p className="m-0 h-4 pb-2 text-center text-[calc(11px*var(--ui-scale,1))] text-goldBright" role="status">
           {note}
         </p>
 
@@ -347,7 +347,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
                 aria-pressed={reacted === e}
                 onClick={() => pickReaction(e)}
                 className={
-                  'grid h-10 w-10 place-items-center rounded-full border text-[18px] ' +
+                  'grid h-10 w-10 place-items-center rounded-full border text-[calc(18px*var(--ui-scale,1))] ' +
                   (reacted === e ? 'border-gold bg-gold/15' : 'border-line bg-surface')
                 }
               >
@@ -426,7 +426,7 @@ function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void })
         <span className="grid h-[34px] w-[34px] place-items-center rounded-full border border-gold/40 text-gold [&_svg]:h-4 [&_svg]:w-4">
           <Icon name="plus" />
         </span>
-        <span className="text-[10.5px] text-ink2">{t.home.storyMine}</span>
+        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{t.home.storyMine}</span>
       </button>
       {rings.map((ring, i) => {
         const m = members[ring.key];
@@ -449,7 +449,7 @@ function Stories({ onOpen }: { onOpen: (index: number, mine: boolean) => void })
                 <Icon name="video" size={9} />
               </span>
             ) : null}
-            <span className="relative line-clamp-2 w-full text-center text-[10.5px] leading-[1.35] text-ink [overflow-wrap:anywhere]">
+            <span className="relative line-clamp-2 w-full text-center text-[calc(10.5px*var(--ui-scale,1))] leading-[1.35] text-ink [overflow-wrap:anywhere]">
               {m?.name ?? ''}
             </span>
           </button>
@@ -477,7 +477,7 @@ function WordCard() {
           <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
           <span className="absolute inset-0 bg-storyTop" />
         </span>
-        <span className="absolute start-3.5 top-3 z-[2] text-[11px] text-goldBright">{t.home.word.kicker}</span>
+        <span className="absolute start-3.5 top-3 z-[2] text-[calc(11px*var(--ui-scale,1))] text-goldBright">{t.home.word.kicker}</span>
         <button
           type="button"
           onClick={() => setPlaying((v) => !v)}
@@ -499,8 +499,8 @@ function WordCard() {
           />
         ) : null}
         <div className="relative z-[2] flex items-baseline gap-2.5">
-          <b className="relative z-[2] font-en text-[36px] font-bold leading-[1.1] text-ink">{t.home.word.term}</b>
-          <i dir="ltr" className="font-en text-[15px] not-italic text-ink2">{t.home.word.ipa}</i>
+          <b className="relative z-[2] font-en text-[calc(36px*var(--ui-scale,1))] font-bold leading-[1.1] text-ink">{t.home.word.term}</b>
+          <i dir="ltr" className="font-en text-[calc(15px*var(--ui-scale,1))] not-italic text-ink2">{t.home.word.ipa}</i>
         </div>
         <p className="relative z-[2] m-0 text-center text-base2">{t.home.word.gloss}</p>
       </div>
@@ -550,7 +550,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
               publish();
             }
           }}
-          className="min-h-11 flex-1 resize-none overflow-y-auto rounded-md border border-line bg-surface3 px-3.5 py-2.5 text-sm2 leading-[1.7] text-ink placeholder:text-ink3 max-[639px]:min-h-[66px] max-[380px]:min-h-[76px] max-[380px]:text-[11px]"
+          className="min-h-11 flex-1 resize-none overflow-y-auto rounded-md border border-line bg-surface3 px-3.5 py-2.5 text-sm2 leading-[1.7] text-ink placeholder:text-ink3 max-[639px]:min-h-[66px] max-[380px]:min-h-[76px] max-[380px]:text-[calc(11px*var(--ui-scale,1))]"
         />
         <UserAvatar className="h-11 w-11 rounded-[13px]" />
       </div>
@@ -565,7 +565,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
           {t.home.composer.publish}
         </button>
         {nearCap(draft.length, CAPS.post) ? (
-          <span className="text-[10px] font-semibold text-ink3">
+          <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">
             {draft.length} / {CAPS.post}
           </span>
         ) : null}
@@ -837,7 +837,7 @@ function PostActions({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t.home.postActions.close}
-                className="text-[10.5px] font-semibold text-goldBright"
+                className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
               >
                 {t.home.postActions.close}
               </button>
@@ -867,7 +867,7 @@ function PostActions({
             </div>
             <div className="border-t border-line px-3.5 py-2.5">
               {kids ? (
-                <p className="m-0 text-[10.5px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+                <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
               ) : (
                 <MentionField
                   autoFocus
@@ -966,14 +966,14 @@ function NewPost({ post }: { post: OwnPost }) {
           <button
             type="button"
             onClick={() => deletePost(post.id)}
-            className="ms-auto h-8 rounded-[8px] border border-gold/50 px-3 text-[11.5px] font-bold text-goldBright"
+            className="ms-auto h-8 rounded-[8px] border border-gold/50 px-3 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldBright"
           >
             {t.home.postActions.deleteYes}
           </button>
           <button
             type="button"
             onClick={() => setAskDelete(false)}
-            className="h-8 rounded-[8px] border border-line px-3 text-[11.5px] font-semibold text-ink2"
+            className="h-8 rounded-[8px] border border-line px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
           >
             {t.home.postActions.cancel}
           </button>
@@ -1092,7 +1092,7 @@ export function Home() {
         <StressStrip />
         <WordCard />
         {kids ? (
-          <p className="card m-0 p-3 text-[10.5px] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+          <p className="card m-0 p-3 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
         ) : (
           <Composer onPublish={publish} />
         )}
@@ -1118,8 +1118,8 @@ export function Home() {
                 <Icon name="flame" size={16} />
               </span>
               <div className="min-w-0">
-                <b className="block text-[12.5px] font-bold text-ink">{t.birthday.feedTitle}</b>
-                <span className="block text-[11px] leading-[1.8] text-ink2">{t.birthday.feedBody}</span>
+                <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{t.birthday.feedTitle}</b>
+                <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">{t.birthday.feedBody}</span>
               </div>
             </div>
           ) : null}

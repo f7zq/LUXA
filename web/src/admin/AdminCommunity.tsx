@@ -44,7 +44,7 @@ export function AdminCommunity() {
   return (
     <AdminShell section="community" title={d.title}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+        <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.lead}</p>
 
         <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
           {TABS.map((t) => (
@@ -54,7 +54,7 @@ export function AdminCommunity() {
               onClick={() => setTab(t)}
               aria-pressed={tab === t}
               className={
-                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                 (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
               }
             >
@@ -65,8 +65,8 @@ export function AdminCommunity() {
 
         {failed ? (
           <div className="card flex flex-col items-center gap-2 p-6">
-            <span className="text-[11.5px] text-ink2">{c.content.error}</span>
-            <button type="button" onClick={load} className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright">
+            <span className="text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{c.content.error}</span>
+            <button type="button" onClick={load} className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">
               {c.content.retry}
             </button>
           </div>
@@ -81,34 +81,34 @@ export function AdminCommunity() {
             {tab === 'queue' && (
               <>
                 {queue.length === 0 ? (
-                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.queueEmpty}</p>
+                  <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.queueEmpty}</p>
                 ) : (
                   <ul className="m-0 flex list-none flex-col gap-2 p-0">
                     {queue.map((item) => (
                       <li key={item.id} className="card flex flex-col gap-2 p-3">
                         <div className="flex items-start gap-2">
                           <div className="min-w-0 flex-1">
-                            <b className="block truncate text-[11.5px] font-bold text-ink">{item.author}</b>
-                            <span className="block text-[11px] leading-[1.85] text-ink2">{item.body}</span>
+                            <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{item.author}</b>
+                            <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.85] text-ink2">{item.body}</span>
                           </div>
-                          <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink3">
+                          <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                             {d.reports} {item.reports}
                           </span>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full border border-danger/45 px-2 py-0.5 text-[9.5px] text-danger">
+                          <span className="rounded-full border border-danger/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-danger">
                             {d.reason}: {item.reason}
                           </span>
-                          <button type="button" onClick={() => act(item.id)} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.keep}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-danger/45 px-2.5 text-[10.5px] font-semibold text-danger">
+                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-danger/45 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-danger">
                             {d.remove}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.warn}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.ban}
                           </button>
                         </div>
@@ -117,9 +117,9 @@ export function AdminCommunity() {
                   </ul>
                 )}
                 {done.length > 0 ? (
-                  <p className="m-0 text-[10px] leading-[1.8] text-ink3">{done.length + ' · ' + d.queueNote}</p>
+                  <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{done.length + ' · ' + d.queueNote}</p>
                 ) : (
-                  <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.queueNote}</p>
+                  <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.queueNote}</p>
                 )}
               </>
             )}
@@ -128,7 +128,7 @@ export function AdminCommunity() {
               <div className="card overflow-hidden p-0">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-b border-line text-[10px] text-ink3">
+                    <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       <th className="p-2 text-start font-semibold">{d.postsCols.author}</th>
                       <th className="p-2 text-start font-semibold">{d.postsCols.body}</th>
                       <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.postsCols.section}</th>
@@ -138,10 +138,10 @@ export function AdminCommunity() {
                   <tbody>
                     {posts.map((row) => (
                       <tr key={row.id} className="border-b border-line last:border-0">
-                        <td className="max-w-[140px] truncate p-2 text-[11.5px] text-ink2">{row.author}</td>
-                        <td className="p-2 text-[11px] leading-[1.8] text-ink2">{row.body}</td>
-                        <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{row.section}</td>
-                        <td dir="ltr" className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">{row.at}</td>
+                        <td className="max-w-[140px] truncate p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.author}</td>
+                        <td className="p-2 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">{row.body}</td>
+                        <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 sm:table-cell">{row.section}</td>
+                        <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{row.at}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -153,7 +153,7 @@ export function AdminCommunity() {
               <div className="card overflow-hidden p-0">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-b border-line text-[10px] text-ink3">
+                    <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       <th className="p-2 text-start font-semibold">{d.sectionsCols.name}</th>
                       <th className="p-2 text-start font-semibold">{d.sectionsCols.posts}</th>
                       <th className="p-2 text-start font-semibold">{d.sectionsCols.state}</th>
@@ -162,9 +162,9 @@ export function AdminCommunity() {
                   <tbody>
                     {sections.map((row) => (
                       <tr key={row.id} className="border-b border-line last:border-0">
-                        <td className="p-2 text-[11.5px] text-ink2">{row.name}</td>
-                        <td className="p-2 font-en text-[10.5px] text-ink3">{row.posts}</td>
-                        <td className="p-2 text-[10.5px] text-ink3">{d.sectionState[row.state]}</td>
+                        <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.name}</td>
+                        <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.posts}</td>
+                        <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.sectionState[row.state]}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -174,12 +174,12 @@ export function AdminCommunity() {
 
             {tab === 'banned' && (
               banned.length === 0 ? (
-                <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.bannedEmpty}</p>
+                <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.bannedEmpty}</p>
               ) : (
                 <div className="card overflow-hidden p-0">
                   <table className="w-full border-collapse">
                     <thead>
-                      <tr className="border-b border-line text-[10px] text-ink3">
+                      <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                         <th className="p-2 text-start font-semibold">{d.bannedCols.name}</th>
                         <th className="p-2 text-start font-semibold">{d.bannedCols.until}</th>
                         <th className="p-2 text-start font-semibold">{d.bannedCols.reason}</th>
@@ -188,9 +188,9 @@ export function AdminCommunity() {
                     <tbody>
                       {banned.map((row) => (
                         <tr key={row.id} className="border-b border-line last:border-0">
-                          <td className="p-2 text-[11.5px] text-ink2">{row.name}</td>
-                          <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">{row.until}</td>
-                          <td className="p-2 text-[10.5px] text-ink3">{row.reason}</td>
+                          <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.name}</td>
+                          <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.until}</td>
+                          <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.reason}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -202,23 +202,23 @@ export function AdminCommunity() {
             {tab === 'rules' && (
               <div className="flex flex-col gap-2">
                 <section className="card flex flex-col gap-2 p-3.5">
-                  <b className="text-[11.5px] font-bold text-ink">{d.words}</b>
+                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.words}</b>
                   <div className="flex flex-wrap gap-1.5">
                     {words.map((w) => (
-                      <span key={w} className="rounded-full border border-line bg-surface2 px-2.5 py-1 text-[10.5px] text-ink2">
+                      <span key={w} className="rounded-full border border-line bg-surface2 px-2.5 py-1 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">
                         {w}
                       </span>
                     ))}
                   </div>
-                  <span className="text-[10px] leading-[1.8] text-ink3">{d.wordsNote}</span>
+                  <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.wordsNote}</span>
                 </section>
                 <section className="card flex flex-col gap-1.5 p-3.5">
-                  <b className="text-[11.5px] font-bold text-ink">{d.limits}</b>
+                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.limits}</b>
                   <ul className="m-0 flex list-none flex-col p-0">
                     {(['links', 'slow', 'approve'] as const).map((k) => (
                       <li key={k} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
-                        <span className="min-w-0 flex-1 truncate text-[11px] text-ink2">{d.limitsRows[k]}</span>
-                        <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-semibold text-goldBright">
+                        <span className="min-w-0 flex-1 truncate text-[calc(11px*var(--ui-scale,1))] text-ink2">{d.limitsRows[k]}</span>
+                        <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright">
                           {d.on}
                         </span>
                       </li>

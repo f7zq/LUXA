@@ -22,14 +22,14 @@ export function Rooms() {
           <button
             type="button"
             onClick={() => setNote((v) => !v)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/45 bg-gold/[0.08] px-3.5 text-[11px] font-semibold text-goldBright"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-gold/45 bg-gold/[0.08] px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
           >
             <Icon name="plus" size={13} />
             {r.create}
           </button>
         </div>
         {note ? (
-          <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[10.5px] leading-[1.8] text-ink3">
+          <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
             {r.createNote}
           </p>
         ) : null}
@@ -42,12 +42,12 @@ export function Rooms() {
               <li key={room.id} className="card flex flex-col gap-2 p-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <b className="block text-[12.5px] font-bold text-ink">{room.name}</b>
-                    <span className="block text-[10.5px] leading-[1.7] text-ink3">{room.topic}</span>
+                    <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{room.name}</b>
+                    <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{room.topic}</span>
                   </div>
                   <span
                     className={
-                      'flex-none rounded-full border px-2 py-0.5 text-[9px] font-semibold ' +
+                      'flex-none rounded-full border px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold ' +
                       (room.state === 'live'
                         ? 'border-gold/45 bg-gold/[0.08] text-goldBright'
                         : 'border-line text-ink3')
@@ -57,9 +57,9 @@ export function Rooms() {
                   </span>
                 </div>
 
-                {room.when ? <span className="text-[10px] text-ink3">{room.when}</span> : null}
+                {room.when ? <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{room.when}</span> : null}
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink3">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">
                   <span>
                     {r.speakers} <b className="text-ink2">{room.speakers.length}</b>
                   </span>
@@ -70,7 +70,7 @@ export function Rooms() {
 
                 <Link
                   to={`/rooms/${room.id}`}
-                  className="mt-0.5 flex h-9 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[11px] font-semibold text-goldBright"
+                  className="mt-0.5 flex h-9 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
                 >
                   {r.join}
                 </Link>

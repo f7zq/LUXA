@@ -69,12 +69,12 @@ export function Orders() {
   return (
     <Shell path="/orders" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[10.5px] leading-[1.7] text-ink3">{d.sub}</p>
+        <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.sub}</p>
 
         <SettingsTabs path="/orders" />
 
         <div className="flex items-center gap-2">
-          <span className="grid min-h-10 flex-none place-items-center rounded-[9px] border border-gold/50 px-4 text-[11px] font-bold text-goldBright">
+          <span className="grid min-h-10 flex-none place-items-center rounded-[9px] border border-gold/50 px-4 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">
             {d.searchBtn}
           </span>
           <input
@@ -83,12 +83,12 @@ export function Orders() {
             onChange={(e) => setQ(e.target.value)}
             placeholder={d.searchPlaceholder}
             aria-label={d.searchPlaceholder}
-            className="h-10 min-w-0 flex-1 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
+            className="h-10 min-w-0 flex-1 rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70 focus:border-gold/60"
           />
         </div>
 
         {shown.length === 0 ? (
-          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[10.5px] text-ink3">
+          <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
             {d.empty}
           </p>
         ) : null}
@@ -96,26 +96,26 @@ export function Orders() {
         {shown.map((o) => (
           <section key={o.id} className="card flex flex-col gap-2 p-3.5">
             <div className="flex items-start justify-between gap-2">
-              <span className={'flex-none rounded-full border px-2.5 py-1 text-[9.5px] font-semibold ' + pill(o.status)}>
+              <span className={'flex-none rounded-full border px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' + pill(o.status)}>
                 {statusText[o.status]}
               </span>
               <div className="min-w-0 flex-1 text-end">
-                <b className="block text-[12.5px] font-bold text-ink">{(t.subscription as unknown as Record<string, string>)[o.plan] ?? o.plan}</b>
-                <span dir="ltr" className="mt-0.5 block text-[10px] text-ink3">
+                <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{(t.subscription as unknown as Record<string, string>)[o.plan] ?? o.plan}</b>
+                <span dir="ltr" className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">
                   {fill(d.sentLabel, { date: when(o.sent) })} · {o.id}
                 </span>
               </div>
             </div>
 
             <div className="flex items-center justify-between border-t border-line pt-2">
-              {o.endsAt ? <span className="text-[10px] text-ink3">{fill(d.endsLabel, { date: day(o.endsAt) })}</span> : null}
-              <b className="text-[12px] font-bold text-ink">
+              {o.endsAt ? <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{fill(d.endsLabel, { date: day(o.endsAt) })}</span> : null}
+              <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">
                 {o.amount.toLocaleString('en-US')} {t.subscription.currency}
               </b>
             </div>
 
             {o.status === 'rejected' && o.reason ? (
-              <span className="text-[10px] leading-[1.7] text-ink3">{fill(d.reasonLabel, { reason: d.reasonMismatch })}</span>
+              <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{fill(d.reasonLabel, { reason: d.reasonMismatch })}</span>
             ) : null}
 
             {o.status === 'review' ? (
@@ -123,14 +123,14 @@ export function Orders() {
                 <button
                   type="button"
                   onClick={() => cancel(o.id)}
-                  className="min-h-10 flex-1 rounded-[9px] border border-line bg-surface px-3 text-[10.5px] font-bold text-ink"
+                  className="min-h-10 flex-1 rounded-[9px] border border-line bg-surface px-3 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink"
                 >
                   {d.cancel}
                 </button>
                 <button
                   type="button"
                   onClick={() => say(d.paidToast)}
-                  className="min-h-10 flex-1 rounded-[9px] border border-line bg-surface px-3 text-[10.5px] font-bold text-ink"
+                  className="min-h-10 flex-1 rounded-[9px] border border-line bg-surface px-3 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink"
                 >
                   {d.paidNoActivation}
                 </button>
@@ -141,7 +141,7 @@ export function Orders() {
               <button
                 type="button"
                 onClick={() => go('/subscription')}
-                className="min-h-10 w-full rounded-[9px] border border-line bg-surface px-3 text-[10.5px] font-bold text-ink"
+                className="min-h-10 w-full rounded-[9px] border border-line bg-surface px-3 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink"
               >
                 {d.newOrder}
               </button>
@@ -149,7 +149,7 @@ export function Orders() {
           </section>
         ))}
 
-        <span className="pb-1 text-center text-[9.5px] leading-[1.7] text-ink3">{d.footnote}</span>
+        <span className="pb-1 text-center text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.footnote}</span>
       </div>
       {toast ? <Toast text={toast} /> : null}
     </Shell>

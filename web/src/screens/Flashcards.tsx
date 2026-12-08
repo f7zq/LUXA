@@ -43,7 +43,7 @@ export function Flashcards() {
 
         <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="m-0 text-[12px] font-bold text-ink">{f.meaningLabel}</h2>
+            <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{f.meaningLabel}</h2>
             <button
               type="button"
               onClick={() => speak(card.example)}
@@ -53,9 +53,9 @@ export function Flashcards() {
               <Icon name="play" size={11} />
             </button>
           </div>
-          <p className="m-0 mt-1 text-[11.5px] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>
+          <p className="m-0 mt-1 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>
           {card.example ? (
-            <p className="m-0 mt-1.5 text-[10.5px] leading-[1.8] text-ink3" dir="ltr">
+            <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3" dir="ltr">
               {card.example}
             </p>
           ) : null}
@@ -67,7 +67,7 @@ export function Flashcards() {
           left={{ label: f.unsure, onClick: () => { say(f.unsureToast); setI((v) => v + 1); } }}
           right={{ label: f.know, onClick: () => { say(f.knowToast); setI((v) => v + 1); } }}
         />
-        <p className="m-0 text-center text-[10px] leading-[1.8] text-ink3">{f.note}</p>
+        <p className="m-0 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{f.note}</p>
       </div>
 
       {toast ? <Toast text={toast} /> : null}

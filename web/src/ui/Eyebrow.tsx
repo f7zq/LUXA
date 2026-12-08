@@ -6,5 +6,5 @@ export function Eyebrow({ ar, en, className = '' }: { ar: string; en?: string; c
   const { lang } = useI18n();
   const label = lang === 'ar' ? ar : (en ?? '');
   if (!label) return null;
-  return <b className={'block text-[11px] font-bold leading-tight text-goldBright ' + className}>{label}</b>;
+  return <b className={'block text-[calc(11px*var(--ui-scale,1))] font-bold leading-tight text-goldBright ' + className}>{label}</b>;
 }

@@ -16,11 +16,11 @@ export function AdminGate({ children }: { children: ReactNode }) {
     <Shell path="/admin" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{c.gate.title}</h1>}>
       <section className="card flex flex-col items-start gap-2 p-4">
         <h2 className="m-0 text-sm2 font-bold text-ink">{c.gate.title}</h2>
-        <p className="m-0 text-[11px] leading-[1.9] text-ink3">{c.gate.body}</p>
+        <p className="m-0 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{c.gate.body}</p>
         <button
           type="button"
           onClick={() => nav('/profile')}
-          className="mt-1 h-11 w-full rounded-[11px] bg-goldgrad text-[12px] font-bold text-goldInk"
+          className="mt-1 h-11 w-full rounded-[11px] bg-goldgrad text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk"
         >
           {c.gate.back}
         </button>

@@ -43,14 +43,14 @@ export function KidsSafe() {
             <b className="text-base2 font-bold text-ink">{d.reason}</b>
           </div>
           <p className="m-0 text-meta leading-[1.9] text-ink2">{d.allowed}</p>
-          <p className="m-0 rounded-[9px] border border-gold/40 bg-gold/[0.06] px-3 py-2 text-[10.5px] leading-[1.85] text-ink2">
+          <p className="m-0 rounded-[9px] border border-gold/40 bg-gold/[0.06] px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
             {d.honest}
           </p>
         </section>
 
         <section className="card flex flex-col gap-2 p-4">
           <label className="flex flex-col gap-1.5">
-            <span className="text-[11px] font-semibold text-ink2">{d.codeLabel}</span>
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">{d.codeLabel}</span>
             <input
               value={code}
               onChange={(e) => {
@@ -68,7 +68,7 @@ export function KidsSafe() {
             />
           </label>
           {err ? (
-            <p id="kids-code-error" className="m-0 text-[10.5px] text-danger">
+            <p id="kids-code-error" className="m-0 text-[calc(10.5px*var(--ui-scale,1))] text-danger">
               {err}
             </p>
           ) : null}
@@ -79,7 +79,7 @@ export function KidsSafe() {
           >
             {d.codeSubmit}
           </button>
-          <Link to="/" className="text-center text-[11.5px] font-semibold text-ink2 underline decoration-line underline-offset-4">
+          <Link to="/" className="text-center text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2 underline decoration-line underline-offset-4">
             {d.home}
           </Link>
         </section>

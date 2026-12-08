@@ -70,10 +70,10 @@ export function Games() {
         <section className="card p-3.5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <b className="block text-[13px] font-bold text-ink">{g.level.title}</b>
-              <span className="text-[10.5px] text-ink3">{g.level.sub}</span>
+              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.level.title}</b>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{g.level.sub}</span>
             </div>
-            <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[10px] font-semibold text-goldBright">
+            <span className="flex-none rounded-full border border-gold/45 px-2 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
               {g.level.chip}
             </span>
           </div>
@@ -85,20 +85,20 @@ export function Games() {
         <section className="card p-3.5">
           <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0">
-              <b className="block text-[13px] font-bold text-ink">{g.daily.title}</b>
-              <span className="text-[10.5px] text-ink3">{g.daily.meta}</span>
+              <b className="block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{g.daily.title}</b>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{g.daily.meta}</span>
             </div>
             <button
               type="button"
               onClick={() => setDaily((v) => !v)}
-              className="h-9 flex-none rounded-[9px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk shadow-goldBtn"
+              className="h-9 flex-none rounded-[9px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
             >
               {daily ? g.daily.close : g.daily.start}
             </button>
           </div>
           {daily ? (
-            <p className="m-0 mt-2.5 flex items-start gap-2 border-t border-line pt-2.5 text-[10.5px] leading-[1.8] text-ink3">
-              <span className="flex-none rounded-full border border-dashed border-line px-2 py-0.5 text-[9px] font-semibold">
+            <p className="m-0 mt-2.5 flex items-start gap-2 border-t border-line pt-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+              <span className="flex-none rounded-full border border-dashed border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold">
                 {g.daily.start}
               </span>
               {g.daily.note}
@@ -108,7 +108,7 @@ export function Games() {
 
         <div className="flex items-baseline justify-between">
           <h2 className="m-0 text-sm2 font-bold text-ink">{g.section.games}</h2>
-          <span className="text-[10px] text-ink3">{g.section.count}</span>
+          <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{g.section.count}</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
@@ -123,25 +123,25 @@ export function Games() {
                   className="flex flex-col items-start gap-1 text-start"
                 >
                   <span className="flex w-full items-center justify-between">
-                    <span className="text-[9.5px] font-semibold text-ink3">{c.tag}</span>
+                    <span className="text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">{c.tag}</span>
                     <Icon name={GAME_ICON[c.id] ?? 'star'} size={15} />
                   </span>
-                  <b className="text-[12.5px] font-bold text-ink">{c.title}</b>
-                  <span className="text-[10px] leading-[1.7] text-ink3">{c.sub}</span>
-                  <span className="mt-1 flex w-full items-baseline justify-between text-[9.5px] text-ink3">
+                  <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{c.title}</b>
+                  <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{c.sub}</span>
+                  <span className="mt-1 flex w-full items-baseline justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                     <span>{g.section.best}</span>
-                    <b className="text-[11.5px] font-bold text-ink2">{c.best}</b>
+                    <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{c.best}</b>
                   </span>
                 </button>
                 {open ? (
-                  <div className="mt-1 flex flex-col gap-1 border-t border-line pt-1.5 text-[9.5px] text-ink3">
+                  <div className="mt-1 flex flex-col gap-1 border-t border-line pt-1.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                     <span>
                       {c.plays} · {g.section.last}: {c.last}
                     </span>
                     <button
                       type="button"
                       onClick={() => setInviteFor(c.title)}
-                      className="mt-0.5 flex h-8 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[10.5px] font-semibold text-goldBright"
+                      className="mt-0.5 flex h-8 items-center justify-center rounded-[9px] border border-gold/40 bg-gold/[0.08] text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                     >
                       {t.invite.title}
                     </button>
@@ -157,7 +157,7 @@ export function Games() {
           <button
             type="button"
             onClick={() => setAllDuels((v) => !v)}
-            className="text-[10.5px] font-semibold text-goldBright lg:hidden"
+            className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright lg:hidden"
           >
             {allDuels ? g.section.less : g.section.duelsAll}
           </button>
@@ -177,35 +177,35 @@ export function Games() {
                 <Link
                   to={hrefFor(d.name, d.id)}
                   aria-label={d.name}
-                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-goldBright"
+                  className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright"
                 >
                   {d.name.slice(0, 1)}
                 </Link>
               ) : (
-                <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[11px] font-bold text-goldBright">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">
                   {d.name.slice(0, 1)}
                 </span>
               )}
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 {hrefFor(d.name, d.id) ? (
-                  <Link to={hrefFor(d.name, d.id)} className="block truncate text-[12px] font-bold text-ink hover:underline">
+                  <Link to={hrefFor(d.name, d.id)} className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink hover:underline">
                     {d.name}
                   </Link>
                 ) : (
-                  <b className="block truncate text-[12px] font-bold text-ink">{d.name}</b>
+                  <b className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.name}</b>
                 )}
                 <span className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-ink3">{d.score}</span>
+                  <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.score}</span>
                   {d.state === 'turn' ? (
                     <button
                       type="button"
                       onClick={() => playDuel(d.id)}
-                      className="h-7 rounded-[7px] bg-goldgrad px-2 text-[10px] font-bold text-goldInk shadow-goldBtn"
+                      className="h-7 rounded-[7px] bg-goldgrad px-2 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
                     >
                       {g.states.turn}
                     </button>
                   ) : (
-                    <span className="rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3">
+                    <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3">
                       {g.states.waiting}
                     </span>
                   )}
@@ -221,7 +221,7 @@ export function Games() {
           <button
             type="button"
             onClick={() => setAllBoard((v) => !v)}
-            className="text-[10.5px] font-semibold text-goldBright lg:hidden"
+            className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright lg:hidden"
           >
             {allBoard ? g.section.less : g.section.all}
           </button>
@@ -232,9 +232,9 @@ export function Games() {
             <div key={r.id} className="flex h-full flex-col items-center gap-1">
               {/* the rank sits above the card on one baseline, and the three cards share one height: the name
                   wraps inside its card and the points stay pinned to the bottom of every card */}
-              <span className="text-[10px] font-bold text-ink3">{r.rank}</span>
+              <span className="text-[calc(10px*var(--ui-scale,1))] font-bold text-ink3">{r.rank}</span>
               <div className="card flex w-full flex-1 flex-col items-center gap-1 p-2.5">
-                <b className="flex w-full flex-1 items-center justify-center text-center text-[11px] font-bold leading-[1.45] text-ink">
+                <b className="flex w-full flex-1 items-center justify-center text-center text-[calc(11px*var(--ui-scale,1))] font-bold leading-[1.45] text-ink">
                   {hrefFor(r.name, r.id) ? (
                     <Link to={hrefFor(r.name, r.id)} className="hover:underline">
                       {r.name}
@@ -243,7 +243,7 @@ export function Games() {
                     r.name
                   )}
                 </b>
-                <span className="text-[10px] text-ink3">{r.points}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{r.points}</span>
               </div>
             </div>
           ))}
@@ -253,22 +253,22 @@ export function Games() {
           {g.board.map((r) => (
             <li key={r.id} className="border-b border-line last:border-0">
               <div className="flex w-full items-center gap-2 py-2 text-start">
-                <span className="w-3 flex-none text-[10.5px] font-bold text-ink3">{r.rank}</span>
+                <span className="w-3 flex-none text-[calc(10.5px*var(--ui-scale,1))] font-bold text-ink3">{r.rank}</span>
                 {hrefFor(r.name, r.id) ? (
                   <Link
                     to={hrefFor(r.name, r.id)}
                     aria-label={r.name}
-                    className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-goldBright"
+                    className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright"
                   >
                     {r.name.slice(0, 1)}
                   </Link>
                 ) : (
-                  <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-goldBright">
+                  <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line bg-surface2 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright">
                     {r.name.slice(0, 1)}
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
-                  <b className="block text-[12px] font-bold leading-[1.45] text-ink">
+                  <b className="block text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.45] text-ink">
                     {hrefFor(r.name, r.id) ? (
                       <Link to={hrefFor(r.name, r.id)} className="hover:underline">
                         {r.name}
@@ -276,11 +276,11 @@ export function Games() {
                     ) : (
                       r.name
                     )}
-                    {r.id === 'b4' ? <span className="ms-1.5 text-[9px] font-semibold text-goldBright">{g.me}</span> : null}
+                    {r.id === 'b4' ? <span className="ms-1.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">{g.me}</span> : null}
                   </b>
-                  {row === r.id ? <span className="block text-[9.5px] text-ink3">{r.detail}</span> : null}
+                  {row === r.id ? <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{r.detail}</span> : null}
                 </span>
-                <b className="flex-none text-[11.5px] font-bold text-ink2">{r.points}</b>
+                <b className="flex-none text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{r.points}</b>
                 <button
                   type="button"
                   aria-expanded={row === r.id}

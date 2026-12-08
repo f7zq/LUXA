@@ -32,7 +32,7 @@ export function PrefsSwitch() {
         type="button"
         onClick={toggleLang}
         aria-label={lang === 'ar' ? t.prefs.toEnglish : t.prefs.toArabic}
-        className="grid h-9 min-w-9 place-items-center rounded-full border border-line bg-surface/80 px-2.5 font-en text-[11px] font-bold tracking-wide text-ink2 backdrop-blur transition-colors hover:text-ink"
+        className="grid h-9 min-w-9 place-items-center rounded-full border border-line bg-surface/80 px-2.5 font-en text-[calc(11px*var(--ui-scale,1))] font-bold tracking-wide text-ink2 backdrop-blur transition-colors hover:text-ink"
       >
         {lang === 'ar' ? 'EN' : 'ع'}
       </button>

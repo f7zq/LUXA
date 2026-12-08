@@ -20,8 +20,8 @@ export function MemberProfile() {
     return (
       <Shell path="/profile" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}>
         <section className="card flex flex-col gap-1.5 p-4">
-          <h1 className="m-0 text-[14px] font-bold text-ink">{p.notFound}</h1>
-          <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{p.notFoundNote}</p>
+          <h1 className="m-0 text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{p.notFound}</h1>
+          <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{p.notFoundNote}</p>
         </section>
       </Shell>
     );

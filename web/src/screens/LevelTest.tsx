@@ -50,28 +50,28 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
             <div className="flex items-center justify-between gap-3 pb-1">
-              <b className="text-[12px] font-bold text-ink">
+              <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">
                 {l.level} {LEVEL}
               </b>
-              <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2" dir="ltr">
+              <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
                 {DONE} / {UNITS.length}
               </span>
             </div>
             <ul className="m-0 flex list-none flex-col p-0">
               {UNITS.map((u) => (
                 <li key={u.id} className="flex items-center justify-between gap-3 border-t border-line py-2.5">
-                  <span className="text-[10.5px] text-ink2">
+                  <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">
                     {l.unit} {u.n} · {lang === 'ar' ? u.ar : u.en}
                   </span>
                   {u.done ? (
-                    <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[9px] font-semibold text-goldBright">
+                    <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
                       {l.done}
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => say(l.lockedToast)}
-                      className="rounded-full border border-line px-2.5 py-1 text-[9px] font-semibold text-ink3"
+                      className="rounded-full border border-line px-2.5 py-1 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3"
                     >
                       {l.pickUnit}
                     </button>
@@ -82,12 +82,12 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
           </section>
 
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3.5">
-            <h2 className="m-0 text-[12px] font-bold text-ink">{l.ctaTitle}</h2>
-            <p className="m-0 mt-1 text-[10.5px] leading-[1.9] text-ink3">{fill(l.ctaBody, { to: NEXT })}</p>
+            <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.ctaTitle}</h2>
+            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{fill(l.ctaBody, { to: NEXT })}</p>
             <button
               type="button"
               onClick={() => say(l.startToast)}
-              className="mt-3 h-11 w-full rounded-[10px] bg-goldgrad text-[11.5px] font-bold text-goldInk"
+              className="mt-3 h-11 w-full rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
             >
               {l.start}
             </button>
@@ -96,16 +96,16 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
 
         <section className="hidden lg:block">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="m-0 text-[12px] font-bold text-ink">{l.details}</h2>
-            <span className="text-[10px] font-semibold text-ink3" dir="ltr">
+            <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.details}</h2>
+            <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3" dir="ltr">
               {LEVEL} → {NEXT}
             </span>
           </div>
           <div className="mt-2 grid grid-cols-3 gap-3">
             {facts.map((f) => (
               <div key={f.id} className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
-                <span className="block text-[9.5px] text-ink3">{f.label}</span>
-                <b className="mt-1 block text-[12.5px] font-bold text-ink">{f.value}</b>
+                <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{f.label}</span>
+                <b className="mt-1 block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{f.value}</b>
               </div>
             ))}
           </div>

@@ -57,7 +57,7 @@ export function AdminBilling() {
   };
 
   const pill = (on: boolean) =>
-    'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+    'min-h-7 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
     (on ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3');
 
   const txTone = (s: Transaction['state']) =>
@@ -70,7 +70,7 @@ export function AdminBilling() {
   return (
     <AdminShell section="billing" title={d.title}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+        <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.lead}</p>
 
         <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
           {TABS.map((t) => (
@@ -80,7 +80,7 @@ export function AdminBilling() {
               onClick={() => setTab(t)}
               aria-pressed={tab === t}
               className={
-                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                 (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
               }
             >
@@ -91,8 +91,8 @@ export function AdminBilling() {
 
         {failed ? (
           <div className="card flex flex-col items-center gap-2 p-6">
-            <span className="text-[11.5px] text-ink2">{d.error}</span>
-            <button type="button" onClick={load} className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[11px] font-semibold text-goldBright">
+            <span className="text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{d.error}</span>
+            <button type="button" onClick={load} className="h-9 rounded-[8px] border border-gold/45 bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">
               {d.retry}
             </button>
           </div>
@@ -114,12 +114,12 @@ export function AdminBilling() {
                   ))}
                 </div>
                 {subList.length === 0 ? (
-                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.empty}</p>
+                  <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
                 ) : (
                   <div className="card overflow-hidden p-0">
                     <table className="w-full border-collapse">
                       <thead>
-                        <tr className="border-b border-line text-[10px] text-ink3">
+                        <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           <th className="p-2 text-start font-semibold">{d.subCols.name}</th>
                           <th className="p-2 text-start font-semibold">{d.subCols.plan}</th>
                           <th className="p-2 text-start font-semibold">{d.subCols.state}</th>
@@ -131,14 +131,14 @@ export function AdminBilling() {
                         {subList.map((r) => (
                           <tr key={r.id} className="border-b border-line last:border-0">
                             <td className="max-w-[180px] p-2">
-                              <b className="block truncate text-[11.5px] font-bold text-ink">{r.name}</b>
+                              <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{r.name}</b>
                             </td>
-                            <td className="p-2 text-[10.5px] text-ink2">{c.users.plans[r.plan]}</td>
-                            <td className="p-2 text-[10.5px] text-ink2">{d.subStates[r.state]}</td>
-                            <td dir="ltr" className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">
+                            <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{c.users.plans[r.plan]}</td>
+                            <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.subStates[r.state]}</td>
+                            <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">
                               {r.renewsAt}
                             </td>
-                            <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{r.method}</td>
+                            <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 sm:table-cell">{r.method}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -158,12 +158,12 @@ export function AdminBilling() {
                   ))}
                 </div>
                 {txList.length === 0 ? (
-                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.empty}</p>
+                  <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
                 ) : (
                   <div className="card overflow-hidden p-0">
                     <table className="w-full border-collapse">
                       <thead>
-                        <tr className="border-b border-line text-[10px] text-ink3">
+                        <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           <th className="p-2 text-start font-semibold">{d.txCols.id}</th>
                           <th className="p-2 text-start font-semibold">{d.txCols.user}</th>
                           <th className="p-2 text-start font-semibold">{d.txCols.amount}</th>
@@ -175,20 +175,20 @@ export function AdminBilling() {
                       <tbody>
                         {txList.map((r) => (
                           <tr key={r.id} className="border-b border-line last:border-0">
-                            <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">
+                            <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                               {r.id}
                             </td>
-                            <td className="max-w-[160px] truncate p-2 text-[11.5px] text-ink2">{r.user}</td>
-                            <td className="p-2 font-en text-[11px] font-bold text-ink">
-                              {r.amount === null ? <span className="text-[10px] font-normal text-ink3">{d.noAmount}</span> : r.amount.toLocaleString('en-US')}
+                            <td className="max-w-[160px] truncate p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{r.user}</td>
+                            <td className="p-2 font-en text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+                              {r.amount === null ? <span className="text-[calc(10px*var(--ui-scale,1))] font-normal text-ink3">{d.noAmount}</span> : r.amount.toLocaleString('en-US')}
                             </td>
                             <td className="p-2">
-                              <span className={'rounded-full border px-2 py-0.5 text-[9.5px] font-semibold ' + txTone(r.state)}>
+                              <span className={'rounded-full border px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' + txTone(r.state)}>
                                 {d.txStates[r.state]}
                               </span>
                             </td>
-                            <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{r.method}</td>
-                            <td dir="ltr" className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">
+                            <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 sm:table-cell">{r.method}</td>
+                            <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">
                               {r.at}
                             </td>
                           </tr>
@@ -202,11 +202,11 @@ export function AdminBilling() {
 
             {tab === 'plans' && (
               <>
-                <b className="text-[12px] font-bold text-ink">{d.priceTitle}</b>
+                <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.priceTitle}</b>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {PLAN_IDS.map((id) => (
                     <label key={id} className="card flex flex-col gap-1 p-3">
-                      <b className="text-[11.5px] font-bold text-ink">{id === 'kids' ? t.kidsLock.planName : t.subscription[id === 'm1' ? 'perMonth' : id === 'm2' ? 'perTwoMonths' : 'perYear']}</b>
+                      <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{id === 'kids' ? t.kidsLock.planName : t.subscription[id === 'm1' ? 'perMonth' : id === 'm2' ? 'perTwoMonths' : 'perYear']}</b>
                       <span className="flex items-center gap-1.5">
                         <input
                           value={prices[id] === null ? '' : String(prices[id])}
@@ -215,25 +215,25 @@ export function AdminBilling() {
                           dir="ltr"
                           placeholder={d.priceEmpty}
                           aria-label={d.pricePer[id]}
-                          className="h-8 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-2 font-en text-[12px] font-bold text-ink outline-none placeholder:text-[10.5px] placeholder:font-normal placeholder:text-ink3 focus:border-gold/60"
+                          className="h-8 min-w-0 flex-1 rounded-[8px] border border-line bg-surface2 px-2 font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-ink outline-none placeholder:text-[calc(10.5px*var(--ui-scale,1))] placeholder:font-normal placeholder:text-ink3 focus:border-gold/60"
                         />
-                        <span className="text-[10px] text-ink3">{t.subscription.currency}</span>
+                        <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.subscription.currency}</span>
                       </span>
-                      <span className="text-[10px] text-ink3">{d.pricePer[id]}</span>
+                      <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.pricePer[id]}</span>
                     </label>
                   ))}
                 </div>
-                <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.priceNote}</p>
-                <b className="mt-2 text-[12px] font-bold text-ink">{d.limitsTitle}</b>
+                <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.priceNote}</p>
+                <b className="mt-2 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.limitsTitle}</b>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {PLAN_IDS.map((id) => (
                     <div key={id} className="card flex flex-col gap-1.5 p-3">
-                      <b className="text-[11.5px] font-bold text-ink">
+                      <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">
                         {id === 'kids' ? t.kidsLock.planName : t.subscription[id === 'm1' ? 'perMonth' : id === 'm2' ? 'perTwoMonths' : 'perYear']}
                       </b>
                       {LIMIT_KEYS.map((k) => (
                         <label key={k} className="flex items-center justify-between gap-2">
-                          <span className="text-[10.5px] text-ink3">{d.limitLabels[k]}</span>
+                          <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.limitLabels[k]}</span>
                           <input
                             value={limits[id][k] === null ? '' : String(limits[id][k])}
                             onChange={(e) => setLimit(id, k, e.target.value)}
@@ -241,14 +241,14 @@ export function AdminBilling() {
                             dir="ltr"
                             placeholder={d.limitEmpty}
                             aria-label={d.limitLabels[k]}
-                            className="h-7 w-24 flex-none rounded-[7px] border border-line bg-surface2 px-2 font-en text-[11px] font-bold text-ink outline-none placeholder:text-[10px] placeholder:font-normal placeholder:text-ink3 focus:border-gold/60"
+                            className="h-7 w-24 flex-none rounded-[7px] border border-line bg-surface2 px-2 font-en text-[calc(11px*var(--ui-scale,1))] font-bold text-ink outline-none placeholder:text-[calc(10px*var(--ui-scale,1))] placeholder:font-normal placeholder:text-ink3 focus:border-gold/60"
                           />
                         </label>
                       ))}
                     </div>
                   ))}
                 </div>
-                <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.limitsNote}</p>
+                <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.limitsNote}</p>
               </>
             )}
 
@@ -256,7 +256,7 @@ export function AdminBilling() {
               <div className="card overflow-hidden p-0">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-b border-line text-[10px] text-ink3">
+                    <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       <th className="p-2 text-start font-semibold">{d.couponCols.code}</th>
                       <th className="p-2 text-start font-semibold">{d.couponCols.off}</th>
                       <th className="p-2 text-start font-semibold">{d.couponCols.used}</th>
@@ -266,14 +266,14 @@ export function AdminBilling() {
                   <tbody>
                     {coupons.map((r) => (
                       <tr key={r.code} className="border-b border-line last:border-0">
-                        <td dir="ltr" className="p-2 font-en text-[11px] font-bold text-ink">
+                        <td dir="ltr" className="p-2 font-en text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
                           {r.code}
                         </td>
-                        <td className="p-2 font-en text-[10.5px] text-ink2">{r.off}%</td>
-                        <td dir="ltr" className="p-2 font-en text-[10.5px] text-ink3">
+                        <td className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{r.off}%</td>
+                        <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                           {r.used} / {r.cap}
                         </td>
-                        <td dir="ltr" className="p-2 font-en text-[10px] text-ink3">
+                        <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           {r.expiresAt}
                         </td>
                       </tr>
@@ -285,7 +285,7 @@ export function AdminBilling() {
           </>
         )}
 
-        <p className="m-0 text-[10px] leading-[1.8] text-ink3">{d.moneyNote}</p>
+        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.moneyNote}</p>
       </div>
     </AdminShell>
   );

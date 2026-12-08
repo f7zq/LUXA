@@ -160,7 +160,7 @@ function BarSearch() {
             }}
             placeholder={d.placeholder}
             aria-label={d.label}
-            className="min-w-0 flex-1 bg-transparent text-[11.5px] text-ink outline-none placeholder:text-ink3/70"
+            className="min-w-0 flex-1 bg-transparent text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3/70"
           />
           {q ? (
             <button
@@ -175,14 +175,14 @@ function BarSearch() {
               <Icon name="close" size={12} />
             </button>
           ) : (
-            <kbd className="flex-none rounded-[5px] border border-line px-1.5 py-px font-en text-[10px] text-ink3">⌘K</kbd>
+            <kbd className="flex-none rounded-[5px] border border-line px-1.5 py-px font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">⌘K</kbd>
           )}
         </div>
         {open && term ? (
           <div className="absolute inset-x-0 top-full z-50 mt-1.5 max-h-[420px] overflow-y-auto rounded-[10px] border border-line bg-surface p-1.5 shadow-pop">
             {people.length > 0 ? (
               <div className="mb-1">
-                <span className="block px-2 py-1 text-[9.5px] font-semibold text-ink3">{d.people}</span>
+                <span className="block px-2 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">{d.people}</span>
                 {people.map((m) => (
                   <button
                     key={m.handle}
@@ -190,11 +190,11 @@ function BarSearch() {
                     onClick={() => go('/u/' + m.handle)}
                     className="flex w-full items-center gap-2 rounded-[8px] px-2 py-1.5 text-start hover:bg-surface3"
                   >
-                    <span className="grid h-6 w-6 flex-none place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-goldBright">
+                    <span className="grid h-6 w-6 flex-none place-items-center rounded-full border border-line bg-surface3 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldBright">
                       {m.initials}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[11.5px] font-semibold text-ink">{m.name}</span>
-                    <bdi dir="ltr" className="flex-none font-en text-[9.5px] text-ink3">
+                    <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink">{m.name}</span>
+                    <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                       {m.handle}
                     </bdi>
                   </button>
@@ -203,7 +203,7 @@ function BarSearch() {
             ) : null}
             {groups.map((g) => (
               <div key={g.key} className="mb-1">
-                <span className="block px-2 py-1 text-[9.5px] font-semibold text-ink3">{g.label}</span>
+                <span className="block px-2 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">{g.label}</span>
                 {g.rows.map((r) => (
                   <button
                     key={r.term}
@@ -211,10 +211,10 @@ function BarSearch() {
                     onClick={() => go(r.to)}
                     className="flex w-full items-baseline gap-2 rounded-[8px] px-2 py-1.5 text-start hover:bg-surface3"
                   >
-                    <span className="min-w-0 flex-1 truncate text-[11.5px] font-semibold text-ink">
+                    <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink">
                       {lang === 'ar' ? r.term : r.en.term}
                     </span>
-                    <span className="flex-none truncate text-[10px] text-ink3">
+                    <span className="flex-none truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       {lang === 'ar' ? r.gloss : r.en.gloss}
                     </span>
                   </button>
@@ -225,13 +225,13 @@ function BarSearch() {
               <button
                 type="button"
                 onClick={() => go('/search?q=' + encodeURIComponent(q.trim()))}
-                className="mt-0.5 flex w-full items-center justify-between rounded-[8px] border-t border-line px-2 py-2 text-[10.5px] font-semibold text-goldBright"
+                className="mt-0.5 flex w-full items-center justify-between rounded-[8px] border-t border-line px-2 py-2 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
               >
                 <span>{d.all}</span>
                 <span aria-hidden="true">↗</span>
               </button>
             ) : (
-              <p className="m-0 px-2 py-3 text-center text-[10.5px] text-ink3">{d.none}</p>
+              <p className="m-0 px-2 py-3 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.none}</p>
             )}
           </div>
         ) : null}
@@ -288,7 +288,7 @@ export function TopBar() {
             >
               <Icon name="bell" size={17} />
               {unread ? (
-                <span className="absolute -top-0.5 end-0 grid h-[15px] min-w-[15px] place-items-center rounded-full bg-gold px-[3px] font-en text-[9px] font-bold text-goldInk">
+                <span className="absolute -top-0.5 end-0 grid h-[15px] min-w-[15px] place-items-center rounded-full bg-gold px-[3px] font-en text-[calc(9px*var(--ui-scale,1))] font-bold text-goldInk">
                   {unread}
                 </span>
               ) : null}
@@ -298,13 +298,13 @@ export function TopBar() {
           <>
             <Link
               to="/login"
-              className="order-2 hidden h-9 flex-none items-center rounded-full border border-line px-3.5 text-[11.5px] font-semibold text-ink2 sm:flex lg:order-3"
+              className="order-2 hidden h-9 flex-none items-center rounded-full border border-line px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2 sm:flex lg:order-3"
             >
               {t.landing.nav.login}
             </Link>
             <Link
               to="/register"
-              className="order-3 flex h-9 flex-none items-center rounded-full bg-goldgrad px-3.5 text-[11.5px] font-bold text-goldInk shadow-goldBtn lg:order-4"
+              className="order-3 flex h-9 flex-none items-center rounded-full bg-goldgrad px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn lg:order-4"
             >
               {t.auth.register.title}
             </Link>
@@ -392,7 +392,7 @@ export function TabBar({ path }: { path: string }) {
               key={tab.to}
               to={target(tab.to)}
               aria-current={on ? 'page' : undefined}
-              className={'relative flex flex-col items-center gap-1 pt-0.5 text-[10px] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
+              className={'relative flex flex-col items-center gap-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (on ? 'text-gold' : 'text-ink3')}
             >
               {on ? <span className="absolute top-0 h-[3px] w-[26px] rounded-full bg-gold" /> : null}
               <Icon name={icon(tab.to)} />
@@ -404,7 +404,7 @@ export function TabBar({ path }: { path: string }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className={'flex flex-col items-center gap-1 pt-0.5 text-[10px] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (open ? 'text-gold' : 'text-ink3')}
+          className={'flex flex-col items-center gap-1 pt-0.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.35] tracking-[-0.01em] whitespace-nowrap [&_svg]:h-[22px] [&_svg]:w-[22px] ' + (open ? 'text-gold' : 'text-ink3')}
         >
           <Icon name="dots" />
           <span>{t.nav.more}</span>
@@ -418,10 +418,10 @@ function PlusCard() {
   const { t } = useI18n();
   return (
     <Link to="/subscription" className="flex items-center gap-2.5 rounded-lg border border-lineWarm bg-surface px-3.5 py-3">
-      <span className="grid h-[26px] w-[26px] place-items-center rounded-full border border-gold/40 text-[13px] font-bold text-goldBright">✦</span>
+      <span className="grid h-[26px] w-[26px] place-items-center rounded-full border border-gold/40 text-[calc(13px*var(--ui-scale,1))] font-bold text-goldBright">✦</span>
       <span>
         <b className="block text-sm2">{t.nav.plus.title}</b>
-        <small className="block text-[10px] text-ink3">{t.nav.plus.sub}</small>
+        <small className="block text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.nav.plus.sub}</small>
       </span>
       <span className="ms-auto text-ink3" aria-hidden="true">↗</span>
     </Link>
@@ -443,7 +443,7 @@ export function SideNav({ path, flush = false }: { path: string; flush?: boolean
       <nav className="flex flex-col gap-[18px] lg:flex-1" aria-label={t.nav.aria}>
         {t.nav.groups.map((g) => (
           <div key={g.title} className="flex flex-col gap-1">
-            <span className="px-3 pb-1 text-[11px] text-ink3">{g.title}</span>
+            <span className="px-3 pb-1 text-[calc(11px*var(--ui-scale,1))] text-ink3">{g.title}</span>
             {g.items.map((it) => {
               const on = isOn(path, target(it.to));
               return (
@@ -493,7 +493,7 @@ export function SideColumn() {
       <section className="card-warm p-3.5">
         {/* the Arabic name leads and the English label rides under it: the interface reads in Arabic first */}
         <h2 className="m-0 text-base2 font-bold">{t.side.learningTitle}</h2>
-        <span dir="ltr" className="mb-1.5 mt-1 block font-en text-[8.5px] font-bold uppercase tracking-[0.16em] text-gold">
+        <span dir="ltr" className="mb-1.5 mt-1 block font-en text-[calc(8.5px*var(--ui-scale,1))] font-bold uppercase tracking-[0.16em] text-gold">
           {t.side.learningKicker}
         </span>
         <p className="mb-3 text-meta leading-[1.8] text-ink3">{t.side.learningText}</p>
@@ -521,7 +521,7 @@ export function SideColumn() {
             </span>
             <span>
               <b className="block text-sm2">{r.title}</b>
-              <small className="block text-[10px] text-ink3">{r.sub}</small>
+              <small className="block text-[calc(10px*var(--ui-scale,1))] text-ink3">{r.sub}</small>
             </span>
             <span className="ms-auto text-ink3" aria-hidden="true">↗</span>
           </Link>
@@ -533,7 +533,7 @@ export function SideColumn() {
 
       {/* The plus card lives in the navigation column, beside the account items; drawing it here as well put the
           same card on both sides of one screen. This column closes on the note. */}
-      <p className="mt-auto px-1 text-[11px] leading-[1.9] text-ink3">{t.side.note}</p>
+      <p className="mt-auto px-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{t.side.note}</p>
     </aside>
   );
 }
@@ -618,7 +618,7 @@ export function Shell({
                 <button
                   type="button"
                   onClick={goBack}
-                  className="inline-flex h-8 flex-none items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 text-[11.5px] font-semibold text-goldBright"
+                  className="inline-flex h-8 flex-none items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                 >
                   <span className="back-chevron">
                     <Icon name="chevron" size={12} />
@@ -633,7 +633,7 @@ export function Shell({
               <button
                 type="button"
                 onClick={goBack}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 text-[11.5px] font-semibold text-goldBright"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.09] px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright"
               >
                 <span className="back-chevron">
                   <Icon name="chevron" size={12} />

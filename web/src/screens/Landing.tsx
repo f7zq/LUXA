@@ -27,7 +27,7 @@ function Orbit() {
       <div className="absolute left-1/2 top-1/2 flex h-[96px] w-[96px] lg:h-[112px] lg:w-[112px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.06] text-gold [&_svg]:h-7 [&_svg]:w-7 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.8]">
         <span className="orbit-glow pointer-events-none absolute inset-0 rounded-full" aria-hidden="true" />
         <LogoMark />
-        <span dir="ltr" className="font-en whitespace-nowrap text-[6.5px] font-bold tracking-[0.12em] text-goldBright lg:text-[7.5px]">{o.orbit}</span>
+        <span dir="ltr" className="font-en whitespace-nowrap text-[calc(6.5px*var(--ui-scale,1))] font-bold tracking-[0.12em] text-goldBright lg:text-[calc(7.5px*var(--ui-scale,1))]">{o.orbit}</span>
       </div>
 
       {o.cards.map((card, i) => (
@@ -53,8 +53,8 @@ function Orbit() {
                     <Icon name={ORBIT_ICONS[i]} />
                   </span>
                   <span>
-                    <b className="block text-[11px] leading-tight text-ink">{card.title}</b>
-                    <small className="block text-[9.5px] leading-tight text-ink3">{card.sub}</small>
+                    <b className="block text-[calc(11px*var(--ui-scale,1))] leading-tight text-ink">{card.title}</b>
+                    <small className="block text-[calc(9.5px*var(--ui-scale,1))] leading-tight text-ink3">{card.sub}</small>
                   </span>
                 </div>
               </div>
@@ -111,8 +111,8 @@ export function Landing() {
       <main className="mx-auto w-full max-w-[1260px] flex-1 px-4 pb-10 lg:px-8 lg:pb-7">
         <section className="pt-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:pt-5">
           <div className="text-start">
-            <span className="text-[11px] font-bold text-gold">{l.hero.eyebrow}</span>
-            <h1 className="mb-0 mt-2 text-[30px] font-bold leading-[1.35] lg:text-[42px] lg:leading-[1.45]">
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-bold text-gold">{l.hero.eyebrow}</span>
+            <h1 className="mb-0 mt-2 text-[calc(30px*var(--ui-scale,1))] font-bold leading-[1.35] lg:text-[calc(42px*var(--ui-scale,1))] lg:leading-[1.45]">
               {l.hero.titleA}
               <br />
               <span className="text-goldBright">{l.hero.titleB}</span>
@@ -140,7 +140,7 @@ export function Landing() {
                 <Face />
                 <Face />
               </span>
-              <span className="text-[11px] text-ink3">{l.hero.proof}</span>
+              <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{l.hero.proof}</span>
             </div>
           </div>
 
@@ -149,7 +149,7 @@ export function Landing() {
 
         <section className="mt-7 lg:mt-6 lg:mx-auto lg:max-w-[720px]">
           <div className="text-start">
-            <span className="text-[11px] font-bold text-gold">{l.section.eyebrow}</span>
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-bold text-gold">{l.section.eyebrow}</span>
             <h2 className="mb-0 mt-2 text-title font-bold">{l.section.title}</h2>
             <p className="mb-0 mt-1.5 text-meta text-ink3">{l.section.sub}</p>
           </div>
@@ -167,7 +167,7 @@ export function Landing() {
                   </span>
                   <div className="min-w-0 lg:w-full lg:text-start">
                     <b className="block text-sm2 text-ink lg:text-base2">{card.title}</b>
-                    <p className="mb-0 mt-1 text-[11.5px] leading-[1.8] text-ink3 lg:text-meta">{card.body}</p>
+                    <p className="mb-0 mt-1 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.8] text-ink3 lg:text-meta">{card.body}</p>
                   </div>
                 </div>
               </Link>
@@ -177,8 +177,8 @@ export function Landing() {
 
         <section className="land-band mt-5 rounded-2xl border border-gold/25 bg-surface px-4 py-4 lg:mt-6 lg:flex lg:items-center lg:justify-between lg:px-7 lg:py-5">
           <div className="text-start">
-            <span className="text-[11px] font-bold text-gold">{l.band.eyebrow}</span>
-            <h2 className="mb-0 mt-2 text-[20px] font-bold lg:text-title">{l.band.title}</h2>
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-bold text-gold">{l.band.eyebrow}</span>
+            <h2 className="mb-0 mt-2 text-[calc(20px*var(--ui-scale,1))] font-bold lg:text-title">{l.band.title}</h2>
           </div>
           <Link
             to="/register"
@@ -191,7 +191,7 @@ export function Landing() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-none flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-3.5 text-[11px] text-ink3 lg:flex-row-reverse lg:justify-between lg:px-8 lg:py-5">
+        <div className="mx-auto flex max-w-none flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-3.5 text-[calc(11px*var(--ui-scale,1))] text-ink3 lg:flex-row-reverse lg:justify-between lg:px-8 lg:py-5">
           <nav className="flex flex-wrap items-center justify-center gap-2.5 lg:gap-5" aria-label={t.nav.aria}>
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
               {l.footer.terms}

@@ -49,7 +49,7 @@ export function Review() {
         <TrainHead kicker={r.kicker} index={i + 1} total={cards.length} />
 
         <MediaCard src="/images/word.jpg" word={card.word} phonetic={card.phonetic} onPlay={() => speak(card.word)} playLabel={r.title} />
-        <p className="m-0 text-center text-[11.5px] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>
+        <p className="m-0 text-center text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{lang === 'ar' ? card.ar : card.en}</p>
 
         <RowsCard title={r.question} kicker={`${cards.length}`} rows={r.rows} />
 
@@ -63,7 +63,7 @@ export function Review() {
           }}
           right={{ label: r.keep, onClick: () => next(r.keepToast) }}
         />
-        <p className="m-0 text-center text-[10px] leading-[1.8] text-ink3">{r.note}</p>
+        <p className="m-0 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{r.note}</p>
       </div>
 
       {toast ? <Toast text={toast} /> : null}

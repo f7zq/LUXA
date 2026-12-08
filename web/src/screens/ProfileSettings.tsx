@@ -49,8 +49,8 @@ function ToggleRow({ title, sub, on, onChange }: { title: string; sub: string; o
   return (
     <div className="flex items-center gap-3 px-3.5 py-3">
       <span className="min-w-0 flex-1">
-        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
-        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+        <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
+        <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
       </span>
       <Switch on={on} label={title} onChange={onChange} />
     </div>
@@ -64,8 +64,8 @@ function LinkRow({ icon, title, sub, onClick }: { icon: IconName; title: string;
         <Icon name={icon} size={17} />
       </span>
       <span className="min-w-0 flex-1">
-        <b className="block truncate text-[12.5px] font-bold text-ink">{title}</b>
-        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+        <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
+        <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
       </span>
       <span className="flex-none text-ink3" aria-hidden="true">
         <Icon name="arrowUpRight" size={13} />
@@ -77,7 +77,7 @@ function LinkRow({ icon, title, sub, onClick }: { icon: IconName; title: string;
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1.5">
-      <h2 className="m-0 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2>
+      <h2 className="m-0 px-1 text-[calc(11px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2>
       <div className="card divide-y divide-line overflow-hidden p-0">{children}</div>
     </section>
   );
@@ -235,8 +235,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
     return (
       <div className="flex flex-col gap-2 px-3.5 py-3">
         <span>
-          <b className="block text-[12.5px] font-bold text-ink">{copy.title}</b>
-          <span className="block text-[10.5px] leading-[1.75] text-ink3">{copy.sub}</span>
+          <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{copy.title}</b>
+          <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{copy.sub}</span>
         </span>
         <div className="flex gap-1.5">
           {(['everyone', 'followers', 'me'] as const).map((opt) => (
@@ -249,7 +249,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 say(s.saved);
               }}
               className={
-                'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+                'h-8 flex-1 rounded-full text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                 (privacy[key] === opt ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
               }
             >
@@ -288,14 +288,14 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
 
         <Section title={s.sections.account}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <b className="text-[12.5px] font-bold text-ink">{s.profileForm.title}</b>
-            <span className="text-[10px] leading-[1.8] text-ink3">{s.profileForm.sub}</span>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s.profileForm.title}</b>
+            <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{s.profileForm.sub}</span>
             <div className="flex items-center gap-3">
               <span className="grid h-14 w-14 flex-none place-items-center overflow-hidden rounded-full border border-gold/50 bg-surface2 text-goldBright">
                 {store.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={store.profile.avatar} alt="" className="h-full w-full object-cover" /> : <Icon name="user" size={20} />}
               </span>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => avatarFile.current?.click()} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
+                <button type="button" onClick={() => avatarFile.current?.click()} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink">
                   {af.avatarAdd}
                 </button>
                 {store.profile.avatar ? (
@@ -305,7 +305,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                       setProfile({ avatar: '' });
                       say(s.saved);
                     }}
-                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink2"
+                    className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
                     {af.avatarRemove}
                   </button>
@@ -336,7 +336,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               </div>
             </div>
             <label className="flex flex-col gap-1">
-              <span className="text-[10.5px] font-semibold text-ink2">{s.profileForm.name}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{s.profileForm.name}</span>
               <input
                 data-pf="name"
                 value={name}
@@ -346,14 +346,14 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               />
             </label>
             <label className="flex flex-col gap-1">
-              <span className="text-[10.5px] font-semibold text-ink2">{s.profileForm.bio}</span>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{s.profileForm.bio}</span>
               <textarea
                 data-pf="bio"
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 rows={3}
                 placeholder={s.profileForm.bio}
-                className="w-full resize-none rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[11.5px] leading-[1.8] text-ink outline-none placeholder:text-ink3"
+                className="w-full resize-none rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.8] text-ink outline-none placeholder:text-ink3"
               />
             </label>
             <button
@@ -369,8 +369,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
             </button>
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
-            <b className="text-[12.5px] font-bold text-ink">{af.settingsTitle}</b>
-            <span className="text-[10px] font-semibold text-ink2">{af.gender}</span>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{af.settingsTitle}</b>
+            <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2">{af.gender}</span>
             <div className="flex gap-2">
               {(['female', 'male'] as const).map((g) => (
                 <button
@@ -384,7 +384,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                   className={
                     /* both options read as controls, and the chosen one carries the gold edge and fill: a plain
                        option used to sit on the card with no surface behind it and looked like loose text */
-                    'h-9 flex-1 rounded-[10px] border text-[11.5px] font-semibold ' +
+                    'h-9 flex-1 rounded-[10px] border text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
                     (store.profile.gender === g
                       ? 'border-gold bg-gold/10 font-bold text-goldBright'
                       : 'border-line bg-surface2 text-ink2')
@@ -394,21 +394,21 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 </button>
               ))}
             </div>
-            <span className="mt-1 text-[10px] font-semibold text-ink2">{af.username}</span>
+            <span className="mt-1 text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2">{af.username}</span>
             <span
               className="flex items-center overflow-hidden rounded-[10px] border border-line bg-surface2 focus-within:border-gold"
               dir="ltr"
             >
-              <b className="px-3 text-[12px] text-goldBright">{HANDLE_PREFIX}</b>
+              <b className="px-3 text-[calc(12px*var(--ui-scale,1))] text-goldBright">{HANDLE_PREFIX}</b>
               <input
                 value={uname}
                 onChange={(e) => setUname(cleanUsername(e.target.value.replace(/\s/g, '')))}
                 maxLength={20}
                 aria-label={af.username}
-                className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[12px] text-ink outline-none"
+                className="h-10 min-w-0 flex-1 bg-transparent pe-3 text-[calc(12px*var(--ui-scale,1))] text-ink outline-none"
               />
             </span>
-            <span role="status" className={'text-[10px] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
+            <span role="status" className={'text-[calc(10px*var(--ui-scale,1))] ' + (checkUsername(uname) === 'ok' ? 'text-ink3' : 'text-danger')}>
               {checkUsername(uname) === 'ok' ? af.usernameRules : checkUsername(uname) === 'reserved' ? af.usernameReserved : af.usernameInvalid}
             </span>
             <button
@@ -418,11 +418,11 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 setProfile({ username: uname });
                 say(af.usernameSaved);
               }}
-              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+              className="h-9 rounded-[10px] border border-gold/45 bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
             >
               {checkUsername(uname) === 'ok' && uname === store.profile.username ? af.usernameSaved : s.profileForm.save}
             </button>
-            <span className="mt-1 flex items-center justify-between text-[10.5px] text-ink3">
+            <span className="mt-1 flex items-center justify-between text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
               <span>{af.birth}</span>
               <b className="font-semibold text-ink2">
                 {store.profile.birthDate
@@ -433,7 +433,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
           </div>
           {editing ? (
             <div className="flex flex-col gap-2 px-3.5 py-3">
-              <b className="text-[12.5px] font-bold text-ink">{s.email.title}</b>
+              <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s.email.title}</b>
               <input
                 autoFocus
                 value={draft}
@@ -449,7 +449,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                   (bad ? 'border-danger' : 'border-gold/45')
                 }
               />
-              {bad ? <span className="text-[10.5px] text-danger">{s.email.bad}</span> : null}
+              {bad ? <span className="text-[calc(10.5px*var(--ui-scale,1))] text-danger">{s.email.bad}</span> : null}
               <div className="flex items-center gap-2">
                 <button type="button" onClick={saveEmail} className="h-9 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
                   {s.email.save}
@@ -500,8 +500,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               {devices.map((d) => (
                 <li key={d.id} className="flex items-center gap-2 rounded-[10px] border border-line bg-surface2 px-3 py-2">
                   <span className="min-w-0 flex-1">
-                    <b className="block truncate text-[11.5px] font-bold text-ink">{d.name}</b>
-                    <span className="block text-[10px] text-ink3">{d.meta}</span>
+                    <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.name}</b>
+                    <span className="block text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.meta}</span>
                   </span>
                   <button
                     type="button"
@@ -509,7 +509,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                       setDevices((list) => list.filter((x) => x.id !== d.id));
                       say(s.devices.outDone);
                     }}
-                    className="h-8 flex-none rounded-[8px] border border-line px-2.5 text-[10.5px] font-semibold text-ink2"
+                    className="h-8 flex-none rounded-[8px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
                     {s.devices.out}
                   </button>
@@ -532,7 +532,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
         <Section title={af.verificationTitle}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span className="flex items-center gap-2">
-              <b className="text-[12.5px] font-bold text-ink">
+              <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">
                 {store.verification.status === 'verified' ? af.verified : store.verification.status === 'pending' ? af.pending : af.unverified}
               </b>
               <VerifiedBadge memberId="self" />
@@ -550,17 +550,17 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               </button>
             ) : null}
             {store.verification.status === 'pending' ? (
-              <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{af.pendingNote}</p>
+              <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.pendingNote}</p>
             ) : null}
-            <p className="m-0 text-[10px] leading-[1.8] text-ink3">{af.verificationNote}</p>
+            <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.verificationNote}</p>
           </div>
         </Section>
 
         <Section title={s.sections.appearance}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
-              <b className="block text-[12.5px] font-bold text-ink">{s.theme.title}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{s.theme.sub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s.theme.title}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{s.theme.sub}</span>
             </span>
             {/* The themes are folded into one row that names the one in use. The full list opens under it and folds
                 back the moment a theme is picked, so the section never runs past a screen. */}
@@ -575,7 +575,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               }
             >
               <span aria-hidden="true" className="h-5 w-5 flex-none rounded-full border border-line" style={{ background: SWATCH[themeChoice] }} />
-              <b className="min-w-0 flex-1 text-[12px] font-bold text-ink">{t.themeModes[themeChoice]}</b>
+              <b className="min-w-0 flex-1 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{t.themeModes[themeChoice]}</b>
               <span className={'flex-none text-ink3 transition-transform ' + (themeOpen ? 'rotate-180' : '')}>
                 <Icon name="chevron" size={13} />
               </span>
@@ -601,8 +601,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                       }
                     >
                       <span aria-hidden="true" className="h-4 w-4 flex-none rounded-full border border-line" style={{ background: SWATCH[mode] }} />
-                      <b className={'flex-none text-[11.5px] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
-                      <span className="min-w-0 flex-1 text-[10px] leading-[1.5] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
+                      <b className={'flex-none text-[calc(11.5px*var(--ui-scale,1))] font-bold ' + (active ? 'text-goldBright' : 'text-ink')}>{t.themeModes[mode]}</b>
+                      <span className="min-w-0 flex-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.5] text-ink3">{t.themeModes[(mode + 'Sub') as keyof typeof t.themeModes]}</span>
                       <span className={'flex-none ' + (active ? 'text-goldBright' : 'text-transparent')} aria-hidden={!active}>
                         <Icon name="check" size={13} />
                       </span>
@@ -621,10 +621,10 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
             className="flex w-full items-center gap-3 px-3.5 py-3 text-start"
           >
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{s.lang.title}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">{s.lang.sub}</span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s.lang.title}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{s.lang.sub}</span>
             </span>
-            <span className="flex-none text-[11px] font-semibold text-goldBright">{LANGS.find((v) => v.code === lang)?.native}</span>
+            <span className="flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">{LANGS.find((v) => v.code === lang)?.native}</span>
             <span className="flex-none text-ink3">
               <Icon name="chevron" size={13} />
             </span>
@@ -634,8 +634,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
         <Section title={s.sections.notifications}>
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
-              <b className="block text-[12.5px] font-bold text-ink">{s.browser.title}</b>
-              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{s.browser.title}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">
                 {perm === 'unsupported' ? s.browser.unsupported : perm === 'denied' ? s.browser.denied : perm === 'granted' ? s.browser.on : s.browser.off}
               </span>
             </span>
@@ -660,13 +660,13 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 onClick={() =>
                   pushNotification({ id: String(Date.now()), title: s.browser.testTitle, body: s.browser.testBody, kind: 'comments' })
                 }
-                className="h-9 w-full rounded-[10px] border border-gold/45 text-[11.5px] font-semibold text-goldBright"
+                className="h-9 w-full rounded-[10px] border border-gold/45 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright"
               >
                 {s.browser.test}
               </button>
             </div>
           ) : null}
-          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{s.notifPrefs.note}</p>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{s.notifPrefs.note}</p>
           {s.notifPrefs.rows.map((row) => (
             <ToggleRow
               key={row.id}
@@ -721,7 +721,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
           <div className="flex max-h-[78vh] w-full max-w-[360px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
             <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
               <h2 className="m-0 text-base2 font-bold text-ink">{s.lang.pick}</h2>
-              <button type="button" onClick={() => setDialog(null)} className="text-[10.5px] font-semibold text-goldBright">
+              <button type="button" onClick={() => setDialog(null)} className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
                 {s.lang.close}
               </button>
             </div>
@@ -747,7 +747,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 if (!rows.length) return null;
                 return (
                   <li key={group.key} className="border-b border-line last:border-b-0">
-                    <p className="m-0 px-3.5 pb-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
+                    <p className="m-0 px-3.5 pb-1 pt-2 text-[calc(9px*var(--ui-scale,1))] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
                     <ul className="m-0 flex list-none flex-col p-0">
                       {rows.map((v) => (
                         <li key={v.code}>
@@ -760,8 +760,8 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                             className="flex w-full items-center gap-2.5 px-3.5 py-2 text-start"
                           >
                             <span className="flex min-w-0 flex-1 flex-col">
-                              <b className={'text-[12.5px] font-bold ' + (lang === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
-                              <span className="text-[10px] text-ink3">{v.english}</span>
+                              <b className={'text-[calc(12.5px*var(--ui-scale,1))] font-bold ' + (lang === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
+                              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{v.english}</span>
                             </span>
                             {lang === v.code ? (
                               <span className="flex-none text-goldBright">
@@ -798,7 +798,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
               />
             ))}
-            {pwError ? <p className="m-0 mt-2 text-[10.5px] text-danger">{pwError}</p> : null}
+            {pwError ? <p className="m-0 mt-2 text-[calc(10.5px*var(--ui-scale,1))] text-danger">{pwError}</p> : null}
             <div className="mt-3 flex items-center gap-2">
               <button type="button" onClick={savePassword} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
                 {s.password.save}
@@ -815,7 +815,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
         <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.signoutTitle}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{s.signoutTitle}</h2>
-            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{s.signoutBody}</p>
+            <p className="m-0 mt-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{s.signoutBody}</p>
             <div className="mt-4 flex items-center gap-2">
               <button type="button" onClick={() => { signOut(); nav('/login'); }} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
                 {s.signoutConfirm}
@@ -832,7 +832,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
         <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={s.delete.modalTitle}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-danger/45 bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{s.delete.modalTitle}</h2>
-            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{s.delete.modalBody}</p>
+            <p className="m-0 mt-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{s.delete.modalBody}</p>
             <input
               autoFocus
               value={typed}
@@ -841,7 +841,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               placeholder={s.delete.ph}
               className="mt-3 h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
             />
-            <p className="m-0 mt-2 text-[10.5px] text-ink3">{s.delete.placeholder}</p>
+            <p className="m-0 mt-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{s.delete.placeholder}</p>
             <div className="mt-3 flex items-center gap-2">
               <button
                 type="button"
@@ -879,7 +879,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
         >
           <div className="flex max-h-[88vh] w-full max-w-[380px] flex-col overflow-y-auto rounded-[14px] border border-gold/35 bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{af.photoConfirmTitle}</h2>
-            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{af.photoConfirmAsk}</p>
+            <p className="m-0 mt-2 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{af.photoConfirmAsk}</p>
             <div className="mt-3 flex flex-col items-center gap-2">
               <div
                 dir="ltr"
@@ -916,7 +916,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 />
               </div>
               <div className="flex w-full items-center gap-2">
-                <span className="text-[10.5px] font-semibold text-ink3">{af.photoZoom}</span>
+                <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink3">{af.photoZoom}</span>
                 <input
                   type="range"
                   min={1}
@@ -938,12 +938,12 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                     setZoom(1);
                     setPos(centred(picked.width, picked.height, 1));
                   }}
-                  className="h-7 flex-none rounded-full border border-line bg-surface2 px-2.5 text-[10px] font-semibold text-ink2"
+                  className="h-7 flex-none rounded-full border border-line bg-surface2 px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2"
                 >
                   {af.photoReset}
                 </button>
               </div>
-              <span className="text-center text-[10px] leading-[1.7] text-ink3">{af.photoAdjustHint}</span>
+              <span className="text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{af.photoAdjustHint}</span>
             </div>
             <input
               autoFocus
@@ -954,7 +954,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
               placeholder={af.photoConfirmWord}
               className="mt-3 h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
             />
-            <p className="m-0 mt-2 text-[10.5px] leading-[1.8] text-ink3">{af.photoConfirmHint}</p>
+            <p className="m-0 mt-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.photoConfirmHint}</p>
             <div className="mt-3 flex items-center gap-2">
               <button
                 type="button"
@@ -990,7 +990,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                 {af.photoConfirmCancel}
               </button>
             </div>
-            <p className="m-0 mt-2 text-[10px] leading-[1.8] text-ink3">{af.photoCancelNote}</p>
+            <p className="m-0 mt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{af.photoCancelNote}</p>
           </div>
         </div>
       ) : null}

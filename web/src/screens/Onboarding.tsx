@@ -37,7 +37,7 @@ export function Onboarding() {
         <section className="card flex flex-col gap-2 p-3.5">
           <b className="text-sm2 font-bold text-ink">{d.langTitle}</b>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11.5px] text-ink2">{lang === 'ar' ? 'العربية' : 'English'}</span>
+            <span className="text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{lang === 'ar' ? 'العربية' : 'English'}</span>
             <PrefsSwitch />
           </div>
         </section>
@@ -52,7 +52,7 @@ export function Onboarding() {
                 aria-pressed={picked.includes(i)}
                 onClick={() => toggle(i)}
                 className={
-                  'rounded-full border px-3 py-1.5 text-[11.5px] font-semibold ' +
+                  'rounded-full border px-3 py-1.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
                   (picked.includes(i) ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
                 }
               >
@@ -72,7 +72,7 @@ export function Onboarding() {
                 aria-pressed={level === i}
                 onClick={() => setLevel(i)}
                 className={
-                  'flex items-center justify-between rounded-[10px] border px-3 py-2.5 text-[12px] font-semibold ' +
+                  'flex items-center justify-between rounded-[10px] border px-3 py-2.5 text-[calc(12px*var(--ui-scale,1))] font-semibold ' +
                   (level === i ? 'border-gold/60 bg-gold/[0.09] text-goldBright' : 'border-line bg-surface2 text-ink2')
                 }
               >
@@ -90,7 +90,7 @@ export function Onboarding() {
         >
           {d.start}
         </button>
-        <button type="button" onClick={() => finish('/')} className="text-[11px] font-semibold text-ink3">
+        <button type="button" onClick={() => finish('/')} className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">
           {d.skip}
         </button>
       </div>

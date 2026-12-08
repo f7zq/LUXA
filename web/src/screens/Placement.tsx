@@ -65,7 +65,7 @@ export function Placement() {
               aria-pressed={mode === m.key}
               onClick={() => setMode(m.key)}
               className={
-                'h-10 w-full rounded-[10px] px-2 text-[11px] font-semibold ' +
+                'h-10 w-full rounded-[10px] px-2 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                 (mode === m.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
               }
             >
@@ -80,14 +80,14 @@ export function Placement() {
         <div className="flex flex-col gap-3">
           <header className="flex flex-col items-end gap-1 pt-1">
             <Eyebrow ar="" en={p.kicker} />
-            <span className="mt-0.5 text-[10.5px] text-ink3">{p.subtitle}</span>
+            <span className="mt-0.5 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{p.subtitle}</span>
           </header>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold text-ink2" dir="ltr">
+            <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
               {fill(p.progress, { n: step })}
             </span>
-            <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2">{p.roundChip}</span>
+            <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{p.roundChip}</span>
           </div>
 
           <div className="flex h-1 w-full overflow-hidden rounded-full bg-surface2">
@@ -95,8 +95,8 @@ export function Placement() {
           </div>
 
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-4">
-            <span className="block text-[9.5px] text-ink3">{p.prompt}</span>
-            <p className="m-0 mt-2 text-center text-[12.5px] leading-[1.9] text-ink" dir="ltr">
+            <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{p.prompt}</span>
+            <p className="m-0 mt-2 text-center text-[calc(12.5px*var(--ui-scale,1))] leading-[1.9] text-ink" dir="ltr">
               {item.sentence}
             </p>
           </section>
@@ -115,13 +115,13 @@ export function Placement() {
                 >
                   <span
                     className={
-                      'grid h-5 w-5 flex-none place-items-center rounded-full text-[9.5px] font-bold ' +
+                      'grid h-5 w-5 flex-none place-items-center rounded-full text-[calc(9.5px*var(--ui-scale,1))] font-bold ' +
                       (picked === i ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink3')
                     }
                   >
                     {i + 1}
                   </span>
-                  <span className="text-[12px] font-semibold text-ink" dir="ltr">
+                  <span className="text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink" dir="ltr">
                     {opt}
                   </span>
                 </button>
@@ -132,35 +132,35 @@ export function Placement() {
           <button
             type="button"
             onClick={() => say(p.easierToast)}
-            className="h-11 w-full rounded-[10px] border border-line bg-surface text-[11.5px] font-semibold text-ink2"
+            className="h-11 w-full rounded-[10px] border border-line bg-surface text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
           >
             {p.easier}
           </button>
         </div>
 
         <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
-          <h2 className="m-0 text-[12px] font-bold text-ink">{p.about.title}</h2>
+          <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{p.about.title}</h2>
           <ul className="m-0 mt-1 flex list-none flex-col p-0">
             <li className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[10.5px] text-ink2">{p.about.round}</span>
-              <b className="text-[11px] font-bold text-ink">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{p.about.round}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
                 3 {p.about.of} 3
               </b>
             </li>
             <li className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[10.5px] text-ink2">{p.about.left}</span>
-              <b className="text-[11px] font-bold text-ink" dir="ltr">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{p.about.left}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                 {TOTAL - step}
               </b>
             </li>
             <li className="flex items-center justify-between gap-3 py-2">
-              <span className="text-[10.5px] text-ink2">{p.about.time}</span>
-              <b className="text-[11px] font-bold text-ink">
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{p.about.time}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
                 4 {p.about.minutes}
               </b>
             </li>
           </ul>
-          <p className="m-0 mt-1 text-[9.5px] leading-[1.8] text-ink3">{p.about.note}</p>
+          <p className="m-0 mt-1 text-[calc(9.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{p.about.note}</p>
         </section>
       </div>
       )}

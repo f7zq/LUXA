@@ -20,7 +20,7 @@ export function AccountSteps({ current }: { current: 1 | 2 | 3 }) {
             <span className="flex w-full items-center">
               <span
                 className={
-                  'grid h-6 w-6 flex-none place-items-center rounded-full border text-[10px] font-bold ' +
+                  'grid h-6 w-6 flex-none place-items-center rounded-full border text-[calc(10px*var(--ui-scale,1))] font-bold ' +
                   (done || active ? 'border-gold bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink3')
                 }
               >
@@ -31,7 +31,7 @@ export function AccountSteps({ current }: { current: 1 | 2 | 3 }) {
             </span>
             {/* The label sits under the whole step, not inside the dot's column, so a longer step name has the
                 full width to wrap into instead of being cut off at 390 px. */}
-            <span className={'w-full text-balance px-0.5 text-center text-[9px] leading-tight ' + (active ? 'font-bold text-goldBright' : 'text-ink3')}>
+            <span className={'w-full text-balance px-0.5 text-center text-[calc(9px*var(--ui-scale,1))] leading-tight ' + (active ? 'font-bold text-goldBright' : 'text-ink3')}>
               {label}
             </span>
           </li>

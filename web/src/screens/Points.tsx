@@ -32,7 +32,7 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
         <section className="card p-4">
           <span className="text-meta text-ink3">{d.balance}</span>
           <div className="mt-1 flex items-end gap-2">
-            <b className="font-en text-[34px] font-bold leading-none text-ink">{s.points}</b>
+            <b className="font-en text-[calc(34px*var(--ui-scale,1))] font-bold leading-none text-ink">{s.points}</b>
             <span className="pb-1 text-meta text-ink3">{d.unit}</span>
           </div>
           <div className="mt-3 flex items-center justify-between gap-2 text-meta text-ink2">
@@ -73,7 +73,7 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
                   className={'flex items-center gap-2 py-2 text-sm2 ' + (i ? 'border-t border-line' : '')}
                 >
                   <span className="min-w-0 flex-1 truncate text-ink2">{d.earned[e.label]}</span>
-                  <span className="flex-none font-en text-[10px] text-ink3">{when(e.at)}</span>
+                  <span className="flex-none font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{when(e.at)}</span>
                   <b className="flex-none font-en text-goldBright">+{e.n}</b>
                 </li>
               ))}
@@ -81,7 +81,7 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
           )}
         </section>
 
-        <p className="m-0 text-[10px] leading-[1.9] text-ink3">{d.local}</p>
+        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.local}</p>
       </div>
     );
   if (embedded) return body;

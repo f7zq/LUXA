@@ -53,18 +53,18 @@ export function AdminStress() {
   return (
     <section className="card flex flex-col gap-2 p-3.5">
       <div className="flex flex-wrap items-center gap-2">
-        <b className="text-[12px] font-bold text-ink">{d.title}</b>
+        <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.title}</b>
         <span
           className={
-            'ms-auto flex-none rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ' +
+            'ms-auto flex-none rounded-full border px-2.5 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
             (on ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line bg-surface2 text-ink3')
           }
         >
           {on ? d.stateOn : d.stateOff}
         </span>
       </div>
-      <p className="m-0 text-[11px] leading-[1.9] text-ink2">{d.lead}</p>
-      <p className="m-0 rounded-[9px] border border-line bg-surface2 px-3 py-2 text-[10.5px] leading-[1.85] text-ink2">
+      <p className="m-0 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.lead}</p>
+      <p className="m-0 rounded-[9px] border border-line bg-surface2 px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
         {countsText(d.counts)}
       </p>
       <div className="flex flex-wrap items-center gap-2">
@@ -73,7 +73,7 @@ export function AdminStress() {
           onClick={load}
           disabled={busy !== null}
           className={
-            'min-h-9 rounded-[9px] px-3.5 text-[11px] font-bold ' +
+            'min-h-9 rounded-[9px] px-3.5 text-[calc(11px*var(--ui-scale,1))] font-bold ' +
             (busy !== null ? 'cursor-not-allowed bg-surface2 text-ink3' : 'bg-goldgrad text-goldInk')
           }
         >
@@ -84,24 +84,24 @@ export function AdminStress() {
           onClick={clear}
           disabled={busy !== null || !on}
           className={
-            'min-h-9 rounded-[9px] border px-3.5 text-[11px] font-semibold ' +
+            'min-h-9 rounded-[9px] border px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
             (!on || busy !== null ? 'cursor-not-allowed border-line text-ink3' : 'border-gold/45 text-goldBright')
           }
         >
           {busy === 'clear' ? d.working : d.clear}
         </button>
         {on ? (
-          <Link to="/" className="text-[11px] font-semibold text-goldBright no-underline">
+          <Link to="/" className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright no-underline">
             {d.open}
           </Link>
         ) : null}
       </div>
       {ms !== null ? (
-        <span dir="rtl" className="text-[10px] text-ink3">
+        <span dir="rtl" className="text-[calc(10px*var(--ui-scale,1))] text-ink3">
           {fill(d.built, { ms })}
         </span>
       ) : null}
-      <span className="text-[10px] leading-[1.8] text-ink3">{d.note}</span>
+      <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.note}</span>
     </section>
   );
 }

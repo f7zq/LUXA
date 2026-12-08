@@ -16,4 +16,7 @@ export function readScale(): number {
 export function applyReadScale() {
   const scale = readScale();
   document.documentElement.style.setProperty('--read-scale', String(scale));
+  /* نطاق الواجهة: نفس القيمة، وكل مقاسات النص في الواجهة تُحسب منها. القيمة الافتراضية ١
+     تعني أن الشكل الافتراضي مطابق بالحرف لما كان عليه. */
+  document.documentElement.style.setProperty('--ui-scale', String(scale));
 }

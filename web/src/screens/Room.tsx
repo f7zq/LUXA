@@ -124,9 +124,9 @@ export function Room() {
               <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(130%_100%_at_50%_-30%,rgba(212,175,55,0.12),transparent_62%)]" />
 
               <div className="relative grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-2">
-                <h1 className="col-span-3 col-start-1 row-start-1 m-0 min-w-0 truncate text-[15px] font-bold leading-tight text-ink lg:order-1 lg:flex-none lg:text-[14px]">{room.name}</h1>
-                <span className="col-start-1 row-start-2 min-w-0 truncate text-[10.5px] leading-tight text-ink3 lg:order-2 lg:min-w-0 lg:flex-1 lg:text-[10px]">{room.topic}</span>
-                <span className="col-start-2 row-start-2 inline-flex flex-none items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.08] px-1.5 py-1 text-[10px] font-semibold text-goldBright lg:order-3">
+                <h1 className="col-span-3 col-start-1 row-start-1 m-0 min-w-0 truncate text-[calc(15px*var(--ui-scale,1))] font-bold leading-tight text-ink lg:order-1 lg:flex-none lg:text-[calc(14px*var(--ui-scale,1))]">{room.name}</h1>
+                <span className="col-start-1 row-start-2 min-w-0 truncate text-[calc(10.5px*var(--ui-scale,1))] leading-tight text-ink3 lg:order-2 lg:min-w-0 lg:flex-1 lg:text-[calc(10px*var(--ui-scale,1))]">{room.topic}</span>
+                <span className="col-start-2 row-start-2 inline-flex flex-none items-center gap-1.5 rounded-full border border-gold/40 bg-gold/[0.08] px-1.5 py-1 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright lg:order-3">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-goldBright opacity-70" />
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-goldBright" />
@@ -140,7 +140,7 @@ export function Room() {
                       aria-haspopup="dialog"
                       aria-expanded={people}
                       aria-label={r.listenersTitle}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface2 px-2 py-1 text-[10px] font-semibold text-ink2"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface2 px-2 py-1 text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2"
                     >
                       <Icon name="eye" size={13} />
                       {listeners.length}
@@ -155,7 +155,7 @@ export function Room() {
                         className="absolute start-0 top-full z-30 mt-2 w-[min(340px,100%)] rounded-[14px] border border-line bg-surface2 p-4 shadow-pop"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <b className="text-[12px] font-bold text-ink">
+                          <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">
                             {r.listenersTitle} · {listeners.length}
                           </b>
                           <button
@@ -168,17 +168,17 @@ export function Room() {
                           </button>
                         </div>
                         {listeners.length === 0 ? (
-                          <p className="m-0 mt-2 text-[10.5px] leading-[1.8] text-ink3">{r.noListeners}</p>
+                          <p className="m-0 mt-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{r.noListeners}</p>
                         ) : (
                           <ul className="m-0 mt-3.5 grid list-none grid-cols-4 gap-x-2 gap-y-4 p-0">
                             {listeners.map((key) => {
                               const href = key === 'you' ? '' : handleOf(key);
                               const body = (
                                 <>
-                                  <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-[11.5px] font-bold text-ink2">
+                                  <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">
                                     {initials(key)}
                                   </span>
-                                  <span className="w-full break-words text-center text-[10.5px] leading-[1.5] text-ink3">
+                                  <span className="w-full break-words text-center text-[calc(10.5px*var(--ui-scale,1))] leading-[1.5] text-ink3">
                                     {name(key).split(' ')[0]}
                                   </span>
                                 </>
@@ -203,7 +203,7 @@ export function Room() {
 
               {/* the stage takes the room card's middle and holds the speakers */}
               <div className="relative flex min-h-0 flex-1 flex-col justify-center py-2 lg:max-h-[55vh] lg:py-4">
-                <span className="mb-2 hidden text-[10px] font-semibold tracking-wide text-ink3 lg:block lg:text-[10.5px]">
+                <span className="mb-2 hidden text-[calc(10px*var(--ui-scale,1))] font-semibold tracking-wide text-ink3 lg:block lg:text-[calc(10.5px*var(--ui-scale,1))]">
                   {r.speakersLabel}
                 </span>
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-evenly lg:gap-x-4">
@@ -240,7 +240,7 @@ export function Room() {
                 </div>
               </div>
 
-              <div className="relative hidden flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-3 text-[10.5px] text-ink3 lg:flex">
+              <div className="relative hidden flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line pt-3 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 lg:flex">
                 <span>
                   <span className="text-ink2">{r.host}: </span>
                   {name(room.speakers[0])}
@@ -298,15 +298,15 @@ export function Room() {
           {/* the chat fills whatever height is left and scrolls inside itself */}
           <section className="card flex min-h-0 flex-col overflow-hidden p-0">
             <header className="flex flex-none items-center justify-between gap-2 border-b border-line px-3 py-2.5">
-              <h2 className="m-0 text-[11px] font-bold text-ink">{r.chatTitle}</h2>
-              <span className="rounded-full border border-line bg-surface2 px-2 py-0.5 text-[9.5px] font-semibold text-ink3">
+              <h2 className="m-0 text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{r.chatTitle}</h2>
+              <span className="rounded-full border border-line bg-surface2 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
                 {lines.length}
               </span>
             </header>
             <div ref={box} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-3">
               {lines.length === 0 ? (
                 <div className="grid flex-1 place-items-center px-4 text-center">
-                  <p className="m-0 text-[11px] leading-[1.9] text-ink3">{r.chatEmpty}</p>
+                  <p className="m-0 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{r.chatEmpty}</p>
                 </div>
               ) : (
                 <div className="mt-auto flex flex-col gap-2.5">
@@ -319,12 +319,12 @@ export function Room() {
                         }
                       >
                         <div className="flex items-baseline justify-between gap-3">
-                          <b className={'text-[10px] font-bold ' + (l.from === 'you' ? 'text-goldBright' : 'text-ink2')}>
+                          <b className={'text-[calc(10px*var(--ui-scale,1))] font-bold ' + (l.from === 'you' ? 'text-goldBright' : 'text-ink2')}>
                             {l.from === 'you' ? r.you : name(l.from)}
                           </b>
-                          <span className="text-[9px] text-ink3">{l.time}</span>
+                          <span className="text-[calc(9px*var(--ui-scale,1))] text-ink3">{l.time}</span>
                         </div>
-                        <p className="m-0 mt-1 text-[11px] leading-[1.85] text-ink3">{l.text}</p>
+                        <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.85] text-ink3">{l.text}</p>
                       </div>
                     </div>
                   ))}
@@ -344,7 +344,7 @@ export function Room() {
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder={r.sendPlaceholder}
                   aria-label={r.sendPlaceholder}
-                  className="h-8 min-w-0 flex-1 border-0 bg-transparent text-[11.5px] text-ink outline-none"
+                  className="h-8 min-w-0 flex-1 border-0 bg-transparent text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none"
                 />
                 <button
                   type="submit"

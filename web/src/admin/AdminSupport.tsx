@@ -36,7 +36,7 @@ export function AdminSupport() {
   return (
     <AdminShell section="support" title={d.title}>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{d.lead}</p>
+        <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.lead}</p>
 
         <div className="flex gap-1 overflow-x-auto rounded-[9px] border border-line bg-surface2 p-1">
           {TABS.map((t) => (
@@ -46,7 +46,7 @@ export function AdminSupport() {
               onClick={() => setTab(t)}
               aria-pressed={tab === t}
               className={
-                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[10.5px] font-semibold ' +
+                'min-h-8 flex-none whitespace-nowrap rounded-[7px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                 (tab === t ? 'bg-surface text-goldBright' : 'text-ink3')
               }
             >
@@ -73,7 +73,7 @@ export function AdminSupport() {
                       onClick={() => setState(s)}
                       aria-pressed={state === s}
                       className={
-                        'min-h-7 rounded-full border px-2.5 text-[10px] font-semibold ' +
+                        'min-h-7 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
                         (state === s ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
                       }
                     >
@@ -82,12 +82,12 @@ export function AdminSupport() {
                   ))}
                 </div>
                 {list.length === 0 ? (
-                  <p className="card m-0 py-10 text-center text-[11.5px] text-ink3">{d.empty}</p>
+                  <p className="card m-0 py-10 text-center text-[calc(11.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
                 ) : (
                   <div className="card overflow-hidden p-0">
                     <table className="w-full border-collapse">
                       <thead>
-                        <tr className="border-b border-line text-[10px] text-ink3">
+                        <tr className="border-b border-line text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           <th className="whitespace-nowrap p-2 text-start font-semibold">{d.cols.id}</th>
                           <th className="p-2 text-start font-semibold">{d.cols.subject}</th>
                           <th className="hidden p-2 text-start font-semibold sm:table-cell">{d.cols.user}</th>
@@ -99,16 +99,16 @@ export function AdminSupport() {
                       <tbody>
                         {list.map((t) => (
                           <tr key={t.id} className="border-b border-line last:border-0">
-                            <td dir="ltr" className="whitespace-nowrap p-2 font-en text-[10.5px] text-ink3">{t.id}</td>
-                            <td className="max-w-[220px] truncate p-2 text-[11.5px] text-ink2">{t.subject}</td>
-                            <td className="hidden p-2 text-[10.5px] text-ink3 sm:table-cell">{t.user}</td>
-                            <td className="whitespace-nowrap p-2 text-[10.5px] text-ink3">{d.priorities[t.priority]}</td>
+                            <td dir="ltr" className="whitespace-nowrap p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{t.id}</td>
+                            <td className="max-w-[220px] truncate p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{t.subject}</td>
+                            <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 sm:table-cell">{t.user}</td>
+                            <td className="whitespace-nowrap p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.priorities[t.priority]}</td>
                             <td className="p-2">
-                              <span className="whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink2">
+                              <span className="whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink2">
                                 {d.states[t.state]}
                               </span>
                             </td>
-                            <td dir="ltr" className="hidden p-2 font-en text-[10px] text-ink3 sm:table-cell">{t.at}</td>
+                            <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{t.at}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -126,7 +126,7 @@ export function AdminSupport() {
                       key={r.id}
                       type="button"
                       onClick={() => setReply((x) => (x ? x + ' ' + r.text : r.text))}
-                      className="rounded-full border border-gold/45 bg-surface2 px-2.5 py-1 text-[10.5px] font-semibold text-goldBright"
+                      className="rounded-full border border-gold/45 bg-surface2 px-2.5 py-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                     >
                       {r.label}
                     </button>
@@ -137,9 +137,9 @@ export function AdminSupport() {
                   onChange={(e) => setReply(e.target.value)}
                   rows={4}
                   aria-label={d.reply}
-                  className="w-full resize-y rounded-[9px] border border-line bg-surface2 p-2.5 text-[11.5px] leading-[1.85] text-ink outline-none focus:border-gold/60"
+                  className="w-full resize-y rounded-[9px] border border-line bg-surface2 p-2.5 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.85] text-ink outline-none focus:border-gold/60"
                 />
-                <span className="text-[10px] leading-[1.8] text-ink3">{d.repliesNote}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.repliesNote}</span>
               </section>
             )}
 
@@ -148,14 +148,14 @@ export function AdminSupport() {
                 <ul className="m-0 flex list-none flex-col p-0">
                   {articles.map((a) => (
                     <li key={a.id} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
-                      <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{a.title}</span>
-                      <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink3">
+                      <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{a.title}</span>
+                      <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                         {a.state === 'published' ? c.content.states.published : c.content.states.draft}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <span className="text-[10px] leading-[1.8] text-ink3">{d.articlesNote}</span>
+                <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.articlesNote}</span>
               </section>
             )}
           </>

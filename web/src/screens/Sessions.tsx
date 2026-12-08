@@ -58,18 +58,18 @@ export function Sessions() {
                 <Icon name="device" size={15} />
               </span>
               <div className="min-w-0 flex-1">
-                <b className="block text-[12.5px] font-bold text-ink">{name(s)}</b>
-                <span className="mt-0.5 block text-[10px] text-ink3">{fill(d.lastActive, { when: when(s) })}</span>
+                <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{name(s)}</b>
+                <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] text-ink3">{fill(d.lastActive, { when: when(s) })}</span>
               </div>
               {s.current ? (
-                <span className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[9.5px] font-semibold text-goldBright">
+                <span className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright">
                   {d.thisDevice}
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={() => end(s.id)}
-                  className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2 hover:text-ink"
+                  className="flex-none rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2 hover:text-ink"
                 >
                   {d.endSession}
                 </button>
@@ -82,7 +82,7 @@ export function Sessions() {
           <button
             type="button"
             onClick={endOthers}
-            className="min-h-11 rounded-[10px] border border-line bg-surface px-4 text-[11.5px] font-bold text-ink"
+            className="min-h-11 rounded-[10px] border border-line bg-surface px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink"
           >
             {d.endOthers}
           </button>

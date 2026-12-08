@@ -20,24 +20,24 @@ function Fallback({ onRetry }: { onRetry: () => void }) {
       <img loading="lazy" decoding="async" onError={imgFailed} src="/images/think.webp" alt={d.mascotAlt} className="h-[112px] w-auto select-none lg:h-[136px]" draggable={false} />
       <span
         aria-hidden="true"
-        className="grid h-11 w-11 place-items-center rounded-full border border-gold/45 bg-gold/10 font-en text-[22px] font-black leading-none text-goldBright"
+        className="grid h-11 w-11 place-items-center rounded-full border border-gold/45 bg-gold/10 font-en text-[calc(22px*var(--ui-scale,1))] font-black leading-none text-goldBright"
       >
         {d.mark}
       </span>
       <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
-      <p className="m-0 max-w-[300px] text-[12px] leading-[1.9] text-ink2">{d.body}</p>
+      <p className="m-0 max-w-[300px] text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.body}</p>
       <div className="mt-2.5 flex flex-col items-center gap-2 sm:flex-row">
         <button
           type="button"
           onClick={onRetry}
-          className="h-11 rounded-[10px] bg-goldgrad px-6 text-[12.5px] font-bold text-goldInk shadow-goldBtn"
+          className="h-11 rounded-[10px] bg-goldgrad px-6 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
         >
           {d.retry}
         </button>
         <button
           type="button"
           onClick={() => window.location.assign('/')}
-          className="h-11 rounded-[10px] border border-line bg-surface2 px-6 text-[12.5px] font-bold text-ink2"
+          className="h-11 rounded-[10px] border border-line bg-surface2 px-6 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink2"
         >
           {d.home}
         </button>

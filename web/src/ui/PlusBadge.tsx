@@ -7,7 +7,7 @@ export function PlusBadge({ name, className = '' }: { name: string; className?: 
   return (
     <span
       className={
-        'inline-flex flex-none items-center rounded-full bg-goldgrad px-1.5 py-[1px] text-[8.5px] font-bold leading-[1.5] text-goldInk ' +
+        'inline-flex flex-none items-center rounded-full bg-goldgrad px-1.5 py-[1px] text-[calc(8.5px*var(--ui-scale,1))] font-bold leading-[1.5] text-goldInk ' +
         className
       }
     >

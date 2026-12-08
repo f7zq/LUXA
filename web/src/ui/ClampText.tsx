@@ -39,7 +39,7 @@ export function ClampText({ text, className = '' }: { text: string; className?: 
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="mt-1 self-start text-[11px] font-semibold text-goldBright"
+          className="mt-1 self-start text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright"
         >
           {open ? d.less : d.more}
         </button>

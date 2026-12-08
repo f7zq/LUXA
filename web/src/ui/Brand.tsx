@@ -17,7 +17,7 @@ export function Brand({
   overPhoto?: boolean;
 }) {
   const { t } = useI18n();
-  const word = size === 'lg' ? 'text-[26px]' : 'text-[20px]';
+  const word = size === 'lg' ? 'text-[calc(26px*var(--ui-scale,1))]' : 'text-[calc(20px*var(--ui-scale,1))]';
   /* No tile behind the mark: the K stands on its own beside the wordmark at the size the old glyph had, so the
      lockup keeps its weight without turning into a badge. */
   const mark = size === 'lg' ? 'h-[30px] w-[30px]' : 'h-[22px] w-[22px]';

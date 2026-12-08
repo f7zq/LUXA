@@ -25,8 +25,8 @@ export function StressStrip() {
   const { s } = useStore();
   if (!s.stress) return null;
   return (
-    <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-[9px] border border-gold/40 bg-gold/[0.06] px-3 py-2 text-[10px] leading-[1.75] text-ink2">
-      <b className="flex-none text-[10.5px] text-goldBright">{t.stress.on}</b>
+    <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-[9px] border border-gold/40 bg-gold/[0.06] px-3 py-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.75] text-ink2">
+      <b className="flex-none text-[calc(10.5px*var(--ui-scale,1))] text-goldBright">{t.stress.on}</b>
       <span className="min-w-0 flex-1">
         {fill(t.stress.body, {
           posts: STRESS_COUNTS.posts.toLocaleString('en-US'),
@@ -73,7 +73,7 @@ export function StressCard({ post }: { post: SPost }) {
             <span dir="ltr">{post.author.handle}</span> · {when(lang, post.at)}
           </span>
         </Link>
-        <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-ink3">
+        <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
           {post.community}
         </span>
       </div>
@@ -132,7 +132,7 @@ export function StressCard({ post }: { post: SPost }) {
               <h2 className="m-0 text-base2 font-bold text-ink">
                 {t.stress.thread} · <span className="font-en text-ink3">{rows.length}</span>
               </h2>
-              <button type="button" onClick={() => setOpen(false)} aria-label={t.stress.close} className="text-[10.5px] font-semibold text-goldBright">
+              <button type="button" onClick={() => setOpen(false)} aria-label={t.stress.close} className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
                 {t.stress.close}
               </button>
             </div>
@@ -200,7 +200,7 @@ export function StressStories() {
           <span className="grid h-[34px] w-[34px] place-items-center rounded-full border border-gold/40 text-gold [&_svg]:h-4 [&_svg]:w-4">
             <Icon name="plus" />
           </span>
-          <span className="text-[10.5px] text-ink2">{t.home.storyMine}</span>
+          <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{t.home.storyMine}</span>
         </button>
         {rings.map((ring, i) => {
           const wasSeen = ring.pieces.every((p) => seen.includes(p.id));
@@ -221,7 +221,7 @@ export function StressStories() {
                   <Icon name="video" size={9} />
                 </span>
               ) : null}
-              <span className="relative line-clamp-2 w-full text-center text-[10.5px] leading-[1.35] text-ink [overflow-wrap:anywhere]">
+              <span className="relative line-clamp-2 w-full text-center text-[calc(10.5px*var(--ui-scale,1))] leading-[1.35] text-ink [overflow-wrap:anywhere]">
                 {ring.author.name}
               </span>
             </button>
@@ -305,8 +305,8 @@ function StressStoryViewer({
         <div className="flex items-center gap-2.5">
           <span className="avatar h-9 w-9 flex-none">{current.author.initials}</span>
           <span className="min-w-0 flex-1">
-            <b className="block truncate text-[12.5px] font-bold text-ink">{current.author.name}</b>
-            <span className="block truncate text-[10px] text-ink3">
+            <b className="block truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{current.author.name}</b>
+            <span className="block truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">
               {new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit' }).format(new Date(piece.at))}
             </span>
           </span>
@@ -322,9 +322,9 @@ function StressStoryViewer({
           <img loading="lazy" decoding="async" onError={imgFailed} src={STORY_IMAGES[ring % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-storyFoot" />
           {piece.video ? (
-            <span className="absolute start-3 top-3 rounded-full bg-bg/70 px-2 py-1 text-[9.5px] text-ink2">{t.home.composer.video}</span>
+            <span className="absolute start-3 top-3 rounded-full bg-bg/70 px-2 py-1 text-[calc(9.5px*var(--ui-scale,1))] text-ink2">{t.home.composer.video}</span>
           ) : null}
-          <p className="absolute inset-x-0 bottom-0 m-0 px-4 pb-5 text-[13px] leading-[1.9] text-ink [overflow-wrap:anywhere]">
+          <p className="absolute inset-x-0 bottom-0 m-0 px-4 pb-5 text-[calc(13px*var(--ui-scale,1))] leading-[1.9] text-ink [overflow-wrap:anywhere]">
             {piece.body}
           </p>
           <button type="button" aria-label="prev" onClick={() => step(-1)} className="absolute inset-y-0 start-0 w-1/3" />
@@ -347,10 +347,10 @@ export function StressResults({ q }: { q: string }) {
           <Icon name="arrowUpRight" size={12} />
         </span>
         <div className="min-w-0 flex-1 text-end">
-          <b className="block truncate text-[12px] font-bold text-ink">{h.title}</b>
-          <span className="mt-0.5 block truncate text-[10px] leading-[1.7] text-ink3">{h.sub}</span>
+          <b className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{h.title}</b>
+          <span className="mt-0.5 block truncate text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{h.sub}</span>
         </div>
-        <span className="mt-0.5 flex-none rounded-full border border-line px-2 py-0.5 text-[9px] font-semibold text-ink3">
+        <span className="mt-0.5 flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3">
           {h.kind === 'member' ? t.stress.member : t.stress.post}
         </span>
       </Link>
@@ -358,12 +358,12 @@ export function StressResults({ q }: { q: string }) {
   };
   if (hits.length === 0) {
     return (
-      <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[10.5px] text-ink3">
+      <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
         {t.searchPage.empty}
       </p>
     );
   }
-  const count = <span className="text-end text-[10px] text-ink3">{fill(t.stress.count, { n: hits.length })}</span>;
+  const count = <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{fill(t.stress.count, { n: hits.length })}</span>;
   if (!VIRTUAL) {
     return (
       <>

@@ -78,7 +78,7 @@ export function Communities() {
               aria-pressed={mode === m.key}
               onClick={() => setMode(m.key)}
               className={
-                'h-10 w-full rounded-[10px] px-2 text-[11px] font-semibold ' +
+                'h-10 w-full rounded-[10px] px-2 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                 (mode === m.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
               }
             >
@@ -92,7 +92,7 @@ export function Communities() {
       <>
       <div className="mt-3 flex items-baseline justify-between gap-2">
         <h2 className="m-0 text-base2 font-bold text-ink">{c.yourTitle}</h2>
-        <span className="text-[11px] text-ink3">
+        <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">
           {cards.length} {c.countUnit}
         </span>
       </div>
@@ -107,11 +107,11 @@ export function Communities() {
             <img loading="lazy" decoding="async" onError={imgFailed} src={card.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" />
             <span className="absolute inset-0 bg-storyFoot" />
             {card.pinned ? (
-              <span className="absolute start-1.5 top-1.5 rounded-full bg-bg/70 px-1.5 py-px text-[8.5px] text-goldBright">{t.home.stories[3].flag}</span>
+              <span className="absolute start-1.5 top-1.5 rounded-full bg-bg/70 px-1.5 py-px text-[calc(8.5px*var(--ui-scale,1))] text-goldBright">{t.home.stories[3].flag}</span>
             ) : null}
             <span className="relative flex flex-col">
-              <b className="text-[11.5px] font-bold text-ink">{card.name}</b>
-              <span className="text-[9.5px] text-ink2">{card.sub}</span>
+              <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{card.name}</b>
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink2">{card.sub}</span>
             </span>
             <span className="sr-only">{i}</span>
           </Link>
@@ -133,13 +133,13 @@ export function Communities() {
         <div className="relative h-[132px]">
           <img loading="lazy" decoding="async" onError={imgFailed} src={IMAGES[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <span className="absolute inset-0 bg-storyFoot" />
-          <span className="absolute end-2.5 top-2.5 rounded-full border border-gold/50 bg-bg/70 px-2 py-0.5 text-[10px] font-semibold text-goldBright">
+          <span className="absolute end-2.5 top-2.5 rounded-full border border-gold/50 bg-bg/70 px-2 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">
             {c.featured.badge}
           </span>
         </div>
         <div className="flex flex-col gap-2 p-3.5">
           <h3 className="m-0 text-base2 font-bold text-ink">{c.featured.title}</h3>
-          <div className="flex items-center gap-3 text-[10.5px] text-ink3">
+          <div className="flex items-center gap-3 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
             {c.featured.stats.map((s) => (
               <span key={s.label} className="flex items-baseline gap-1">
                 <b className="text-sm2 font-bold text-ink2">{s.value}</b>
@@ -155,13 +155,13 @@ export function Communities() {
                   key={key}
                   to={'/u/' + handleOf(key)}
                   aria-label={t.members[key].name}
-                  className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[9px] font-bold text-ink2"
+                  className="grid h-6 w-6 place-items-center rounded-full border border-line bg-surface3 text-[calc(9px*var(--ui-scale,1))] font-bold text-ink2"
                 >
                   {t.members[key].initials}
                 </Link>
               ))}
             </span>
-            <span className="text-[10.5px] text-ink3">{c.featured.moreMembers}</span>
+            <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{c.featured.moreMembers}</span>
           </div>
           <div className="mt-1 flex items-center gap-2">
             <button
@@ -189,7 +189,7 @@ export function Communities() {
       <div className="mt-4 flex items-center justify-between gap-2">
         <h2 className="m-0 text-base2 font-bold text-ink">{c.activity.title}</h2>
         <DropdownMenu.Root>
-          <DropdownMenu.Trigger className="flex h-8 items-center gap-1 rounded-full border border-line bg-surface2 px-3 text-[11px] text-ink2">
+          <DropdownMenu.Trigger className="flex h-8 items-center gap-1 rounded-full border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] text-ink2">
             {c.activity.filters[filter]}
             <Icon name="chevron" size={12} />
           </DropdownMenu.Trigger>
@@ -199,7 +199,7 @@ export function Communities() {
                 <DropdownMenu.Item
                   key={k}
                   onSelect={() => setFilter(k)}
-                  className="cursor-pointer rounded-[8px] px-3 py-2 text-[12px] text-ink outline-none data-[highlighted]:bg-surface3"
+                  className="cursor-pointer rounded-[8px] px-3 py-2 text-[calc(12px*var(--ui-scale,1))] text-ink outline-none data-[highlighted]:bg-surface3"
                 >
                   {c.activity.filters[k]}
                 </DropdownMenu.Item>
@@ -220,12 +220,12 @@ export function Communities() {
                 <Link
                   to={'/u/' + handleByName[it.name]}
                   aria-label={it.name}
-                  className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[11px] font-bold text-goldBright"
+                  className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright"
                 >
                   {it.name.slice(0, 1)}
                 </Link>
               ) : (
-                <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[11px] font-bold text-goldBright">
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/45 bg-surface3 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">
                   {it.name.slice(0, 1)}
                 </span>
               )}
@@ -240,7 +240,7 @@ export function Communities() {
                   )}{' '}
                   <span className="font-normal text-ink3">{it.place}</span>
                 </b>
-                <span className="text-[10.5px] text-ink3">{it.time}</span>
+                <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{it.time}</span>
               </span>
               <button type="button" aria-label={c.activity.share} className="grid h-7 w-7 place-items-center rounded-full border border-line bg-surface2 text-ink3">
                 <Icon name="dots" size={14} />
@@ -249,7 +249,7 @@ export function Communities() {
             <p className="m-0 mt-2 text-sm2 leading-[1.9] text-ink2">
               {it.text} <b className="text-goldBright">{it.term}</b>
             </p>
-            <div className="mt-2.5 flex items-center gap-4 border-t border-line pt-2.5 text-[11px] text-ink3">
+            <div className="mt-2.5 flex items-center gap-4 border-t border-line pt-2.5 text-[calc(11px*var(--ui-scale,1))] text-ink3">
               <button
                 type="button"
                 aria-pressed={liked}
@@ -353,7 +353,7 @@ export function Communities() {
         <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={c.sheet.title}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
             <h2 className="m-0 text-base2 font-bold text-ink">{c.sheet.title}</h2>
-            <label className="mt-3 block text-[11px] text-ink3" htmlFor="community-name">
+            <label className="mt-3 block text-[calc(11px*var(--ui-scale,1))] text-ink3" htmlFor="community-name">
               {c.sheet.name}
             </label>
             <input

@@ -124,8 +124,8 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
         head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.memberProfile.title}</h1>}
       >
         <section className="card flex flex-col gap-1.5 p-4">
-          <h1 className="m-0 text-[14px] font-bold text-ink">{t.memberProfile.notFound}</h1>
-          <p className="m-0 text-[10.5px] leading-[1.9] text-ink3">{t.memberProfile.notFoundNote}</p>
+          <h1 className="m-0 text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{t.memberProfile.notFound}</h1>
+          <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{t.memberProfile.notFoundNote}</p>
         </section>
       </Shell>
     );
@@ -188,27 +188,27 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
                 <Fragment key={post.id}>
                 <article className="card flex flex-col gap-2 p-3.5">
                   <div className="flex items-center gap-2">
-                    <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface2 text-[11px] font-bold text-goldBright">
+                    <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gold/45 bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">
                       {p.avatar}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <b className="flex items-center gap-1 truncate text-[12px] font-bold text-ink">
+                      <b className="flex items-center gap-1 truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">
                         <span className="truncate">{post.name}</span>
                         {post.own ? <VerifiedBadge memberId="self" /> : null}
                       </b>
-                      <span className="block text-[9.5px] text-ink3">{post.time}</span>
+                      <span className="block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{post.time}</span>
                     </span>
                   </div>
 
-                  <ClampText text={post.body} className="text-[11.5px] leading-[1.9] text-ink2" />
+                  <ClampText text={post.body} className="text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2" />
 
                   {post.word ? (
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[9.5px] text-ink3">{post.wordsChip}</span>
+                    <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{post.wordsChip}</span>
                     <button
                       type="button"
                       onClick={() => say(post.wordLabel)}
-                      className="rounded-full border border-gold/45 px-2 py-0.5 text-[10px] font-semibold text-goldBright"
+                      className="rounded-full border border-gold/45 px-2 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright"
                     >
                       {post.word} · {post.wordLabel}
                     </button>
@@ -217,7 +217,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
 
                   {post.image ? <img loading="lazy" decoding="async" onError={imgFailed} src={post.image} alt="" className="h-36 w-full rounded-[9px] object-cover" /> : null}
 
-                  <div className="flex items-center justify-between border-t border-line pt-2 text-[10.5px] text-ink3">
+                  <div className="flex items-center justify-between border-t border-line pt-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                     <button
                       type="button"
                       aria-pressed={isLiked}
@@ -277,7 +277,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
                           type="button"
                           onClick={() => setCommentOn(null)}
                           aria-label={t.home.postActions.close}
-                          className="text-[10.5px] font-semibold text-goldBright"
+                          className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                         >
                           {t.home.postActions.close}
                         </button>

@@ -703,26 +703,26 @@
 .stage-avatar {
   width: 52px;
   height: 52px;
-  font-size: 15px;
+  font-size: calc(15px * var(--ui-scale, 1));
 }
 .stage-name {
-  font-size: 11px;
+  font-size: calc(11px * var(--ui-scale, 1));
 }
 @media (min-width: 1024px) {
   .stage-avatar {
     width: 92px;
     height: 92px;
-    font-size: 22px;
+    font-size: calc(22px * var(--ui-scale, 1));
   }
   .stage-name {
-    font-size: 13px;
+    font-size: calc(13px * var(--ui-scale, 1));
   }
 }
 @media (min-width: 1024px) and (min-height: 850px) {
   .stage-avatar {
     width: 120px;
     height: 120px;
-    font-size: 27px;
+    font-size: calc(27px * var(--ui-scale, 1));
   }
 }
 
@@ -756,7 +756,7 @@
   }
   .side-nav nav a {
     height: 34px;
-    font-size: 13px;
+    font-size: calc(13px * var(--ui-scale, 1));
   }
 }
 
@@ -813,7 +813,7 @@
    full width, the three share it evenly, and each label stays on one line. */
 @media (max-width: 400px) {
   .seg { width: 100%; }
-  .seg > button { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: 10.5px; white-space: nowrap; }
+  .seg > button { flex: 1 1 0; padding-left: 6px; padding-right: 6px; font-size: calc(10.5px * var(--ui-scale, 1)); white-space: nowrap; }
 }
 
 /* Birthday: gold flecks falling slowly from the top edge. Motion is decoration only, so it stops entirely when

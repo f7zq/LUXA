@@ -46,20 +46,20 @@ export function KidsLock() {
 
           <div className="rounded-[12px] border border-gold/50 bg-surface2 p-4">
             <div className="flex items-baseline justify-between gap-3">
-              <b className="text-[13px] font-bold text-ink">{d.planName}</b>
+              <b className="text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{d.planName}</b>
               <span className="flex items-baseline gap-1">
                 {kids === null ? null : (
                   <>
-                    <b className="font-en text-[24px] font-bold leading-none text-ink">{priceText(kids)}</b>
-                    <span className="text-[11px] text-ink3">{t.subscription.currency}</span>
+                    <b className="font-en text-[calc(24px*var(--ui-scale,1))] font-bold leading-none text-ink">{priceText(kids)}</b>
+                    <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{t.subscription.currency}</span>
                   </>
                 )}
-                <span className="text-[11px] text-ink3">· {d.per}</span>
+                <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">· {d.per}</span>
               </span>
             </div>
             <ul className="m-0 mt-3 list-none space-y-1.5 p-0">
               {d.rows.map((row) => (
-                <li key={row} className="flex items-start gap-2 text-[12px] leading-[1.85] text-ink2">
+                <li key={row} className="flex items-start gap-2 text-[calc(12px*var(--ui-scale,1))] leading-[1.85] text-ink2">
                   <span className="mt-[3px] text-goldBright">
                     <Icon name="check" size={12} />
                   </span>
@@ -70,21 +70,21 @@ export function KidsLock() {
           </div>
 
           {waiting ? (
-            <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3.5 py-3 text-[12px] leading-[1.85] text-ink2">
+            <p className="m-0 rounded-[10px] border border-line bg-surface2 px-3.5 py-3 text-[calc(12px*var(--ui-scale,1))] leading-[1.85] text-ink2">
               {d.review}
             </p>
           ) : (
             <button
               type="button"
               onClick={() => go('/subscription?tier=teen')}
-              className="flex h-12 items-center justify-center rounded-[10px] bg-goldgrad text-[13.5px] font-bold text-goldInk shadow-goldBtn"
+              className="flex h-12 items-center justify-center rounded-[10px] bg-goldgrad text-[calc(13.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
             >
               {d.cta}
             </button>
           )}
 
           {fresh ? (
-            <p className="m-0 flex items-start gap-2 rounded-[10px] border border-gold/45 bg-gold/[0.07] px-3.5 py-2.5 text-[11.5px] leading-[1.85] text-ink2">
+            <p className="m-0 flex items-start gap-2 rounded-[10px] border border-gold/45 bg-gold/[0.07] px-3.5 py-2.5 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
               <span className="mt-[3px] flex-none text-goldBright">
                 <Icon name="flag" size={13} />
               </span>
@@ -92,7 +92,7 @@ export function KidsLock() {
             </p>
           ) : null}
 
-          <p className="m-0 text-[10.5px] leading-[1.8] text-ink3">{d.consent}</p>
+          <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.consent}</p>
 
         </div>
       </div>

@@ -64,7 +64,7 @@ export function AdminShell({ section, title, children }: { section: Section; tit
         const ready = READY.includes(key);
         const label = c.nav[key];
         const active = key === section;
-        const base = 'flex min-h-9 items-center gap-2 whitespace-nowrap rounded-[8px] px-2.5 text-[11px] lg:min-h-10 lg:px-3 lg:text-[11.5px]';
+        const base = 'flex min-h-9 items-center gap-2 whitespace-nowrap rounded-[8px] px-2.5 text-[calc(11px*var(--ui-scale,1))] lg:min-h-10 lg:px-3 lg:text-[calc(11.5px*var(--ui-scale,1))]';
         if (!ready) {
           return (
             <li key={key}>
@@ -98,11 +98,11 @@ export function AdminShell({ section, title, children }: { section: Section; tit
               header variant cannot end up with the wordmark alone */}
           <span className="flex items-center gap-2 text-ink">
             <Brand />
-            <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[9.5px] font-semibold text-goldBright">
+            <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright">
               {c.brand}
             </span>
             {/* علامة ظاهرة في كل شاشة إدارية: ما تراه معاينة، لا لوحة متصلة بخادم. */}
-            <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] font-semibold text-ink3">
+            <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
               {c.preview}
             </span>
           </span>
@@ -113,12 +113,12 @@ export function AdminShell({ section, title, children }: { section: Section; tit
               onChange={(e) => setQ(e.target.value)}
               placeholder={c.top.search}
               aria-label={c.top.search}
-              className="h-9 w-full min-w-0 rounded-[9px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+              className="h-9 w-full min-w-0 rounded-[9px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
             />
             {q.trim() === '' ? null : (
               <div className="absolute inset-x-0 top-10 z-40 overflow-hidden rounded-[10px] border border-line bg-surface shadow-pop">
                 {hits.length === 0 ? (
-                  <p className="m-0 px-3 py-2.5 text-[11px] text-ink3">{index === null ? c.loading : c.top.noHits}</p>
+                  <p className="m-0 px-3 py-2.5 text-[calc(11px*var(--ui-scale,1))] text-ink3">{index === null ? c.loading : c.top.noHits}</p>
                 ) : (
                   <ul className="m-0 flex list-none flex-col p-0">
                     {hits.map((row) => (
@@ -131,8 +131,8 @@ export function AdminShell({ section, title, children }: { section: Section; tit
                           }}
                           className="flex w-full items-center gap-2 px-3 py-2 text-start hover:bg-surface2"
                         >
-                          <span className="min-w-0 flex-1 truncate text-[11.5px] text-ink2">{row.label}</span>
-                          <span className="flex-none rounded-full border border-line px-1.5 py-0.5 text-[9px] text-ink3">
+                          <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.label}</span>
+                          <span className="flex-none rounded-full border border-line px-1.5 py-0.5 text-[calc(9px*var(--ui-scale,1))] text-ink3">
                             {c.top.kinds[row.kind]}
                           </span>
                         </button>
@@ -156,7 +156,7 @@ export function AdminShell({ section, title, children }: { section: Section; tit
             </span>
           </button>
           <span className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface2 text-[10px] font-bold text-ink2">
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface2 text-[calc(10px*var(--ui-scale,1))] font-bold text-ink2">
               م
             </span>
           </span>
@@ -173,18 +173,18 @@ export function AdminShell({ section, title, children }: { section: Section; tit
               back to normal is here as well as on the home screen: a frozen feed is exactly when it is needed. */}
           {s.stress ? (
             <div className="mb-2 flex flex-wrap items-center gap-2 rounded-[9px] border border-gold/45 bg-gold/[0.08] px-3 py-2">
-              <span className="min-w-0 flex-1 text-[10.5px] font-semibold leading-[1.85] text-ink2">{c.stress.banner}</span>
+              <span className="min-w-0 flex-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold leading-[1.85] text-ink2">{c.stress.banner}</span>
               <button
                 type="button"
                 onClick={() => setStress(false)}
-                className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[10px] font-bold text-goldBright"
+                className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[calc(10px*var(--ui-scale,1))] font-bold text-goldBright"
               >
                 {c.stress.clear}
               </button>
             </div>
           ) : null}
           <div className="flex h-11 items-center gap-2">
-            <Link to="/" className="flex items-center gap-1 text-[11px] text-ink3 no-underline hover:text-ink2">
+            <Link to="/" className="flex items-center gap-1 text-[calc(11px*var(--ui-scale,1))] text-ink3 no-underline hover:text-ink2">
               {c.back}
             </Link>
             <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{title}</h1>
@@ -193,7 +193,7 @@ export function AdminShell({ section, title, children }: { section: Section; tit
         </main>
       </div>
 
-      <p className="mx-auto m-0 max-w-[1280px] px-3 pb-6 text-[10px] leading-[1.8] text-ink3 lg:px-5">{c.mockNote}</p>
+      <p className="mx-auto m-0 max-w-[1280px] px-3 pb-6 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3 lg:px-5">{c.mockNote}</p>
 
       {/* The small-screen drawer: the same nine sections, opened from the top bar. */}
       {open ? (
@@ -205,7 +205,7 @@ export function AdminShell({ section, title, children }: { section: Section; tit
             className="absolute inset-0 bg-bg/70 backdrop-blur-sm"
           />
           <div className="absolute inset-y-0 start-0 flex w-[76%] max-w-[300px] flex-col gap-1 border-e border-line bg-surface p-3">
-            <span className="mb-1 px-1 text-[11px] font-bold text-goldBright">{c.brand}</span>
+            <span className="mb-1 px-1 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright">{c.brand}</span>
             {ORDER.map((key) => {
               const ready = READY.includes(key);
               const label = c.nav[key];
@@ -217,14 +217,14 @@ export function AdminShell({ section, title, children }: { section: Section; tit
                   end
                   onClick={() => setOpen(false)}
                   className={
-                    'flex min-h-10 items-center rounded-[8px] px-3 text-[12px] no-underline ' +
+                    'flex min-h-10 items-center rounded-[8px] px-3 text-[calc(12px*var(--ui-scale,1))] no-underline ' +
                     (active ? 'bg-gold/[0.1] font-bold text-goldBright' : 'text-ink2')
                   }
                 >
                   {label}
                 </NavLink>
               ) : (
-                <span key={key} className="flex min-h-10 items-center rounded-[8px] px-3 text-[12px] text-ink3/70">
+                <span key={key} className="flex min-h-10 items-center rounded-[8px] px-3 text-[calc(12px*var(--ui-scale,1))] text-ink3/70">
                   {label}
                 </span>
               );

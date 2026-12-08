@@ -19,16 +19,16 @@ function StepsSheet({ onClose }: { onClose: () => void }) {
     <section className="card border-gold/45 p-3.5">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="m-0 text-sm2 font-bold text-ink">{l.lesson.sheetTitle}</h2>
-        <button type="button" onClick={onClose} className="text-[10.5px] font-semibold text-goldBright">
+        <button type="button" onClick={onClose} className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
           {l.lesson.close}
         </button>
       </div>
       <ol className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
         {l.steps.map((s, i) => (
-          <li key={s.id} className="flex items-center gap-2 text-[11.5px]">
+          <li key={s.id} className="flex items-center gap-2 text-[calc(11.5px*var(--ui-scale,1))]">
             <span
               className={
-                'grid h-5 w-5 flex-none place-items-center rounded-full border text-[9px] ' +
+                'grid h-5 w-5 flex-none place-items-center rounded-full border text-[calc(9px*var(--ui-scale,1))] ' +
                 (s.done ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line text-ink3')
               }
             >
@@ -38,8 +38,8 @@ function StepsSheet({ onClose }: { onClose: () => void }) {
           </li>
         ))}
       </ol>
-      <p className="m-0 mt-2 flex items-start gap-2 border-t border-line pt-2 text-[10px] leading-[1.8] text-ink3">
-        <span className="flex-none rounded-full border border-dashed border-line px-2 py-0.5 text-[9px] font-semibold">
+      <p className="m-0 mt-2 flex items-start gap-2 border-t border-line pt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+        <span className="flex-none rounded-full border border-dashed border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold">
           {l.lesson.start}
         </span>
         {l.lesson.sheetNote}
@@ -79,17 +79,17 @@ function WordCard({ say }: { say: (s: string) => void }) {
         </button>
       </div>
       <div className="flex flex-col items-start">
-        <b className="text-[22px] font-bold leading-tight text-ink" dir="ltr">
+        <b className="text-[calc(22px*var(--ui-scale,1))] font-bold leading-tight text-ink" dir="ltr">
           {w.word}
         </b>
-        <span className="text-[10.5px] text-ink3" dir="ltr">
+        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3" dir="ltr">
           {w.phonetic}
         </span>
       </div>
-      <p className="m-0 mt-1 text-start text-[11.5px] leading-[1.9] text-ink2">{w.meaning}</p>
-      <p className="m-0 text-start text-[11px] leading-[1.9] text-ink3">{w.quote}</p>
+      <p className="m-0 mt-1 text-start text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{w.meaning}</p>
+      <p className="m-0 text-start text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{w.quote}</p>
       {more ? (
-        <ul className="m-0 flex list-none flex-col gap-1 border-t border-line pt-1.5 text-start text-[11px] leading-[1.9] text-ink2">
+        <ul className="m-0 flex list-none flex-col gap-1 border-t border-line pt-1.5 text-start text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink2">
           {w.examples.map((e) => (
             <li key={e}>{e}</li>
           ))}
@@ -101,7 +101,7 @@ function WordCard({ say }: { say: (s: string) => void }) {
           aria-pressed={saved}
           onClick={() => toggleSavedWord({ word: w.word, phonetic: w.phonetic, ar: w.meaning, en: w.meaning })}
           className={
-            'h-9 rounded-[9px] px-3 text-[11.5px] font-bold ' +
+            'h-9 rounded-[9px] px-3 text-[calc(11.5px*var(--ui-scale,1))] font-bold ' +
             (saved ? 'border border-gold/45 bg-surface2 text-goldBright' : 'bg-goldgrad text-goldInk shadow-goldBtn')
           }
         >
@@ -110,7 +110,7 @@ function WordCard({ say }: { say: (s: string) => void }) {
         <button
           type="button"
           onClick={speak}
-          className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] font-semibold text-ink"
+          className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink"
         >
           {w.listen}
         </button>
@@ -118,7 +118,7 @@ function WordCard({ say }: { say: (s: string) => void }) {
           type="button"
           aria-expanded={more}
           onClick={() => setMore((v) => !v)}
-          className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[11.5px] font-semibold text-ink"
+          className="h-9 rounded-[9px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink"
         >
           {more ? w.less : w.more}
         </button>
@@ -136,7 +136,7 @@ function Skills() {
     <section className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
         <h2 className="m-0 text-sm2 font-bold text-ink">{s.title}</h2>
-        <span className="text-[10px] text-ink3">{s.sub}</span>
+        <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{s.sub}</span>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {s.items.map((i) => (
@@ -146,7 +146,7 @@ function Skills() {
             aria-pressed={i.id === active}
             onClick={() => setActive(i.id)}
             className={
-              'h-8 rounded-full border px-2.5 text-[11px] font-semibold ' +
+              'h-8 rounded-full border px-2.5 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
               (i.id === active ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
             }
           >
@@ -159,7 +159,7 @@ function Skills() {
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface3">
             <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${now.pct}%` }} />
           </div>
-          <span className="text-[10px] text-ink3">{now.pct}%</span>
+          <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{now.pct}%</span>
         </div>
       ) : null}
     </section>
@@ -172,13 +172,13 @@ function Review({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="card flex items-center justify-between gap-2.5 p-3">
       <div className="min-w-0">
-        <b className="block text-[12.5px] font-bold text-ink">{r.title}</b>
-        <span className="text-[10.5px] text-ink3">{r.sub}</span>
+        <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{r.title}</b>
+        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{r.sub}</span>
       </div>
       <button
         type="button"
         onClick={onOpen}
-        className="h-9 flex-none rounded-[9px] bg-goldgrad px-3.5 text-[11.5px] font-bold text-goldInk shadow-goldBtn"
+        className="h-9 flex-none rounded-[9px] bg-goldgrad px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
       >
         {r.cta}
       </button>
@@ -200,8 +200,8 @@ function Upcoming({ onOpen }: { onOpen: () => void }) {
                 <Icon name={r.icon as IconName} size={14} />
               </span>
               <span className="min-w-0 flex-1">
-                <b className="block truncate text-[12px] font-bold text-ink">{r.title}</b>
-                <span className="block text-[10px] text-ink3">{r.meta}</span>
+                <b className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{r.title}</b>
+                <span className="block text-[calc(10px*var(--ui-scale,1))] text-ink3">{r.meta}</span>
               </span>
               <Icon name="chevron" size={13} />
             </button>
@@ -242,8 +242,8 @@ export function Learn() {
 
         <section className="card p-3.5 lg:hidden">
           <div className="flex items-baseline justify-between">
-            <b className="text-[12.5px] font-bold text-ink">{streakText}</b>
-            <span className="text-[10px] text-ink3">{l.streak.week}</span>
+            <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{streakText}</b>
+            <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{l.streak.week}</span>
           </div>
           <div className="mt-2.5 flex items-center justify-between gap-1">
             {l.streak.days.map((d, i) => (
@@ -252,7 +252,7 @@ export function Learn() {
               <span
                 key={d}
                 className={
-                  'grid h-9 flex-1 place-items-center rounded-[9px] border text-[11px] font-semibold ' +
+                  'grid h-9 flex-1 place-items-center rounded-[9px] border text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                   ((todayIdx - i + 7) % 7 < s.streak
                     ? 'border-transparent bg-goldgrad text-goldInk'
                     : 'border-line bg-surface2 text-ink3')
@@ -267,8 +267,8 @@ export function Learn() {
         <div className="hidden gap-2.5 lg:grid lg:grid-cols-3">
           {stats.map((st) => (
             <div key={st.id} className="card flex flex-col items-end gap-1 p-3">
-              <span className="text-[10.5px] text-ink3">{st.label}</span>
-              <b className="text-[19px] font-bold leading-none text-ink">{st.value}</b>
+              <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{st.label}</span>
+              <b className="text-[calc(19px*var(--ui-scale,1))] font-bold leading-none text-ink">{st.value}</b>
             </div>
           ))}
         </div>
@@ -276,13 +276,13 @@ export function Learn() {
         <section className="card border-gold/45 p-3.5">
           <div className="flex items-center justify-between gap-2">
             <Eyebrow ar={l.lesson.dayAr} en={l.lesson.day} />
-            <span className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-ink2">{l.lesson.meta}</span>
+            <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink2">{l.lesson.meta}</span>
           </div>
-          <b className="mt-1.5 block text-[14px] font-bold text-ink">{l.lesson.title}</b>
+          <b className="mt-1.5 block text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{l.lesson.title}</b>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface3">
             <span className="block h-full rounded-full bg-goldgrad" style={{ width: '36%' }} />
           </div>
-          <div className="mt-1.5 flex items-baseline justify-between text-[10px] text-ink3">
+          <div className="mt-1.5 flex items-baseline justify-between text-[calc(10px*var(--ui-scale,1))] text-ink3">
             <span>{l.lesson.path}</span>
             <span>{l.lesson.steps}</span>
           </div>
@@ -290,14 +290,14 @@ export function Learn() {
             <button
               type="button"
               onClick={() => nav('/lesson/new-word')}
-              className="h-10 rounded-[10px] bg-goldgrad px-4 text-[12px] font-bold text-goldInk shadow-goldBtn"
+              className="h-10 rounded-[10px] bg-goldgrad px-4 text-[calc(12px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
             >
               {l.lesson.start}
             </button>
             <button
               type="button"
               onClick={() => nav('/review')}
-              className="h-10 rounded-[10px] border border-line bg-surface2 px-4 text-[12px] font-semibold text-ink"
+              className="h-10 rounded-[10px] border border-line bg-surface2 px-4 text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink"
             >
               {l.lesson.review}
             </button>
