@@ -6,6 +6,7 @@ import { ofCount, pct } from '../lib/numbers';
 import { MediaCard } from './trainParts';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { zero } from '../lib/zero';
 
 /* 60 · 61 — /speed. تحدي السرعة: مؤقت، كلمة، أربع اختيارات، وإحصاءات الجلسة.
    الكلمات والاختيارات والأرقام بيانات في الملف، مش في القاموس. */
@@ -103,7 +104,7 @@ export function Speed() {
             <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{s.seconds}</span>
           </span>
           <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-            {ofCount(Math.min(round, 20), 20, lang)}
+            {round === 0 ? zero(lang).notStarted : ofCount(Math.min(round, 20), 20, lang)}
           </span>
         </div>
         <div className="h-1 w-full overflow-hidden rounded-full bg-surface2">

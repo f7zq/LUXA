@@ -21,6 +21,7 @@ import { ClampText } from '../ui/ClampText';
 import { StressFeed, StressStrip } from './stressParts';
 import { imgFailed } from '../ui/img';
 import { useFocusTrap } from '../ui/FocusTrap';
+import { zero } from '../lib/zero';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
    Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
@@ -30,7 +31,7 @@ import { useFocusTrap } from '../ui/FocusTrap';
 const IMAGES = ['/images/story-1.jpg', '/images/story-2.jpg', '/images/story-3.jpg', '/images/story-4.jpg', '/images/story-5.jpg'];
 
 export function Communities() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const c = t.communities;
   const { s, toggleJoin, addComment } = useStore();
   /* the kids plan keeps communities open for reading: no new community, no join, no like, no comment */
@@ -96,7 +97,7 @@ export function Communities() {
       <div className="mt-3 flex items-baseline justify-between gap-2">
         <h2 className="m-0 text-base2 font-bold text-ink">{c.yourTitle}</h2>
         <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">
-          {cards.length} {c.countUnit}
+          {cards.length === 0 ? zero(lang).none : `${cards.length} ${c.countUnit}`}
         </span>
       </div>
 
@@ -116,7 +117,7 @@ export function Communities() {
               <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{card.name}</b>
               <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink2">{card.sub}</span>
             </span>
-            <span className="sr-only">{i}</span>
+            <span className="sr-only">{i + 1}</span>
           </Link>
         ))}
       </div>

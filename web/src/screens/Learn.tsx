@@ -213,7 +213,11 @@ export function Learn() {
   const cat = new Intl.PluralRules(lang).select(s.streak);
   const units = l.streak.units as Record<string, string>;
   const streakText =
-    cat === 'one' || cat === 'two' ? (units[cat] ?? units.other) : `${new Intl.NumberFormat(lang).format(s.streak)} ${units[cat] ?? units.other}`;
+    s.streak === 0
+      ? zero(lang).notStarted
+      : cat === 'one' || cat === 'two'
+        ? (units[cat] ?? units.other)
+        : `${new Intl.NumberFormat(lang).format(s.streak)} ${units[cat] ?? units.other}`;
   /* الأسبوع يبدأ السبت: العمود الأول هو السبت، ثم يمشي في اتجاه القراءة. getDay() يعطي الأحد صفرًا. */
   const todayIdx = [1, 2, 3, 4, 5, 6, 0][new Date().getDay()];
   /* آخر سبعة أيام تنتهي بالنهارده، مش أسبوع تقويمي: السلسلة الطويلة كانت بتتقسم على حدّ الأسبوع فتظهر فجوة. */
@@ -226,7 +230,7 @@ export function Learn() {
   const due = dueWords(s);
   const stats = l.stats.map((x) =>
     x.id === 's1'
-      ? { ...x, value: new Intl.NumberFormat(lang).format(s.streak) }
+      ? { ...x, value: s.streak === 0 ? zero(lang).dash : new Intl.NumberFormat(lang).format(s.streak) }
       : x.id === 's3'
         ? { ...x, value: new Intl.NumberFormat(lang).format(due) }
         : x,

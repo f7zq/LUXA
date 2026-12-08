@@ -6,7 +6,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
-import { ofCount } from '../lib/numbers';
+import { num, ofCount } from '../lib/numbers';
 import { Toast } from '../ui/Toast';
 
 /* 85 · 86 — لوحة التحكم، و87 · 88 — البلاغات، وعشر وحدات إدارة كاملة.
@@ -197,7 +197,7 @@ export function Admin() {
               ))}
               {/* today's visitors get their own tile: the number is a figure, not a label on the chart */}
               <div className="card col-span-2 flex items-baseline justify-between gap-2 p-3">
-                <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-goldBright tabular-nums">{a.chart.todayValue}</b>
+                <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-goldBright tabular-nums">{Number(a.chart.todayValue) === 0 ? '—' : a.chart.todayValue}</b>
                 <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{a.chart.today}</span>
                 <span className="ms-auto text-[calc(10px*var(--ui-scale,1))] text-ink3">{a.chart.title}</span>
               </div>
@@ -1028,7 +1028,10 @@ function SupportModule({ tickets, setTickets, say, push }: ModProps & { tickets:
       <div className="flex flex-wrap items-center gap-2">
         {(['open', 'replied', 'closed'] as const).map((k) => (
           <Pill key={k} on={filter === k} onClick={() => setFilter(k)}>
-            {(s.filters as Record<string, string>)[k]} · {tickets.filter((x) => x.status === k).length}
+            {(s.filters as Record<string, string>)[k]}
+              {tickets.filter((x) => x.status === k).length > 0
+                ? ` · ${num(tickets.filter((x) => x.status === k).length, 'ar')}`
+                : null}
           </Pill>
         ))}
       </div>

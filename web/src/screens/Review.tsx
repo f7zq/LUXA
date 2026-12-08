@@ -6,7 +6,7 @@ import { TrainHead, MediaCard, RowsCard, TrainActions } from './trainParts';
 import { REWARD, useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { speak } from '../lib/speech';
-import { num } from '../lib/numbers';
+import { count } from '../lib/numbers';
 import { Link } from 'react-router-dom';
 import { useStored } from '../lib/useStored';
 import { zero } from '../lib/zero';
@@ -77,7 +77,18 @@ export function Review() {
           kicker={`${cards.length}`}
           rows={[
             { id: 'last', label: r.rows[0].label, value: r.never },
-            { id: 'miss', label: r.rows[1].label, value: s.mistakes.filter((m) => m.word === card.word).length === 0 ? zero(lang).noMistake : `${num(s.mistakes.filter((m) => m.word === card.word).length, lang)} · ${r.timesWord}` },
+            { id: 'miss', label: r.rows[1].label, value:
+              s.mistakes.filter((m) => m.word === card.word).length === 0
+                ? zero(lang).noMistake
+                : count(s.mistakes.filter((m) => m.word === card.word).length, lang, {
+                    zero: r.timesWord,
+                    one: r.timesWord,
+                    two: 'مرتين',
+                    few: 'مرات',
+                    many: r.timesWord,
+                    other: r.timesWord,
+                  }),
+            },
             { id: 'due', label: r.rows[2].label, value: r.rows[2].value },
           ]}
         />

@@ -9,6 +9,15 @@ import { ThemeProvider } from './theme';
 import { StoreProvider } from './store';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 
+/* كل أوزان الخطين تُطلب من أول تحميل، فمافيش رقم أو حرف بيظهر بشكل خط احتياطي في أول شاشة. */
+for (const fam of ['LUXA Arabic', 'LUXA Latin']) {
+  for (const weight of ['400', '600', '700']) {
+    document.fonts.load(`${weight} 16px "${fam}"`).catch(() => {
+      /* الخط الاحتياطي يكفي لو الملف ماوصلش. */
+    });
+  }
+}
+
 /* The offline shell only exists in a production build; the dev server keeps no cache. */
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {

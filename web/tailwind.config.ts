@@ -39,7 +39,8 @@ export default {
       },
       fontFamily: {
         ar: ['"LUXA Arabic"', '"Noto Kufi Arabic"', 'system-ui', 'sans-serif'],
-        en: ['"LUXA Latin"', 'system-ui', 'sans-serif'],
+        /* الأرقام الهندية مش في Inter، فلازم الخط العربي يكون في السلسلة قبل system-ui وإلا الرقم بيطلع من خط تاني */
+        en: ['"LUXA Latin"', '"LUXA Arabic"', 'system-ui', 'sans-serif'],
       },
       spacing: {
         topbar: '56px',

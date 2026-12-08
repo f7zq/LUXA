@@ -146,7 +146,7 @@ export function Games() {
                 <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{c.sub}</span>
                 <span className="mt-1 flex w-full items-baseline justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                   <span>{g.section.best}</span>
-                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{s.gamePlays[c.id] ? num(s.gameBest[c.id] ?? 0, lang) : '—'}</b>
+                  <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink2">{s.gamePlays[c.id] && (s.gameBest[c.id] ?? 0) > 0 ? num(s.gameBest[c.id] ?? 0, lang) : '—'}</b>
                 </span>
               </button>
               <div className="mt-1 flex items-center justify-between gap-1.5 border-t border-line pt-1.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">

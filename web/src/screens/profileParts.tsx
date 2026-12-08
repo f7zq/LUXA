@@ -8,6 +8,7 @@ import { useStored } from '../lib/useStored';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { HANDLE_PREFIX } from '../accountCrypto';
 import { imgFailed } from '../ui/img';
+import { zero } from '../lib/zero';
 
 /* الرأس المشترك لصفحات الملف الشخصي (07 · 08 · 09 / 20 · 21 · 22): الغلاف والأفاتار والاسم
    والإحصاء والتابات، عشان التلات تابات يبقى لهم نفس الهيدر بالظبط. */
@@ -19,7 +20,7 @@ export type ProfileTab = 'posts' | 'achievements' | 'points' | 'stories';
 export type MemberView = { name: string; handle: string; initials: string; posts: number; plus: boolean; bio: string };
 
 export function ProfileHeader({ say, member }: { say: (text: string) => void; member?: MemberView }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.profile;
   const nav = useNavigate();
   const [menu, setMenu] = useState(false);
@@ -195,11 +196,11 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
               {st.id === 'level' ? (
                 <>
                   <span className="text-[calc(12px*var(--ui-scale,1))] leading-[1.2] text-ink3">{st.label}</span>
-                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{st.value}</b>
+                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{Number(st.value) === 0 ? zero(lang).dash : st.value}</b>
                 </>
               ) : (
                 <>
-                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{st.value}</b>
+                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{st.value === '0' || st.value === '٠' ? zero(lang).dash : st.value}</b>
                   <span className="text-[calc(12px*var(--ui-scale,1))] leading-[1.2] text-ink3">{st.label}</span>
                 </>
               )}

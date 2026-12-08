@@ -8,6 +8,7 @@ import { num } from '../lib/numbers';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { zero } from '../lib/zero';
 
 /* 78 · 79 — /library. فلتر بالتصنيف فوق القائمة، صفوف على الموبايل وكروت بصور متدرجة على الديسكتوب،
    وكارت «كمل القراءة» اللي بيوصل لمكان الوقوف. العناوين والمستويات والدقايق بيانات في الملف. */
@@ -211,7 +212,7 @@ export function Library() {
 
         <section className="card flex flex-col p-0">
           <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
-            <span className="font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{s.wordsSaved.length}</span>
+            <span className="font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{s.wordsSaved.length === 0 ? zero(lang).dash : s.wordsSaved.length}</span>
             <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{L.savedTitle}</h2>
           </div>
           {s.wordsSaved.length === 0 ? (

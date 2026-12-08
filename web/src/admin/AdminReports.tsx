@@ -168,7 +168,7 @@ export function AdminReports() {
                 <span className="pt-1 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.noData}</span>
               ) : (
                 <span className="pt-1 text-[calc(22px*var(--ui-scale,1))] font-bold leading-[1.25] text-ink">
-                  {card.value} {d.units[card.key]}
+                  {card.value === 0 ? '—' : card.value} {d.units[card.key]}
                 </span>
               )}
             </div>

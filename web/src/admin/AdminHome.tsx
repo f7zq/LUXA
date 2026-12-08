@@ -87,7 +87,7 @@ export function AdminHome() {
             : cards.filter((card) => card.value !== null).map((card) => (
                 <div key={card.key} className="card flex flex-col gap-1 p-3">
                   <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{c.home.cards[card.key]}</span>
-                  <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-ink">{card.value}</b>
+                  <b className="font-en text-[calc(22px*var(--ui-scale,1))] font-bold leading-none text-ink">{Number(card.value) === 0 ? '—' : card.value}</b>
                 </div>
               ))}
         </div>
@@ -124,7 +124,7 @@ export function AdminHome() {
                 {/* العدّاد من صندوق التذاكر الحقيقي؛ البلاغات والمدفوعات ماكانتش من الستور فاتشالت */}
                 <li className="flex items-center gap-2 border-b border-line py-2 last:border-0">
                   <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{c.home.needsRows.tickets}</span>
-                  <b className="font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright">{fmt(openTickets)}</b>
+                  <b className="font-en text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright">{openTickets === 0 ? '—' : fmt(openTickets)}</b>
                 </li>
               </ul>
             )}
