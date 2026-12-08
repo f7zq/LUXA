@@ -63,6 +63,8 @@ export const side = {
   wordFormsAcc: { zero: 'كلمة', one: 'كلمة', two: 'كلمتين', few: 'كلمات', many: 'كلمة', other: 'كلمة' },
   learningCta: '⟦افتح|افتحي⟧ مسارك',
   learningNone: 'لم تبدأ بعد',
+  /* اختيارات التعريف تظهر في أول بطاقة بعد التعريف، وكل قسم مختار يفتح شاشته. */
+  picksLead: 'بحسب ما اخترته',
   learningSteps: '{a} من {b} خطوة',
   discover: 'اكتشف Kalimira',
   discoverRows: [

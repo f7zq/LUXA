@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
@@ -14,28 +15,72 @@ function useLive() {
   return { day, due, done };
 }
 
+/* كل قسم في التعريف له شاشته: الاختيار لا يبقى في التخزين، بل يظهر في أول بطاقة بعد التعريف ويفتح ما يخصه. */
+const PICK_SCREEN: Record<number, string> = {
+  0: '/library',
+  1: '/practice',
+  2: '/rooms',
+  3: '/dictionary',
+  4: '/games',
+  5: '/communities',
+};
+
+function usePicks(): number[] {
+  const [picks] = useState<number[]>(() => {
+    try {
+      const raw = localStorage.getItem('luxa.onboarding.v1');
+      const kept = raw ? JSON.parse(raw) : null;
+      return Array.isArray(kept?.interests) ? kept.interests : [];
+    } catch {
+      return [];
+    }
+  });
+  return picks;
+}
+
 export function LearningLine() {
   const { t, lang } = useI18n();
   const { day, due, done } = useLive();
+  const picks = usePicks();
+  const picked = (
+    <div className="mb-3 flex flex-wrap items-center gap-1.5">
+      <span className="text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">{t.side.picksLead}</span>
+      {picks.map((i) => (
+        <Link
+          key={i}
+          to={PICK_SCREEN[i] ?? '/learn'}
+          className="rounded-full border border-line bg-surface2 px-2.5 py-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2"
+        >
+          {t.onboarding.interests[i] ?? ''}
+        </Link>
+      ))}
+    </div>
+  );
   /* with nothing behind it there is no progress to describe: the line becomes one clear way in */
   if (day <= 1 && due === 0 && done === 0) {
     return (
-      <Link
-        to="/learn"
-        className="mb-3 flex h-10 items-center justify-center rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
-      >
-        {t.side.startFirst}
-      </Link>
+      <>
+        <Link
+          to="/learn"
+          className="mb-3 flex h-10 items-center justify-center rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
+        >
+          {t.side.startFirst}
+        </Link>
+        {picks.length ? picked : null}
+      </>
     );
   }
   return (
-    <p className="mb-3 text-meta leading-[1.8] text-ink3">
-      {due === 0
-        ? t.side.learningFmtZero.replace('{d}', num(day, lang))
-        : t.side.learningFmt
-            .replace('{d}', num(day, lang))
-            .replace('{n}', count(due, lang, t.side.wordForms))}
-    </p>
+    <>
+      <p className="mb-3 text-meta leading-[1.8] text-ink3">
+        {due === 0
+          ? t.side.learningFmtZero.replace('{d}', num(day, lang))
+          : t.side.learningFmt
+              .replace('{d}', num(day, lang))
+              .replace('{n}', count(due, lang, t.side.wordForms))}
+      </p>
+      {picks.length ? picked : null}
+    </>
   );
 }
 

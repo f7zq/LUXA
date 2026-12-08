@@ -176,6 +176,7 @@ export const en: Dict = {
     wordForms: { zero: 'words', one: 'word', two: 'words', few: 'words', many: 'words', other: 'words' },
     wordFormsAcc: { zero: 'words', one: 'word', two: 'words', few: 'words', many: 'words', other: 'words' },
     learningCta: 'Open your path',
+    picksLead: 'From what you picked',
     learningNone: 'Not started yet',
     learningSteps: '{a} of {b} steps',
     discover: 'Discover Kalimira',
