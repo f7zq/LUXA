@@ -2636,6 +2636,18 @@ cards: [
       noAnswers: 'No answers yet',
     helpful: 'helpful {h}',
       answersTitle: 'Answers',
+      filterPlaceholder: 'Search questions or tags',
+      filterLabel: 'Filter the questions',
+      fAll: 'All',
+      fSolved: 'Solved',
+      fOpen: 'No answer',
+      filterEmpty: 'No question matches this filter.',
+      filterCount: '{n} matching',
+      qForms: { zero: 'questions', one: 'question', two: 'questions', few: 'questions', many: 'questions', other: 'questions' },
+      viewForms: { zero: 'times', one: 'time', two: 'times', few: 'times', many: 'times', other: 'times' },
+      seenNone: 'Not opened yet',
+      seenFmt: 'Opened {n}',
+      acceptedFmt: 'accepted answer',
       emptyAnswer: 'No answers yet. The first reply starts the thread.',
       compose: {
         title: 'Ask the learners',
@@ -2651,7 +2663,7 @@ cards: [
   replySent: 'Your reply was added.',
       list: [
         {
-          id: 'q1',
+          id: 'q1', tags: ['grammar', 'tenses'],
           text: 'How do I tell since and for apart?',
           solved: true,
           helpful: 3,
@@ -2663,7 +2675,7 @@ cards: [
           ],
         },
         {
-          id: 'q2',
+          id: 'q2', tags: ['vocabulary'],
           text: 'What does gather mean in this sentence?',
           solved: false,
           helpful: 3,
@@ -2673,7 +2685,7 @@ cards: [
           ],
         },
         {
-          id: 'q3',
+          id: 'q3', tags: ['grammar'],
           text: 'What is the best way to remember new words?',
           solved: true,
           helpful: 3,
@@ -2686,7 +2698,7 @@ cards: [
             { id: 'a12', member: 'hoda_samir', name: 'Hoda Samir', initials: 'H', text: 'Teach it to a friend, explaining makes it stick.' },
           ],
         },
-        { id: 'q4', text: 'When do I use present perfect instead of past simple?', solved: false, helpful: 3, answers: [] },
+        { id: 'q4', tags: ['tenses'], text: 'When do I use present perfect instead of past simple?', solved: false, helpful: 3, answers: [] },
       ],
     },
     mistakes: {

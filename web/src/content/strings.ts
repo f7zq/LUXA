@@ -2577,6 +2577,18 @@ export const questions = {
   noAnswers: 'لا توجد إجابات بعد',
   helpful: 'مفيد {h}',
   answersTitle: 'الإجابات',
+  filterPlaceholder: 'ابحث في الأسئلة أو الوسوم',
+  filterLabel: 'تصفية الأسئلة',
+  fAll: 'الكل',
+  fSolved: 'تم الحل',
+  fOpen: 'بلا إجابة',
+  filterEmpty: 'لا سؤال يطابق هذه التصفية.',
+  filterCount: '{n} مطابقًا',
+  qForms: { zero: 'سؤال', one: 'سؤال', two: 'سؤالان', few: 'أسئلة', many: 'سؤالًا', other: 'سؤال' },
+  viewForms: { zero: 'مرة', one: 'مرة', two: 'مرتين', few: 'مرات', many: 'مرة', other: 'مرة' },
+  seenNone: 'لم تُشاهد بعد',
+  seenFmt: 'شوهدت {n}',
+  acceptedFmt: 'إجابة مقبولة',
   emptyAnswer: 'لا توجد إجابات بعد. أول رد يفتح النقاش.',
   compose: {
     title: '⟦اسأل|اسألي⟧ المتعلمين',
@@ -2592,7 +2604,7 @@ export const questions = {
   replySent: 'أُضيف ردك.',
   list: [
     {
-      id: 'q1',
+      id: 'q1', tags: ['قواعد', 'أزمنة'],
       text: 'كيف أفرّق بين since و for؟',
       solved: true,
       helpful: 3,
@@ -2604,7 +2616,7 @@ export const questions = {
       ],
     },
     {
-      id: 'q2',
+      id: 'q2', tags: ['مفردات'],
       text: 'معنى كلمة gather في سياق الجملة؟',
       solved: false,
       helpful: 3,
@@ -2614,7 +2626,7 @@ export const questions = {
       ],
     },
     {
-      id: 'q3',
+      id: 'q3', tags: ['قواعد'],
       text: 'ما أفضل طريقة لحفظ الكلمات الجديدة؟',
       solved: true,
       helpful: 3,
@@ -2627,7 +2639,7 @@ export const questions = {
         { id: 'a12', member: 'hoda_samir', name: 'هدى سمير', initials: 'هـ', text: 'علّمها لصاحبك، الشرح بيثبّت.' },
       ],
     },
-    { id: 'q4', text: 'متى أستخدم present perfect بدل past simple؟', solved: false, helpful: 3, answers: [] },
+    { id: 'q4', tags: ['أزمنة'], text: 'متى أستخدم present perfect بدل past simple؟', solved: false, helpful: 3, answers: [] },
   ],
 };
 

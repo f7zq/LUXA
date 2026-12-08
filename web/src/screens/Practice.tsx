@@ -2,7 +2,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
-import { dueWords } from '../lib/progress';
 import { SuggestNote } from '../ui/LiveNumbers';
 import { count, num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
@@ -27,7 +26,6 @@ export function Practice() {
   const mine = [...s.wordsLearned, ...s.wordsSkipped].filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
   /* the list is the reader's own words; this build tracks no mastery figure, so none is shown */
   const rows = mine.map((w) => ({ id: 'mine-' + w.word, word: w.word }));
-  const due = dueWords(s);
   /* سبب الاقتراح: أخطاء القارئ نفسه، مش جملة عامة. */
   const missed = s.mistakes;
 
@@ -77,11 +75,6 @@ export function Practice() {
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start">
           <section className="order-1 rounded-[12px] border border-line bg-surface p-3.5">
             <div className="flex items-start justify-between gap-2">
-              {due > 0 ? (
-                <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-gold/15 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldBright">
-                  {num(due, lang)}
-                </span>
-              ) : null}
               <span className="flex flex-col gap-0.5">
                 <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.suggest.title}</b>
                 <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3"><SuggestNote /></span>
