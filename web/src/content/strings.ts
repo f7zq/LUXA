@@ -3956,3 +3956,12 @@ export const moderationNote = {
   label: 'حالة الإشراف:',
   text: 'مُدار، وكل منشور يُقرأ قبل نشره.',
 };
+
+/* The rules stand as a gate before the first post: they are read, then accepted, and the acceptance is recorded so
+   the gate does not come back. */
+export const rulesGate = {
+  title: 'قبل أول مشاركة',
+  note: 'اقرأ القواعد ثم أكّد قبولها، ويُسجَّل القبول.',
+  accept: 'أوافق على القواعد',
+  accepted: 'سُجّل قبولك للقواعد.',
+};

@@ -93,6 +93,9 @@ export type State = {
   clubs: string[];
   answers: Record<string, string>;
   recentSearches: string[];
+  /** Where the rules were read and accepted, keyed by area, with the time of acceptance. A member who has
+      accepted writes without being asked again. */
+  rulesAccepted?: Record<string, string>;
   /** The paths the reader opened, newest first, so the search screen offers a way back before a single letter
       is typed. Only paths the search index knows are recorded. */
   recentOpens?: { to: string; at: string }[];
@@ -163,6 +166,7 @@ const EMPTY: State = {
   clubs: [],
   answers: {},
   recentSearches: [],
+  rulesAccepted: {},
   recentOpens: [],
   reading: {},
   stories: [],
@@ -421,6 +425,7 @@ export type Store = {
   toggleClub: (club: string) => void;
   setAnswer: (key: string, value: string) => void;
   rememberSearch: (q: string) => void;
+  acceptRules: (area: string) => void;
   rememberOpen: (to: string) => void;
   forgetSearches: () => void;
   markReading: (id: string, pct: number) => void;
@@ -870,6 +875,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           return { ...p, recentSearches: [term, ...p.recentSearches.filter((x) => x !== term)].slice(0, 6) };
         }),
       forgetSearches: () => patch((p) => ({ ...p, recentSearches: [] })),
+      acceptRules: (area) =>
+        patch((p) => ({
+          ...p,
+          rulesAccepted: { ...(p.rulesAccepted ?? {}), [area]: new Date().toISOString() },
+        })),
       rememberOpen: (to) =>
         patch((p) => {
           const rest = (p.recentOpens ?? []).filter((r) => r.to !== to);

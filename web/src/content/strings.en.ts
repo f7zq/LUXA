@@ -3439,6 +3439,12 @@ cards: [
       minorNote: 'Under 18, kids mode is on: chat and public posting are closed.',
       save: 'Save and continue',
     },
+    rulesGate: {
+      title: 'Before your first post',
+      note: 'Read the rules, then confirm you accept them; the acceptance is recorded.',
+      accept: 'I accept the rules',
+      accepted: 'Your acceptance of the rules is recorded.',
+    },
     moderationNote: {
       label: 'Moderation:',
       text: 'Managed, and every post is read before it is published.',

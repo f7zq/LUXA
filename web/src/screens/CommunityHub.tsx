@@ -28,7 +28,9 @@ const CLUBS: { name: string; sub: string; icon: IconName }[] = [
 
 export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) {
   const { t } = useI18n();
-  const { s } = useStore();
+  const { s, acceptRules } = useStore();
+  /* the rules gate: nothing is written here before they are read and accepted, and the acceptance is kept */
+  const rulesAccepted = !!s.rulesAccepted?.hub;
   /* the kids plan reads the hub and writes nothing: no answer, no club join, no suggestion */
   const kids = kidsMode(s);
   const d = t.communityHub;
@@ -187,6 +189,29 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
             <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.ideasSub}</span>
             {kids ? (
               <p className="m-0 text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink2">{t.kidsSafe.allowed}</p>
+            ) : !rulesAccepted ? (
+              <div className="flex flex-col gap-2" data-rules-gate="1">
+                <b className="text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{t.rulesGate.title}</b>
+                <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.rulesGate.note}</span>
+                <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                  {t.joinSteps.rules.map((r) => (
+                    <li key={r} className="flex items-start gap-2 rounded-[10px] border border-line bg-surface2 px-3 py-2 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">
+                      <span className="mt-1 flex-none text-goldBright">
+                        <Icon name="check" size={11} />
+                      </span>
+                      <span className="min-w-0 flex-1 text-end">{r}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  data-accept-rules="1"
+                  onClick={() => acceptRules('hub')}
+                  className="h-10 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+                >
+                  {t.rulesGate.accept}
+                </button>
+              </div>
             ) : (
             <form
               className="flex items-center gap-2"
