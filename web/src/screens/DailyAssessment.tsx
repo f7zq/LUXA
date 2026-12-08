@@ -93,7 +93,7 @@ export function DailyAssessment() {
           <>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
-              {ofCount(result ? TOTAL : idx + 1, TOTAL, lang)}
+              {d.question} {ofCount(result ? TOTAL : idx + 1, TOTAL, lang)}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">
               {d.passChip}
@@ -244,7 +244,7 @@ export function DailyAssessment() {
             <li className="flex items-center justify-between gap-3 py-2">
               <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{d.tries}</span>
               <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
-                {ofCount(TRIES.done, TRIES.max, lang)}
+                {ofCount(TRIES.done, TRIES.max, lang, true)}
               </b>
             </li>
           </ul>

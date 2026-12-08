@@ -97,7 +97,7 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
                 {l.level} {LEVEL}
               </b>
               <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-                {ofCount(DONE, UNITS.length, lang)}
+                {ofCount(DONE, UNITS.length, lang, true)}
               </span>
             </div>
             <ul className="m-0 flex list-none flex-col p-0">

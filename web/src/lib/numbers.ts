@@ -10,9 +10,23 @@ export function num(value: number | string, lang: string): string {
   return text.replace(/[0-9]/g, (d) => HINDI[Number(d)]).replace(/,/g, '\u066C');
 }
 
-/** عدّاد «٢ من ٣»: الشرطة المائلة تقلب الرقمين في العربي، فالعربي يقرأها بكلمة والإنجليزي يقرأها شرطة. */
-export function ofCount(a: number | string, b: number | string, lang: string): string {
-  return lang === 'ar' ? `${num(a, lang)} من ${num(b, lang)}` : `${num(a, lang)} / ${num(b, lang)}`;
+/* الأعداد من واحد إلى عشرة تُكتب كلمات: الرقم ٥ في هذا الخط دائرة تُقرأ صفرًا، و١ شرطة تُقرأ فاصلًا.
+   وما فوق العشرة يبقى رقمًا لأنه لا يتشابه. */
+const AR_CARD = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة'];
+const AR_CARD_F = ['', 'واحدة', 'اثنتان', 'ثلاث', 'أربع', 'خمس', 'ست', 'سبع', 'ثمان', 'تسع', 'عشر'];
+const AR_ORD = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'];
+const AR_ORD_F = ['', 'الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة', 'العاشرة'];
+
+/** عدّاد «الأول من خمسة»: الشرطة المائلة تقلب الرقمين في العربي، فالعربي يقرأها بكلمة والإنجليزي يقرأها شرطة.
+    `fem` للمعدود المؤنث («الكلمة الأولى من خمس»)، وما فوق العشرة يبقى رقمًا. */
+export function ofCount(a: number | string, b: number | string, lang: string, fem = false): string {
+  if (lang !== 'ar') return `${num(a, lang)} / ${num(b, lang)}`;
+  const n = Number(a);
+  const t = Number(b);
+  const small = (v: number) => Number.isInteger(v) && v >= 1 && v <= 10;
+  const left = small(n) ? (fem ? AR_ORD_F : AR_ORD)[n] : num(a, lang);
+  const right = small(t) ? (fem ? AR_CARD_F : AR_CARD)[t] : num(b, lang);
+  return `${left} من ${right}`;
 }
 
 /** رقم ومعدوده في صيغة واحدة: «٤ بطاقات»، «بطاقتان»، «١١ بطاقة»، «2 cards». الجمع يتبع الرقم لا يخالفه. */
