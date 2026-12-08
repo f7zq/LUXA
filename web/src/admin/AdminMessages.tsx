@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { useStored } from '../lib/useStored';
+import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 
 /* الشاشة 7 — الرسائل والإشعارات. إعلانات الموقع، والبريد، والقوالب الآلية الثلاثة، وسجل الإرسال.
    الإرسال لا يخرج من الشاشة، والشاشة تقول ذلك. */
@@ -12,6 +14,7 @@ const TABS: Tab[] = ['announce', 'mail', 'templates', 'log'];
 type Sent = { id: string; kind: string; audience: string; at: string; state: string };
 
 export function AdminMessages() {
+  const { lang } = useI18n();
   const c = useAdminCopy();
   const d = c.messages;
   const [tab, setTab] = useState<Tab>('announce');
@@ -175,7 +178,7 @@ export function AdminMessages() {
                     <tr key={row.id} className="border-b border-line last:border-0">
                       <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.kind}</td>
                       <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.audience}</td>
-                      <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{row.at}</td>
+                      <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{num(row.at, lang)}</td>
                       <td className="p-2 text-[calc(10px*var(--ui-scale,1))] text-ink3">{row.state}</td>
                     </tr>
                   ))}
