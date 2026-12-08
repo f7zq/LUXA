@@ -4150,3 +4150,35 @@ export const moderation = {
   covered: 'مخفية',
   reveal: 'اكشف الجملة',
 };
+
+import { blankData } from './blank';
+
+blankData(home);
+blankData(mockupBoard);
+blankData(pending);
+blankData(legal);
+blankData(rooms);
+blankData(room);
+blankData(sitemap);
+blankData(kidsLock);
+blankData(pricingPage);
+blankData(landing);
+blankData(messages);
+blankData(communities);
+blankData(admin);
+blankData(adminReports);
+blankData(games);
+blankData(learn);
+blankData(profile);
+blankData(notifications);
+blankData(lesson);
+blankData(unit);
+blankData(review);
+blankData(flashcards);
+blankData(speed);
+blankData(questions);
+blankData(mistakes);
+blankData(joinSteps);
+blankData(spaces);
+blankData(adminHub, 'adminHub');
+blankData(practice, 'practice');

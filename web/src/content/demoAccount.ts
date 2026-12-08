@@ -1,3 +1,4 @@
+import { blankData } from './blank';
 import type { State } from '../store';
 
 /* The demo account. A new account starts empty, so the rich material lives in one place and one action loads it:
@@ -71,3 +72,6 @@ export const DEMO_ACCOUNT: Partial<State> = {
     { id: 'demo-l2', label: 'game', n: 20, at: '2026-12-07T20:05:00.000Z' },
   ],
 };
+
+/* Content-free pass: the demo account keeps its shape and loses every invented row. */
+blankData(DEMO_ACCOUNT);

@@ -925,7 +925,7 @@ function NewPost({ post }: { post: OwnPost }) {
           </span>
         </div>
         <PostMenu
-          label={t.home.posts[0].menu}
+          label={t.home.posts[0]?.menu ?? ''}
           id={post.id}
           onEdit={() => {
             setDraft(post.body);
@@ -993,7 +993,7 @@ function NewPost({ post }: { post: OwnPost }) {
         </div>
       ) : null}
       {editing || askDelete ? null : (
-        <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0].share} save={t.home.posts[0].save} owner />
+        <PostActions id={post.id} like={post.likes} comments={post.comments} share={t.home.posts[0]?.share ?? ''} save={t.home.posts[0]?.save ?? ''} owner />
       )}
     </article>
   );
@@ -1004,7 +1004,7 @@ function PostOne() {
   /* a post the reader hid leaves the feed on this device, and the menu brings it back */
   const hidden = useStore().s.hidden['post-1'] === true;
   const p = t.home.posts[0];
-  if (hidden) return null;
+  if (hidden || !p) return null;
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">
@@ -1039,7 +1039,7 @@ function PostTwo() {
   const { t, lang } = useI18n();
   const hidden = useStore().s.hidden['post-2'] === true;
   const p = t.home.posts[1];
-  if (hidden) return null;
+  if (hidden || !p) return null;
   return (
     <article className="card flex flex-col gap-3 p-4">
       <div className="flex items-center gap-2.5">

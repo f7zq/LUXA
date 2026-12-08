@@ -23,35 +23,7 @@ type Word = {
   sentence: string;
 };
 
-const WORDS: Word[] = [
-  {
-    id: 'w1',
-    word: 'gather',
-    phonetic: '/ˈɡæðə/',
-    level: 'A2',
-    ar: 'يجمع · يلمّ',
-    en: 'to bring things together',
-    sentence: 'They gathered the papers from the desk.',
-  },
-  {
-    id: 'w2',
-    word: 'gathering',
-    phonetic: '/ˈɡæðərɪŋ/',
-    level: 'B1',
-    ar: 'تجمع · لقاء',
-    en: 'a meeting or a group of people',
-    sentence: 'The gathering started after sunset.',
-  },
-  {
-    id: 'w3',
-    word: 'gather up',
-    phonetic: '/ˌɡæðər ˈʌp/',
-    level: 'B1',
-    ar: 'يجمع الأشياء المتناثرة',
-    en: 'to pick scattered things up',
-    sentence: 'Gather up the cards before you leave.',
-  },
-];
+const WORDS: Word[] = [];
 
 const SAMPLE_QUERY = 'gather';
 
@@ -80,11 +52,8 @@ const WEEK = {
   img: '/images/word.jpg',
 };
 
-const TOP = [
-  { id: 't1', word: 'achieve', ar: 'يُحقّق', en: 'to reach a goal', count: 84, img: '/images/story-5.jpg' },
-  { id: 't2', word: 'seldom', ar: 'نادرًا', en: 'not often', count: 61, img: '/images/story-2.jpg' },
-  { id: 't3', word: 'gathering', ar: 'تجمع · لقاء', en: 'a meeting', count: 47, img: '/images/story-3.jpg' },
-];
+type TopWord = { id: string; word: string; ar: string; en: string; count: number; img: string };
+const TOP: TopWord[] = [];
 
 export function Dictionary() {
   const { t, lang } = useI18n();

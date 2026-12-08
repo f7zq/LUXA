@@ -1,4 +1,5 @@
 import * as ar from './strings';
+import { blankData } from './blank';
 
 /* The English dictionary. Same keys as the Arabic file, checked by the Dict type below, so a missing or
    renamed string fails the type check instead of showing up as Arabic text inside an English screen. */
@@ -4022,3 +4023,6 @@ cards: [
     post: 'Post',
   },
 };
+
+/* Same content-free pass as the Arabic dictionary. */
+blankData(en);
