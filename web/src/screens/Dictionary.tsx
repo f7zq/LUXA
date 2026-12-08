@@ -21,7 +21,6 @@ type Word = {
   ar: string;
   en: string;
   sentence: string;
-  img: string;
 };
 
 const WORDS: Word[] = [
@@ -33,7 +32,6 @@ const WORDS: Word[] = [
     ar: 'يجمع · يلمّ',
     en: 'to bring things together',
     sentence: 'They gathered the papers from the desk.',
-    img: '/images/story-2.jpg',
   },
   {
     id: 'w2',
@@ -43,7 +41,6 @@ const WORDS: Word[] = [
     ar: 'تجمع · لقاء',
     en: 'a meeting or a group of people',
     sentence: 'The gathering started after sunset.',
-    img: '/images/story-3.jpg',
   },
   {
     id: 'w3',
@@ -53,7 +50,6 @@ const WORDS: Word[] = [
     ar: 'يجمع الأشياء المتناثرة',
     en: 'to pick scattered things up',
     sentence: 'Gather up the cards before you leave.',
-    img: '/images/story-4.jpg',
   },
 ];
 
@@ -242,7 +238,13 @@ export function Dictionary() {
                 {shown.map((w) => (
                   <li key={w.id} className="rounded-[12px] border border-line bg-surface">
                     <div className="flex items-center gap-2.5 p-2.5">
-                      <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-12 flex-none rounded-[8px] object-cover" />
+                      <span
+                        aria-hidden
+                        className="grid h-12 w-12 flex-none place-items-center rounded-[8px] border border-gold/30 bg-surface2 font-en text-[calc(15px*var(--ui-scale,1))] font-bold text-goldBright"
+                        dir="ltr"
+                      >
+                        {w.word.slice(0, 1).toUpperCase()}
+                      </span>
                       <div className="min-w-0 flex-1">
                         <b className="block font-en text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                           {w.word}
