@@ -81,6 +81,8 @@ export function Dictionary() {
   const { s, toggleSavedWord } = useStore();
   const [q, setQ] = useState('');
   const [toast, setToast] = useState('');
+  /* اختبار الكلمة من البطاقة نفسها: تلات معاني، واحد فيهم معناها، والغلط بيتقال له الصح. */
+  const [quiz, setQuiz] = useState<{ word: string; pick: string | null } | null>(null);
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -231,11 +233,75 @@ export function Dictionary() {
                       >
                         <Icon name="bookmark" size={13} />
                       </button>
+                      <button
+                        type="button"
+                        data-quiz={w.word}
+                        aria-label={d.quizCta}
+                        title={d.quizCta}
+                        onClick={() => setQuiz(quiz?.word === w.word ? null : { word: w.word, pick: null })}
+                        className={
+                          'grid h-8 w-8 flex-none place-items-center rounded-full border ' +
+                          (quiz?.word === w.word ? 'border-gold/55 bg-gold/10 text-goldBright' : 'border-line bg-surface2 text-ink2')
+                        }
+                      >
+                        <Icon name="poll" size={13} />
+                      </button>
                       {playButton(w.word, 'plain')}
                       <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3" dir="ltr">
                         {w.level}
                       </span>
                     </div>
+                    {quiz?.word === w.word ? (
+                      <div className="border-t border-line px-3 py-2">
+                        <div className="flex flex-col gap-1" data-quiz-box={w.word}>
+                            {quiz.pick ? null : (
+                              <span className="block text-[calc(9px*var(--ui-scale,1))] text-ink3">{d.quizPick}</span>
+                            )}
+                            {(() => {
+                              const correct = lang === 'ar' ? w.ar : w.en;
+                              const others = shown.filter((x) => x.id !== w.id).slice(0, 2);
+                              const opts = [correct, ...others.map((x) => (lang === 'ar' ? x.ar : x.en))];
+                              const k = w.word.length % 3;
+                              const order = [...opts.slice(k), ...opts.slice(0, k)];
+                              return order.map((o) => {
+                                const chosen = quiz.pick === o;
+                                const right = o === correct;
+                                return (
+                                  <button
+                                    key={o}
+                                    type="button"
+                                    data-quiz-option={o}
+                                    onClick={() => setQuiz({ word: w.word, pick: o })}
+                                    className={
+                                      'rounded-[8px] border px-2 py-1 text-start text-[calc(9.5px*var(--ui-scale,1))] ' +
+                                      (quiz.pick
+                                        ? right
+                                          ? 'border-gold/60 bg-gold/10 font-semibold text-goldBright'
+                                          : chosen
+                                            ? 'border-line bg-surface2 text-ink3 line-through'
+                                            : 'border-line bg-surface2 text-ink3'
+                                        : 'border-line bg-surface2 text-ink2')
+                                    }
+                                  >
+                                    {o}
+                                  </button>
+                                );
+                              });
+                            })()}
+                            {quiz.pick ? (
+                              <span
+                                data-quiz-result={quiz.pick === (lang === 'ar' ? w.ar : w.en) ? 'right' : 'wrong'}
+                                className="block text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink2"
+                              >
+                                {(quiz.pick === (lang === 'ar' ? w.ar : w.en) ? d.quizRight : d.quizWrong).replace(
+                                  '{meaning}',
+                                  lang === 'ar' ? w.ar : w.en,
+                                )}
+                              </span>
+                            ) : null}
+                          </div>
+                      </div>
+                    ) : null}
                     <p className="m-0 border-t border-line px-3 py-2 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink2" dir="ltr">
                       {w.sentence}
                     </p>

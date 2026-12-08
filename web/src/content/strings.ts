@@ -2811,6 +2811,11 @@ export const dictionary = {
   noAudio: 'الصوت غير متاح على هذا المتصفح.',
   saveTo: '⟦احفظ|احفظي⟧ في المكتبة',
   savedTo: 'في مكتبتك',
+  quizCta: '⟦اختبر نفسك|اختبري نفسك⟧ على الكلمة',
+  quizPick: '⟦اختر|اختاري⟧ المعنى الصحيح',
+  quizRight: 'صحيح، المعنى: {meaning}',
+  quizWrong: 'الصحيح: {meaning}',
+  quizClose: '⟦أغلق|أغلقي⟧ الاختبار',
 };
 
 export const library = {

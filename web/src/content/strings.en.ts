@@ -2865,6 +2865,11 @@ cards: [
       noAudio: 'Audio is not available in this browser.',
       saveTo: 'Save to library',
       savedTo: 'In your library',
+      quizCta: 'Test yourself on this word',
+      quizPick: 'Pick the right meaning',
+      quizRight: 'Correct: {meaning}',
+      quizWrong: 'The right meaning: {meaning}',
+      quizClose: 'Close the test',
     },
     library: {
       title: 'Library',
