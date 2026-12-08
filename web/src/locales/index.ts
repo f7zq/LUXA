@@ -1,5 +1,5 @@
 import * as arDict from '../content/strings';
-import { en, type Dict } from '../content/strings.en';
+import type { Dict } from '../content/strings.en';
 
 /* One dictionary file per language. The site ships Arabic and English today; adding a language means adding
    its dictionary here and one entry to LANGS, with no change to any screen. A language whose dictionary is
@@ -40,6 +40,7 @@ export const LANGS: LangMeta[] = [
    dictionary is its own file and is fetched the moment that language is chosen, so a reader who never leaves
    Arabic never downloads nineteen dictionaries. */
 const LOADERS: Partial<Record<LangCode, () => Promise<unknown>>> = {
+  en: () => import('../content/strings.en').then((m) => m.en),
   fr: () => import('./fr').then((m) => m.fr),
   es: () => import('./es').then((m) => m.es),
   de: () => import('./de').then((m) => m.de),
@@ -63,13 +64,26 @@ const LOADERS: Partial<Record<LangCode, () => Promise<unknown>>> = {
 };
 
 const loaded = new Map<LangCode, Dict>();
+/* English is the base every other dictionary is merged over, so it is fetched on demand too: a reader who
+   stays on Arabic never downloads it, and one who picks English waits for its file before the first paint. */
+let enBase: Dict | null = null;
+async function englishBase(): Promise<Dict> {
+  if (enBase) return enBase;
+  const mod = await import('../content/strings.en');
+  enBase = mod.en as unknown as Dict;
+  loaded.set('en', enBase);
+  return enBase;
+}
 
-/** The dictionary for a language, fetched on first use and kept afterwards. Arabic and English resolve at once. */
+/** The dictionary for a language, fetched on first use and kept afterwards. */
 export async function loadDict(code: LangCode): Promise<Dict> {
+  if (code === 'ar') return arDict as unknown as Dict;
   const cached = loaded.get(code);
   if (cached) return cached;
+  if (code === 'en') return englishBase();
   const loader = LOADERS[code];
-  const dict = loader ? withFallback(await loader()) : dictFor(code);
+  if (!loader) return englishBase();
+  const dict = mergeDict(await englishBase(), await loader());
   loaded.set(code, dict);
   return dict;
 }
@@ -83,7 +97,7 @@ export function isLang(value: string | null | undefined): value is LangCode {
 }
 
 /** Deep-merge a partial dictionary over English so missing keys never render empty. */
-export function withFallback(partial: unknown): Dict {
+export function mergeDict(base: Dict, partial: unknown): Dict {
   const merge = (base: unknown, over: unknown): unknown => {
     if (Array.isArray(base)) {
       if (!Array.isArray(over)) return base;
@@ -99,12 +113,11 @@ export function withFallback(partial: unknown): Dict {
     }
     return over === undefined || over === null || over === '' ? base : over;
   };
-  return merge(en, partial) as Dict;
+  return merge(base, partial) as Dict;
 }
 
+/** The dictionary already in memory, or Arabic, which always ships in the first download. */
 export function dictFor(code: LangCode): Dict {
   if (code === 'ar') return arDict as unknown as Dict;
-  if (code === 'en') return en;
-  const cached = loaded.get(code);
-  return cached ?? en;
+  return loaded.get(code) ?? (arDict as unknown as Dict);
 }

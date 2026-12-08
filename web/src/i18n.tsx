@@ -30,7 +30,10 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Lang>(readLang);
   /* the dictionary that is actually on screen: a language outside Arabic and English arrives as its own file,
      and the interface keeps the current words until the new ones are ready instead of flashing English */
-  const [dict, setDict] = useState<Dict>(() => dictFor(readLang()));
+  const [dict, setDict] = useState<Dict>(() => dictFor('ar'));
+  /* English is its own file now, so the interface waits for the words instead of painting Arabic at a reader
+     whose language is English. Arabic, the default, ships in the first download and is ready at once. */
+  const [ready, setReady] = useState(() => readLang() === 'ar');
   const dir = langMeta(lang).dir;
   const gender = useStore().s.profile.gender;
 
@@ -42,8 +45,17 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let alive = true;
-    if (lang === 'ar' || lang === 'en') setDict(dictFor(lang));
-    else void loadDict(lang).then((next) => { if (alive) setDict(next); });
+    if (lang === 'ar') {
+      setDict(dictFor('ar'));
+      setReady(true);
+      return;
+    }
+    setReady(false);
+    void loadDict(lang).then((next) => {
+      if (!alive) return;
+      setDict(next);
+      setReady(true);
+    });
     return () => { alive = false; };
   }, [lang]);
 
@@ -58,7 +70,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     [lang, dir, gender, dict],
   );
 
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+  return <I18nContext.Provider value={value}>{ready ? children : null}</I18nContext.Provider>;
 }
 
 export const useI18n = () => useContext(I18nContext);
