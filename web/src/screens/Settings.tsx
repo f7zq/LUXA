@@ -849,7 +849,6 @@ export function SettingsProfile() {
           {t.settingsIA.title}
         </button>
       </div>
-      <Toast text={toast} />
       <LangDialog
         open={langOpen}
         value={String(native)}
@@ -885,7 +884,8 @@ export function SettingsProfile() {
           </div>
         </div>
       ) : null}
-    </Shell>
+    <Toast text={toast} />
+      </Shell>
   );
 }
 
@@ -2190,18 +2190,13 @@ export function SettingsDanger() {
   const { t } = useI18n();
   const a = t.settingsIA.danger2;
   const nav = useNavigate();
-  const [toast, setToast] = useState('');
+  const { requestDelete } = useStore();
   const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
   const [word, setWord] = useState('');
   const trap = useFocusTrap(step > 0, () => {
     setStep(0);
     setWord('');
   });
-  const say = (text: string) => {
-    setToast(text);
-    window.setTimeout(() => setToast(''), 2200);
-  };
-
   return (
     <Shell
       path="/settings/danger"
@@ -2243,7 +2238,6 @@ export function SettingsDanger() {
           {t.settingsIA.title}
         </button>
       </div>
-      <Toast text={toast} />
       {step > 0 ? (
         <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={a.title}>
           <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
@@ -2267,8 +2261,12 @@ export function SettingsDanger() {
                     setStep((step + 1) as 1 | 2);
                     return;
                   }
-                  setStep(3);
-                  say(a.done);
+                  /* the request is written, the account signs out, and the restore bar carries it back:
+                     nothing says it worked until it has */
+                  requestDelete();
+                  setStep(0);
+                  setWord('');
+                  nav('/', { replace: true });
                 }}
                 className="h-10 flex-1 rounded-[10px] border border-danger/45 bg-surface2 text-sm2 font-semibold text-danger disabled:cursor-not-allowed disabled:border-line disabled:text-ink3"
               >

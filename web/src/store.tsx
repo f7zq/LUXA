@@ -70,6 +70,8 @@ export type State = {
   quiet: boolean;
   reminder: string;
   plan: Plan;
+  /** Set when the reader asked for deletion: the account signs out and the store is emptied after 14 days. */
+  deletedAt: string | null;
   planTerm: string | null;
   planSince: string | null;
   /* The code a parent sets to step out of the kids mode. Local to this browser, like the rest of the state. */
@@ -132,6 +134,7 @@ const EMPTY: State = {
   quiet: true,
   reminder: '20:00',
   plan: 'free',
+  deletedAt: null,
   planTerm: null,
   planSince: null,
   parentCode: null,
@@ -285,6 +288,11 @@ function read(): State {
     }
     const stored = parsed as Record<string, unknown>;
     const { state, migrated } = normalise(stored);
+    /* a deletion requested 14 days ago has run its course: the store is emptied on this load */
+    if (state.deletedAt && Date.now() - new Date(state.deletedAt).getTime() >= 14 * 24 * 60 * 60 * 1000) {
+      localStorage.removeItem(KEY);
+      return EMPTY;
+    }
     const legacyTheme = localStorage.getItem('luxa-theme');
     const storedTheme = typeof stored.themeChoice === 'string' ? stored.themeChoice : null;
     state.themeChoice = isThemeChoice(storedTheme)
@@ -397,6 +405,10 @@ export type Store = {
   /** Loads the heavy test dataset, or clears it and puts the sample content back. */
   setStress: (on: boolean) => void;
   resetAll: () => void;
+  /** Requests deletion: records the date and signs out, and the data stays for the 14-day restore window. */
+  requestDelete: () => void;
+  /** Takes the request back: the account is signed in again with everything it held. */
+  restoreAccount: () => void;
   /** Loads the demo account: the rich sample the reader can open from /login. */
   loadDemo: () => void;
   /** Clears the learning record alone: words, lessons, mistakes, streak and reading positions. */
@@ -753,6 +765,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           }
           return { ...next, plan: 'plus' as Plan, planTerm: 'perMonth', planSince: new Date().toISOString() };
         }),
+      requestDelete: () =>
+        patch((p) => ({ ...p, deletedAt: new Date().toISOString(), signedIn: false })),
+      restoreAccount: () => patch((p) => ({ ...p, deletedAt: null, signedIn: true })),
       loadDemo: () =>
         patch((p) => ({
           ...p,

@@ -2916,6 +2916,8 @@ export const en: Dict = {
       locked: ['Messages', 'Community', 'Purchases', 'Profile'],
     },
     danger2: {
+    deleted: 'Account scheduled for deletion',
+    restore: 'Restore account',
       title: 'Delete the account',
       sub: 'Three steps, then a 14-day recovery window.',
       step1: '1 · Confirm you know what goes',
