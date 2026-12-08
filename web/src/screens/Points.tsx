@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
@@ -29,7 +30,16 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
   const { s } = useStore();
   const level = 1 + Math.floor(s.points / LEVEL_STEP);
   const into = s.points % LEVEL_STEP;
-  const log = s.pointLog ?? [];
+  const [fType, setFType] = useState<'all' | keyof typeof SOURCE>('all');
+  const [fPeriod, setFPeriod] = useState<'all' | 'today' | 'week'>('all');
+  const all = s.pointLog ?? [];
+  const log = all.filter((e) => {
+    if (fType !== 'all' && e.label !== fType) return false;
+    if (fPeriod === 'all') return true;
+    const age = Date.now() - new Date(e.at).getTime();
+    return fPeriod === 'today' ? new Date(e.at).toDateString() === new Date().toDateString() : age <= 7 * 86400000;
+  });
+  const selectCls = 'h-11 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-2 text-sm2 text-ink';
   const when = (at: string) =>
     new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(at));
 
@@ -71,8 +81,23 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
 
         <section className="card p-4">
           <h2 className="m-0 text-base2 font-bold">{d.history}</h2>
+          {all.length > 0 ? (
+            <div className="mt-2 flex gap-2">
+              <select aria-label={d.fType} value={fType} onChange={(e) => setFType(e.target.value as typeof fType)} className={selectCls}>
+                <option value="all">{d.fAllTypes}</option>
+                {RULES.map((r) => (
+                  <option key={r.key} value={r.key}>{d.earned[r.key]}</option>
+                ))}
+              </select>
+              <select aria-label={d.fPeriod} value={fPeriod} onChange={(e) => setFPeriod(e.target.value as typeof fPeriod)} className={selectCls}>
+                <option value="all">{d.fAllTime}</option>
+                <option value="today">{d.fToday}</option>
+                <option value="week">{d.fWeek}</option>
+              </select>
+            </div>
+          ) : null}
           {log.length === 0 ? (
-            <p className="m-0 mt-2 text-meta leading-[1.9] text-ink3">{d.empty}</p>
+            <p className="m-0 mt-2 text-meta leading-[1.9] text-ink3">{all.length === 0 ? d.empty : d.fNone}</p>
           ) : (
             <ul className="m-0 mt-2 flex list-none flex-col p-0">
               {log.slice(0, 12).map((e, i) => (
