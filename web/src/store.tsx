@@ -400,6 +400,8 @@ export type Store = {
   clearLearning: () => void;
   /** Clears what the reader wrote in public: posts, comments, messages and the counts that go with them. */
   clearSocial: () => void;
+  clearPosts: () => void;
+  clearMessages: () => void;
   /** Clears the search history the reader built up on this device. */
   clearSearches: () => void;
 };
@@ -793,6 +795,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       clearSearches: () => patch((p) => ({ ...p, recentSearches: [] })),
       clearSocial: () =>
         patch((p) => ({ ...p, posts: [], commentLog: [], sent: [], convos: [], comments: {}, liked: {}, pinnedComment: {}, claps: {} })),
+      /* قرار ٨ ديسمبر: الرسائل والمنشورات فعلان منفصلان — من يمسح منشوراته لا يمسح رسائله الخاصة. */
+      clearPosts: () =>
+        patch((p) => ({ ...p, posts: [], commentLog: [], comments: {}, liked: {}, pinnedComment: {}, claps: {} })),
+      clearMessages: () => patch((p) => ({ ...p, sent: [], convos: [] })),
       resetAll: () => {
         for (const k of ['luxa-theme', 'luxa-notif-prefs', 'luxa-lang']) {
           try {

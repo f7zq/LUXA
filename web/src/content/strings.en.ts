@@ -2626,6 +2626,7 @@ export const en: Dict = {
       search: 'Search settings',
       noMatch: 'No setting by that name.',
       count: '{n} settings',
+      counts: { one: '1 setting', two: '2 settings', few: '{n} settings', many: '{n} settings' },
       chapters: {
         you: 'You and access',
         limits: 'Boundaries and experience',
@@ -2866,6 +2867,10 @@ export const en: Dict = {
       learnSub: 'Words, lessons, mistakes and the streak. This cannot be undone.',
       social: 'Delete messages and posts',
       socialSub: 'What you wrote in the community and the messages you sent. This cannot be undone.',
+      messages: 'Delete messages',
+      messagesSub: 'The messages you sent and your conversations on this device. This cannot be undone.',
+      posts: 'Delete posts',
+      postsSub: 'What you published in the community and your comments on it. This cannot be undone.',
       search: 'Search history',
       searchSub: 'What you searched for on this device: {n}.',
       searchClear: 'Clear the history',

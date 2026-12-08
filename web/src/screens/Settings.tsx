@@ -72,21 +72,26 @@ const fill = (s: string, v: Record<string, string | number>) =>
 
 function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: () => void }) {
   return (
+    /* هدف اللمس ٤٤ بكسل (النمط H) والمفتاح المرئي كما هو: الزر 44×44 والمسار 44×24 في وسطه. */
     <button
       type="button"
       role="switch"
       aria-checked={on}
       aria-label={label}
       onClick={onChange}
-      className={
-        'relative h-6 w-11 flex-none rounded-full border transition-colors ' +
-        (on ? 'border-gold bg-gold/25' : 'border-line bg-surface3')
-      }
+      className="relative grid h-11 w-11 flex-none place-items-center"
     >
       <span
-        className={'absolute top-0.5 rounded-full transition-all ' + (on ? 'start-6 bg-gold' : 'start-0.5 bg-ink3')}
-        style={{ height: 18, width: 18 }}
-      />
+        className={
+          'relative block h-6 w-11 rounded-full border transition-colors ' +
+          (on ? 'border-gold bg-gold/25' : 'border-line bg-surface3')
+        }
+      >
+        <span
+          className={'absolute top-0.5 rounded-full transition-all ' + (on ? 'start-6 bg-gold' : 'start-0.5 bg-ink3')}
+          style={{ height: 18, width: 18 }}
+        />
+      </span>
     </button>
   );
 }
@@ -131,13 +136,28 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /* Every section page keeps the frame the settings screens already use: the shell, the title in the head, and a
    way back to the index where the old screens carried the tab strip. */
-function SectionPage({ title, children }: { title: string; children: React.ReactNode }) {
+/* عدد مفاتيح القسم يظهر في عنوان القسم وحده، لا في الفهرس: الفهرس يوعد بحجم لا معنى له. */
+function countText(n: number, c: { one: string; two: string; few: string; many: string }) {
+  const word = n === 1 ? c.one : n === 2 ? c.two : n <= 10 ? fill(c.few, { n }) : fill(c.many, { n });
+  return word;
+}
+function Head({ title, n }: { title: string; n: number }) {
+  const { t } = useI18n();
+  return (
+    <h1 className="m-0 flex min-w-0 items-baseline gap-2 text-title font-bold leading-[1.25] text-ink">
+      <span className="truncate">{title}</span>
+      <span className="flex-none text-[11px] font-semibold text-ink3">{countText(n, t.settingsIA.counts)}</span>
+    </h1>
+  );
+}
+
+function SectionPage({ title, n, children }: { title: string; n?: number; children: React.ReactNode }) {
   return (
     <Shell
       path="/settings"
       /* The shell already carries the way back; a second one beside the title would be two controls for one
          action. */
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{title}</h1>}
+      head={n === undefined ? <h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{title}</h1> : <Head title={title} n={n} />}
     >
       <div className="flex flex-col gap-3">{children}</div>
     </Shell>
@@ -184,7 +204,6 @@ export function SettingsIndex() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <b className="block truncate text-[12.5px] font-bold text-ink3">{d.sections[s]}</b>
-                        <span className="block text-[10.5px] leading-[1.75] text-ink3">{fill(d.count, { n: COUNT[s] })}</span>
                       </span>
                     </div>
                   );
@@ -194,7 +213,7 @@ export function SettingsIndex() {
                     key={s}
                     icon={ICON[s]}
                     title={d.sections[s]}
-                    sub={fill(d.count, { n: COUNT[s] })}
+                    sub=""
                     onClick={() => nav(home)}
                   />
                 );
@@ -247,7 +266,7 @@ export function SettingsAccess() {
   };
 
   return (
-    <SectionPage title={t.settingsIA.sections.access}>
+    <SectionPage title={t.settingsIA.sections.access} n={COUNT.access}>
       <Section title={s.sections.account}>
         {editing ? (
           <div className="flex flex-col gap-2 px-3.5 py-3">
@@ -602,7 +621,7 @@ export function SettingsProfile() {
   return (
     <Shell
       path="/settings/profile"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.profile}</h1>}
+      head={<Head title={t.settingsIA.sections.profile} n={COUNT.profile} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={pf.title}>
@@ -1001,7 +1020,7 @@ export function SettingsPrivacy() {
   return (
     <Shell
       path="/settings/privacy"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.privacy}</h1>}
+      head={<Head title={t.settingsIA.sections.privacy} n={COUNT.privacy} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.reach}>
@@ -1149,7 +1168,7 @@ export function SettingsNotifications() {
   return (
     <Shell
       path="/settings/notifications"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.notifications}</h1>}
+      head={<Head title={t.settingsIA.sections.notifications} n={COUNT.notifications} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.channels}>
@@ -1297,7 +1316,7 @@ export function SettingsLearning() {
   return (
     <Shell
       path="/settings/learning"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.learning}</h1>}
+      head={<Head title={t.settingsIA.sections.learning} n={COUNT.learning} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.goal}>
@@ -1458,7 +1477,7 @@ export function SettingsCommunity() {
   return (
     <Shell
       path="/settings/community"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.community}</h1>}
+      head={<Head title={t.settingsIA.sections.community} n={COUNT.community} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.mine}>
@@ -1551,7 +1570,6 @@ export function SettingsAppearance() {
   const [themeOpen, setThemeOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [toast, setToast] = useState('');
-  const [sound, setSound] = useStored('luxa-sound', { effects: true, haptics: true });
   const [v, setV] = useStored<Record<string, string | boolean>>('luxa-appearance-ia', {
     size: 'normal',
     motion: false,
@@ -1572,7 +1590,7 @@ export function SettingsAppearance() {
   return (
     <Shell
       path="/settings/appearance"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.appearance}</h1>}
+      head={<Head title={t.settingsIA.sections.appearance} n={COUNT.appearance} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.theme}>
@@ -1700,27 +1718,6 @@ export function SettingsAppearance() {
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
-        <Section title={t.profile.settings.sections.sound}>
-          <ToggleRow
-            title={t.profile.settings.sound.effects.title}
-            sub={t.profile.settings.sound.effects.sub}
-            on={sound.effects}
-            onChange={() => {
-              setSound({ ...sound, effects: !sound.effects });
-              say(t.profile.settings.saved);
-            }}
-          />
-          <ToggleRow
-            title={t.profile.settings.sound.haptics.title}
-            sub={t.profile.settings.sound.haptics.sub}
-            on={sound.haptics}
-            onChange={() => {
-              setSound({ ...sound, haptics: !sound.haptics });
-              say(t.profile.settings.saved);
-            }}
-          />
-        </Section>
-
         <button
           type="button"
           onClick={() => nav('/settings')}
@@ -1790,7 +1787,7 @@ export function SettingsBilling() {
   return (
     <Shell
       path="/settings/billing"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.billing}</h1>}
+      head={<Head title={t.settingsIA.sections.billing} n={COUNT.billing} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.plan}>
@@ -1864,10 +1861,10 @@ export function SettingsData() {
   const { t } = useI18n();
   const a = t.settingsIA.data2;
   const nav = useNavigate();
-  const { s: store, clearLearning, clearSocial, clearSearches } = useStore();
+  const { s: store, clearLearning, clearPosts, clearMessages, clearSearches } = useStore();
   const [toast, setToast] = useState('');
   const [state, setState] = useState<'idle' | 'preparing' | 'ready' | 'failed'>('idle');
-  const [ask, setAsk] = useState<null | 'learn' | 'social' | 'search'>(null);
+  const [ask, setAsk] = useState<null | 'learn' | 'posts' | 'messages' | 'search'>(null);
   const trap = useFocusTrap(ask !== null, () => setAsk(null));
   const say = (text: string) => {
     setToast(text);
@@ -1894,12 +1891,13 @@ export function SettingsData() {
   };
   const runAsk = () => {
     if (ask === 'learn') clearLearning();
-    if (ask === 'social') clearSocial();
+    if (ask === 'posts') clearPosts();
+    if (ask === 'messages') clearMessages();
     if (ask === 'search') clearSearches();
     setAsk(null);
     say(t.profile.settings.saved);
   };
-  const dangerRow = (key: 'learn' | 'social', title: string, sub: string) => (
+  const dangerRow = (key: 'learn' | 'posts' | 'messages', title: string, sub: string) => (
     <div className="flex items-center gap-3 px-3.5 py-3">
       <span className="min-w-0 flex-1">
         <b className="block text-[12.5px] font-bold text-ink">{title}</b>
@@ -1918,7 +1916,7 @@ export function SettingsData() {
   return (
     <Shell
       path="/settings/data"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.data}</h1>}
+      head={<Head title={t.settingsIA.sections.data} n={COUNT.data} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.download}>
@@ -1938,7 +1936,8 @@ export function SettingsData() {
             <span className={'text-[10.5px] ' + (state === 'failed' ? 'text-danger' : 'text-ink3')}>{status}</span>
           </div>
           {dangerRow('learn', a.learn, a.learnSub)}
-          {dangerRow('social', a.social, a.socialSub)}
+          {dangerRow('posts', a.posts, a.postsSub)}
+          {dangerRow('messages', a.messages, a.messagesSub)}
         </Section>
 
         <Section title={a.search}>
@@ -2016,7 +2015,7 @@ export function SettingsFamily() {
   return (
     <Shell
       path="/settings/family"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.family}</h1>}
+      head={<Head title={t.settingsIA.sections.family} n={COUNT.family} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.pin}>
@@ -2145,7 +2144,7 @@ export function SettingsDanger() {
   return (
     <Shell
       path="/settings/danger"
-      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.danger}</h1>}
+      head={<Head title={t.settingsIA.sections.danger} n={COUNT.danger} />}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.title}>
