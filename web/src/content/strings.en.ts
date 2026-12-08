@@ -189,6 +189,7 @@ export const en: Dict = {
     note: 'Learn at your own pace, enjoy the process, and stay close to your community.',
   },
   home: {
+      feedEmpty: 'No posts yet',
     title: 'Home',
     eyebrow: 'SOCIAL FIRST · LEARNING EVERYWHERE',
     eyebrowAr: '',

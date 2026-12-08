@@ -599,6 +599,7 @@
   .seg { @apply inline-flex gap-[2px] rounded-md bg-surface p-[3px]; }
   .seg > button { @apply rounded-[10px] px-4 py-[7px] text-sm2 font-semibold text-ink2; }
   .seg > button[aria-pressed='true'] { @apply bg-segActive text-inkStrong; }
+  .seg > button[data-state='active'] { @apply bg-segActive text-inkStrong; }
 
   /* photograph scrims. The mobile band fades into the page; the aside fades into the form column, and its
      page-coloured edge follows the writing direction so it always sits beside the form. */

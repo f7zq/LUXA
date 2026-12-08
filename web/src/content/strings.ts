@@ -76,6 +76,7 @@ export const side = {
 } as const;
 
 export const home = {
+  feedEmpty: 'لا توجد منشورات بعد',
   title: 'الرئيسية',
   eyebrow: 'التواصل أولًا · التعلّم في كل مكان',
   eyebrowAr: 'مجتمع أولًا · تعلّم في كل مكان',

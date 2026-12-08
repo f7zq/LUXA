@@ -1164,6 +1164,9 @@ export function Home() {
             <StressFeed />
           ) : (
             <>
+              {s.posts.length === 0 ? (
+                <p className="card m-0 p-4 text-center text-base2 text-ink2">{t.home.feedEmpty}</p>
+              ) : null}
               {s.posts.map((p) => (
                 <NewPost key={p.id} post={p} />
               ))}
