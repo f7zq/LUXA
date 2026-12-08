@@ -2938,6 +2938,7 @@ cards: [
       search: 'Search history',
       searchSub: 'What you searched for on this device: {n}.',
       searchClear: 'Clear the history',
+      searchNone: 'There is no search history to clear.',
       clear: 'Delete',
       keep: 'Retention policy',
       keepSub: 'How long each kind of your data is kept.',

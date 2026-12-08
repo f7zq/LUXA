@@ -290,6 +290,8 @@ function normalise(stored: Record<string, unknown>): { state: State; migrated: b
   return { state, migrated };
 }
 
+import { wipeLuxaStorage } from './lib/storage';
+
 function read(): State {
   try {
     const raw = localStorage.getItem(KEY);
@@ -303,7 +305,8 @@ function read(): State {
     const { state, migrated } = normalise(stored);
     /* a deletion requested 14 days ago has run its course: the store is emptied on this load */
     if (state.deletedAt && Date.now() - new Date(state.deletedAt).getTime() >= 14 * 24 * 60 * 60 * 1000) {
-      localStorage.removeItem(KEY);
+      /* the fourteen days are over: the store and every other key this app wrote go together */
+      wipeLuxaStorage();
       return EMPTY;
     }
     const legacyTheme = localStorage.getItem('luxa-theme');
@@ -861,11 +864,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         /* Full deletion takes every key this app wrote, not a hand-kept list of three: the billing profile, the
            language, the appearance, the admin drafts and the plan limits all live under their own `luxa-` keys,
            and a name and a tax number left behind are still the reader's data. */
-        try {
-          for (const k of Object.keys(localStorage)) if (k.startsWith('luxa')) localStorage.removeItem(k);
-        } catch {
-          /* storage unavailable: the state below is still cleared */
-        }
+        wipeLuxaStorage();
         setS(EMPTY);
       },
     };

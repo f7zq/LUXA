@@ -4,6 +4,7 @@ import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { luxaSnapshot } from '../lib/storage';
 import { SettingsTabs } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { checkCredential } from '../accountCrypto';
@@ -31,12 +32,9 @@ export function YourData() {
   const download = () => {
     /* The file carries the store and the three keys that live outside it, so what is downloaded is everything this
        browser keeps, not most of it. */
-    const outside = {
-      theme: localStorage.getItem('luxa-theme'),
-      notifPrefs: localStorage.getItem('luxa-notif-prefs'),
-      lang: localStorage.getItem('luxa-lang'),
-    };
-    const url = URL.createObjectURL(new Blob([JSON.stringify({ ...s, outside, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }));
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify({ ...s, keys: luxaSnapshot(), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }),
+    );
     const a = document.createElement('a');
     a.href = url;
     a.download = 'luxa-data.json';

@@ -5,6 +5,7 @@ import { Icon, type IconName } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useFocusTrap } from '../ui/FocusTrap';
 import { useI18n } from '../i18n';
+import { luxaSnapshot } from '../lib/storage';
 import { READ_SCALE_EVENT } from '../lib/readScale';
 import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
@@ -1934,7 +1935,8 @@ export function SettingsData() {
     window.setTimeout(() => {
       try {
         const url = URL.createObjectURL(
-          new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), store }, null, 2)], { type: 'application/json' }),
+          /* the export walks the same prefix the deletion does: every key this app wrote, not the store alone */
+          new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), store, keys: luxaSnapshot() }, null, 2)], { type: 'application/json' }),
         );
         const el = document.createElement('a');
         el.href = url;
@@ -2006,9 +2008,14 @@ export function SettingsData() {
             </span>
             <button
               type="button"
-              onClick={() => setAsk('search')}
-              disabled={!store.recentSearches?.length}
-              className="h-9 flex-none rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2 disabled:cursor-not-allowed disabled:text-ink3"
+              onClick={() => {
+                if (!store.recentSearches?.length) {
+                  say(a.searchNone);
+                  return;
+                }
+                setAsk('search');
+              }}
+              className="h-9 flex-none rounded-full border border-line bg-surface2 px-3.5 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
             >
               {a.searchClear}
             </button>

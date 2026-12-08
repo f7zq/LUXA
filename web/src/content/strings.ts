@@ -2895,6 +2895,7 @@ export const settingsIA = {
     search: 'سجل البحث',
     searchSub: 'ما بحثت عنه على هذا الجهاز: {n}.',
     searchClear: 'امسح السجل',
+    searchNone: 'لا يوجد سجل بحث لمسحه.',
     clear: 'احذف',
     keep: 'سياسة الاحتفاظ',
     keepSub: 'كم نحتفظ بكل نوع من بياناتك.',
