@@ -24,7 +24,14 @@ export function Mistakes() {
   const { s, masterWord } = useStore();
   /* One row per word: a word missed twice is one word, and the number above the list is the number of rows the
      list actually draws. */
-  const rows = s.mistakes.filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
+  /* الفترة بتفلتر بالتاريخ الحقيقي اللي اتسجل مع الخطأ، مش برقم مكتوب في الملف. */
+  const [range, setRange] = useState<'all' | '7' | '30'>('all');
+  const inRange = (w: { at?: string }) => {
+    if (!w.at) return range === 'all';
+    const days = (Date.now() - Date.parse(w.at)) / 86400000;
+    return range === 'all' || days <= Number(range);
+  };
+  const rows = s.mistakes.filter(inRange).filter((w, k, all) => all.findIndex((x) => x.word === w.word) === k);
   /* الخطأ المتكرر يُعامل معاملة خاصة: يُعرض آخر القائمة، وله شارة، ونطقه يُقرأ أبطأ. */
   const missCount = (word: string) => s.mistakes.filter((x) => x.word === word).length;
   const ordered = [...rows].sort((a, b) => (missCount(a.word) >= 2 ? 1 : 0) - (missCount(b.word) >= 2 ? 1 : 0));
@@ -44,7 +51,24 @@ export function Mistakes() {
   const [toast, setToast] = useState('');
   /* «أتقنتها» عدد حقيقي من الضغط على الزر في الجلسة، مش رقم مكتوب في الملف */
   const [fixed, setFixed] = useState(0);
-  const summary: Record<string, number> = { need: rows.length, week: rows.length, fixed };
+  const week = s.mistakes.filter((w) => w.at && (Date.now() - Date.parse(w.at)) / 86400000 <= 7).length;
+  const summary: Record<string, number> = { need: rows.length, week, fixed };
+  const exportCsv = () => {
+    if (!ordered.length) {
+      say(m.exportEmpty);
+      return;
+    }
+    const esc = (v: string) => '"' + v.replace(/"/g, '""') + '"';
+    const lines = ['word,phonetic,ar,en,misses,firstSeen']
+      .concat(ordered.map((w) => [w.word, w.phonetic, w.ar, w.en, String(missCount(w.word)), w.at ?? ''].map(esc).join(',')));
+    const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'luxa-mistakes.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    say(m.exportToast);
+  };
   const say = (text: string) => {
     setToast(text);
     window.setTimeout(() => setToast(''), 2200);
@@ -71,7 +95,35 @@ export function Mistakes() {
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{countText}</b>
-            <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{m.range}</span>
+            <span className="flex flex-wrap items-center gap-1.5">
+              {([
+                { id: 'all' as const, label: m.rangeAll },
+                { id: '7' as const, label: m.range },
+                { id: '30' as const, label: m.range30 },
+              ]).map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  data-range={r.id}
+                  aria-pressed={range === r.id}
+                  onClick={() => setRange(r.id)}
+                  className={
+                    'h-8 rounded-full border px-2.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold ' +
+                    (range === r.id ? 'border-gold bg-gold/15 text-goldBright' : 'border-line text-ink3')
+                  }
+                >
+                  {r.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                data-export
+                onClick={exportCsv}
+                className="h-8 rounded-full border border-line px-2.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2"
+              >
+                {m.exportCsv}
+              </button>
+            </span>
             <button
               type="button"
               onClick={() => nav('/review')}

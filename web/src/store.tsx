@@ -19,7 +19,7 @@ export type Account = { contact: string; kind: 'email' | 'phone'; salt: string; 
 export type Plan = 'free' | 'plus' | 'teen';
 
 /** A word the reader met, kept with its meaning so every screen can show it again without asking a server. */
-export type Word = { word: string; phonetic: string; ar: string; en: string };
+export type Word = { word: string; phonetic: string; ar: string; en: string; at?: string };
 
 export type OwnPost = { id: string; body: string; at: string; likes: number; comments: number; liked: boolean; saved: boolean };
 export type Comment = { id: string; key: string; body: string; mentions: string[]; at: string; replyTo?: string; replyToName?: string };
@@ -701,7 +701,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         })),
       missWord: (w) =>
         patch((p) =>
-          p.mistakes.some((x) => x.word === w.word) ? p : { ...p, mistakes: [w, ...p.mistakes] },
+          p.mistakes.some((x) => x.word === w.word)
+            ? p
+            : { ...p, mistakes: [{ ...w, at: new Date().toISOString() }, ...p.mistakes] },
         ),
       masterWord: (word) => patch((p) => ({ ...p, mistakes: p.mistakes.filter((x) => x.word !== word) })),
       completeLesson: (id) =>
