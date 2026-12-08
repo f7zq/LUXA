@@ -26,14 +26,7 @@ type Item = {
   minutes: number;
 };
 
-const ITEMS: Item[] = [
-  { id: 'a1', kind: 'story', titleAr: 'الرحلة إلى أسوان', titleEn: 'The journey to Aswan', level: 'A2', minutes: 6 },
-  { id: 'a2', kind: 'dialog', titleAr: 'في المقهى', titleEn: 'At the café', level: 'A1', minutes: 4 },
-  { id: 'a3', kind: 'article', titleAr: 'لماذا نتعلم لغة جديدة؟', titleEn: 'Why learn a new language?', level: 'B1', minutes: 8 },
-  { id: 'a4', kind: 'story', titleAr: 'رسالة من القاهرة', titleEn: 'A letter from Cairo', level: 'A2', minutes: 5 },
-  { id: 'a5', kind: 'dialog', titleAr: 'يوم في السوق', titleEn: 'A day at the market', level: 'A2', minutes: 7 },
-  { id: 'a6', kind: 'story', titleAr: 'العودة إلى الإسكندرية', titleEn: 'Back to Alexandria', level: 'B1', minutes: 9 },
-];
+const ITEMS: Item[] = [];
 
 const KIND_ICON: Record<Kind, IconName> = { story: 'book', dialog: 'message', article: 'layers' };
 
@@ -62,7 +55,7 @@ export function Library() {
   const title = (i: Item) => (lang === 'ar' ? i.titleAr : i.titleEn);
   /* Where to continue is whatever the reader was last in; with nothing read yet it is the sample card. */
   const lastRead = Object.entries(s.reading).sort((a, b) => b[1].at.localeCompare(a[1].at))[0];
-  const current = ITEMS.find((i) => i.id === (lastRead?.[0] ?? CONTINUE.id)) ?? ITEMS[0];
+  const current = ITEMS.find((i) => i.id === (lastRead?.[0] ?? CONTINUE.id)) ?? ITEMS[0] ?? null;
   /* No reading history means no percentage: the card invites a start instead of inventing 42%. */
   const currentPct = lastRead ? lastRead[1].pct : null;
   const finished = (currentPct ?? 0) >= 100;
@@ -84,7 +77,7 @@ export function Library() {
     if (!lastRead) return null;
     const last = ITEMS.find((i) => i.id === lastRead[0]);
     if (!last) return null;
-    const pool = ITEMS.filter((i) => i.id !== last.id && i.id !== current.id);
+    const pool = ITEMS.filter((i) => i.id !== last.id && i.id !== current?.id);
     const sameKind = pool.filter((i) => i.kind === last.kind);
     const pick = sameKind[0] ?? pool.find((i) => i.level === last.level) ?? pool[0];
     return pick ? { item: pick, why: last } : null;
@@ -166,6 +159,7 @@ export function Library() {
 
         {tab === 'reading' ? (
         <>
+        {current ? (
         <section className="card-warm hidden items-center gap-4 px-4 py-3.5 lg:flex">
           <div className="min-w-0 flex-1">
             <Eyebrow ar={currentPct === null ? L.startKicker : finished ? L.doneKicker : L.continueKickerAr} en={currentPct === null ? L.startKicker : finished ? L.doneKicker : L.continueKicker} />
@@ -192,6 +186,7 @@ export function Library() {
             {currentPct === null ? L.startCta : L.continueCta}
           </button>
         </section>
+        ) : null}
 
         {recommend ? (
           <section data-suggest-card className="card flex items-center gap-3 p-3">

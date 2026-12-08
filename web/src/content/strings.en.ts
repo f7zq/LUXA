@@ -2974,6 +2974,8 @@ cards: [
       kicker: 'LIBRARY · STORY',
       kickerAr: '',
       readTime: 'Level {l} · {n} min read',
+      emptyTitle: 'No story',
+      empty: 'The story appears here once one is added to the library',
       wordsTitle: 'Words in the story',
       wordsCount: '{n} words',
       readInEnglish: 'Read in English',

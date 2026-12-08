@@ -25,48 +25,14 @@ const STORY = {
   level: 'A2',
   minutes: 6,
   img: '/images/story-1.jpg',
-  bodyAr: [
-    'كان القطار يتحرك ببطء خارج المحطة، والضوء الأصفر يتسلل من النوافذ على المقاعد الخشبية. جلست سلمى بجوار أمها، تمسك بكيس صغير فيه ساندوتشات وبرتقالة، وتنظر إلى الأعمدة التي تمر بسرعة وتختفي.',
-    'في أسوان كان الهواء مختلفًا. قالت أمها: «هنا تبدأ الرحلة الحقيقية». لم تفهم سلمى ما تعنيه بالضبط، لكنها ابتسمت، ونزلت من القطار وهي تحمل الكيس بيدها الأخرى.',
-  ],
-  bodyEn: [
-    'The train moved slowly out of the station, the yellow light slipping through the windows onto the wooden seats. Salma sat next to her mother, holding a small bag with sandwiches and an orange, watching the poles rush past and disappear.',
-    'The air in Aswan was different. Her mother said, "This is where the real journey begins." Salma did not quite understand, but she smiled, and stepped off the train holding the bag in her other hand.',
-  ],
-  closing: 'The train moved slowly out of the station, and the yellow light slipped through the windows onto the wooden seats.',
+  bodyAr: [] as string[],
+  bodyEn: [] as string[],
+  closing: ''
 };
 
 type Word = { id: string; word: string; phonetic: string; meaningAr: string; meaningEn: string; level: string; sentence: string };
 
-const WORDS: Word[] = [
-  {
-    id: 's1',
-    word: 'station',
-    phonetic: '/ˈsteɪʃən/',
-    meaningAr: 'محطة',
-    meaningEn: 'a place where trains stop',
-    level: 'A2',
-    sentence: 'The train moved slowly out of the station.',
-  },
-  {
-    id: 's2',
-    word: 'wooden',
-    phonetic: '/ˈwʊdən/',
-    meaningAr: 'خشبي',
-    meaningEn: 'made of wood',
-    level: 'A2',
-    sentence: 'The seats were wooden and cold.',
-  },
-  {
-    id: 's3',
-    word: 'slowly',
-    phonetic: '/ˈsləʊli/',
-    meaningAr: 'ببطء',
-    meaningEn: 'at a low speed',
-    level: 'A1',
-    sentence: 'She read the letter slowly.',
-  },
-];
+const WORDS: Word[] = [];
 
 export function LibraryStory() {
   const { t, lang } = useI18n();
@@ -219,6 +185,17 @@ export function LibraryStory() {
       <Icon name={speaker.active === text ? 'stop' : 'play'} size={tone === 'solid' ? 16 : 13} />
     </button>
   );
+
+  if (STORY.bodyAr.length === 0) {
+    return (
+      <Shell
+        path="/library/story"
+        head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{S.emptyTitle}</h1>}
+      >
+        <p className="card m-0 p-4 text-center text-base2 text-ink2">{S.empty}</p>
+      </Shell>
+    );
+  }
 
   return (
     <Shell path="/library/story" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{title}</h1>}>

@@ -2928,6 +2928,8 @@ export const story = {
   kicker: 'LIBRARY · STORY',
   kickerAr: 'المكتبة · قصة',
   readTime: 'مستوى {l} · {n} دقائق قراءة',
+  emptyTitle: 'لا توجد قصة',
+  empty: 'تظهر القصة هنا عند إضافة قصة إلى المكتبة',
   wordsTitle: 'كلمات في القصة',
   wordsCount: '{n} كلمات',
   readInEnglish: '⟦اقرأ|اقرئي⟧ بالانجليزي',
