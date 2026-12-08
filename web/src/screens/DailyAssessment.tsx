@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { imgFailed } from '../ui/img';
@@ -23,7 +24,7 @@ const PASS = '80%';
 const TRIES = { done: 2, max: 3 };
 
 export function DailyAssessment() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const d = t.daily;
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -70,7 +71,7 @@ export function DailyAssessment() {
 
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-              {idx + 1} / {TOTAL}
+              {num(idx + 1, lang)} / {num(TOTAL, lang)}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">
               {d.passChip}

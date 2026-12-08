@@ -14,6 +14,7 @@ import { useI18n } from './i18n';
 import { useStore } from './store';
 import { kidsMode, blockedForKids } from './lib/kidsPlan';
 import { DeletedBar } from './ui/DeletedBar';
+import { Numerals } from './ui/Numerals';
 
 /* Every screen is its own file, fetched when its address is opened, so the first page a visitor loads carries
    the frame and the front door only. While a screen is on its way the shell stays up and its middle column
@@ -327,6 +328,7 @@ export function App() {
       <SaveErrorBar />
       <DeletedBar />
       <Birthday />
+      <Numerals />
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/terms" element={<Terms />} />
