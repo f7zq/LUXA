@@ -73,14 +73,14 @@ export function Reset() {
 
         <p className="mb-0 mt-3 text-center text-meta leading-[1.8] text-ink3">
           {t.helpLine}{' '}
-          <Link to="/support" className="font-semibold text-goldBright">
+          <Link to="/support" className="tap24 font-semibold text-goldBright">
             {t.helpLink}
           </Link>
         </p>
 
         <p className="mb-0 mt-4 text-center text-sm2 text-ink3">
           {t.haveAccount}{' '}
-          <Link to="/login" className="font-semibold text-goldBright">
+          <Link to="/login" className="tap24 font-semibold text-goldBright">
             {t.signIn}
           </Link>
         </p>

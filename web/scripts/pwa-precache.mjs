@@ -17,7 +17,6 @@ const LOCALES = [
     .filter((name) => name.endsWith('.ts') && name !== 'index.ts')
     .map((name) => name.replace(/\.ts$/, '')),
 ];
-const DICT = LOCALES.flatMap((code) => [new RegExp(`^strings\\.${code}-.*\\.js$`), new RegExp(`^${code}-.*\\.js$`)]);
 const SHELL_LANGS = ['ar', 'en'];
 const KEEP = [
   /^index-.*\.js$/,
@@ -30,6 +29,14 @@ const assets = readdirSync(new URL('assets/', DIST))
   .filter((name) => KEEP.some((re) => re.test(name)))
   .sort()
   .map((name) => '/assets/' + name);
+
+/* The fonts are hashed into dist/fonts rather than dist/assets, so the list above never saw them: the worker
+   fetched them on first use and lost them again whenever the cache was rebuilt. They are part of the shell. */
+const fonts = readdirSync(new URL('fonts/', DIST))
+  .filter((name) => /\.woff2?$/.test(name))
+  .sort()
+  .map((name) => '/fonts/' + name);
+const precache = [...assets, ...fonts];
 
 /* A dictionary that is not in the shell is fetched the moment it is first asked for, so it does not have to be in
    the list. What it does have to be is there at all: every dictionary the build refers to must exist in dist,
@@ -47,13 +54,13 @@ if (gone.length) throw new Error('sw.js: dictionaries the build refers to are mi
 const workerPath = new URL('sw.js', DIST);
 let source = readFileSync(workerPath, 'utf8');
 
-const version = createHash('sha256').update(assets.join('\n')).digest('hex').slice(0, 12);
+const version = createHash('sha256').update(precache.join('\n')).digest('hex').slice(0, 12);
 source = source.replace(/const VERSION = '[^']*';/, `const VERSION = 'luxa-shell-${version}';`);
-source = source.replace(/const PRECACHE = \[[^\]]*\];/s, `const PRECACHE = ${JSON.stringify(assets)};`);
+source = source.replace(/const PRECACHE = \[[^\]]*\];/s, `const PRECACHE = ${JSON.stringify(precache)};`);
 
-if (!source.includes(`luxa-shell-${version}`) || !source.includes(assets[0] ?? '\u0000')) {
+if (!source.includes(`luxa-shell-${version}`) || !source.includes(precache[0] ?? '\u0000')) {
   throw new Error('sw.js: the version or the file list was not written');
 }
 
 writeFileSync(workerPath, source);
-console.log(`sw.js: ${assets.length} files cached under luxa-shell-${version}`);
+console.log(`sw.js: ${precache.length} files cached under luxa-shell-${version}`);

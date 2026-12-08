@@ -52,10 +52,10 @@ export function Verify() {
             <h2 className="m-0 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.lostTitle}</h2>
             <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.lostBody}</p>
             <p className="m-0 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[calc(10px*var(--ui-scale,1))]">
-              <Link to="/login" className="font-semibold text-goldBright">
+              <Link to="/login" className="tap24 font-semibold text-goldBright">
                 {d.lostLogin}
               </Link>
-              <Link to="/settings/access/devices" className="font-semibold text-goldBright">
+              <Link to="/settings/access/devices" className="tap24 font-semibold text-goldBright">
                 {d.lostDevices}
               </Link>
             </p>
@@ -97,7 +97,7 @@ export function Verify() {
             ) : null}
             <p className="m-0 text-[calc(10px*var(--ui-scale,1))] text-ink3">
               {d.codeLengthHint}{' '}
-              <Link to="/support" className="font-semibold text-goldBright">
+              <Link to="/support" className="tap24 font-semibold text-goldBright">
                 {d.codeHelp}
               </Link>
             </p>

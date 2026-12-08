@@ -19,7 +19,7 @@ export function Sitemap() {
           <ul className="m-0 mt-2 grid list-none grid-cols-1 gap-x-6 gap-y-1.5 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {group.links.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-base2 text-goldBright underline-offset-4 hover:underline">
+                <Link to={link.to} className="tap24 text-base2 text-goldBright underline-offset-4 hover:underline">
                   {link.label}
                 </Link>
               </li>

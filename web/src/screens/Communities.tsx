@@ -384,7 +384,7 @@ export function Communities() {
       <button
         type="button"
         onClick={() => setExplore((v) => !v)}
-        className="mx-auto mt-3 flex items-center gap-1.5 text-meta font-semibold text-goldBright"
+        className="mx-auto mt-3 flex min-h-6 items-center gap-1.5 text-meta font-semibold text-goldBright"
       >
         {explore ? c.exploreMore : c.explore}
         <span className={explore ? 'rotate-[-90deg]' : 'rotate-90'}>

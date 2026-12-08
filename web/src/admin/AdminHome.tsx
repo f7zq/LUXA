@@ -164,7 +164,7 @@ export function AdminHome() {
         <section aria-labelledby="admin-recent" className="card flex flex-col gap-2 p-3.5">
           <div className="flex items-baseline justify-between gap-2">
             <b id="admin-recent" className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{c.home.recent.title}</b>
-            <Link to="/admin/settings?tab=audit" className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright underline underline-offset-4">
+            <Link to="/admin/settings?tab=audit" className="tap24 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright underline underline-offset-4">
               {c.home.recent.all}
             </Link>
           </div>

@@ -114,7 +114,7 @@ export function Signin() {
             >
               {busy ? d.busy : a.submit}
             </button>
-            <Link to="/reset" className="text-center text-[calc(11px*var(--ui-scale,1))] text-ink2 underline">
+            <Link to="/reset" className="tap24 text-center text-[calc(11px*var(--ui-scale,1))] text-ink2 underline">
               {a.forgot}
             </Link>
           </form>
@@ -133,14 +133,14 @@ export function Signin() {
 
           <p className="mb-0 mt-5 border-t border-line pt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
             {a.noAccount}{' '}
-            <Link to="/register" className="hit44 font-semibold text-goldBright">
+            <Link to="/register" className="hit44 tap24 font-semibold text-goldBright">
               {a.create}
             </Link>
           </p>
 
           <p className="mb-0 mt-2 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
             {a.helpLead}{' '}
-            <Link to="/support" className="hit44 font-semibold text-goldBright">
+            <Link to="/support" className="hit44 tap24 font-semibold text-goldBright">
               {a.helpLink}
             </Link>
           </p>

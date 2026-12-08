@@ -3968,7 +3968,7 @@ export const accountCard = {
    refused to copy. Each one says what happened, and the save one offers the write again. */
 export const failure = {
   saveText: 'التغيير غير محفوظ على جهازك.',
-  recoveredText: 'تعذّرت قراءة بيانات هذا المتصفح، فبدأنا من حالة فارغة. النسخة القديمة محفوظة على الجهاز ولم تُحذف.',
+  recoveredText: 'تعذّرت قراءة بيانات هذا المتصفح، فبدأ التطبيق من حالة فارغة.',
   recoveredClose: 'فهمت',
   saveRetry: 'حاول مرة أخرى',
   copyText: 'لم نتمكن من نسخ الرابط. حاول مرة أخرى.',

@@ -158,7 +158,7 @@ export function Onboarding() {
         >
           {d.start}
         </button>
-        <button type="button" onClick={() => finish('/')} className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">
+        <button type="button" onClick={() => finish('/')} className="min-h-6 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">
           {d.skip}
         </button>
       </div>

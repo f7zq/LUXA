@@ -12,7 +12,7 @@ export function HelpTip({ label, text }: { label: string; text: string }) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         onBlur={() => setOpen(false)}
-        className="grid h-4 w-4 place-items-center rounded-full border border-line text-[calc(9px*var(--ui-scale,1))] font-bold leading-none text-ink3 transition-colors hover:border-gold hover:text-goldBright"
+        className="hit44 grid h-4 w-4 place-items-center rounded-full border border-line text-[calc(9px*var(--ui-scale,1))] font-bold leading-none text-ink3 transition-colors hover:border-gold hover:text-goldBright"
       >
         ?
       </button>

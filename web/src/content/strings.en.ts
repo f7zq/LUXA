@@ -3924,7 +3924,7 @@ cards: [
   },
   failure: {
     saveText: 'Your change was not saved on this device.',
-    recoveredText: 'The data in this browser could not be read, so the app started from an empty state. The old copy is still kept on this device.',
+    recoveredText: 'The data in this browser could not be read, so the app started from an empty state.',
     recoveredClose: 'Got it',
     saveRetry: 'Try again',
     copyText: "We couldn't copy the link. Try again.",

@@ -372,7 +372,7 @@ export function Games() {
         <p className="m-0 mt-2 text-center text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">
           {g.yourPoints}{' '}
           <b className="text-ink2">{smallCount(s.points, lang)}</b>{' '}
-          <Link to="/points" className="hit44 font-semibold text-goldBright underline underline-offset-4">
+          <Link to="/points" className="hit44 tap24 font-semibold text-goldBright underline underline-offset-4">
             {g.howPoints}
           </Link>
         </p>

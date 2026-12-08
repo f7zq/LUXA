@@ -31,19 +31,19 @@ export function LegalLayout({ children, bar = false, footerLinks = true }: { chi
           {/* The sitemap already lists every one of these above, so there it drops the second copy. */}
           {footerLinks ? (
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label={t.nav.aria}>
-            <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/terms" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {t.legal.terms.title}
             </Link>
-            <Link to="/privacy" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/privacy" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {t.landing.footer.privacy}
             </Link>
-            <Link to="/pricing" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/pricing" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {t.landing.footer.pricing}
             </Link>
-            <Link to="/support" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/support" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {t.landing.footer.contact}
             </Link>
-            <Link to="/sitemap" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/sitemap" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {t.landing.footer.sitemap}
             </Link>
           </nav>

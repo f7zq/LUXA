@@ -1,2 +1,10 @@
 node_modules
 dist
+
+# Probe scripts kept out of the tree: only what the build, lint and the two npm scripts need stays tracked.
+scripts/*.mjs
+!scripts/pwa-precache.mjs
+!scripts/route-preload.mjs
+!scripts/shot.mjs
+.i18n-cache/
+tsconfig.tsbuildinfo

@@ -296,7 +296,7 @@ export function Learn() {
           {/* قاعدة السلسلة في مكانها: كيف تُبنى، وما يحدث لو فات يوم */}
           <p className="m-0 mt-2 text-[calc(9.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
             {l.streak.rule}{' '}
-            <Link to="/support" className="font-semibold text-goldBright">
+            <Link to="/support" className="hit44 tap24 font-semibold text-goldBright">
               {l.streak.ruleLink}
             </Link>
           </p>

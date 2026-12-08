@@ -12,7 +12,7 @@ import { useI18n } from '../i18n';
 export function BackLink({ to, label }: { to: string; label?: string }) {
   const { t } = useI18n();
   return (
-    <Link to={to} className="flex items-center gap-1.5 self-start text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
+    <Link to={to} className="flex min-h-6 items-center gap-1.5 self-start text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
       <span aria-hidden="true">→</span>
       {label ?? t.memberProfile.back}
     </Link>

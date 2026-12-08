@@ -455,7 +455,7 @@ export function Signup() {
                   <button
                     type="button"
                     onClick={() => setTermsOpen(true)}
-                    className="underline underline-offset-4"
+                    className="tap24 underline underline-offset-4"
                   >
                     {t.auth.register.termsLabel}
                   </button>{' '}
@@ -503,7 +503,7 @@ export function Signup() {
 
           <p className="mt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
             {t.auth.register.haveAccount}{' '}
-            <Link to="/login" className="hit44 text-goldBright">
+            <Link to="/login" className="hit44 tap24 text-goldBright">
               {t.auth.register.signIn}
             </Link>
           </p>

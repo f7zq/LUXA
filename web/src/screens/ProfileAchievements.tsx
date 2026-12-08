@@ -69,7 +69,7 @@ export function ProfileAchievements({ embedded = false }: { embedded?: boolean }
               type="button"
               aria-pressed={all}
               onClick={() => setAll((v) => !v)}
-              className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+              className="min-h-6 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {all ? a.showLess : a.showAll}
             </button>

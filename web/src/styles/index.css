@@ -577,6 +577,9 @@
     width: max(100%, 44px);
     height: max(100%, 44px);
   }
+  /* A text link keeps the size the mockup draws; the box itself still reaches the 24px a pointer needs, so
+     measuring the element agrees with the finger instead of relying on the invisible ::after alone. */
+  .tap24 { display: inline-flex; align-items: center; min-height: 24px; }
   /* surfaces */
   .card { @apply rounded-lg border border-line bg-surface; }
   .card-warm { @apply rounded-lg border border-lineWarm bg-surface; }

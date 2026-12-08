@@ -337,7 +337,7 @@ export function LessonWord() {
                       setPicked(null);
                       setFinished(false);
                     }}
-                    className="mx-auto text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
+                    className="mx-auto min-h-6 text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
                   >
                     {l.nextWord}
                   </button>
@@ -401,7 +401,7 @@ export function LessonWord() {
                   type="button"
                   data-skip
                   onClick={skip}
-                  className="mx-auto text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
+                  className="mx-auto min-h-6 text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
                 >
                   {l.skip}
                 </button>

@@ -193,22 +193,22 @@ export function Landing() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-none flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-3.5 text-[calc(11px*var(--ui-scale,1))] text-ink3 lg:flex-row-reverse lg:justify-between lg:px-8 lg:py-5">
           <nav className="flex flex-wrap items-center justify-center gap-2.5 lg:gap-5" aria-label={t.nav.aria}>
-            <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/terms" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {l.footer.terms}
             </Link>
-            <Link to="/pricing" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/pricing" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {l.footer.pricing}
             </Link>
-            <Link to="/privacy" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/privacy" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {l.footer.privacy}
             </Link>
-            <Link to="/support" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/support" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {l.footer.contact}
             </Link>
-            <Link to="/sitemap" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/sitemap" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {l.footer.sitemap}
             </Link>
-            <Link to="/rooms" className="text-ink2 underline-offset-4 hover:underline">
+            <Link to="/rooms" className="tap24 text-ink2 underline-offset-4 hover:underline">
               {t.rooms.title}
             </Link>
           </nav>
