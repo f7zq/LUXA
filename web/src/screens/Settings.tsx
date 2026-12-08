@@ -135,7 +135,7 @@ function SectionPage({ title, children }: { title: string; children: React.React
       path="/settings"
       /* The shell already carries the way back; a second one beside the title would be two controls for one
          action. */
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{title}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{title}</h1>}
     >
       <div className="flex flex-col gap-3">{children}</div>
     </Shell>
@@ -149,7 +149,7 @@ export function SettingsIndex() {
   const [q, setQ] = useState('');
   const term = q.trim();
   return (
-    <Shell path="/settings" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+    <Shell path="/settings" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
         <input
           type="search"
@@ -564,7 +564,7 @@ export function SettingsProfile() {
   return (
     <Shell
       path="/settings/profile"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.profile}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.profile}</h1>}
     >
       <div className="flex flex-col gap-4">
         <Section title={pf.title}>
@@ -963,7 +963,7 @@ export function SettingsPrivacy() {
   return (
     <Shell
       path="/settings/privacy"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.privacy}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.privacy}</h1>}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.reach}>
@@ -1111,7 +1111,7 @@ export function SettingsNotifications() {
   return (
     <Shell
       path="/settings/notifications"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.notifications}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.notifications}</h1>}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.channels}>
@@ -1259,7 +1259,7 @@ export function SettingsLearning() {
   return (
     <Shell
       path="/settings/learning"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.learning}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.learning}</h1>}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.goal}>
@@ -1420,7 +1420,7 @@ export function SettingsCommunity() {
   return (
     <Shell
       path="/settings/community"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.community}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.community}</h1>}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.mine}>
@@ -1533,7 +1533,7 @@ export function SettingsAppearance() {
   return (
     <Shell
       path="/settings/appearance"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.appearance}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.appearance}</h1>}
     >
       <div className="flex flex-col gap-4">
         <Section title={a.theme}>
@@ -1634,7 +1634,7 @@ export function SettingsAppearance() {
                 onChange={(e) => set('tz', e.target.value)}
                 aria-label={a.tz}
                 dir="ltr"
-                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 pe-9 text-sm2 text-ink outline-none"
+                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 ps-9 text-sm2 text-ink outline-none"
               >
                 {zones.map((z) => (
                   <option key={z} value={z}>
@@ -1642,7 +1642,7 @@ export function SettingsAppearance() {
                   </option>
                 ))}
               </select>
-              <span className="pointer-events-none absolute end-3 rotate-90 text-ink3" aria-hidden="true">
+              <span className="pointer-events-none absolute start-3 rotate-90 text-ink3" aria-hidden="true">
                 <Icon name="chevron" size={13} />
               </span>
             </span>
