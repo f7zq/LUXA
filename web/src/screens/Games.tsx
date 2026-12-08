@@ -10,7 +10,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { InviteDialog } from '../ui/InviteDialog';
 import { members } from '../content/members';
 import { GamePlay, type GameId } from '../ui/GamePlay';
-import { num, count } from '../lib/numbers';
+import { num, count, smallCount } from '../lib/numbers';
 import { zero } from '../lib/zero';
 
 /* 05 · 18 — الألعاب والتحديات. الأرقام من الموكاب المعتمد: المستوى 450/600، تحدي اليوم، أفضل نتيجة لكل لعبة،
@@ -354,7 +354,7 @@ export function Games() {
         {/* الرقم في التصنيف بيقود لصاحب الحساب نفسه وللطريق اللي بيرفعه */}
         <p className="m-0 mt-2 text-center text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">
           {g.yourPoints}{' '}
-          <b className="font-en text-ink2">{num(s.points, lang)}</b>{' '}
+          <b className="text-ink2">{smallCount(s.points, lang)}</b>{' '}
           <Link to="/points" className="font-semibold text-goldBright underline underline-offset-4">
             {g.howPoints}
           </Link>

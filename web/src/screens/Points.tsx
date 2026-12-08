@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
-import { num } from '../lib/numbers';
+import { num, smallOrdinal } from '../lib/numbers';
 import { zero } from '../lib/zero';
 
 /* The points screen: what the reader holds, how it is earned, and what moved it lately. Every figure comes from
@@ -53,7 +53,7 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
           </div>
           <div className="mt-3 flex items-center justify-between gap-2 text-meta text-ink2">
             <span>
-              {d.level} <b>{num(level, lang)}</b>
+              {d.level} <b>{smallOrdinal(level, lang)}</b>
             </span>
             <span className="min-w-0 truncate">{d.next.replace('{n}', num(LEVEL_STEP - into, lang))}</span>
           </div>
