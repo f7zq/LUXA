@@ -9,6 +9,7 @@ import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { HANDLE_PREFIX } from '../accountCrypto';
 import { imgFailed } from '../ui/img';
 import { zero } from '../lib/zero';
+import { stripHandle } from '../lib/mentions';
 
 /* الرأس المشترك لصفحات الملف الشخصي (07 · 08 · 09 / 20 · 21 · 22): الغلاف والأفاتار والاسم
    والإحصاء والتابات، عشان التلات تابات يبقى لهم نفس الهيدر بالظبط. */
@@ -105,7 +106,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
           </div>
         </div>
 
-        {handle ? <span className="self-start text-[calc(10.5px*var(--ui-scale,1))] text-ink3" dir="ltr">{handle}</span> : null}
+        {handle ? <span className="self-start text-[calc(10.5px*var(--ui-scale,1))] text-ink3" dir="ltr">{stripHandle(handle)}</span> : null}
         {bio ? <p className="m-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{bio}</p> : null}
 
         {member ? (

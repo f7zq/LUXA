@@ -9,7 +9,7 @@ import { useI18n } from '../i18n';
 import { LatinText } from '../ui/Latin';
 import { ofCount, pct } from '../lib/numbers';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
-import { mentionedHandles, startWithMention } from '../lib/mentions';
+import { mentionedHandles, startWithMention, stripHandle } from '../lib/mentions';
 import { handleOf, storyAuthors } from '../content/members';
 import { UserAvatar } from '../ui/UserAvatar';
 import { Emoji } from '../ui/Emoji';
@@ -1042,7 +1042,7 @@ function PostOne() {
         <Link to={'/u/' + p.handle} className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{p.name}</b>
           <span className="text-meta text-ink3">
-            <span dir="ltr">{p.handle}</span> · {p.meta}
+            <span dir="ltr">{stripHandle(p.handle)}</span> · {p.meta}
           </span>
         </Link>
         <PostMenu label={p.menu} id="post-1" author={{ handle: p.handle, name: p.name }} />
@@ -1077,7 +1077,7 @@ function PostTwo() {
         <Link to={'/u/' + p.handle} className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-base2 font-bold">{p.name}</b>
           <span className="text-meta text-ink3">
-            <span dir="ltr">{p.handle}</span> · {p.meta}
+            <span dir="ltr">{stripHandle(p.handle)}</span> · {p.meta}
           </span>
         </Link>
         <PostMenu label={p.menu} id="post-2" author={{ handle: p.handle, name: p.name }} />

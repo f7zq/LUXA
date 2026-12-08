@@ -14,6 +14,7 @@ import { members } from '../content/members';
 import { SEARCH_ROWS } from '../lib/searchIndex';
 import { useFocusTrap } from './FocusTrap';
 import { LearningLine } from './LiveNumbers';
+import { stripHandle } from '../lib/mentions';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -187,7 +188,7 @@ function BarSearch() {
                 <span className="block px-2 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">{d.people}</span>
                 {people.map((m) => (
                   <button
-                    key={m.handle}
+                    key={stripHandle(m.handle)}
                     type="button"
                     onClick={() => go('/u/' + m.handle)}
                     className="flex w-full items-center gap-2 rounded-[8px] px-2 py-1.5 text-start hover:bg-surface3"
@@ -197,7 +198,7 @@ function BarSearch() {
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink">{m.name}</span>
                     <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                      {m.handle}
+                      {stripHandle(m.handle)}
                     </bdi>
                   </button>
                 ))}

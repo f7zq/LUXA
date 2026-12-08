@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useFocusTrap } from './FocusTrap';
 import { members } from '../content/members';
+import { stripHandle } from '../lib/mentions';
 
 /* The invite sheet: a copyable link plus the members the app already shows, each with one button. Nothing here
    counts anything, because the build has no server to confirm an invitation was accepted. */
@@ -96,7 +97,7 @@ export function InviteDialog({
                     <span className="min-w-0 flex-1">
                       <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{t.members[m.key].name}</b>
                       <span dir="ltr" className="block font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                        {m.handle}
+                        {stripHandle(m.handle)}
                       </span>
                     </span>
                     <button

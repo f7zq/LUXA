@@ -111,7 +111,7 @@ export function AdminUsers() {
           onChange={(e) => setQ(e.target.value)}
           placeholder={u.search}
           aria-label={u.search}
-          className="h-9 min-w-[180px] max-w-[340px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+          className="h-10 min-w-[180px] max-w-[340px] flex-1 rounded-[8px] border border-line bg-surface2 px-2.5 text-[calc(11.5px*var(--ui-scale,1))] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
         />
         <button
           type="button"

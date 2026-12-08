@@ -6,6 +6,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { HANDLE_PREFIX } from '../accountCrypto';
 import { imgFailed } from './img';
+import { stripHandle } from '../lib/mentions';
 
 /* The account mark in the top bar: the picture with the name beside it. A tap opens a small card under it with
    who is signed in, the handle, the plan, the points and the level, and one gold way into the account. Every
@@ -103,7 +104,7 @@ export function AccountMenu() {
             {face('h-10 w-10')}
             <div className="min-w-0">
               <p className="m-0 truncate text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{name}</p>
-              {handle ? <p className="m-0 mt-0.5 truncate font-en text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">{handle}</p> : null}
+              {handle ? <p className="m-0 mt-0.5 truncate font-en text-[calc(11px*var(--ui-scale,1))] font-semibold text-goldBright">{stripHandle(handle)}</p> : null}
             </div>
           </div>
 

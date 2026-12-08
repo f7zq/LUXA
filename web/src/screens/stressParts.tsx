@@ -9,6 +9,7 @@ import { VirtualList } from '../ui/Virtual';
 import { STRESS_COUNTS, stressData, stressRings, stressSearch, type SPost } from '../content/stress';
 import { imgFailed } from '../ui/img';
 import { useFocusTrap } from '../ui/FocusTrap';
+import { stripHandle } from '../lib/mentions';
 
 /* The screens the heavy dataset reaches. Every card here is one record of the load-test set, drawn with the same
    markup the sample posts use, so the measurement is of the real feed and not of a stand-in.
@@ -70,7 +71,7 @@ export function StressCard({ post }: { post: SPost }) {
         <Link to={'/u/' + post.author.handle} className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="block truncate text-base2 font-bold">{post.author.name}</b>
           <span className="block truncate text-meta text-ink3">
-            <span dir="ltr">{post.author.handle}</span> · {when(lang, post.at)}
+            <span dir="ltr">{stripHandle(post.author.handle)}</span> · {when(lang, post.at)}
           </span>
         </Link>
         <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
