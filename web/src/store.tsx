@@ -289,6 +289,15 @@ function normalise(stored: Record<string, unknown>): { state: State; migrated: b
     if (typeof value === typeof want) bag[key] = value;
     else migrated = true;
   }
+  /* A message whose conversation no longer exists belongs to nothing: it is dropped once here rather than drawn
+     inside whatever thread is open. */
+  {
+    const ids = new Set(state.convos.map((c) => c.id));
+    if (state.sent.some((m) => !ids.has(m.conv))) {
+      state.sent = state.sent.filter((m) => ids.has(m.conv));
+      migrated = true;
+    }
+  }
   return { state, migrated };
 }
 

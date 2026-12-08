@@ -582,7 +582,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
 
           <div ref={scroller} onScroll={onScroll} className="flex flex-1 flex-col gap-3 overflow-y-auto px-3 pb-6 pt-3">
             <span className="mx-auto rounded-full border border-line bg-surface2 px-3 py-1 text-[calc(11px*var(--ui-scale,1))] text-ink3">{th.today}</span>
-            {shown.length === 0 ? (
+            {shown.length === 0 && query ? (
               <span className="mx-auto rounded-[10px] border border-line bg-surface2 px-3 py-2 text-center text-[calc(12px*var(--ui-scale,1))] text-ink3">{th.findEmpty}</span>
             ) : null}
             {shown.length === 0 ? null : (
