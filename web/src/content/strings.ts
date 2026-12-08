@@ -2406,6 +2406,20 @@ export const flashcards = {
   roundTitle: 'انتهت الجولة.',
   roundBody: 'راجعت {n} بطاقة: عرفت {k}، ولم تكن متأكدًا من {u}. ما لم تكن متأكدًا منه يعود في المراجعة.',
   roundCta: 'جولة أخرى',
+  deckFilter: 'تصفية البطاقات',
+  fAll: 'الكل',
+  fSaved: 'محفوظة',
+  fLearned: 'تعلّمتها',
+  fMistakes: 'تحتاج مراجعة',
+  orderLabel: 'الترتيب',
+  oDefault: 'افتراضي',
+  oRandom: 'عشوائي',
+  oHard: 'الأصعب أولًا',
+  searchPlaceholder: 'ابحث في بطاقاتك',
+  filterEmpty: 'لا بطاقة بهذه التصفية.',
+  filterEmptyBody: 'غيّر التصفية أو امسح كلمة البحث لترى بقية بطاقاتك.',
+  deckNote: 'التصفية والترتيب محفوظان على هذا الجهاز، فتعود إليهما في المرة القادمة.',
+  cardTag: 'حالة البطاقة',
 };
 
 export const speed = {

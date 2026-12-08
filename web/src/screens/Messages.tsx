@@ -175,7 +175,7 @@ function Conversations({ composeSignal = 0 }: { composeSignal?: number }) {
           type="button"
           aria-expanded={privacyOpen}
           onClick={() => setPrivacyOpen((v) => !v)}
-          className="ms-auto text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+          className="ms-auto grid h-11 w-11 place-items-center rounded-[10px] text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
         >
           {m.privacy.change}
         </button>

@@ -2,6 +2,8 @@ import { useParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { memberByHandle } from '../content/members';
+import { bareHandle, handleOf } from '../accountCrypto';
+import { useStore } from '../store';
 import { PLUS_MEMBER_NAMES } from '../admin/api';
 import { Profile } from './Profile';
 
@@ -12,9 +14,16 @@ import { Profile } from './Profile';
 export function MemberProfile() {
   const { handle = '' } = useParams();
   const { t } = useI18n();
+  const { s } = useStore();
   const p = t.memberProfile;
-  const member = memberByHandle(handle);
+  /* The handle is one value with one prefix. A link may arrive with «UR_» or without it, so both forms are
+     read here, and the reader's own handle opens their own profile instead of «no member by this name». */
+  const bare = bareHandle(handle.trim());
+  const isSelf = !!s.profile.username && bare.toLowerCase() === s.profile.username.toLowerCase();
+  const member = memberByHandle(handle) ?? memberByHandle(handleOf(bare));
   const info = member ? t.members[member.key] : null;
+
+  if (isSelf) return <Profile />;
 
   if (!member || !info) {
     return (

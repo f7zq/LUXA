@@ -143,7 +143,14 @@ export function Library() {
                   onClick={() => open(i.id)}
                   className="card flex items-center gap-2.5 p-3 text-start"
                 >
-                  <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+                  <span
+                    className="relative grid h-10 w-10 flex-none place-items-center overflow-hidden rounded-[9px] border border-gold/30 bg-gradient-to-br from-surface2 via-surface to-surface3 text-goldBright"
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute inset-0"
+                      style={{ background: 'radial-gradient(120% 90% at 80% 0%, rgba(212,175,55,0.18), transparent 65%)' }}
+                    />
                     <Icon name={KIND_ICON[i.kind]} size={15} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -171,17 +178,29 @@ export function Library() {
                   onClick={() => open(i.id)}
                   className="card overflow-hidden p-0 text-start"
                 >
-                  <span className="relative grid h-[74px] place-items-center bg-gradient-to-br from-surface2 via-surface to-surface3">
-                    <span className="grid h-9 w-9 place-items-center rounded-[9px] border border-line bg-bg/50 text-ink2">
-                      <Icon name={KIND_ICON[i.kind]} size={16} />
+                  <span className="relative grid h-[96px] place-items-center overflow-hidden bg-gradient-to-br from-surface2 via-surface to-surface3">
+                    <span
+                      aria-hidden
+                      className="absolute inset-0"
+                      style={{ background: 'radial-gradient(120% 90% at 82% 0%, rgba(212,175,55,0.16), transparent 62%)' }}
+                    />
+                    <span className="absolute start-2.5 top-2 rounded-full border border-gold/40 px-1.5 py-0.5 text-[calc(8.5px*var(--ui-scale,1))] font-semibold text-goldBright">
+                      {fill(L.levelValue, { l: i.level })}
                     </span>
+                    <span className="grid h-10 w-10 place-items-center rounded-[10px] border border-gold/35 bg-bg/50 text-goldBright">
+                      <Icon name={KIND_ICON[i.kind]} size={17} />
+                    </span>
+                    <span className="absolute bottom-2 end-2.5 text-[calc(8.5px*var(--ui-scale,1))] text-ink3">{kindName(i.kind)}</span>
                   </span>
                   <span className="flex flex-col gap-1 p-3">
                     <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{title(i)}</b>
                     <span className="flex items-center justify-between gap-2">
-                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{kindName(i.kind)}</span>
-                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(L.levelValue, { l: i.level })}</span>
                       <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(L.minutes, { n: i.minutes })}</span>
+                      {state(i.id) ? (
+                        <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
+                          {state(i.id)}
+                        </span>
+                      ) : null}
                     </span>
                   </span>
                 </button>
