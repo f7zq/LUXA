@@ -5,6 +5,7 @@ import { useAdminCopy } from './copy';
 import { useI18n } from '../i18n';
 import { dateLabel } from '../lib/numbers';
 import { adminApi, adminData, type AccountState, type AdminUser, type PlanId, type Role } from './api';
+import { ROLE_SECTIONS } from './roles';
 import { useStore } from '../store';
 import { stressData } from '../content/stress';
 
@@ -161,6 +162,18 @@ export function AdminUsers() {
           </button>
         ))}
       </div>
+
+      {/* #152: كل دور وما يفتحه مكتوبًا على الشاشة نفسها، فالدور ليس اسمًا بلا معنى. */}
+      <section aria-label={u.scopeTitle} className="rounded-[9px] border border-line bg-surface2 px-2.5 py-2">
+        <b className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">{u.scopeTitle}</b>
+        <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0">
+          {(['owner', 'admin', 'editor', 'moderator'] as Role[]).map((r) => (
+            <li key={r} className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+              <b className="font-semibold text-ink2">{u.roles[r]}</b> · {ROLE_SECTIONS[r].map((k) => c.nav[k]).join('، ')}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {picked.length === 0 ? null : (
         <div className="flex flex-wrap items-center gap-2 rounded-[8px] border border-gold/40 bg-gold/[0.07] px-2.5 py-2">

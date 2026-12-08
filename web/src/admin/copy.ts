@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 const ar = {
   brand: 'لوحة التحكم',
   preview: 'معاينة',
+  noAccess: { title: 'هذا القسم ليس من صلاحية دورك', body: 'دورك الآن: {r}. الأقسام التي يفتحها دورك: {list}.' },
   gate: {
     title: 'هذه اللوحة لدور الإدارة',
     body: 'حسابك حساب عضو، فلا تُعرض له لوحة التحكم. الصلاحية تُفرض من الخادم أيضًا حين يوجد، لا من هذه الواجهة وحدها.',
@@ -91,6 +92,7 @@ const ar = {
     lead: 'كل حساب، بدوره وخططه وحالته. البحث والمرشحات تعمل على القائمة المعروضة.',
     search: 'ابحث بالاسم أو البريد',
     roleLabel: 'الدور',
+    scopeTitle: 'ما يفتحه كل دور',
     stateLabel: 'الحالة',
     all: 'الكل',
     allRoles: 'كل الأدوار',
@@ -338,6 +340,7 @@ const ar = {
 const en: typeof ar = {
   brand: 'Admin',
   preview: 'Preview',
+  noAccess: { title: 'This section is outside your role', body: 'Your role now: {r}. The sections your role opens: {list}.' },
   gate: {
     title: 'This panel belongs to staff',
     body: 'Your account is a member account, so the admin panel is not shown. Permissions are enforced by the server too, once one exists, not by this interface alone.',
@@ -423,6 +426,7 @@ const en: typeof ar = {
     lead: 'Every account with its role, plan and state. Search and filters work on the list shown.',
     search: 'Search by name or email',
     roleLabel: 'Role',
+    scopeTitle: 'What each role opens',
     stateLabel: 'State',
     all: 'All',
     allRoles: 'All roles',

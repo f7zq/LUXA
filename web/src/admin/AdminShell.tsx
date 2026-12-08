@@ -1,7 +1,8 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useAdminCopy, type AdminCopy } from './copy';
-import { adminApi } from './api';
+import { adminApi, staffRole } from './api';
+import { ROLE_SECTIONS, canSee } from './roles';
 import { useStore } from '../store';
 import { useNavigate } from 'react-router-dom';
 import { Brand } from '../ui/Brand';
@@ -58,9 +59,11 @@ export function AdminShell({ section, title, children }: { section: Section; tit
     return index.filter((row) => row.label.toLowerCase().includes(term)).slice(0, 8);
   }, [q, index]);
 
+  /* الدور يحدد ما يظهر في القائمة: لا دور واحد يرى كل شيء. */
+  const role = staffRole(s.role);
   const nav = (
     <ul className="m-0 grid list-none grid-cols-2 gap-1 p-0 lg:flex lg:flex-col lg:gap-0.5">
-      {ORDER.map((key) => {
+      {ORDER.filter((key) => canSee(role, key)).map((key) => {
         const ready = READY.includes(key);
         const label = c.nav[key];
         const active = key === section;
@@ -189,7 +192,18 @@ export function AdminShell({ section, title, children }: { section: Section; tit
             </Link>
             <h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{title}</h1>
           </div>
-          {children}
+          {canSee(role, section) ? (
+            children
+          ) : (
+            <section className="card flex flex-col gap-2 p-4">
+              <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{c.noAccess.title}</b>
+              <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink2">
+                {c.noAccess.body
+                  .replace('{r}', role ? c.users.roles[role] : '')
+                  .replace('{list}', ROLE_SECTIONS[role ?? 'moderator'].map((k) => c.nav[k]).join('، '))}
+              </span>
+            </section>
+          )}
         </main>
       </div>
 
