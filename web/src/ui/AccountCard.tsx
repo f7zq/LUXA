@@ -66,7 +66,7 @@ export function AccountMenu() {
         'grid ' + size + ' flex-none place-items-center overflow-hidden rounded-[13px] bg-avatarGold text-goldBright'
       }
     >
-      {s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : <UserAvatar className={size + ' rounded-full border-0'} />}
+      {s.profile.avatar ? <img loading="lazy" decoding="async" onError={imgFailed} src={s.profile.avatar} alt="" className="h-full w-full object-cover" /> : <UserAvatar className={size + ' rounded-full border-0'} size={18} />}
     </span>
   );
 

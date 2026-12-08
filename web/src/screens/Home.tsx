@@ -299,10 +299,14 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
           {/* The author sits over the picture instead of in a band of their own, which hands that band's height to
               the picture. The scrim keeps the name readable on a dark frame without hiding the image. */}
           <span className="pointer-events-none absolute inset-x-0 top-0 block h-24 bg-gradient-to-b from-black/65 via-black/25 to-transparent" />
+          {/* The author link takes the ring's own member key, so the handle on the link is the same person whose
+              name sits over the picture. It sits above the two tap halves, which otherwise swallow the tap and
+              step the story instead of opening the profile. */}
           <Link
-            to={'/u/' + handleOf(storyAuthors[i % storyAuthors.length])}
+            to={'/u/' + handleOf(ring.key)}
             aria-label={name}
-            className="absolute inset-x-0 top-0 flex items-center gap-2.5 p-3"
+            onClick={() => onClose()}
+            className="absolute inset-x-0 top-0 z-20 flex items-center gap-2.5 p-3"
           >
             <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-gold/60 bg-black/45 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldBright backdrop-blur-sm">
               {name.slice(0, 1)}
