@@ -973,7 +973,9 @@ export function SettingsPrivacy() {
                 {store.blocked?.length ? fill(a.blockedSub, { n: store.blocked.length }) : a.blockedNone}
               </span>
             </span>
-            <span className="flex-none text-[11px] font-semibold text-ink3">{store.blocked?.length ?? 0}</span>
+            {store.blocked?.length ? (
+              <span className="flex-none text-[11px] font-semibold text-ink3">{store.blocked.length}</span>
+            ) : null}
           </div>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span>
@@ -985,7 +987,7 @@ export function SettingsPrivacy() {
                 value={word}
                 onChange={(e) => setWord(e.target.value)}
                 aria-label={a.muted}
-                placeholder={a.muted}
+                placeholder={a.wordPh}
                 className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
               />
               <button

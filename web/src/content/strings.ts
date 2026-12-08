@@ -2648,6 +2648,7 @@ export const settingsIA = {
     mutedSub: 'أي رسالة فيها كلمة منها تختفي من التغذية.',
     mutedEmpty: 'لا كلمات مكتومة.',
     add: 'أضف',
+    wordPh: 'اكتب كلمة',
     local: 'هذه الاختيارات محفوظة على هذا المتصفح وحده.',
   },
   sections: {

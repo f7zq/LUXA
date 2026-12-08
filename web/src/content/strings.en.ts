@@ -2691,6 +2691,7 @@ export const en: Dict = {
       mutedSub: 'Any message with one of these words is hidden from your feed.',
       mutedEmpty: 'No muted words.',
       add: 'Add',
+      wordPh: 'Type a word',
       local: 'These choices are saved in this browser only.',
     },
       sections: {
