@@ -9,6 +9,7 @@ import { handleOf, members } from '../content/members';
 import { applyMention, mentionQuery, splitMentions, stripHandle } from '../lib/mentions';
 import { ObjectMenu, type MenuItem } from './ObjectMenu';
 import { Toast } from './Toast';
+import { copyText } from '../lib/copy';
 import { num } from '../lib/numbers';
 import { LatinText } from './Latin';
 
@@ -399,8 +400,7 @@ export function CommentThread({
         key: 'copy',
         label: d.copy,
         run: () => {
-          void navigator.clipboard?.writeText(location.href);
-          say(d.copied);
+          void copyText(location.href).then((ok) => say(ok ? d.copied : t.failure.copyText));
         },
       },
       {

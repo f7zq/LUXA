@@ -21,6 +21,7 @@ import { CAPS, nearCap } from '../lib/caps';
 import { kidsMode } from '../lib/kidsPlan';
 import { ClampText } from '../ui/ClampText';
 import { Toast } from '../ui/Toast';
+import { copyText } from '../lib/copy';
 import { isBirthdayToday } from '../lib/birthday';
 import { StressFeed, StressStories, StressStrip } from './stressParts';
 import { imgFailed } from '../ui/img';
@@ -206,29 +207,6 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
     setReactOpen(false);
   };
 
-  /* Copy the story link: the clipboard API first, then the old selection trick for a browser that refuses it. */
-  const copyLink = async () => {
-    const url = window.location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      return;
-    } catch {
-      /* fall through to the selection trick */
-    }
-    const field = document.createElement('textarea');
-    field.value = url;
-    field.setAttribute('readonly', '');
-    field.style.position = 'fixed';
-    field.style.opacity = '0';
-    document.body.appendChild(field);
-    field.select();
-    try {
-      document.execCommand('copy');
-    } catch {
-      /* nothing else to try */
-    }
-    document.body.removeChild(field);
-  };
 
   const pickReaction = () => {
     setNote(t.home.storyReactSent);
@@ -269,7 +247,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
                     type="button"
                     onClick={() => {
                       if (done === t.home.storyLinkCopied) {
-                        void copyLink().then(() => onClose(done));
+                        void copyText(window.location.href).then((ok) => onClose(ok ? done : t.failure.copyText));
                         return;
                       }
                       onClose(done);
@@ -684,8 +662,7 @@ function PostMenu({
           <DropdownMenu.Item
             className={item}
             onSelect={() => {
-              void navigator.clipboard?.writeText(location.href);
-              setToast(d.copied);
+              void copyText(location.href).then((ok) => setToast(ok ? d.copied : t.failure.copyText));
             }}
           >
             {d.copy}
@@ -764,6 +741,11 @@ function PostActions({
   const saved = s.saved[id] === true;
   const extra = s.comments[id] ?? 0;
   const [open, setOpen] = useState(false);
+  const [shareToast, setShareToast] = useState('');
+  const say = (text: string) => {
+    setShareToast(text);
+    window.setTimeout(() => setShareToast(''), 2000);
+  };
   /* The comments sheet opens over the feed and holds the keyboard while it is open. */
   const trap = useFocusTrap(open, () => setOpen(false));
   const [draft, setDraft] = useState('');
@@ -823,7 +805,7 @@ function PostActions({
           {share ? (
             <button
               type="button"
-              onClick={() => void navigator.clipboard?.writeText(location.href)}
+              onClick={() => void copyText(location.href).then((ok) => say(ok ? t.objectActions.copied : t.failure.copyText))}
               className="hit44 -mx-[6.5px] px-[6.5px] inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
             >
               <span>{share}</span>
@@ -843,6 +825,7 @@ function PostActions({
           </button>
         ) : null}
       </div>
+      <Toast text={shareToast} />
       {/* The thread opens over the feed the way the mockup draws it: an overlay with a header, the list, and the
           writing box under it, instead of stretching the post inside the feed. */}
       {open ? (

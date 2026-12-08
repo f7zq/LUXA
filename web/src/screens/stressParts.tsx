@@ -9,6 +9,8 @@ import { VirtualList } from '../ui/Virtual';
 import { STRESS_COUNTS, stressData, stressRings, stressSearch, type SPost } from '../content/stress';
 import { imgFailed } from '../ui/img';
 import { useFocusTrap } from '../ui/FocusTrap';
+import { Toast } from '../ui/Toast';
+import { copyText } from '../lib/copy';
 import { stripHandle } from '../lib/mentions';
 
 /* The screens the heavy dataset reaches. Every card here is one record of the load-test set, drawn with the same
@@ -52,6 +54,11 @@ export function StressCard({ post }: { post: SPost }) {
   const { t, lang } = useI18n();
   const { s, toggleLike, toggleSave } = useStore();
   const [open, setOpen] = useState(false);
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2000);
+  };
   /* The heavy thread sheet holds the keyboard while it is open. */
   const trap = useFocusTrap(open, () => setOpen(false));
   const liked = s.liked[post.id] === true;
@@ -109,7 +116,7 @@ export function StressCard({ post }: { post: SPost }) {
           </button>
           <button
             type="button"
-            onClick={() => void navigator.clipboard?.writeText(location.href)}
+            onClick={() => void copyText(location.href).then((ok) => say(ok ? t.objectActions.copied : t.failure.copyText))}
             className="hit44 inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
           >
             <span className="font-en text-sm2">{post.shares}</span>
@@ -126,6 +133,7 @@ export function StressCard({ post }: { post: SPost }) {
           <Icon name="bookmark" />
         </button>
       </div>
+      <Toast text={toast} />
       {open ? (
         <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4" role="dialog" aria-modal="true" aria-label={t.stress.thread}>
           <div className="flex max-h-[86vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[14px] border border-line bg-surface shadow-pop">

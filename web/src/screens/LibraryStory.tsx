@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { copyText } from '../lib/copy';
 import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
@@ -199,12 +200,7 @@ export function LibraryStory() {
   };
 
   const share = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      say(S.copied);
-    } catch {
-      say(S.copied);
-    }
+    say((await copyText(window.location.href)) ? S.copied : t.failure.copyText);
   };
 
   const play = (text: string, tone: 'plain' | 'solid') => (

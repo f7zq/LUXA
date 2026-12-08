@@ -22,6 +22,7 @@ import { StressFeed, StressStrip } from './stressParts';
 import { imgFailed } from '../ui/img';
 import { useFocusTrap } from '../ui/FocusTrap';
 import { zero } from '../lib/zero';
+import { copyText } from '../lib/copy';
 
 /* 04 · المجتمعات (390) and 17 · المجتمعات (1440).
    Every control answers: the three cards and "افتح المجتمع" lead to the community page, "انضم" keeps its own state,
@@ -316,8 +317,7 @@ export function Communities() {
               <button
                 type="button"
                 onClick={() => {
-                  void navigator.clipboard?.writeText(window.location.href).catch(() => {});
-                  say(c.activity.copied);
+                  void copyText(window.location.href).then((ok) => say(ok ? c.activity.copied : t.failure.copyText));
                 }}
                 className="flex items-center gap-1.5"
               >
