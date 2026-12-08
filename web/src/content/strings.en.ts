@@ -3752,6 +3752,8 @@ cards: [
       stepsCount: '3 of 6',
       step_word: 'Word',
     wordLabel: 'Word',
+    emptyTitle: 'No word',
+    empty: 'The word appears here once one is added to the lesson',
     stepLabel: 'Step',
     recheckTitle: 'One last question',
     recheckSub: 'The word you missed in the drill comes back before the session closes.',

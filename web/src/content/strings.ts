@@ -3646,6 +3646,8 @@ export const lessonWord = {
   stepsCount: '٣ من ٦',
   step_word: 'الكلمة',
   wordLabel: 'الكلمة',
+  emptyTitle: 'لا توجد كلمة',
+  empty: 'تظهر الكلمة هنا عند إضافة كلمة إلى الدرس',
   stepLabel: 'الخطوة',
   recheckTitle: 'سؤال أخير',
   recheckSub: 'الكلمة التي أخطأت فيها في التدريب تعود قبل أن تُغلق الجلسة.',

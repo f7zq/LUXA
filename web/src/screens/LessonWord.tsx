@@ -18,47 +18,11 @@ import { useSpeaker } from '../lib/speech';
 
 const UNIT = { ar: 'أدوات الربط', en: 'Linking words' };
 
-const WORDS = [
-  {
-    word: 'gather',
-    phonetic: '/ˈɡæð.ər/',
-    ar: 'يجمع · يلم الأشياء المتفرقة في مكان واحد.',
-    en: 'to bring scattered things together in one place.',
-    example: 'She gathered the cards from the table before the class.',
-    exampleAr: 'جمعت البطاقات من على الطاولة قبل الحصة.',
-    level: 'A2',
-    img: '/images/word.jpg',
-    exImg: '/images/story-1.jpg',
-  },
-  {
-    word: 'spread',
-    phonetic: '/spred/',
-    ar: 'ينشر · يوزع الأشياء على سطح.',
-    en: 'to open something out over a surface.',
-    example: 'She spread the cards across the table.',
-    exampleAr: 'نشرت البطاقات على الطاولة.',
-    level: 'A2',
-    img: '/images/story-2.jpg',
-    exImg: '/images/story-4.jpg',
-  },
-  {
-    word: 'shuffle',
-    phonetic: '/ˈʃʌf.əl/',
-    ar: 'يخلط · يغيّر ترتيب البطاقات.',
-    en: 'to mix things into a different order.',
-    example: 'He shuffled the deck twice before dealing.',
-    exampleAr: 'خلط البطاقات مرتين قبل أن يوزّعها.',
-    level: 'A2',
-    img: '/images/story-3.jpg',
-    exImg: '/images/story-5.jpg',
-  },
-];
+type LW = { word: string; phonetic: string; ar: string; en: string; example: string; exampleAr: string; level: string; img: string; exImg: string };
+const BLANK: LW = { word: '', phonetic: '', ar: '', en: '', example: '', exampleAr: '', level: '', img: '', exImg: '' };
+const WORDS: LW[] = [];
 
-const AHEAD = [
-  { word: 'spread', ar: 'ينشر، يوزع على سطح', en: 'to spread over a surface', img: '/images/story-2.jpg' },
-  { word: 'deck', ar: 'مجموعة البطاقات', en: 'a set of cards', img: '/images/story-3.jpg' },
-  { word: 'shuffle', ar: 'يخلط البطاقات', en: 'to mix the cards', img: '/images/story-4.jpg' },
-];
+const AHEAD: { word: string; ar: string; en: string; img: string }[] = [];
 
 const STEPS = ['word', 'meaning', 'example', 'drill', 'sound', 'review'] as const;
 type LK = keyof typeof import('../content/strings.en').en.lessonWord;
@@ -81,7 +45,7 @@ export function LessonWord() {
   const [finished, setFinished] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { learnWord, skipWord, addPoints, touch, completeLesson } = useStore();
-  const w = WORDS[i % WORDS.length];
+  const w = WORDS[i % Math.max(1, WORDS.length)] ?? BLANK;
   const rec = { word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en };
   const ahead = AHEAD.filter((a) => a.word !== w.word);
   const unit = lang === 'ar' ? UNIT.ar : UNIT.en;
@@ -165,6 +129,17 @@ export function LessonWord() {
       ))}
     </section>
   );
+
+  if (WORDS.length === 0) {
+    return (
+      <Shell
+        path="/lesson/new-word"
+        head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{t.lessonWord.emptyTitle}</h1>}
+      >
+        <p className="card m-0 p-4 text-center text-base2 text-ink2">{t.lessonWord.empty}</p>
+      </Shell>
+    );
+  }
 
   return (
     <Shell
