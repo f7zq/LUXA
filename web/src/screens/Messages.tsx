@@ -528,6 +528,9 @@ export function Messages() {
 }
 
 type Bubble = {
+  /* the id a reply points at, and the id of the message this one answers */
+  id: string;
+  parent?: string | null;
   mine: boolean;
   name: string;
   initials: string;
@@ -566,7 +569,9 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   const initials = convo?.initials ?? heavyThread?.author.initials ?? th.initials;
   /* The thread shows what was actually written in this conversation on this device. There is no sample thread:
      an empty conversation is empty. */
-  const base = ((heavyThread?.messages ?? []).map((msg) => ({
+  const base = ((heavyThread?.messages ?? []).map((msg, i) => ({
+        id: 'base-' + i,
+        parent: null,
         mine: msg.from === 'me',
         name: msg.from === 'me' ? th.you : heavyThread?.author.name ?? '',
         initials: msg.from === 'me' ? th.youInitial : heavyThread?.author.initials ?? '',
@@ -582,6 +587,8 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   const mine: Bubble[] = (convo || heavyThread ? s.sent : [])
     .filter((m) => m.conv === convId)
     .map((m) => ({
+      id: m.id,
+      parent: m.parent ?? null,
       mine: true,
       name: th.you,
       initials: th.youInitial,
@@ -607,9 +614,16 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   /* A search over this conversation narrows what the list shows. The index is kept beside each match so a reply
      still points at the message itself, not at its place in the narrowed list. */
   const query = find.trim().toLowerCase();
+  /* Answers are gathered under the message they answer, so the stream carries originals only; a search still
+     looks through everything and shows the flat list, because a match inside an answer must be reachable. */
+  const replyMap = list.reduce((acc, m) => {
+    if (m.parent) (acc[m.parent] ??= []).push(m);
+    return acc;
+  }, {} as Record<string, Bubble[]>);
+  const [openReplies, setOpenReplies] = useState<Record<string, boolean>>({});
   const indexOf = query
     ? list.map((msg, i) => (msg.text.toLowerCase().includes(query) ? i : -1)).filter((i) => i >= 0)
-    : list.map((_, i) => i);
+    : list.map((_, i) => i).filter((i) => !list[i].parent);
   const shown = indexOf.map((i) => list[i]);
   const [reply, setReply] = useState<number | null>(start === 'reply' ? th.messages.findIndex((m) => m.replies > 0) : null);
   const [picker, setPicker] = useState(start === 'emoji');
@@ -754,7 +768,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   const send = () => {
     const text = draft.trim();
     if (!text) return;
-    storeSend(convId, text, reply === null ? null : { name: list[reply].name, text: list[reply].text });
+    storeSend(convId, text, reply === null ? null : { name: list[reply].name, text: list[reply].text }, reply === null ? null : list[reply].id);
     setDraft('');
     setReply(null);
     setPicker(false);
@@ -976,6 +990,22 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       >
                         <Icon name="heart" size={12} />
                       </button>
+                      {(replyMap[m.id] ?? []).length > 0 ? (
+                        <button
+                          type="button"
+                          data-replies-toggle={m.id}
+                          aria-expanded={Boolean(openReplies[m.id])}
+                          onClick={() => setOpenReplies((o) => ({ ...o, [m.id]: !o[m.id] }))}
+                          className="inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-1.5 py-0.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright"
+                        >
+                          <Icon name="reply" size={11} />
+                          <span>{th.reply}</span>
+                          <bdi className="font-en">{(replyMap[m.id] ?? []).length}</bdi>
+                          <span className={openReplies[m.id] ? 'rotate-180 transition-transform' : 'transition-transform'}>
+                            <Icon name="chevron" size={10} />
+                          </span>
+                        </button>
+                      ) : null}
                       {m.replies > 0 ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-1.5">
                           <Icon name="reply" size={11} /> {m.replies}
@@ -992,6 +1022,17 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                         </span>
                       ))}
                     </div>
+                    {(replyMap[m.id] ?? []).length && openReplies[m.id] ? (
+                      <ul data-thread-replies={m.id} className="m-0 flex w-full list-none flex-col gap-1 p-0">
+                        {(replyMap[m.id] ?? []).map((a) => (
+                          <li key={a.id} className="rounded-[10px] border border-line bg-surface3 px-2 py-1 text-start">
+                            <b className="block text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{a.name}</b>
+                            <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.7] text-ink"><AutoText text={a.text} /></span>
+                            <span className="block text-[calc(9px*var(--ui-scale,1))] text-ink3">{a.time}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                     {reactFor === i ? (
                       /* a popover above the message, so the panel never sits on the row's avatar or the bubble */
                       <div data-react-picker className="absolute bottom-full end-0 z-20 mb-1 flex w-[236px] flex-wrap gap-1 rounded-[10px] border border-line bg-surface2 p-1.5 shadow-pop">

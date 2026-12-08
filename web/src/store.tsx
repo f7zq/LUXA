@@ -23,7 +23,9 @@ export type Word = { word: string; phonetic: string; ar: string; en: string; at?
 
 export type OwnPost = { id: string; body: string; at: string; likes: number; comments: number; liked: boolean; saved: boolean };
 export type Comment = { id: string; key: string; body: string; mentions: string[]; at: string; replyTo?: string; replyToName?: string };
-export type SentMessage = { conv: string; id: string; text: string; at: string; quote?: { name: string; text: string } | null };
+/* A message sent as a reply carries the id of the message it answers, so the thread can gather the answers under
+   their original instead of leaving them loose in the stream. */
+export type SentMessage = { conv: string; id: string; text: string; at: string; quote?: { name: string; text: string } | null; parent?: string | null };
 export type Convo = { id: string; name: string; initials: string };
 
 /** A line the reader posted for the community to answer, and the two kinds of answer it collects. */
@@ -419,7 +421,7 @@ export type Store = {
   addComment: (key: string, body?: string, mentions?: string[], reply?: { id: string; name: string } | null) => void;
   /** Pinning a comment replaces whatever was pinned on that post; passing null unpins. */
   pinComment: (key: string, commentId: string | null) => void;
-  send: (conv: string, text: string, quote?: { name: string; text: string } | null) => void;
+  send: (conv: string, text: string, quote?: { name: string; text: string } | null, parent?: string | null) => void;
   addConvo: (name: string, initials?: string) => Convo;
   deleteConvo: (id: string) => void;
   readConv: (conv: string) => void;
@@ -779,8 +781,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           else delete next[key];
           return { ...p, pinnedComment: next };
         }),
-      send: (conv, text, quote = null) =>
-        patch((p) => ({ ...p, sent: [...p.sent, { conv, id: uid('msg'), text, at: new Date().toISOString(), quote }] })),
+      send: (conv, text, quote = null, parent = null) =>
+        patch((p) => ({ ...p, sent: [...p.sent, { conv, id: uid('msg'), text, at: new Date().toISOString(), quote, parent }] })),
       addConvo: (name, initials) => {
         const convo: Convo = { id: uid('convo'), name, initials: initials ?? (name.trim().slice(0, 2) || '؟') };
         patch((p) => ({ ...p, convos: [convo, ...p.convos] }));
