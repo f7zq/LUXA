@@ -610,7 +610,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       )}
                     </span>
                   )}
-                  <div className={'flex min-w-0 max-w-[78%] flex-col gap-1 ' + (m.mine ? 'items-end' : 'items-start')}>
+                  <div className={'relative flex min-w-0 max-w-[78%] flex-col gap-1 ' + (m.mine ? 'items-end' : 'items-start')}>
                     <div
                       className={
                         'min-w-0 break-words rounded-[14px] px-3 py-2 leading-[1.7] ' +
@@ -672,7 +672,8 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                       ))}
                     </div>
                     {reactFor === i ? (
-                      <div data-react-picker className="flex flex-wrap gap-1 rounded-[10px] border border-line bg-surface2 p-1.5">
+                      /* a popover above the message, so the panel never sits on the row's avatar or the bubble */
+                      <div data-react-picker className="absolute bottom-full end-0 z-20 mb-1 flex w-[236px] flex-wrap gap-1 rounded-[10px] border border-line bg-surface2 p-1.5 shadow-pop">
                         {EMOJI.map((e) => (
                           <button
                             key={e}
