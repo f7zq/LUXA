@@ -1809,7 +1809,10 @@ export function SettingsBilling() {
   const PLAN_NAME: Record<string, string> = { free: a.planFree, plus: a.planPro, teen: a.planKids };
   /* تاريخ التجديد: سنة من بداية الاشتراك، وإلا فسنة من اليوم. */
   /* no subscription means no renewal date to show, so the date is only computed for a paid plan */
-  const subscribed = store.plan !== 'free';
+  /* One value decides both the badge and the renewal rows: a store with no plan (or an odd one) is the basic
+     plan everywhere, so the screen can never say «الأساسية» and offer a renewal at the same time. */
+  const plan = store.plan ?? 'free';
+  const subscribed = plan === 'plus' || plan === 'teen';
   const base = store.planSince ? new Date(store.planSince) : new Date();
   const renewAt = new Date(base.getFullYear() + 1, base.getMonth(), base.getDate());
   const renewLabel = new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(renewAt);
@@ -1839,7 +1842,7 @@ export function SettingsBilling() {
               <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.planSub}</span>
             </span>
             <span className="flex-none rounded-full border border-gold/45 bg-surface2 px-3 py-1 text-[calc(10.5px*var(--ui-scale,1))] font-bold text-goldBright">
-              {PLAN_NAME[store.plan] ?? PLAN_NAME.free}
+              {PLAN_NAME[plan] ?? PLAN_NAME.free}
             </span>
           </div>
           {subscribed ? (
@@ -1897,7 +1900,7 @@ export function SettingsBilling() {
 
         <Section title={a.invoices}>
           <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/settings/billing/invoices')} />
-          {store.plan && store.plan !== 'free' ? (
+          {subscribed ? (
             askCancel ? (
               <div className="flex items-center gap-2 border-t border-line px-3.5 py-3">
                 <span className="min-w-0 flex-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink2">{a.cancelAsk}</span>
