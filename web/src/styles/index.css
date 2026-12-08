@@ -23,6 +23,7 @@
     --luxa-surface2: 32 32 37;
     --luxa-surface3: 19 19 21;
     --luxa-field: 25 26 30;
+    --luxa-field-line: 113 107 101;
     --luxa-tabbar: 15 15 17;
     --luxa-wordfoot: 20 19 26;
     --luxa-segactive: 43 43 49;
@@ -79,6 +80,7 @@
     --luxa-surface2: 243 239 231;
     --luxa-surface3: 246 242 235;
     --luxa-field: 255 255 252;
+    --luxa-field-line: 143 136 125;
     --luxa-tabbar: 252 250 246;
     --luxa-wordfoot: 246 242 234;
     --luxa-segactive: 233 227 216;
@@ -137,6 +139,7 @@
     --luxa-surface2: 28 35 35;
     --luxa-surface3: 16 20 20;
     --luxa-field: 22 28 28;
+    --luxa-field-line: 98 112 111;
     --luxa-tabbar: 12 16 16;
     --luxa-wordfoot: 16 22 22;
     --luxa-segactive: 39 49 49;
@@ -196,6 +199,7 @@
     --luxa-surface2: 15 15 17;
     --luxa-surface3: 4 4 5;
     --luxa-field: 11 11 13;
+    --luxa-field-line: 101 96 92;
     --luxa-tabbar: 0 0 0;
     --luxa-wordfoot: 6 6 8;
     --luxa-segactive: 28 28 32;
@@ -255,6 +259,7 @@
     --luxa-surface2: 22 22 22;
     --luxa-surface3: 8 8 8;
     --luxa-field: 10 10 10;
+    --luxa-field-line: 150 150 150;
     --luxa-tabbar: 0 0 0;
     --luxa-wordfoot: 0 0 0;
     --luxa-segactive: 60 60 60;
@@ -314,6 +319,7 @@
     --luxa-surface2: 243 233 214;
     --luxa-surface3: 247 240 226;
     --luxa-field: 255 252 245;
+    --luxa-field-line: 148 130 106;
     --luxa-tabbar: 249 242 229;
     --luxa-wordfoot: 245 236 219;
     --luxa-segactive: 235 224 202;
@@ -370,6 +376,7 @@
     --luxa-surface2: 44 35 26;
     --luxa-surface3: 27 21 15;
     --luxa-field: 36 29 21;
+    --luxa-field-line: 123 109 91;
     --luxa-tabbar: 24 19 13;
     --luxa-wordfoot: 30 24 17;
     --luxa-segactive: 58 47 35;
@@ -420,6 +427,7 @@
     --luxa-surface2: 23 31 54;
     --luxa-surface3: 12 17 32;
     --luxa-field: 18 25 45;
+    --luxa-field-line: 95 107 136;
     --luxa-tabbar: 10 14 28;
     --luxa-wordfoot: 14 20 38;
     --luxa-segactive: 36 46 76;
@@ -470,6 +478,7 @@
     --luxa-surface2: 28 39 32;
     --luxa-surface3: 15 21 17;
     --luxa-field: 22 31 25;
+    --luxa-field-line: 99 115 105;
     --luxa-tabbar: 12 18 14;
     --luxa-wordfoot: 17 25 20;
     --luxa-segactive: 40 55 45;
@@ -520,6 +529,7 @@
     --luxa-surface2: 39 25 31;
     --luxa-surface3: 22 14 17;
     --luxa-field: 31 20 25;
+    --luxa-field-line: 121 99 108;
     --luxa-tabbar: 19 12 15;
     --luxa-wordfoot: 25 16 20;
     --luxa-segactive: 56 36 44;
@@ -570,6 +580,7 @@
     --luxa-surface2: 34 34 34;
     --luxa-surface3: 18 18 18;
     --luxa-field: 28 28 28;
+    --luxa-field-line: 109 109 109;
     --luxa-tabbar: 16 16 16;
     --luxa-wordfoot: 21 21 21;
     --luxa-segactive: 50 50 50;
@@ -973,4 +984,20 @@ button:disabled {
   color: rgb(var(--luxa-ink3));
   box-shadow: none;
   cursor: not-allowed;
+}
+
+/* A field is recognised by its edge. At 1px of --luxa-line the border sat at 1.1:1 against its own fill, far
+   below the 3:1 a component boundary needs, so an empty field read as a blank strip. --luxa-field-line is the
+   same hue lifted to 3:1 in every mode; an error border, a focus ring and an intentionally borderless field
+   keep their own colour, and this rule sits outside the layers so it wins over the border-line utility. */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not(:focus):not(.border-danger):not(.border-transparent),
+select:not(:focus):not(.border-danger):not(.border-transparent),
+textarea:not(:focus):not(.border-danger):not(.border-transparent) {
+  border-color: rgb(var(--luxa-field-line));
+}
+
+/* A few fields draw their edge on the box around them (a code field, a search box), so the same colour is applied
+   to the wrapper that carries the fill. A wrapper whose field is focused keeps the gold ring. */
+.bg-field:not(:focus-within):not(.border-danger):not(.border-transparent) {
+  border-color: rgb(var(--luxa-field-line));
 }

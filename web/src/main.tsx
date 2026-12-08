@@ -8,6 +8,10 @@ import { I18nProvider } from './i18n';
 import { ThemeProvider } from './theme';
 import { StoreProvider } from './store';
 import { ErrorBoundary } from './ui/ErrorBoundary';
+import { installFocusReturn } from './ui/focusReturn';
+
+/* Escape closes a dialog: focus goes back to the button that opened it, not to the top of the page. */
+installFocusReturn();
 
 /* كل أوزان الخطين تُطلب من أول تحميل، فمافيش رقم أو حرف بيظهر بشكل خط احتياطي في أول شاشة. */
 for (const fam of ['LUXA Arabic', 'LUXA Latin']) {

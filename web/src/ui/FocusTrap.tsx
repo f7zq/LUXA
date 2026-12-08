@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { lastFocusOutsideDialog } from './focusReturn';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -21,7 +22,9 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(
     if (!active) return;
     const host = ref.current;
     if (!host) return;
-    const back = document.activeElement as HTMLElement | null;
+    /* A dialog that opens with autoFocus has already taken the focus by the time this runs, so the element that
+       had it is read from the shared tracker: it is the button the reader pressed, not the field inside the sheet. */
+    const back = lastFocusOutsideDialog() ?? (document.activeElement as HTMLElement | null);
     const items = () =>
       Array.from(host.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.offsetParent !== null || el === document.activeElement);
     const first = start === 'first' ? items()[0] : null;
