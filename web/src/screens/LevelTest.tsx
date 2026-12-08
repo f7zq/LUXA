@@ -4,7 +4,8 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
-import { ofCount, pct } from '../lib/numbers';
+import { ofCount, pct, num } from '../lib/numbers';
+import { Link } from 'react-router-dom';
 
 /* 70 · 71 — /level-test. قائمة وحدات المستوى الحالي بحالة كل وحدة، وكارت يفتح اختبار المستوى،
    وتفاصيل الاختبار على الديسكتوب. أسماء الوحدات والمستويات بيانات في الملف، مش في القاموس. */
@@ -36,6 +37,17 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
     window.setTimeout(() => setToast(''), 2200);
   };
 
+  /* الاختبار الموقوف: الشاشة بتقرأ حالته المحفوظة وتقول من فين هيكمّل، بدل ما تبدو كأن مفيش اختبار بدأ. */
+  const paused = (() => {
+    try {
+      const raw = window.localStorage.getItem('luxa-leveltest-run');
+      if (!raw) return null;
+      const s = JSON.parse(raw) as { step: number; done: boolean; total?: number };
+      return s && !s.done && s.step > 0 ? s : null;
+    } catch {
+      return null;
+    }
+  })();
   const facts = [
     { id: 'f1', label: l.questions, value: fill(l.questionValue, { n: QUESTIONS }) },
     { id: 'f2', label: l.minutes, value: fill(l.minuteValue, { n: MINUTES }) },
@@ -46,6 +58,23 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
     <>
       <div className="flex flex-col gap-3 lg:gap-4">
         <Eyebrow ar="" en={l.kicker} />
+        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink3">{l.adaptive}</p>
+
+        {paused ? (
+          <section className="rounded-[12px] border border-gold/40 bg-gold/[0.08] px-3.5 py-3">
+            <b className="block text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.resumeTitle}</b>
+            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
+              {fill(l.resumeBody, { n: num(paused.step, lang), total: num(paused.total ?? QUESTIONS, lang) })}
+            </p>
+            <Link
+              to="/placement"
+              data-resume
+              className="mt-2 grid h-10 place-items-center rounded-[10px] bg-goldgrad text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
+            >
+              {fill(l.resumeCta, { n: num(paused.step + 1, lang) })}
+            </Link>
+          </section>
+        ) : null}
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">

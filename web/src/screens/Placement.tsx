@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
@@ -27,8 +27,20 @@ export function Placement() {
   const loc = useLocation();
   /* L12 صار وضعًا داخل L11 كما في 12-SITE-IA: نفس السطح، تبديل بين الاختبار وبين تحديد المستوى. */
   const [mode, setMode] = useState<'hub' | 'level'>(loc.search.includes('mode=level') ? 'level' : 'hub');
-  const [idx, setIdx] = useState(0);
-  const [step, setStep] = useState(0);
+  /* الاختبار بيتحفظ وهو شغال: قفل الصفحة أو الخروج منها ما يضيّعش إجابة، والرجوع بيكمّل من نفس السؤال. */
+  const SNAP = 'luxa-leveltest-run';
+  const snap = (() => {
+    try {
+      const raw = window.localStorage.getItem(SNAP);
+      return raw
+        ? (JSON.parse(raw) as { step: number; idx: number; right: number; answered: number; done: boolean; times: number[] })
+        : null;
+    } catch {
+      return null;
+    }
+  })();
+  const [idx, setIdx] = useState(snap?.idx ?? 0);
+  const [step, setStep] = useState(snap?.step ?? 0);
   const [picked, setPicked] = useState<number | null>(null);
   const [toast, setToast] = useState('');
   const say = (text: string) => {
@@ -37,9 +49,21 @@ export function Placement() {
   };
   const item = ITEMS[idx];
   /* نتيجة مفهومة: عدد الصحيح من اللي أجابه، ومنه وحدة البداية — بلا رموز. */
-  const [right, setRight] = useState(0);
-  const [answered, setAnswered] = useState(0);
-  const [done, setDone] = useState(false);
+  const [right, setRight] = useState(snap?.right ?? 0);
+  const [answered, setAnswered] = useState(snap?.answered ?? 0);
+  const [done, setDone] = useState(snap?.done ?? false);
+  /* زمن كل إجابة مقيس فعلًا: منه يتقدّر المتبقي، ومنه يبان إن الاختبار تكيّفي. */
+  const [times, setTimes] = useState<number[]>(snap?.times ?? []);
+  const openedAt = useRef(Date.now());
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SNAP, JSON.stringify({ step, idx, right, answered, done, times, total: TOTAL }));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [step, idx, right, answered, done, times]);
+  const pace = times.length >= 2 ? times.reduce((a, b) => a + b, 0) / times.length : 0;
+  const remainingMin = pace ? Math.max(1, Math.round(((TOTAL - step) * pace) / 60)) : 0;
   const [history, setHistory] = useStored<{ at: string; unit: number; right: number; answered: number; manual?: boolean }[]>(
     'luxa-placements',
     [],
@@ -53,10 +77,13 @@ export function Placement() {
   const choose = (i: number) => {
     if (picked !== null || done) return;
     setPicked(i);
-    const nextRight = right + (i === item.right ? 1 : 0);
+    const wasRight = i === item.right;
+    const nextRight = right + (wasRight ? 1 : 0);
     const nextAnswered = answered + 1;
     setRight(nextRight);
     setAnswered(nextAnswered);
+    setTimes((ts) => [...ts, Math.max(1, Math.round((Date.now() - openedAt.current) / 1000))]);
+    openedAt.current = Date.now();
     window.setTimeout(() => {
       if (step + 1 >= TOTAL) {
         const unit = unitOf(nextRight, nextAnswered);
@@ -67,7 +94,8 @@ export function Placement() {
         return;
       }
       setStep((s) => Math.min(TOTAL, s + 1));
-      setIdx((v) => (v + 1) % ITEMS.length);
+      /* السؤال التالي يتبع الإجابة: صح يرفع الصعوبة، غلط يرجّع خطوة. */
+      setIdx((v) => (wasRight ? Math.min(ITEMS.length - 1, v + 1) : Math.max(0, v - 1)));
       setPicked(null);
     }, 650);
   };
@@ -116,6 +144,12 @@ export function Placement() {
 
           <div className="flex h-1 w-full overflow-hidden rounded-full bg-surface2">
             <div className="h-full rounded-full bg-goldgrad" style={{ width: (step / TOTAL) * 100 + '%' }} />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+              {pace ? p.remaining.replace('{n}', num(remainingMin, lang)) : p.remainingNone}
+            </span>
+            <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{p.adaptive}</span>
           </div>
 
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-4">
@@ -229,7 +263,9 @@ export function Placement() {
                 setIdx(0);
                 setRight(0);
                 setAnswered(0);
+                setTimes([]);
                 setPicked(null);
+                openedAt.current = Date.now();
                 say(p.againToast);
               }}
               className="h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"

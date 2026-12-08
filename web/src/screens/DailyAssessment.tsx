@@ -4,7 +4,8 @@ import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStored } from '../lib/useStored';
-import { ofCount, pct } from '../lib/numbers';
+import { useStore } from '../store';
+import { ofCount, pct, num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { imgFailed } from '../ui/img';
@@ -22,12 +23,24 @@ const ITEMS = [
 ];
 const TOTAL = ITEMS.length;
 const TRIES = { done: 2, max: 3 };
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 
 export function DailyAssessment() {
   const { t, lang } = useI18n();
   const d = t.daily;
   /* السؤال اللي وقف عنده محفوظ على الجهاز، فإغلاق الصفحة لا يرجّعه لأول سؤال. */
   const [idx, setIdx] = useStored<number>('luxa-da-i', 0);
+  /* سجل يومي حقيقي: كل يوم بيتسجل فيه عدد اللي جاوبته وهل خلصت، فبطاقة الأمس بتقرا من واقع مش من رقم مكتوب. */
+  const [log, setLog] = useStored<Record<string, { answered: number; done: boolean }>>('luxa-daily-log', {});
+  const { touch } = useStore();
+  const keyOf = (dt: Date) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
+  const today = keyOf(new Date());
+  const y = new Date();
+  y.setDate(y.getDate() - 1);
+  const yesterday = log[keyOf(y)];
+  const logToday = (answered: number, done: boolean) =>
+    setLog({ ...log, [today]: { answered: Math.max(answered, log[today]?.answered ?? 0), done: done || (log[today]?.done ?? false) } });
   const [picked, setPicked] = useState<number | null>(null);
   const [toast, setToast] = useState('');
   const say = (text: string) => {
@@ -52,11 +65,15 @@ export function DailyAssessment() {
       return;
     }
     if (idx + 1 >= TOTAL) {
+      /* إنهاء التقييم بيسجّل اليوم في السلسلة، والسجل بيثبت إن اليوم خلص. */
+      touch();
+      logToday(TOTAL, true);
       say(d.doneToast);
       setPicked(null);
       setIdx(0);
       return;
     }
+    logToday(idx + 1, false);
     setIdx((v) => v + 1);
     setPicked(null);
   };
@@ -68,6 +85,7 @@ export function DailyAssessment() {
           <header className="flex flex-col items-end gap-1 pt-1">
             <Eyebrow ar="" en={d.kicker} />
             <span className="mt-0.5 text-end text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.subtitle}</span>
+            <span className="text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink3">{d.streakRule}</span>
           </header>
 
           <div className="flex items-center justify-between gap-2">
@@ -101,6 +119,15 @@ export function DailyAssessment() {
                 {item.sentence}
               </p>
             </div>
+          </section>
+
+          <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+            <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.yesterdayTitle}</b>
+            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
+              {yesterday
+                ? fill(d.yesterdayDone, { n: num(yesterday.answered, lang), total: num(TOTAL, lang) })
+                : d.yesterdayNone}
+            </p>
           </section>
 
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
