@@ -617,6 +617,12 @@ export function SettingsProfile() {
     window.setTimeout(() => setToast(''), 2200);
   };
   const pick = (ref: React.RefObject<HTMLInputElement | null>) => ref.current?.click();
+  /* النمط B: زر الحفظ معطّل حتى يتغيّر شيء، وشريط ثابت يظهر مع التغيير ويحمل حفظ وتجاهل. */
+  const dirty = name.trim() !== store.profile.name || bio.trim() !== store.profile.bio;
+  const resetForm = () => {
+    setName(store.profile.name);
+    setBio(store.profile.bio);
+  };
 
   return (
     <Shell
@@ -746,11 +752,12 @@ export function SettingsProfile() {
             <button
               type="button"
               data-pf="save"
+              disabled={!dirty}
               onClick={() => {
                 setProfile({ name: name.trim(), bio: bio.trim() });
                 say(pf.saved);
               }}
-              className="h-10 w-full rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn"
+              className="h-10 w-full rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-surface3 disabled:text-ink3 disabled:shadow-none"
             >
               {pf.save}
             </button>
@@ -851,6 +858,31 @@ export function SettingsProfile() {
           say(pf.saved);
         }}
       />
+
+      {dirty ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 backdrop-blur">
+          <div className="mx-auto flex max-w-[680px] items-center gap-2 px-3.5 py-2.5">
+            <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-ink2">{pf.unsaved}</span>
+            <button
+              type="button"
+              onClick={resetForm}
+              className="h-10 flex-none rounded-[10px] border border-line bg-surface2 px-3.5 text-[11.5px] font-semibold text-ink2"
+            >
+              {pf.discard}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setProfile({ name: name.trim(), bio: bio.trim() });
+                say(pf.saved);
+              }}
+              className="h-10 flex-none rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+            >
+              {pf.save}
+            </button>
+          </div>
+        </div>
+      ) : null}
     </Shell>
   );
 }

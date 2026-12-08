@@ -2073,6 +2073,8 @@ export const profile = {
     bio: 'نبذة',
     save: 'حفظ',
     saved: 'تم حفظ الملف',
+    unsaved: 'لديك تغييرات غير محفوظة',
+    discard: 'تجاهل',
     },
     sections: {
       account: 'الحساب',

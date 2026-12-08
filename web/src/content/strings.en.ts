@@ -2134,6 +2134,8 @@ export const en: Dict = {
       bio: 'Bio',
       save: 'Save',
       saved: 'Profile saved',
+      unsaved: 'You have unsaved changes',
+      discard: 'Discard',
       },
       sections: {
         account: 'Account',
