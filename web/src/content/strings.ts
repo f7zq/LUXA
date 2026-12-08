@@ -151,7 +151,7 @@ export const home = {
   sortLabel: 'ترتيب المنشورات',
   posts: [
     {
-      initials: 'سن',
+      initials: 'سع',
       name: 'سلوى عبد الرحمن',
       handle: 'UR_salma_r',
       meta: 'قبل ساعتين · مجتمع القراءة',
