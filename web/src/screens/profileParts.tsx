@@ -39,6 +39,10 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
   const handle = member ? member.handle : s.profile.username ? HANDLE_PREFIX + s.profile.username : '';
   /* the reader's own numbers are counted from what this device holds: posts written, points earned, and a
      follower graph this build does not have, so those two read zero rather than a sample figure */
+  /* A count that is really zero is written as zero; the dash is kept only for a value this build does not know. */
+  /* Latin digits in this row: the Arabic-Indic zero and one are a dot and a hairline in this font, and the row
+     read as bullets between empty cells. A count the reader can see beats a convention the font cannot draw. */
+  const showStat = (v: string) => (v === '' || v == null || Number.isNaN(Number(v)) ? zero(lang).dash : String(Number(v)));
   const stats = p.stats.map((st) => {
     if (member) return st.id === 'posts' ? { ...st, value: String(member.posts) } : st;
     if (st.id === 'posts') return { ...st, value: String(s.posts.length) };
@@ -193,17 +197,17 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         </div>
         )}
 
-        <div className="mt-1 grid grid-cols-4 gap-1 rounded-[9px] border border-line bg-surface2 px-1.5 py-2.5">
+        <div data-num="latin" className="mt-1 grid grid-cols-4 gap-1 rounded-[9px] border border-line bg-surface2 px-1.5 py-2.5">
           {stats.map((st) => (
             <div key={st.id} className="flex min-w-0 items-baseline justify-center gap-1 whitespace-nowrap">
               {st.id === 'level' ? (
                 <>
                   <span className="text-[calc(12px*var(--ui-scale,1))] leading-[1.2] text-ink3">{st.label}</span>
-                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{Number(st.value) === 0 ? zero(lang).dash : st.value}</b>
+                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{showStat(st.value)}</b>
                 </>
               ) : (
                 <>
-                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{st.value === '0' || st.value === '٠' ? zero(lang).dash : st.value}</b>
+                  <b className="text-[calc(12px*var(--ui-scale,1))] font-bold leading-[1.2] text-ink">{showStat(st.value)}</b>
                   <span className="text-[calc(12px*var(--ui-scale,1))] leading-[1.2] text-ink3">{st.label}</span>
                 </>
               )}
