@@ -356,7 +356,7 @@ export function Signup() {
                   onClick={() => setShowPw(!showPw)}
                   aria-label={showPw ? t.auth.login.hidePassword : t.auth.login.showPassword}
                   aria-pressed={showPw}
-                  className="absolute end-1 top-0 grid h-10 w-10 place-items-center text-ink2"
+                  className="absolute end-1 top-0 grid h-10 w-10 hit44 place-items-center text-ink2"
                 >
                   <Icon name={showPw ? 'eyeOff' : 'eye'} size={16} />
                 </button>
@@ -402,7 +402,7 @@ export function Signup() {
                   onClick={() => setShowConfirm(!showConfirm)}
                   aria-label={showConfirm ? t.auth.login.hidePassword : t.auth.login.showPassword}
                   aria-pressed={showConfirm}
-                  className="absolute end-1 top-0 grid h-10 w-10 place-items-center text-ink2"
+                  className="absolute end-1 top-0 grid h-10 w-10 hit44 place-items-center text-ink2"
                 >
                   <Icon name={showConfirm ? 'eyeOff' : 'eye'} size={16} />
                 </button>
@@ -500,7 +500,7 @@ export function Signup() {
 
           <p className="mt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
             {t.auth.register.haveAccount}{' '}
-            <Link to="/login" className="text-goldBright">
+            <Link to="/login" className="hit44 text-goldBright">
               {t.auth.register.signIn}
             </Link>
           </p>

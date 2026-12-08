@@ -96,7 +96,7 @@ export function Signin() {
                   onClick={() => setShow(!show)}
                   aria-label={show ? a.hidePassword : a.showPassword}
                   aria-pressed={show}
-                  className="absolute end-1 top-0 grid h-11 w-10 place-items-center text-ink2"
+                  className="absolute end-1 top-0 grid h-11 w-10 hit44 place-items-center text-ink2"
                 >
                   <Icon name={show ? 'eyeOff' : 'eye'} size={16} />
                 </button>
@@ -133,14 +133,14 @@ export function Signin() {
 
           <p className="mb-0 mt-5 border-t border-line pt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
             {a.noAccount}{' '}
-            <Link to="/register" className="font-semibold text-goldBright">
+            <Link to="/register" className="hit44 font-semibold text-goldBright">
               {a.create}
             </Link>
           </p>
 
           <p className="mb-0 mt-2 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
             {a.helpLead}{' '}
-            <Link to="/support" className="font-semibold text-goldBright">
+            <Link to="/support" className="hit44 font-semibold text-goldBright">
               {a.helpLink}
             </Link>
           </p>
