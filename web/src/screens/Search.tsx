@@ -30,6 +30,9 @@ export function Search() {
   const [params] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
   const [kind, setKind] = useState<Kind | 'all'>('all');
+  /* members are their own tab: a person and a piece of content are two different answers, so the screen never
+     mixes them in one list */
+  const [view, setView] = useState<'content' | 'members'>('content');
   const field = useRef<HTMLInputElement>(null);
   const submit = () => {
     rememberSearch(q);
@@ -89,6 +92,16 @@ export function Search() {
       .slice(0, 3);
   }, [q, t]);
 
+  /* the members the field matches, on the same test the content list uses */
+  const memberMatches = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    if (!term) return [];
+    return members.filter((m) => (t.members[m.key].name + ' ' + m.handle).toLowerCase().includes(term));
+  }, [q, t]);
+
+  /* the number the count line and the tab chips both read */
+  const countN = view === 'content' ? shown.length : memberMatches.length;
+
   const counts = useMemo(() => {
     const byKind = { all: matched.length, word: 0, lesson: 0, library: 0 } as Record<Kind | 'all', number>;
     for (const r of matched) byKind[r.kind] += 1;
@@ -131,7 +144,7 @@ export function Search() {
           </div>
         </div>
 
-        {!s.stress && (sugCommunities.length > 0 || sugMembers.length > 0) ? (
+        {!s.stress && view === 'content' && (sugCommunities.length > 0 || sugMembers.length > 0) ? (
           <section className="card flex flex-col p-0" data-suggest="1">
             {sugCommunities.length ? (
               <div className="flex flex-col">
@@ -179,7 +192,29 @@ export function Search() {
         ) : null}
 
         <StressStrip />
-        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress || emptyQ ? ' hidden' : '')}>
+        {s.stress || emptyQ ? null : (
+          <div className="flex items-center gap-1.5" data-search-tabs="1">
+            {(['content', 'members'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                data-tab={v}
+                onClick={() => setView(v)}
+                className={
+                  'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                  (view === v ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink3')
+                }
+              >
+                {v === 'content' ? d.tabContent : d.tabMembers}
+                <span className={'ms-1.5 ' + (view === v ? 'text-goldBright/70' : 'text-ink3')}>
+                  {v === 'content' ? shown.length : memberMatches.length}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress || emptyQ || view === 'members' ? ' hidden' : '')}>
           <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.filterLabel}</span>
           {(['all', ...KINDS] as const).map((k) => (
             <button
@@ -198,9 +233,9 @@ export function Search() {
           ))}
         </div>
 
-        {s.stress || emptyQ || shown.length === 0 ? null : (
+        {s.stress || emptyQ || countN === 0 ? null : (
           <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">
-            {fill(d[('results_' + new Intl.PluralRules(lang).select(shown.length)) as K], { n: shown.length })}
+            {fill(d[('results_' + new Intl.PluralRules(lang).select(countN)) as K], { n: countN })}
           </span>
         )}
 
@@ -232,6 +267,33 @@ export function Search() {
               ))}
             </section>
           ) : null
+        ) : view === 'members' ? (
+          memberMatches.length ? (
+            <section className="card flex flex-col p-0" data-member-results="1">
+              {memberMatches.map((m, i) => (
+                <Link
+                  key={m.handle}
+                  to={'/u/' + m.handle}
+                  data-member-row={m.handle}
+                  className={'flex items-center gap-2.5 px-3.5 py-3' + (i ? ' border-t border-line' : '')}
+                >
+                  <span className="mt-0.5 flex-none text-ink3">
+                    <Icon name="arrowUpRight" size={12} />
+                  </span>
+                  <span className="min-w-0 flex-1 text-end text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">
+                    {t.members[m.key].name}
+                  </span>
+                  <bdi dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                    {m.handle.replace(/^UR_/, '')}
+                  </bdi>
+                </Link>
+              ))}
+            </section>
+          ) : (
+            <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
+              {d.membersEmpty}
+            </p>
+          )
         ) : shown.length ? (
           <section className="card flex flex-col p-0">
             {shown.map((r, i) => {
