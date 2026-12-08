@@ -48,6 +48,19 @@ export function Verify() {
             <p className="mb-0 mt-2 text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.codeExpiry}</p>
           </div>
 
+          <div className="mt-3 rounded-[12px] border border-line bg-surface p-3.5">
+            <h2 className="m-0 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.lostTitle}</h2>
+            <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.lostBody}</p>
+            <p className="m-0 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[calc(10px*var(--ui-scale,1))]">
+              <Link to="/login" className="font-semibold text-goldBright">
+                {d.lostLogin}
+              </Link>
+              <Link to="/settings/access/devices" className="font-semibold text-goldBright">
+                {d.lostDevices}
+              </Link>
+            </p>
+          </div>
+
           <form
             className="mt-4 flex flex-col gap-3"
             onSubmit={(e) => {
