@@ -33,7 +33,7 @@ const CHAPTERS: { key: 'you' | 'limits' | 'learn' | 'money'; sections: SectionKe
 const HOME: Partial<Record<SectionKey, string>> = {
   access: '/settings/access',
   profile: '/settings/profile',
-  privacy: '/profile/settings',
+  privacy: '/settings/privacy',
   notifications: '/notifications',
   community: '/profile/settings',
   appearance: '/profile/settings',
@@ -853,6 +853,180 @@ export function SettingsProfile() {
           </div>
         </div>
       ) : null}
+    </Shell>
+  );
+}
+
+/* كبسولة اختيار: نفس كبسولات صف الخصوصية في الشاشة القديمة (h-8 rounded-full، والنشط bg-goldgrad). */
+function PillRow({
+  title,
+  sub,
+  value,
+  options,
+  onPick,
+}: {
+  title: string;
+  sub: string;
+  value: string;
+  options: { key: string; label: string }[];
+  onPick: (key: string) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-2 px-3.5 py-3">
+      <span>
+        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
+        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+      </span>
+      <div className="flex gap-1.5">
+        {options.map((o) => (
+          <button
+            key={o.key}
+            type="button"
+            aria-pressed={value === o.key}
+            onClick={() => onPick(o.key)}
+            className={
+              'h-8 flex-1 rounded-full text-[11px] font-semibold ' +
+              (value === o.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
+            }
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* T3 · الخصوصية — أربعة عشر إعدادًا على /settings/privacy.
+   من يصل إليك، وما يظهر عنك، والرسائل والغرباء. نفس مفردات الشاشات القائمة: صف الكبسولات، صف المفتاح،
+   وصندوق الإدخال. القيم محفوظة على هذا المتصفح، والشاشة تقول ذلك في آخرها. */
+export function SettingsPrivacy() {
+  const { t } = useI18n();
+  const a = t.settingsIA.privacy2;
+  const p = t.settingsIA.profile;
+  const nav = useNavigate();
+  const { s: store } = useStore();
+  const [toast, setToast] = useState('');
+  const [v, setV] = useStored<Record<string, string | boolean>>('luxa-privacy-ia', {
+    msg: 'followers',
+    room: 'followers',
+    friend: 'everyone',
+    followers: 'followers',
+    filter: 'requests',
+    country: false,
+    stats: true,
+    lastSeen: true,
+    typing: true,
+    read: true,
+    index: false,
+    analytics: false,
+  });
+  const [word, setWord] = useState('');
+  const [muted, setMuted] = useState<string[]>(() => store.muted ?? []);
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const set = (k: string, val: string | boolean) => {
+    setV({ ...v, [k]: val });
+    say(t.profile.settings.saved);
+  };
+  const whoOptions = [
+    { key: 'everyone', label: a.all },
+    { key: 'followers', label: p.followers },
+    { key: 'nobody', label: p.me },
+  ];
+  const filterOptions = [
+    { key: 'all', label: a.all },
+    { key: 'requests', label: a.requests },
+  ];
+
+  return (
+    <Shell
+      path="/settings/privacy"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.privacy}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.reach}>
+          <PillRow title={a.who.msg} sub={a.who.msgSub} value={String(v.msg)} options={whoOptions} onPick={(k) => set('msg', k)} />
+          <PillRow title={a.who.room} sub={a.who.roomSub} value={String(v.room)} options={whoOptions} onPick={(k) => set('room', k)} />
+          <PillRow title={a.who.friend} sub={a.who.friendSub} value={String(v.friend)} options={whoOptions} onPick={(k) => set('friend', k)} />
+          <PillRow title={a.who.followers} sub={a.who.followersSub} value={String(v.followers)} options={whoOptions} onPick={(k) => set('followers', k)} />
+        </Section>
+
+        <Section title={a.show}>
+          <ToggleRow title={a.country} sub={a.countrySub} on={Boolean(v.country)} onChange={() => set('country', !v.country)} />
+          <ToggleRow title={a.stats} sub={a.statsSub} on={Boolean(v.stats)} onChange={() => set('stats', !v.stats)} />
+          <ToggleRow title={a.lastSeen} sub={a.lastSeenSub} on={Boolean(v.lastSeen)} onChange={() => set('lastSeen', !v.lastSeen)} />
+          <ToggleRow title={a.typing} sub={a.typingSub} on={Boolean(v.typing)} onChange={() => set('typing', !v.typing)} />
+          <ToggleRow title={a.read} sub={a.readSub} on={Boolean(v.read)} onChange={() => set('read', !v.read)} />
+          <ToggleRow title={a.index} sub={a.indexSub} on={Boolean(v.index)} onChange={() => set('index', !v.index)} />
+          <ToggleRow title={a.analytics} sub={a.analyticsSub} on={Boolean(v.analytics)} onChange={() => set('analytics', !v.analytics)} />
+        </Section>
+
+        <Section title={a.strangers}>
+          <PillRow title={a.filter} sub={a.filterSub} value={String(v.filter)} options={filterOptions} onPick={(k) => set('filter', k)} />
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{a.blocked}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+                {store.blocked?.length ? fill(a.blockedSub, { n: store.blocked.length }) : a.blockedNone}
+              </span>
+            </span>
+            <span className="flex-none text-[11px] font-semibold text-ink3">{store.blocked?.length ?? 0}</span>
+          </div>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.muted}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.mutedSub}</span>
+            </span>
+            <div className="flex gap-2">
+              <input
+                value={word}
+                onChange={(e) => setWord(e.target.value)}
+                aria-label={a.muted}
+                placeholder={a.muted}
+                className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+              <button
+                type="button"
+                disabled={!word.trim()}
+                onClick={() => {
+                  setMuted([...muted, word.trim()]);
+                  setWord('');
+                  say(t.profile.settings.saved);
+                }}
+                className="h-10 flex-none rounded-[10px] border border-gold/45 bg-surface2 px-3.5 text-[11.5px] font-semibold text-goldBright disabled:cursor-not-allowed disabled:border-line disabled:bg-surface3 disabled:text-ink3"
+              >
+                {a.add}
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {muted.length === 0 ? <span className="text-[10.5px] text-ink3">{a.mutedEmpty}</span> : null}
+              {muted.map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  onClick={() => setMuted(muted.filter((x) => x !== w))}
+                  className="h-8 rounded-full border border-line bg-surface2 px-3 text-[11px] font-semibold text-ink2"
+                >
+                  {w}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
     </Shell>
   );
 }
