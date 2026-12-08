@@ -115,7 +115,7 @@ export function AdminSupport() {
                     <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">
                       <span dir="ltr" className="font-en">{open.id}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{open.user}</span>
+                      <span dir="ltr" className="font-en">{'#TK-' + open.id.replace(/^k-/, '')}</span>
                       <span aria-hidden="true">·</span>
                       <span>{d.priorities[open.priority]}</span>
                       <span aria-hidden="true">·</span>
@@ -277,7 +277,7 @@ export function AdminSupport() {
                           <span className="flex flex-wrap items-center gap-x-2 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                             <span dir="ltr" className="font-en">{t.id}</span>
                             <span aria-hidden="true">·</span>
-                            <span>{t.user}</span>
+                            <span dir="ltr" className="font-en">{'#TK-' + t.id.replace(/^k-/, '')}</span>
                             <span aria-hidden="true">·</span>
                             <span>{d.priorities[t.priority]}</span>
                             <span aria-hidden="true">·</span>

@@ -92,7 +92,7 @@ export function AdminCommunity() {
                       <li key={item.id} className="card flex flex-col gap-2 p-3">
                         <div className="flex items-start gap-2">
                           <div className="min-w-0 flex-1">
-                            <b className="block truncate text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{item.author}</b>
+                            <b dir="ltr" className="block truncate font-en text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{'#RP-' + item.id.replace(/^q-/, '')}</b>
                             <span className="block text-[calc(11px*var(--ui-scale,1))] leading-[1.85] text-ink2">{tr(item.body)}</span>
                           </div>
                           <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
@@ -103,16 +103,16 @@ export function AdminCommunity() {
                           <span className="rounded-full border border-danger/45 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-danger">
                             {d.reason}: {tr(item.reason)}
                           </span>
-                          <button type="button" onClick={() => act(item.id)} aria-label={d.keep + ': ' + item.author} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.keep + ': ' + '#RP-' + item.id.replace(/^q-/, '')} className="ms-auto h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.keep}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} aria-label={d.remove + ': ' + item.author} className="h-7 rounded-[7px] border border-danger/45 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-danger">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.remove + ': ' + '#RP-' + item.id.replace(/^q-/, '')} className="h-7 rounded-[7px] border border-danger/45 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-danger">
                             {d.remove}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} aria-label={d.warn + ': ' + item.author} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.warn + ': ' + '#RP-' + item.id.replace(/^q-/, '')} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.warn}
                           </button>
-                          <button type="button" onClick={() => act(item.id)} aria-label={d.ban + ': ' + item.author} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                          <button type="button" onClick={() => act(item.id)} aria-label={d.ban + ': ' + '#RP-' + item.id.replace(/^q-/, '')} className="h-7 rounded-[7px] border border-line px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
                             {d.ban}
                           </button>
                         </div>

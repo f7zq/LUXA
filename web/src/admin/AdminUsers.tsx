@@ -120,7 +120,7 @@ export function AdminUsers() {
           type="button"
           onClick={() =>
             save('luxa-users.csv', [
-              ['name', 'email', 'role', 'plan', 'state', 'joined', 'lastSeen', 'lessons'],
+              ['account', 'email', 'role', 'plan', 'state', 'joined', 'lastSeen', 'lessons'],
               ...list.map((r) => [who(r), r.email, r.role, r.plan, r.state, r.joinedAt, r.lastSeenAt, String(r.lessonsDone)]),
             ])
           }

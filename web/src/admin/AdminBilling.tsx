@@ -173,7 +173,7 @@ export function AdminBilling() {
                             <td dir="ltr" className="p-2 font-en text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
                               {r.id}
                             </td>
-                            <td className="max-w-[160px] truncate p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{r.user}</td>
+                            <td dir="ltr" className="max-w-[160px] truncate p-2 font-en text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{'#TX-' + r.id.replace(/^t-/, '')}</td>
                             <td className="p-2 font-en text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
                               {r.amount === null ? <span className="text-[calc(10px*var(--ui-scale,1))] font-normal text-ink3">{d.noAmount}</span> : r.amount.toLocaleString('en-US')}
                             </td>
