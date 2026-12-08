@@ -24,43 +24,9 @@ type SampleNote = { id: string; author: Bi; initials: Bi; text: Bi; at: string; 
 /** One answer as the screen draws it, whether a member wrote it or the reader did. */
 type FeedRow = { id: string; author: string; initials: string; text: string; at: string; member?: string };
 
-const SAMPLES: Sample[] = [
-  {
-    id: 'story-1',
-    member: 'yousef',
-    author: { ar: 'يوسف كامل', en: 'Yousef Kamel' },
-    initials: { ar: 'ي', en: 'YK' },
-    when: { ar: 'قبل ساعتين', en: '2 hours ago' },
-    body: 'I have went to the market yesterday and buyed three apples.',
-    note: { ar: 'ذهبتُ إلى السوق أمس واشتريتُ ثلاث تفاحات.', en: 'I went to the market yesterday and bought three apples.' },
-  },
-  {
-    id: 'story-2',
-    member: 'nourhan',
-    author: { ar: 'نورهان سعيد', en: 'Nourhan Saeed' },
-    initials: { ar: 'ن', en: 'NS' },
-    when: { ar: 'قبل ٥ ساعات', en: '5 hours ago' },
-    body: 'She don’t like coffee, but she drink tea every morning.',
-    note: { ar: 'هي لا تحب القهوة، لكنها تشرب الشاي كل صباح.', en: 'She does not like coffee, but she drinks tea every morning.' },
-  },
-];
+const SAMPLES: Sample[] = [];
 
-const SAMPLE_FEEDBACK: Record<string, { good: SampleNote[]; fix: SampleNote[] }> = {
-  'story-1': {
-    good: [
-      { id: 'f1', member: 'salma', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'الترتيب واضح والفكرة وصلت من القراءة الأولى.', en: 'The order is clear and the idea lands on the first read.' }, at: '' },
-      { id: 'f2', member: 'karim', author: { ar: 'كريم فؤاد', en: 'Karim Fouad' }, initials: { ar: 'ك', en: 'KF' }, text: { ar: 'جيد أنك كتبت التفاصيل: السوق وعدد التفاح.', en: 'Nice that you added details: the market and the number of apples.' }, at: '' },
-    ],
-    fix: [
-      { id: 'f3', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'بعد have نستخدم التصريف الثالث: gone لا went.', en: 'After "have" we use the third form: gone, not went.' }, at: '' },
-      { id: 'f4', member: 'mariam', author: { ar: 'مريم الجندي', en: 'Mariam El Gendy' }, initials: { ar: 'م', en: 'MG' }, text: { ar: 'buyed ليست كلمة؛ ماضي buy هو bought.', en: '"buyed" is not a word: the past of buy is bought.' }, at: '' },
-    ],
-  },
-  'story-2': {
-    good: [{ id: 'f5', member: 'yousef', author: { ar: 'يوسف كامل', en: 'Yousef Kamel' }, initials: { ar: 'ي', en: 'YK' }, text: { ar: 'الربط بـ but طبيعي جدًا هنا.', en: 'The link with "but" is very natural here.' }, at: '' }],
-    fix: [{ id: 'f6', member: 'salma', author: { ar: 'سلوى عبد الرحمن', en: 'Salwa Abdel Rahman' }, initials: { ar: 'س', en: 'SA' }, text: { ar: 'مع she نستخدم doesn’t، والفعل بعدها drinks.', en: 'With "she" we say doesn’t, and the verb after it is drinks.' }, at: '' }],
-  },
-};
+const SAMPLE_FEEDBACK: Record<string, { good: SampleNote[]; fix: SampleNote[] }> = {};
 
 type ModMark = 'remove' | 'lock' | 'highlight';
 
