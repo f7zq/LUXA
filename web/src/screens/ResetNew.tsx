@@ -112,7 +112,14 @@ export function ResetNew() {
           {t.submit}
         </button>
 
-        <p className="mb-0 mt-4 text-center text-sm2 text-ink3">
+        <p className="mb-0 mt-3 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.9] text-ink3">
+          {t.note}{' '}
+          <Link to="/settings/access/devices" className="font-semibold text-goldBright">
+            {t.devices}
+          </Link>
+        </p>
+
+        <p className="mb-0 mt-2 text-center text-sm2 text-ink3">
           <Link to="/login" className="font-semibold text-goldBright">
             {t.back}
           </Link>

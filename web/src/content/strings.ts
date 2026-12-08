@@ -279,6 +279,8 @@ export const auth = {
     errShort: 'اجعل كلمة المرور ١٢ حرفًا على الأقل.',
     errMatch: 'كلمتا المرور غير متطابقتين.',
     back: 'العودة إلى تسجيل الدخول',
+    note: 'الحساب محفوظ في هذا المتصفح، فلا تُغلق جلسات على أجهزة أخرى.',
+    devices: 'الأجهزة التي دخلت منها',
   },
 
 
@@ -3663,6 +3665,7 @@ export const pointsPage = {
   earned: { word: 'كلمة جديدة', practice: 'تدريب', game: 'لعبة', lesson: 'درس', assessment: 'اختبار' },
   local: 'النقاط تُحسب وتُحفظ في هذا المتصفح فقط.',
   open: 'افتح سجل النقاط',
+  howLink: 'هل عندك سؤال عن النقاط؟',
 };
 
 /* The field in the top bar: typing shows results grouped by kind in place, and Enter carries the word into the

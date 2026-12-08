@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { useStore, REWARD } from '../store';
@@ -75,14 +76,19 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
                 >
                   <span className="min-w-0 flex-1 truncate text-ink2">{d.earned[e.label]}</span>
                   <span className="flex-none font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{when(e.at)}</span>
-                  <b className="flex-none font-en text-goldBright">+{e.n}</b>
+                  <b className="flex-none font-en text-goldBright">+{num(e.n, lang)}</b>
                 </li>
               ))}
             </ul>
           )}
         </section>
 
-        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.9] text-ink3">{d.local}</p>
+        <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.9] text-ink3">
+          {d.local}{' '}
+          <Link to="/support" className="font-semibold text-goldBright">
+            {d.howLink}
+          </Link>
+        </p>
       </div>
     );
   if (embedded) return body;

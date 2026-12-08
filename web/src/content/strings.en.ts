@@ -388,6 +388,8 @@ export const en: Dict = {
       errShort: 'Use at least 12 characters.',
       errMatch: 'The two passwords do not match.',
       back: 'Back to sign in',
+      note: 'This account is kept in this browser, so no sessions on other devices are closed.',
+      devices: 'Devices you signed in from',
     },
 
 
@@ -3559,7 +3561,8 @@ cards: [
     "empty": "Nothing yet. Start a lesson or a game and it shows here.",
     "earned": { "word": "New word", "practice": "Practice", "game": "Game", "lesson": "Lesson", "assessment": "Assessment" },
     "local": "Points are counted and kept in this browser only.",
-    "open": "Open the points log"
+    "open": "Open the points log",
+    "howLink": "A question about points?"
   },
   barSearch: {
     "label": "Search",
