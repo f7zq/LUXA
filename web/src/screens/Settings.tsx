@@ -1807,7 +1807,7 @@ export function SettingsBilling() {
     say(t.profile.settings.saved);
   };
   /* اسم الباقة كما يعرفه المنتج: الأساسية وPlus وباقة الأطفال. */
-  const PLAN_NAME: Record<string, string> = { free: a.planFree, pro: a.planPro, kids: a.planKids };
+  const PLAN_NAME: Record<string, string> = { free: a.planFree, plus: a.planPro, teen: a.planKids };
   /* تاريخ التجديد: سنة من بداية الاشتراك، وإلا فسنة من اليوم. */
   /* no subscription means no renewal date to show, so the date is only computed for a paid plan */
   const subscribed = store.plan !== 'free';

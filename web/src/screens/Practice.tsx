@@ -4,6 +4,7 @@ import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { dueWords } from '../lib/progress';
+import { SuggestNote } from '../ui/LiveNumbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Questions } from './Questions';
@@ -78,7 +79,7 @@ export function Practice() {
               </span>
               <span className="flex flex-col gap-0.5">
                 <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{p.suggest.title}</b>
-                <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{p.suggest.note}</span>
+                <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3"><SuggestNote /></span>
               </span>
             </div>
             <button

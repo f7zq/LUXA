@@ -6,6 +6,7 @@ import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { LessonStep, LessonSub } from '../ui/LiveNumbers';
 
 /* 11 · 25 — /lesson. رحلتك التعليمية: هيرو «تابع من حيث وقفت»، المستويات، والوحدات بخطوات الدروس
    (عيب 18: الأرقام بترتيبها الصح، وعيب 32: كل وحدة بتفتح خطواتها). */
@@ -24,12 +25,12 @@ export function Lesson() {
           <div className="flex flex-col gap-2 p-3.5">
             <Eyebrow ar="" en={l.hero.kicker} />
             <h2 className="m-0 text-[calc(15px*var(--ui-scale,1))] font-bold leading-snug text-ink">{l.hero.unit}</h2>
-            <p className="m-0 leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>{l.hero.sub}</p>
+            <p className="m-0 leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}><LessonSub /></p>
             <div className="mt-1 flex items-center gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface2">
                 <div className="h-full rounded-full bg-goldgrad" style={{ width: '50%' }} />
               </div>
-              <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{l.hero.step}</span>
+              <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3"><LessonStep /></span>
             </div>
             <button
               type="button"

@@ -12,6 +12,7 @@ import { isAdmin } from '../lib/roles';
 import { members } from '../content/members';
 import { SEARCH_ROWS } from '../lib/searchIndex';
 import { useFocusTrap } from './FocusTrap';
+import { LearningLine } from './LiveNumbers';
 
 /* The shell every signed-in screen sits in: top bar, page area, and the two columns the desktop mockups add.
    Mobile draws a bottom tab bar; desktop draws the nav column on the start side and the side column on the end.
@@ -496,7 +497,7 @@ export function SideColumn() {
         <span dir="ltr" className="mb-1.5 mt-1 block font-en text-[calc(8.5px*var(--ui-scale,1))] font-bold uppercase tracking-[0.16em] text-gold">
           {t.side.learningKicker}
         </span>
-        <p className="mb-3 text-meta leading-[1.8] text-ink3">{t.side.learningText}</p>
+        <LearningLine />
         <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-surface2">
           <i className="block h-full w-[62%] rounded-full bg-goldgrad" />
         </div>

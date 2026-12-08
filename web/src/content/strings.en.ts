@@ -163,7 +163,8 @@ export const en: Dict = {
     learningKicker: 'YOUR NEXT LEARNING STEP',
     learningKickerAr: '',
     learningTitle: 'Your learning path',
-    learningText: 'You are on day 12 of 90. Today takes 15 minutes on screen and off, and 18 words are due for review.',
+    startFirst: 'Start your first lesson',
+    learningFmt: "You are on day {d} of 90. Today's lesson is 15 minutes, and you have {n} words due for review.",
     learningCta: 'Open your path',
     discover: 'Discover Kalimira',
     discoverRows: [
@@ -2273,10 +2274,11 @@ export const en: Dict = {
         kicker: 'CONTINUE WHERE YOU LEFT OFF',
         kickerAr: '',
         unit: 'Unit 3 · Shopping and buying',
-        sub: 'Today’s lesson is 15 minutes on shopping and buying, and you have 18 words due for review.',
-        step: 'Lesson 6 of 12',
+        subFmt: 'Today’s lesson is 15 minutes on shopping and buying, and you have {n} words due for review.',
+        subNone: 'Today’s lesson is 15 minutes on shopping and buying, and no words are due for review.',
+        stepFmt: 'Lesson {a} of {b}',
         resume: 'Continue the lesson',
-        review: 'Review 18 words',
+        reviewFmt: 'Review {n} words',
       },
       levelsTitle: 'Levels',
       levels: [
@@ -2379,7 +2381,7 @@ export const en: Dict = {
         { id: 'drills', label: 'Challenges and practice', to: '/games' },
         { id: 'progress', label: 'Progress and mistakes', to: '/mistakes' },
       ],
-      suggest: { title: 'Today\u2019s suggestion', note: '18 words are due for review', cta: 'Start the review' },
+      suggest: { title: 'Today\u2019s suggestion', noteFmt: '{n} words are due for review', noteNone: 'No words are due today', cta: 'Start the review' },
       words: { title: 'Words that need review', cta: 'Practise them', empty: 'No words are due for review. Words you learn or skip show up here.' },
       skill: { title: 'A skill to build', chip: 'Listening', note: 'Practice is open on the next lesson.', cta: 'Listening drills' },
       extra: {
