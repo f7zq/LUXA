@@ -9,7 +9,7 @@ export function Sitemap() {
   const { t } = useI18n();
   const s = t.sitemap;
   return (
-    <LegalLayout>
+    <LegalLayout footerLinks={false}>
       <BackLink to="/" />
       <h1 className="m-0 mt-3 text-hero font-bold">{s.title}</h1>
       <p className="mb-0 mt-3 text-base2 leading-[1.95] text-ink2">{s.intro}</p>

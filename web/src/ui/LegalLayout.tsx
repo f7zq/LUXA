@@ -6,7 +6,7 @@ import { useI18n } from '../i18n';
 
 /* The frame for the readable pages: the same brand, the same preference switches, one narrow column of text
    and a footer that links the two policies and the way back to signing in. */
-export function LegalLayout({ children, bar = false }: { children: React.ReactNode; bar?: boolean }) {
+export function LegalLayout({ children, bar = false, footerLinks = true }: { children: React.ReactNode; bar?: boolean; footerLinks?: boolean }) {
   const { t } = useI18n();
 
   return (
@@ -28,6 +28,8 @@ export function LegalLayout({ children, bar = false }: { children: React.ReactNo
             </span>
             <span className="font-en text-[calc(11px*var(--ui-scale,1))] font-bold tracking-[0.16em] text-ink2">Kalimira</span>
           </span>
+          {/* The sitemap already lists every one of these above, so there it drops the second copy. */}
+          {footerLinks ? (
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label={t.nav.aria}>
             <Link to="/terms" className="text-ink2 underline-offset-4 hover:underline">
               {t.legal.terms.title}
@@ -45,6 +47,7 @@ export function LegalLayout({ children, bar = false }: { children: React.ReactNo
               {t.landing.footer.sitemap}
             </Link>
           </nav>
+          ) : null}
         </div>
       </footer>
     </div>

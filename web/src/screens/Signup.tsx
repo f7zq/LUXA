@@ -399,7 +399,7 @@ export function Signup() {
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  aria-label={showConfirm ? t.auth.login.hidePassword : t.auth.login.showPassword}
+                  aria-label={showConfirm ? t.auth.login.hideConfirmPassword : t.auth.login.showConfirmPassword}
                   aria-pressed={showConfirm}
                   className="absolute end-1 top-0 grid h-10 w-10 hit44 place-items-center text-ink2"
                 >

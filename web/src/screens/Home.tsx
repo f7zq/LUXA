@@ -595,6 +595,8 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
           ))}
         </div>
       </div>
+      {/* A disabled button is silent on a touch screen, so the reason is written out under the row. */}
+      <p className="m-0 mt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{t.home.composer.mediaNote}</p>
     </section>
   );
 }

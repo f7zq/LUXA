@@ -17,6 +17,7 @@ export function ResetNew() {
   const [password, setPassword] = useState('');
   const [again, setAgain] = useState('');
   const [show, setShow] = useState(false);
+  const [showAgain, setShowAgain] = useState(false);
   const [err, setErr] = useState('');
 
   const ratio = Math.min(1, password.length / 16);
@@ -36,13 +37,18 @@ export function ResetNew() {
     navigate('/login', { replace: true });
   };
 
-  const eye = (
+  /* One eye per field, each named for the field it reveals, so a screen reader hears two different buttons. */
+  const eyeFor = (on: boolean, toggle: () => void, confirm: boolean) => (
     <button
       type="button"
-      onClick={() => setShow((v) => !v)}
-      aria-label={show ? dict.auth.login.hidePassword : dict.auth.login.showPassword}
-      aria-pressed={show}
-      className="absolute inset-y-0 end-3 my-auto grid h-6 w-6 place-items-center text-ink3"
+      onClick={toggle}
+      aria-label={
+        confirm
+          ? on ? dict.auth.login.hideConfirmPassword : dict.auth.login.showConfirmPassword
+          : on ? dict.auth.login.hidePassword : dict.auth.login.showPassword
+      }
+      aria-pressed={on}
+      className="hit44 absolute inset-y-0 end-3 my-auto grid h-6 w-6 place-items-center text-ink3"
     >
       <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7}>
         <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
@@ -77,7 +83,7 @@ export function ResetNew() {
             aria-label={dict.auth.login.passwordPlaceholder}
             className={`h-12 w-full rounded-[10px] border border-gold/45 bg-field px-4 pe-11 text-base2 tracking-[0.15em] text-ink placeholder:text-ink3 focus:border-gold/70 focus:outline-none ${fieldAlign}`}
           />
-          {eye}
+          {eyeFor(show, () => setShow((v) => !v), false)}
         </div>
 
         <div className="mt-1.5">
@@ -90,7 +96,7 @@ export function ResetNew() {
         <div className="relative">
           <input
             id="new-password-again"
-            type={show ? 'text' : 'password'}
+            type={showAgain ? 'text' : 'password'}
             dir="ltr"
             autoComplete="new-password"
             value={again}
@@ -100,7 +106,7 @@ export function ResetNew() {
             aria-invalid={!!err}
             className={`h-12 w-full rounded-[10px] border bg-field px-4 pe-11 text-base2 tracking-[0.15em] text-ink placeholder:text-ink3 focus:outline-none ${fieldAlign} ${err ? 'border-danger/60 focus:border-danger' : 'border-line focus:border-gold/50'}`}
           />
-          {eye}
+          {eyeFor(showAgain, () => setShowAgain((v) => !v), true)}
         </div>
         {err ? (
           <span role="alert" className="mt-1.5 text-meta text-danger">
