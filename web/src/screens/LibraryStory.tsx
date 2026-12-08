@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
@@ -75,7 +75,52 @@ export function LibraryStory() {
   const nav = useNavigate();
   const S = t.story;
   const [toast, setToast] = useState('');
-  const { markReading } = useStore();
+  const { s, markReading } = useStore();
+  /* الموضع يُحفظ مع القراءة نفسها ويُستأنف عند الفتح، بلا زر حفظ. */
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current) return;
+    const pct = s.reading[STORY_ID]?.pct ?? 0;
+    if (pct <= 0) return;
+    restored.current = true;
+    /* الطول بيبان بعد ما الصور والخطوط تستقر، فبنعيد الضبط لحد ما الطول يثبت أو المستخدم يلمس الصفحة. */
+    let touched = false;
+    const mark = () => {
+      touched = true;
+    };
+    window.addEventListener('wheel', mark, { passive: true });
+    window.addEventListener('touchstart', mark, { passive: true });
+    const apply = () => {
+      if (touched) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0) window.scrollTo(0, Math.round((pct / 100) * max));
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(document.body);
+    window.setTimeout(() => ro.disconnect(), 8000);
+    window.addEventListener('load', apply);
+  }, [s.reading]);
+  useEffect(() => {
+    let last = 0;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max <= 0) return;
+        const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100)));
+        if (pct >= 100 || pct - last >= 5) {
+          last = pct;
+          markReading(STORY_ID, pct);
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [markReading]);
   /* Opening the story is what puts it on the library's «كمل القراءة» card, and finishing it marks it read. */
   useEffect(() => {
     markReading(STORY_ID, 1);
