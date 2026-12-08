@@ -90,10 +90,26 @@ export function LibraryStory() {
     };
     window.addEventListener('wheel', mark, { passive: true });
     window.addEventListener('touchstart', mark, { passive: true });
+    /* الهيدر ثابت وفوق النص، فالموضع بيتظبط على أول بلوك نص يبدأ تحت الهيدر مباشرة. */
+    let snapped = false;
+    const snap = () => {
+      const head = document.querySelector('header');
+      const gap = (head ? head.getBoundingClientRect().height : 0) + 8;
+      const blocks = [...document.querySelectorAll('p, h2, h3, li')].filter(
+        (el) => (el.textContent ?? '').trim().length > 0,
+      );
+      const hit = blocks.find((el) => el.getBoundingClientRect().top >= gap - 1);
+      if (hit) window.scrollBy(0, hit.getBoundingClientRect().top - gap);
+    };
     const apply = () => {
       if (touched) return;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0) window.scrollTo(0, Math.round((pct / 100) * max));
+      if (max <= 0) return;
+      window.scrollTo(0, Math.round((pct / 100) * max));
+      if (!snapped) {
+        snapped = true;
+        window.setTimeout(snap, 500);
+      }
     };
     apply();
     const ro = new ResizeObserver(apply);
