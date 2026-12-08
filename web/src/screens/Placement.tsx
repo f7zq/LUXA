@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
-import { num, ofCount } from '../lib/numbers';
+import { num, ofCountNum } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { LevelTest } from './LevelTest';
@@ -137,7 +137,7 @@ export function Placement() {
           <>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-              {ofCount(Math.min(step, TOTAL), TOTAL, lang)}
+              {ofCountNum(Math.min(step, TOTAL), TOTAL, lang)}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{p.roundChip}</span>
           </div>

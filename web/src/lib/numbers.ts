@@ -19,6 +19,11 @@ const AR_ORD_F = ['', 'الأولى', 'الثانية', 'الثالثة', 'ال�
 
 /** عدّاد «الأول من خمسة»: الشرطة المائلة تقلب الرقمين في العربي، فالعربي يقرأها بكلمة والإنجليزي يقرأها شرطة.
     `fem` للمعدود المؤنث («الكلمة الأولى من خمس»)، وما فوق العشرة يبقى رقمًا. */
+/** العدّاد الرقمي كما كان: لمن يضعه داخل سطر اتجاهه لاتيني، فلا تنقلب الكلمات العربية. */
+export function ofCountNum(a: number | string, b: number | string, lang: string): string {
+  return lang === 'ar' ? `${num(a, lang)} من ${num(b, lang)}` : `${num(a, lang)} / ${num(b, lang)}`;
+}
+
 export function ofCount(a: number | string, b: number | string, lang: string, fem = false): string {
   if (lang !== 'ar') return `${num(a, lang)} / ${num(b, lang)}`;
   const n = Number(a);

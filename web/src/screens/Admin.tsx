@@ -7,7 +7,7 @@ import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { initialsOf } from '../lib/initials';
-import { num, ofCount } from '../lib/numbers';
+import { num, ofCountNum } from '../lib/numbers';
 import { Toast } from '../ui/Toast';
 
 /* 85 · 86 — لوحة التحكم، و87 · 88 — البلاغات، وعشر وحدات إدارة كاملة.
@@ -1120,7 +1120,7 @@ function HealthModule({ backupAt, setBackupAt, say, push }: ModProps & { backupA
         <div className="flex items-baseline justify-between">
           <h3 className="m-0 text-sm2 font-bold text-ink">{k.storage.label}</h3>
           <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-            {ofCount(k.storage.used, k.storage.total, lang)}
+            {ofCountNum(k.storage.used, k.storage.total, lang)}
           </span>
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface3">
