@@ -71,6 +71,8 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
   const [marks, setMarks] = useState<Record<string, ModMark | undefined>>({});
   /* an action waits for its reason: nothing is carried out from this bar without one */
   const [pending, setPending] = useState<{ story: string; action: ModMark } | null>(null);
+  /* the decision log is folded by default: it is a review surface, not part of the feed */
+  const [logOpen, setLogOpen] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
   /* the kids plan reads the feed and writes nothing: no line of its own, no answer, no clap */
   const kids = kidsMode(s);
@@ -166,23 +168,6 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
         <p className="m-0 rounded-[10px] border border-dashed border-line px-3 py-4 text-center text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.empty}</p>
       ) : null}
 
-      {modMode ? (
-        <section className="flex flex-col gap-1.5 rounded-[10px] border border-line bg-surface2 p-3" data-mod-log="1">
-          <b className="text-end text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{t.moderation.logTitle}</b>
-          {(s.modLog ?? []).length ? (
-            (s.modLog ?? []).slice(0, 5).map((e, i) => (
-              <span key={i} className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                {e.action === 'remove' ? t.moderation.remove : e.action === 'lock' ? t.moderation.lock : t.moderation.highlight}
-                {' · '}
-                {e.reason}
-              </span>
-            ))
-          ) : (
-            <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.moderation.logEmpty}</span>
-          )}
-        </section>
-      ) : null}
-
       {stories.map((story) => {
         const good = thread(story.id, 'good');
         const fix = thread(story.id, 'fix');
@@ -263,7 +248,13 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
                       onClick={() => {
                         if (!reason) return;
                         setMarks((m) => ({ ...m, [story.id]: pending.action }));
-                        logModeration({ story: story.id, action: pending.action, reason });
+                        logModeration({
+                          story: story.id,
+                          action: pending.action,
+                          reason,
+                          author: story.author,
+                          excerpt: story.body.length > 54 ? story.body.slice(0, 54) + '…' : story.body,
+                        });
                         setPending(null);
                         setReason(null);
                       }}
@@ -441,6 +432,57 @@ export function StoryFeed({ locked = false, modMode = false }: { locked?: boolea
           </article>
         );
       })}
+
+      {modMode ? (
+        /* The decision log is a review surface, not content: it sits under the posts and stays folded until the
+           moderator asks for it. Every row names the post, its author, a piece of it, the action, the reason and
+           the time, so a decision can be read back without hunting for the post. */
+        <section className="flex flex-col rounded-[10px] border border-line bg-surface2" data-mod-log="1">
+          <button
+            type="button"
+            data-mod-log-toggle="1"
+            aria-expanded={logOpen}
+            onClick={() => setLogOpen((v) => !v)}
+            className="flex min-h-10 items-center justify-between gap-2 px-3 text-[calc(11px*var(--ui-scale,1))] font-bold text-ink"
+          >
+            <span className="flex items-center gap-1.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
+              <bdi className="font-en">{(s.modLog ?? []).length}</bdi>
+              <span className={logOpen ? 'rotate-180 transition-transform' : 'transition-transform'}>
+                <Icon name="chevron" size={13} />
+              </span>
+            </span>
+            <span>{t.moderation.logTitle}</span>
+          </button>
+          {logOpen ? (
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 px-3 pb-3">
+              {(s.modLog ?? []).length ? (
+                (s.modLog ?? []).slice(0, 8).map((e, i) => (
+                  <li key={i} data-mod-log-row="1" className="flex flex-col gap-0.5 border-t border-line pt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <bdi className="font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                        {new Date(e.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
+                      </bdi>
+                      <span className="text-end text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink">
+                        {e.action === 'remove' ? t.moderation.remove : e.action === 'lock' ? t.moderation.lock : t.moderation.highlight}
+                        {' · '}
+                        {e.reason}
+                      </span>
+                    </div>
+                    <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink2">{e.author ?? ''}</span>
+                    {e.excerpt ? (
+                      <span dir="ltr" className="block text-start text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">
+                        {e.excerpt}
+                      </span>
+                    ) : null}
+                  </li>
+                ))
+              ) : (
+                <li className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.moderation.logEmpty}</li>
+              )}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
     </section>
   );
 }

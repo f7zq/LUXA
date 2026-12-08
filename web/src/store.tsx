@@ -97,7 +97,7 @@ export type State = {
       accepted writes without being asked again. */
   rulesAccepted?: Record<string, string>;
   /** Every moderation action with the reason it was taken for, newest first. No action is silent. */
-  modLog?: { story: string; action: string; reason: string; at: string }[];
+  modLog?: { story: string; action: string; reason: string; at: string; author?: string; excerpt?: string }[];
   /** The paths the reader opened, newest first, so the search screen offers a way back before a single letter
       is typed. Only paths the search index knows are recorded. */
   recentOpens?: { to: string; at: string }[];
@@ -429,7 +429,7 @@ export type Store = {
   setAnswer: (key: string, value: string) => void;
   rememberSearch: (q: string) => void;
   acceptRules: (area: string) => void;
-  logModeration: (entry: { story: string; action: string; reason: string }) => void;
+  logModeration: (entry: { story: string; action: string; reason: string; author?: string; excerpt?: string }) => void;
   rememberOpen: (to: string) => void;
   forgetSearches: () => void;
   markReading: (id: string, pct: number) => void;
