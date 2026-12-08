@@ -2405,6 +2405,7 @@ export const flashcards = {
   playExample: 'اسمع المثال',
   cardWord: 'بطاقة',
   cardForms: { zero: 'بطاقة', one: 'بطاقة', two: 'بطاقتان', few: 'بطاقات', many: 'بطاقة', other: 'بطاقة' },
+  cardFormsAcc: { zero: 'بطاقة', one: 'بطاقة', two: 'بطاقتين', few: 'بطاقات', many: 'بطاقة', other: 'بطاقة' },
   rowsLeft: 'متبقٍّ في الجولة',
   rowsKnown: 'أعرفها',
   rowsUnsure: 'غير متأكد',

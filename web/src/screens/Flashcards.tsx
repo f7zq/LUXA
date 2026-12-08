@@ -156,13 +156,14 @@ export function Flashcards() {
                     'rounded-full px-3 py-1 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                     (filter === c.key
                       ? 'bg-goldgrad text-goldInk'
-                      : 'border border-line bg-surface text-ink2 hover:text-ink')
+                      : 'border border-line bg-surface text-ink2 hover:text-ink') +
+                    (countOf(c.key) === 0 && filter !== c.key ? ' opacity-60' : '')
                   }
                 >
                   {c.label}
-                  <span className="font-en ms-1 opacity-70">
-                    {num(countOf(c.key), lang)}
-                  </span>
+                  {countOf(c.key) > 0 ? (
+                    <span className="font-en ms-1 opacity-70">{num(countOf(c.key), lang)}</span>
+                  ) : null}
                 </button>
               ))}
             </div>
@@ -226,7 +227,7 @@ export function Flashcards() {
               {f.roundBody
                 .replace('{k}', num(known, lang))
                 .replace('{u}', num(unsure, lang))
-                .replace('{c}', count(known + unsure, lang, f.cardForms))}
+                .replace('{c}', count(known + unsure, lang, f.cardFormsAcc))}
             </p>
             <div className="mt-2.5 flex flex-col gap-2 lg:flex-row lg:items-center">
               <button

@@ -2462,6 +2462,7 @@ cards: [
       playExample: 'Play the example',
       cardWord: 'cards',
       cardForms: { zero: 'cards', one: 'card', two: 'cards', few: 'cards', many: 'cards', other: 'cards' },
+      cardFormsAcc: { zero: 'cards', one: 'card', two: 'cards', few: 'cards', many: 'cards', other: 'cards' },
       rowsLeft: 'Left in the round',
       rowsKnown: 'Known',
       rowsUnsure: 'Not sure',

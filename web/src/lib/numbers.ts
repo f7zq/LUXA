@@ -17,8 +17,9 @@ export function ofCount(a: number | string, b: number | string, lang: string): s
 export function count(n: number, lang: string, forms: Record<string, string>): string {
   const cat = new Intl.PluralRules(lang === 'ar' ? 'ar-EG' : 'en').select(n);
   const word = forms[cat] ?? forms.other ?? '';
-  /* المثنى في العربي يغني عن الرقم: «بطاقتان» لا «٢ بطاقتان». */
-  if (lang === 'ar' && cat === 'two') return word;
+  /* المثنى في العربي يغني عن الرقم: «بطاقتان» لا «٢ بطاقتان».
+     وبعد فعل ينصب: «راجعت بطاقتين» لا «راجعت بطاقتان»، فالصيغة المنصوبة تُمرَّر باسم twoAcc. */
+  if (lang === 'ar' && cat === 'two') return forms.twoAcc ?? word;
   return `${num(n, lang)} ${word}`.trim();
 }
 
