@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
+import { num } from '../lib/numbers';
 
 /* The last step after the account is ready: language, what the member wants to see first, and the level they
    start from. Everything here is local — the choices are kept in this browser and the screen can be skipped. */
@@ -23,12 +24,14 @@ export function Onboarding() {
     }
   });
   const [picked, setPicked] = useState<number[]>([0, 2]);
+  /* الخطة اليومية: المدة المختارة تُكتب في الخلاصة، ويُحفظ الاختيار مع بقية إجابات التعريف. */
+  const [minutes, setMinutes] = useState(10);
 
   const toggle = (i: number) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]));
 
   const finish = (go: string) => {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ level, interests: picked, lang, at: Date.now() }));
+      localStorage.setItem(KEY, JSON.stringify({ level, interests: picked, minutes, lang, at: Date.now() }));
     } catch {
       /* storage can be off; the choices then last for this screen only */
     }
@@ -90,6 +93,41 @@ export function Onboarding() {
               </button>
             ))}
           </div>
+        </section>
+
+        <section className="card flex flex-col gap-2.5 p-3.5">
+          <b className="text-sm2 font-bold text-ink">{d.minutesTitle}</b>
+          <div className="flex flex-wrap gap-1.5">
+            {d.minutes.map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={minutes === m}
+                onClick={() => setMinutes(m)}
+                className={
+                  'rounded-full border px-3.5 py-1.5 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
+                  (minutes === m ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
+                }
+              >
+                {num(m, lang)}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* الخلاصة تقول الخطة بالتفصيل من الاختيارات نفسها، فتتغيّر مع كل اختيار قبل البدء */}
+        <section className="card flex flex-col gap-1.5 p-3.5">
+          <b className="text-sm2 font-bold text-ink">{d.planTitle}</b>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">
+            <li>{d.planLevel.replace('{x}', d.levels[level] ?? d.levels[0])}</li>
+            <li>{d.planMinutes.replace('{n}', num(minutes, lang))}</li>
+            <li>
+              {picked.length === 0
+                ? d.planNoPick
+                : d.planFirst.replace('{x}', picked.map((i) => d.interests[i]).filter(Boolean).join('، '))}
+            </li>
+            <li>{d.planWhere}</li>
+          </ul>
         </section>
 
         <button

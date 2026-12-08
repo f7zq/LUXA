@@ -3918,6 +3918,15 @@ export const onboarding = {
   interests: ['القراءة', 'الاستماع', 'المحادثة', 'المفردات', 'الألعاب', 'المجتمع'],
   start: 'لنبدأ',
   skip: 'تخطّي',
+  /* الخلاصة تقول الخطة نفسها: المدة اليومية، والمستوى، وأول ما يفتحه العضو — لا شكرًا عامًا. */
+  minutesTitle: 'كم دقيقة يوميًا؟',
+  minutes: [10, 20, 30],
+  planTitle: 'خطتك',
+  planLevel: 'مستواك: {x}',
+  planMinutes: 'تبدأ بـ{n} دقيقة يوميًا.',
+  planFirst: 'أول ما تراه: {x}.',
+  planNoPick: 'لم تختر قسمًا بعد، فتبدأ بالرئيسية ومسارك التعليمي.',
+  planWhere: 'ثم تفتح الرئيسية على مسارك التعليمي، ودرسك الأول جاهز.',
 };
 
 /* The card that opens under the account mark in the top bar: who is signed in, the handle, the plan, the
