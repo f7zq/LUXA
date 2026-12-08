@@ -24,7 +24,7 @@ export function Lesson() {
           <div className="flex flex-col gap-2 p-3.5">
             <Eyebrow ar="" en={l.hero.kicker} />
             <h2 className="m-0 text-[15px] font-bold leading-snug text-ink">{l.hero.unit}</h2>
-            <p className="m-0 text-[11.5px] leading-[1.9] text-ink2">{l.hero.sub}</p>
+            <p className="m-0 leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>{l.hero.sub}</p>
             <div className="mt-1 flex items-center gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface2">
                 <div className="h-full rounded-full bg-goldgrad" style={{ width: '50%' }} />

@@ -5,6 +5,7 @@ import { Icon, type IconName } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useFocusTrap } from '../ui/FocusTrap';
 import { useI18n } from '../i18n';
+import { READ_SCALE_EVENT } from '../lib/readScale';
 import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
 import { downscaleAvatar } from '../avatar';
@@ -1037,6 +1038,8 @@ export function SettingsPrivacy() {
   };
   const set = (k: string, val: string | boolean) => {
     setV({ ...v, [k]: val });
+    /* حجم الخط يعمل فورًا: المتغيّر على الجذر يتغيّر، ونصّ القراءة يتبعه. */
+    if (k === 'size') window.dispatchEvent(new Event(READ_SCALE_EVENT));
     say(t.profile.settings.saved);
   };
   const whoOptions = [

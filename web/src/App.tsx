@@ -1,9 +1,11 @@
 import { Suspense, lazy, type ComponentType } from 'react';
+import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MOCKUPS } from './mockups';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { AdminGate } from './ui/AdminGate';
+import { applyReadScale, READ_SCALE_EVENT } from './lib/readScale';
 import { PageSkeleton } from './ui/Skeleton';
 import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword, SettingsProfile, SettingsPrivacy, SettingsNotifications, SettingsLearning, SettingsCommunity, SettingsAppearance, SettingsBilling, SettingsData, SettingsFamily, SettingsDanger, SettingsInvoices } from './screens/Settings';
 import { SaveErrorBar } from './ui/SaveErrorBar';
@@ -304,6 +306,12 @@ function ToMemberProfile() {
 }
 
 export function App() {
+  /* حجم خط القراءة يُطبَّق عند الإقلاع وعند كل تغيير من قسم المظهر. */
+  useEffect(() => {
+    applyReadScale();
+    window.addEventListener(READ_SCALE_EVENT, applyReadScale);
+    return () => window.removeEventListener(READ_SCALE_EVENT, applyReadScale);
+  }, []);
   const routes = Array.from(new Set([...MOCKUPS.map((m) => m.route), ...Object.keys(BUILT)])).filter(
     (r) => !(r in ROUTE_REDIRECTS),
   );

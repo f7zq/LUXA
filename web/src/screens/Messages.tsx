@@ -617,9 +617,10 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                   <div className={'flex min-w-0 max-w-[78%] flex-col gap-1 ' + (m.mine ? 'items-end' : 'items-start')}>
                     <div
                       className={
-                        'min-w-0 break-words rounded-[14px] px-3 py-2 text-sm2 leading-[1.7] ' +
+                        'min-w-0 break-words rounded-[14px] px-3 py-2 leading-[1.7] ' +
                         (m.mine ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink')
                       }
+                      style={{ fontSize: 'calc(13px * var(--read-scale, 1))' }}
                     >
                       {m.admin ? (
                         <span className="mb-1 inline-block rounded-[4px] bg-ok/20 px-1.5 py-px text-[9px] font-semibold text-ok">{th.admin}</span>

@@ -170,7 +170,7 @@ export function LessonWord() {
               playLabel={l.play}
             />
 
-            <p className="m-0 text-center text-[11.5px] leading-[1.9] text-ink2">{lang === 'ar' ? w.ar : w.en}</p>
+            <p className="m-0 text-center leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>{lang === 'ar' ? w.ar : w.en}</p>
 
             <section className="overflow-hidden rounded-[12px] border border-line bg-surface p-0">
               <img loading="lazy" decoding="async" onError={imgFailed} src={w.exImg} alt="" className="h-[150px] w-full object-cover lg:h-[168px]" />

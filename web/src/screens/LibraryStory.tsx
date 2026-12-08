@@ -139,7 +139,7 @@ export function LibraryStory() {
 
             <section className="card flex flex-col gap-2.5 p-3.5">
               {body.map((p) => (
-                <p key={p.slice(0, 12)} className="m-0 text-[11.5px] leading-[2] text-ink2">
+                <p key={p.slice(0, 12)} className="m-0 leading-[2] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>
                   {p}
                 </p>
               ))}
