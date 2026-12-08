@@ -10,6 +10,7 @@ import { AdminGate } from './ui/AdminGate';
 import { applyReadScale, READ_SCALE_EVENT } from './lib/readScale';
 import { PageSkeleton } from './ui/Skeleton';
 import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword, SettingsProfile, SettingsPrivacy, SettingsNotifications, SettingsLearning, SettingsCommunity, SettingsAppearance, SettingsBilling, SettingsData, SettingsFamily, SettingsDanger, SettingsInvoices } from './screens/Settings';
+import { UpdateBar } from './ui/UpdateBar';
 import { SaveErrorBar } from './ui/SaveErrorBar';
 import { Birthday } from './ui/Birthday';
 import { useI18n } from './i18n';
@@ -343,6 +344,7 @@ export function App() {
   const kids = kidsMode(s);
   return (
     <RequireAuth>
+      <UpdateBar />
       <SaveErrorBar />
       <DeletedBar />
       <Birthday />

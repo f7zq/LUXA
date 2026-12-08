@@ -3520,6 +3520,10 @@ cards: [
       empty: 'No request with that number.',
       footnote: 'A rejected request does not stop you from trying again.',
     },
+  updateBar: {
+    text: 'The site has an update.',
+    action: 'Reload now',
+  },
     welcome: {
       title: 'Finish your details',
       photoLabel: 'Your photo',
