@@ -2685,9 +2685,10 @@ export const mistakes = {
   cards: {
     title: 'بطاقات المراجعة',
     chip: 'ميزة للمشتركين',
-    note: 'صغّر الأخطاء في صورة بطاقات تحمل الصورة والصوت لكل كلمة.',
+    note: 'حوّل أخطاءك إلى بطاقات تحمل الصورة والصوت لكل كلمة.',
     cta: 'صدّر البطاقات',
     sent: 'جهزنا البطاقات للتصدير',
+    locked: 'تصدير البطاقات ميزة للمشتركين، ولم يُصدَّر شيء في حسابك.',
   },
   words: [
     { id: 'm1', word: 'seldom', phonetic: '/ˈseldəm/', unit: 'الوحدة ٣', topic: 'الحياة اليومية', meaning: 'نادرًا', instead: 'يبحث', sentence: 'We seldom eat out during the week.' },
@@ -2701,6 +2702,7 @@ export const placement = {
   kicker: 'PLACEMENT TEST',
   kickerAr: 'اختبار تحديد المستوى',
   subtitle: '⟦حدد|حددي⟧ مستواك أولًا',
+  subtitleSet: 'مستواك الحالي: الوحدة {u}',
   roundChip: 'الجولة ٣',
   progress: '{n} / 15',
   prompt: '⟦اختر|اختاري⟧ الكلمة الصحيحة',

@@ -2746,6 +2746,7 @@ cards: [
         note: 'Turn your mistakes into cards that carry each word\u2019s picture and sound.',
         cta: 'Export the cards',
         sent: 'The cards are ready to export',
+        locked: 'Card export is a subscriber feature, and nothing was exported on your account.',
       },
       words: [
         { id: 'm1', word: 'seldom', phonetic: '/\u02c8seld\u0259m/', unit: 'Unit 3', topic: 'Daily life', meaning: 'rarely', instead: 'to look for', sentence: 'We seldom eat out during the week.' },
@@ -2758,6 +2759,7 @@ cards: [
       kicker: 'PLACEMENT TEST',
       kickerAr: '',
       subtitle: 'Set your level first',
+      subtitleSet: 'Your current level: unit {u}',
       roundChip: 'Round 3',
       progress: '{n} / 15',
       prompt: 'Pick the right word',

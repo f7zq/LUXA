@@ -115,11 +115,14 @@ export function Mistakes() {
                   {r.label}
                 </button>
               ))}
+            </span>
+
+            <span className="w-full">
               <button
                 type="button"
                 data-export
                 onClick={exportCsv}
-                className="h-8 rounded-full border border-line px-2.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                className="h-8 rounded-[9px] border border-line px-3 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2"
               >
                 {m.exportCsv}
               </button>
@@ -222,8 +225,8 @@ export function Mistakes() {
             <p className="m-0 mt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{m.cards.note}</p>
             <button
               type="button"
-              onClick={() => say(m.cards.sent)}
-              className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
+              onClick={() => say(m.cards.locked)}
+              className="mt-2.5 h-10 w-full rounded-[10px] border border-gold/45 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright"
             >
               {m.cards.cta}
             </button>

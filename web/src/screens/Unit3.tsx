@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
+import { LatinText } from '../ui/Latin';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { NextSteps } from '../ui/ScreenLinks';
@@ -150,7 +151,9 @@ export function Unit3() {
             {u.gram.rows.map((g) => (
               <li key={g.id} className="rounded-[11px] border border-line bg-surface px-3 py-2.5">
                 <b dir="ltr" className="block text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{g.id}</b>
-                <span className="mt-0.5 block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">{lang === 'ar' ? g.ar : g.en}</span>
+                <span className="mt-0.5 block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">
+                  <LatinText text={lang === 'ar' ? g.ar : g.en} />
+                </span>
               </li>
             ))}
           </ul>

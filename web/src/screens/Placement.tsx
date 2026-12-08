@@ -100,9 +100,13 @@ export function Placement() {
         <div className="flex flex-col gap-3">
           <header className="flex flex-col items-end gap-1 pt-1">
             <Eyebrow ar="" en={p.kicker} />
-            <span className="mt-0.5 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{p.subtitle}</span>
+            <span className="mt-0.5 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
+              {level === null ? p.subtitle : p.subtitleSet.replace('{u}', num(level, lang))}
+            </span>
           </header>
 
+          {done ? null : (
+          <>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
               {ofCount(Math.min(step, TOTAL), TOTAL, lang)}
@@ -110,8 +114,6 @@ export function Placement() {
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">{p.roundChip}</span>
           </div>
 
-          {done ? null : (
-          <>
           <div className="flex h-1 w-full overflow-hidden rounded-full bg-surface2">
             <div className="h-full rounded-full bg-goldgrad" style={{ width: (step / TOTAL) * 100 + '%' }} />
           </div>
