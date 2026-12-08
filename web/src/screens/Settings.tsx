@@ -43,7 +43,7 @@ const HOME: Partial<Record<SectionKey, string>> = {
   billing: '/settings/billing',
   data: '/settings/data',
   family: '/settings/family',
-  danger: '/profile/settings',
+  danger: '/settings/danger',
 };
 
 const ICON: Record<SectionKey, IconName> = {
@@ -2060,6 +2060,115 @@ export function SettingsFamily() {
         </button>
       </div>
       <Toast text={toast} />
+    </Shell>
+  );
+}
+
+/* T11 · منطقة الخطر — إعداد واحد على /settings/danger.
+   حذف الحساب في ثلاث خطوات، بنافذة استرداد ١٤ يومًا، وما يبقى بعد الحذف مكتوبًا. الخطوة الأخيرة لا تُنفّذ
+   أي حذف من هذه الشاشة: تُسجّل الطلب وتقول مدة الاسترداد. */
+export function SettingsDanger() {
+  const { t } = useI18n();
+  const a = t.settingsIA.danger2;
+  const nav = useNavigate();
+  const [toast, setToast] = useState('');
+  const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
+  const [word, setWord] = useState('');
+  const trap = useFocusTrap(step > 0, () => {
+    setStep(0);
+    setWord('');
+  });
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+
+  return (
+    <Shell
+      path="/settings/danger"
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.25] text-ink">{t.settingsIA.sections.danger}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.title}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.title}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.sub}</span>
+            </span>
+            {[
+              { h: a.step1, b: a.step1Body },
+              { h: a.step2, b: a.step2Body },
+              { h: a.step3, b: a.step3Body },
+            ].map((row) => (
+              <span key={row.h} className="rounded-[10px] border border-line bg-surface2 px-3 py-2">
+                <b className="block text-[11.5px] font-bold text-ink">{row.h}</b>
+                <span className="block text-[10.5px] leading-[1.75] text-ink3">{row.b}</span>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="mt-1 h-10 w-full rounded-[10px] border border-danger/45 bg-surface2 text-sm2 font-bold text-danger"
+            >
+              {a.start}
+            </button>
+          </div>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.kept}</p>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
+      {step > 0 ? (
+        <div ref={trap} className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-5" role="dialog" aria-modal="true" aria-label={a.title}>
+          <div className="w-full max-w-[360px] rounded-[14px] border border-line bg-surface p-4 shadow-pop">
+            <h2 className="m-0 text-base2 font-bold text-ink">{step === 1 ? a.step1 : step === 2 ? a.step2 : a.step3}</h2>
+            <p className="m-0 mt-2 text-[11.5px] leading-[1.9] text-ink2">{step === 1 ? a.step1Body : step === 2 ? a.step2Body : a.step3Body}</p>
+            {step === 2 ? (
+              <input
+                value={word}
+                onChange={(e) => setWord(e.target.value)}
+                aria-label={a.ask}
+                placeholder={a.ask}
+                className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+            ) : null}
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                disabled={step === 2 && word.trim() !== a.word}
+                onClick={() => {
+                  if (step < 2) {
+                    setStep((step + 1) as 1 | 2);
+                    return;
+                  }
+                  setStep(3);
+                  say(a.done);
+                }}
+                className="h-10 flex-1 rounded-[10px] border border-danger/45 bg-surface2 text-sm2 font-semibold text-danger disabled:cursor-not-allowed disabled:border-line disabled:text-ink3"
+              >
+                {step === 2 ? a.confirm : a.start}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStep(0);
+                  setWord('');
+                }}
+                className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+              >
+                {a.cancel}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </Shell>
   );
 }
