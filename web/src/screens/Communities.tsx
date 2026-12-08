@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { CommunityHub } from './CommunityHub';
 import { Link } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import { countRow } from '../lib/numbers';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { handleOf, members, type MemberKey } from '../content/members';
@@ -105,7 +106,7 @@ export function Communities() {
       <>
       <div className="mt-3 flex items-baseline justify-between gap-2">
         <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">
-          {cards.length === 0 ? zero(lang).none : `${cards.length} ${c.countUnit}`}
+          {cards.length === 0 ? zero(lang).none : countRow(cards.length, lang, c.countForms)}
         </span>
       </div>
 

@@ -186,16 +186,21 @@ export function Games() {
             </div>
           ))}
         </div>
+        {g.cards.length === 0 ? (
+          <p className="card m-0 p-4 text-center text-base2 text-ink2">{g.section.emptyGames}</p>
+        ) : null}
 
         <div className="flex items-baseline justify-between">
           <h2 className="m-0 text-sm2 font-bold text-ink">{g.section.duels}</h2>
-          <button
-            type="button"
-            onClick={() => setAllDuels((v) => !v)}
-            className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright lg:hidden"
-          >
-            {allDuels ? g.section.less : g.section.duelsAll}
-          </button>
+          {duels.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setAllDuels((v) => !v)}
+              className="hit44 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright lg:hidden"
+            >
+              {allDuels ? g.section.less : g.section.duelsAll}
+            </button>
+          ) : null}
         </div>
 
         <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:grid lg:grid-cols-3">
@@ -256,18 +261,26 @@ export function Games() {
             </li>
           ))}
         </ul>
+        {duels.length === 0 ? (
+          <p className="card m-0 p-4 text-center text-base2 text-ink2">{g.section.emptyDuels}</p>
+        ) : null}
 
         <div className="flex items-baseline justify-between">
           <h2 className="m-0 text-sm2 font-bold text-ink lg:hidden">{g.section.podium}</h2>
           <h2 className="m-0 hidden text-sm2 font-bold text-ink lg:block">{g.section.board}</h2>
-          <button
-            type="button"
-            onClick={() => setAllBoard((v) => !v)}
-            className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright lg:hidden"
-          >
-            {allBoard ? g.section.less : g.section.all}
-          </button>
+          {board.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setAllBoard((v) => !v)}
+              className="hit44 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright lg:hidden"
+            >
+              {allBoard ? g.section.less : g.section.all}
+            </button>
+          ) : null}
         </div>
+        {board.length === 0 ? (
+          <p className="card m-0 p-4 text-center text-base2 text-ink2">{g.section.emptyBoard}</p>
+        ) : null}
 
         {/* The rules of the board are read before a round, not discovered after it: how a point is counted,
             when the board starts over, and whether a mistake costs anything. */}
@@ -359,7 +372,7 @@ export function Games() {
         <p className="m-0 mt-2 text-center text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">
           {g.yourPoints}{' '}
           <b className="text-ink2">{smallCount(s.points, lang)}</b>{' '}
-          <Link to="/points" className="font-semibold text-goldBright underline underline-offset-4">
+          <Link to="/points" className="hit44 font-semibold text-goldBright underline underline-offset-4">
             {g.howPoints}
           </Link>
         </p>

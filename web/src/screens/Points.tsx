@@ -115,7 +115,7 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
 
         <p className="m-0 text-[calc(10px*var(--ui-scale,1))] leading-[1.9] text-ink3">
           {d.local}{' '}
-          <Link to="/support" className="font-semibold text-goldBright">
+          <Link to="/support" className="hit44 font-semibold text-goldBright">
             {d.howLink}
           </Link>
         </p>

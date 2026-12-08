@@ -889,6 +889,7 @@ export const communities = {
   create: '⟦أنشئ|أنشئي⟧ مجتمعًا',
   yourTitle: 'مجتمعاتك',
   countUnit: 'مجتمعات',
+  countForms: { zero: 'لا مجتمعات', one: 'مجتمع واحد', two: 'مجتمعان', few: '{n} مجتمعات', many: '{n} مجتمعًا', other: '{n} مجتمع' },
   cards: [
     { name: 'مجتمع القراءة', sub: 'نحن نقرأ', pinned: false },
     { name: 'نادي الاستماع', sub: '⟦تعلّم|تعلّمي⟧ بالاستماع', pinned: false },
@@ -1652,6 +1653,9 @@ export const games = {
   },
   section: {
     games: 'ألعاب تعليمية',
+    emptyGames: 'لا توجد ألعاب بعد',
+    emptyDuels: 'لا توجد مبارزات جارية الآن',
+    emptyBoard: 'لا توجد نتائج هذا الأسبوع بعد',
     count: '',
     best: 'أفضل نتيجة',
     plays: 'مرة',

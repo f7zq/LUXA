@@ -848,6 +848,7 @@ export const en: Dict = {
     create: 'Create a community',
     yourTitle: 'Your communities',
     countUnit: 'communities',
+    countForms: { zero: 'no communities', one: 'one community', two: 'two communities', few: '{n} communities', many: '{n} communities', other: '{n} communities' },
     cards: [
       { name: 'Reading club', sub: 'We read together', pinned: false },
       { name: 'Listening club', sub: 'Learn by listening', pinned: false },
@@ -1727,6 +1728,9 @@ export const en: Dict = {
     },
     section: {
       games: 'Learning games',
+      emptyGames: 'No games yet',
+      emptyDuels: 'No duels running right now',
+      emptyBoard: 'No results this week yet',
       count: '',
       best: 'Best score',
       plays: 'plays',

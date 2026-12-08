@@ -160,6 +160,7 @@ export function Dictionary() {
             </>
             ) : null}
 
+            {TOP.length > 0 ? (
             <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.top}</h2>
@@ -182,6 +183,7 @@ export function Dictionary() {
                 ))}
               </ul>
             </section>
+            ) : null}
           </div>
 
           <div className="flex flex-col gap-2.5">
