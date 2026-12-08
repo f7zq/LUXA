@@ -1873,33 +1873,6 @@ export function SettingsBilling() {
               </button>
             </div>
           )}
-        </Section>
-
-        <Section title={a.invoiceData}>
-          <div className="flex flex-col gap-2 px-3.5 py-3">
-            <span>
-              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.invoiceData}</b>
-              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.invoiceSub}</span>
-            </span>
-            {field('name', a.name)}
-            {field('address', a.address)}
-            {field('tax', a.tax)}
-          </div>
-          <PillRow
-            title={a.currency}
-            sub={a.currencySub}
-            value={String(v.currency)}
-            options={[
-              { key: 'EGP', label: 'EGP' },
-              { key: 'USD', label: 'USD' },
-              { key: 'SAR', label: 'SAR' },
-            ]}
-            onPick={(k) => set('currency', k)}
-          />
-        </Section>
-
-        <Section title={a.invoices}>
-          <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/settings/billing/invoices')} />
           {subscribed ? (
             askCancel ? (
               <div className="flex items-center gap-2 border-t border-line px-3.5 py-3">
@@ -1936,6 +1909,33 @@ export function SettingsBilling() {
               </button>
             )
           ) : null}
+        </Section>
+
+        <Section title={a.invoiceData}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.invoiceData}</b>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.invoiceSub}</span>
+            </span>
+            {field('name', a.name)}
+            {field('address', a.address)}
+            {field('tax', a.tax)}
+          </div>
+          <PillRow
+            title={a.currency}
+            sub={a.currencySub}
+            value={String(v.currency)}
+            options={[
+              { key: 'EGP', label: 'EGP' },
+              { key: 'USD', label: 'USD' },
+              { key: 'SAR', label: 'SAR' },
+            ]}
+            onPick={(k) => set('currency', k)}
+          />
+        </Section>
+
+        <Section title={a.invoices}>
+          <LinkRow icon="download" title={a.invoices} sub={a.invoicesSub} onClick={() => nav('/settings/billing/invoices')} />
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
