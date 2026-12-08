@@ -213,7 +213,8 @@ export function Learn() {
   const units = l.streak.units as Record<string, string>;
   const streakText =
     cat === 'one' || cat === 'two' ? (units[cat] ?? units.other) : `${new Intl.NumberFormat(lang).format(s.streak)} ${units[cat] ?? units.other}`;
-  const todayIdx = [5, 4, 3, 2, 1, 0, 6][new Date().getDay()];
+  /* الأسبوع يبدأ السبت: العمود الأول هو السبت، ثم يمشي في اتجاه القراءة. getDay() يعطي الأحد صفرًا. */
+  const todayIdx = [1, 2, 3, 4, 5, 6, 0][new Date().getDay()];
   const day = planDay(s.account?.createdAt);
   const steps = stepsToday(s);
   /* every figure on this row is the reader's own: the streak from the store, the review count from the same

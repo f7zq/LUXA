@@ -8,6 +8,16 @@ export function num(value: number | string, lang: string): string {
   return text.replace(/[0-9]/g, (d) => HINDI[Number(d)]);
 }
 
+/** عدّاد «٢ من ٣»: الشرطة المائلة تقلب الرقمين في العربي، فالعربي يقرأها بكلمة والإنجليزي يقرأها شرطة. */
+export function ofCount(a: number | string, b: number | string, lang: string): string {
+  return lang === 'ar' ? `${num(a, lang)} من ${num(b, lang)}` : `${num(a, lang)} / ${num(b, lang)}`;
+}
+
+/** نسبة مئوية: «٨٠٪» في العربي و«80%» في الإنجليزي، فالعلامة تتبع الرقم في لغته. */
+export function pct(value: number | string, lang: string): string {
+  return num(value, lang) + (lang === 'ar' ? '٪' : '%');
+}
+
 /** A date the reader can read at a glance: «٨ ديسمبر ٢٠٢٦» in Arabic, «8 December 2026» in English. The ISO form
     carries a direction problem inside Arabic text, and a bare 2026-12-08 says nothing to most readers. */
 export function dateLabel(iso: string, lang: string): string {

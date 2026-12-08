@@ -4,6 +4,7 @@ import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { ofCount, pct } from '../lib/numbers';
 
 /* 70 · 71 — /level-test. قائمة وحدات المستوى الحالي بحالة كل وحدة، وكارت يفتح اختبار المستوى،
    وتفاصيل الاختبار على الديسكتوب. أسماء الوحدات والمستويات بيانات في الملف، مش في القاموس. */
@@ -15,7 +16,6 @@ const LEVEL = 'A2';
 const NEXT = 'B1';
 const QUESTIONS = 20;
 const MINUTES = 25;
-const PASS = '80%';
 
 const UNITS = [
   { id: 'u1', n: 1, ar: 'التحيات', en: 'Greetings', done: true },
@@ -39,7 +39,7 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
   const facts = [
     { id: 'f1', label: l.questions, value: fill(l.questionValue, { n: QUESTIONS }) },
     { id: 'f2', label: l.minutes, value: fill(l.minuteValue, { n: MINUTES }) },
-    { id: 'f3', label: l.pass, value: PASS },
+    { id: 'f3', label: l.pass, value: pct(80, lang) },
   ];
 
   const inner = (
@@ -54,7 +54,7 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
                 {l.level} {LEVEL}
               </b>
               <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-                {DONE} / {UNITS.length}
+                {ofCount(DONE, UNITS.length, lang)}
               </span>
             </div>
             <ul className="m-0 flex list-none flex-col p-0">

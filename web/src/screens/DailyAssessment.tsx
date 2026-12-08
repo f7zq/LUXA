@@ -4,7 +4,7 @@ import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStored } from '../lib/useStored';
-import { num } from '../lib/numbers';
+import { ofCount } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { imgFailed } from '../ui/img';
@@ -73,7 +73,7 @@ export function DailyAssessment() {
 
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-              {num(idx + 1, lang)} / {num(TOTAL, lang)}
+              {ofCount(idx + 1, TOTAL, lang)}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">
               {d.passChip}

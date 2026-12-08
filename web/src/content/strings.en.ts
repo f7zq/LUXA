@@ -1860,7 +1860,7 @@ cards: [
         many: 'days in a row',
         other: 'days in a row',
       },
-      days: ['F', 'T', 'W', 'T', 'M', 'S', 'S'],
+      days: ['S', 'S', 'M', 'T', 'W', 'T', 'F'],
       gold: 2,
     },
     stats: [

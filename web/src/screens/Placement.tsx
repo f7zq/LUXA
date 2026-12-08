@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
+import { num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { LevelTest } from './LevelTest';
@@ -22,7 +23,7 @@ const TOTAL = 15;
 const START = 7;
 
 export function Placement() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const p = t.placement;
   const loc = useLocation();
   /* L12 صار وضعًا داخل L11 كما في 12-SITE-IA: نفس السطح، تبديل بين الاختبار وبين تحديد المستوى. */
@@ -119,7 +120,7 @@ export function Placement() {
                       (picked === i ? 'bg-goldgrad text-goldInk' : 'border border-line text-ink3')
                     }
                   >
-                    {i + 1}
+                    {num(i + 1, lang)}
                   </span>
                   <span className="text-[calc(12px*var(--ui-scale,1))] font-semibold text-ink" dir="ltr">
                     {opt}

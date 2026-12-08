@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { ofCount, pct } from '../lib/numbers';
 import { CommentThread, MentionField, sampleRows } from '../ui/Mention';
 import { mentionedHandles, startWithMention } from '../lib/mentions';
 import { handleOf, storyAuthors } from '../content/members';
@@ -524,7 +525,7 @@ function WordCard() {
 }
 
 function Composer({ onPublish }: { onPublish: (text: string) => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [draft, setDraft] = useState('');
   const field = useRef<HTMLTextAreaElement>(null);
   const empty = draft.trim().length === 0;
@@ -575,7 +576,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
         </button>
         {nearCap(draft.length, CAPS.post) ? (
           <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">
-            {draft.length} / {CAPS.post}
+            {ofCount(draft.length, CAPS.post, lang)}
           </span>
         ) : null}
         <div className="flex items-center gap-2">
@@ -1032,7 +1033,7 @@ function PostOne() {
 }
 
 function PostTwo() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const hidden = useStore().s.hidden['post-2'] === true;
   const p = t.home.posts[1];
   if (hidden) return null;
@@ -1056,7 +1057,7 @@ function PostTwo() {
           <div key={o.label} className="relative flex h-10 items-center justify-between overflow-hidden rounded-[10px] border border-line bg-surface2 px-3.5 text-sm2">
             <span className="absolute inset-y-0 start-0 border-e border-gold/40 bg-gold/[0.16]" style={{ width: o.pct + '%' }} />
             <span className="relative font-en font-semibold">{o.label}</span>
-            <span className="relative font-en text-ink2">{o.pct}%</span>
+            <span className="relative text-ink2">{pct(o.pct, lang)}</span>
           </div>
         ))}
       </div>

@@ -6,6 +6,7 @@ import { useStored } from '../lib/useStored';
 import { usePrices, type PlanId } from '../lib/prices';
 import { LIMIT_KEYS, useLimits } from '../lib/limits';
 import { useI18n } from '../i18n';
+import { ofCount } from '../lib/numbers';
 
 /* الشاشة 5 — الاشتراكات والمدفوعات. أربعة تبويبات: المشتركون، المعاملات، الخطط، الكوبونات.
    أسعار الخطط هنا هي نفس الأرقام التي تظهر في صفحة الأسعار وصفحة الاشتراك، لأنها من مكان واحد. */
@@ -16,7 +17,7 @@ const PLAN_IDS: PlanId[] = ['m1', 'm2', 'y1', 'kids'];
 
 export function AdminBilling() {
   const c = useAdminCopy();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const d = c.billing;
   const [tab, setTab] = useState<Tab>('subs');
   /* المشتركون والمعاملات من التخزين المحلي: مفيش أرقام مخترعة، ولو الستور فاضي يظهر empty state. */
@@ -302,7 +303,7 @@ export function AdminBilling() {
                         </td>
                         <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{r.off}%</td>
                         <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
-                          {r.used} / {r.cap}
+                          {ofCount(r.used, r.cap, lang)}
                         </td>
                         <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
                           {r.expiresAt}

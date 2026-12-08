@@ -6,7 +6,7 @@ import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
 import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
-import { num } from '../lib/numbers';
+import { num, ofCount } from '../lib/numbers';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
@@ -146,7 +146,7 @@ export function LessonWord() {
             {unit}
           </h1>
           <span className="ms-auto flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
-            {num(i + 1, lang)} / {num(WORDS.length, lang)}
+            {ofCount(i + 1, WORDS.length, lang)}
           </span>
         </>
       }
@@ -351,7 +351,7 @@ export function LessonWord() {
             <section className="rounded-[12px] border border-line bg-surface p-0">
               <div className="flex items-baseline justify-between gap-2 border-b border-line px-3.5 py-2.5">
                 <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.stepsTitle}</h2>
-                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{num(step + 1, lang)} / {num(STEPS.length, lang)}</span>
+                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{ofCount(step + 1, STEPS.length, lang)}</span>
               </div>
               {STEPS.map((s, k) => (
                 <div
