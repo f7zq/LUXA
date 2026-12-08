@@ -2844,6 +2844,7 @@ cards: [
       tries: 'Attempts',
       of: 'of',
       note: 'You can hear the sentence more than once before you choose.',
+      restart: 'Take the test again',
     },
     dictionary: {
       title: 'Dictionary',

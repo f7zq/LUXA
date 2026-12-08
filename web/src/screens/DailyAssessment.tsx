@@ -73,7 +73,6 @@ export function DailyAssessment() {
       touch();
       logToday(TOTAL, true);
       setResult({ listens, answered: TOTAL });
-      say(d.doneToast);
       setPicked(null);
       setIdx(0);
       return;
@@ -93,9 +92,11 @@ export function DailyAssessment() {
             <span className="text-end text-[calc(10px*var(--ui-scale,1))] leading-[1.85] text-ink3">{d.streakRule}</span>
           </header>
 
+          {result ? null : (
+          <>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
-              {ofCount(idx + 1, TOTAL, lang)}
+              {ofCount(result ? TOTAL : idx + 1, TOTAL, lang)}
             </span>
             <span className="rounded-full border border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2">
               {d.passChip}
@@ -105,7 +106,11 @@ export function DailyAssessment() {
           <div className="flex h-1 w-full overflow-hidden rounded-full bg-surface2">
             <div className="h-full rounded-full bg-goldgrad" style={{ width: ((idx + 1) / TOTAL) * 100 + '%' }} />
           </div>
+          </>
+          )}
 
+          {result ? null : (
+          <>
           <section className="overflow-hidden rounded-[12px] border border-line bg-surface">
             <div className="flex items-center justify-between gap-2 px-3.5 pt-3">
               <button
@@ -161,6 +166,8 @@ export function DailyAssessment() {
           >
             {d.next}
           </button>
+          </>
+          )}
 
           <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
             <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{d.yesterdayTitle}</b>
@@ -190,9 +197,22 @@ export function DailyAssessment() {
                   {d.listenDrill}
                 </Link>
               ) : null}
+              <button
+                type="button"
+                onClick={() => {
+                  setResult(null);
+                  setListens(0);
+                  setPicked(null);
+                  setIdx(0);
+                }}
+                className="mt-2 w-full bg-transparent text-center text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2 underline"
+              >
+                {d.restart}
+              </button>
             </section>
           ) : null}
 
+          {result ? null : (
           <div className="flex items-center justify-center gap-1.5 pb-1">
             {ITEMS.map((it, i) => (
               <span
@@ -201,6 +221,7 @@ export function DailyAssessment() {
               />
             ))}
           </div>
+          )}
         </div>
 
         <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">

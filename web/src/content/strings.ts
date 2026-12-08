@@ -2789,6 +2789,7 @@ export const daily = {
   tries: 'المحاولات',
   of: 'من',
   note: 'يمكنك سماع الجملة أكثر من مرة قبل أن تختار.',
+  restart: '⟦أعد|أعيدي⟧ الاختبار من الأول',
 };
 
 export const dictionary = {
