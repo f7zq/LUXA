@@ -14,46 +14,16 @@ const fill = (s: string, v: Record<string, string | number>) =>
 
 type Session = { id: string; nameAr: string; nameEn: string; whenAr: string; whenEn: string; current?: boolean };
 
-/* The device row describes the browser that is reading the page, from its own user agent. A list of invented
-   phones with invented times would be a claim about the account that nothing here can back, so the screen
-   shows this device and says plainly that other devices need a server. */
-function osName(lang: string): string {
-  const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent;
-  if (/iPhone/.test(ua)) return lang === 'ar' ? 'آيفون' : 'iPhone';
-  if (/iPad/.test(ua)) return lang === 'ar' ? 'آيباد' : 'iPad';
-  if (/Android/.test(ua)) return lang === 'ar' ? 'أندرويد' : 'Android';
-  if (/Windows/.test(ua)) return lang === 'ar' ? 'ويندوز' : 'Windows';
-  if (/Mac OS X/.test(ua)) return lang === 'ar' ? 'ماك' : 'Mac';
-  if (/Linux/.test(ua)) return lang === 'ar' ? 'لينكس' : 'Linux';
-  return '';
-}
-
-function browserName(): string {
-  const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent;
-  if (/Edg\//.test(ua)) return 'Edge';
-  if (/OPR\//.test(ua)) return 'Opera';
-  if (/Firefox\//.test(ua)) return 'Firefox';
-  if (/Chrome\//.test(ua)) return 'Chrome';
-  if (/Safari\//.test(ua)) return 'Safari';
-  return '';
-}
-
-function deviceLabel(lang: string): string {
-  const parts = [osName(lang), browserName()].filter(Boolean);
-  return parts.length ? parts.join(' · ') : lang === 'ar' ? 'هذا الجهاز' : 'This device';
-}
-
-function nowLabel(lang: string): string {
-  const time = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: 'numeric', minute: '2-digit' }).format(new Date());
-  return lang === 'ar' ? `الآن ${time}` : `now ${time}`;
-}
+const START: Session[] = [
+  { id: 'x1', nameAr: 'آيفون · سفاري', nameEn: 'iPhone · Safari', whenAr: 'اليوم 2:40 م', whenEn: 'today 2:40 pm', current: true },
+  { id: 'x2', nameAr: 'كمبيوتر · ويندوز · كروم', nameEn: 'Computer · Windows · Chrome', whenAr: 'أمس 11:12 م', whenEn: 'yesterday 11:12 pm' },
+  { id: 'x3', nameAr: 'أندرويد · كروم', nameEn: 'Android · Chrome', whenAr: 'اليوم 6:05 ص', whenEn: 'today 6:05 am' },
+];
 
 export function Sessions() {
   const { t, lang } = useI18n();
   const d = t.sessions;
-  const [rows, setRows] = useState<Session[]>(() => [
-    { id: 'x1', nameAr: deviceLabel('ar'), nameEn: deviceLabel('en'), whenAr: nowLabel('ar'), whenEn: nowLabel('en'), current: true },
-  ]);
+  const [rows, setRows] = useState<Session[]>(START);
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
@@ -108,11 +78,7 @@ export function Sessions() {
           ))}
         </section>
 
-        {others === 0 ? (
-          <p data-empty className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-3 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">
-            {d.otherNote}
-          </p>
-        ) : (
+        {others > 0 && (
           <button
             type="button"
             onClick={endOthers}

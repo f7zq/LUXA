@@ -5,6 +5,7 @@ import { Icon, type IconName } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useFocusTrap } from '../ui/FocusTrap';
 import { useI18n } from '../i18n';
+import { deviceLabel, nowLabel } from '../lib/device';
 import { luxaSnapshot } from '../lib/storage';
 import { READ_SCALE_EVENT } from '../lib/readScale';
 import { useStore } from '../store';
@@ -423,22 +424,17 @@ export function SettingsAccess() {
 
 /* The last sign-ins, newest first: the same three the app already shows as active sessions plus the one that
    was ended, so the log and the session list never disagree. */
-const LOG = [
-  { device: 'آيفون · سفاري · القاهرة', when: 'اليوم 2:40 م' },
-  { device: 'أندرويد · كروم · القاهرة', when: 'اليوم 6:05 ص' },
-  { device: 'كمبيوتر · ويندوز · كروم · الإسكندرية', when: 'أمس 11:12 م' },
-];
+/* سجل الدخول الحقيقي محتاج خادمًا يحفظ كل دخول، فالسجل فاضي لحد ما يتوفر بدل صفوف مخترعة. */
+const LOG: { device: string; when: string }[] = [];
 
 export function SettingsAccessDevices() {
   const { t, lang } = useI18n();
   const ses = t.sessions;
   const a = t.settingsIA.access;
   const [rows, setRows] = useState([
-    { id: 'x1', nameAr: 'آيفون · سفاري', nameEn: 'iPhone · Safari', whenAr: 'اليوم 2:40 م', whenEn: 'today 2:40 pm', current: true },
-    { id: 'x2', nameAr: 'كمبيوتر · ويندوز · كروم', nameEn: 'Computer · Windows · Chrome', whenAr: 'أمس 11:12 م', whenEn: 'yesterday 11:12 pm' },
-    { id: 'x3', nameAr: 'أندرويد · كروم', nameEn: 'Android · Chrome', whenAr: 'اليوم 6:05 ص', whenEn: 'today 6:05 am' },
+    { id: 'x1', nameAr: deviceLabel('ar'), nameEn: deviceLabel('en'), whenAr: nowLabel('ar'), whenEn: nowLabel('en'), current: true },
   ]);
-  const [trusted, setTrusted] = useState(['MacBook · القاهرة', 'iPad · الإسكندرية']);
+  const [trusted, setTrusted] = useState<string[]>([]);
   const [toast, setToast] = useState('');
   const say = (text: string) => {
     setToast(text);
@@ -492,6 +488,9 @@ export function SettingsAccessDevices() {
             </button>
           </div>
         ) : null}
+        {others === 0 ? (
+          <p data-empty className="m-0 px-3.5 py-3 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{ses.otherNote}</p>
+        ) : null}
       </Section>
 
       <Section title={a.log}>
@@ -506,11 +505,14 @@ export function SettingsAccessDevices() {
             </div>
           </div>
         ))}
+        {LOG.length === 0 ? (
+          <p data-empty className="m-0 px-3.5 py-3 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{ses.logEmpty}</p>
+        ) : null}
       </Section>
 
       <Section title={a.trusted}>
         {trusted.length === 0 ? (
-          <p className="m-0 px-3.5 py-3 text-[calc(11px*var(--ui-scale,1))] text-ink3">—</p>
+          <p data-empty className="m-0 px-3.5 py-3 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">{ses.trustedEmpty}</p>
         ) : (
           trusted.map((d) => (
             <div key={d} className="flex items-center gap-2.5 px-3.5 py-3">

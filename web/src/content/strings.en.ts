@@ -2751,6 +2751,8 @@ cards: [
       ended: 'Session ended',
       endedAll: 'All other sessions ended',
       otherNote: 'What you see here is this device only. Other devices need a server that keeps sessions, and they appear in this place once it exists.',
+      logEmpty: 'No sign-in history yet. A real history needs a server that records each sign-in, and it appears here once it exists.',
+      trustedEmpty: 'No trusted devices yet. Adding one needs a server, and they appear here once it exists.',
     },
     security: {
       title: 'Two-step verification',
