@@ -35,7 +35,7 @@ const ITEMS: Item[] = [
   { id: 'a6', kind: 'story', titleAr: 'العودة إلى الإسكندرية', titleEn: 'Back to Alexandria', level: 'B1', minutes: 9 },
 ];
 
-const KIND_ICON: Record<Kind, IconName> = { story: 'book', dialog: 'message', article: 'quote' };
+const KIND_ICON: Record<Kind, IconName> = { story: 'book', dialog: 'message', article: 'layers' };
 
 /* الكارت اللي فوق: نفس القصة الأولى، متوقفة عند 42% */
 const CONTINUE = { id: 'a1', pct: 42 };
@@ -76,6 +76,17 @@ export function Library() {
     { key: 'article', label: L.articles },
   ];
 
+  /* التوصية تتبع ما قُرئ فعلًا، وتقول سببه: نفس النوع الذي بدأه القارئ أو نفس مستواه. */
+  const recommend = (() => {
+    if (!lastRead) return null;
+    const last = ITEMS.find((i) => i.id === lastRead[0]);
+    if (!last) return null;
+    const pool = ITEMS.filter((i) => i.id !== last.id && i.id !== current.id);
+    const sameKind = pool.filter((i) => i.kind === last.kind);
+    const pick = sameKind[0] ?? pool.find((i) => i.level === last.level) ?? pool[0];
+    return pick ? { item: pick, why: last } : null;
+  })();
+
   const savedShown = s.wordsSaved.filter((w) => {
     const q = savedQ.trim().toLowerCase();
     if (!q) return true;
@@ -96,7 +107,7 @@ export function Library() {
 
   const meta = (i: Item) => (
     <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-      {kindName(i.kind)} · {fill(L.levelValue, { l: i.level })} · {fill(L.minutes, { n: i.minutes })}
+      {kindName(i.kind)} · {fill(L.levelValue, { l: i.level })} · {count(i.minutes, lang, L.minuteForms)}
     </span>
   );
 
@@ -164,6 +175,30 @@ export function Library() {
             {currentPct === null ? L.startCta : L.continueCta}
           </button>
         </section>
+
+        {recommend ? (
+          <section data-suggest-card className="card flex items-center gap-3 p-3">
+            <span className="grid h-10 w-10 flex-none place-items-center rounded-[9px] border border-gold/30 bg-surface2 text-goldBright">
+              <Icon name={KIND_ICON[recommend.item.kind]} size={15} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">{L.suggestTitle}</span>
+              <b className="block text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{title(recommend.item)}</b>
+              <span className="mt-0.5 block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
+                {fill(L.whyRead, { title: title(recommend.why) })}
+              </span>
+              <span className="mt-0.5 block">{meta(recommend.item)}</span>
+            </span>
+            <button
+              type="button"
+              data-suggest-open={recommend.item.id}
+              onClick={() => open(recommend.item.id)}
+              className="h-9 flex-none rounded-[10px] border border-lineWarm bg-surface px-3 text-[calc(11px*var(--ui-scale,1))] font-bold text-ink"
+            >
+              {L.suggestCta}
+            </button>
+          </section>
+        ) : null}
 
         <div className="flex flex-wrap items-center gap-2">
           {chips.map((c) => (
@@ -249,7 +284,7 @@ export function Library() {
                   <span className="flex flex-col gap-1 p-3">
                     <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{title(i)}</b>
                     <span className="flex items-center justify-between gap-2">
-                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(L.minutes, { n: i.minutes })}</span>
+                      <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{count(i.minutes, lang, L.minuteForms)}</span>
                       {state(i.id) ? (
                         <span className="rounded-full border border-gold/45 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright">
                           {state(i.id)}
