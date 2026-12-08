@@ -45,17 +45,6 @@ const DEST: Record<string, string> = {
   n6: '/communities',
 };
 
-/* The five switches in the settings decide what reaches this list: the kinds below name the switch each notice
-   belongs to, and a notice whose switch is off is not shown. The streak warning belongs to no switch, so it is
-   always here. */
-const PREF: Record<string, string> = {
-  comment: 'comments',
-  mention: 'comments',
-  reply: 'comments',
-  follow: 'followers',
-  system: 'announce',
-};
-
 export function Notifications() {
   const { t, lang } = useI18n();
   const n = t.notifications;
@@ -69,14 +58,8 @@ export function Notifications() {
   });
   type Row = { id: string; name: string; text: string; sub?: string; time: string; unread: boolean; kind?: string; handle?: string };
   const items = useMemo<Row[]>(() => {
-    if (!s.stress) {
-      return n.items
-        .map((x) => ({ ...x, unread: x.unread && !s.notifRead.includes(x.id) }))
-        .filter((x) => {
-          const key = PREF[KIND[x.id] ?? ''];
-          return !key || prefs[key] !== false;
-        });
-    }
+    /* A real account has no notifications until something actually happens on it, so the column is empty. */
+    if (!s.stress) return [];
     /* the heavy set's thousand notices, in the shape this column already draws */
     const fmt = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: 'numeric' });
     return stressData().notices.map((x) => ({
@@ -209,7 +192,7 @@ export function Notifications() {
           <>
             {items.length === 0 ? (
               <p className="m-0 rounded-[10px] border border-line bg-surface px-3.5 py-4 text-center text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">
-                {n.filtered}
+                {n.none}
               </p>
             ) : null}
             <section className={'card divide-y divide-line overflow-hidden p-0' + (items.length === 0 ? ' hidden' : '')}>

@@ -247,7 +247,7 @@ export function SettingsAccess() {
   const [newDevice, setNewDevice] = useStored('luxa-alert-device', true);
   const [recheck, setRecheck] = useStored('luxa-recheck', true);
   const [apps, setApps] = useState([a.appGoogle, a.appApple]);
-  const [email, setEmail] = useState(store.profile.email || s.email.value);
+  const [email, setEmail] = useState(store.profile.email || '');
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(email);
   const [bad, setBad] = useState(false);
@@ -305,7 +305,7 @@ export function SettingsAccess() {
             </div>
           </div>
         ) : (
-          <LinkRow icon="mail" title={s.email.title} sub={`${email} · ${s.email.private}`} onClick={() => setEditing(true)} />
+          <LinkRow icon="mail" title={s.email.title} sub={email ? `${email} · ${s.email.private}` : s.email.none} onClick={() => setEditing(true)} />
         )}
         <LinkRow icon="shield" title={a.password} sub={s.password.sub} onClick={() => nav('/settings/access/password')} />
         {/* A switch here would promise a second factor this build cannot enforce: there is no secret in the store and
@@ -319,7 +319,16 @@ export function SettingsAccess() {
             <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{s.twofa.unavailable}</span>
           </div>
         </div>
-        <LinkRow icon="key" title={a.passkeys} sub={a.passkeysSub} onClick={() => say(a.noKey)} />
+        {/* Passkeys need a server that speaks WebAuthn, and this build has none: the row says so and offers no tap. */}
+        <div className="flex items-start gap-2.5 px-3.5 py-3">
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+            <Icon name="key" size={15} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.passkeys}</b>
+            <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">{s.twofa.unavailable}</span>
+          </div>
+        </div>
         <div className="flex items-center gap-2.5 px-3.5 py-3">
           <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
             <Icon name="key" size={15} />

@@ -249,7 +249,7 @@ export function TopBar() {
      because it is what holds the two marks at the far edge: without it the account and messages jump across the
      bar on that one screen. Every screen therefore draws the same bar, with the same height and inset. */
   const onSearch = useLocation().pathname === '/search';
-  const unread = t.notifications.items.filter((n) => n.unread && !s.notifRead.includes(n.id)).length;
+  const unread = s.stress ? t.notifications.items.filter((n) => n.unread && !s.notifRead.includes(n.id)).length : 0;
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div

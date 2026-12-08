@@ -1893,9 +1893,11 @@ export const learn = {
   },
   review: {
     title: 'مراجعة مستحقة',
-    sub: '18 كلمة من ٣ أيام سابقة',
+    dueFmt: '{n} كلمة مستحقة اليوم',
+    dueNone: 'لا شيء مستحق اليوم',
     cta: '⟦راجع|راجعي⟧ الآن',
   },
+  progress: { title: 'تقدّمك في المنهج', fmt: '{a} من {b} درسًا مكتملًا' },
   upcoming: {
     title: 'دروسك القادمة',
     rows: [
@@ -2058,6 +2060,7 @@ export const profile = {
     email: {
       title: 'البريد الإلكتروني',
       private: 'غير ظاهر للآخرين',
+      none: 'لم يُضف بريد بعد',
       value: 'mostafa@example.com',
       ph: 'الإيميل الجديد',
       save: 'حفظ',
@@ -2133,7 +2136,7 @@ export const profile = {
     },
     password: {
       title: 'كلمة المرور',
-      sub: 'آخر تغيير قبل 3 أشهر',
+      sub: 'كلمة المرور التي تسجّل بها الدخول',
       modalTitle: 'تغيير كلمة السر',
       current: 'كلمة السر الحالية',
       next: 'كلمة السر الجديدة',
@@ -2191,6 +2194,7 @@ export const notifications = {
   unreadUnit: 'غير مقروء',
   markAll: 'علّم الكل مقروء',
   tabs: { activity: 'النشاط', prefs: 'التفضيلات' },
+  none: 'لا توجد إشعارات بعد.',
   filtered: 'لا توجد إشعارات من الأنواع المفعّلة. يمكن ضبطها من الإعدادات.',
   markedAll: 'تم تعليم كل الإشعارات كمقروءة',
   markedOne: 'تم تعليم الإشعار كمقروء',

@@ -1955,9 +1955,11 @@ cards: [
     },
     review: {
       title: 'Review due',
-      sub: '18 words from the last 3 days',
+      dueFmt: '{n} words due today',
+      dueNone: 'Nothing is due today',
       cta: 'Review now',
     },
+    progress: { title: 'Your progress through the plan', fmt: '{a} of {b} lessons finished' },
     upcoming: {
       title: 'Your next lessons',
       rows: [
@@ -2119,6 +2121,7 @@ cards: [
       email: {
         title: 'Email address',
         private: 'Not visible to anyone',
+        none: 'No email added yet',
         value: 'mostafa@example.com',
         ph: 'New email',
         save: 'Save',
@@ -2194,7 +2197,7 @@ cards: [
       },
       password: {
         title: 'Password',
-        sub: 'Last changed 3 months ago',
+        sub: 'The password you sign in with',
         modalTitle: 'Change password',
         current: 'Current password',
         next: 'New password',
@@ -2251,6 +2254,7 @@ cards: [
     unreadUnit: 'unread',
     markAll: 'Mark all read',
     tabs: { activity: 'Activity', prefs: 'Preferences' },
+  none: 'No notifications yet.',
   filtered: 'No notifications from the kinds you turned on. You can change them in settings.',
     markedAll: 'All notifications marked read',
     markedOne: 'Notification marked read',

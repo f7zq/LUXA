@@ -9,6 +9,7 @@ import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { DAY_STEPS, PLAN_DAYS, dueWords, planDay, stepsToday } from '../lib/progress';
+import { num } from '../lib/numbers';
 
 /* 06 · 19 — تعلّم. المسار والستريك ودرس اليوم وكلمة اليوم والمهارات والمراجعة والدروس القادمة، بأرقام الموكاب.
    كل زرار بيعمل حاجة: الدرس والمراجعة والدروس القادمة بيفتحوا خطوات الدرس، والحفظ والنطق والأمثلة شغالين. */
@@ -129,57 +130,45 @@ function WordCard({ say }: { say: (s: string) => void }) {
 }
 
 function Skills() {
-  const { t } = useI18n();
-  const s = t.learn.skills;
-  const [active, setActive] = useState(s.items[0]?.id ?? '');
-  const now = s.items.find((i) => i.id === active) ?? s.items[0];
+  const { t, lang } = useI18n();
+  const p = t.learn.progress;
+  const { s } = useStore();
+  /* The bar is the reader's own curriculum: lessons finished out of the plan's lessons. The per-skill shares that
+     used to sit here were numbers written in the dictionary, and a fixed percentage next to a real count is the
+     one thing a screen like this cannot afford. */
+  const done = s.lessonsDone.length;
+  const total = 12;
+  const pct = Math.min(100, Math.round((done / total) * 100));
   return (
     <section className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between">
-        <h2 className="m-0 text-sm2 font-bold text-ink">{s.title}</h2>
-        <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{s.sub}</span>
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="m-0 text-sm2 font-bold text-ink">{p.title}</h2>
+        <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{p.fmt.replace('{a}', num(done, lang)).replace('{b}', num(total, lang))}</span>
       </div>
-      <div className="flex flex-wrap gap-1.5">
-        {s.items.map((i) => (
-          <button
-            key={i.id}
-            type="button"
-            aria-pressed={i.id === active}
-            onClick={() => setActive(i.id)}
-            className={
-              'h-8 rounded-full border px-2.5 text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
-              (i.id === active ? 'border-transparent bg-goldgrad text-goldInk' : 'border-line bg-surface2 text-ink2')
-            }
-          >
-            {i.label}
-          </button>
-        ))}
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface3">
+        <span className="block h-full rounded-full bg-goldgrad" style={{ width: pct + '%' }} />
       </div>
-      {now ? (
-        <div className="flex items-center gap-2">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface3">
-            <span className="block h-full rounded-full bg-goldgrad" style={{ width: `${now.pct}%` }} />
-          </div>
-          <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{now.pct}%</span>
-        </div>
-      ) : null}
     </section>
   );
 }
 
 function Review({ onOpen }: { onOpen: () => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const r = t.learn.review;
+  const { s } = useStore();
+  /* The count is the reader's own queue, the same number /review opens on. */
+  const due = dueWords(s);
   return (
     <section className="card flex items-center justify-between gap-2.5 p-3">
       <div className="min-w-0">
         <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{r.title}</b>
-        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{r.sub}</span>
+        <span className="text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{due > 0 ? r.dueFmt.replace('{n}', num(due, lang)) : r.dueNone}</span>
       </div>
       <button
         type="button"
         onClick={onOpen}
-        className="h-9 flex-none rounded-[9px] bg-goldgrad px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn"
+        disabled={due === 0}
+        className="h-9 flex-none rounded-[9px] bg-goldgrad px-3.5 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn disabled:opacity-45"
       >
         {r.cta}
       </button>
