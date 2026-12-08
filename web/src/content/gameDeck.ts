@@ -4,16 +4,7 @@ import type { State } from '../store';
    reader's own collected words join the deck, so a game never asks about a word the product does not use. */
 export type GameWord = { word: string; ar: string; en: string; sentence: string };
 
-export const BASE_WORDS: GameWord[] = [
-  { word: 'gather', ar: 'يجمع', en: 'to bring things together', sentence: 'She gathered the cards from the table.' },
-  { word: 'unless', ar: 'إلا إذا', en: 'except if', sentence: 'We will walk unless it rains.' },
-  { word: 'although', ar: 'رغم أن', en: 'even though', sentence: 'Although it was late, she kept reading.' },
-  { word: 'harvest', ar: 'يحصد', en: 'to collect a crop', sentence: 'They harvest the wheat in summer.' },
-  { word: 'station', ar: 'محطة', en: 'a stop on a line', sentence: 'The train left the station slowly.' },
-  { word: 'wooden', ar: 'خشبي', en: 'made of wood', sentence: 'The seats were wooden and cold.' },
-  { word: 'slowly', ar: 'ببطء', en: 'not fast', sentence: 'She read the letter slowly.' },
-  { word: 'bargain', ar: 'صفقة رابحة', en: 'something at a lower price', sentence: 'That coat was a real bargain.' },
-];
+export const BASE_WORDS: GameWord[] = [];
 
 export function deck(s: State): GameWord[] {
   const own: GameWord[] = [...s.wordsLearned, ...s.wordsSaved].map((w) => ({
