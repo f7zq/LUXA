@@ -100,7 +100,7 @@ export function AdminMessages() {
                     onClick={() => setAudience(k)}
                     aria-pressed={audience === k}
                     className={
-                      'min-h-7 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                      'min-h-7 hit44 rounded-full border px-2.5 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
                       (audience === k ? 'border-gold/60 bg-gold/[0.1] text-goldBright' : 'border-line text-ink3')
                     }
                   >

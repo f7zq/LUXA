@@ -88,7 +88,7 @@ export function StressCard({ post }: { post: SPost }) {
             aria-pressed={liked}
             aria-label={`${post.likes} ${t.home.postActions.like}`}
             className={
-              'inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] ' +
+              'hit44 inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] ' +
               (liked ? 'text-goldBright' : 'text-ink2')
             }
           >
@@ -101,7 +101,7 @@ export function StressCard({ post }: { post: SPost }) {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-label={`${post.comments} ${t.home.postActions.comment}`}
-            className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
+            className="hit44 inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
           >
             <span className="font-en text-sm2">{post.comments}</span>
             <Icon name="comment" />
@@ -109,7 +109,7 @@ export function StressCard({ post }: { post: SPost }) {
           <button
             type="button"
             onClick={() => void navigator.clipboard?.writeText(location.href)}
-            className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
+            className="hit44 inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
           >
             <span className="font-en text-sm2">{post.shares}</span>
             <Icon name="share" />

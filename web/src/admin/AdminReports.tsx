@@ -139,7 +139,7 @@ export function AdminReports() {
                   onClick={() => setRange(r)}
                   aria-pressed={range === r}
                   className={
-                    'min-h-7 rounded-[6px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
+                    'min-h-7 hit44 rounded-[6px] px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
                     (range === r ? 'bg-surface text-goldBright' : 'text-ink3')
                   }
                 >

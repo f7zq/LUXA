@@ -525,7 +525,7 @@ function WordCard() {
           aria-label={playing ? t.home.word.stop : t.home.word.play}
           aria-pressed={playing}
           className={
-            'absolute end-3.5 top-3 z-[2] grid h-9 w-9 place-items-center rounded-full border bg-bg/35 text-goldBright [&_svg]:h-[13px] [&_svg]:w-[13px] ' +
+            'absolute end-3.5 top-3 z-[2] grid h-9 w-9 hit44 place-items-center rounded-full border bg-bg/35 text-goldBright [&_svg]:h-[13px] [&_svg]:w-[13px] ' +
             (playing ? 'border-gold ring-2 ring-gold/40' : 'border-gold/40')
           }
         >
@@ -671,7 +671,7 @@ function PostMenu({
     <>
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button type="button" aria-label={label} className="p-1 text-base leading-none tracking-[0.1em] text-ink3">
+        <button type="button" aria-label={label} className="hit44 p-1 text-base leading-none tracking-[0.1em] text-ink3">
           ···
         </button>
       </DropdownMenu.Trigger>
@@ -818,7 +818,7 @@ function PostActions({
             disabled={kids}
             aria-pressed={liked}
             aria-label={`${like} ${t.home.postActions.like}`}
-            className={'inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] disabled:cursor-not-allowed ' + (liked ? 'text-goldBright' : 'text-ink2')}
+            className={'hit44 -mx-[2.5px] px-[2.5px] inline-flex items-center gap-1.5 text-sm2 [&_svg]:h-[18px] [&_svg]:w-[18px] disabled:cursor-not-allowed ' + (liked ? 'text-goldBright' : 'text-ink2')}
           >
             <span className="font-en text-sm2">{liked ? like + 1 : like}</span>
             <Icon name="heart" />
@@ -828,7 +828,7 @@ function PostActions({
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={`${comments + extra} ${t.home.postActions.comment}`}
-            className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
+            className="hit44 -mx-[6.5px] px-[6.5px] inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
           >
             <span className="font-en text-sm2">{comments + extra}</span>
             <Icon name="comment" />
@@ -837,7 +837,7 @@ function PostActions({
             <button
               type="button"
               onClick={() => void navigator.clipboard?.writeText(location.href)}
-              className="inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
+              className="hit44 -mx-[6.5px] px-[6.5px] inline-flex items-center gap-1.5 text-sm2 text-ink2 [&_svg]:h-[18px] [&_svg]:w-[18px]"
             >
               <span>{share}</span>
               <Icon name="share" />
@@ -850,7 +850,7 @@ function PostActions({
             onClick={() => toggleSave(id)}
             aria-pressed={saved}
             aria-label={save}
-            className={'[&_svg]:h-[18px] [&_svg]:w-[18px] ' + (saved ? 'text-goldBright' : 'text-ink2')}
+            className={'hit44 -mx-[13px] px-[13px] [&_svg]:h-[18px] [&_svg]:w-[18px] ' + (saved ? 'text-goldBright' : 'text-ink2')}
           >
             <Icon name="bookmark" />
           </button>
