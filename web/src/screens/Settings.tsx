@@ -2172,11 +2172,12 @@ export function SettingsData() {
     setAsk(null);
     say(t.profile.settings.saved);
   };
-  const dangerRow = (key: 'learn' | 'posts' | 'messages', title: string, sub: string) => (
+  const dangerRow = (key: 'learn' | 'posts' | 'messages', title: string, sub: string, use: string) => (
     <div className="flex items-center gap-3 px-3.5 py-3">
       <span className="min-w-0 flex-1">
         <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{title}</b>
         <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{sub}</span>
+        <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{a.useLabel} {use}</span>
       </span>
       <button
         type="button"
@@ -2210,16 +2211,16 @@ export function SettingsData() {
             </button>
             <span className={'text-[calc(10.5px*var(--ui-scale,1))] ' + (state === 'failed' ? 'text-danger' : 'text-ink3')}>{status}</span>
           </div>
-          {dangerRow('learn', a.learn, a.learnSub)}
-          {dangerRow('posts', a.posts, a.postsSub)}
-          {dangerRow('messages', a.messages, a.messagesSub)}
+          {dangerRow('learn', a.learn, a.learnSub, a.learnUse)}
+          {dangerRow('posts', a.posts, a.postsSub, a.postsUse)}
+          {dangerRow('messages', a.messages, a.messagesSub, a.messagesUse)}
         </Section>
 
         <Section title={a.search}>
           <div className="flex items-center gap-3 px-3.5 py-3">
             <span className="min-w-0 flex-1">
               <b className="block text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{a.search}</b>
-              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{(store.recentSearches?.length ?? 0) === 0 ? a.searchSubNone : fill(a.searchSub, { n: num(store.recentSearches?.length ?? 0, lang) })}</span>
+              <span className="block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3">{(store.recentSearches?.length ?? 0) === 0 ? a.searchSubNone : fill(a.searchSub, { n: num(store.recentSearches?.length ?? 0, lang) })} {a.useLabel} {a.searchUse}</span>
             </span>
             <button
               type="button"
