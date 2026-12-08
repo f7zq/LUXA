@@ -50,6 +50,10 @@ export function Flashcards() {
   const [filter, setFilter] = useStored<Filter>('luxa-fc-filter', 'all');
   const [order, setOrder] = useStored<Order>('luxa-fc-order', 'default');
   const [q, setQ] = useState('');
+  /* وضع الكتابة: البطاقة نفسها تتحوّل لاختبار كتابة بضغطة، والكلمة تتخبّى لحد ما يجيبها. */
+  const [write, setWrite] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [verdict, setVerdict] = useState<'' | 'ok' | 'no'>('');
   const i = round.i;
   const known = round.known;
   const unsure = round.unsure;
@@ -81,16 +85,32 @@ export function Flashcards() {
   const countOf = (k: Filter) =>
     k === 'all' ? words.length : words.filter((w) => tagOf(w.word) === k).length;
 
+  /* اسم تصفية مكتوب في البحث يُقرأ كتصفية، مش كنص بطاقة: «تحتاج مراجعة» تجيب بطاقات الوسم ده. */
+  const chips: { key: Filter; label: string }[] = [
+    { key: 'all', label: f.fAll },
+    { key: 'saved', label: f.fSaved },
+    { key: 'learned', label: f.fLearned },
+    { key: 'mistakes', label: f.fMistakes },
+  ];
+  const tagFor = (needle: string): Filter | null => {
+    const hit = chips.find((c) => c.label.trim().toLowerCase().includes(needle) || needle.includes(c.label.trim().toLowerCase()));
+    return hit ? hit.key : null;
+  };
+
   const deck = useMemo(() => {
     const needle = q.trim().toLowerCase();
     let list = words.filter((w) => (filter === 'all' ? true : tagOf(w.word) === filter));
     if (needle) {
-      list = list.filter(
-        (w) =>
-          w.word.toLowerCase().includes(needle) ||
-          (w.ar ?? '').toLowerCase().includes(needle) ||
-          (w.en ?? '').toLowerCase().includes(needle),
-      );
+      const asTag = tagFor(needle);
+      list = asTag
+        ? list.filter((w) => asTag === 'all' || tagOf(w.word) === asTag)
+        : list.filter(
+            (w) =>
+              w.word.toLowerCase().includes(needle) ||
+              (w.ar ?? '').toLowerCase().includes(needle) ||
+              (w.en ?? '').toLowerCase().includes(needle) ||
+              w.word.toLowerCase().split(' ').some((part) => part.startsWith(needle)),
+          );
     }
     if (order === 'hard') {
       /* الأصعب أولًا: ما أخطأ فيه القارئ يسبق غيره، وباقي البطاقات تبقى بترتيبها. */
@@ -128,12 +148,6 @@ export function Flashcards() {
     setI((v) => v + 1);
   };
 
-  const chips: { key: Filter; label: string }[] = [
-    { key: 'all', label: f.fAll },
-    { key: 'saved', label: f.fSaved },
-    { key: 'learned', label: f.fLearned },
-    { key: 'mistakes', label: f.fMistakes },
-  ];
   const cardTag = card ? tagOf(card.word) : null;
   const tagLabel = cardTag === 'mistakes' ? f.fMistakes : cardTag === 'saved' ? f.fSaved : cardTag === 'learned' ? f.fLearned : '';
 
@@ -254,7 +268,15 @@ export function Flashcards() {
           <>
             <TrainHead kicker={f.kicker} index={i + 1} total={deck.length} />
 
-            <MediaCard src="/images/word.jpg" word={card?.word ?? ''} phonetic={card?.phonetic ?? ''} onPlay={() => speak(card?.word ?? '')} playLabel={f.title} />
+            <MediaCard
+              src="/images/word.jpg"
+              word={write ? '…' : card?.word ?? ''}
+              phonetic={write ? '' : card?.phonetic ?? ''}
+              onPlay={() => {
+                if (write === false) speak(card?.word ?? '');
+              }}
+              playLabel={f.title}
+            />
 
             {tagLabel ? (
               <p className="m-0 flex items-center gap-1.5 text-[calc(10px*var(--ui-scale,1))] text-ink3">
@@ -276,11 +298,93 @@ export function Flashcards() {
                 </button>
               </div>
               <p className="m-0 mt-1 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.9] text-ink2">{lang === 'ar' ? card?.ar : card?.en}</p>
-              {card?.example ? (
+              {card?.example && !write ? (
                 <p className="m-0 mt-1.5 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3" dir="ltr">
                   {card?.example}
                 </p>
               ) : null}
+
+              {write ? (
+                <div className="mt-2 flex flex-col gap-1.5">
+                  <input
+                    value={typed}
+                    onChange={(e) => {
+                      setTyped(e.target.value);
+                      setVerdict('');
+                    }}
+                    dir="ltr"
+                    data-write-input
+                    placeholder={f.writePlaceholder}
+                    aria-label={f.writeLabel}
+                    className="h-10 rounded-[10px] border border-line bg-surface2 px-3 text-[calc(11.5px*var(--ui-scale,1))] text-ink placeholder:text-ink3"
+                  />
+                  {verdict === 'ok' ? (
+                    <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">{f.writeOk}</p>
+                  ) : null}
+                  {verdict === 'no' ? (
+                    <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
+                      {f.writeNo.replace('{w}', card?.word ?? '')}
+                    </p>
+                  ) : null}
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (card === null) return;
+                        const ok = typed.trim().toLowerCase() === card.word.trim().toLowerCase();
+                        setVerdict(ok ? 'ok' : 'no');
+                        if (ok) {
+                          answer(true);
+                          setWrite(false);
+                          setTyped('');
+                          setVerdict('');
+                        }
+                      }}
+                      className="h-10 flex-1 rounded-[10px] bg-goldgrad px-3 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk"
+                    >
+                      {f.writeCheck}
+                    </button>
+                    {verdict === 'no' ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          answer(false);
+                          setWrite(false);
+                          setTyped('');
+                          setVerdict('');
+                        }}
+                        className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
+                      >
+                        {f.writeMiss}
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWrite(false);
+                        setTyped('');
+                        setVerdict('');
+                      }}
+                      className="h-10 rounded-[10px] border border-line px-3 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3"
+                    >
+                      {f.writeClose}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  data-write-open
+                  onClick={() => {
+                    setWrite(true);
+                    setTyped('');
+                    setVerdict('');
+                  }}
+                  className="mt-2 h-9 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
+                >
+                  {f.writeOpen}
+                </button>
+              )}
             </section>
 
             <RowsCard
