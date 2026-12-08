@@ -15,7 +15,7 @@ export function Signin() {
   const a = t.auth.login;
   const nav = useNavigate();
   const loc = useLocation();
-  const { s, signIn } = useStore();
+  const { s, signIn, loadDemo } = useStore();
   /* the page the visitor asked for before signing in, if the guard sent them here */
   const next = (loc.state as { from?: string } | null)?.from ?? '/';
 
@@ -118,6 +118,18 @@ export function Signin() {
               {a.forgot}
             </Link>
           </form>
+
+          <button
+            type="button"
+            onClick={() => {
+              loadDemo();
+              nav('/', { replace: true });
+            }}
+            className="mt-3 h-11 w-full rounded-[10px] border border-gold/45 bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+          >
+            {a.demo}
+          </button>
+          <p className="mb-0 mt-1.5 text-center text-[calc(9.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{a.demoNote}</p>
 
           <p className="mb-0 mt-5 border-t border-line pt-4 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">
             {a.noAccount}{' '}

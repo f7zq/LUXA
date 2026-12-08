@@ -302,6 +302,8 @@ export const en: Dict = {
     quote: 'One small step a day, and a year from now you find yourself somewhere else.',
     quoteSource: 'Kalimira community · from the monthly reading meetup',
     login: {
+    demo: 'Try the demo account',
+    demoNote: 'Opens an account with sample data, kept on this browser alone.',
       title: 'Sign in',
       sub: 'Pick up where you left off — your lessons and communities are waiting.',
       email: 'Email',

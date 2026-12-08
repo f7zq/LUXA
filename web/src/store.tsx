@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { kidsMode } from './lib/kidsPlan';
 import { forgetStressData } from './content/stress';
 import { FREE_LIMITS, readLimits, usedToday } from './lib/limits';
+import { DEMO_ACCOUNT } from './content/demoAccount';
 
 /* Shared client-side state for the whole build. There is no server: everything a screen changes lands here,
    every other screen reads it back, and the whole thing is kept in this browser so a reload does not lose it.
@@ -396,6 +397,8 @@ export type Store = {
   /** Loads the heavy test dataset, or clears it and puts the sample content back. */
   setStress: (on: boolean) => void;
   resetAll: () => void;
+  /** Loads the demo account: the rich sample the reader can open from /login. */
+  loadDemo: () => void;
   /** Clears the learning record alone: words, lessons, mistakes, streak and reading positions. */
   clearLearning: () => void;
   /** Clears what the reader wrote in public: posts, comments, messages and the counts that go with them. */
@@ -750,6 +753,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           }
           return { ...next, plan: 'plus' as Plan, planTerm: 'perMonth', planSince: new Date().toISOString() };
         }),
+      loadDemo: () =>
+        patch((p) => ({
+          ...p,
+          ...DEMO_ACCOUNT,
+          lastDay: dayKey(),
+        })),
       toggleJoin: (community) =>
         patch((p) => ({
           ...p,
