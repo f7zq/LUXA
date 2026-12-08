@@ -31,6 +31,9 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
   const { s, acceptRules } = useStore();
   /* the rules gate: nothing is written here before they are read and accepted, and the acceptance is kept */
   const rulesAccepted = !!s.rulesAccepted?.hub;
+  /* moderation is a mode of its own, and only a moderator sees the switch */
+  const canModerate = s.role === 'moderator' || s.role === 'admin' || s.role === 'owner';
+  const [modMode, setModMode] = useState(false);
   /* the kids plan reads the hub and writes nothing: no answer, no club join, no suggestion */
   const kids = kidsMode(s);
   const d = t.communityHub;
@@ -245,7 +248,23 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
         </div>
 
         <div ref={refs.fix}>
-          <StoryFeed locked={!rulesAccepted} />
+          {canModerate ? (
+            <div className="mb-2 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                data-mod-toggle="1"
+                aria-pressed={modMode}
+                onClick={() => setModMode((v) => !v)}
+                className={
+                  'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                  (modMode ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                }
+              >
+                {modMode ? t.moderation.on : t.moderation.title}
+              </button>
+            </div>
+          ) : null}
+          <StoryFeed locked={!rulesAccepted} modMode={modMode} />
         </div>
 
         <div ref={refs.stories}>

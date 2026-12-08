@@ -3439,6 +3439,18 @@ cards: [
       minorNote: 'Under 18, kids mode is on: chat and public posting are closed.',
       save: 'Save and continue',
     },
+    moderation: {
+      title: 'Moderation mode',
+      on: 'Moderation mode is on',
+      note: 'Every button here is a moderation action, not reading.',
+      remove: 'Remove',
+      lock: 'Lock',
+      highlight: 'Highlight',
+      removed: 'Removed',
+      locked: 'Locked',
+      highlighted: 'Highlighted',
+      undo: 'Undo',
+    },
     rulesGate: {
       title: 'Before your first post',
       note: 'Read the rules, then confirm you accept them; the acceptance is recorded.',

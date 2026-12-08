@@ -61,10 +61,14 @@ const SAMPLE_FEEDBACK: Record<string, { good: SampleNote[]; fix: SampleNote[] }>
   },
 };
 
-export function StoryFeed({ locked = false }: { locked?: boolean }) {
+type ModMark = 'remove' | 'lock' | 'highlight';
+
+export function StoryFeed({ locked = false, modMode = false }: { locked?: boolean; modMode?: boolean }) {
   const { t, lang } = useI18n();
   const d = t.communityHub.feed;
   const { s, postStory, addFeedback, toggleClap } = useStore();
+  /* the moderator's own marks, kept on this screen while the mode is on */
+  const [marks, setMarks] = useState<Record<string, ModMark | undefined>>({});
   /* the kids plan reads the feed and writes nothing: no line of its own, no answer, no clap */
   const kids = kidsMode(s);
   const me = s.profile.name || d.you;
@@ -201,7 +205,42 @@ export function StoryFeed({ locked = false }: { locked?: boolean }) {
               {story.note ? <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{story.note}</p> : null}
             </div>
 
-            <div className="flex items-center justify-between gap-2">
+            {modMode ? (
+              <div className="flex flex-wrap items-center justify-end gap-1.5" data-mod-bar={story.id}>
+                <span className="me-auto text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{t.moderation.note}</span>
+                {(['remove', 'lock', 'highlight'] as const).map((a) => (
+                  <button
+                    key={a}
+                    type="button"
+                    data-mod-action={a}
+                    onClick={() => setMarks((m) => ({ ...m, [story.id]: a }))}
+                    className={
+                      'min-h-8 rounded-full border px-3 text-[calc(10px*var(--ui-scale,1))] font-semibold ' +
+                      (marks[story.id] === a ? 'border-gold/50 bg-gold/10 text-goldBright' : 'border-line text-ink2')
+                    }
+                  >
+                    {a === 'remove' ? t.moderation.remove : a === 'lock' ? t.moderation.lock : t.moderation.highlight}
+                  </button>
+                ))}
+                {marks[story.id] ? (
+                  <>
+                    <span className="rounded-full border border-gold/45 bg-gold/10 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-bold text-goldBright" data-mod-mark={marks[story.id]}>
+                      {marks[story.id] === 'remove' ? t.moderation.removed : marks[story.id] === 'lock' ? t.moderation.locked : t.moderation.highlighted}
+                    </span>
+                    <button
+                      type="button"
+                      data-mod-undo="1"
+                      onClick={() => setMarks((m) => ({ ...m, [story.id]: undefined }))}
+                      className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright"
+                    >
+                      {t.moderation.undo}
+                    </button>
+                  </>
+                ) : null}
+              </div>
+            ) : null}
+
+            <div className={'flex items-center justify-between gap-2' + (modMode ? ' hidden' : '')}>
               <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                 {good.length} {d.goodShort} · {fix.length} {d.fixShort}
               </span>
@@ -222,7 +261,7 @@ export function StoryFeed({ locked = false }: { locked?: boolean }) {
               </button>
             </div>
 
-            <div className="grid gap-2.5 md:grid-cols-2">
+            <div className={'grid gap-2.5 md:grid-cols-2' + (modMode ? ' hidden' : '')}>
               {(['good', 'fix'] as const).map((kind) => {
                 const list = kind === 'good' ? good : fix;
                 const key = story.id + ':' + kind;

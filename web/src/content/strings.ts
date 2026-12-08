@@ -3966,3 +3966,18 @@ export const rulesGate = {
   accepted: 'سُجّل قبولك للقواعد.',
   lockedNote: 'اقبل القواعد أولًا لتكتب هنا.',
 };
+
+/* A moderator's own mode: on the same post, the buttons stop meaning read and start meaning moderate, so the two are
+   never mixed on one screen. */
+export const moderation = {
+  title: 'وضع الإشراف',
+  on: 'وضع الإشراف مفعّل',
+  note: 'كل زر هنا إجراء إشراف، لا قراءة.',
+  remove: 'حذف',
+  lock: 'قفل',
+  highlight: 'تمييز',
+  removed: 'محذوف',
+  locked: 'مقفل',
+  highlighted: 'مميز',
+  undo: 'تراجع',
+};
