@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon, type IconName } from '../ui/icons';
 import { Toast } from '../ui/Toast';
+import { useFocusTrap } from '../ui/FocusTrap';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
@@ -548,6 +549,9 @@ export function SettingsProfile() {
   const [showLevel, setShowLevel] = useStored('luxa-show-level', true);
   const [showAch, setShowAch] = useStored('luxa-show-ach', true);
   const [who, setWho] = useStored('luxa-who-profile', 'everyone');
+  const [langOpen, setLangOpen] = useState(false);
+  const [langQuery, setLangQuery] = useState('');
+  const langTrap = useFocusTrap(langOpen, () => setLangOpen(false));
   const avatarFile = useRef<HTMLInputElement>(null);
   const coverFile = useRef<HTMLInputElement>(null);
   const say = (text: string) => {
@@ -623,7 +627,7 @@ export function SettingsProfile() {
               </span>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => pick(coverFile)} className="h-9 rounded-full border border-line bg-surface2 px-3.5 text-[11px] font-semibold text-ink">
-                  {a.add}
+                  {a.addCover}
                 </button>
                 {cover ? (
                   <button
@@ -728,26 +732,18 @@ export function SettingsProfile() {
               <b className="block text-[12.5px] font-bold text-ink">{a.native}</b>
               <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.nativeSub}</span>
             </span>
-            <span className="relative flex items-center">
-              <select
-                value={native}
-                onChange={(e) => {
-                  setNative(e.target.value as typeof native);
-                  say(pf.saved);
-                }}
-                aria-label={a.native}
-                className="h-10 w-full appearance-none rounded-[10px] border border-line bg-surface2 px-3 pe-9 text-sm2 text-ink outline-none"
-              >
-                {LANGS.map((v) => (
-                  <option key={v.code} value={v.code}>
-                    {v.native}
-                  </option>
-                ))}
-              </select>
-              <span className="pointer-events-none absolute end-3 rotate-90 text-ink3" aria-hidden="true">
+            <button
+              type="button"
+              onClick={() => setLangOpen(true)}
+              className="flex items-center gap-3 rounded-[10px] border border-line bg-surface2 px-3 py-2.5 text-start"
+            >
+              <span className="min-w-0 flex-1 text-[12.5px] font-semibold text-ink">
+                {LANGS.find((v) => v.code === native)?.native ?? native}
+              </span>
+              <span className="flex-none rotate-90 text-ink3" aria-hidden="true">
                 <Icon name="chevron" size={13} />
               </span>
-            </span>
+            </button>
           </div>
           <ToggleRow title={a.level} sub={a.levelSub} on={showLevel} onChange={() => setShowLevel(!showLevel)} />
           <ToggleRow title={a.ach} sub={a.achSub} on={showAch} onChange={() => setShowAch(!showAch)} />
@@ -787,6 +783,76 @@ export function SettingsProfile() {
         </button>
       </div>
       <Toast text={toast} />
+      {langOpen ? (
+        <div
+          ref={langTrap}
+          className="fixed inset-0 z-50 grid place-items-center bg-bg/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={s.lang.pick}
+        >
+          <div className="flex max-h-[78vh] w-full max-w-[360px] flex-col overflow-hidden rounded-[14px] border border-gold/35 bg-surface shadow-pop">
+            <div className="flex items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+              <h2 className="m-0 text-base2 font-bold text-ink">{s.lang.pick}</h2>
+              <button type="button" onClick={() => setLangOpen(false)} className="text-[10.5px] font-semibold text-goldBright">
+                {s.lang.close}
+              </button>
+            </div>
+            <div className="border-b border-line px-3.5 py-2">
+              <input
+                autoFocus
+                value={langQuery}
+                onChange={(e) => setLangQuery(e.target.value)}
+                aria-label={s.lang.search}
+                placeholder={s.lang.search}
+                className="h-9 w-full rounded-[9px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+              />
+            </div>
+            <ul className="m-0 flex list-none flex-col overflow-y-auto p-0">
+              {[
+                { key: 'popular', label: s.lang.popular, rows: LANGS.filter((v) => v.popular) },
+                { key: 'other', label: s.lang.other, rows: LANGS.filter((v) => !v.popular) },
+              ].map((group) => {
+                const q = langQuery.trim().toLowerCase();
+                const rows = group.rows.filter(
+                  (v) => !q || v.native.toLowerCase().includes(q) || v.english.toLowerCase().includes(q) || v.code.includes(q),
+                );
+                if (!rows.length) return null;
+                return (
+                  <li key={group.key} className="border-b border-line last:border-b-0">
+                    <p className="m-0 px-3.5 pb-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink3">{group.label}</p>
+                    <ul className="m-0 flex list-none flex-col p-0">
+                      {rows.map((v) => (
+                        <li key={v.code}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setNative(v.code as typeof native);
+                              setLangOpen(false);
+                              say(pf.saved);
+                            }}
+                            className="flex w-full items-center gap-2.5 px-3.5 py-2 text-start"
+                          >
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <b className={'text-[12.5px] font-bold ' + (native === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
+                              <span className="text-[10px] text-ink3">{v.english}</span>
+                            </span>
+                            {native === v.code ? (
+                              <span className="flex-none text-goldBright">
+                                <Icon name="check" size={14} />
+                              </span>
+                            ) : null}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      ) : null}
     </Shell>
   );
 }
