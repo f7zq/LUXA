@@ -3285,7 +3285,6 @@ export const en: Dict = {
     c1: [{ member: 'karim', text: 'Thanks for sharing, I will try it this week.' }],
   },
   notFound: {
-    figure: '404',
     title: 'Page not found',
     body: 'This link does not exist, or its address has changed.',
     home: 'Back to home',

@@ -11,6 +11,7 @@ import { useStored } from '../lib/useStored';
 import { downscaleAvatar } from '../avatar';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { LANGS } from '../locales';
+import { communityName } from '../content/communities';
 import { imgFailed } from '../ui/img';
 import { VerifiedBadge } from '../ui/VerifiedBadge';
 import { askPermission, permissionState } from '../notify';
@@ -145,8 +146,8 @@ function countText(n: number, c: { one: string; two: string; few: string; many: 
 function Head({ title, n }: { title: string; n: number }) {
   const { t } = useI18n();
   return (
-    <h1 className="m-0 flex min-w-0 items-baseline gap-2 text-title font-bold leading-[1.25] text-ink">
-      <span className="truncate">{title}</span>
+    <h1 className="m-0 flex min-w-0 flex-wrap items-baseline gap-x-2 text-title font-bold leading-[1.25] text-ink">
+      <span className="min-w-0">{title}</span>
       <span className="flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink3">{' '}{countText(n, t.settingsIA.counts)}</span>
     </h1>
   );
@@ -944,7 +945,9 @@ function LangDialog({
                       <button type="button" onClick={() => onPick(v.code)} className="flex w-full items-center gap-2.5 px-3.5 py-2 text-start">
                         <span className="flex min-w-0 flex-1 flex-col">
                           <b className={'text-[calc(12.5px*var(--ui-scale,1))] font-bold ' + (value === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
+                          {v.english !== v.native ? (
                           <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{v.english}</span>
+                        ) : null}
                         </span>
                         {value === v.code ? (
                           <span className="flex-none text-goldBright">
@@ -1519,10 +1522,12 @@ export function SettingsCommunity() {
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{a.mineSub}</span>
             {joined.length === 0 ? <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{a.empty}</span> : null}
-            {joined.map((name) => (
-              <div key={name} className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 px-3 py-2.5">
+            {joined.map((id) => {
+              const name = communityName(t, id);
+              return (
+              <div key={id} className="flex flex-col gap-2 rounded-[10px] border border-line bg-surface2 px-3 py-2.5">
                 <span className="flex items-baseline justify-between gap-2">
-                  <b className="min-w-0 truncate text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{name}</b>
+                  <b className="min-w-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold leading-[1.4] text-ink">{name}</b>
                   <span className="flex-none text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{fill(a.role, { r: a.member })}</span>
                 </span>
                 <div className="flex gap-1.5">
@@ -1530,14 +1535,14 @@ export function SettingsCommunity() {
                     <button
                       key={o.key}
                       type="button"
-                      aria-pressed={(prefs[name] ?? 'all') === o.key}
+                      aria-pressed={(prefs[id] ?? 'all') === o.key}
                       onClick={() => {
-                        setPrefs({ ...prefs, [name]: o.key });
+                        setPrefs({ ...prefs, [id]: o.key });
                         say(t.profile.settings.saved);
                       }}
                       className={
                         'h-8 flex-1 rounded-full text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
-                        ((prefs[name] ?? 'all') === o.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
+                        ((prefs[id] ?? 'all') === o.key ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface text-ink2')
                       }
                     >
                       {o.label}
@@ -1545,7 +1550,8 @@ export function SettingsCommunity() {
                   ))}
                 </div>
               </div>
-            ))}
+              );
+            })}
             <button
               type="button"
               onClick={() => nav('/communities')}

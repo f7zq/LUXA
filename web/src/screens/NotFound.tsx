@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Brand } from '../ui/Brand';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
 import { Shell } from '../ui/Shell';
+import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 
@@ -25,14 +26,14 @@ export function NotFound() {
 
   const card = (
     <section className="mx-auto flex w-full max-w-[400px] flex-col items-center gap-2.5 text-center sm:max-w-[470px] lg:max-w-[560px]">
-      {/* the identity is black and gold only: the figure carries the screen, with a soft gold glow and a hairline
-          under it instead of an illustration in other colours */}
-      <span className="relative mt-2 flex flex-col items-center">
-        <span aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -top-6 h-28 rounded-full bg-gold/10 blur-2xl" />
-        <span dir="ltr" className="relative font-en text-[calc(58px*var(--ui-scale,1))] font-black leading-none tracking-[0.06em] text-goldBright lg:text-[calc(68px*var(--ui-scale,1))]">
-          {d.figure}
+      {/* no status code on the page: the reader gets the plain sentence and the way back, with the gold hairline
+          carrying the identity instead of a number */}
+      <span aria-hidden="true" className="mt-2 flex flex-col items-center">
+        <span className="relative block h-10 w-10">
+          <span className="pointer-events-none absolute -inset-x-10 -top-6 h-24 rounded-full bg-gold/10 blur-2xl" />
+          <Icon name="search" size={22} />
         </span>
-        <span aria-hidden="true" className="mt-2.5 h-px w-20 bg-gold/50" />
+        <span className="mt-2.5 h-px w-20 bg-gold/50" />
       </span>
       <h1 className="m-0 text-title font-bold text-ink">{d.title}</h1>
       <p className="m-0 max-w-[300px] text-[calc(12px*var(--ui-scale,1))] leading-[1.9] text-ink2">{d.body}</p>

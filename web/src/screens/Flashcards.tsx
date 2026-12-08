@@ -35,7 +35,7 @@ export function Flashcards() {
 
 
   return (
-    <Shell path="/flashcards" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{f.title}</h1>}>
+    <Shell path="/flashcards" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{f.title}</h1>}>
       <div className="flex flex-col gap-3">
         <TrainHead kicker={f.kicker} index={i + 1} total={cards.length} />
 

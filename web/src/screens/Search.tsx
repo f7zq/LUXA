@@ -56,7 +56,7 @@ export function Search() {
   }, [matched]);
 
   return (
-    <Shell path="/search" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+    <Shell path="/search" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
 
 

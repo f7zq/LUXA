@@ -187,7 +187,7 @@ export function AdminShell({ section, title, children }: { section: Section; tit
             <Link to="/" className="flex items-center gap-1 text-[calc(11px*var(--ui-scale,1))] text-ink3 no-underline hover:text-ink2">
               {c.back}
             </Link>
-            <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{title}</h1>
+            <h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{title}</h1>
           </div>
           {children}
         </main>

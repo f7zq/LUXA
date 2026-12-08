@@ -65,7 +65,7 @@ export function Communities() {
   const posts = s.stress ? [] : c.activity.items.filter(() => filter !== 'comments');
 
   return (
-    <Shell path="/communities" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{c.title}</h1>}>
+    <Shell path="/communities" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{c.title}</h1>}>
       {/* C2 صار تبويبًا داخل C1 كما في 12-SITE-IA: نفس السطح، وصف الأقراص هو الموجود أصلًا. */}
       <ul className="mt-3 grid list-none grid-cols-2 gap-2 p-0">
         {[

@@ -36,7 +36,7 @@ export function Practice() {
   return (
     <Shell
       path="/practice"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{p.title}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{p.title}</h1>}
     >
       <div className="flex flex-col gap-3">
         <Eyebrow ar={p.kickerAr} en="" />

@@ -245,6 +245,8 @@ export const ROUTE_REDIRECTS: Record<string, string> = {
   '/security': '/settings/access',
   '/sessions': '/settings/access/devices',
   '/orders': '/settings/billing/invoices',
+  /* A payment address with no screen of its own opens the plan, not the 404. */
+  '/pay': '/settings/billing',
   '/profile/settings': '/settings/profile',
 };
 

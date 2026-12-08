@@ -3370,7 +3370,6 @@ export const sampleComments = {
 /* The 404 and the crash fallback. Both are reachable before any account exists, so their copy is neutral and
    addresses nobody in a gender. */
 export const notFound = {
-  figure: '404',
   title: 'الصفحة غير موجودة',
   body: 'هذا الرابط غير موجود أو تغيّر عنوانه.',
   home: 'العودة للرئيسية',

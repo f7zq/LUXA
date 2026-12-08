@@ -86,7 +86,7 @@ export function Points({ embedded = false }: { embedded?: boolean } = {}) {
     );
   if (embedded) return body;
   return (
-    <Shell path="/points" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+    <Shell path="/points" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{d.title}</h1>}>
       {body}
     </Shell>
   );

@@ -116,7 +116,7 @@ export function LibraryStory() {
   );
 
   return (
-    <Shell path="/library/story" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{title}</h1>}>
+    <Shell path="/library/story" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{title}</h1>}>
       <div className="flex flex-col gap-3">
 
 
@@ -201,9 +201,9 @@ export function LibraryStory() {
             {WORDS.map((w) => (
               <section key={w.id} className="card flex flex-col p-3">
                 <div className="flex items-center gap-2.5">
-                  <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover" />
+                  <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover lg:h-10 lg:w-12" />
                   <div className="min-w-0 flex-1">
-                    <b className="block font-en text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
+                    <b className="block whitespace-nowrap font-en text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                       {w.word}
                     </b>
                     <span className="block font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3" dir="ltr">

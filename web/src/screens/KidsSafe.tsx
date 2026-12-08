@@ -33,7 +33,7 @@ export function KidsSafe() {
   };
 
   return (
-    <Shell path="/kids-lock" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+    <Shell path="/kids-lock" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
         <section className="card flex flex-col gap-3 p-4">
           <div className="flex items-center gap-2.5">

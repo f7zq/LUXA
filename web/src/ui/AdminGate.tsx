@@ -13,7 +13,7 @@ export function AdminGate({ children }: { children: ReactNode }) {
   const nav = useNavigate();
   if (staffRole(s.profile.email)) return <>{children}</>;
   return (
-    <Shell path="/admin" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{c.gate.title}</h1>}>
+    <Shell path="/admin" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{c.gate.title}</h1>}>
       <section className="card flex flex-col items-start gap-2 p-4">
         <h2 className="m-0 text-sm2 font-bold text-ink">{c.gate.title}</h2>
         <p className="m-0 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink3">{c.gate.body}</p>

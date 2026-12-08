@@ -127,7 +127,7 @@ export function LessonWord() {
       path="/lesson/new-word"
       head={
         <>
-          <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">
+          <h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">
             {unit}
           </h1>
           <span className="ms-auto flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">

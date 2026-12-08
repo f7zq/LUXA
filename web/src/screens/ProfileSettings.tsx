@@ -265,7 +265,7 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
     <Shell
       path={standalone ? '/settings' : '/profile/settings'}
       head={
-        <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{standalone ? s.title : p.title}</h1>
+        <h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{standalone ? s.title : p.title}</h1>
       }
     >
       <div className="flex flex-col gap-3">
@@ -761,7 +761,9 @@ export function ProfileSettings({ standalone = false }: { standalone?: boolean }
                           >
                             <span className="flex min-w-0 flex-1 flex-col">
                               <b className={'text-[calc(12.5px*var(--ui-scale,1))] font-bold ' + (lang === v.code ? 'text-goldBright' : 'text-ink')}>{v.native}</b>
-                              <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{v.english}</span>
+                              {v.english !== v.native ? (
+                          <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{v.english}</span>
+                        ) : null}
                             </span>
                             {lang === v.code ? (
                               <span className="flex-none text-goldBright">

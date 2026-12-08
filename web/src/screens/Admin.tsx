@@ -149,7 +149,7 @@ export function Admin() {
   const [backupAt, setBackupAt] = useState<string | null>(null);
 
   return (
-    <Shell path="/admin" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{a.title}</h1>}>
+    <Shell path="/admin" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{a.title}</h1>}>
       <div className="flex flex-col gap-3">
         <p className="m-0 text-meta leading-[1.9] text-ink2">{a.sub}</p>
 
@@ -1171,7 +1171,7 @@ export function AdminReports() {
   return (
     <Shell
       path="/admin/reports"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{r.title}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{r.title}</h1>}
     >
       <div className="flex flex-col gap-3">
 

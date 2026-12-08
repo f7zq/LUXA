@@ -65,7 +65,7 @@ export function Speed() {
   };
 
   return (
-    <Shell path="/speed" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{s.title}</h1>}>
+    <Shell path="/speed" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{s.title}</h1>}>
       <div className="flex flex-col gap-3">
         <header className="flex flex-col gap-1 pt-1">
           <Eyebrow ar="" en={s.kicker} />

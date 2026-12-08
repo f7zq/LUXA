@@ -123,7 +123,7 @@ export function LevelTest({ embedded = false }: { embedded?: boolean } = {}) {
   );
   if (embedded) return inner;
   return (
-    <Shell path="/level-test" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{l.title}</h1>}>
+    <Shell path="/level-test" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{l.title}</h1>}>
       {inner}
     </Shell>
   );

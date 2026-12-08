@@ -67,7 +67,7 @@ export function Orders() {
     s === 'active' ? 'border-gold/50 text-goldBright' : s === 'rejected' ? 'border-line text-ink3/70' : s === 'canceled' ? 'border-line text-ink3' : 'border-line text-ink3';
 
   return (
-    <Shell path="/orders" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+    <Shell path="/orders" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
         <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.7] text-ink3">{d.sub}</p>
 

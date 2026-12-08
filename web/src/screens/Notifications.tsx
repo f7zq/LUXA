@@ -163,7 +163,7 @@ export function Notifications() {
       path="/notifications"
       head={
         <>
-          <h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{n.title}</h1>
+          <h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{n.title}</h1>
           <span className="ms-auto hidden flex-none text-[calc(11px*var(--ui-scale,1))] text-ink3 sm:inline">
             {unread} {n.unreadUnit}
           </span>

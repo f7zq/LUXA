@@ -45,7 +45,7 @@ export function Sessions() {
   const others = rows.filter((r) => !r.current).length;
 
   return (
-    <Shell path="/sessions" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+    <Shell path="/sessions" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{d.title}</h1>}>
       <div className="flex flex-col gap-3">
         <Eyebrow ar="" en={d.kicker} />
 

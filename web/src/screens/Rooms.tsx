@@ -14,7 +14,7 @@ export function Rooms() {
   return (
     <Shell
       path="/rooms"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{r.title}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{r.title}</h1>}
     >
       <div className="flex flex-col gap-3">
         <p className="m-0 text-meta leading-[1.9] text-ink3">{r.sub}</p>

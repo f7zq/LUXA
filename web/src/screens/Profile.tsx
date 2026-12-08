@@ -121,7 +121,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
     return (
       <Shell
         path="/profile"
-        head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.memberProfile.title}</h1>}
+        head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{t.memberProfile.title}</h1>}
       >
         <section className="card flex flex-col gap-1.5 p-4">
           <h1 className="m-0 text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{t.memberProfile.notFound}</h1>
@@ -134,7 +134,7 @@ export function Profile({ member: givenMember }: { member?: MemberView } = {}) {
   return (
     <Shell
       path="/profile"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{member ? member.name : p.title}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{member ? member.name : p.title}</h1>}
     >
       <div className="flex flex-col gap-3">
 

@@ -243,7 +243,7 @@ export function CommunityHub({ embedded = false }: { embedded?: boolean } = {}) 
   return (
     <Shell
       path="/community/hub"
-      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}
+      head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{d.title}</h1>}
     >
       {body}
     </Shell>
