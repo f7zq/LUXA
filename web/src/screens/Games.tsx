@@ -225,7 +225,14 @@ export function Games() {
                   <b className="block truncate text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.name}</b>
                 )}
                 <span className="flex items-center gap-1.5">
-                  <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.score}</span>
+                  {/* A bare «٢ – ١» does not say whose is which: each number carries its side. */}
+                  <span className="flex items-center gap-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">
+                    <span>{g.duelYou}</span>
+                    <bdi className="font-en">{d.score.split('–')[0].trim()}</bdi>
+                    <span aria-hidden="true">·</span>
+                    <span>{g.duelThem}</span>
+                    <bdi className="font-en">{(d.score.split('–')[1] || '').trim()}</bdi>
+                  </span>
                   {d.state === 'turn' ? (
                     <button
                       type="button"
@@ -346,8 +353,8 @@ export function Games() {
         {/* الرقم في التصنيف بيقود لصاحب الحساب نفسه وللطريق اللي بيرفعه */}
         <p className="m-0 mt-2 text-center text-[calc(10.5px*var(--ui-scale,1))] leading-[1.9] text-ink3">
           {g.yourPoints}{' '}
-          <b className="font-en text-ink2">{s.points === 0 ? '—' : num(s.points, lang)}</b>{' '}
-          <Link to="/points" className="font-semibold text-goldBright">
+          <b className="font-en text-ink2">{num(s.points, lang)}</b>{' '}
+          <Link to="/points" className="font-semibold text-goldBright underline underline-offset-4">
             {g.howPoints}
           </Link>
         </p>

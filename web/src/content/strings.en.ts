@@ -1866,6 +1866,8 @@ cards: [
     ],
     me: 'You',
     member: 'Member',
+    duelYou: 'You',
+    duelThem: 'Opponent',
   },
   learn: {
     title: 'Learn',

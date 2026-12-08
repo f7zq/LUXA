@@ -5,7 +5,9 @@ const HINDI = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 export function num(value: number | string, lang: string): string {
   const text = String(value);
   if (lang !== 'ar') return text;
-  return text.replace(/[0-9]/g, (d) => HINDI[Number(d)]);
+  /* The thousands separator belongs to the same numeral system as the digits: a Latin comma inside Arabic-Indic
+     digits reads as a different number, so the Arabic separator U+066C replaces it. */
+  return text.replace(/[0-9]/g, (d) => HINDI[Number(d)]).replace(/,/g, '\u066C');
 }
 
 /** عدّاد «٢ من ٣»: الشرطة المائلة تقلب الرقمين في العربي، فالعربي يقرأها بكلمة والإنجليزي يقرأها شرطة. */
