@@ -93,6 +93,9 @@ export type State = {
   clubs: string[];
   answers: Record<string, string>;
   recentSearches: string[];
+  /** The paths the reader opened, newest first, so the search screen offers a way back before a single letter
+      is typed. Only paths the search index knows are recorded. */
+  recentOpens?: { to: string; at: string }[];
   /** How far into each library piece the reader got, and when they were last in it. */
   reading: Record<string, { pct: number; at: string }>;
   stories: Story[];
@@ -160,6 +163,7 @@ const EMPTY: State = {
   clubs: [],
   answers: {},
   recentSearches: [],
+  recentOpens: [],
   reading: {},
   stories: [],
   storySeen: [],
@@ -417,6 +421,7 @@ export type Store = {
   toggleClub: (club: string) => void;
   setAnswer: (key: string, value: string) => void;
   rememberSearch: (q: string) => void;
+  rememberOpen: (to: string) => void;
   forgetSearches: () => void;
   markReading: (id: string, pct: number) => void;
   postStory: (body: string, author: string, initials: string) => Story;
@@ -519,6 +524,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         libraryOpens: (next.libraryOpens ?? []).slice(0, 40),
         storySeen: (next.storySeen ?? []).slice(0, 60),
         recentSearches: (next.recentSearches ?? []).slice(0, 6),
+        recentOpens: (next.recentOpens ?? []).slice(0, 8),
       };
       try {
         localStorage.setItem(KEY, JSON.stringify({ ...bounded(trimmed), version: STORAGE_VERSION }));
@@ -864,6 +870,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           return { ...p, recentSearches: [term, ...p.recentSearches.filter((x) => x !== term)].slice(0, 6) };
         }),
       forgetSearches: () => patch((p) => ({ ...p, recentSearches: [] })),
+      rememberOpen: (to) =>
+        patch((p) => {
+          const rest = (p.recentOpens ?? []).filter((r) => r.to !== to);
+          return { ...p, recentOpens: [{ to, at: new Date().toISOString() }, ...rest].slice(0, 8) };
+        }),
       markReading: (id, pct) =>
         patch((p) => ({
           ...p,

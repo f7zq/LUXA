@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MOCKUPS } from './mockups';
+import { SEARCH_ROWS } from './lib/searchIndex';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { AdminGate } from './ui/AdminGate';
@@ -16,6 +17,17 @@ import { useStore } from './store';
 import { kidsMode, blockedForKids } from './lib/kidsPlan';
 import { DeletedBar } from './ui/DeletedBar';
 import { Numerals } from './ui/Numerals';
+
+/* The paths the reader actually opened, kept for the search screen's list of what was opened last. Only a path the
+   search index can describe is recorded, so the list never offers a screen it cannot name. */
+function OpenTracker() {
+  const { pathname } = useLocation();
+  const { rememberOpen } = useStore();
+  useEffect(() => {
+    if (SEARCH_ROWS.some((r) => r.to === pathname)) rememberOpen(pathname);
+  }, [pathname, rememberOpen]);
+  return null;
+}
 
 /* Every screen is its own file, fetched when its address is opened, so the first page a visitor loads carries
    the frame and the front door only. While a screen is on its way the shell stays up and its middle column
@@ -335,6 +347,7 @@ export function App() {
       <DeletedBar />
       <Birthday />
       <Numerals />
+      <OpenTracker />
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/terms" element={<Terms />} />

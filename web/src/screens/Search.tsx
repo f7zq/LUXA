@@ -28,7 +28,7 @@ export function Search() {
   /* a search that arrives from another screen carries its term in the address, so the field opens on it
      instead of on the sample word */
   const [params] = useSearchParams();
-  const [q, setQ] = useState(params.get('q') ?? 'context');
+  const [q, setQ] = useState(params.get('q') ?? '');
   const [kind, setKind] = useState<Kind | 'all'>('all');
   const field = useRef<HTMLInputElement>(null);
   const submit = () => {
@@ -50,6 +50,18 @@ export function Search() {
   }, [q, d]);
 
   const shown = useMemo(() => (kind === 'all' ? matched : matched.filter((r) => r.kind === kind)), [matched, kind]);
+
+  /* Before a letter is typed the screen offers the paths that were opened last, named the way the index names
+     them, so the reader goes back where they were without searching for it */
+  const emptyQ = q.trim() === '';
+  const recentOpened = useMemo(() => {
+    if (!emptyQ) return [];
+    const byTo = new Map(RESULTS.map((r) => [r.to, r]));
+    return (s.recentOpens ?? [])
+      .map((o) => byTo.get(o.to))
+      .filter((r): r is Row => !!r)
+      .slice(0, 3);
+  }, [emptyQ, s.recentOpens]);
 
   /* a search that finds nothing offers the nearest word the index carries, in the language on screen */
   const suggestion = useMemo(() => {
@@ -167,7 +179,7 @@ export function Search() {
         ) : null}
 
         <StressStrip />
-        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress ? ' hidden' : '')}>
+        <div className={'flex flex-wrap items-center justify-end gap-1.5' + (s.stress || emptyQ ? ' hidden' : '')}>
           <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{d.filterLabel}</span>
           {(['all', ...KINDS] as const).map((k) => (
             <button
@@ -186,7 +198,7 @@ export function Search() {
           ))}
         </div>
 
-        {s.stress || shown.length === 0 ? null : (
+        {s.stress || emptyQ || shown.length === 0 ? null : (
           <span className="text-end text-[calc(10px*var(--ui-scale,1))] text-ink3">
             {fill(d[('results_' + new Intl.PluralRules(lang).select(shown.length)) as K], { n: shown.length })}
           </span>
@@ -194,6 +206,32 @@ export function Search() {
 
         {s.stress ? (
           <StressResults q={q} />
+        ) : emptyQ ? (
+          recentOpened.length ? (
+            <section className="card flex flex-col p-0" data-recent-opened="1">
+              <span className="px-3.5 pb-1 pt-2.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
+                {d.recentOpened}
+              </span>
+              {recentOpened.map((r, i) => (
+                <Link
+                  key={r.to}
+                  to={r.to}
+                  data-recent-to={r.to}
+                  className={'flex items-center gap-2.5 px-3.5 py-2.5' + (i ? ' border-t border-line' : '')}
+                >
+                  <span className="flex-none text-ink3">
+                    <Icon name="arrowUpRight" size={12} />
+                  </span>
+                  <span className="min-w-0 flex-1 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">
+                    {pick(r).gloss ? pick(r).term + ' · ' + pick(r).gloss : pick(r).term}
+                  </span>
+                  <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3">
+                    {d[('kind_' + r.kind) as K]}
+                  </span>
+                </Link>
+              ))}
+            </section>
+          ) : null
         ) : shown.length ? (
           <section className="card flex flex-col p-0">
             {shown.map((r, i) => {
