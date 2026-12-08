@@ -120,7 +120,7 @@ export function Library() {
   };
   const meta = (i: Item) => (
     <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-      {kindName(i.kind)} · {L.levelLead}{' '}
+      {kindName(i.kind)} ·{' '}
       <bdi dir="ltr" className="font-en">
         {i.level}
       </bdi>
