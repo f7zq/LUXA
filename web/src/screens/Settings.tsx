@@ -146,7 +146,7 @@ function Head({ title, n }: { title: string; n: number }) {
   return (
     <h1 className="m-0 flex min-w-0 items-baseline gap-2 text-title font-bold leading-[1.25] text-ink">
       <span className="truncate">{title}</span>
-      <span className="flex-none text-[11px] font-semibold text-ink3">{countText(n, t.settingsIA.counts)}</span>
+      <span className="flex-none text-[11px] font-semibold text-ink3">{' '}{countText(n, t.settingsIA.counts)}</span>
     </h1>
   );
 }
