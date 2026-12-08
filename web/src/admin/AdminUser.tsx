@@ -3,9 +3,10 @@ import { Link, useParams } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { adminApi, type AdminUser as User, type Lesson, type QueueItem, type Subscriber } from './api';
+import { useAdminNotes } from './local';
 
 /* ملف المستخدم — خمسة تبويبات: نظرة عامة، التقدّم، الاشتراك، النشاط في المجتمع، وملاحظات داخلية.
-   كل ما على الشاشة يصل من طبقة الخدمات، والملاحظات لا تُحفظ لأن الحفظ يحتاج خادمًا. */
+   كل ما على الشاشة يصل من طبقة الخدمات، والملاحظة الداخلية تُحفظ على هذا المتصفح بزر «حفظ الملاحظة». */
 
 type Tab = 'overview' | 'learning' | 'subscription' | 'community' | 'notes';
 const TABS: Tab[] = ['overview', 'learning', 'subscription', 'community', 'notes'];
@@ -20,7 +21,9 @@ export function AdminUser() {
   const [sub, setSub] = useState<Subscriber | null>(null);
   const [reports, setReports] = useState<QueueItem[]>([]);
   const [tab, setTab] = useState<Tab>('overview');
-  const [note, setNote] = useState('');
+  const [notes, setNotes] = useAdminNotes();
+  const [note, setNote] = useState<string>(() => notes[id] ?? '');
+  const [noteMsg, setNoteMsg] = useState('');
 
   useEffect(() => {
     let alive = true;
@@ -170,6 +173,24 @@ export function AdminUser() {
                     className="w-full resize-y rounded-[9px] border border-line bg-surface2 p-2.5 text-[calc(11.5px*var(--ui-scale,1))] leading-[1.8] text-ink outline-none focus:border-gold/60"
                   />
                 </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotes({ ...notes, [id]: note.trim() });
+                      setNoteMsg(c.support.noteSaved);
+                    }}
+                    disabled={note.trim() === (notes[id] ?? '')}
+                    className="h-9 rounded-[9px] bg-goldgrad px-4 text-[calc(11px*var(--ui-scale,1))] font-bold text-goldInk shadow-goldBtn disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-surface3 disabled:text-ink3 disabled:shadow-none"
+                  >
+                    {c.support.saveNote}
+                  </button>
+                  {noteMsg ? (
+                    <span role="status" className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright">
+                      {noteMsg}
+                    </span>
+                  ) : null}
+                </div>
                 <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.noteSave}</span>
               </section>
             ) : null}
