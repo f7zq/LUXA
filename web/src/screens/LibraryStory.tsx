@@ -72,6 +72,8 @@ export function LibraryStory() {
   const nav = useNavigate();
   const S = t.story;
   const [toast, setToast] = useState('');
+  /* الجملة اللي بتتقرأ دلوقتي بتتظلل، فيتابع القارئ بعينه اللي سمعه. */
+  const [said, setSaid] = useState<number | null>(null);
   const { s, markReading, toggleSavedWord } = useStore();
   /* الموضع يُحفظ مع القراءة نفسها ويُستأنف عند الفتح، بلا زر حفظ. */
   const restored = useRef(false);
@@ -165,6 +167,31 @@ export function LibraryStory() {
         <span key={i}>{part}</span>
       ),
     );
+  const sentences = body.map((par) => par.split(/(?<=[.!؟])\s+/).filter((x) => x.trim().length > 0));
+  const flatSentences = sentences.flat();
+  const speakStory = () => {
+    setSaid(0);
+    try {
+      const u = new SpeechSynthesisUtterance(flatSentences.join(' '));
+      u.lang = lang === 'ar' ? 'ar-EG' : 'en-GB';
+      /* الحدود اللي المتصفح بيعلنها هي اللي بتحرّك التظليل، مش مؤقت مخمّن. */
+      u.onboundary = (e: SpeechSynthesisEvent) => {
+        let acc = 0;
+        for (let i = 0; i < flatSentences.length; i += 1) {
+          acc += flatSentences[i].length + 1;
+          if (e.charIndex < acc) {
+            setSaid(i);
+            return;
+          }
+        }
+      };
+      u.onend = () => setSaid(null);
+      window.speechSynthesis.speak(u);
+    } catch {
+      setSaid(null);
+    }
+  };
+
   const toCards = () => {
     const added = WORDS.filter((w) => !s.wordsSaved.some((x) => x.word === w.word));
     added.forEach((w) => toggleSavedWord({ word: w.word, phonetic: w.phonetic, ar: w.meaningAr, en: w.meaningEn }));
@@ -207,7 +234,17 @@ export function LibraryStory() {
             <section className="relative h-[196px] overflow-hidden rounded-[12px] border border-line lg:h-[168px]">
               <img loading="lazy" decoding="async" onError={imgFailed} src={STORY.img} alt="" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/5 to-bg/5" />
-              <span className="absolute top-3 start-3">{play(body.join(' '), 'solid')}</span>
+              <span className="absolute top-3 start-3">
+                <button
+                  type="button"
+                  data-story-play
+                  onClick={speakStory}
+                  aria-label={S.listen}
+                  className="grid h-11 w-11 flex-none place-items-center rounded-full border border-gold/60 bg-bg/60 text-goldBright backdrop-blur"
+                >
+                  <Icon name="play" size={16} />
+                </button>
+              </span>
               <div className="absolute inset-x-0 bottom-2.5 flex flex-col items-start gap-0.5 px-3">
                 <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink">
                   {fill(S.readTime, { l: STORY.level, n: STORY.minutes })}
@@ -219,9 +256,18 @@ export function LibraryStory() {
             </section>
 
             <section className="card flex flex-col gap-2.5 p-3.5">
-              {body.map((p) => (
+              {body.map((p, pi) => (
                 <p key={p.slice(0, 12)} className="m-0 leading-[2] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>
-                  {highlight(p)}
+                  {sentences[pi]?.map((sent, k) => {
+                    const base = sentences.slice(0, pi).reduce((n, arr) => n + arr.length, 0);
+                    const idx = base + k;
+                    return (
+                      <span key={k} data-sent={idx} data-said={said === idx ? '1' : undefined} className={said === idx ? 'rounded bg-gold/15 text-goldBright' : undefined}>
+                        {highlight(sent)}
+                        {k < (sentences[pi]?.length ?? 0) - 1 ? ' ' : ''}
+                      </span>
+                    );
+                  })}
                 </p>
               ))}
             </section>
