@@ -4,7 +4,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { dueWords } from '../lib/progress';
 import { SuggestNote } from '../ui/LiveNumbers';
-import { num } from '../lib/numbers';
+import { count, num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Questions } from './Questions';
@@ -28,6 +28,8 @@ export function Practice() {
   /* the list is the reader's own words; this build tracks no mastery figure, so none is shown */
   const rows = mine.map((w) => ({ id: 'mine-' + w.word, word: w.word }));
   const due = dueWords(s);
+  /* سبب الاقتراح: أخطاء القارئ نفسه، مش جملة عامة. */
+  const missed = s.mistakes;
 
   return (
     <Shell
@@ -85,6 +87,25 @@ export function Practice() {
                 <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.75] text-ink3"><SuggestNote /></span>
               </span>
             </div>
+            {/* سبب الاقتراح مرئي: الكلمات التي أخطأ فيها القارئ نفسه، والجلسة تُبنى منها بضغطة. */}
+            {missed.length > 0 ? (
+              <>
+                <p className="m-0 mt-2 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+                  {p.suggest.reasonFmt.replace('{n}', count(missed.length, lang, p.suggest.wordForms))}
+                </p>
+                <ul className="m-0 mt-1.5 flex list-none flex-wrap gap-1.5 p-0">
+                  {missed.slice(0, 4).map((w) => (
+                    <li
+                      key={w.word}
+                      className="rounded-full border border-line bg-surface2 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink2"
+                      dir="ltr"
+                    >
+                      {w.word}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
             <button
               type="button"
               onClick={() => nav('/review')}
@@ -146,6 +167,19 @@ export function Practice() {
             >
               {p.words.cta}
             </button>
+          </section>
+
+          <section className="order-5 rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:order-4">
+            <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{p.schedule.title}</h2>
+            <p className="m-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{p.schedule.note}</p>
+            <ul className="m-0 mt-1.5 flex list-none flex-col gap-1.5 p-0">
+              {p.schedule.rows.map((row) => (
+                <li key={row.id} className="rounded-[10px] border border-line bg-surface2/40 px-2.5 py-2">
+                  <b className="block text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{row.label}</b>
+                  <span className="mt-0.5 block text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{row.effect}</span>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className="order-4 hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">

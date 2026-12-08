@@ -315,10 +315,12 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
       <div className="relative mx-auto mt-3 w-full max-w-[430px] flex-1 px-3.5 pb-2">
         <div className="relative h-full overflow-hidden rounded-xl border border-lineWarm bg-surface">
           {ownMode ? (
-            <span className="absolute inset-0 grid place-items-center bg-surface2">
-              <span className="grid h-14 w-14 place-items-center rounded-full border border-gold/40 text-gold">
-                <Icon name="plus" size={22} />
+            <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface2 px-6 text-center">
+              <span className="grid h-12 w-12 place-items-center rounded-full border border-gold/40 text-gold">
+                <Icon name="plus" size={20} />
               </span>
+              <b className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{t.home.storyNoMedia}</b>
+              <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{t.home.storyNoMediaNote}</span>
             </span>
           ) : (
             <img loading="lazy" decoding="async" onError={imgFailed} src={STORY_IMAGES[i % STORY_IMAGES.length]} alt="" className="absolute inset-0 h-full w-full object-cover" />
