@@ -2750,6 +2750,7 @@ cards: [
       endOthers: 'End all other sessions',
       ended: 'Session ended',
       endedAll: 'All other sessions ended',
+      otherNote: 'What you see here is this device only. Other devices need a server that keeps sessions, and they appear in this place once it exists.',
     },
     security: {
       title: 'Two-step verification',
