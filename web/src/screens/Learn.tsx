@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import type { IconName } from '../ui/icons';
@@ -263,6 +263,13 @@ export function Learn() {
               </span>
             ))}
           </div>
+          {/* قاعدة السلسلة في مكانها: كيف تُبنى، وما يحدث لو فات يوم */}
+          <p className="m-0 mt-2 text-[calc(9.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+            {l.streak.rule}{' '}
+            <Link to="/support" className="font-semibold text-goldBright">
+              {l.streak.ruleLink}
+            </Link>
+          </p>
         </section>
 
         <div className="hidden gap-2.5 lg:grid lg:grid-cols-3">

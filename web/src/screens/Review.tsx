@@ -8,6 +8,7 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { speak } from '../lib/speech';
 import { num } from '../lib/numbers';
 import { Link } from 'react-router-dom';
+import { useStored } from '../lib/useStored';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -16,7 +17,8 @@ import { Link } from 'react-router-dom';
 export function Review() {
   const { t, lang } = useI18n();
   const r = t.review;
-  const [i, setI] = useState(0);
+  /* الجولة تُستأنف من موضعها بعد الإغلاق: الموضع محفوظ على الجهاز لا في الذاكرة وحدها. */
+  const [i, setI] = useStored<number>('luxa-rv-i', 0);
   const [toast, setToast] = useState<string | null>(null);
   const { s, missWord, addPoints } = useStore();
   /* The reader's own words come first: what they skipped or finished in the lesson is what today's review

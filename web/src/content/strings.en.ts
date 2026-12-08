@@ -371,6 +371,8 @@ export const en: Dict = {
       sent: 'If that address is registered with us, the link will be in your inbox shortly.',
       errEmail: 'Enter a valid email address.',
       haveAccount: 'Have an account?',
+      helpLine: 'If the link expired or never arrived, ask for a new one from this same screen.',
+      helpLink: 'What if the link never arrives?',
       signIn: 'Sign in',
     },
     resetNew: {
@@ -1848,6 +1850,8 @@ cards: [
     streak: {
       label: '5 days in a row',
       week: 'This week',
+      rule: 'The streak grows by one day for every day you learn, and starts again after a day off.',
+      ruleLink: 'How is it counted?',
       units: {
         zero: 'days in a row',
         one: 'day in a row',

@@ -3,6 +3,7 @@ import { Shell } from '../ui/Shell';
 import { Toast } from '../ui/Toast';
 import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
+import { useStored } from '../lib/useStored';
 import { num } from '../lib/numbers';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -26,7 +27,8 @@ const TRIES = { done: 2, max: 3 };
 export function DailyAssessment() {
   const { t, lang } = useI18n();
   const d = t.daily;
-  const [idx, setIdx] = useState(0);
+  /* السؤال اللي وقف عنده محفوظ على الجهاز، فإغلاق الصفحة لا يرجّعه لأول سؤال. */
+  const [idx, setIdx] = useStored<number>('luxa-da-i', 0);
   const [picked, setPicked] = useState<number | null>(null);
   const [toast, setToast] = useState('');
   const say = (text: string) => {
