@@ -103,7 +103,6 @@ export function Communities() {
       {mode === 'hub' ? <CommunityHub embedded /> : (
       <>
       <div className="mt-3 flex items-baseline justify-between gap-2">
-        <h2 className="m-0 text-base2 font-bold text-ink">{c.yourTitle}</h2>
         <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">
           {cards.length === 0 ? zero(lang).none : `${cards.length} ${c.countUnit}`}
         </span>
