@@ -224,9 +224,16 @@ export function Flashcards() {
           <section data-round className="rounded-[12px] border border-gold/40 bg-gold/[0.08] px-3.5 py-3">
             <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{f.roundTitle}</h2>
             <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.9] text-ink2">
-              {f.roundBody
+              {(known + unsure === 0
+                ? f.roundBodyNone
+                : known === 0
+                  ? f.roundBodyUnsure
+                  : unsure === 0
+                    ? f.roundBodySure
+                    : f.roundBody
+              )
                 .replace('{k}', num(known, lang))
-                .replace('{u}', num(unsure, lang))
+                .replace('{u}', count(unsure, lang, f.cardFormsAcc))
                 .replace('{c}', count(known + unsure, lang, f.cardFormsAcc))}
             </p>
             <div className="mt-2.5 flex flex-col gap-2 lg:flex-row lg:items-center">

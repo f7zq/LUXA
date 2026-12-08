@@ -288,7 +288,7 @@ export function Learn() {
 
         <section className="card border-gold/45 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <Eyebrow ar={l.lesson.dayFmtAr.replace('{d}', String(day))} en={l.lesson.dayFmt.replace('{d}', String(day))} />
+            <Eyebrow ar={l.lesson.dayFmtAr.replace('{d}', num(day, lang))} en={l.lesson.dayFmt.replace('{d}', num(day, lang))} />
             <span className="rounded-full border border-line px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] text-ink2">{l.lesson.meta}</span>
           </div>
           <b className="mt-1.5 block text-[calc(14px*var(--ui-scale,1))] font-bold text-ink">{l.lesson.title}</b>
@@ -297,7 +297,7 @@ export function Learn() {
           </div>
           <div className="mt-1.5 flex items-baseline justify-between text-[calc(10px*var(--ui-scale,1))] text-ink3">
             <span>{l.lesson.path}</span>
-            <span>{l.lesson.stepsFmt.replace('{a}', String(steps)).replace('{b}', String(DAY_STEPS))}</span>
+            <span>{l.lesson.stepsFmt.replace('{a}', num(steps, lang)).replace('{b}', num(DAY_STEPS, lang))}</span>
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <button

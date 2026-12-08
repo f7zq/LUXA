@@ -8,12 +8,13 @@ import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { LessonStep, LessonSub } from '../ui/LiveNumbers';
 import { useStore } from '../store';
+import { num } from '../lib/numbers';
 
 /* 11 · 25 — /lesson. رحلتك التعليمية: هيرو «تابع من حيث وقفت»، المستويات، والوحدات بخطوات الدروس
    (عيب 18: الأرقام بترتيبها الصح، وعيب 32: كل وحدة بتفتح خطواتها). */
 
 export function Lesson() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const l = t.lesson;
   const nav = useNavigate();
   const { s } = useStore();
@@ -58,7 +59,7 @@ export function Lesson() {
                 finished >= PER_LEVEL
                   ? l.levelDone
                   : current || finished > 0
-                    ? l.levelProgress.replace('{a}', String(finished)).replace('{b}', String(PER_LEVEL))
+                    ? l.levelProgress.replace('{a}', num(finished, lang)).replace('{b}', num(PER_LEVEL, lang))
                     : l.levelLocked;
               return (
                 <li key={v.id} className="flex items-center gap-2">

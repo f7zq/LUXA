@@ -20,6 +20,7 @@ import { askPermission, permissionState } from '../notify';
 import { useTheme, THEME_CHOICES } from '../theme';
 import { discountOf, monthsOf, priceText, usePrices, type PlanId } from '../lib/prices';
 import { LIMIT_KEYS, useLimits } from '../lib/limits';
+import { num } from '../lib/numbers';
 
 /* 11 · الإعدادات — أربعة فصول وأحد عشر قسمًا، ولكل قسم مساره كما في 11-SETTINGS-IA.
    الشكل لم يتغيّر: البطاقة والصف والمفتاح والوسم والأزرار هي نفسها المستخدمة في الشاشات التي جاءت منها
@@ -2080,7 +2081,7 @@ export function SettingsBilling() {
                     {price === null ? (
                       <span className="text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{sb.priceUnset}</span>
                     ) : off === null ? null : (
-                      <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">{sb.off.replace('{n}', String(off))}</span>
+                      <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright">{sb.off.replace('{n}', num(off, lang))}</span>
                     )}
                     <ul className="m-0 flex list-none flex-col gap-1 p-0">
                       {LIMIT_KEYS.map((k) => (

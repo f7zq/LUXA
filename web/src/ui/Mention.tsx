@@ -9,6 +9,7 @@ import { handleOf, members } from '../content/members';
 import { applyMention, mentionQuery, splitMentions } from '../lib/mentions';
 import { ObjectMenu, type MenuItem } from './ObjectMenu';
 import { Toast } from './Toast';
+import { num } from '../lib/numbers';
 
 /* The field every comment box uses. A mention is a token, not text: a handle written at the start of the value is
    lifted out of the input and drawn as a gold chip carrying the member's name, so a reply reads as being to that
@@ -337,7 +338,7 @@ export function CommentThread({
 }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   /* The «···» menu on a comment: the same actions a post carries, and edit and delete only on the reader's own. */
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const d = t.objectActions;
   const { s, toggleSave, toggleHide, toggleMute, toggleBlock, report, editComment, deleteComment } = useStore();
   const [toast, setToast] = useState('');
@@ -559,7 +560,7 @@ export function CommentThread({
                     className="mt-1 flex items-center gap-1.5 text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright"
                   >
                     <span aria-hidden="true" className="h-px w-4 bg-gold/50" />
-                    {open[row.id] ? hideRepliesLabel : showRepliesLabel.replace('{n}', String(answers.length))}
+                    {open[row.id] ? hideRepliesLabel : showRepliesLabel.replace('{n}', num(answers.length, lang))}
                   </button>
                   {open[row.id] ? (
                     <ul className="m-0 ms-6 mt-1.5 flex list-none flex-col gap-1.5 border-s-2 border-s-gold/60 ps-2.5">
@@ -592,7 +593,7 @@ export function CommentThread({
                   <span aria-hidden="true" className="h-px w-4 bg-gold/50" />
                   {open[row.id]
                     ? hideRepliesLabel
-                    : showRepliesLabel.replace('{n}', String(answers.length))}
+                    : showRepliesLabel.replace('{n}', num(answers.length, lang))}
                 </button>
                 {open[row.id] ? (
                   <ul className="m-0 ms-6 mt-1.5 flex list-none flex-col gap-1.5 border-s-2 border-s-gold/60 ps-2.5">

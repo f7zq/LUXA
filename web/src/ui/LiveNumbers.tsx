@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
+import { count, num } from '../lib/numbers';
 import { dueWords, planDay } from '../lib/progress';
 
 /* The learning sentences carry numbers, and a number in a sentence is a claim about this account. Each one is a
@@ -14,7 +15,7 @@ function useLive() {
 }
 
 export function LearningLine() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { day, due, done } = useLive();
   /* with nothing behind it there is no progress to describe: the line becomes one clear way in */
   if (day <= 1 && due === 0 && done === 0) {
@@ -29,34 +30,45 @@ export function LearningLine() {
   }
   return (
     <p className="mb-3 text-meta leading-[1.8] text-ink3">
-      {t.side.learningFmt.replace('{d}', String(day)).replace('{n}', String(due))}
+      {due === 0
+        ? t.side.learningFmtZero.replace('{d}', num(day, lang))
+        : t.side.learningFmt
+            .replace('{d}', num(day, lang))
+            .replace('{n}', count(due, lang, t.side.wordForms))}
     </p>
   );
 }
 
 export function LessonSub() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { due } = useLive();
   /* zero is not "0 words" in Arabic: it gets its own sentence */
   if (due === 0) return <>{t.lesson.hero.subNone}</>;
-  return <>{t.lesson.hero.subFmt.replace('{n}', String(due))}</>;
+  return <>{t.lesson.hero.subFmt.replace('{n}', count(due, lang, t.side.wordForms))}</>;
 }
 
 export function LessonStep() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { done } = useLive();
-  return <>{t.lesson.hero.stepFmt.replace('{a}', String(Math.min(done + 1, 12))).replace('{b}', '12')}</>;
+  return (
+    <>
+      {t.lesson.hero.stepFmt
+        .replace('{a}', num(Math.min(done + 1, 12), lang))
+        .replace('{b}', num(12, lang))}
+    </>
+  );
 }
 
 export function LessonReview() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { due } = useLive();
-  return <>{t.lesson.hero.reviewFmt.replace('{n}', String(due))}</>;
+  if (due === 0) return <>{t.lesson.hero.reviewNone}</>;
+  return <>{t.lesson.hero.reviewFmt.replace('{n}', count(due, lang, t.side.wordFormsAcc))}</>;
 }
 
 export function SuggestNote() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { due } = useLive();
   if (due === 0) return <>{t.practice.suggest.noteNone}</>;
-  return <>{t.practice.suggest.noteFmt.replace('{n}', String(due))}</>;
+  return <>{t.practice.suggest.noteFmt.replace('{n}', count(due, lang, t.side.wordForms))}</>;
 }
