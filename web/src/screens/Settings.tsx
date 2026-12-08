@@ -11,6 +11,7 @@ import { downscaleAvatar } from '../avatar';
 import { checkUsername, cleanUsername, HANDLE_PREFIX } from '../accountCrypto';
 import { LANGS } from '../locales';
 import { imgFailed } from '../ui/img';
+import { askPermission, permissionState } from '../notify';
 
 /* 11 · الإعدادات — أربعة فصول وأحد عشر قسمًا، ولكل قسم مساره كما في 11-SETTINGS-IA.
    الشكل لم يتغيّر: البطاقة والصف والمفتاح والوسم والأزرار هي نفسها المستخدمة في الشاشات التي جاءت منها
@@ -34,7 +35,7 @@ const HOME: Partial<Record<SectionKey, string>> = {
   access: '/settings/access',
   profile: '/settings/profile',
   privacy: '/settings/privacy',
-  notifications: '/notifications',
+  notifications: '/settings/notifications',
   community: '/profile/settings',
   appearance: '/profile/settings',
   billing: '/subscription',
@@ -1017,6 +1018,173 @@ export function SettingsPrivacy() {
               ))}
             </div>
           </div>
+          <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
+        </Section>
+
+        <button
+          type="button"
+          onClick={() => nav('/settings')}
+          className="h-10 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+        >
+          {t.settingsIA.title}
+        </button>
+      </div>
+      <Toast text={toast} />
+    </Shell>
+  );
+}
+
+/* T4 · الإشعارات — ثمانية إعدادات على /settings/notifications.
+   القنوات، والأنواع، والإيقاع، وساعة الملخص، وساعات الهدوء، والإيقاف المؤقت، والأمان والفواتير، والنشرة.
+   نفس مفردات الشاشة القديمة: صف المفتاح، كبسولة الاختيار، صندوق الإدخال، وسطر الملاحظة. */
+export function SettingsNotifications() {
+  const { t } = useI18n();
+  const a = t.settingsIA.notif;
+  const nav = useNavigate();
+  const [toast, setToast] = useState('');
+  const [perm, setPerm] = useState(permissionState());
+  const [v, setV] = useStored<Record<string, string | boolean>>('luxa-notif-ia', {
+    inapp: true,
+    email: true,
+    rhythm: 'instant',
+    digestHour: '20:00',
+    quietFrom: '23:00',
+    quietTo: '07:00',
+    pause: 'off',
+    news: false,
+  });
+  const [types, setTypes] = useStored<Record<string, boolean>>('luxa-notif-types-ia', {
+    comments: true, likes: true, followers: true, mentions: true, messages: true, friends: true,
+    rooms: false, community: true, challenges: false, learning: true, announce: true, invoices: true,
+  });
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const set = (k: string, val: string | boolean) => {
+    setV({ ...v, [k]: val });
+    say(t.profile.settings.saved);
+  };
+  const keys = ['comments', 'likes', 'followers', 'mentions', 'messages', 'friends', 'rooms', 'community', 'challenges', 'learning', 'announce', 'invoices'];
+  const pauseOptions = [
+    { key: 'off', label: a.pauseOff },
+    { key: 'day', label: a.day },
+    { key: 'week', label: a.week },
+    { key: 'month', label: a.month },
+  ];
+  const rhythmOptions = [
+    { key: 'instant', label: a.instant },
+    { key: 'digest', label: a.digest },
+  ];
+  const timeInput = (key: string, label: string) => (
+    <label className="flex flex-1 items-center gap-2">
+      <span className="text-[10.5px] font-semibold text-ink2">{label}</span>
+      <input
+        type="time"
+        value={String(v[key])}
+        onChange={(e) => set(key, e.target.value)}
+        aria-label={label}
+        dir="ltr"
+        className="h-10 min-w-0 flex-1 rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none"
+      />
+    </label>
+  );
+
+  return (
+    <Shell
+      path="/settings/notifications"
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{t.settingsIA.sections.notifications}</h1>}
+    >
+      <div className="flex flex-col gap-4">
+        <Section title={a.channels}>
+          <ToggleRow title={a.inapp} sub={a.inappSub} on={Boolean(v.inapp)} onChange={() => set('inapp', !v.inapp)} />
+          <ToggleRow title={a.email} sub={a.emailSub} on={Boolean(v.email)} onChange={() => set('email', !v.email)} />
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{a.push}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">
+                {perm === 'unsupported' ? t.profile.settings.browser.unsupported : perm === 'denied' ? t.profile.settings.browser.denied : perm === 'granted' ? t.profile.settings.browser.on : a.pushSub}
+              </span>
+            </span>
+            {perm === 'unsupported' ? null : (
+              <Switch
+                on={perm === 'granted'}
+                label={a.push}
+                onChange={() => {
+                  if (perm === 'granted') {
+                    setPerm('default');
+                    return;
+                  }
+                  void askPermission().then((next) => setPerm(next));
+                }}
+              />
+            )}
+          </div>
+        </Section>
+
+        <Section title={a.types}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span className="text-[10.5px] leading-[1.75] text-ink3">{a.typesSub}</span>
+            <div className="grid grid-cols-3 gap-1.5">
+              {a.types12.map((label, i) => {
+                const k = keys[i];
+                const on = types[k] ?? true;
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setTypes({ ...types, [k]: !on });
+                      say(t.profile.settings.saved);
+                    }}
+                    className={
+                      'h-8 rounded-full px-2 text-[10.5px] font-semibold ' +
+                      (on ? 'bg-goldgrad text-goldInk' : 'border border-line bg-surface2 text-ink2')
+                    }
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </Section>
+
+        <Section title={a.rhythm}>
+          <PillRow title={a.rhythm} sub={a.digestSub} value={String(v.rhythm)} options={rhythmOptions} onPick={(k) => set('rhythm', k)} />
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.digestHour}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.digestHourSub}</span>
+            </span>
+            <div className="flex gap-2">{timeInput('digestHour', a.digestHour)}</div>
+          </div>
+        </Section>
+
+        <Section title={a.quiet}>
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <span>
+              <b className="block text-[12.5px] font-bold text-ink">{a.quiet}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.quietSub}</span>
+            </span>
+            <div className="flex gap-2">
+              {timeInput('quietFrom', a.from)}
+              {timeInput('quietTo', a.to)}
+            </div>
+          </div>
+          <PillRow title={a.pause} sub={a.pauseSub} value={String(v.pause)} options={pauseOptions} onPick={(k) => set('pause', k)} />
+        </Section>
+
+        <Section title={a.fixed}>
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <span className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{a.fixed}</b>
+              <span className="block text-[10.5px] leading-[1.75] text-ink3">{a.fixedSub}</span>
+            </span>
+            <Switch on label={a.fixed} onChange={() => say(a.fixedReason)} />
+          </div>
+          <ToggleRow title={a.news} sub={a.newsSub} on={Boolean(v.news)} onChange={() => set('news', !v.news)} />
           <p className="m-0 border-t border-line px-3.5 py-2.5 text-[10.5px] leading-[1.8] text-ink3">{a.local}</p>
         </Section>
 
