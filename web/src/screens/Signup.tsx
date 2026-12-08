@@ -362,7 +362,20 @@ export function Signup() {
                 </button>
               </span>
               {errText('password') ?? (
-                <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{d.rules}</span>
+                <ul className="m-0 flex list-none flex-col gap-0.5 p-0" aria-live="polite">
+                  {d.ruleList.map((label, i) => (
+                    <li
+                      key={label}
+                      className={
+                        'flex items-center gap-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] ' +
+                        (rules[i] ? 'text-ok' : 'text-ink3')
+                      }
+                    >
+                      <span aria-hidden="true">{rules[i] ? '✓' : '○'}</span>
+                      {label}
+                    </li>
+                  ))}
+                </ul>
               )}
               <span className="flex gap-1" aria-hidden="true">
                 {rules.map((ok, i) => (

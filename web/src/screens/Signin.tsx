@@ -137,6 +137,13 @@ export function Signin() {
               {a.create}
             </Link>
           </p>
+
+          <p className="mb-0 mt-2 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+            {a.helpLead}{' '}
+            <Link to="/support" className="font-semibold text-goldBright">
+              {a.helpLink}
+            </Link>
+          </p>
         </div>
       </main>
     </div>
