@@ -11,7 +11,7 @@ import { num, ofCount } from '../lib/numbers';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
-import { speak } from '../lib/speech';
+import { useSpeaker } from '../lib/speech';
 
 /* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
    والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
@@ -85,6 +85,12 @@ export function LessonWord() {
   const rec = { word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en };
   const ahead = AHEAD.filter((a) => a.word !== w.word);
   const unit = lang === 'ar' ? UNIT.ar : UNIT.en;
+  /* نفس السمّاع المستخدم في بقية الشاشات: حالة تشغيل، وإيقاف بنفس الزر، ورسالة لو المتصفح بلا صوت. */
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(null), 2200);
+  };
+  const speaker = useSpeaker(say, t.failure.speakNone);
 
 
   const skip = () => {
@@ -206,8 +212,9 @@ export function LessonWord() {
                   word={w.word}
                   phonetic={w.phonetic}
                   level={w.level}
-                  onPlay={() => speak(w.word)}
-                  playLabel={l.play}
+                  onPlay={() => speaker.toggle('word', w.word)}
+                  playLabel={speaker.active === 'word' ? t.failure.speakStop : l.play}
+                  playing={speaker.active === 'word'}
                 />
                 <p className="m-0 text-center leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>{lang === 'ar' ? w.ar : w.en}</p>
               </>
@@ -233,11 +240,16 @@ export function LessonWord() {
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      onClick={() => speak(w.example)}
-                      aria-label={l.playExample}
-                      className="grid h-8 w-8 place-items-center rounded-full border border-line text-ink3"
+                      onClick={() => speaker.toggle('example', w.example)}
+                      aria-label={speaker.active === 'example' ? t.failure.speakStop : l.playExample}
+                      aria-pressed={speaker.active === 'example'}
+                      data-speak={speaker.active === 'example' ? 'on' : 'off'}
+                      className={
+                        'grid h-8 w-8 place-items-center rounded-full border ' +
+                        (speaker.active === 'example' ? 'border-gold/70 text-goldBright' : 'border-line text-ink3')
+                      }
                     >
-                      <Icon name="play" size={11} />
+                      <Icon name={speaker.active === 'example' ? 'stop' : 'play'} size={11} />
                     </button>
                     <span className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{l.exampleLabel}</span>
                   </div>
@@ -292,17 +304,21 @@ export function LessonWord() {
                 <div className="mt-2 flex flex-col gap-2">
                   <button
                     type="button"
-                    onClick={() => speak(w.word)}
+                    onClick={() => speaker.toggle('word', w.word)}
+                    aria-pressed={speaker.active === 'word'}
+                    data-speak={speaker.active === 'word' ? 'on' : 'off'}
                     className="h-11 rounded-[11px] border border-gold/45 bg-surface2 text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright"
                   >
-                    {l.play} · {w.phonetic}
+                    {speaker.active === 'word' ? t.failure.speakStop : l.play} · {w.phonetic}
                   </button>
                   <button
                     type="button"
-                    onClick={() => speak(w.example)}
+                    onClick={() => speaker.toggle('example', w.example)}
+                    aria-pressed={speaker.active === 'example'}
+                    data-speak={speaker.active === 'example' ? 'on' : 'off'}
                     className="h-11 rounded-[11px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
-                    {l.playExample}
+                    {speaker.active === 'example' ? t.failure.speakStop : l.playExample}
                   </button>
                 </div>
               </section>

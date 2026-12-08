@@ -36,6 +36,7 @@ export function MediaCard({
   onPlay,
   playLabel,
   level,
+  playing = false,
 }: {
   src: string;
   word: string;
@@ -43,6 +44,8 @@ export function MediaCard({
   onPlay: () => void;
   playLabel: string;
   level?: string;
+  /* A button that is reading aloud shows a stop, so the same tap can end it. */
+  playing?: boolean;
 }) {
   return (
     <section className="relative overflow-hidden rounded-[14px] border border-line">
@@ -52,9 +55,14 @@ export function MediaCard({
         type="button"
         onClick={onPlay}
         aria-label={playLabel}
-        className="absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-white/40 bg-black/35 text-white backdrop-blur"
+        aria-pressed={playing}
+        data-speak={playing ? 'on' : 'off'}
+        className={
+          'absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full border bg-black/35 backdrop-blur ' +
+          (playing ? 'border-gold/80 text-goldBright' : 'border-white/40 text-white')
+        }
       >
-        <Icon name="play" size={14} />
+        <Icon name={playing ? 'stop' : 'play'} size={14} />
       </button>
       {level ? (
         <span className="absolute bottom-3 end-3 rounded-full border border-white/35 bg-black/35 px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-white backdrop-blur">

@@ -7,6 +7,7 @@ import { useStored } from '../lib/useStored';
 import { useStore } from '../store';
 import { Link } from 'react-router-dom';
 import { ofCount, pct, num } from '../lib/numbers';
+import { canSpeak, useSpeaker } from '../lib/speech';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 
@@ -52,15 +53,11 @@ export function DailyAssessment() {
   };
   const item = ITEMS[idx];
 
+  /* نفس السمّاع المستخدم في بقية الشاشات، والعدّاد لا يزيد إلا لو الصوت اشتغل فعلًا. */
+  const speaker = useSpeaker(say, t.failure.speakNone);
   const speak = () => {
-    setListens((n) => n + 1);
-    try {
-      const u = new SpeechSynthesisUtterance(item.sentence.replace('____', 'blank'));
-      u.lang = 'en-GB';
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* no speech in this browser */
-    }
+    if (!speaker.active && canSpeak()) setListens((n) => n + 1);
+    speaker.toggle('sentence', item.sentence.replace('____', 'blank'));
   };
 
   const next = () => {
@@ -116,10 +113,15 @@ export function DailyAssessment() {
               <button
                 type="button"
                 onClick={speak}
-                className="flex h-9 items-center gap-2 rounded-full border border-gold/60 px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright"
+                aria-pressed={speaker.active === 'sentence'}
+                data-speak={speaker.active === 'sentence' ? 'on' : 'off'}
+                className={
+                  'flex h-9 items-center gap-2 rounded-full border px-3 text-[calc(10.5px*var(--ui-scale,1))] font-semibold ' +
+                  (speaker.active === 'sentence' ? 'border-gold bg-gold/15 text-goldBright' : 'border-gold/60 text-goldBright')
+                }
               >
-                <Icon name="play" size={12} />
-                {d.listen}
+                <Icon name={speaker.active === 'sentence' ? 'stop' : 'play'} size={12} />
+                {speaker.active === 'sentence' ? t.failure.speakStop : d.listen}
               </button>
               <span className="text-[calc(9px*var(--ui-scale,1))] text-ink3">{d.audioNote}</span>
             </div>
