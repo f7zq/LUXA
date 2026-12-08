@@ -43,6 +43,10 @@ export type State = {
       email addresses: a name in a list is not a permission, and an address is not an identity. */
   role?: '' | 'owner' | 'admin' | 'editor' | 'moderator';
   profile: { name: string; firstName: string; familyName: string; username: string; email: string; phone: string; bio: string; birthDate: string; gender: 'female' | 'male' | ''; country: string; governorate: string; avatar: string; leaderboard: boolean };
+  /** How the reader's name appears on the leaderboards: their own name, a pseudonym they choose, or nothing.
+      Nobody is forced onto a board under their real name. */
+  boardName?: 'name' | 'alias' | 'hidden';
+  boardAlias?: string;
   account: Account | null;
   signedIn: boolean;
   verification: { status: VerificationStatus; requestedAt: string | null };
@@ -439,6 +443,8 @@ export type Store = {
   postStory: (body: string, author: string, initials: string) => Story;
   addFeedback: (story: string, kind: 'good' | 'fix', text: string, author: string, initials: string) => void;
   /** Classify one post for readers. Independent of the moderator's other marks on the same post. */
+  setBoardName: (mode: 'name' | 'alias' | 'hidden') => void;
+  setBoardAlias: (alias: string) => void;
   toggleStoryFlag: (story: string, flag: 'spoiler' | 'sensitive') => void;
   toggleClap: (story: string) => void;
   setProfile: (patch: Partial<State['profile']>) => void;
@@ -915,6 +921,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           const current = p.feedback[story] ?? { good: [], fix: [] };
           return { ...p, feedback: { ...p.feedback, [story]: { ...current, [kind]: [entry, ...current[kind]] } } };
         }),
+      setBoardName: (mode) => patch((p) => ({ ...p, boardName: mode })),
+      setBoardAlias: (alias) => patch((p) => ({ ...p, boardAlias: alias })),
       toggleStoryFlag: (story, flag) =>
         patch((p) => {
           const all = p.storyFlags ?? {};

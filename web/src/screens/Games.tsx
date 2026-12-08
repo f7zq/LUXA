@@ -79,7 +79,10 @@ export function Games() {
   const level = 1 + Math.floor(s.points / 100);
   const inLevel = s.points % 100;
   /* صف «أنت» بيقرا من الحساب: الاسم من الملف والنقاط من المتجر، ولو مفيش حساب الصف مايتعرضش خالص */
-  const meName = (s.profile.name || '').trim();
+  /* The board shows the name the reader chose in settings: their own, a pseudonym, or none at all. */
+  const boardMode = s.boardName ?? 'name';
+  const meName =
+    boardMode === 'hidden' ? '' : boardMode === 'alias' ? (s.boardAlias || '').trim() : (s.profile.name || '').trim();
   const board = g.board
     .map((r) => (r.id === 'b4' ? { ...r, name: meName || r.name, points: s.points } : r))
     .filter((r) => (r.id === 'b4' ? Boolean(meName) : true));

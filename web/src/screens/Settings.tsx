@@ -1112,7 +1112,7 @@ export function SettingsPrivacy() {
   const a = t.settingsIA.privacy2;
   const p = t.settingsIA.profile;
   const nav = useNavigate();
-  const { s: store } = useStore();
+  const { s: store, setBoardName, setBoardAlias } = useStore();
   const [toast, setToast] = useState('');
   const [v, setV] = useStored<Record<string, string | boolean>>('luxa-privacy-ia', {
     msg: 'followers',
@@ -1166,6 +1166,30 @@ export function SettingsPrivacy() {
         <Section title={a.show}>
           <ToggleRow title={a.country} sub={a.countrySub} on={Boolean(v.country)} onChange={() => set('country', !v.country)} />
           <ToggleRow title={a.stats} sub={a.statsSub} on={Boolean(v.stats)} onChange={() => set('stats', !v.stats)} />
+          {/* A board name is a choice, not a default: the reader picks their name, a pseudonym, or none. */}
+          <PillRow
+            title={a.board}
+            sub={a.boardSub}
+            value={store.boardName ?? 'name'}
+            options={[
+              { key: 'name', label: a.boardName },
+              { key: 'alias', label: a.boardAlias },
+              { key: 'hidden', label: a.boardHidden },
+            ]}
+            onPick={(k) => setBoardName(k as 'name' | 'alias' | 'hidden')}
+          />
+          {store.boardName === 'alias' ? (
+            <label className="flex flex-col gap-1 px-3.5 pb-3">
+              <span className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{a.boardAliasLabel}</span>
+              <input
+                type="text"
+                value={store.boardAlias ?? ''}
+                onChange={(e) => setBoardAlias(e.target.value)}
+                className="min-h-9 rounded-[8px] border border-line bg-surface2 px-3 text-[calc(12px*var(--ui-scale,1))] text-ink"
+              />
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{a.boardAliasHint}</span>
+            </label>
+          ) : null}
           <ToggleRow title={a.lastSeen} sub={a.lastSeenSub} on={Boolean(v.lastSeen)} onChange={() => set('lastSeen', !v.lastSeen)} />
           <ToggleRow title={a.typing} sub={a.typingSub} on={Boolean(v.typing)} onChange={() => set('typing', !v.typing)} />
           <ToggleRow title={a.read} sub={a.readSub} on={Boolean(v.read)} onChange={() => set('read', !v.read)} />
