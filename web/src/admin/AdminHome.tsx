@@ -83,12 +83,15 @@ export function AdminHome() {
   /* #150: لوحة واحدة تجمع كل ما ينتظر قرارًا، مرتّبة بالأولوية: المال، ثم الإشراف، ثم الدعم، ثم المحتوى.
      كل سطر يقود إلى شاشته المفلترة، والقائمة من بيانات اللوحة نفسها لا من نص ثابت. */
   const attention = [
-    ...adminData.transactions().filter((r) => r.state === 'failed').map((r) => ({ key: `f-${r.id}`, rank: 1, what: c.home.attention.failedPay, who: r.user, when: r.at, to: '/admin/billing' })),
-    ...adminData.transactions().filter((r) => r.state === 'pending').map((r) => ({ key: `p-${r.id}`, rank: 2, what: c.home.attention.pendingPay, who: r.user, when: r.at, to: '/admin/billing' })),
-    ...adminData.queue().map((q) => ({ key: `q-${q.id}`, rank: 3, what: c.home.attention.report, who: q.author, when: q.at, to: '/admin/community' })),
-    ...tickets.filter((t) => t.state !== 'closed').map((t) => ({ key: `t-${t.id}`, rank: 4, what: c.home.attention.ticket, who: t.subject, when: t.at, to: '/admin/support?state=open' })),
-    ...adminData.lessons().filter((l) => l.state === 'draft').map((l) => ({ key: `d-${l.id}`, rank: 5, what: c.home.attention.draft, who: l.title, when: l.updatedAt, to: '/admin/content' })),
+    ...adminData.transactions().filter((r) => r.state === 'failed').map((r) => ({ key: `f-${r.id}`, rank: 1, what: c.home.attention.failedPay, who: `#TX-${r.id.replace(/^t-/, '')}`, when: r.at, to: '/admin/billing' })),
+    ...adminData.transactions().filter((r) => r.state === 'pending').map((r) => ({ key: `p-${r.id}`, rank: 2, what: c.home.attention.pendingPay, who: `#TX-${r.id.replace(/^t-/, '')}`, when: r.at, to: '/admin/billing' })),
+    ...adminData.queue().map((q) => ({ key: `q-${q.id}`, rank: 3, what: c.home.attention.report, who: `#RP-${q.id.replace(/^q-/, '')}`, when: q.at, to: '/admin/community' })),
+    ...tickets.filter((t) => t.state !== 'closed').map((t) => ({ key: `t-${t.id}`, rank: 4, what: c.home.attention.ticket, who: `#TK-${t.id.replace(/^k-/, '')}`, when: t.at, to: '/admin/support?state=open' })),
+    ...adminData.lessons().filter((l) => l.state === 'draft').map((l) => ({ key: `d-${l.id}`, rank: 5, what: c.home.attention.draft, who: `#LS-${l.id.replace(/^l-/, '')}`, when: l.updatedAt, to: '/admin/content' })),
   ].sort((x, y) => x.rank - y.rank);
+
+  /* #151: السجل من بيانات اللوحة، وآخر خمسة أفعال فقط في الرئيسية. */
+  const recent = adminData.audit().slice(0, 3);
 
   return (
     <AdminShell section="home" title={c.home.title}>
@@ -157,6 +160,29 @@ export function AdminHome() {
               })}
         </div>
 
+        {/* #151: آخر الأفعال في الصفحة الأولى نفسها، لا مدفونة في تبويب داخل الإعدادات. */}
+        <section aria-labelledby="admin-recent" className="card flex flex-col gap-2 p-3.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <b id="admin-recent" className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{c.home.recent.title}</b>
+            <Link to="/admin/settings?tab=audit" className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-goldBright underline underline-offset-4">
+              {c.home.recent.all}
+            </Link>
+          </div>
+          {recent.length === 0 ? (
+            <span className="rounded-[9px] border border-line bg-surface2 px-3 py-2 text-[calc(11px*var(--ui-scale,1))] text-ink2">{c.home.recent.empty}</span>
+          ) : (
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+              {recent.map((r) => (
+                <li key={r.id} className="flex flex-wrap items-baseline justify-between gap-x-2 border-b border-line/60 pb-1.5 last:border-0 last:pb-0">
+                  <span className="min-w-0 text-[calc(11px*var(--ui-scale,1))] text-ink2">
+                    <span className="text-ink3">{dateTimeLabel(r.at, lang)}</span> · {r.action} · <span className="text-ink3">#AU-{r.id.replace(/^a-/, '')}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
         <section className="card flex flex-col gap-2 p-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <b className="text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{c.home.chart}</b>
@@ -202,7 +228,7 @@ export function AdminHome() {
                 {stats.activity.map((row, i) => (
                   <li key={i} className="flex items-center gap-2 border-b border-line py-2 last:border-0">
                     <span className="min-w-0 flex-1 truncate text-[calc(11.5px*var(--ui-scale,1))] text-ink2">
-                      {c.home.activityRows[row.key]} · {row.who}
+                      {c.home.activityRows[row.key]} · #AC-{String(i + 1).padStart(2, '0')}
                     </span>
                     <span dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                       {dateTimeLabel(row.at, lang)}

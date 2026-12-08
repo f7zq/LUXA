@@ -42,6 +42,12 @@ const ar = {
   home: {
     title: 'الرئيسية',
     lead: 'ما يحدث في الموقع اليوم، وما يحتاج إجراءً منك.',
+    recent: {
+      title: 'آخر الأفعال',
+      lead: 'ما جرى على الموقع مؤخرًا: من فعله، وماذا، ومتى. السجل الكامل في الإعدادات.',
+      empty: 'لا فعل مسجّل بعد.',
+      all: 'السجل كامل',
+    },
     attention: {
       title: 'يحتاج تدخلك',
       lead: 'كل ما ينتظر قرارًا في مكان واحد، والأولوية من فوق لتحت: المال، ثم الإشراف، ثم الدعم، ثم المحتوى.',
@@ -370,6 +376,12 @@ const en: typeof ar = {
   home: {
     title: 'Home',
     lead: 'What is happening on the site today, and what needs you.',
+    recent: {
+      title: 'Recent activity',
+      lead: 'What happened on the site lately: who did what, and when. The full log is in settings.',
+      empty: 'No action recorded yet.',
+      all: 'Full log',
+    },
     attention: {
       title: 'Needs your attention',
       lead: 'Everything waiting on a decision in one place, highest priority first: money, moderation, support, then content.',

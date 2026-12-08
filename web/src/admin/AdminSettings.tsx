@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
 import { useI18n } from '../i18n';
@@ -33,7 +34,12 @@ export function AdminSettings() {
   const c = useAdminCopy();
   const { lang } = useI18n();
   const d = c.settings;
-  const [tab, setTab] = useState<Tab>('general');
+  /* التبويب يُفتح من الرابط (?tab=audit): الرئيسية تقود إلى سجل التدقيق مباشرة. */
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState<Tab>(() => {
+    const q = params.get('tab');
+    return q && (TABS as string[]).includes(q) ? (q as Tab) : 'general';
+  });
   const [audit, setAudit] = useState<AuditEntry[] | null>(() => adminData.audit());
   /* اسم الموقع وجهة التواصل وSEO بقت حقول حقيقية تُحفظ على هذا المتصفح؛ قبل كده كانت صفوف قراءة فقط،
      فالصفحة كانت بتقول «صفر حقول» وكانت صح. */

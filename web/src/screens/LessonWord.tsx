@@ -7,7 +7,7 @@ import { Toast } from '../ui/Toast';
 import { MediaCard } from './trainParts';
 import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
-import { num, ofCount } from '../lib/numbers';
+import { num, ofCount, optMark } from '../lib/numbers';
 import { useStore, REWARD } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
@@ -266,7 +266,7 @@ export function LessonWord() {
                 <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.drillAsk}</h2>
                 <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink3">{l.drillSub}</p>
                 <div className="mt-2 flex flex-col gap-1.5">
-                  {drill.map((o) => (
+                  {drill.map((o, i) => (
                     <button
                       key={o}
                       type="button"
@@ -275,7 +275,7 @@ export function LessonWord() {
                         if (o !== w.ar && !missed.includes(w.word)) setMissed((m) => [...m, w.word]);
                       }}
                       className={
-                        'h-10 rounded-[10px] border px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
+                        'flex h-10 items-center gap-2 rounded-[10px] border px-3 text-start text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
                         (picked === null
                           ? 'border-line bg-surface2 text-ink2'
                           : o === w.ar
@@ -285,7 +285,8 @@ export function LessonWord() {
                               : 'border-line bg-surface2 text-ink3')
                       }
                     >
-                      {o}
+                      <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line text-[calc(9px*var(--ui-scale,1))] text-ink3">{optMark(i, lang)}</span>
+                      <span className="min-w-0">{o}</span>
                     </button>
                   ))}
                 </div>
@@ -374,13 +375,13 @@ export function LessonWord() {
                 <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.recheckTitle}</h2>
                 <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink3">{l.recheckSub}</p>
                 <div className="mt-2 flex flex-col gap-1.5">
-                  {reOptions.map((o) => (
+                  {reOptions.map((o, i) => (
                     <button
                       key={o}
                       type="button"
                       onClick={() => setRePicked(o)}
                       className={
-                        'h-10 rounded-[10px] border px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
+                        'flex h-10 items-center gap-2 rounded-[10px] border px-3 text-start text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
                         (rePicked === null
                           ? 'border-line bg-surface2 text-ink2'
                           : o === reWord.ar
@@ -390,7 +391,8 @@ export function LessonWord() {
                               : 'border-line bg-surface2 text-ink3')
                       }
                     >
-                      {o}
+                      <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-line text-[calc(9px*var(--ui-scale,1))] text-ink3">{optMark(i, lang)}</span>
+                      <span className="min-w-0">{o}</span>
                     </button>
                   ))}
                 </div>
