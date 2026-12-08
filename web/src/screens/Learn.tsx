@@ -259,7 +259,9 @@ export function Learn() {
                   'grid h-9 flex-1 place-items-center rounded-[9px] border text-[calc(11px*var(--ui-scale,1))] font-semibold ' +
                   (i >= litFrom
                     ? 'border-transparent bg-goldgrad text-goldInk'
-                    : 'border-line bg-surface2 text-ink3')
+                    : i === 6
+                      ? 'border-gold/60 bg-surface2 text-ink2'
+                      : 'border-line bg-surface2 text-ink3')
                 }
               >
                 {d}

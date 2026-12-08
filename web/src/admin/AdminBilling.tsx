@@ -6,7 +6,7 @@ import { useStored } from '../lib/useStored';
 import { usePrices, type PlanId } from '../lib/prices';
 import { LIMIT_KEYS, useLimits } from '../lib/limits';
 import { useI18n } from '../i18n';
-import { ofCount } from '../lib/numbers';
+import { ofCount, dateTimeLabel } from '../lib/numbers';
 
 /* الشاشة 5 — الاشتراكات والمدفوعات. أربعة تبويبات: المشتركون، المعاملات، الخطط، الكوبونات.
    أسعار الخطط هنا هي نفس الأرقام التي تظهر في صفحة الأسعار وصفحة الاشتراك، لأنها من مكان واحد. */
@@ -184,7 +184,7 @@ export function AdminBilling() {
                             </td>
                             <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 sm:table-cell">{r.method}</td>
                             <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">
-                              {r.at}
+                              {dateTimeLabel(r.at, lang)}
                             </td>
                           </tr>
                         ))}

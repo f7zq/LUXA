@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
+import { useI18n } from '../i18n';
+import { dateLabel } from '../lib/numbers';
 import { adminApi, adminData, type AccountState, type AdminUser, type PlanId, type Role } from './api';
 import { useStore } from '../store';
 import { stressData } from '../content/stress';
@@ -32,6 +34,7 @@ const STATES: AccountState[] = ['active', 'suspended', 'blocked', 'pending'];
 
 export function AdminUsers() {
   const c = useAdminCopy();
+  const { lang } = useI18n();
   const u = c.users;
   const [rows, setRows] = useState<AdminUser[] | null>(() => adminData.users());
   const [failed, setFailed] = useState(false);
@@ -277,10 +280,10 @@ export function AdminUsers() {
                       <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink2">{u.plans[r.plan]}</td>
                       <td className="p-2">{statePill(r.state)}</td>
                       <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                        {r.joinedAt}
+                        {dateLabel(r.joinedAt, lang)}
                       </td>
                       <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">
-                        {r.lastSeenAt}
+                        {dateLabel(r.lastSeenAt, lang)}
                       </td>
                       <td className="p-2 text-end">
                         <Link to={'/admin/users/' + r.id} className="whitespace-nowrap text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright no-underline">
@@ -317,9 +320,7 @@ export function AdminUsers() {
                     <span>·</span>
                     <span>{u.plans[r.plan]}</span>
                     <span>·</span>
-                    <span dir="ltr" className="font-en">
-                      {r.lastSeenAt}
-                    </span>
+                    <span>{dateLabel(r.lastSeenAt, lang)}</span>
                   </div>
                   <Link to={'/admin/users/' + r.id} className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-goldBright no-underline">
                     {u.open}

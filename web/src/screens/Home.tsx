@@ -38,7 +38,7 @@ const STORY_MS = 5000;
 const STORY_REACTIONS = ['❤', '😂', '😮', '😢'];
 
 function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; onClose: (note?: string) => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   /* The story fills the screen and holds the keyboard until it closes. The focus starts on the viewer itself, not
      on a button, so the space bar still pauses the story instead of pressing whatever was focused. */
   const trap = useFocusTrap(true, onClose, 'container');
@@ -325,17 +325,18 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               </span>
             </span>
           ) : null}
+          {/* الاتجاه يتبع اللغة: في العربي الشمال هو اللي بيقدّم، وفي الإنجليزي اليمين. */}
           <button
             type="button"
-            aria-label={t.home.storyPrev}
-            onPointerDown={() => press(-1)}
+            aria-label={lang === 'ar' ? t.home.storyNext : t.home.storyPrev}
+            onPointerDown={() => press(lang === 'ar' ? 1 : -1)}
             onContextMenu={(e) => e.preventDefault()}
             className="absolute inset-y-0 left-0 w-1/2 touch-none select-none"
           />
           <button
             type="button"
-            aria-label={t.home.storyNext}
-            onPointerDown={() => press(1)}
+            aria-label={lang === 'ar' ? t.home.storyPrev : t.home.storyNext}
+            onPointerDown={() => press(lang === 'ar' ? -1 : 1)}
             onContextMenu={(e) => e.preventDefault()}
             className="absolute inset-y-0 right-0 w-1/2 touch-none select-none"
           />

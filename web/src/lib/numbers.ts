@@ -17,7 +17,22 @@ export function ofCount(a: number | string, b: number | string, lang: string): s
 export function count(n: number, lang: string, forms: Record<string, string>): string {
   const cat = new Intl.PluralRules(lang === 'ar' ? 'ar-EG' : 'en').select(n);
   const word = forms[cat] ?? forms.other ?? '';
+  /* المثنى في العربي يغني عن الرقم: «بطاقتان» لا «٢ بطاقتان». */
+  if (lang === 'ar' && cat === 'two') return word;
   return `${num(n, lang)} ${word}`.trim();
+}
+
+/** تاريخ ووقت معًا بالصيغة نفسها المستخدمة في الموقع: «٧ ديسمبر ٢٠٢٦، ٩:١٢ ص». */
+export function dateTimeLabel(iso: string, lang: string): string {
+  const d = new Date(String(iso).replace(' ', 'T'));
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(d);
 }
 
 /** نسبة مئوية: «٨٠٪» في العربي و«80%» في الإنجليزي، فالعلامة تتبع الرقم في لغته. */

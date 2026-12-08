@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
+import { useI18n } from '../i18n';
+import { dateTimeLabel } from '../lib/numbers';
 import { adminApi, adminData, type AuditEntry } from './api';
 import { useStored } from '../lib/useStored';
 
@@ -29,6 +31,7 @@ const visitorTz = (() => {
 
 export function AdminSettings() {
   const c = useAdminCopy();
+  const { lang } = useI18n();
   const d = c.settings;
   const [tab, setTab] = useState<Tab>('general');
   const [audit, setAudit] = useState<AuditEntry[] | null>(() => adminData.audit());
@@ -325,7 +328,7 @@ export function AdminSettings() {
                         <td className="p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.actor}</td>
                         <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.action}</td>
                         <td className="p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{row.target}</td>
-                        <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{row.at}</td>
+                        <td dir="ltr" className="p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3">{dateTimeLabel(row.at, lang)}</td>
                       </tr>
                     ))}
                   </tbody>

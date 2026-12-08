@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
+import { useI18n } from '../i18n';
+import { dateTimeLabel } from '../lib/numbers';
 import { adminData } from './api';
 import { newReplyId, newTicketId, nowClock, nowStamp, useAdminTickets, type AdminTicket } from './local';
 
@@ -12,6 +14,7 @@ const TABS: Tab[] = ['tickets', 'replies', 'articles'];
 
 export function AdminSupport() {
   const c = useAdminCopy();
+  const { lang } = useI18n();
   const d = c.support;
   const [tab, setTab] = useState<Tab>('tickets');
   const [tickets, setTickets] = useAdminTickets();
@@ -136,7 +139,7 @@ export function AdminSupport() {
                         <li key={r.id} className="rounded-[8px] border border-line bg-surface p-2">
                           <span className="flex items-center gap-2 text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
                             <b className="font-semibold text-goldBright">{r.by}</b>
-                            <span dir="ltr" className="font-en">{r.at}</span>
+                            <span dir="ltr" className="font-en">{dateTimeLabel(r.at, lang)}</span>
                           </span>
                           <span className="mt-1 block text-[calc(11.5px*var(--ui-scale,1))] leading-[1.85] text-ink2">{r.text}</span>
                         </li>

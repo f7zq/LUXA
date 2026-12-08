@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
+import { useI18n } from '../i18n';
+import { dateTimeLabel } from '../lib/numbers';
 import { adminApi, adminData, type Stats } from './api';
 import { AdminStress } from './AdminStress';
 import { useAdminNotes, useAdminTickets } from './local';
@@ -33,6 +35,7 @@ function Spark({ points }: { points: { signups: number; revenue: number }[] }) {
 
 export function AdminHome() {
   const c = useAdminCopy();
+  const { lang } = useI18n();
   const [stats, setStats] = useState<Stats | null>(() => adminData.stats());
   const [range, setRange] = useState<Range>(30);
 
@@ -137,7 +140,7 @@ export function AdminHome() {
                       {c.home.activityRows[row.key]} · {row.who}
                     </span>
                     <span dir="ltr" className="flex-none font-en text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
-                      {row.at}
+                      {dateTimeLabel(row.at, lang)}
                     </span>
                   </li>
                 ))}

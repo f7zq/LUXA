@@ -7,12 +7,11 @@ import { useStore } from '../store';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
 import { canSpeak, speak } from '../lib/speech';
+import { count } from '../lib/numbers';
 
 /* 76 · 77 — /dictionary. كلمة الأسبوع بصورتها وصوتها، ومثال عليها، وقائمة نتائج بتتفلتر
    وأنت بتكتب، وكارت الأكثر بحثًا على الديسكتوب. الكلمات والنطق والجمل بيانات في الملف، مش في القاموس. */
 
-const fill = (s: string, v: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 
 type Word = {
   id: string;
@@ -130,7 +129,7 @@ export function Dictionary() {
               />
               <button
                 type="button"
-                onClick={() => (q.trim().length >= 2 ? say(fill(d.count, { n: shown.length })) : say(d.needTwo))}
+                onClick={() => (q.trim().length >= 2 ? say(count(shown.length, lang, d.resultForms)) : say(d.needTwo))}
                 className="h-11 flex-none rounded-[10px] bg-goldgrad px-4 text-[calc(11.5px*var(--ui-scale,1))] font-bold text-goldInk"
               >
                 {d.search}
@@ -170,7 +169,7 @@ export function Dictionary() {
             <section className="hidden rounded-[12px] border border-line bg-surface px-3.5 py-3 lg:block">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.top}</h2>
-                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(d.topKicker, { n: TOP.length })}</span>
+                <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{count(TOP.length, lang, d.wordForms)}</span>
               </div>
               <ul className="m-0 mt-1 flex list-none flex-col p-0">
                 {TOP.map((w) => (
@@ -194,7 +193,7 @@ export function Dictionary() {
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2 lg:hidden">
               <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{d.results}</h2>
-              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{fill(d.count, { n: shown.length })}</span>
+              <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{count(shown.length, lang, d.resultForms)}</span>
             </div>
 
             {shown.length === 0 ? (

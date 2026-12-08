@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AdminShell } from './AdminShell';
 import { useAdminCopy } from './copy';
+import { useI18n } from '../i18n';
+import { dateTimeLabel } from '../lib/numbers';
 import { adminApi, adminData, type Banned, type Post, type QueueItem, type Section as ForumSection } from './api';
 
 /* الشاشة 4 — المجتمع والإشراف. طابور مراجعة واحد في المقدمة، وحوله المنشورات والأقسام والمحظورون والقواعد.
@@ -11,6 +13,7 @@ const TABS: Tab[] = ['queue', 'posts', 'sections', 'banned', 'rules'];
 
 export function AdminCommunity() {
   const c = useAdminCopy();
+  const { lang } = useI18n();
   const d = c.community;
   const tr = (v: string) => (c.content.sample as Record<string, string>)[v] ?? v;
   const [tab, setTab] = useState<Tab>('queue');
@@ -142,7 +145,7 @@ export function AdminCommunity() {
                         <td className="max-w-[140px] truncate p-2 text-[calc(11.5px*var(--ui-scale,1))] text-ink2">{row.author}</td>
                         <td className="p-2 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">{row.body}</td>
                         <td className="hidden p-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3 sm:table-cell">{row.section}</td>
-                        <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{row.at}</td>
+                        <td dir="ltr" className="hidden p-2 font-en text-[calc(10px*var(--ui-scale,1))] text-ink3 sm:table-cell">{dateTimeLabel(row.at, lang)}</td>
                       </tr>
                     ))}
                   </tbody>

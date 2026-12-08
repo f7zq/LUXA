@@ -27,11 +27,15 @@ export function Mistakes() {
   const need = rows.length;
   const countText =
     lang === 'ar'
-      ? need === 1
-        ? m.countOne
-        : need === 2
-          ? m.countTwo
-          : fill(m.count, { n: num(need, lang) })
+      ? need === 0
+        ? m.countZero
+        : need === 1
+          ? m.countOne
+          : need === 2
+            ? m.countTwo
+            : need <= 10
+              ? fill(m.countFew, { n: num(need, lang) })
+              : fill(m.countMany, { n: num(need, lang) })
       : fill(m.count, { n: String(need) });
   const [toast, setToast] = useState('');
   /* «أتقنتها» عدد حقيقي من الضغط على الزر في الجلسة، مش رقم مكتوب في الملف */
