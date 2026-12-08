@@ -22,6 +22,9 @@ const I18nContext = createContext<I18nValue>({
 });
 
 function readLang(): Lang {
+  /* اللغة في الرابط أولًا: اللينك اللي بيتبعت لحد بيفتح على نفس اللغة اللي اتبعت بيها. */
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  if (isLang(fromUrl)) return fromUrl;
   const stored = window.localStorage.getItem(STORAGE_KEY);
   return isLang(stored) ? stored : 'ar';
 }
@@ -41,6 +44,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
     localStorage.setItem(STORAGE_KEY, lang);
+    /* والاختيار بيتكتب في الرابط كمان، فيفضل مع اللينك بعد النسخ أو الإرسال. */
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('lang') !== lang) {
+      url.searchParams.set('lang', lang);
+      window.history.replaceState(window.history.state, '', url.toString());
+    }
   }, [lang, dir]);
 
   useEffect(() => {

@@ -146,7 +146,7 @@ export function Communities() {
           <div className="flex items-center gap-3 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
             {c.featured.stats.map((s) => (
               <span key={s.label} className="flex items-baseline gap-1">
-                <b className="text-sm2 font-bold text-ink2">{s.value}</b>
+                <b className="text-sm2 font-bold text-ink2">{s.value && s.value !== '0' && s.value !== '٠' ? s.value : '—'}</b>
                 {s.label}
               </span>
             ))}
