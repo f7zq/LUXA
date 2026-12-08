@@ -3439,6 +3439,21 @@ cards: [
       minorNote: 'Under 18, kids mode is on: chat and public posting are closed.',
       save: 'Save and continue',
     },
+    spaces: {
+      title: 'The community spaces',
+      note: 'These spaces are read before joining, not after.',
+      visibilityPublic: 'Visible to everyone',
+      visibilityMembers: 'Members only',
+      rulesLabel: 'Its rules:',
+      items: [
+        { name: 'Question of the day', desc: 'One question a day, with a model answer after it.', rules: 'One answer per member, and read the answers before you reply.', open: true },
+        { name: 'Discussions', desc: 'A weekly discussion in a voice room, with its summary written down.', rules: 'Do not carry someone else\u2019s contribution outside the community without their permission.', open: true },
+        { name: 'Clubs', desc: 'Interest clubs: reading, writing and speaking.', rules: 'One club per round.', open: true },
+        { name: 'Ideas', desc: 'A suggestion box the community organisers read.', rules: 'One suggestion at a time, without repeats.', open: true },
+        { name: 'Correct me', desc: 'You write a sentence, and another member corrects it.', rules: 'Correct with an explanation, not by changing the sentence alone.', open: true },
+        { name: 'Success stories', desc: 'What worked for you, for whoever is starting now.', rules: 'The story is reviewed before it is published.', open: false },
+      ],
+    },
     joinSteps: {
       title: 'Joining the community',
       stepRules: 'The rules',

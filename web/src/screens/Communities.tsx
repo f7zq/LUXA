@@ -141,6 +141,27 @@ export function Communities() {
         </button>
       </div>
 
+      <section className="card mt-3 flex flex-col p-0" data-spaces="1">
+        <div className="px-3.5 pb-1 pt-3">
+          <h2 className="m-0 text-base2 font-bold text-ink">{t.spaces.title}</h2>
+          <p className="mb-0 mt-1 text-[calc(10px*var(--ui-scale,1))] text-ink3">{t.spaces.note}</p>
+        </div>
+        {t.spaces.items.map((sp, i) => (
+          <div key={sp.name} className={'px-3.5 py-2.5' + (i ? ' border-t border-line' : '')} data-space={sp.name}>
+            <div className="flex items-center justify-end gap-2">
+              <b className="min-w-0 flex-1 text-end text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{sp.name}</b>
+              <span className="flex-none rounded-full border border-line px-2 py-0.5 text-[calc(9px*var(--ui-scale,1))] font-semibold text-ink3">
+                {sp.open ? t.spaces.visibilityPublic : t.spaces.visibilityMembers}
+              </span>
+            </div>
+            <p className="mb-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.7] text-ink2">{sp.desc}</p>
+            <p className="mb-0 mt-1 text-[calc(10px*var(--ui-scale,1))] leading-[1.7] text-ink3">
+              {t.spaces.rulesLabel} {sp.rules}
+            </p>
+          </div>
+        ))}
+      </section>
+
       <section className="card mt-3 overflow-hidden">
         <div className="relative h-[132px]">
           <img loading="lazy" decoding="async" onError={imgFailed} src={IMAGES[0]} alt="" className="absolute inset-0 h-full w-full object-cover" />

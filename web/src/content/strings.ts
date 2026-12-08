@@ -3931,3 +3931,21 @@ export const joinSteps = {
   enter: 'دخول المجتمع',
   done: 'انضممت إلى المجتمع.',
 };
+
+/* The spaces a community is made of, each with its description, its rules and how visible it is. They are read on the
+   community screen before anyone joins, so the place is known before the first post, not after it. */
+export const spaces = {
+  title: 'مساحات المجتمع',
+  note: 'تقرأ هذه المساحات قبل الانضمام لا بعده.',
+  visibilityPublic: 'ظاهر للجميع',
+  visibilityMembers: 'للأعضاء فقط',
+  rulesLabel: 'قواعدها:',
+  items: [
+    { name: 'سؤال اليوم', desc: 'سؤال واحد كل يوم، وإجابة نموذجية بعده.', rules: 'إجابة واحدة لكل عضو، وتُقرأ الإجابات قبل الرد.', open: true },
+    { name: 'النقاشات', desc: 'نقاش أسبوعي في غرفة صوتية، وملخّصه مكتوب.', rules: 'لا تُنقل مشاركة غيرك خارج المجتمع دون إذنه.', open: true },
+    { name: 'الأندية', desc: 'أندية اهتمام: قراءة وكتابة وتحدّث.', rules: 'الانضمام إلى نادٍ واحد في كل دورة.', open: true },
+    { name: 'الأفكار', desc: 'صندوق اقتراحات يقرأه منظّمو المجتمع.', rules: 'اقتراح واحد في المرة، بلا تكرار.', open: true },
+    { name: 'صحّح لي', desc: 'جملة تكتبها، ويصحّحها عضو آخر.', rules: 'التصحيح بشرح، لا بتغيير الجملة وحدها.', open: true },
+    { name: 'قصص النجاح', desc: 'ما نجح معك، ليقرأه من يبدأ الآن.', rules: 'تُراجع القصة قبل نشرها.', open: false },
+  ],
+};
