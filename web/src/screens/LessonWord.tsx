@@ -24,7 +24,7 @@ const WORDS = [
     ar: 'يجمع · يلم الأشياء المتفرقة في مكان واحد.',
     en: 'to bring scattered things together in one place.',
     example: 'She gathered the cards from the table before the class.',
-    exampleAr: 'جمعت البطاقات من على الطرابيزة قبل الحصة.',
+    exampleAr: 'جمعت البطاقات من على الطاولة قبل الحصة.',
     level: 'A2',
     img: '/images/word.jpg',
     exImg: '/images/story-1.jpg',
@@ -35,7 +35,7 @@ const WORDS = [
     ar: 'ينشر · يوزع الأشياء على سطح.',
     en: 'to open something out over a surface.',
     example: 'She spread the cards across the table.',
-    exampleAr: 'نشرت البطاقات على الطرابيزة.',
+    exampleAr: 'نشرت البطاقات على الطاولة.',
     level: 'A2',
     img: '/images/story-2.jpg',
     exImg: '/images/story-4.jpg',
@@ -46,7 +46,7 @@ const WORDS = [
     ar: 'يخلط · يغيّر ترتيب البطاقات.',
     en: 'to mix things into a different order.',
     example: 'He shuffled the deck twice before dealing.',
-    exampleAr: 'خلط البطاقات مرتين قبل ما يوزع.',
+    exampleAr: 'خلط البطاقات مرتين قبل أن يوزّعها.',
     level: 'A2',
     img: '/images/story-3.jpg',
     exImg: '/images/story-5.jpg',
@@ -71,6 +71,7 @@ export function LessonWord() {
   /* The six steps are real progress: the bar, the chips and the list all follow this number, and the last
      press is the one that records the lesson. */
   const [step, setStep] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { learnWord, skipWord, addPoints, touch, completeLesson } = useStore();
@@ -85,6 +86,7 @@ export function LessonWord() {
     touch();
     setI((v) => v + 1);
     setStep(0);
+    setPicked(null);
     setFinished(false);
     setToast(l.skippedToast);
     window.setTimeout(() => setToast(null), 2000);
@@ -96,6 +98,7 @@ export function LessonWord() {
     if (finished) return;
     if (step < STEPS.length - 1) {
       setStep(step + 1);
+      setPicked(null);
       return;
     }
     learnWord(rec);
@@ -107,6 +110,8 @@ export function LessonWord() {
 
   const goPractice = () => nav(nextExercise('word'), { state: { word: w.word } });
 
+  /* Three meanings to choose between: the word's own and the other two words of the lesson. */
+  const drill = [w.ar, ...WORDS.filter((x) => x.word !== w.word).map((x) => x.ar)];
   const stepState = (k: number) => (finished || k < step ? 'done' : k === step ? 'now' : 'later');
 
   const aheadCard = (
@@ -171,39 +176,122 @@ export function LessonWord() {
 
         <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[1fr_292px] lg:items-start">
           <div className="flex flex-col gap-3">
-            <MediaCard
-              src={w.img}
-              word={w.word}
-              phonetic={w.phonetic}
-              level={w.level}
-              onPlay={() => speak(w.word)}
-              playLabel={l.play}
-            />
+            {step === 0 ? (
+              <>
+                <MediaCard
+                  src={w.img}
+                  word={w.word}
+                  phonetic={w.phonetic}
+                  level={w.level}
+                  onPlay={() => speak(w.word)}
+                  playLabel={l.play}
+                />
+                <p className="m-0 text-center leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>{lang === 'ar' ? w.ar : w.en}</p>
+              </>
+            ) : null}
 
-            <p className="m-0 text-center leading-[1.9] text-ink2" style={{ fontSize: 'calc(11.5px * var(--read-scale, 1))' }}>{lang === 'ar' ? w.ar : w.en}</p>
+            {step === 1 ? (
+              <section className="overflow-hidden rounded-[12px] border border-line bg-surface p-0">
+                <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-[150px] w-full object-cover" />
+                <div className="flex flex-col gap-1.5 px-3.5 py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{l.step_meaning}</span>
+                    <b className="text-[calc(14px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">{w.word}</b>
+                  </div>
+                  <p className="m-0 text-center text-[calc(13px*var(--ui-scale,1))] leading-[1.9] text-ink">{lang === 'ar' ? w.ar : w.en}</p>
+                </div>
+              </section>
+            ) : null}
 
-            <section className="overflow-hidden rounded-[12px] border border-line bg-surface p-0">
-              <img loading="lazy" decoding="async" onError={imgFailed} src={w.exImg} alt="" className="h-[150px] w-full object-cover lg:h-[168px]" />
-              <div className="flex flex-col gap-1.5 px-3.5 py-3">
-                <div className="flex items-center justify-between gap-2">
+            {step === 2 ? (
+              <section className="overflow-hidden rounded-[12px] border border-line bg-surface p-0">
+                <img loading="lazy" decoding="async" onError={imgFailed} src={w.exImg} alt="" className="h-[150px] w-full object-cover lg:h-[168px]" />
+                <div className="flex flex-col gap-1.5 px-3.5 py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => speak(w.example)}
+                      aria-label={l.playExample}
+                      className="grid h-8 w-8 place-items-center rounded-full border border-line text-ink3"
+                    >
+                      <Icon name="play" size={11} />
+                    </button>
+                    <span className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{l.exampleLabel}</span>
+                  </div>
+                  <p className="m-0 text-center text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2" dir="ltr">{w.example}</p>
+                  {lang === 'ar' ? (
+                    <p className="m-0 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{w.exampleAr}</p>
+                  ) : null}
+                </div>
+              </section>
+            ) : null}
+
+            {step === 3 ? (
+              <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+                <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.drillAsk}</h2>
+                <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink3">{l.drillSub}</p>
+                <div className="mt-2 flex flex-col gap-1.5">
+                  {drill.map((o) => (
+                    <button
+                      key={o}
+                      type="button"
+                      onClick={() => setPicked(o)}
+                      className={
+                        'h-10 rounded-[10px] border px-3 text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
+                        (picked === null
+                          ? 'border-line bg-surface2 text-ink2'
+                          : o === w.ar
+                            ? 'border-gold/60 bg-gold/10 text-goldBright'
+                            : o === picked
+                              ? 'border-danger/50 bg-surface2 text-danger'
+                              : 'border-line bg-surface2 text-ink3')
+                      }
+                    >
+                      {o}
+                    </button>
+                  ))}
+                </div>
+                {picked !== null ? (
+                  <p className="m-0 mt-2 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+                    {picked === w.ar ? l.drillRight : l.drillWrong}
+                  </p>
+                ) : null}
+              </section>
+            ) : null}
+
+            {step === 4 ? (
+              <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+                <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.step_sound}</h2>
+                <p className="m-0 mt-1 text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink3">{l.soundHint}</p>
+                <div className="mt-2 flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => speak(w.word)}
+                    className="h-11 rounded-[11px] border border-gold/45 bg-surface2 text-[calc(12px*var(--ui-scale,1))] font-bold text-goldBright"
+                  >
+                    {l.play} · {w.phonetic}
+                  </button>
                   <button
                     type="button"
                     onClick={() => speak(w.example)}
-                    aria-label={l.playExample}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-line text-ink3"
+                    className="h-11 rounded-[11px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
                   >
-                    <Icon name="play" size={11} />
+                    {l.playExample}
                   </button>
-                  <span className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">{l.exampleLabel}</span>
                 </div>
-                <p className="m-0 text-center text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2" dir="ltr">
-                  {w.example}
-                </p>
-                {lang === 'ar' ? (
-                  <p className="m-0 text-center text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{w.exampleAr}</p>
-                ) : null}
-              </div>
-            </section>
+              </section>
+            ) : null}
+
+            {step === 5 ? (
+              <section className="rounded-[12px] border border-line bg-surface px-3.5 py-3">
+                <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{l.step_review}</h2>
+                <div className="mt-2 flex flex-col gap-1">
+                  <b className="text-[calc(14px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">{w.word}</b>
+                  <span className="text-[calc(11px*var(--ui-scale,1))] leading-[1.8] text-ink2">{lang === 'ar' ? w.ar : w.en}</span>
+                  <span className="text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3" dir="ltr">{w.example}</span>
+                </div>
+              </section>
+            ) : null}
 
             <div className="lg:hidden">{aheadCard}</div>
 
@@ -228,6 +316,7 @@ export function LessonWord() {
                     onClick={() => {
                       setI((v) => v + 1);
                       setStep(0);
+                      setPicked(null);
                       setFinished(false);
                     }}
                     className="mx-auto text-[calc(10px*var(--ui-scale,1))] text-ink3 lg:mx-0 lg:flex-none"
