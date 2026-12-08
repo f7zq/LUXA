@@ -38,10 +38,9 @@ export default {
         scrim: token('scrim'),
       },
       fontFamily: {
-        /* الأرقام الهندية من خط نسخي: الكوفي يرسم ١ شرطة مصمتة تشبه الفاصل. المدى في @font-face يحصر الخط في الأرقام. */
-        ar: ['"LUXA Digits"', '"LUXA Arabic"', '"Noto Kufi Arabic"', 'system-ui', 'sans-serif'],
+        ar: ['"LUXA Arabic"', '"Noto Kufi Arabic"', 'system-ui', 'sans-serif'],
         /* الأرقام الهندية مش في Inter، فلازم الخط العربي يكون في السلسلة قبل system-ui وإلا الرقم بيطلع من خط تاني */
-        en: ['"LUXA Latin"', '"LUXA Digits"', '"LUXA Arabic"', 'system-ui', 'sans-serif'],
+        en: ['"LUXA Latin"', '"LUXA Arabic"', 'system-ui', 'sans-serif'],
       },
       spacing: {
         topbar: '56px',
