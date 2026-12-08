@@ -564,6 +564,9 @@
 @layer components {
   /* A 44x44 touch target without redrawing the control: the drawn box keeps its
      mockup size, the invisible ::after reaches the minimum a finger needs. */
+  /* Emoji carry their own font so a glyph is never drawn by a text face that has no picture for it. */
+  .font-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif; }
+
   .hit44 { position: relative; }
   .hit44::after {
     content: "";

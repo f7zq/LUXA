@@ -9,8 +9,10 @@ import { Emoji } from '../ui/Emoji';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { AutoText } from '../ui/AutoText';
+import { EmojiPanel } from '../ui/EmojiPanel';
 import { VirtualList } from '../ui/Virtual';
 import { CAPS } from '../lib/caps';
+import { num } from '../lib/numbers';
 import { members } from '../content/members';
 import { stressData } from '../content/stress';
 
@@ -22,7 +24,6 @@ import { stressData } from '../content/stress';
    messages are the short samples in the dictionary. */
 
 type Mode = 'base' | 'reply' | 'emoji';
-const EMOJI = ['❤', '😂', '😮', '😢', '👍', '👌', '😍', '😀', '😊', '😉', '😎', '⭐'];
 
 /* The header menu changes things the list shows as well, so these three flags live outside the screen: muting and
    blocking put a badge in the header, deleting takes the conversation out of the list. Nothing is saved anywhere. */
@@ -611,6 +612,21 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
      and another conversation never inherits it. Keyed by the conversation so two open threads keep two drafts. */
   const [drafts, setDrafts] = useStored<Record<string, string>>('luxa-msg-draft', {});
   const draft = drafts[convId] ?? '';
+  const emojiLabels = {
+    title: th.emojiTitle,
+    search: th.emojiSearch,
+    tone: th.emojiTone,
+    quick: th.emojiQuick,
+    empty: th.emojiEmpty,
+    faces: th.emojiFaces,
+    hands: th.emojiHands,
+    hearts: th.emojiHearts,
+    things: th.emojiThings,
+  };
+  /* The folded run says how many answers are left in the words Arabic counts with, not in one flat phrase. */
+  const moreLabel = (n: number) =>
+    n === 1 ? th.showOneMoreReply : n === 2 ? th.showTwoMoreReplies : (n <= 10 ? th.showMoreReplies : th.showMoreRepliesMany).replace('{n}', num(n, lang));
+
   const setDraft = (next: string | ((d: string) => string)) => {
     const value = typeof next === 'function' ? next(draft) : next;
     setDrafts((all) => {
@@ -1056,14 +1072,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                               onClick={() => setAllReplies((o) => ({ ...o, [m.id]: !o[m.id] }))}
                               className="hit44 inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-2 py-0.5 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-goldBright"
                             >
-                              {allReplies[m.id] ? (
-                                th.showFewerReplies
-                              ) : (
-                                <>
-                                  {th.showMoreReplies}
-                                  <bdi className="font-en">{(replyMap[m.id] ?? []).length - 3}</bdi>
-                                </>
-                              )}
+                              {allReplies[m.id] ? th.showFewerReplies : moreLabel((replyMap[m.id] ?? []).length - 3)}
                             </button>
                           </li>
                         ) : null}
@@ -1071,20 +1080,15 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
                     ) : null}
                     {reactFor === i ? (
                       /* a popover above the message, so the panel never sits on the row's avatar or the bubble */
-                      <div data-react-picker className="absolute bottom-full end-0 z-20 mb-1 flex w-[236px] flex-wrap gap-1 rounded-[10px] border border-line bg-surface2 p-1.5 shadow-pop">
-                        {EMOJI.map((e) => (
-                          <button
-                            key={e}
-                            type="button"
-                            onClick={() => {
-                              setAdded((a) => ({ ...a, [i]: [...(a[i] ?? []), e] }));
-                              setReactFor(null);
-                            }}
-                            className="grid h-7 w-7 place-items-center rounded-full hover:bg-surface3"
-                          >
-                            <Emoji char={e} size={15} />
-                          </button>
-                        ))}
+                      <div data-react-picker className="absolute bottom-full end-0 z-20 mb-1">
+                        <EmojiPanel
+                          labels={emojiLabels}
+                          onPick={(c) => {
+                            setAdded((a) => ({ ...a, [i]: [...(a[i] ?? []), c] }));
+                            setReactFor(null);
+                          }}
+                          onClose={() => setReactFor(null)}
+                        />
                       </div>
                     ) : null}
                   </div>
@@ -1138,20 +1142,8 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
 
           <div className="relative border-t border-line p-3">
             {picker ? (
-              <div className="absolute inset-x-3 bottom-[64px] z-10 rounded-[12px] border border-line bg-surface2 p-2 shadow-pop">
-                <div className="grid grid-cols-6 gap-1">
-                  {EMOJI.map((e) => (
-                    <button
-                      key={e}
-                      type="button"
-                      aria-label={e}
-                      onClick={() => setDraft((d) => d + e)}
-                      className="grid h-9 place-items-center rounded-[8px] text-[calc(18px*var(--ui-scale,1))] hover:bg-surface3"
-                    >
-                      <Emoji char={e} size={22} />
-                    </button>
-                  ))}
-                </div>
+              <div className="absolute inset-x-3 bottom-[64px] z-10">
+                <EmojiPanel labels={emojiLabels} onPick={(c) => setDraft((d) => d + c)} onClose={() => setPicker(false)} />
               </div>
             ) : null}
             <div className="flex items-center gap-2">
