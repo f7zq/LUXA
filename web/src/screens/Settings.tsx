@@ -1,0 +1,487 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Shell } from '../ui/Shell';
+import { Icon, type IconName } from '../ui/icons';
+import { Toast } from '../ui/Toast';
+import { useI18n } from '../i18n';
+import { useStore } from '../store';
+import { useStored } from '../lib/useStored';
+
+/* 11 · الإعدادات — أربعة فصول وأحد عشر قسمًا، ولكل قسم مساره كما في 11-SETTINGS-IA.
+   الشكل لم يتغيّر: البطاقة والصف والمفتاح والوسم والأزرار هي نفسها المستخدمة في الشاشات التي جاءت منها
+   هذه المفاتيح، منقولة بترميزها كما هو. */
+
+type SectionKey =
+  | 'access' | 'profile' | 'privacy' | 'notifications' | 'learning' | 'community'
+  | 'appearance' | 'billing' | 'data' | 'family' | 'danger';
+
+const CHAPTERS: { key: 'you' | 'limits' | 'learn' | 'money'; sections: SectionKey[] }[] = [
+  { key: 'you', sections: ['access', 'profile'] },
+  { key: 'limits', sections: ['privacy', 'notifications'] },
+  { key: 'learn', sections: ['learning', 'community', 'appearance'] },
+  { key: 'money', sections: ['billing', 'data', 'family', 'danger'] },
+];
+
+const PATH: Record<SectionKey, string> = {
+  access: '/settings/access',
+  profile: '/settings/profile',
+  privacy: '/settings/privacy',
+  notifications: '/settings/notifications',
+  learning: '/settings/learning',
+  community: '/settings/community',
+  appearance: '/settings/appearance',
+  billing: '/settings/billing',
+  data: '/settings/data',
+  family: '/settings/family',
+  danger: '/settings/danger',
+};
+
+const ICON: Record<SectionKey, IconName> = {
+  access: 'shield',
+  profile: 'user',
+  privacy: 'eyeOff',
+  notifications: 'bell',
+  learning: 'book',
+  community: 'users',
+  appearance: 'moon',
+  billing: 'grad',
+  data: 'download',
+  family: 'home',
+  danger: 'flag',
+};
+
+/* الأعداد من الوثيقة نفسها: 88 إعدادًا موزّعة كما في جدولها. */
+const COUNT: Record<SectionKey, number> = {
+  access: 14, profile: 9, privacy: 14, notifications: 8, learning: 12,
+  community: 4, appearance: 7, billing: 7, data: 7, family: 5, danger: 1,
+};
+
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
+
+function Switch({ on, label, onChange }: { on: boolean; label: string; onChange: () => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={onChange}
+      className={
+        'relative h-6 w-11 flex-none rounded-full border transition-colors ' +
+        (on ? 'border-gold bg-gold/25' : 'border-line bg-surface3')
+      }
+    >
+      <span
+        className={'absolute top-0.5 rounded-full transition-all ' + (on ? 'start-6 bg-gold' : 'start-0.5 bg-ink3')}
+        style={{ height: 18, width: 18 }}
+      />
+    </button>
+  );
+}
+
+function ToggleRow({ title, sub, on, onChange }: { title: string; sub: string; on: boolean; onChange: () => void }) {
+  return (
+    <div className="flex items-center gap-3 px-3.5 py-3">
+      <span className="min-w-0 flex-1">
+        <b className="block text-[12.5px] font-bold text-ink">{title}</b>
+        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+      </span>
+      <Switch on={on} label={title} onChange={onChange} />
+    </div>
+  );
+}
+
+function LinkRow({ icon, title, sub, onClick }: { icon: IconName; title: string; sub: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="flex w-full items-center gap-3 px-3.5 py-3 text-start">
+      <span className="grid h-11 w-11 flex-none place-items-center rounded-[10px] border border-gold/35 bg-surface2 text-goldBright">
+        <Icon name={icon} size={17} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <b className="block truncate text-[12.5px] font-bold text-ink">{title}</b>
+        <span className="block text-[10.5px] leading-[1.75] text-ink3">{sub}</span>
+      </span>
+      <span className="flex-none text-ink3" aria-hidden="true">
+        <Icon name="arrowUpRight" size={13} />
+      </span>
+    </button>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-1.5">
+      <h2 className="m-0 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink3">{title}</h2>
+      <div className="card divide-y divide-line overflow-hidden p-0">{children}</div>
+    </section>
+  );
+}
+
+/* Every section page keeps the frame the settings screens already use: the shell, the title in the head, and a
+   way back to the index where the old screens carried the tab strip. */
+function SectionPage({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <Shell
+      path="/settings"
+      /* The shell already carries the way back; a second one beside the title would be two controls for one
+         action. */
+      head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{title}</h1>}
+    >
+      <div className="flex flex-col gap-3">{children}</div>
+    </Shell>
+  );
+}
+
+export function SettingsIndex() {
+  const { t } = useI18n();
+  const d = t.settingsIA;
+  const nav = useNavigate();
+  const [q, setQ] = useState('');
+  const term = q.trim();
+  return (
+    <Shell path="/settings" head={<h1 className="m-0 min-w-0 truncate text-title font-bold text-ink">{d.title}</h1>}>
+      <div className="flex flex-col gap-3">
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={d.search}
+          aria-label={d.search}
+          className="h-9 w-full min-w-0 rounded-[9px] border border-line bg-surface2 px-2.5 text-[11.5px] text-ink outline-none placeholder:text-ink3 focus:border-gold/60"
+        />
+        {CHAPTERS.map((chapter) => {
+          const list = chapter.sections.filter((s) => term === '' || d.sections[s].includes(term));
+          if (list.length === 0) return null;
+          return (
+            <Section key={chapter.key} title={d.chapters[chapter.key]}>
+              {list.map((s) => (
+                <LinkRow
+                  key={s}
+                  icon={ICON[s]}
+                  title={d.sections[s]}
+                  sub={fill(d.count, { n: COUNT[s] })}
+                  onClick={() => nav(PATH[s])}
+                />
+              ))}
+            </Section>
+          );
+        })}
+        {term !== '' && CHAPTERS.every((c) => c.sections.every((s) => !d.sections[s].includes(term))) ? (
+          <p className="m-0 px-1 text-[11px] text-ink3">{d.noMatch}</p>
+        ) : null}
+      </div>
+    </Shell>
+  );
+}
+
+export function SettingsAccess() {
+  const { t } = useI18n();
+  const a = t.settingsIA.access;
+  const s = t.profile.settings;
+  const sec = t.security;
+  const ses = t.sessions;
+  const nav = useNavigate();
+  const { s: store, setProfile } = useStore();
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const [twoFa, setTwoFa] = useStored('luxa-2fa', false);
+  const [newDevice, setNewDevice] = useStored('luxa-alert-device', true);
+  const [recheck, setRecheck] = useStored('luxa-recheck', true);
+  const [codes, setCodes] = useState(8);
+  const [apps, setApps] = useState([a.appGoogle, a.appApple]);
+  const [email, setEmail] = useState(store.profile.email || s.email.value);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(email);
+  const [bad, setBad] = useState(false);
+
+  const saveEmail = () => {
+    const value = draft.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+      setBad(true);
+      return;
+    }
+    setEmail(value);
+    setProfile({ email: value });
+    setEditing(false);
+    setBad(false);
+    say(s.email.saved);
+  };
+
+  return (
+    <SectionPage title={t.settingsIA.sections.access}>
+      <Section title={s.sections.account}>
+        {editing ? (
+          <div className="flex flex-col gap-2 px-3.5 py-3">
+            <b className="text-[12.5px] font-bold text-ink">{s.email.title}</b>
+            <input
+              autoFocus
+              value={draft}
+              onChange={(e) => {
+                setDraft(e.target.value);
+                setBad(false);
+              }}
+              aria-label={s.email.ph}
+              placeholder={s.email.ph}
+              dir="ltr"
+              className={
+                'h-10 w-full rounded-[10px] border bg-surface2 px-3 text-start text-sm2 text-ink outline-none placeholder:text-ink3 ' +
+                (bad ? 'border-danger' : 'border-gold/45')
+              }
+            />
+            {bad ? <span className="text-[10.5px] text-danger">{s.email.bad}</span> : null}
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={saveEmail} className="h-9 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
+                {s.email.save}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(false);
+                  setDraft(email);
+                  setBad(false);
+                }}
+                className="h-9 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+              >
+                {s.email.cancel}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <LinkRow icon="mail" title={s.email.title} sub={`${email} · ${s.email.private}`} onClick={() => setEditing(true)} />
+        )}
+        <LinkRow icon="shield" title={a.password} sub={s.password.sub} onClick={() => nav('/settings/access/password')} />
+        <ToggleRow
+          title={s.twofa.title}
+          sub={twoFa ? s.twofa.on : s.twofa.off}
+          on={twoFa}
+          onChange={() => {
+            setTwoFa(!twoFa);
+            say(twoFa ? s.twofa.disabled : s.twofa.enabled);
+          }}
+        />
+        <LinkRow icon="key" title={a.passkeys} sub={a.passkeysSub} onClick={() => say(a.noKey)} />
+        <div className="flex items-center gap-2.5 px-3.5 py-3">
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+            <Icon name="key" size={15} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <b className="block text-[12.5px] font-bold text-ink">{sec.recoveryTitle}</b>
+            <span className="mt-0.5 block text-[10px] leading-[1.7] text-ink3">{sec.recoverySub}</span>
+          </div>
+          <span className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink3">
+            {fill(sec.codesLeft, { n: codes })}
+          </span>
+        </div>
+        <div className="px-3.5 py-3">
+          <button
+            type="button"
+            onClick={() => {
+              setCodes(8);
+              say(fill(sec.regenDone, { n: 8 }));
+            }}
+            className="min-h-11 w-full rounded-[10px] bg-goldgrad px-4 text-[11.5px] font-bold text-goldInk"
+          >
+            {sec.regen}
+          </button>
+        </div>
+        <ToggleRow
+          title={a.newDevice}
+          sub={a.newDeviceSub}
+          on={newDevice}
+          onChange={() => setNewDevice(!newDevice)}
+        />
+        <ToggleRow title={a.recheck} sub={a.recheckSub} on={recheck} onChange={() => setRecheck(!recheck)} />
+      </Section>
+
+      <Section title={a.devices}>
+        <LinkRow
+          icon="device"
+          title={ses.title}
+          sub={a.devicesSub}
+          onClick={() => nav('/settings/access/devices')}
+        />
+      </Section>
+
+      <Section title={a.apps}>
+        <p className="m-0 px-3.5 py-3 text-[10.5px] leading-[1.75] text-ink3">{a.appsSub}</p>
+        {apps.length === 0 ? (
+          <p className="m-0 px-3.5 py-3 text-[11px] text-ink3">{a.revoked}</p>
+        ) : (
+          apps.map((app) => (
+            <div key={app} className="flex items-center gap-2.5 px-3.5 py-3">
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+                <Icon name="link" size={15} />
+              </span>
+              <b className="min-w-0 flex-1 truncate text-[12.5px] font-bold text-ink">{app}</b>
+              <button
+                type="button"
+                onClick={() => {
+                  setApps((list) => list.filter((x) => x !== app));
+                  say(a.revoked);
+                }}
+                className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2 hover:text-ink"
+              >
+                {a.revoke}
+              </button>
+            </div>
+          ))
+        )}
+      </Section>
+      {toast ? <Toast text={toast} /> : null}
+    </SectionPage>
+  );
+}
+
+export function SettingsAccessDevices() {
+  const { t, lang } = useI18n();
+  const ses = t.sessions;
+  const a = t.settingsIA.access;
+  const [rows, setRows] = useState([
+    { id: 'x1', nameAr: 'آيفون · سفاري', nameEn: 'iPhone · Safari', whenAr: 'اليوم 2:40 م', whenEn: 'today 2:40 pm', current: true },
+    { id: 'x2', nameAr: 'كمبيوتر · ويندوز · كروم', nameEn: 'Computer · Windows · Chrome', whenAr: 'أمس 11:12 م', whenEn: 'yesterday 11:12 pm' },
+    { id: 'x3', nameAr: 'أندرويد · كروم', nameEn: 'Android · Chrome', whenAr: 'اليوم 6:05 ص', whenEn: 'today 6:05 am' },
+  ]);
+  const [trusted, setTrusted] = useState(['MacBook · القاهرة', 'iPad · الإسكندرية']);
+  const [toast, setToast] = useState('');
+  const say = (text: string) => {
+    setToast(text);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  const others = rows.filter((r) => !r.current).length;
+
+  return (
+    <SectionPage title={a.devices}>
+      <Section title={ses.title}>
+        {rows.map((s) => (
+          <div key={s.id} className="flex items-center gap-2.5 px-3.5 py-3">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+              <Icon name="device" size={15} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <b className="block text-[12.5px] font-bold text-ink">{lang === 'ar' ? s.nameAr : s.nameEn}</b>
+              <span className="mt-0.5 block text-[10px] text-ink3">
+                {fill(ses.lastActive, { when: lang === 'ar' ? s.whenAr : s.whenEn })}
+              </span>
+            </div>
+            {s.current ? (
+              <span className="flex-none rounded-full border border-gold/50 px-2.5 py-1 text-[9.5px] font-semibold text-goldBright">
+                {ses.thisDevice}
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setRows((rs) => rs.filter((r) => r.id !== s.id));
+                  say(ses.ended);
+                }}
+                className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2 hover:text-ink"
+              >
+                {ses.endSession}
+              </button>
+            )}
+          </div>
+        ))}
+        {others > 0 ? (
+          <div className="px-3.5 py-3">
+            <button
+              type="button"
+              onClick={() => {
+                setRows((rs) => rs.filter((r) => r.current));
+                say(ses.endedAll);
+              }}
+              className="min-h-11 w-full rounded-[10px] border border-line bg-surface px-4 text-[11.5px] font-bold text-ink"
+            >
+              {ses.endOthers}
+            </button>
+          </div>
+        ) : null}
+      </Section>
+
+      <Section title={a.trusted}>
+        {trusted.length === 0 ? (
+          <p className="m-0 px-3.5 py-3 text-[11px] text-ink3">—</p>
+        ) : (
+          trusted.map((d) => (
+            <div key={d} className="flex items-center gap-2.5 px-3.5 py-3">
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-[9px] border border-line bg-surface2 text-ink2">
+                <Icon name="check" size={15} />
+              </span>
+              <b className="min-w-0 flex-1 truncate text-[12.5px] font-bold text-ink">{d}</b>
+              <button
+                type="button"
+                onClick={() => setTrusted((list) => list.filter((x) => x !== d))}
+                className="flex-none rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold text-ink2 hover:text-ink"
+              >
+                {a.remove}
+              </button>
+            </div>
+          ))
+        )}
+      </Section>
+      {toast ? <Toast text={toast} /> : null}
+    </SectionPage>
+  );
+}
+
+export function SettingsAccessPassword() {
+  const { t } = useI18n();
+  const s = t.profile.settings;
+  const nav = useNavigate();
+  const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
+  const [err, setErr] = useState('');
+  const [toast, setToast] = useState('');
+  const save = () => {
+    if (pw.next.length < 8) {
+      setErr(s.password.short);
+      return;
+    }
+    if (pw.next !== pw.confirm) {
+      setErr(s.password.bad);
+      return;
+    }
+    setErr('');
+    setPw({ current: '', next: '', confirm: '' });
+    setToast(s.password.done);
+    window.setTimeout(() => setToast(''), 2200);
+  };
+  return (
+    <SectionPage title={s.password.title}>
+      <Section title={s.password.title}>
+        <div className="flex flex-col gap-2 px-3.5 py-3">
+          {(['current', 'next', 'confirm'] as const).map((field) => (
+            <input
+              key={field}
+              type="password"
+              value={pw[field]}
+              onChange={(e) => {
+                setPw({ ...pw, [field]: e.target.value });
+                setErr('');
+              }}
+              aria-label={s.password[field]}
+              placeholder={s.password[field]}
+              className="h-10 w-full rounded-[10px] border border-line bg-surface2 px-3 text-sm2 text-ink outline-none placeholder:text-ink3"
+            />
+          ))}
+          {err ? <p className="m-0 text-[10.5px] text-danger">{err}</p> : null}
+          <div className="mt-1 flex items-center gap-2">
+            <button type="button" onClick={save} className="h-10 flex-1 rounded-[10px] bg-goldgrad text-sm2 font-bold text-goldInk shadow-goldBtn">
+              {s.password.save}
+            </button>
+            <button
+              type="button"
+              onClick={() => nav('/settings/access')}
+              className="h-10 flex-1 rounded-[10px] border border-line bg-surface2 text-sm2 font-semibold text-ink2"
+            >
+              {s.cancel}
+            </button>
+          </div>
+        </div>
+      </Section>
+      {toast ? <Toast text={toast} /> : null}
+    </SectionPage>
+  );
+}

@@ -4,6 +4,7 @@ import { MOCKUPS } from './mockups';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { PageSkeleton } from './ui/Skeleton';
+import { SettingsIndex, SettingsAccess, SettingsAccessDevices, SettingsAccessPassword } from './screens/Settings';
 import { SaveErrorBar } from './ui/SaveErrorBar';
 import { Birthday } from './ui/Birthday';
 import { useI18n } from './i18n';
@@ -167,8 +168,13 @@ const BUILT: Record<string, ComponentType> = {
      older link from landing on a missing page. */
   '/points': Points,
   '/profile/achievements': ProfileAchievements,
-  '/settings': () => <ProfileSettings standalone />,
-  '/profile/settings': () => <Navigate to="/settings" replace />,
+  /* 11-SETTINGS-IA: a path per section, so a link from a message opens the section itself. */
+  '/settings': SettingsIndex,
+  '/settings/access': SettingsAccess,
+  '/settings/access/devices': SettingsAccessDevices,
+  '/settings/access/password': SettingsAccessPassword,
+  /* the profile editor keeps its old screen until T2 is built on its own path */
+  '/profile/settings': () => <ProfileSettings standalone />,
   '/notifications': Notifications,
   '/admin': AdminHome,
   '/admin/users': AdminUsers,
@@ -209,7 +215,8 @@ const ADMIN_CHUNKS: [string, () => Promise<unknown>][] = [
 export const ROUTE_REDIRECTS: Record<string, string> = {
   '/admin/hub': '/admin',
   '/admin/hub/reports': '/admin/reports',
-  '/profile/settings': '/settings',
+  '/security': '/settings/access',
+  '/sessions': '/settings/access/devices',
 };
 
 export const resolveRoute = (path: string) => ROUTE_REDIRECTS[path] ?? path;

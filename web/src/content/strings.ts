@@ -2577,6 +2577,53 @@ export const security = {
   regenDone: 'تم إنشاء {n} أكواد جديدة',
 };
 
+export const settingsIA = {
+  title: 'الإعدادات',
+  search: 'ابحث في الإعدادات',
+  noMatch: 'لا يوجد إعداد بهذا الاسم.',
+  count: '{n} إعدادًا',
+  chapters: {
+    you: 'أنت والوصول',
+    limits: 'الحدود والتجربة',
+    learn: 'التعلّم والمجتمع والمظهر',
+    money: 'المال والبيانات',
+  },
+  sections: {
+    access: 'الدخول والأجهزة',
+    profile: 'الملف والشخصية',
+    privacy: 'الخصوصية',
+    notifications: 'الإشعارات',
+    learning: 'التعلّم',
+    community: 'المجتمع والعضويات',
+    appearance: 'المظهر واللغة والوصول',
+    billing: 'الاشتراك والفواتير',
+    data: 'بياناتك',
+    family: 'الحماية العائلية',
+    danger: 'منطقة الخطر',
+  },
+  access: {
+    passkeys: 'مفاتيح المرور',
+    passkeysSub: 'الدخول بوجهك أو بصمتك بدل كلمة السر',
+    noKey: 'لا يوجد مفتاح بعد',
+    newDevice: 'تنبيه الدخول من جهاز جديد',
+    newDeviceSub: 'أبلغني عندما يدخل أحد من جهاز لم أستخدمه',
+    recheck: 'تحقق إضافي قبل العمليات الحساسة',
+    recheckSub: 'اطلب كلمة السر أو رمزًا قبل تغيير البريد أو كلمة السر أو التحقق بخطوتين',
+    apps: 'التطبيقات المتصلة',
+    appsSub: 'تطبيقات تستخدم حسابك',
+    appGoogle: 'الدخول بحساب Google',
+    appApple: 'الدخول بحساب Apple',
+    revoke: 'إلغاء الوصول',
+    revoked: 'تم إلغاء وصول التطبيق',
+    devices: 'الأجهزة والجلسات',
+    devicesSub: 'من أين تدخل، وسجل الدخول، والأجهزة الموثوقة',
+    trusted: 'الأجهزة الموثوقة',
+    remove: 'حذف',
+    password: 'كلمة السر',
+    recovery: 'رموز الاستعادة',
+  },
+};
+
 export const yourData = {
   title: 'بياناتك',
   kicker: 'YOUR DATA',
