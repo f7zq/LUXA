@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { num } from '../lib/numbers';
-import { ofCountNum, pct } from '../lib/numbers';
+import { ofCount, pct } from '../lib/numbers';
 import { MediaCard } from './trainParts';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -120,8 +120,8 @@ export function Speed() {
             </b>
             <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{timed ? s.seconds : s.untimedShort}</span>
           </span>
-          <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-            {round === 0 ? zero(lang).notStarted : ofCountNum(Math.min(round, 20), 20, lang)}
+          <span className="text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2">
+            {round === 0 ? zero(lang).notStarted : ofCount(Math.min(round, 20), 20, lang)}
           </span>
         </div>
         <div className="h-1 w-full overflow-hidden rounded-full bg-surface2">

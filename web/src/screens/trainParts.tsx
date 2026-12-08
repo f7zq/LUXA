@@ -1,7 +1,7 @@
 import { Icon } from '../ui/icons';
 import { imgFailed } from '../ui/img';
 import { useI18n } from '../i18n';
-import { ofCountNum } from '../lib/numbers';
+import { ofCount } from '../lib/numbers';
 
 /* Shared pieces for the training screens: head with a counter and progress, the media card that holds the
    word, the rows card for the numbers, and the two answer buttons. */
@@ -17,8 +17,8 @@ export function TrainHead({ kicker, index, total }: { kicker: string; index: num
   return (
     <header className="flex flex-col gap-1.5 pt-1">
       <div className="flex items-end justify-end gap-3">
-        <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2" dir="ltr">
-          {ofCountNum(index, total, lang)}
+        <span className="text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
+          {ofCount(index, total, lang)}
         </span>
       </div>
       <span className={'text-[calc(9px*var(--ui-scale,1))] font-semibold text-goldBright ' + (latin ? 'uppercase tracking-[0.18em]' : '')}>{kicker}</span>
