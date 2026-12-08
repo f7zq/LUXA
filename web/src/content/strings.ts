@@ -149,6 +149,10 @@ export const home = {
   },
   copyLink: 'نسخ رابط المنشور',
   sortLabel: 'ترتيب المنشورات',
+  /* The avatar letters are written out beside each name because this build has no real accounts yet: the two
+     letters are the first letter of the first name and the first letter of the second (سلوى عبد الرحمن -> سع),
+     and a name of one word takes its first two letters. When real accounts exist these must be derived from the
+     person's own name at sign-up instead of being authored here. */
   posts: [
     {
       initials: 'سع',
