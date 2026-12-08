@@ -39,7 +39,8 @@ export function AdminReports() {
     }
     return out;
   }, [tickets, range]);
-  const hasSeries = series.some((p) => p.count > 0);
+  const activeDays = series.filter((p) => p.count > 0).length;
+  const hasSeries = activeDays > 1;
 
   const cardsFor = (): { key: keyof typeof d.cards; value: number | null }[] => {
     if (tab === 'growth') {
@@ -93,14 +94,14 @@ export function AdminReports() {
             })}
             <line x1="0" y1="31" x2="100" y2="31" className="stroke-line" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
           </svg>
-          <div className="flex justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3" dir="ltr">
+          <div className="flex justify-between text-[calc(9.5px*var(--ui-scale,1))] text-ink3">
             <span>{series[0]?.day.slice(5).replace('-', '/')}</span>
             <span>{series[series.length - 1]?.day.slice(5).replace('-', '/')}</span>
           </div>
         </>
       ) : (
         <div className="flex h-[110px] items-center justify-center rounded-[9px] border border-line bg-surface2">
-          <span className="text-[calc(11px*var(--ui-scale,1))] text-ink3">{d.noData}</span>
+          <span className="px-2 text-center text-[calc(11px*var(--ui-scale,1))] text-ink3">{activeDays === 0 ? d.noData : d.chartThin}</span>
         </div>
       )}
     </div>
@@ -166,9 +167,8 @@ export function AdminReports() {
               {card.value === null ? (
                 <span className="pt-1 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.noData}</span>
               ) : (
-                <span className="flex items-baseline gap-1.5 pt-1">
-                  <b className="text-[calc(32px*var(--ui-scale,1))] font-bold leading-[1.1] text-ink">{card.value}</b>
-                  <span className="text-[calc(12px*var(--ui-scale,1))] text-ink2">{d.units[card.key]}</span>
+                <span className="pt-1 text-[calc(22px*var(--ui-scale,1))] font-bold leading-[1.25] text-ink">
+                  {card.value} {d.units[card.key]}
                 </span>
               )}
             </div>

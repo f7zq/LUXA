@@ -215,6 +215,7 @@ const ar = {
     },
     hint: 'كل رقم هنا محسوب من التخزين المحلي على هذا الجهاز، والفترة تحدّد الشريحة الزمنية للتذاكر.',
     noData: 'لا توجد بيانات بعد.',
+    chartThin: 'لا توجد بيانات كافية للرسم بعد.',
     noPrev: 'لا فترة سابقة للمقارنة',
   },
   messages: {
@@ -516,6 +517,7 @@ const en: typeof ar = {
     },
     hint: 'Every number here is counted from local storage on this device, and the period sets the window for tickets.',
     noData: 'No data yet.',
+    chartThin: 'Not enough data for a chart yet.',
     noPrev: 'No earlier period to compare',
   },
   messages: {
