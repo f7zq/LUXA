@@ -35,7 +35,7 @@ const STORY = {
   closing: 'The train moved slowly out of the station, and the yellow light slipped through the windows onto the wooden seats.',
 };
 
-type Word = { id: string; word: string; phonetic: string; meaningAr: string; meaningEn: string; level: string; sentence: string; img: string };
+type Word = { id: string; word: string; phonetic: string; meaningAr: string; meaningEn: string; level: string; sentence: string };
 
 const WORDS: Word[] = [
   {
@@ -46,7 +46,6 @@ const WORDS: Word[] = [
     meaningEn: 'a place where trains stop',
     level: 'A2',
     sentence: 'The train moved slowly out of the station.',
-    img: '/images/story-2.jpg',
   },
   {
     id: 's2',
@@ -56,7 +55,6 @@ const WORDS: Word[] = [
     meaningEn: 'made of wood',
     level: 'A2',
     sentence: 'The seats were wooden and cold.',
-    img: '/images/story-3.jpg',
   },
   {
     id: 's3',
@@ -66,7 +64,6 @@ const WORDS: Word[] = [
     meaningEn: 'at a low speed',
     level: 'A1',
     sentence: 'She read the letter slowly.',
-    img: '/images/story-4.jpg',
   },
 ];
 
@@ -262,7 +259,13 @@ export function LibraryStory() {
             {WORDS.map((w) => (
               <section key={w.id} className="card flex flex-col p-3">
                 <div className="flex items-center gap-2.5">
-                  <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-12 w-16 flex-none rounded-[8px] object-cover lg:h-10 lg:w-12" />
+                  <span
+                    aria-hidden
+                    className="grid h-12 w-16 flex-none place-items-center rounded-[8px] border border-gold/30 bg-surface2 font-en text-[calc(15px*var(--ui-scale,1))] font-bold text-goldBright lg:h-10 lg:w-12"
+                    dir="ltr"
+                  >
+                    {w.word.slice(0, 1).toUpperCase()}
+                  </span>
                   <div className="min-w-0 flex-1">
                     <b className="block whitespace-nowrap font-en text-[calc(13px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
                       {w.word}
