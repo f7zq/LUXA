@@ -2346,6 +2346,11 @@ export const lesson = {
   stepNow: 'الآن',
   stepNext: 'بعد ذلك',
   lockedNote: 'تُفتح هذه الوحدة بعد اختبار الوحدة السابقة.',
+  mistTitle: 'أخطاؤك الأخيرة',
+  mistNote: 'سبب كل خطأ يبقى هنا بعد الجلسة، لا لحظة وقوعه فقط.',
+  mistEmpty: 'لا أخطاء مسجّلة بعد.',
+  mistBack: 'تعود في المراجعة',
+  mistAll: 'كل الأخطاء',
 };
 
 export const unit = {
@@ -2363,6 +2368,23 @@ export const unit = {
     note: 'يُفتح الاختبار بعد إكمال الأنشطة الأساسية.',
     cta: '⟦ابدأ|ابدئي⟧ اختبار الوحدة',
     locked: 'الاختبار مقفول لحد ما تخلص الأنشطة الأساسية.',
+    chip: 'مقفول',
+  },
+  est: {
+    title: 'الوقت التقديري',
+    fmt: 'نحو {n} دقيقة',
+    source: 'محسوب من متوسط {s} ثانية بين كل خطوتين في سجلك ({c} خطوة)، لا من رقم ثابت للجميع.',
+    none: 'لا تقدير قبل أن تُنهي أول خطوة، فالتقدير يُحسب من سجلك لا من رقم ثابت.',
+    rule: 'التقدير يعيد حساب نفسه كل مرة تُنهي فيها خطوة.',
+  },
+  gram: {
+    title: 'ملاحظات القواعد',
+    note: 'قاعدة كل مجموعة في مكانها مع كلمات الوحدة التي تستخدمها.',
+    rows: [
+      { id: 'so / because', ar: '«so» تُقدّم النتيجة، و«because» تُقدّم السبب.', en: '“so” introduces the result, “because” the reason.' },
+      { id: 'but / although / however', ar: 'الثلاثة تعارض ما قبلها، و«although» تفتح جملة كاملة.', en: 'All three contrast, and “although” opens a full clause.' },
+      { id: 'unless / while', ar: '«unless» شرط استثنائي بمعنى «إلا إذا»، و«while» تجمع حدثين في وقت واحد.', en: '“unless” is an exceptive condition meaning “except if”, and “while” joins two events at one time.' },
+    ],
   },
   words: { title: 'مفردات الوحدة', kicker: '٨ كلمات · من الشرح' },
   open: 'الدرس فتح',
@@ -2393,6 +2415,13 @@ export const review = {
   forgotToast: 'ستعود إليك غدًا',
   keepToast: 'ستتباعد ٤ أيام',
   done: 'أنهيت مراجعة اليوم',
+  limitsTitle: 'الحد والفاصل',
+  capLabel: 'الحد اليومي للمراجعة',
+  capNone: 'بلا حد',
+  usedLabel: 'راجعت اليوم',
+  tomorrowLabel: 'غدًا في الطابور',
+  limitsNote: 'الفاصل ٤ أيام للكلمة التي تعرفها، ويوم واحد للتي تنساها، فالرقم هنا يتحرك مع كل بطاقة.',
+  cardForms: { zero: 'بطاقة', one: 'بطاقة', two: 'بطاقتان', few: 'بطاقات', many: 'بطاقة', other: 'بطاقة' },
 };
 
 export const flashcards = {

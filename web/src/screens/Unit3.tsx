@@ -5,6 +5,9 @@ import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
+import { Icon } from '../ui/icons';
+import { useStore } from '../store';
+import { num } from '../lib/numbers';
 
 /* 74 · 75 — /unit/3. صفحة الوحدة: أنشطتها الأربعة بحالتها، اختبار الوحدة، ومفردات الوحدة.
    الأرقام والكلمات نفسها بيانات في الملف ده، مش في القاموس، فمابتمرّش على الترجمة. */
@@ -24,6 +27,16 @@ export function Unit3() {
   const { t, lang } = useI18n();
   const u = t.unit;
   const nav = useNavigate();
+  const { s } = useStore();
+  /* التقدير من سجل القارئ نفسه: متوسط الزمن بين خطوتين أنهاهما، مضروبًا في كلمات الوحدة. */
+  const logged = [...s.stepLog].sort((a, b) => a.at.localeCompare(b.at));
+  const gaps: number[] = [];
+  for (let k = 1; k < logged.length; k++) {
+    const d = (Date.parse(logged[k].at) - Date.parse(logged[k - 1].at)) / 1000;
+    if (d > 0 && d < 1800) gaps.push(d);
+  }
+  const per = gaps.length ? gaps.reduce((a, b) => a + b, 0) / gaps.length : 0;
+  const estMin = per > 0 ? Math.max(1, Math.round((per * WORDS.length) / 60)) : 0;
   const [toast, setToast] = useState<string | null>(null);
 
   const say = (text: string) => {
@@ -76,18 +89,40 @@ export function Unit3() {
               </li>
             );
           })}
+          {/* اختبار الوحدة عقدة في الخريطة نفسها، لا كارت جانبًا: القارئ يشوف إن للوحدة آخر محطة. */}
+          <li>
+            <button
+              type="button"
+              onClick={() => say(u.test.locked)}
+              className="flex w-full items-center gap-3 rounded-[12px] border border-dashed border-line bg-surface2/30 px-3 py-3 text-start"
+            >
+              <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-line text-ink3">
+                <Icon name="flag" size={12} />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <b className="text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink2">{u.test.title}</b>
+                <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{u.test.note}</span>
+              </span>
+              <span className="flex-none rounded-full border border-dashed border-line px-2.5 py-1 text-[calc(9.5px*var(--ui-scale,1))] font-semibold text-ink3">
+                {u.test.chip}
+              </span>
+            </button>
+          </li>
         </ul>
 
         <section className="rounded-[12px] border border-line bg-surface p-3.5">
-          <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{u.test.title}</h2>
-          <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{u.test.note}</p>
-          <button
-            type="button"
-            onClick={() => say(u.test.locked)}
-            className="mt-2.5 h-10 w-full rounded-[10px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
-          >
-            {u.test.cta}
-          </button>
+          <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{u.est.title}</h2>
+          {estMin > 0 ? (
+            <>
+              <b className="mt-1 block text-[calc(13px*var(--ui-scale,1))] font-bold text-ink">{u.est.fmt.replace('{n}', num(estMin, lang))}</b>
+              <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">
+                {u.est.source.replace('{s}', num(Math.round(per), lang)).replace('{c}', num(logged.length, lang))}
+              </p>
+            </>
+          ) : (
+            <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{u.est.none}</p>
+          )}
+          <p className="m-0 mt-1.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{u.est.rule}</p>
         </section>
         </div>
 
@@ -103,6 +138,19 @@ export function Unit3() {
                   {w.en}
                 </b>
                 <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.gloss}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {/* ملاحظات القواعد في سياق الوحدة: قاعدة كل مجموعة مع الكلمات التي تستخدمها هنا. */}
+        <section className="flex flex-col gap-2">
+          <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{u.gram.title}</h2>
+          <p className="m-0 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{u.gram.note}</p>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            {u.gram.rows.map((g) => (
+              <li key={g.id} className="rounded-[11px] border border-line bg-surface px-3 py-2.5">
+                <b dir="ltr" className="block text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{g.id}</b>
+                <span className="mt-0.5 block text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink2">{lang === 'ar' ? g.ar : g.en}</span>
               </li>
             ))}
           </ul>

@@ -10,6 +10,8 @@ import { count } from '../lib/numbers';
 import { Link } from 'react-router-dom';
 import { useStored } from '../lib/useStored';
 import { zero } from '../lib/zero';
+import { FREE_LIMITS, readLimits, usedToday } from '../lib/limits';
+import { kidsMode } from '../lib/kidsPlan';
 
 /* 56 · 57 — /review. مراجعة اليوم: الكلمة، سبب ظهورها النهاردة، وزرارين بيحرّكوا الطابور.
    الكلمات والأرقام بيانات في الملف، مش في القاموس. */
@@ -22,6 +24,13 @@ export function Review() {
   const [i, setI] = useStored<number>('luxa-rv-i', 0);
   const [toast, setToast] = useState<string | null>(null);
   const { s, missWord, addPoints } = useStore();
+  /* كم بطاقة نسيتها في هذه الجلسة: الرقم اللي بيحدّد طابور بكرة. */
+  const [missedNow, setMissedNow] = useState(0);
+  const limits = readLimits();
+  const planKey = kidsMode(s) ? 'kids' : s.plan === 'plus' ? (s.planTerm === 'perMonth' ? 'm1' : s.planTerm === 'perTwoMonths' ? 'm2' : 'y1') : null;
+  const capRaw = planKey ? limits[planKey].reviews : FREE_LIMITS.reviews;
+  const cap = typeof capRaw === 'number' ? capRaw : null;
+  const used = usedToday(s.pointLog, 'practice');
   /* The reader's own words come first: what they skipped or finished in the lesson is what today's review
      is made of. The sample cards stay behind them so the queue is never empty. */
   const own = [...s.wordsSkipped, ...s.wordsLearned].map((w) => ({ word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en }));
@@ -100,11 +109,38 @@ export function Review() {
           ]}
         />
 
+        {/* الحد اليومي والفاصل بأثر رقمي مباشر: كم بطاقة راجعتها، وكم واحدة تنتظر بكرة. */}
+        <section className="card p-3.5">
+          <h2 className="m-0 text-[calc(12px*var(--ui-scale,1))] font-bold text-ink">{r.limitsTitle}</h2>
+          <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
+            <li className="flex items-baseline justify-between gap-2">
+              <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{r.capLabel}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+                {cap === null ? r.capNone : count(cap, lang, r.cardForms)}
+              </b>
+            </li>
+            <li className="flex items-baseline justify-between gap-2">
+              <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{r.usedLabel}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+                {used === 0 ? zero(lang).none : count(used, lang, r.cardForms)}
+              </b>
+            </li>
+            <li className="flex items-baseline justify-between gap-2">
+              <span className="text-[calc(11px*var(--ui-scale,1))] text-ink2">{r.tomorrowLabel}</span>
+              <b className="text-[calc(11px*var(--ui-scale,1))] font-bold text-ink">
+                {missedNow === 0 ? zero(lang).none : count(missedNow, lang, r.cardForms)}
+              </b>
+            </li>
+          </ul>
+          <p className="m-0 mt-1.5 text-[calc(10px*var(--ui-scale,1))] leading-[1.8] text-ink3">{r.limitsNote}</p>
+        </section>
+
         <TrainActions
           left={{
             label: r.forgot,
             onClick: () => {
               missWord(card);
+              setMissedNow((n) => n + 1);
               next(r.forgotToast);
             },
           }}

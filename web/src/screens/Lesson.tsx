@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { nextExercise } from '../lib/nextExercise';
@@ -161,6 +161,33 @@ export function Lesson() {
             })}
           </ul>
         </section>
+        {/* سبب الخطأ يبقى بعد الجلسة: آخر أخطاء القارئ نفسه من المتجر، ومكان يرجعلها منه. */}
+        <section className="card p-3.5">
+          <h2 className="m-0 text-[calc(12.5px*var(--ui-scale,1))] font-bold text-ink">{l.mistTitle}</h2>
+          <p className="m-0 mt-1 text-[calc(10.5px*var(--ui-scale,1))] leading-[1.8] text-ink3">{l.mistNote}</p>
+          {s.mistakes.length === 0 ? (
+            <p className="m-0 mt-2 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{l.mistEmpty}</p>
+          ) : (
+            <ul className="m-0 mt-2 flex list-none flex-col gap-1.5 p-0">
+              {s.mistakes.slice(-3).reverse().map((w) => (
+                <li key={w.word} className="flex items-center gap-2 rounded-[10px] border border-line bg-surface2/40 px-2.5 py-2">
+                  <span className="flex min-w-0 flex-col">
+                    <b dir="ltr" className="text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink">{w.word}</b>
+                    <span className="truncate text-[calc(10px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? w.ar : w.en}</span>
+                  </span>
+                  <span className="ms-auto flex-none text-[calc(9px*var(--ui-scale,1))] text-ink3">{l.mistBack}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link
+            to="/mistakes"
+            className="mt-2 grid h-9 place-items-center rounded-[10px] border border-line bg-surface2 text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2"
+          >
+            {l.mistAll}
+          </Link>
+        </section>
+
       </div>
       <NextSteps
         rows={[
