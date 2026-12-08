@@ -192,7 +192,7 @@ export function ProfileHeader({ say, member }: { say: (text: string) => void; me
         <div className="mt-1 grid grid-cols-4 gap-2">
           {stats.map((st) => (
             <div key={st.id} className="flex flex-col items-center gap-0.5 rounded-[9px] border border-line bg-surface2 py-2">
-              <b className="text-[calc(14px*var(--ui-scale,1))] font-bold leading-none text-ink">{st.value}</b>
+              <b className="text-[calc(20px*var(--ui-scale,1))] font-bold leading-[1.15] text-ink">{st.value}</b>
               <span className="text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{st.label}</span>
             </div>
           ))}

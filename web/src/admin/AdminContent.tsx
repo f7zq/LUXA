@@ -370,7 +370,11 @@ export function AdminContent() {
                     type="button"
                     onClick={() => {
                       const name = draftMedia.name.trim();
-                      if (!name) return;
+                      if (!name) {
+                        setMediaError(d.mediaNameEmpty);
+                        setDraftMedia({ name: '', kind: 'image' });
+                        return;
+                      }
                       const kind = kindOf(name);
                       if (!kind) {
                         setMediaError(d.mediaBadExt);

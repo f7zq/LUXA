@@ -163,13 +163,14 @@ export function AdminReports() {
           {cardsFor().map((card) => (
             <div key={card.key} className="card flex flex-col gap-1 p-3">
               <span className="text-[calc(10px*var(--ui-scale,1))] text-ink3">{d.cards[card.key]}</span>
-              <b className="block pt-1 text-[calc(24px*var(--ui-scale,1))] font-bold leading-[1.15] text-ink">
-                {card.value === null ? (
-                  <span className="text-[calc(10.5px*var(--ui-scale,1))] font-normal text-ink3">{d.noData}</span>
-                ) : (
-                  card.value
-                )}
-              </b>
+              {card.value === null ? (
+                <span className="pt-1 text-[calc(10.5px*var(--ui-scale,1))] text-ink3">{d.noData}</span>
+              ) : (
+                <span className="flex items-baseline gap-1.5 pt-1">
+                  <b className="text-[calc(32px*var(--ui-scale,1))] font-bold leading-[1.1] text-ink">{card.value}</b>
+                  <span className="text-[calc(12px*var(--ui-scale,1))] text-ink2">{d.units[card.key]}</span>
+                </span>
+              )}
             </div>
           ))}
         </div>

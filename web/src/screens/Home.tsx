@@ -300,7 +300,7 @@ function StoryViewer({ index, mine, onClose }: { index: number; mine: boolean; o
               the picture. The scrim keeps the name readable on a dark frame without hiding the image. */}
           <span className="pointer-events-none absolute inset-x-0 top-0 block h-24 bg-gradient-to-b from-black/65 via-black/25 to-transparent" />
           <Link
-            to={'/u/' + handleOf(name)}
+            to={'/u/' + handleOf(storyAuthors[i % storyAuthors.length])}
             aria-label={name}
             className="absolute inset-x-0 top-0 flex items-center gap-2.5 p-3"
           >
@@ -586,7 +586,7 @@ function Composer({ onPublish }: { onPublish: (text: string) => void }) {
               disabled
               aria-disabled="true"
               title={t.home.composer.disabledHint}
-              className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-line bg-surface2 px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2 transition-colors hover:bg-surface3 active:bg-surface3 disabled:cursor-not-allowed disabled:bg-surface3 disabled:text-ink3 [&_svg]:h-[15px] [&_svg]:w-[15px]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-line bg-field px-2.5 text-[calc(10.5px*var(--ui-scale,1))] font-semibold text-ink2 shadow-sm transition-colors hover:bg-surface3 active:bg-surface3 disabled:cursor-not-allowed disabled:bg-field disabled:text-ink3 disabled:border-line [&_svg]:h-[15px] [&_svg]:w-[15px]"
             >
               <Icon name={item.icon} />
               <span>{item.label}</span>
