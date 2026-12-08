@@ -2915,7 +2915,7 @@ cards: [
       count: '{n} results',
       resultForms: { zero: 'results', one: 'result', two: 'results', few: 'results', many: 'results', other: 'results' },
       wordForms: { zero: 'words', one: 'word', two: 'words', few: 'words', many: 'words', other: 'words' },
-      empty: 'No results. Try another two letters.',
+      empty: 'No content in the dictionary yet.',
       needTwo: 'Type at least two letters',
       top: 'Most searched this week',
       topKicker: '{n} words',

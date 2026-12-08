@@ -6,6 +6,7 @@ import type { IconName } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { Toast } from '../ui/Toast';
 import { useStore } from '../store';
+import { imgFailed } from '../ui/img';
 import { NextSteps } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { DAY_STEPS, PLAN_DAYS, dueWords, planDay, stepsToday } from '../lib/progress';
@@ -64,10 +65,18 @@ function WordCard({ say }: { say: (s: string) => void }) {
 
   if (!w.word) {
     return (
-      <section className="card flex flex-col gap-1.5 p-3.5">
-        <Eyebrow ar={w.kickerAr} en={w.kicker} />
-        <p className="m-0 text-base2 text-ink2">{t.home.word.empty}</p>
-        <p className="m-0 text-meta text-ink3">{t.home.word.emptyNote}</p>
+      <section className="overflow-hidden rounded-lg border border-gold/40 bg-surface">
+        <div className="relative flex min-h-[172px] flex-col items-center justify-center gap-2.5 bg-wordart px-4 pb-[18px] pt-3.5">
+          <span className="word-media absolute inset-0">
+            <img loading="lazy" decoding="async" onError={imgFailed} src="/images/word.jpg" alt="" className="h-full w-full object-cover" />
+            <span className="absolute inset-0 bg-storyTop" />
+          </span>
+          <span className="absolute start-3.5 top-3 z-[2] text-[calc(11px*var(--ui-scale,1))] text-goldBright">{w.kickerAr}</span>
+          <p className="relative z-[2] m-0 text-center text-base2 text-ink">{t.home.word.empty}</p>
+        </div>
+        <div className="flex items-center justify-between gap-2.5 border-t border-line bg-wordFoot px-4 py-[11px]">
+          <span className="text-meta text-ink3">{t.home.word.emptyNote}</span>
+        </div>
       </section>
     );
   }

@@ -2867,7 +2867,7 @@ export const dictionary = {
   count: '{n} نتائج',
   resultForms: { zero: 'نتيجة', one: 'نتيجة', two: 'نتيجتان', few: 'نتائج', many: 'نتيجة', other: 'نتيجة' },
   wordForms: { zero: 'كلمة', one: 'كلمة', two: 'كلمتان', few: 'كلمات', many: 'كلمة', other: 'كلمة' },
-  empty: 'لا توجد نتائج. ⟦جرّب|جرّبي⟧ حرفين آخرين.',
+  empty: 'لا يوجد محتوى في القاموس بعد.',
   needTwo: '⟦اكتب|اكتبي⟧ حرفين على الأقل',
   top: 'الأكثر بحثًا هذا الأسبوع',
   topKicker: '{n} كلمات',
