@@ -162,8 +162,8 @@ export const fr = {
       "kicker": "Mot du jour · de la leçon de mots de liaison",
       "stop": "Arrêt",
       "play": "Écoutez le mot",
-      "term": "rassembler",
-      "foot": "Type de mot · voir un exemple",
+      "term": "",
+      "foot": "",
       "cta": "Ouvrir la leçon"
     },
     "storyPrev": "Histoire précédente",
@@ -382,11 +382,11 @@ export const fr = {
       "stats": [],
       "join": "Rejoindre",
       "joined": "Rejoint",
-      "title": "Communauté de lecture quotidienne",
+      "title": "",
       "open": "Communauté ouverte",
-      "badge": "Communauté en vedette",
-      "moreMembers": "et 44 autres membres",
-      "body": "Nous lisons un court article par jour et parlons des nouveaux mots avant de les utiliser. Aujourd'hui, nous parlons des habitudes de lecture."
+      "badge": "",
+      "moreMembers": "",
+      "body": ""
     },
     "activity": {
       "filters": {
@@ -727,9 +727,9 @@ export const fr = {
     "daily": {
       "start": "Commencer",
       "close": "Fermer",
-      "meta": "10 questions · 3 minutes · +50 points",
+      "meta": "",
       "kicker": "DÉFI QUOTIDIEN",
-      "title": "Aujourd'hui : course aux mots",
+      "title": "",
       "note": "Les questions de défi elles-mêmes ne font pas partie de cet écran."
     },
     "section": {
@@ -739,7 +739,7 @@ export const fr = {
       "less": "Moins",
       "all": "Voir tout",
       "best": "Meilleure note",
-      "count": "6 jeux",
+      "count": "",
       "duels": "Duels en cours",
       "board": "Classement · cette semaine",
       "podium": "Top cette semaine",
@@ -774,10 +774,10 @@ export const fr = {
     "lesson": {
       "start": "Commencer la leçon",
       "review": "Réviser aujourd'hui",
-      "title": "Aujourd'hui : faire du shopping et acheter",
-      "meta": "15 minutes · vocabulaire + écoute",
+      "title": "",
+      "meta": "",
       "close": "Fermer",
-      "path": "Piste : flux 2",
+      "path": "",
       "steps": "4 étapes sur 11",
       "day": "JOUR 12 / 90",
       "sheetTitle": "Étapes de la leçon",
@@ -802,7 +802,7 @@ export const fr = {
     "reviewNote": "L'examen lui-même réside dans l'écran de formation.",
     "word": {
       "kicker": "MOT DU JOUR",
-      "quote": "\"J'ai eu cette veste à un prix avantageux.\" — J'ai acheté cette veste à un très bon prix.",
+      "quote": "",
       "save": "Sauvez le mot",
       "saved": "Enregistré",
       "examples": [],
@@ -1026,7 +1026,7 @@ export const fr = {
     "title": "Votre parcours d'apprentissage",
     "hero": {
       "kicker": "CONTINUEZ LÀ O VOUS VOUS ÊTES ARRÊTÉ",
-      "unit": "Unité 3 · Faire du shopping et acheter",
+      "unit": "",
       "resume": "Continuer la leçon"
     },
     "levelsTitle": "Niveaux",
@@ -1444,16 +1444,16 @@ export const fr = {
     "tab_discuss": "Discussions",
     "tab_stories": "Histoires de réussite",
     "tab_ideas": "Idées",
-    "opt3": "C'est la même chose",
+    "opt3": "",
     "dailyLabel": "Modèle de réponse",
     "tab_clubs": "Clubs",
-    "dailyQ": "Quelle est la différence entre contexte et contenu ?",
+    "dailyQ": "",
     "sub": "Une question chaque jour, une discussion hebdomadaire, des clubs qui vous correspondent et une boîte à suggestions qui écoute.",
-    "day": "Jeudi",
-    "opt2": "contenu = le matériel lui-même",
-    "discussLine": "Feuille de discussion : jeudi 20h00 · salle vocale",
-    "opt1": "contexte = l'environnement dans lequel le mot apparaît",
-    "opt4": "Pas d'humeur à lire l'utilisation",
+    "day": "",
+    "opt2": "",
+    "discussLine": "",
+    "opt1": "",
+    "opt4": "",
     "hint": "La réponse apparaît après votre choix.",
     "tab_daily": "Question quotidienne",
     "kicker": "PÔLE COMMUNAUTAIRE",
@@ -1464,7 +1464,7 @@ export const fr = {
     "memberChip": "Pas encore choisi",
     "join": "Rejoindre",
     "joined": "Rejoint",
-    "time": "20h00",
+    "time": "",
     "send": "Envoyer",
     "club3": "Club d'écriture",
     "clubsTitle": "Clubs d'intérêt",
@@ -1652,40 +1652,40 @@ export const fr = {
   },
   "members": {
     "yousef": {
-      "name": "Youssef Kamel"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohamed Adel"
+      "name": ""
     },
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Samy"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adel"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     }
   },
   "memberProfile": {

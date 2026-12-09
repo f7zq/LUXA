@@ -162,9 +162,9 @@ export const es = {
       "kicker": "Palabra del día · de la lección de palabras enlazadas",
       "stop": "Detener",
       "play": "escucha la palabra",
-      "term": "recolectar",
+      "term": "",
       "cta": "abre la lección",
-      "foot": "Tipo de palabra · ver un ejemplo"
+      "foot": ""
     },
     "storyPrev": "historia anterior",
     "storyNext": "siguiente historia"
@@ -377,14 +377,14 @@ export const es = {
     "countUnit": "comunidades",
     "cards": [],
     "featured": {
-      "badge": "Comunidad destacada",
+      "badge": "",
       "join": "Unirse",
       "stats": [],
       "joined": "Unido",
       "open": "Comunidad abierta",
-      "moreMembers": "y 44 miembros más",
-      "title": "Comunidad de lectura diaria",
-      "body": "Leemos un artículo breve al día y hablamos sobre las palabras nuevas antes de usarlas. Hoy hablamos de hábitos de lectura."
+      "moreMembers": "",
+      "title": "",
+      "body": ""
     },
     "yourTitle": "Tus comunidades",
     "title": "Centro comunitario",
@@ -392,7 +392,8 @@ export const es = {
     "activity": {
       "filters": {
         "all": "Todo",
-        "posts": "Publicaciones"
+        "posts": "Publicaciones",
+        "comments": "Comentarios"
       },
       "items": [],
       "like": "Como",
@@ -724,10 +725,10 @@ export const es = {
     },
     "daily": {
       "start": "Comenzar",
-      "meta": "10 preguntas · 3 minutos · +50 puntos",
+      "meta": "",
       "close": "Cerca",
       "kicker": "RETO DIARIO",
-      "title": "Hoy: carrera de palabras",
+      "title": "",
       "note": "Las preguntas de desafío en sí no forman parte de esta pantalla."
     },
     "section": {
@@ -739,7 +740,7 @@ export const es = {
       "podium": "Arriba esta semana",
       "duels": "Duelos en curso",
       "board": "Tabla de clasificación · esta semana",
-      "count": "6 juegos",
+      "count": "",
       "best": "Mejor puntuación",
       "last": "Jugado por última vez"
     },
@@ -779,10 +780,10 @@ export const es = {
       "close": "Cerca",
       "steps": "4 de 11 pasos",
       "sheetTitle": "Pasos de la lección",
-      "path": "Pista: transmisión 2",
+      "path": "",
       "sheetNote": "La pantalla de lección completa (/lección) aparece en la siguiente ronda.",
-      "title": "Hoy: compras y compras",
-      "meta": "15 minutos · vocabulario + listening"
+      "title": "",
+      "meta": ""
     },
     "steps": [],
     "skills": {
@@ -808,7 +809,7 @@ export const es = {
       "more": "Más ejemplos",
       "less": "Menos",
       "examples": [],
-      "quote": "\"Conseguí esta chaqueta a precio de ganga\". — Conseguí esta chaqueta a muy buen precio."
+      "quote": ""
     }
   },
   "profile": {
@@ -1025,7 +1026,7 @@ export const es = {
   "lesson": {
     "title": "Tu camino de aprendizaje",
     "hero": {
-      "unit": "Unidad 3 · Ir de compras y comprar",
+      "unit": "",
       "resume": "continuar la lección",
       "kicker": "CONTINÚA DONDE LO DEJASTE"
     },
@@ -1445,29 +1446,29 @@ export const es = {
     "tab_ideas": "Ideas",
     "title": "Centro comunitario",
     "tab_stories": "Historias de éxito",
-    "opt3": "son lo mismo",
+    "opt3": "",
     "chosen": "Tu respuesta está elegida.",
     "kicker": "CENTRO COMUNITARIO",
     "dailyTitle": "pregunta del dia",
     "tab_daily": "Pregunta diaria",
     "discussTitle": "Discusión de la semana",
     "dailyLabel": "Respuesta modelo",
-    "day": "Jueves",
+    "day": "",
     "memberChip": "Aún no elegido",
     "club1": "club de lectura",
     "memberLine": "Elegido por el equipo de la comunidad al inicio de cada mes.",
     "sub": "Una pregunta cada día, una discusión semanal, clubes que se adaptan a ti y un buzón de sugerencias que escucha.",
-    "dailyQ": "¿Cuál es la diferencia entre contexto y contenido?",
-    "time": "8:00 pm",
+    "dailyQ": "",
+    "time": "",
     "memberTitle": "Miembro del mes",
     "clubsTitle": "Clubes de interés",
     "club1sub": "Semanal, un artículo.",
     "join": "Unirse",
     "joined": "Unido",
-    "opt1": "contexto = el entorno en el que aparece la palabra",
+    "opt1": "",
     "hint": "La respuesta aparece después de elegir.",
-    "opt4": "No estoy de humor para leer el uso.",
-    "opt2": "contenido = el material en sí",
+    "opt4": "",
+    "opt2": "",
     "storiesTitle": "Historias de éxito",
     "storiesEmpty": "Aún no hay historias publicadas.",
     "send": "Enviar",
@@ -1478,7 +1479,7 @@ export const es = {
     "thanks": "Recibimos tu sugerencia.",
     "club2sub": "Un taller de oratoria todos los jueves.",
     "ideasSub": "Escribe tu sugerencia en una o dos líneas.",
-    "discussLine": "Ficha de debate: Jueves 8:00 pm · sala de voz",
+    "discussLine": "",
     "club3sub": "Una sesión cada día con una palabra nueva",
     "tab_fix": "Corrígeme",
     "feed": {
@@ -1652,40 +1653,40 @@ export const es = {
   },
   "members": {
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "yousef": {
-      "name": "Yousef Kamel"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohamed Adela"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hasan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Sami"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "hoda samir"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     },
     "salma_adel": {
-      "name": "salma adela"
+      "name": ""
     }
   },
   "memberProfile": {

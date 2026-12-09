@@ -162,9 +162,9 @@ export const zh = {
       "kicker": "每日一词·来自连接词课",
       "stop": "停止",
       "play": "听到这个词",
-      "term": "收集",
+      "term": "",
       "cta": "打开课程",
-      "foot": "词型·参见示例"
+      "foot": ""
     },
     "storyPrev": "上一个故事",
     "storyNext": "下一个故事"
@@ -379,14 +379,14 @@ export const zh = {
     "cards": [],
     "title": "社区中心",
     "featured": {
-      "title": "每日读书社区",
-      "badge": "特色社区",
+      "title": "",
+      "badge": "",
       "stats": [],
       "join": "加入",
       "joined": "已加入",
-      "body": "我们每天读一篇短文，并在使用新单词之前讨论它们。今天我们谈论的是阅读习惯。",
+      "body": "",
       "open": "开放社区",
-      "moreMembers": "以及另外 44 名成员"
+      "moreMembers": ""
     },
     "yourTitle": "您的社区",
     "activity": {
@@ -726,15 +726,15 @@ export const zh = {
     "daily": {
       "start": "开始",
       "kicker": "每日挑战",
-      "title": "今天：文字竞赛",
+      "title": "",
       "close": "关闭",
       "note": "挑战问题本身不属于此屏幕。",
-      "meta": "10 个问题 · 3 分钟 · +50 分"
+      "meta": ""
     },
     "title": "游戏和挑战",
     "section": {
       "games": "学习游戏",
-      "count": "6场比赛",
+      "count": "",
       "duelsAll": "查看全部",
       "plays": "戏剧",
       "all": "查看全部",
@@ -773,10 +773,10 @@ export const zh = {
     "eyebrow": "您的 90 天路径",
     "stats": [],
     "lesson": {
-      "meta": "15 分钟·词汇+听力",
-      "title": "今天：购物和购买",
+      "meta": "",
+      "title": "",
       "review": "今天回顾",
-      "path": "曲目：流2",
+      "path": "",
       "start": "开始上课",
       "steps": "第 4 步（共 11 步）",
       "day": "第 12 天 / 90",
@@ -802,7 +802,7 @@ export const zh = {
     "reviewNote": "评论本身就存在于培训屏幕中。",
     "word": {
       "kicker": "每日一词",
-      "quote": "“这件夹克是我打折买的。” — 我以非常优惠的价格买到了这件夹克。",
+      "quote": "",
       "saved": "已保存",
       "listen": "听到它",
       "more": "更多示例",
@@ -1026,7 +1026,7 @@ export const zh = {
     "title": "你的学习路径",
     "hero": {
       "kicker": "从上次停下的地方继续",
-      "unit": "第三单元·购物和购买",
+      "unit": "",
       "resume": "继续上课"
     },
     "levels": [],
@@ -1444,27 +1444,27 @@ export const zh = {
     "title": "社区中心",
     "tab_ideas": "想法",
     "tab_clubs": "俱乐部",
-    "opt3": "它们是同一个东西",
-    "opt1": "上下文=单词出现的环境",
+    "opt3": "",
+    "opt1": "",
     "sub": "每天一个问题，每周一次讨论，适合您的俱乐部，还有一个倾听的意见箱。",
-    "dailyQ": "上下文和内容有什么区别？",
-    "day": "周四",
+    "dailyQ": "",
+    "day": "",
     "kicker": "社区中心",
     "tab_daily": "每日问答",
     "chosen": "您的答案已被选中。",
     "dailyTitle": "当天的问题",
     "dailyLabel": "示范答案",
-    "time": "晚上 8:00",
+    "time": "",
     "tab_stories": "成功案例",
-    "opt2": "内容=材料本身",
-    "opt4": "没有心情阅读用法",
+    "opt2": "",
+    "opt4": "",
     "hint": "选择后答案就会出现。",
     "club1": "读书俱乐部",
     "memberChip": "还没选好",
     "joined": "已加入",
     "join": "加入",
     "ideasTitle": "意见箱",
-    "discussLine": "讨论表：周四晚上 8:00·语音室",
+    "discussLine": "",
     "discussTitle": "本周讨论",
     "send": "发送",
     "storiesTitle": "成功案例",
@@ -1652,40 +1652,40 @@ export const zh = {
   },
   "members": {
     "karim": {
-      "name": "卡里姆·福阿德"
+      "name": ""
     },
     "mariam": {
-      "name": "玛丽亚姆·埃尔·根迪"
+      "name": ""
     },
     "salma": {
-      "name": "萨尔瓦·阿卜杜勒·拉赫曼"
+      "name": ""
     },
     "mohamed": {
-      "name": "穆罕默德·阿德尔"
+      "name": ""
     },
     "yousef": {
-      "name": "尤瑟夫·卡迈勒"
+      "name": ""
     },
     "nourhan": {
-      "name": "努尔汉赛义德"
+      "name": ""
     },
     "nour": {
-      "name": "努尔·哈桑"
+      "name": ""
     },
     "ahmed": {
-      "name": "艾哈迈德·萨米"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "霍达萨米尔"
+      "name": ""
     },
     "salma_adel": {
-      "name": "萨尔玛·阿德尔"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "亚西尔·穆尼尔"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "奥马尔·扎基"
+      "name": ""
     }
   },
   "memberProfile": {

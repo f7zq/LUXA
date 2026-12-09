@@ -123,11 +123,11 @@ export const sv = {
     "storyLinkCopied": "Länken har kopierats",
     "word": {
       "stop": "Stopp",
-      "term": "samla",
+      "term": "",
       "kicker": "Dagens ord · från lektionen med länkord",
       "cta": "Öppna lektionen",
       "play": "Hör ordet",
-      "foot": "Ordtyp · se ett exempel"
+      "foot": ""
     },
     "composer": {
       "publish": "Posta",
@@ -382,12 +382,12 @@ export const sv = {
     "featured": {
       "stats": [],
       "join": "Ansluta sig till",
-      "moreMembers": "och ytterligare 44 medlemmar",
+      "moreMembers": "",
       "open": "Öppen gemenskap",
-      "title": "Daglig läsgemenskap",
-      "badge": "Utvald grupp",
+      "title": "",
+      "badge": "",
       "joined": "Anslöt sig",
-      "body": "Vi läser en kort artikel om dagen och pratar om de nya orden innan vi använder dem. Idag pratar vi om läsvanor."
+      "body": ""
     },
     "activity": {
       "title": "Senaste aktiviteten i dina samhällen",
@@ -725,10 +725,10 @@ export const sv = {
     "eyebrow": "SPELA & TÄVLA",
     "daily": {
       "kicker": "DAGLIG UTMANING",
-      "title": "Idag: ordlopp",
+      "title": "",
       "start": "Start",
       "close": "Nära",
-      "meta": "10 frågor · 3 minuter · +50 poäng",
+      "meta": "",
       "note": "Själva utmaningsfrågorna är inte en del av den här skärmen."
     },
     "title": "Spel och utmaningar",
@@ -742,7 +742,7 @@ export const sv = {
       "best": "Bästa poäng",
       "plays": "spelar",
       "podium": "Toppen denna vecka",
-      "count": "6 spel",
+      "count": "",
       "duels": "Dueller pågår"
     },
     "played": "Din tur är inne och väntar på motståndaren",
@@ -772,13 +772,13 @@ export const sv = {
     },
     "eyebrow": "DIN 90-DAGARS VÄG",
     "lesson": {
-      "title": "Idag: shopping och köp",
+      "title": "",
       "day": "DAG 12/90",
       "start": "Börja lektionen",
-      "meta": "15 minuter · ordförråd + lyssnande",
+      "meta": "",
       "steps": "4 av 11 steg",
       "sheetNote": "Hela lektionsskärmen (/lektion) kommer i nästa omgång.",
-      "path": "Spår: stream 2",
+      "path": "",
       "close": "Nära",
       "review": "Recension idag",
       "sheetTitle": "Lektionssteg"
@@ -790,7 +790,7 @@ export const sv = {
       "saved": "Sparad",
       "save": "Spara ordet",
       "less": "Mindre",
-      "quote": "\"Jag fick den här jackan på ett fynd.\" – Jag fick den här jackan till ett mycket bra pris.",
+      "quote": "",
       "examples": [],
       "more": "Fler exempel",
       "listen": "Hör det"
@@ -1025,7 +1025,7 @@ export const sv = {
   "lesson": {
     "title": "Din inlärningsväg",
     "hero": {
-      "unit": "Enhet 3 · Handla och köpa",
+      "unit": "",
       "kicker": "FORTSÄTT DÄR DU BLICK",
       "resume": "Fortsätt lektionen"
     },
@@ -1441,24 +1441,24 @@ export const sv = {
   },
   "communityHub": {
     "title": "Gemenskapsnav",
-    "opt2": "innehåll = själva materialet",
-    "opt1": "sammanhang = omgivningen ordet förekommer i",
+    "opt2": "",
+    "opt1": "",
     "tab_ideas": "Idéer",
     "tab_daily": "Daglig fråga",
     "tab_clubs": "Klubbar",
     "tab_discuss": "Diskussioner",
-    "opt3": "De är samma sak",
+    "opt3": "",
     "dailyLabel": "Modellsvar",
     "dailyTitle": "Dagens fråga",
     "kicker": "GEMENSKAPSNAV",
     "tab_stories": "Framgångsberättelser",
-    "day": "torsdag",
-    "dailyQ": "Vad är skillnaden mellan sammanhang och innehåll?",
+    "day": "",
+    "dailyQ": "",
     "sub": "En fråga varje dag, en veckodiskussion, klubbar som passar dig och en förslagslåda som lyssnar.",
     "club1": "Läsklubb",
-    "opt4": "Inte på humör att läsa användningen",
+    "opt4": "",
     "hint": "Svaret visas när du har valt.",
-    "discussLine": "Diskussionsblad: torsdag 20.00 · röstrum",
+    "discussLine": "",
     "memberTitle": "Månadens medlem",
     "club1sub": "Varje vecka, en artikel",
     "discussTitle": "Veckans diskussion",
@@ -1466,7 +1466,7 @@ export const sv = {
     "club2": "Talande klubb",
     "chosen": "Ditt svar är valt.",
     "clubsTitle": "Intresseklubbar",
-    "time": "20.00",
+    "time": "",
     "memberChip": "Inte plockat än",
     "memberLine": "Väljs av community-teamet i början av varje månad",
     "joined": "Anslöt sig",
@@ -1652,40 +1652,40 @@ export const sv = {
   },
   "members": {
     "mohamed": {
-      "name": "Mohamed Adel"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "yousef": {
-      "name": "Yousef Kamel"
+      "name": ""
     },
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Samy"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adel"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     }
   },
   "memberProfile": {

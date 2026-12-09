@@ -124,9 +124,9 @@ export const ko = {
     "storySent": "답장이 전송되었습니다",
     "storyLinkCopied": "링크가 복사되었습니다",
     "word": {
-      "term": "모으다",
+      "term": "",
       "stop": "멈추다",
-      "foot": "단어 유형 · 예시 보기",
+      "foot": "",
       "kicker": "오늘의 단어 · 연결 단어 수업에서",
       "cta": "강의 열기",
       "play": "말씀을 들어보세요"
@@ -383,10 +383,10 @@ export const ko = {
       "stats": [],
       "join": "가입하다",
       "joined": "가입됨",
-      "badge": "주요 커뮤니티",
-      "title": "매일독서 커뮤니티",
-      "moreMembers": "외 44명의 회원",
-      "body": "우리는 하루에 하나의 짧은 기사를 읽고 새로운 단어를 사용하기 전에 그것에 대해 이야기합니다. 오늘은 독서 습관에 대해 이야기해보겠습니다.",
+      "badge": "",
+      "title": "",
+      "moreMembers": "",
+      "body": "",
       "open": "오픈 커뮤니티"
     },
     "activity": {
@@ -724,11 +724,11 @@ export const ko = {
     },
     "daily": {
       "start": "시작",
-      "title": "오늘: 단어 경주",
+      "title": "",
       "kicker": "일일 도전",
       "close": "닫다",
       "note": "챌린지 질문 자체는 이 화면의 일부가 아닙니다.",
-      "meta": "질문 10개 · 3분 · +50포인트"
+      "meta": ""
     },
     "eyebrow": "플레이 & 경쟁",
     "title": "게임과 도전",
@@ -739,7 +739,7 @@ export const ko = {
       "all": "모두 보기",
       "less": "더 적은",
       "duels": "결투 진행 중",
-      "count": "6경기",
+      "count": "",
       "best": "최고 점수",
       "last": "마지막으로 플레이한",
       "board": "리더보드 · 이번 주",
@@ -773,14 +773,14 @@ export const ko = {
     },
     "stats": [],
     "lesson": {
-      "title": "오늘: 쇼핑과 구매",
-      "meta": "15분 · 어휘 + 듣기",
+      "title": "",
+      "meta": "",
       "close": "닫다",
       "day": "12일차 / 90일",
       "steps": "11단계 중 4단계",
       "start": "수업 시작",
       "sheetTitle": "수업 단계",
-      "path": "트랙: 스트림 2",
+      "path": "",
       "review": "오늘 검토",
       "sheetNote": "전체 레슨 화면(/lesson)은 다음 라운드에 나옵니다."
     },
@@ -790,7 +790,7 @@ export const ko = {
       "saved": "저장됨",
       "listen": "들어보세요",
       "kicker": "오늘의 말씀",
-      "quote": "\"이 재킷을 싸게 샀어요.\" — 이 재킷을 아주 좋은 가격에 샀어요.",
+      "quote": "",
       "examples": [],
       "save": "단어를 저장",
       "more": "더 많은 예시"
@@ -1025,7 +1025,7 @@ export const ko = {
   "lesson": {
     "title": "학습 경로",
     "hero": {
-      "unit": "3단원 · 쇼핑과 구매",
+      "unit": "",
       "kicker": "중단한 부분부터 계속하세요",
       "resume": "수업을 계속하세요"
     },
@@ -1443,15 +1443,15 @@ export const ko = {
     "title": "커뮤니티 허브",
     "tab_discuss": "토론",
     "tab_clubs": "클럽",
-    "dailyQ": "맥락과 내용의 차이점은 무엇인가요?",
+    "dailyQ": "",
     "sub": "매일의 질문, 매주의 토론, 나에게 맞는 동아리, 그리고 듣는 제안함.",
-    "opt4": "사용법을 읽을 기분이 아님",
+    "opt4": "",
     "hint": "선택하면 답이 나타납니다.",
-    "opt1": "문맥 = 단어가 나타나는 주변 환경",
-    "opt2": "내용 = 자료 자체",
-    "day": "목요일",
+    "opt1": "",
+    "opt2": "",
+    "day": "",
     "dailyTitle": "오늘의 질문",
-    "opt3": "그들은 같은 것입니다",
+    "opt3": "",
     "tab_stories": "성공 사례",
     "kicker": "커뮤니티 허브",
     "dailyLabel": "모델 답변",
@@ -1463,7 +1463,7 @@ export const ko = {
     "memberTitle": "이달의 회원",
     "clubsTitle": "관심클럽",
     "club1sub": "주간, 기사 1개",
-    "time": "오후 8시",
+    "time": "",
     "club3": "글쓰기 클럽",
     "discussTitle": "금주의 토론",
     "club2": "말하기 클럽",
@@ -1473,7 +1473,7 @@ export const ko = {
     "joined": "가입됨",
     "storiesEmpty": "아직 게시된 스토리가 없습니다.",
     "club2sub": "매주 목요일 말하기 워크숍",
-    "discussLine": "토론 시트 : 목요일 오후 8시 · 음성실",
+    "discussLine": "",
     "club3sub": "매일 새로운 단어로 세션",
     "memberLine": "매월 초 커뮤니티 팀에 의해 선택됨",
     "ideasTitle": "제안 상자",
@@ -1652,40 +1652,40 @@ export const ko = {
   },
   "members": {
     "mohamed": {
-      "name": "모하메드 아델"
+      "name": ""
     },
     "mariam": {
-      "name": "마리암 엘 젠디"
+      "name": ""
     },
     "nourhan": {
-      "name": "누르한 사이드"
+      "name": ""
     },
     "karim": {
-      "name": "카림 푸아드"
+      "name": ""
     },
     "salma": {
-      "name": "살와 압델 라만"
+      "name": ""
     },
     "yousef": {
-      "name": "유세프 카멜"
+      "name": ""
     },
     "ahmed": {
-      "name": "아메드 사미"
+      "name": ""
     },
     "nour": {
-      "name": "누르 하산"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "야세르 무니르"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "오마르 자키"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "호다 사미르"
+      "name": ""
     },
     "salma_adel": {
-      "name": "살마 아델"
+      "name": ""
     }
   },
   "memberProfile": {

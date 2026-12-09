@@ -162,8 +162,8 @@ export const de = {
       "kicker": "Wort des Tages",
       "play": "Höre das Wort",
       "stop": "Stoppen",
-      "term": "versammeln",
-      "foot": "Worttyp · siehe Beispiel",
+      "term": "",
+      "foot": "",
       "cta": "Öffnen Sie die Lektion"
     },
     "storyPrev": "Vorherige Geschichte",
@@ -381,18 +381,19 @@ export const de = {
     "create": "Erstellen Sie eine Community",
     "featured": {
       "stats": [],
-      "badge": "Empfohlene Community",
-      "title": "Tägliche Lesegemeinschaft",
-      "moreMembers": "und 44 weitere Mitglieder",
+      "badge": "",
+      "title": "",
+      "moreMembers": "",
       "join": "Verbinden",
-      "body": "Wir lesen jeden Tag einen kurzen Artikel und sprechen über die neuen Wörter, bevor wir sie verwenden. Heute sprechen wir über Lesegewohnheiten.",
+      "body": "",
       "joined": "Beigetreten",
       "open": "Offene Community"
     },
     "activity": {
       "filters": {
         "all": "Alle",
-        "posts": "Beiträge"
+        "posts": "Beiträge",
+        "comments": "Kommentare"
       },
       "items": [],
       "copied": "Link kopiert",
@@ -724,11 +725,11 @@ export const de = {
       "sub": "450 von 600 Punkten zum nächsten Level"
     },
     "daily": {
-      "title": "Heute: Wortrennen",
+      "title": "",
       "kicker": "TÄGLICHE HERAUSFORDERUNG",
       "start": "Start",
       "close": "Schließen",
-      "meta": "10 Fragen · 3 Minuten · +50 Punkte",
+      "meta": "",
       "note": "Die Herausforderungsfragen selbst sind nicht Teil dieses Bildschirms."
     },
     "title": "Spiele und Herausforderungen",
@@ -739,7 +740,7 @@ export const de = {
       "less": "Weniger",
       "last": "Zuletzt gespielt",
       "best": "Bestes Ergebnis",
-      "count": "6 Spiele",
+      "count": "",
       "duels": "Duelle im Gange",
       "board": "Bestenliste · diese Woche",
       "plays": "spielt",
@@ -776,12 +777,12 @@ export const de = {
       "start": "Beginnen Sie mit der Lektion",
       "review": "Rezension heute",
       "sheetTitle": "Unterrichtsschritte",
-      "path": "Titel: Stream 2",
+      "path": "",
       "day": "TAG 12 / 90",
       "steps": "4 von 11 Schritten",
       "close": "Schließen",
-      "meta": "15 Minuten · Wortschatz + Zuhören",
-      "title": "Heute: Einkaufen und Kaufen",
+      "meta": "",
+      "title": "",
       "sheetNote": "Der vollständige Unterrichtsbildschirm (/lesson) kommt in der nächsten Runde."
     },
     "steps": [],
@@ -793,7 +794,7 @@ export const de = {
       "listen": "Hören Sie es",
       "save": "Speichern Sie das Wort",
       "more": "Weitere Beispiele",
-      "quote": "„Ich habe diese Jacke zu einem Schnäppchenpreis bekommen.“ — Ich habe diese Jacke zu einem sehr guten Preis bekommen."
+      "quote": ""
     },
     "skills": {
       "sub": "Diese Woche",
@@ -1026,7 +1027,7 @@ export const de = {
     "title": "Ihr Lernpfad",
     "hero": {
       "kicker": "Machen Sie dort weiter, wo Sie aufgehört haben",
-      "unit": "Einheit 3 ​​· Einkaufen und Kaufen",
+      "unit": "",
       "resume": "Setzen Sie die Lektion fort"
     },
     "levelsTitle": "Ebenen",
@@ -1444,29 +1445,29 @@ export const de = {
     "title": "Community-Hub",
     "tab_clubs": "Vereine",
     "tab_ideas": "Ideen",
-    "opt3": "Sie sind dasselbe",
+    "opt3": "",
     "tab_daily": "Tägliche Frage",
     "tab_discuss": "Diskussionen",
     "dailyLabel": "Musterantwort",
     "dailyTitle": "Frage des Tages",
     "kicker": "COMMUNITY-HUB",
     "chosen": "Ihre Antwort wird ausgewählt.",
-    "day": "Donnerstag",
+    "day": "",
     "memberChip": "Noch nicht ausgewählt",
     "sub": "Jeden Tag eine Frage, eine wöchentliche Diskussion, Clubs, die zu Ihnen passen, und eine Vorschlagsbox, die zuhört.",
-    "dailyQ": "Was ist der Unterschied zwischen Kontext und Inhalt?",
+    "dailyQ": "",
     "club1": "Leseclub",
-    "opt4": "Ich bin nicht in der Stimmung, die Verwendung zu lesen",
-    "opt1": "Kontext = die Umgebung, in der das Wort vorkommt",
-    "opt2": "Inhalt = das Material selbst",
+    "opt4": "",
+    "opt1": "",
+    "opt2": "",
     "hint": "Die Antwort erscheint, nachdem Sie ausgewählt haben.",
-    "discussLine": "Diskussionsblatt: Donnerstag 20:00 Uhr · Sprachraum",
+    "discussLine": "",
     "join": "Verbinden",
     "joined": "Beigetreten",
     "club1sub": "Wöchentlich, ein Artikel",
     "memberTitle": "Mitglied des Monats",
     "discussTitle": "Diskussion der Woche",
-    "time": "20:00 Uhr",
+    "time": "",
     "clubsTitle": "Interessenvereine",
     "club3": "Schreibclub",
     "ideasTitle": "Vorschlagsbox",
@@ -1652,40 +1653,40 @@ export const de = {
   },
   "members": {
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "yousef": {
-      "name": "Yousef Kamel"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohamed Adel"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Samy"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adel"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     }
   },
   "memberProfile": {

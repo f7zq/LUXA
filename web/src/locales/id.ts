@@ -120,8 +120,8 @@ export const id = {
       "kicker": "Kata hari ini · dari pelajaran kata penghubung",
       "play": "Dengarkan kata itu",
       "stop": "Berhenti",
-      "term": "mengumpulkan",
-      "foot": "Jenis kata · lihat contoh",
+      "term": "",
+      "foot": "",
       "cta": "Buka pelajarannya"
     },
     "storyMenu": "Pilihan cerita",
@@ -381,12 +381,12 @@ export const id = {
     "title": "Pusat komunitas",
     "featured": {
       "stats": [],
-      "title": "Komunitas membaca harian",
-      "badge": "Komunitas unggulan",
-      "moreMembers": "dan 44 anggota lainnya",
+      "title": "",
+      "badge": "",
+      "moreMembers": "",
       "join": "Bergabung",
       "joined": "Bergabung",
-      "body": "Kami membaca satu artikel pendek setiap hari dan membicarakan kata-kata baru sebelum kami menggunakannya. Hari ini kita berbicara tentang kebiasaan membaca.",
+      "body": "",
       "open": "Komunitas terbuka"
     },
     "activity": {
@@ -728,8 +728,8 @@ export const id = {
       "close": "Menutup",
       "start": "Awal",
       "note": "Pertanyaan tantangan itu sendiri bukan bagian dari layar ini.",
-      "meta": "10 pertanyaan · 3 menit · +50 poin",
-      "title": "Hari ini: perlombaan kata"
+      "meta": "",
+      "title": ""
     },
     "eyebrow": "BERMAIN & BERSAING",
     "section": {
@@ -743,7 +743,7 @@ export const id = {
       "best": "Skor terbaik",
       "board": "Papan peringkat · minggu ini",
       "duels": "Duel sedang berlangsung",
-      "count": "6 pertandingan"
+      "count": ""
     },
     "cards": [],
     "played": "Giliran Anda sudah masuk, menunggu lawan",
@@ -776,11 +776,11 @@ export const id = {
       "start": "Mulailah pelajaran",
       "review": "Tinjau hari ini",
       "close": "Menutup",
-      "meta": "15 menit · kosakata + mendengarkan",
-      "title": "Hari ini: berbelanja dan membeli",
+      "meta": "",
+      "title": "",
       "sheetTitle": "Langkah-langkah pelajaran",
       "steps": "4 dari 11 langkah",
-      "path": "Lagu: aliran 2",
+      "path": "",
       "day": "HARI 12/90",
       "sheetNote": "Layar pelajaran penuh (/ pelajaran) muncul di babak berikutnya."
     },
@@ -793,7 +793,7 @@ export const id = {
       "listen": "Dengarkan itu",
       "save": "Simpan kata-katanya",
       "more": "Lebih banyak contoh",
-      "quote": "\"Aku mendapatkan jaket ini dengan harga murah.\" — Saya mendapatkan jaket ini dengan harga yang sangat bagus."
+      "quote": ""
     },
     "skills": {
       "sub": "Minggu ini",
@@ -1026,7 +1026,7 @@ export const id = {
     "title": "Jalur pembelajaran Anda",
     "hero": {
       "kicker": "LANJUTKAN DI MANA ANDA TINGGAL",
-      "unit": "Unit 3 · Belanja dan pembelian",
+      "unit": "",
       "resume": "Lanjutkan pelajarannya"
     },
     "levelsTitle": "Tingkat",
@@ -1448,19 +1448,19 @@ export const id = {
     "tab_clubs": "Klub",
     "tab_ideas": "Ide",
     "tab_daily": "Pertanyaan harian",
-    "opt3": "Itu adalah hal yang sama",
-    "day": "Kamis",
-    "opt2": "konten = materi itu sendiri",
-    "opt1": "konteks = lingkungan di mana kata itu muncul",
+    "opt3": "",
+    "day": "",
+    "opt2": "",
+    "opt1": "",
     "memberChip": "Belum dipetik",
     "chosen": "Jawaban Anda dipilih.",
     "tab_stories": "Kisah sukses",
-    "time": "20:00",
+    "time": "",
     "discussTitle": "Diskusi minggu ini",
     "memberTitle": "Anggota bulan ini",
     "club1": "Klub membaca",
     "sub": "Pertanyaan setiap hari, diskusi mingguan, klub yang cocok untuk Anda, dan kotak saran untuk mendengarkan.",
-    "dailyQ": "Apa perbedaan antara konteks dan konten?",
+    "dailyQ": "",
     "memberLine": "Dipilih oleh tim komunitas pada awal setiap bulan",
     "join": "Bergabung",
     "ideasTitle": "Kotak saran",
@@ -1469,8 +1469,8 @@ export const id = {
     "hint": "Jawabannya muncul setelah Anda memilih.",
     "club2sub": "Lokakarya berbicara setiap hari Kamis",
     "club3sub": "Sesi setiap hari dengan kata baru",
-    "discussLine": "Lembar diskusi: Kamis 20.00 · ruang suara",
-    "opt4": "Tidak berminat membaca penggunaannya",
+    "discussLine": "",
+    "opt4": "",
     "ideasSub": "Tulis saran Anda dalam satu atau dua baris",
     "storiesTitle": "Kisah sukses",
     "storiesEmpty": "Belum ada cerita yang dipublikasikan.",
@@ -1652,40 +1652,40 @@ export const id = {
   },
   "members": {
     "nourhan": {
-      "name": "Nurhan Saeed"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "yousef": {
-      "name": "Yousef Kamel"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohamed Adel"
+      "name": ""
     },
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Samy"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Umar Zaki"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adel"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     }
   },
   "memberProfile": {

@@ -125,11 +125,11 @@ export const it = {
     "storyMuted": "Account disattivato",
     "word": {
       "play": "Ascolta la parola",
-      "term": "raccogliere",
+      "term": "",
       "stop": "Fermare",
       "kicker": "Parola del giorno · dalla lezione sulle parole che collegano",
       "cta": "Apri la lezione",
-      "foot": "Tipo di parola · vedere un esempio"
+      "foot": ""
     },
     "composer": {
       "publish": "Inviare",
@@ -379,14 +379,14 @@ export const it = {
     "create": "Crea una comunità",
     "yourTitle": "Le tue comunità",
     "featured": {
-      "title": "Comunità di lettura quotidiana",
-      "badge": "Comunità in primo piano",
+      "title": "",
+      "badge": "",
       "stats": [],
       "joined": "Partecipato",
       "join": "Giuntura",
-      "moreMembers": "e altri 44 membri",
+      "moreMembers": "",
       "open": "Comunità aperta",
-      "body": "Leggiamo un breve articolo al giorno e parliamo delle nuove parole prima di usarle. Oggi parliamo di abitudini di lettura."
+      "body": ""
     },
     "countUnit": "comunità",
     "activity": {
@@ -721,15 +721,15 @@ export const it = {
     "daily": {
       "start": "Inizio",
       "close": "Vicino",
-      "title": "Oggi: corsa alle parole",
+      "title": "",
       "kicker": "SFIDA QUOTIDIANA",
       "note": "Le domande di sfida in sé non fanno parte di questa schermata.",
-      "meta": "10 domande · 3 minuti · +50 punti"
+      "meta": ""
     },
     "section": {
       "games": "Giochi di apprendimento",
       "best": "Miglior punteggio",
-      "count": "6 giochi",
+      "count": "",
       "plays": "gioca",
       "last": "Ultimo giocato",
       "duelsAll": "Vedi tutto",
@@ -773,7 +773,7 @@ export const it = {
     "eyebrow": "IL TUO PERCORSO DI 90 GIORNI",
     "stats": [],
     "lesson": {
-      "path": "Traccia: streaming 2",
+      "path": "",
       "steps": "4 di 11 passaggi",
       "day": "GIORNO 12 / 90",
       "start": "Inizia la lezione",
@@ -781,8 +781,8 @@ export const it = {
       "review": "Recensione oggi",
       "close": "Vicino",
       "sheetNote": "La schermata completa della lezione (/lesson) arriverà nel turno successivo.",
-      "meta": "15 minuti · vocabolario + ascolto",
-      "title": "Oggi: fare shopping e comprare"
+      "meta": "",
+      "title": ""
     },
     "steps": [],
     "word": {
@@ -793,7 +793,7 @@ export const it = {
       "more": "Altri esempi",
       "listen": "Ascoltalo",
       "kicker": "PAROLA DEL GIORNO",
-      "quote": "\"Ho preso questa giacca a un prezzo conveniente.\" — Ho preso questa giacca a un prezzo molto buono."
+      "quote": ""
     },
     "skills": {
       "sub": "Questa settimana",
@@ -1026,7 +1026,7 @@ export const it = {
     "title": "Il tuo percorso di apprendimento",
     "hero": {
       "kicker": "CONTINUA DA DOVE AVEVI INTERROMTO",
-      "unit": "Unità 3 · Fare la spesa e comprare",
+      "unit": "",
       "resume": "Continua la lezione"
     },
     "levelsTitle": "Livelli",
@@ -1442,24 +1442,24 @@ export const it = {
   "communityHub": {
     "tab_clubs": "Club",
     "title": "Centro comunitario",
-    "opt2": "contenuto = il materiale stesso",
-    "opt1": "contesto = l'ambiente in cui appare la parola",
+    "opt2": "",
+    "opt1": "",
     "tab_daily": "Domanda quotidiana",
     "tab_ideas": "Idee",
     "dailyTitle": "Domanda del giorno",
     "kicker": "CENTRO COMUNITARIO",
     "tab_discuss": "Discussioni",
     "dailyLabel": "Risposta modello",
-    "opt3": "Sono la stessa cosa",
+    "opt3": "",
     "tab_stories": "Storie di successo",
-    "day": "Giovedì",
-    "time": "20:00",
+    "day": "",
+    "time": "",
     "club1": "Circolo di lettura",
     "sub": "Una domanda ogni giorno, una discussione settimanale, i club adatti a te e una cassetta dei suggerimenti in ascolto.",
-    "dailyQ": "Qual è la differenza tra contesto e contenuto?",
+    "dailyQ": "",
     "club2sub": "Un seminario di conversazione ogni giovedì",
-    "discussLine": "Scheda di discussione: giovedì 20:00 · stanza della voce",
-    "opt4": "Non ho voglia di leggere l'utilizzo",
+    "discussLine": "",
+    "opt4": "",
     "hint": "La risposta viene visualizzata dopo la scelta.",
     "joined": "Partecipato",
     "join": "Giuntura",
@@ -1652,40 +1652,40 @@ export const it = {
   },
   "members": {
     "yousef": {
-      "name": "Youssef Kamel"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohammed Adel"
+      "name": ""
     },
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Samy"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adel"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     }
   },
   "memberProfile": {

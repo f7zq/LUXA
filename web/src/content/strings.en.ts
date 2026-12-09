@@ -3725,7 +3725,7 @@ cards: [
       club1: 'Reading club',
       club1sub: 'Weekly, one article',
       club2: 'Speaking club',
-      club2sub: 'A speaking workshop every Thursday',
+      club2sub: 'A speaking workshop for speaking practice',
       club3: 'Writing club',
       club3sub: 'A session every day with a new word',
       join: 'Join',

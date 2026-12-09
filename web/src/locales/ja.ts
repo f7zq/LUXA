@@ -121,10 +121,10 @@ export const ja = {
     "word": {
       "play": "その言葉を聞いてください",
       "stop": "停止",
-      "term": "集める",
+      "term": "",
       "cta": "レッスンを開く",
       "kicker": "今日の言葉・つなぎ言葉レッスンより",
-      "foot": "単語の種類 · 例を参照"
+      "foot": ""
     },
     "storyMuted": "アカウントがミュートされました",
     "storyMute": "アカウントをミュートする",
@@ -382,18 +382,19 @@ export const ja = {
     "featured": {
       "stats": [],
       "join": "参加する",
-      "body": "私たちは毎日 1 つの短い記事を読み、新しい単語を使用する前にそれについて話します。今日は読書習慣についてお話します。",
+      "body": "",
       "joined": "参加しました",
-      "title": "毎日の読書コミュニティ",
+      "title": "",
       "open": "オープンコミュニティ",
-      "badge": "注目のコミュニティ",
-      "moreMembers": "さらに44人のメンバー"
+      "badge": "",
+      "moreMembers": ""
     },
     "activity": {
       "title": "コミュニティでの最新のアクティビティ",
       "filters": {
         "posts": "投稿",
-        "all": "全て"
+        "all": "全て",
+        "comments": "コメント"
       },
       "copied": "リンクがコピーされました",
       "items": [],
@@ -726,16 +727,16 @@ export const ja = {
       "start": "始める",
       "close": "近い",
       "note": "チャレンジの質問自体はこの画面には含まれません。",
-      "title": "今日：ワードレース",
+      "title": "",
       "kicker": "デイリーチャレンジ",
-      "meta": "10問・3分・+50ポイント"
+      "meta": ""
     },
     "section": {
       "games": "学習ゲーム",
       "plays": "遊ぶ",
       "last": "最後にプレイした",
       "best": "ベストスコア",
-      "count": "6試合",
+      "count": "",
       "less": "少ない",
       "all": "全て見る",
       "duelsAll": "全て見る",
@@ -773,13 +774,13 @@ export const ja = {
     "eyebrow": "90 日間のパス",
     "stats": [],
     "lesson": {
-      "meta": "15分・語彙+リスニング",
-      "title": "今日：ショッピングと買い物",
+      "meta": "",
+      "title": "",
       "start": "レッスンを開始する",
       "steps": "11 ステップ中 4",
       "review": "今日レビューしてください",
       "day": "12日目 / 90",
-      "path": "トラック: ストリーム 2",
+      "path": "",
       "close": "近い",
       "sheetNote": "次のラウンドでは完全なレッスン画面 (/lesson) が表示されます。",
       "sheetTitle": "レッスンのステップ"
@@ -789,7 +790,7 @@ export const ja = {
       "saved": "保存されました",
       "less": "少ない",
       "examples": [],
-      "quote": "「このジャケットをバーゲンで手に入れました。」 — このジャケットをとてもいい値段で手に入れました。",
+      "quote": "",
       "listen": "聞いてください",
       "kicker": "今日の言葉",
       "more": "他の例",
@@ -1025,7 +1026,7 @@ export const ja = {
   "lesson": {
     "title": "あなたの学習パス",
     "hero": {
-      "unit": "ユニット 3 · ショッピングと購入",
+      "unit": "",
       "kicker": "中断したところから続行",
       "resume": "レッスンを続ける"
     },
@@ -1444,30 +1445,30 @@ export const ja = {
     "tab_ideas": "アイデア",
     "tab_clubs": "クラブ",
     "title": "コミュニティハブ",
-    "opt3": "それらは同じものです",
+    "opt3": "",
     "dailyTitle": "今日の質問",
     "dailyLabel": "模範解答",
     "tab_stories": "成功事例",
     "tab_daily": "日々の質問",
     "chosen": "あなたの答えが選ばれました。",
     "kicker": "コミュニティハブ",
-    "day": "木曜日",
+    "day": "",
     "memberLine": "毎月初めにコミュニティ チームによって選択されます",
     "sub": "毎日の質問、毎週のディスカッション、あなたに合ったクラブ、そして耳を傾けてくれる目安箱。",
-    "dailyQ": "コンテキストとコンテンツの違いは何ですか?",
+    "dailyQ": "",
     "club1": "読書クラブ",
-    "opt2": "コンテンツ = 素材そのもの",
+    "opt2": "",
     "hint": "選択すると答えが表示されます。",
-    "opt1": "context = 単語が出現する環境",
-    "opt4": "用法を読む気分ではない",
-    "discussLine": "ディスカッションシート：木曜午後8時・ボイスルーム",
+    "opt1": "",
+    "opt4": "",
+    "discussLine": "",
     "join": "参加する",
     "joined": "参加しました",
     "club1sub": "毎週、1 つの記事",
     "clubsTitle": "インタレストクラブ",
     "memberTitle": "今月のメンバー",
     "discussTitle": "今週のディスカッション",
-    "time": "午後8時",
+    "time": "",
     "memberChip": "まだ選ばれていません",
     "club2": "スピーキングクラブ",
     "storiesTitle": "成功事例",
@@ -1652,40 +1653,40 @@ export const ja = {
   },
   "members": {
     "mariam": {
-      "name": "マリアム・エル・ゲンディ"
+      "name": ""
     },
     "yousef": {
-      "name": "ユセフ・カメル"
+      "name": ""
     },
     "salma": {
-      "name": "サルワ・アブデル・ラーマン"
+      "name": ""
     },
     "karim": {
-      "name": "カリム・フアド"
+      "name": ""
     },
     "mohamed": {
-      "name": "モハメド・アデル"
+      "name": ""
     },
     "nourhan": {
-      "name": "ヌールハン・サイード"
+      "name": ""
     },
     "nour": {
-      "name": "ヌール・ハッサン"
+      "name": ""
     },
     "ahmed": {
-      "name": "アーメド・サミー"
+      "name": ""
     },
     "salma_adel": {
-      "name": "サルマ・アデル"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "ヤセル・ムニール"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "ホダ・サミル"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "オマール・ザキ"
+      "name": ""
     }
   },
   "memberProfile": {

@@ -125,9 +125,9 @@ export const pl = {
     "storyMuted": "Konto wyciszone",
     "word": {
       "stop": "Zatrzymywać się",
-      "term": "zebrać",
+      "term": "",
       "kicker": "Słowo dnia · z lekcji łączenia słów",
-      "foot": "Typ słowa · zobacz przykład",
+      "foot": "",
       "cta": "Otwórz lekcję",
       "play": "Usłysz to słowo"
     },
@@ -381,12 +381,12 @@ export const pl = {
     "create": "Utwórz społeczność",
     "featured": {
       "stats": [],
-      "body": "Czytamy jeden krótki artykuł dziennie i rozmawiamy o nowych słowach, zanim ich użyjemy. Dzisiaj porozmawiamy o nawykach czytelniczych.",
+      "body": "",
       "join": "Dołączyć",
       "joined": "Dołączył",
-      "title": "Społeczność codziennego czytania",
-      "badge": "Wyróżniona społeczność",
-      "moreMembers": "i 44 kolejnych członków",
+      "title": "",
+      "badge": "",
+      "moreMembers": "",
       "open": "Otwarta społeczność"
     },
     "activity": {
@@ -722,14 +722,14 @@ export const pl = {
       "start": "Start",
       "close": "Zamknąć",
       "kicker": "CODZIENNE WYZWANIE",
-      "title": "Dziś: wyścig słów",
+      "title": "",
       "note": "Same pytania stanowiące wyzwanie nie są częścią tego ekranu.",
-      "meta": "10 pytań · 3 minuty · +50 punktów"
+      "meta": ""
     },
     "section": {
       "games": "Gry edukacyjne",
       "best": "Najlepszy wynik",
-      "count": "6 gier",
+      "count": "",
       "duelsAll": "Zobacz wszystko",
       "all": "Zobacz wszystko",
       "less": "Mniej",
@@ -772,10 +772,10 @@ export const pl = {
     },
     "eyebrow": "TWOJA 90-DNIOWA ŚCIEŻKA",
     "lesson": {
-      "meta": "15 minut · słownictwo + słuchanie",
-      "title": "Dziś: zakupy i kupowanie",
+      "meta": "",
+      "title": "",
       "start": "Rozpocznij lekcję",
-      "path": "Utwór: strumień 2",
+      "path": "",
       "steps": "4 z 11 kroków",
       "day": "DZIEŃ 12 / 90",
       "review": "Recenzja dzisiaj",
@@ -787,7 +787,7 @@ export const pl = {
     "steps": [],
     "word": {
       "saved": "Zapisano",
-      "quote": "„Kupiłem tę kurtkę po okazyjnej cenie”. — Mam tę kurtkę w bardzo dobrej cenie.",
+      "quote": "",
       "less": "Mniej",
       "examples": [],
       "save": "Zapisz słowo",
@@ -1027,7 +1027,7 @@ export const pl = {
     "levelsTitle": "Poziomy",
     "levels": [],
     "hero": {
-      "unit": "Część 3 · Zakupy i kupowanie",
+      "unit": "",
       "kicker": "KONTYNUUJ GDZIE SKOŃCZYŁEŚ",
       "resume": "Kontynuuj lekcję"
     },
@@ -1444,11 +1444,11 @@ export const pl = {
     "tab_discuss": "Dyskusje",
     "title": "Centrum społeczności",
     "sub": "Codziennie pytanie, cotygodniowa dyskusja, kluby, które Ci odpowiadają i skrzynka sugestii, która słucha.",
-    "dailyQ": "Jaka jest różnica między kontekstem a treścią?",
-    "opt4": "Nie mam nastroju na czytanie użycia",
-    "opt2": "treść = sam materiał",
-    "opt1": "kontekst = otoczenie, w którym pojawia się słowo",
-    "day": "Czwartek",
+    "dailyQ": "",
+    "opt4": "",
+    "opt2": "",
+    "opt1": "",
+    "day": "",
     "kicker": "CENTRUM SPOŁECZNOŚCI",
     "dailyLabel": "Wzorcowa odpowiedź",
     "discussTitle": "Dyskusja tygodnia",
@@ -1456,8 +1456,8 @@ export const pl = {
     "tab_stories": "Historie sukcesu",
     "chosen": "Twoja odpowiedź została wybrana.",
     "tab_clubs": "Kluby",
-    "opt3": "Są tym samym",
-    "time": "20:00",
+    "opt3": "",
+    "time": "",
     "tab_daily": "Codzienne pytanie",
     "club1": "Klub czytelniczy",
     "join": "Dołączyć",
@@ -1474,7 +1474,7 @@ export const pl = {
     "storiesEmpty": "Nie opublikowano jeszcze żadnych opowiadań.",
     "storiesTitle": "Historie sukcesu",
     "club2sub": "Warsztaty mówienia w każdy czwartek",
-    "discussLine": "Arkusz dyskusyjny: czwartek 20:00 · sala głosowa",
+    "discussLine": "",
     "hint": "Odpowiedź pojawi się po wybraniu.",
     "club3sub": "Codziennie sesja z nowym słowem",
     "ideasSub": "Napisz swoją sugestię w jednym lub dwóch wierszach",
@@ -1652,40 +1652,40 @@ export const pl = {
   },
   "members": {
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "salma": {
-      "name": "Salwy Abdela Rahmana"
+      "name": ""
     },
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "karim": {
-      "name": "Karima Fouada"
+      "name": ""
     },
     "yousef": {
-      "name": "Yousef Kamel"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmeda Samy’ego"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohamed Adel"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Jaser Mounir"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salmy Adel"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     }
   },
   "memberProfile": {

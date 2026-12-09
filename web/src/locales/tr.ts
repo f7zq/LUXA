@@ -160,11 +160,11 @@ export const tr = {
     "copyLink": "Bağlantıyı yayına kopyala",
     "word": {
       "play": "Kelimeyi duy",
-      "term": "toplamak",
+      "term": "",
       "kicker": "Günün kelimesi · bağlayıcı kelimeler dersinden",
       "stop": "Durmak",
       "cta": "Dersi aç",
-      "foot": "Kelime türü · bir örneğe bakın"
+      "foot": ""
     },
     "storyNext": "Sonraki hikaye",
     "storyPrev": "Önceki hikaye"
@@ -383,11 +383,11 @@ export const tr = {
       "stats": [],
       "join": "Katılmak",
       "joined": "Katıldı",
-      "title": "Günlük okuma topluluğu",
+      "title": "",
       "open": "Açık topluluk",
-      "moreMembers": "ve 44 üye daha",
-      "badge": "Öne çıkan topluluk",
-      "body": "Günde bir kısa makale okuruz ve yeni kelimeleri kullanmadan önce onlar hakkında konuşuruz. Bugün okuma alışkanlıklarından bahsediyoruz."
+      "moreMembers": "",
+      "badge": "",
+      "body": ""
     },
     "activity": {
       "filters": {
@@ -722,14 +722,14 @@ export const tr = {
     "daily": {
       "start": "Başlangıç",
       "close": "Kapalı",
-      "title": "Bugün: kelime yarışı",
+      "title": "",
       "kicker": "GÜNLÜK MEYDAN OKUMA",
-      "meta": "10 soru · 3 dakika · +50 puan",
+      "meta": "",
       "note": "Yarışma sorularının kendisi bu ekranın bir parçası değildir."
     },
     "section": {
       "games": "Öğrenme oyunları",
-      "count": "6 oyun",
+      "count": "",
       "last": "Son oynanma",
       "plays": "oynar",
       "duelsAll": "Tümünü gör",
@@ -772,13 +772,13 @@ export const tr = {
     },
     "eyebrow": "90 GÜNLÜK YOLUNUZ",
     "lesson": {
-      "title": "Bugün: alışveriş ve satın alma",
-      "meta": "15 dakika · kelime bilgisi + dinleme",
+      "title": "",
+      "meta": "",
       "start": "Dersi başlat",
       "review": "Bugün inceleyin",
       "day": "GÜN 12 / 90",
       "steps": "11 adımdan 4'ü",
-      "path": "Parça: akış 2",
+      "path": "",
       "close": "Kapalı",
       "sheetNote": "Bir sonraki turda tam ders ekranı (/ders) gelir.",
       "sheetTitle": "Ders adımları"
@@ -789,7 +789,7 @@ export const tr = {
       "kicker": "GÜNÜN KELİMİ",
       "saved": "Kaydedildi",
       "less": "Az",
-      "quote": "\"Bu ceketi pazarlıkla aldım.\" — Bu ceketi çok iyi bir fiyata aldım.",
+      "quote": "",
       "examples": [],
       "more": "Daha fazla örnek",
       "save": "Kelimeyi kaydet",
@@ -1027,7 +1027,7 @@ export const tr = {
     "levelsTitle": "Seviyeler",
     "levels": [],
     "hero": {
-      "unit": "Ünite 3 · Alışveriş ve satın alma",
+      "unit": "",
       "kicker": "KALDIĞINIZ YERDEN DEVAM EDİN",
       "resume": "Derse devam et"
     },
@@ -1443,30 +1443,30 @@ export const tr = {
     "tab_ideas": "Fikirler",
     "title": "Topluluk merkezi",
     "tab_stories": "Başarı hikayeleri",
-    "opt3": "Onlar aynı şey",
+    "opt3": "",
     "dailyTitle": "Günün sorusu",
     "tab_discuss": "Tartışmalar",
     "dailyLabel": "Örnek cevap",
     "tab_clubs": "Kulüpler",
     "kicker": "TOPLULUK MERKEZİ",
     "tab_daily": "Günlük soru",
-    "day": "Perşembe",
-    "dailyQ": "Bağlam ve içerik arasındaki fark nedir?",
+    "day": "",
+    "dailyQ": "",
     "sub": "Her gün bir soru, haftalık bir tartışma, size uygun kulüpler ve sizi dinleyen bir öneri kutusu.",
     "memberLine": "Topluluk ekibi tarafından her ayın başında seçilir",
     "club1": "Okuma kulübü",
-    "opt2": "içerik = malzemenin kendisi",
-    "opt4": "Kullanımı okuma havasında değilim",
-    "discussLine": "Tartışma sayfası: Perşembe 20:00 · ses odası",
+    "opt2": "",
+    "opt4": "",
+    "discussLine": "",
     "hint": "Cevap siz seçtikten sonra görünür.",
-    "opt1": "bağlam = kelimenin göründüğü ortam",
+    "opt1": "",
     "join": "Katılmak",
     "joined": "Katıldı",
     "ideasTitle": "Öneri kutusu",
     "clubsTitle": "İlgi kulüpleri",
     "discussTitle": "Haftanın tartışması",
     "memberTitle": "Ayın üyesi",
-    "time": "20:00",
+    "time": "",
     "club2": "Konuşma kulübü",
     "chosen": "Cevabınız seçildi.",
     "memberChip": "Henüz seçilmedi",
@@ -1652,40 +1652,40 @@ export const tr = {
   },
   "members": {
     "mohamed": {
-      "name": "Muhammed Adel"
+      "name": ""
     },
     "karim": {
-      "name": "Kerim Fouad"
+      "name": ""
     },
     "salma": {
-      "name": "Salva Abdurrahman"
+      "name": ""
     },
     "mariam": {
-      "name": "Meryem El Gendy"
+      "name": ""
     },
     "yousef": {
-      "name": "Yusuf Kamel"
+      "name": ""
     },
     "nourhan": {
-      "name": "Nurhan Saeed"
+      "name": ""
     },
     "nour": {
-      "name": "Nur Hasan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Sami"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adel"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yaser Münir"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Ömer Zaki"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     }
   },
   "memberProfile": {

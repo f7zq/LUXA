@@ -123,9 +123,9 @@ export const nl = {
     "storyHidden": "Verborgen",
     "storyLinkCopied": "Link gekopieerd",
     "word": {
-      "term": "bijeenkomen",
+      "term": "",
       "stop": "Stop",
-      "foot": "Woordsoort · zie een voorbeeld",
+      "foot": "",
       "kicker": "Woord van de dag",
       "cta": "Open de les",
       "play": "Hoor het woord"
@@ -384,10 +384,10 @@ export const nl = {
       "join": "Meedoen",
       "joined": "Aangesloten",
       "open": "Open gemeenschap",
-      "title": "Dagelijkse leesgemeenschap",
-      "moreMembers": "en nog 44 leden",
-      "badge": "Uitgelichte gemeenschap",
-      "body": "We lezen één kort artikel per dag en praten over de nieuwe woorden voordat we ze gebruiken. Vandaag hebben we het over leesgewoonten."
+      "title": "",
+      "moreMembers": "",
+      "badge": "",
+      "body": ""
     },
     "activity": {
       "filters": {
@@ -721,10 +721,10 @@ export const nl = {
     "daily": {
       "close": "Dichtbij",
       "start": "Begin",
-      "meta": "10 vragen · 3 minuten · +50 punten",
+      "meta": "",
       "note": "De uitdagingsvragen zelf maken geen deel uit van dit scherm.",
       "kicker": "DAGELIJKSE UITDAGING",
-      "title": "Vandaag: woordrace"
+      "title": ""
     },
     "section": {
       "games": "Spelletjes leren",
@@ -732,7 +732,7 @@ export const nl = {
       "plays": "speelt",
       "last": "Laatst gespeeld",
       "best": "Beste score",
-      "count": "6 spellen",
+      "count": "",
       "duelsAll": "Bekijk alles",
       "all": "Bekijk alles",
       "less": "Minder",
@@ -777,16 +777,16 @@ export const nl = {
       "day": "DAG 12 / 90",
       "close": "Dichtbij",
       "sheetNote": "Het volledige lesscherm (/les) komt in de volgende ronde.",
-      "meta": "15 minuten · woordenschat + luisteren",
-      "title": "Vandaag: winkelen en kopen",
+      "meta": "",
+      "title": "",
       "sheetTitle": "Les stappen",
-      "path": "Spoor: stream 2",
+      "path": "",
       "steps": "4 van 11 stappen"
     },
     "stats": [],
     "steps": [],
     "word": {
-      "quote": "\"Ik heb deze jas voor een koopje gekregen.\" — Ik heb deze jas voor een zeer goede prijs gekregen.",
+      "quote": "",
       "saved": "Opgeslagen",
       "kicker": "WOORD VAN DE DAG",
       "less": "Minder",
@@ -1025,7 +1025,7 @@ export const nl = {
   "lesson": {
     "title": "Jouw leertraject",
     "hero": {
-      "unit": "Unit 3 · Winkelen en kopen",
+      "unit": "",
       "kicker": "Ga verder waar je gebleven was",
       "resume": "Ga door met de les"
     },
@@ -1442,7 +1442,7 @@ export const nl = {
   "communityHub": {
     "tab_discuss": "Discussies",
     "title": "Gemeenschapscentrum",
-    "dailyQ": "Wat is het verschil tussen context en inhoud?",
+    "dailyQ": "",
     "sub": "Elke dag een vraag, wekelijks een gesprek, clubs die bij je passen en een ideeënbus die luistert.",
     "tab_stories": "Succesverhalen",
     "dailyLabel": "Modelantwoord",
@@ -1450,16 +1450,16 @@ export const nl = {
     "dailyTitle": "Vraag van de dag",
     "tab_clubs": "Clubs",
     "tab_ideas": "Ideeën",
-    "opt3": "Ze zijn hetzelfde",
+    "opt3": "",
     "tab_daily": "Dagelijkse vraag",
-    "day": "Donderdag",
-    "opt4": "Geen zin om het gebruik te lezen",
-    "opt1": "context = de omgeving waarin het woord voorkomt",
+    "day": "",
+    "opt4": "",
+    "opt1": "",
     "hint": "Het antwoord verschijnt nadat u een keuze heeft gemaakt.",
-    "opt2": "inhoud = het materiaal zelf",
+    "opt2": "",
     "club1": "Leesclubje",
     "memberLine": "Gekozen door het communityteam aan het begin van elke maand",
-    "time": "20:00 uur",
+    "time": "",
     "chosen": "Uw antwoord is gekozen.",
     "club1sub": "Wekelijks één artikel",
     "club3": "Schrijfclubje",
@@ -1468,7 +1468,7 @@ export const nl = {
     "discussTitle": "Discussie van de week",
     "memberChip": "Nog niet geplukt",
     "club2": "Sprekende club",
-    "discussLine": "Discussieblad: donderdag 20.00 uur · stemkamer",
+    "discussLine": "",
     "club3sub": "Elke dag een sessie met een nieuw woord",
     "club2sub": "Elke donderdag een spreekworkshop",
     "send": "Versturen",
@@ -1652,40 +1652,40 @@ export const nl = {
   },
   "members": {
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "yousef": {
-      "name": "Yousef Kamel"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohammed Adel"
+      "name": ""
     },
     "ahmed": {
-      "name": "Achmed Samy"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adel"
+      "name": ""
     }
   },
   "memberProfile": {

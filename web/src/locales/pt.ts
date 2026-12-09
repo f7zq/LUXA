@@ -124,9 +124,9 @@ export const pt = {
     "storySent": "Sua resposta foi enviada",
     "storyReactSent": "Sua reação foi enviada",
     "word": {
-      "term": "juntar",
+      "term": "",
       "stop": "Parar",
-      "foot": "Tipo de palavra · veja um exemplo",
+      "foot": "",
       "kicker": "Palavra do dia · da lição de palavras de ligação",
       "cta": "Abra a lição",
       "play": "Ouça a palavra"
@@ -381,12 +381,12 @@ export const pt = {
     "cards": [],
     "featured": {
       "stats": [],
-      "badge": "Comunidade em destaque",
-      "title": "Comunidade de leitura diária",
+      "badge": "",
+      "title": "",
       "join": "Juntar",
       "joined": "Ingressou",
-      "body": "Lemos um pequeno artigo por dia e falamos sobre as novas palavras antes de usá-las. Hoje estamos falando sobre hábitos de leitura.",
-      "moreMembers": "e mais 44 membros",
+      "body": "",
+      "moreMembers": "",
       "open": "Comunidade aberta"
     },
     "activity": {
@@ -728,8 +728,8 @@ export const pt = {
       "start": "Começar",
       "close": "Fechar",
       "note": "As questões do desafio em si não fazem parte desta tela.",
-      "meta": "10 questões · 3 minutos · +50 pontos",
-      "title": "Hoje: corrida de palavras"
+      "meta": "",
+      "title": ""
     },
     "title": "Jogos e desafios",
     "section": {
@@ -739,7 +739,7 @@ export const pt = {
       "all": "Ver tudo",
       "less": "Menos",
       "duels": "Duelos em andamento",
-      "count": "6 jogos",
+      "count": "",
       "best": "Melhor pontuação",
       "last": "Jogado pela última vez",
       "board": "Tabela de classificação · esta semana",
@@ -777,16 +777,16 @@ export const pt = {
       "review": "Revise hoje",
       "close": "Fechar",
       "sheetNote": "A tela completa da lição (/lição) aparece na próxima rodada.",
-      "title": "Hoje: compras e compras",
-      "meta": "15 minutos · vocabulário + compreensão auditiva",
+      "title": "",
+      "meta": "",
       "sheetTitle": "Etapas da lição",
       "steps": "4 de 11 etapas",
-      "path": "Faixa: fluxo 2",
+      "path": "",
       "day": "DIA 12/90"
     },
     "steps": [],
     "word": {
-      "quote": "\"Consegui esta jaqueta por uma pechincha.\" — Comprei essa jaqueta por um preço muito bom.",
+      "quote": "",
       "saved": "Salvo",
       "listen": "Ouça",
       "kicker": "PALAVRA DO DIA",
@@ -1025,7 +1025,7 @@ export const pt = {
   "lesson": {
     "title": "Seu caminho de aprendizagem",
     "hero": {
-      "unit": "Unidade 3 · Compras e compras",
+      "unit": "",
       "kicker": "CONTINUE DE ONDE DEIXOU",
       "resume": "Continuar a lição"
     },
@@ -1443,9 +1443,9 @@ export const pt = {
     "tab_ideas": "Ideias",
     "title": "Centro comunitário",
     "tab_discuss": "Discussões",
-    "opt3": "Eles são a mesma coisa",
-    "opt1": "contexto = o ambiente em que a palavra aparece",
-    "dailyQ": "Qual é a diferença entre contexto e conteúdo?",
+    "opt3": "",
+    "opt1": "",
+    "dailyQ": "",
     "sub": "Uma pergunta todos os dias, uma discussão semanal, clubes adequados para você e uma caixa de sugestões que escuta.",
     "tab_clubs": "Clubes",
     "tab_daily": "Pergunta diária",
@@ -1453,10 +1453,10 @@ export const pt = {
     "dailyTitle": "Pergunta do dia",
     "tab_stories": "Histórias de sucesso",
     "dailyLabel": "Resposta do modelo",
-    "day": "Quinta-feira",
+    "day": "",
     "club1": "Clube de leitura",
     "memberChip": "Ainda não escolhido",
-    "time": "20h",
+    "time": "",
     "discussTitle": "Discussão da semana",
     "club2": "Clube de conversação",
     "clubsTitle": "Clubes de interesse",
@@ -1466,10 +1466,10 @@ export const pt = {
     "join": "Juntar",
     "joined": "Ingressou",
     "send": "Enviar",
-    "discussLine": "Folha de discussão: quinta-feira, 20h · sala de voz",
-    "opt4": "Não estou com vontade de ler o uso",
+    "discussLine": "",
+    "opt4": "",
     "hint": "A resposta aparece depois que você escolhe.",
-    "opt2": "conteúdo = o próprio material",
+    "opt2": "",
     "storiesEmpty": "Nenhuma história publicada ainda.",
     "storiesTitle": "Histórias de sucesso",
     "memberLine": "Escolhido pela equipe da comunidade no início de cada mês",
@@ -1652,40 +1652,40 @@ export const pt = {
   },
   "members": {
     "nourhan": {
-      "name": "Nourhan Saeed"
+      "name": ""
     },
     "mohamed": {
-      "name": "Mohamed Adel"
+      "name": ""
     },
     "salma": {
-      "name": "Salwa Abdel Rahman"
+      "name": ""
     },
     "karim": {
-      "name": "Karim Fouad"
+      "name": ""
     },
     "mariam": {
-      "name": "Mariam El Gendy"
+      "name": ""
     },
     "yousef": {
-      "name": "Yousef Kamel"
+      "name": ""
     },
     "nour": {
-      "name": "Nour Hassan"
+      "name": ""
     },
     "ahmed": {
-      "name": "Ahmed Samy"
+      "name": ""
     },
     "yasser_mounir": {
-      "name": "Yasser Mounir"
+      "name": ""
     },
     "salma_adel": {
-      "name": "Salma Adele"
+      "name": ""
     },
     "hoda_samir": {
-      "name": "Hoda Samir"
+      "name": ""
     },
     "omar_zaki": {
-      "name": "Omar Zaki"
+      "name": ""
     }
   },
   "memberProfile": {
