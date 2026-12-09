@@ -453,7 +453,6 @@ export const ur = {
       "menuUnmuted": "اطلاعات کو چالو کر دیا گیا۔",
       "menuMuted": "اطلاعات خاموش ہو گئیں۔",
       "menuBlocked": "صارف کو بلاک کر دیا گیا۔",
-      "name": "سلویٰ عبدالرحمن",
       "menuDelete": "گفتگو کو حذف کریں۔",
       "menuDeleted": "گفتگو حذف کر دی گئی۔",
       "menuUnblocked": "صارف کو غیر مسدود کر دیا گیا۔",

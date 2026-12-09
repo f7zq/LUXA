@@ -426,7 +426,6 @@ export const nl = {
     "eyebrow": "BERICHTEN",
     "note": "Privéberichten alleen tussen twee personen.",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "pinned": "Vastgezet",
       "today": "Vandaag",
       "typing": "Typen...",

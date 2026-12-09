@@ -426,7 +426,6 @@ export const it = {
     "eyebrow": "MESSAGGI",
     "note": "Messaggi privati ​​solo tra due persone.",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "pinned": "Appuntato",
       "today": "Oggi",
       "back": "Indietro",

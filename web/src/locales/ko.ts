@@ -428,7 +428,6 @@ export const ko = {
     "thread": {
       "back": "뒤쪽에",
       "pinned": "고정됨",
-      "name": "살와 압델라흐만",
       "today": "오늘",
       "typing": "타자...",
       "send": "보내다",

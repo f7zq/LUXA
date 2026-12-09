@@ -426,7 +426,6 @@ export const pl = {
     "search": "Wyszukaj rozmowy...",
     "note": "Prywatne wiadomości tylko między dwiema osobami.",
     "thread": {
-      "name": "Salwy Abdelrahmana",
       "back": "Z powrotem",
       "pinned": "Przypięty",
       "today": "Dzisiaj",

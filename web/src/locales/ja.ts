@@ -426,7 +426,6 @@ export const ja = {
     "note": "2人間のプライベートメッセージのみ。",
     "conversations": [],
     "thread": {
-      "name": "サルワ・アブデルラフマン",
       "pinned": "固定された",
       "back": "戻る",
       "typing": "タイピング...",

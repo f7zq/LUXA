@@ -426,7 +426,6 @@ export const fa = {
     "conversations": [],
     "note": "پیام خصوصی فقط بین دو نفر.",
     "thread": {
-      "name": "سلوی عبدالرحمن",
       "back": "برگشت",
       "pinned": "پین شده",
       "typing": "در حال تایپ...",

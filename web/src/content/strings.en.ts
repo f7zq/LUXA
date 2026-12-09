@@ -973,10 +973,10 @@ export const en: Dict = {
       { initials: 'M', name: 'Mariam El Gendy', preview: 'That article was really useful', time: 'Thursday', unread: 0, online: false, active: false },
     ],
     thread: {
+      untitled: 'Untitled conversation',
       noConvoTitle: 'No conversation is open.',
       noConvoSub: 'Pick one from the list or start a new conversation.',
       initials: 'S',
-      name: 'Salwa Abdel Rahman',
       pinned: 'Pinned',
       newMessages: 'New messages',
       find: 'Search this conversation',

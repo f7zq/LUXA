@@ -426,7 +426,6 @@ export const sv = {
     "note": "Privata meddelanden endast mellan två personer.",
     "newMessage": "Ny konversation",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "back": "Tillbaka",
       "menu": "Konversationsalternativ",
       "today": "I dag",

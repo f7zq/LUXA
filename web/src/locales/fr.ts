@@ -426,7 +426,6 @@ export const fr = {
     "note": "Messages privés entre deux personnes uniquement.",
     "search": "Rechercher des conversations...",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "pinned": "Épinglé",
       "back": "Dos",
       "today": "Aujourd'hui",

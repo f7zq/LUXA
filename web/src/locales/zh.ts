@@ -426,7 +426,6 @@ export const zh = {
     "conversations": [],
     "note": "仅限两个人之间的私人消息。",
     "thread": {
-      "name": "萨尔瓦·阿卜杜拉赫曼",
       "pinned": "已固定",
       "back": "后退",
       "menu": "对话选项",

@@ -771,10 +771,10 @@ export const messages = {
     { initials: 'م', name: 'مريم الجندي', preview: 'المقال كان مفيدًا جدًا', time: 'الخميس', unread: 0, online: false, active: false },
   ],
   thread: {
+    untitled: 'محادثة بلا اسم',
     noConvoTitle: 'لا توجد محادثة مفتوحة.',
     noConvoSub: 'اختر محادثة من القائمة أو ابدأ محادثة جديدة.',
     initials: 'س',
-    name: 'سلوى عبد الرحمن',
     pinned: 'مفضّل عندي',
     back: 'رجوع',
     menu: 'خيارات المحادثة',

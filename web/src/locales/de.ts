@@ -426,7 +426,6 @@ export const de = {
     "eyebrow": "NACHRICHTEN",
     "note": "Private Nachrichten nur zwischen zwei Personen.",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "pinned": "Angepinnt",
       "back": "Zurück",
       "today": "Heute",

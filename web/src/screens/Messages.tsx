@@ -563,7 +563,7 @@ export function Thread({ mode = 'base', embedded = false }: { mode?: Mode; embed
   /* A thread of the heavy set draws its own records; the sample thread keeps its own. */
   const heavyThread = s.stress ? stressData().threads.find((x) => x.id === convId) : undefined;
   const bubbleTime = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' });
-  const name = convo?.name ?? heavyThread?.author.name ?? th.name;
+  const name = convo?.name ?? heavyThread?.author.name ?? th.untitled;
   /* A sample conversation belongs to a member, so the name and the initials in the header open that member's page.
      A chat the reader started locally has nobody behind it and the header stays plain text. */
   const handle = convId.startsWith('c') ? (CONVO_HANDLE[Number(convId.slice(1))] ?? '') : heavyThread?.author.handle ?? '';

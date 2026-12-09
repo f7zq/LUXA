@@ -426,7 +426,6 @@ export const id = {
     "newMessage": "Percakapan baru",
     "eyebrow": "PESAN",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "pinned": "Disematkan",
       "back": "Kembali",
       "today": "Hari ini",

@@ -426,7 +426,6 @@ export const tr = {
     "conversations": [],
     "note": "Yalnızca iki kişi arasındaki özel mesajlar.",
     "thread": {
-      "name": "Salva Abdelrahman",
       "pinned": "Sabitlendi",
       "back": "Geri",
       "menu": "Konuşma seçenekleri",

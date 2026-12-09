@@ -426,7 +426,6 @@ export const es = {
     "search": "Buscar conversaciones...",
     "note": "Mensajes privados solo entre dos personas.",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "menu": "Opciones de conversación",
       "pinned": "Fijado",
       "back": "Atrás",

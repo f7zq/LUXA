@@ -426,7 +426,6 @@ export const pt = {
     "search": "Pesquisar conversas...",
     "eyebrow": "MENSAGENS",
     "thread": {
-      "name": "Salwa Abdelrahman",
       "pinned": "Fixado",
       "back": "Voltar",
       "today": "Hoje",

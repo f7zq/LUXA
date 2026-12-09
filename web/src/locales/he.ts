@@ -426,7 +426,6 @@ export const he = {
     "conversations": [],
     "eyebrow": "הודעות",
     "thread": {
-      "name": "סלווה עבדלרחמן",
       "back": "בְּחֲזָרָה",
       "menu": "אפשרויות שיחה",
       "today": "הַיוֹם",

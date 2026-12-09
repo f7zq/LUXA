@@ -426,7 +426,6 @@ export const el = {
     "note": "Προσωπικά μηνύματα μόνο μεταξύ δύο ατόμων.",
     "conversations": [],
     "thread": {
-      "name": "Salwa Abdelrahman",
       "back": "Πίσω",
       "today": "Σήμερα",
       "typing": "Δακτυλογραφία...",
