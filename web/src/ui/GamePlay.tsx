@@ -172,7 +172,7 @@ function Race({ words, onScore, onFinish }: BodyProps) {
     }
   }, [left, onFinish]);
   const word = words[i % words.length];
-  const options = useMemo(() => shuffle([word, ...shuffle(words.filter((w) => w.word !== word.word)).slice(0, 2)]), [word, words]);
+  const options = useMemo(() => shuffle([word, ...shuffle(words.filter((w) => w.word !== word.word)).slice(0, 3)]), [word, words]);
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center justify-between text-[calc(10.5px*var(--ui-scale,1))] text-ink3">
@@ -203,7 +203,7 @@ function Listening({ words, onScore, onFinish }: BodyProps) {
   const p = t.games.play;
   const [i, setI] = useState(0);
   const word = words[i % words.length];
-  const options = useMemo(() => shuffle([word, ...shuffle(words.filter((w) => w.word !== word.word)).slice(0, 2)]), [word, words]);
+  const options = useMemo(() => shuffle([word, ...shuffle(words.filter((w) => w.word !== word.word)).slice(0, 3)]), [word, words]);
   const supported = canSpeak();
   return (
     <div className="flex flex-col gap-2.5">
@@ -347,7 +347,7 @@ function Duel({ words, onScore, onFinish }: BodyProps) {
   const [bot, setBot] = useState(0);
   const [you, setYou] = useState(0);
   const word = words[i % words.length];
-  const options = useMemo(() => shuffle([word, ...shuffle(words.filter((w) => w.word !== word.word)).slice(0, 2)]), [word, words]);
+  const options = useMemo(() => shuffle([word, ...shuffle(words.filter((w) => w.word !== word.word)).slice(0, 3)]), [word, words]);
   useEffect(() => {
     const id = window.setTimeout(() => {
       if (Math.random() < 0.65) setBot((v) => v + 1);
