@@ -238,7 +238,7 @@ export function Communities() {
       <div className="mt-4 flex items-center justify-between gap-2">
         <h2 className="m-0 text-base2 font-bold text-ink">{c.activity.title}</h2>
         <DropdownMenu.Root>
-          <DropdownMenu.Trigger className="flex h-8 items-center gap-1 rounded-full border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] text-ink2">
+          <DropdownMenu.Trigger className="flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-line bg-surface2 px-3 text-[calc(11px*var(--ui-scale,1))] text-ink2">
             {c.activity.filters[filter]}
             <Icon name="chevron" size={12} />
           </DropdownMenu.Trigger>
