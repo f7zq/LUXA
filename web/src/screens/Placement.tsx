@@ -10,6 +10,7 @@ import { LevelTest } from './LevelTest';
 import { useLocation } from 'react-router-dom';
 import { useStored } from '../lib/useStored';
 import { Link } from 'react-router-dom';
+import { writeLocal } from '../lib/storage';
 
 /* 68 · 69 — /placement. اختبار تحديد المستوى: سؤال اختيار من متعدد بعدّاد جولة وشريط تقدم،
    وكل اختيار بيسجل ويعدّي للسؤال اللي بعده. الجمل والاختيارات بيانات إنجليزية في الملف. */
@@ -54,7 +55,7 @@ export function Placement() {
   const openedAt = useRef(Date.now());
   useEffect(() => {
     try {
-      window.localStorage.setItem(SNAP, JSON.stringify({ step, idx, right, answered, done, times, total: TOTAL }));
+      writeLocal(SNAP, JSON.stringify({ step, idx, right, answered, done, times, total: TOTAL }));
     } catch {
       /* storage unavailable */
     }

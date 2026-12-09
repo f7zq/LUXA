@@ -6,7 +6,7 @@ import { Icon } from '../ui/icons';
 import { useI18n } from '../i18n';
 import { stripHandle } from '../lib/mentions';
 import { useStore } from '../store';
-import { SEARCH_ROWS, KINDS, type Kind, type SearchRow } from '../lib/searchIndex';
+import { wordRows, KINDS, type Kind, type SearchRow } from '../lib/searchIndex';
 import { members } from '../content/members';
 import { nearest } from '../lib/spell';
 import { StressResults, StressStrip } from './stressParts';
@@ -17,15 +17,19 @@ import { StressResults, StressStrip } from './stressParts';
 const fill = (s: string, v: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
 
-/* The rows live in one index the top bar's field reads too, so a word typed there finds what this page finds. */
+/* The rows are the words this browser keeps, built the way the top bar builds them, so a word typed there finds
+   what this page finds. */
 type Row = SearchRow;
-const RESULTS: SearchRow[] = SEARCH_ROWS;
 type K = keyof typeof import('../content/strings.en').en.searchPage;
 
 export function Search() {
   const { t, lang } = useI18n();
   const d = t.searchPage;
   const { s, rememberSearch, forgetSearches } = useStore();
+  const results = useMemo(
+    () => wordRows([...s.wordsLearned, ...s.wordsSaved, ...s.wordsSkipped]),
+    [s.wordsLearned, s.wordsSaved, s.wordsSkipped],
+  );
   /* a search that arrives from another screen carries its term in the address, so the field opens on it
      instead of on the sample word */
   const [params] = useSearchParams();
@@ -47,11 +51,11 @@ export function Search() {
      filter, so a filter never promises a number the list does not show */
   const matched = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return RESULTS.filter((r) => {
+    return results.filter((r) => {
       const text = [r.term, r.gloss, r.en.term, r.en.gloss, r.kw, d[r.sub as K]].join(' ').toLowerCase();
       return term === '' || text.includes(term);
     });
-  }, [q, d]);
+  }, [q, d, results]);
 
   const shown = useMemo(() => (kind === 'all' ? matched : matched.filter((r) => r.kind === kind)), [matched, kind]);
 
@@ -60,23 +64,23 @@ export function Search() {
   const emptyQ = q.trim() === '';
   const recentOpened = useMemo(() => {
     if (!emptyQ) return [];
-    const byTo = new Map(RESULTS.map((r) => [r.to, r]));
+    const byTo = new Map(results.map((r) => [r.to, r]));
     return (s.recentOpens ?? [])
       .map((o) => byTo.get(o.to))
       .filter((r): r is Row => !!r)
       .slice(0, 3);
-  }, [emptyQ, s.recentOpens]);
+  }, [emptyQ, s.recentOpens, results]);
 
   /* a search that finds nothing offers the nearest word the index carries, in the language on screen */
   const suggestion = useMemo(() => {
     if (shown.length > 0 || q.trim().length < 2) return null;
     const words = new Set<string>();
-    for (const r of RESULTS) {
+    for (const r of results) {
       words.add(lang === 'ar' ? r.term : r.en.term);
       for (const k of r.kw.split(/\s+/)) if (k) words.add(k);
     }
     return nearest(q, [...words]);
-  }, [shown.length, q, lang]);
+  }, [shown.length, q, lang, results]);
 
   /* suggestions while typing: the communities the hub already lists and the members the app already shows,
      so a suggestion never names a place or a person the reader cannot open */

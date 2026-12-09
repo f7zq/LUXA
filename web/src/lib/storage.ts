@@ -3,6 +3,8 @@
    any of them by hand. */
 export const LUXA_PREFIX = 'luxa';
 export const WIPE_EVENT = 'luxa-wiped';
+/* A write the browser refused. The key keeps its old value, so the app has to say so instead of claiming it saved. */
+export const SAVE_FAIL_EVENT = 'luxa-save-failed';
 
 export function luxaKeys(): string[] {
   const out: string[] = [];
@@ -25,7 +27,12 @@ export function luxaSnapshot(): Record<string, unknown> {
       const raw = localStorage.getItem(k);
       out[k] = raw === null ? null : (JSON.parse(raw) as unknown);
     } catch {
-      out[k] = null;
+      /* The value is there but not JSON: keep the text as it stands, so a backup does not lose what it could not parse. */
+      try {
+        out[k] = localStorage.getItem(k);
+      } catch {
+        out[k] = null;
+      }
     }
   }
   return out;
@@ -46,4 +53,48 @@ export function wipeLuxaStorage(): string[] {
     /* no window */
   }
   return keys;
+}
+
+/* The one place this app writes to the device. A component that called localStorage.setItem itself turned a
+   refused write into an exception thrown inside an effect, and React unmounted the page: a blank screen instead of
+   a notice. Every caller goes through here, so a refusal becomes one line the reader can act on. */
+export function writeLocal(key: string, value: string, notify = true): boolean {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    if (notify) {
+      try {
+        window.dispatchEvent(new Event(SAVE_FAIL_EVENT));
+      } catch {
+        /* no window: there is nobody to tell */
+      }
+    }
+    return false;
+  }
+}
+
+/* What the download button writes: the store with the credential taken out of the account, the keys that live
+   outside the store, and a line saying what was left behind. The salt, the hash, the pending code and its expiry
+   never leave the device, and the store's own key is dropped because it holds that same account. */
+export function exportPayload(state: unknown, note: string): Record<string, unknown> {
+  const { account, ...rest } = state as { account?: Record<string, unknown> };
+  const keys = luxaSnapshot();
+  delete keys['luxa.store.v1'];
+  return {
+    ...rest,
+    account: account
+      ? {
+          contact: account.contact,
+          kind: account.kind,
+          contactConfirmed: account.contactConfirmed,
+          profileComplete: account.profileComplete,
+          guardianConsentAt: account.guardianConsentAt,
+          createdAt: account.createdAt,
+        }
+      : null,
+    keys,
+    note,
+    exportedAt: new Date().toISOString(),
+  };
 }

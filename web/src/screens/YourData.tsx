@@ -4,7 +4,7 @@ import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
 import { useI18n } from '../i18n';
 import { useStore } from '../store';
-import { luxaSnapshot } from '../lib/storage';
+import { exportPayload } from '../lib/storage';
 import { SettingsTabs } from '../ui/ScreenLinks';
 import { Eyebrow } from '../ui/Eyebrow';
 import { checkCredential } from '../accountCrypto';
@@ -30,10 +30,12 @@ export function YourData() {
 
   /* Both buttons do the real thing: the export is this browser's own data as a file, the delete clears it. */
   const download = () => {
-    /* The file carries the store and the three keys that live outside it, so what is downloaded is everything this
-       browser keeps, not most of it. */
+    /* The file carries the store and the keys that live outside it, so what is downloaded is everything this
+       browser keeps, not most of it. The credential stays behind: the salt, the hash, the pending code and its
+       expiry are left out of the account, and the store's own key is left out of the snapshot because it holds
+       that same account. */
     const url = URL.createObjectURL(
-      new Blob([JSON.stringify({ ...s, keys: luxaSnapshot(), exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' }),
+      new Blob([JSON.stringify(exportPayload(s, d.exportNote), null, 2)], { type: 'application/json' }),
     );
     const a = document.createElement('a');
     a.href = url;

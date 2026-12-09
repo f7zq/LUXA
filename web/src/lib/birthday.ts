@@ -1,3 +1,4 @@
+import { writeLocal } from './storage';
 /* Birthdays. The date lives on the profile as yyyy-mm-dd, and the celebration fires once per calendar day, so the
    day it was already seen is kept next to the gift it paid out. */
 
@@ -26,7 +27,7 @@ export function seenToday(now = new Date()): boolean {
 
 export function markSeen(now = new Date()): void {
   try {
-    localStorage.setItem(SEEN_KEY, dayKey(now));
+    writeLocal(SEEN_KEY, dayKey(now));
   } catch {
     /* private mode: the celebration simply shows again on the next open */
   }
@@ -43,7 +44,7 @@ export function giftTaken(now = new Date()): boolean {
 
 export function takeGift(now = new Date()): void {
   try {
-    localStorage.setItem(GIFT_KEY, dayKey(now));
+    writeLocal(GIFT_KEY, dayKey(now));
   } catch {
     /* nothing to remember */
   }

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useStore } from './store';
+import { writeLocal } from './lib/storage';
 
 /* Display modes live on <html data-theme> and every screen reads them through the CSS tokens, so a new
    mode is one token block and nothing else. `auto` follows the device setting and re-resolves when the
@@ -46,7 +47,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.theme = theme;
     /* the resolved mode is also kept under the older key, so the screenshot tooling and any saved page
        that reads it stay in step with the account */
-    localStorage.setItem('luxa-theme', theme);
+    writeLocal('luxa-theme', theme);
   }, [theme]);
 
   const value = useMemo<ThemeValue>(

@@ -143,11 +143,15 @@ const CANNED: CannedReply[] = [];
 
 const BLOCKED_WORDS = ['كلمة محظورة ١', 'كلمة محظورة ٢', 'كلمة محظورة ٣'];
 
-/* Thirty days of sample movement, oldest first, so the range filter has something real to slice. */
+/* Thirty days of movement, oldest first, so the range filter has something real to slice. The days are the last
+   thirty real dates up to today: counting on from a fixed day invented the 32nd of December. */
 const SERIES: DayPoint[] = Array.from({ length: 30 }, (_, i) => {
-  const day = 8 + i;
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - (29 - i));
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const signups = 4 + ((i * 7) % 9);
-  return { day: `2026-12-${String(day).padStart(2, '0')}`, signups, revenue: signups * 450 };
+  return { day: key, signups, revenue: signups * 450 };
 });
 
 const STATS: Stats = {

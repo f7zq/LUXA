@@ -6,6 +6,7 @@ import { PrefsSwitch } from '../ui/PrefsSwitch';
 import { AccountSteps } from '../ui/AccountSteps';
 import { useI18n } from '../i18n';
 import { ageYears } from '../birth';
+import { writeLocal } from '../lib/storage';
 
 /* الخطوة الأخيرة: كل البيانات أُخذت عند إنشاء الحساب، وهنا يختار العضو فقط ظهوره في لوحة
    المتصدرين. القاصر — بعد إقرار ولي الأمر عند التسجيل — يرى تذكير وضع الأطفال. */
@@ -32,7 +33,7 @@ export function Welcome() {
     try {
       const raw = localStorage.getItem('luxa.onboarding.v1');
       const kept = raw ? JSON.parse(raw) : {};
-      localStorage.setItem('luxa.onboarding.v1', JSON.stringify({ ...kept, level: i, lang, at: Date.now() }));
+      writeLocal('luxa.onboarding.v1', JSON.stringify({ ...kept, level: i, lang, at: Date.now() }));
     } catch {
       /* storage can be off; the choice then lasts for this screen only */
     }

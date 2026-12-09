@@ -7,6 +7,7 @@ import { useI18n } from '../i18n';
 import { useStore } from '../store';
 import { handleOf } from '../content/members';
 import { useFocusTrap } from '../ui/FocusTrap';
+import { useStored } from '../lib/useStored';
 
 type Line = { id: string; from: string; text: string; time: string };
 
@@ -45,7 +46,11 @@ export function Room() {
   const { s } = useStore();
   const r = t.room;
   const { id } = useParams();
+  /* A room made on this device lives in its own key, so the screen looks in both lists before saying a room
+     does not exist. */
+  const [made] = useStored<{ id: string; name: string }[]>('luxa-made-rooms', []);
   const room = t.rooms.list.find((x) => x.id === id);
+  const own = room ? null : made.find((x) => x.id === id) ?? null;
 
   const [lines, setLines] = useState<Line[]>(() => t.room.chat.map((c) => ({ ...c })));
   const [draft, setDraft] = useState('');
@@ -82,6 +87,19 @@ export function Room() {
     };
   }, [people]);
 
+  if (!room && own) {
+    return (
+      <Shell path="/rooms">
+        <div className="flex flex-col gap-3">
+          <h1 className="m-0 text-title font-bold leading-[1.3] text-ink">{own.name}</h1>
+          <p className="m-0 text-meta text-ink3">{r.ownNote}</p>
+          <Link to="/rooms" className="tap24 self-start text-sm2 font-semibold text-goldBright">
+            {r.back}
+          </Link>
+        </div>
+      </Shell>
+    );
+  }
   if (!room) {
     return (
       <Shell path="/rooms">

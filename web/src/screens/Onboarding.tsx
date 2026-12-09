@@ -4,6 +4,7 @@ import { Shell } from '../ui/Shell';
 import { useI18n } from '../i18n';
 import { PrefsSwitch } from '../ui/PrefsSwitch';
 import { num } from '../lib/numbers';
+import { writeLocal } from '../lib/storage';
 
 /* The last step after the account is ready: language, what the member wants to see first, and the level they
    start from. Everything here is local — the choices are kept in this browser and the screen can be skipped. */
@@ -49,10 +50,10 @@ export function Onboarding() {
 
   const finish = (go: string) => {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ level, interests: picked, minutes, lang, at: Date.now() }));
+      writeLocal(KEY, JSON.stringify({ level, interests: picked, minutes, lang, at: Date.now() }));
       const rawLearn = localStorage.getItem('luxa-learn-ia');
       const keptLearn = rawLearn ? JSON.parse(rawLearn) : {};
-      localStorage.setItem('luxa-learn-ia', JSON.stringify({ ...keptLearn, goal: minutes }));
+      writeLocal('luxa-learn-ia', JSON.stringify({ ...keptLearn, goal: minutes }));
     } catch {
       /* storage can be off; the choices then last for this screen only */
     }

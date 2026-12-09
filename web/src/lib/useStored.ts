@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
-import { WIPE_EVENT } from './storage';
+import { SAVE_FAIL_EVENT, WIPE_EVENT, writeLocal } from './storage';
 
 /* One small piece of state kept on the device: read once on the first render, written on every change. It is
    how the settings that no server owns survive a reload. A full wipe clears the key and this hook goes back to
@@ -28,11 +28,16 @@ export function useStored<T>(key: string, initial: T) {
       return;
     }
     if (written.current === raw) return;
-    written.current = raw;
     try {
-      window.localStorage.setItem(key, raw);
+      writeLocal(key, raw);
+      /* Remembered only once the write landed: a refused write has to be tried again, not skipped as done. */
+      written.current = raw;
     } catch {
-      /* storage unavailable */
+      try {
+        window.dispatchEvent(new Event(SAVE_FAIL_EVENT));
+      } catch {
+        /* no window */
+      }
     }
   }, [key]);
 

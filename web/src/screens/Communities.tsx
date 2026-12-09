@@ -76,7 +76,7 @@ export function Communities() {
   const cards = [...c.cards.map((card, i) => ({ ...card, image: IMAGES[i % IMAGES.length] })), ...made.map((n, i) => ({ name: n, sub: c.sheet.title, pinned: false, image: IMAGES[(i + 3) % IMAGES.length] }))];
   /* المجتمع اللي أنشأه القارئ بيتعرض دايمًا، مش مستخبي ورا «استكشف»: أول تلاتة وبعده مجتمعاته */
   const shown = cards.slice(0, explore || made.length > 0 ? cards.length : 3);
-  const posts = s.stress ? [] : c.activity.items.filter(() => filter !== 'comments');
+  const posts = s.stress ? [] : c.activity.items.filter((it) => filter === 'all' || it.kind === (filter === 'posts' ? 'post' : 'comment'));
 
   return (
     <Shell path="/communities" head={<h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">{c.title}</h1>}>

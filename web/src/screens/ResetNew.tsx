@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../ui/AuthLayout';
 import { AuthBadge, CheckIcon } from '../ui/AuthBits';
 import { StrengthBar } from '../ui/StrengthBar';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 40 · new password (390) and 41 · new password (1440). The mockup drew the meter as three segments on mobile
    and two on desktop for the same state; both sizes now use the one track from StrengthBar. */
@@ -14,6 +15,9 @@ export function ResetNew() {
   const t = dict.auth.resetNew;
   const fieldAlign = lang === 'ar' ? 'text-end' : 'text-start';
   const navigate = useNavigate();
+  const location = useLocation();
+  const { changePassword } = useStore();
+  const contact = (location.state as { contact?: string } | null)?.contact ?? '';
   const [password, setPassword] = useState('');
   const [again, setAgain] = useState('');
   const [show, setShow] = useState(false);
@@ -23,7 +27,7 @@ export function ResetNew() {
   const ratio = Math.min(1, password.length / 16);
   const value = password.length >= MIN ? t.strengthStrong : password.length >= 8 ? t.strengthMedium : t.strengthWeak;
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (password.length < MIN) {
       setErr(t.errShort);
@@ -34,6 +38,11 @@ export function ResetNew() {
       return;
     }
     setErr('');
+    const saved = await changePassword(contact, password);
+    if (saved !== 'ok') {
+      setErr(saved === 'noaccount' ? t.errNoAccount : t.errSave);
+      return;
+    }
     navigate('/login', { replace: true });
   };
 

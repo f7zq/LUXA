@@ -7,7 +7,7 @@ import { Toast } from '../ui/Toast';
 import { useFocusTrap } from '../ui/FocusTrap';
 import { useI18n } from '../i18n';
 import { deviceLabel, nowLabel } from '../lib/device';
-import { luxaSnapshot } from '../lib/storage';
+import { exportPayload } from '../lib/storage';
 import { READ_SCALE_EVENT } from '../lib/readScale';
 import { useStore } from '../store';
 import { useStored } from '../lib/useStored';
@@ -800,7 +800,7 @@ export function SettingsProfile() {
         <Section title={af.settingsTitle}>
           <div className="flex flex-col gap-2 px-3.5 py-3">
             <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink2">{af.username}</span>
-            <span className="flex items-center overflow-hidden rounded-[10px] border border-line bg-surface2 focus-within:border-gold" dir="ltr">
+            <span className="field-shell flex items-center overflow-hidden rounded-[10px] border border-line bg-surface2 focus-within:border-gold" dir="ltr">
               <input
                 value={uname}
                 onChange={(e) => setUname(cleanUsername(e.target.value.replace(/\s/g, '')))}
@@ -2267,7 +2267,7 @@ export function SettingsData() {
       try {
         const url = URL.createObjectURL(
           /* the export walks the same prefix the deletion does: every key this app wrote, not the store alone */
-          new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), store, keys: luxaSnapshot() }, null, 2)], { type: 'application/json' }),
+          new Blob([JSON.stringify(exportPayload(store, t.yourData.exportNote), null, 2)], { type: 'application/json' }),
         );
         const el = document.createElement('a');
         el.href = url;

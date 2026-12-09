@@ -11,7 +11,7 @@ import { NotifyHost } from './NotifyHost';
 import { useStore } from '../store';
 import { isAdmin } from '../lib/roles';
 import { members } from '../content/members';
-import { SEARCH_ROWS } from '../lib/searchIndex';
+import { wordRows } from '../lib/searchIndex';
 import { useFocusTrap } from './FocusTrap';
 import { LearningLine } from './LiveNumbers';
 import { stripHandle } from '../lib/mentions';
@@ -80,7 +80,7 @@ function BarSearch() {
   const { t, lang } = useI18n();
   const d = t.barSearch;
   const nav = useNavigate();
-  const { rememberSearch } = useStore();
+  const { rememberSearch, s } = useStore();
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement | null>(null);
@@ -118,7 +118,7 @@ function BarSearch() {
         .slice(0, 4)
     : [];
   const rows = term
-    ? SEARCH_ROWS.filter((r) =>
+    ? wordRows([...s.wordsLearned, ...s.wordsSaved, ...s.wordsSkipped]).filter((r) =>
         [r.term, r.gloss, r.en.term, r.en.gloss, r.kw].join(' ').toLowerCase().includes(term),
       ).slice(0, 6)
     : [];

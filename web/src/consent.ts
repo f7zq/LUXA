@@ -1,3 +1,4 @@
+import { writeLocal } from './lib/storage';
 /* The record of agreeing to the terms. There is no server in this build, so the agreement is kept in this
    browser only: the moment it happened and which revision of the terms it covered. */
 const KEY = 'luxa.consent.terms';
@@ -38,7 +39,7 @@ export function readTermsSeen(): string | null {
 export function markTermsSeen(): void {
   seenThisVisit = new Date().toISOString();
   try {
-    if (!localStorage.getItem(SEEN_KEY)) localStorage.setItem(SEEN_KEY, seenThisVisit);
+    if (!localStorage.getItem(SEEN_KEY)) writeLocal(SEEN_KEY, seenThisVisit);
   } catch {
     /* storage can be blocked; the visit still counts for this tab */
   }
@@ -47,7 +48,7 @@ export function markTermsSeen(): void {
 export function saveConsent(): Consent {
   const record: Consent = { at: new Date().toISOString(), version: CONSENT_VERSION };
   try {
-    localStorage.setItem(KEY, JSON.stringify(record));
+    writeLocal(KEY, JSON.stringify(record));
   } catch {
     /* storage can be blocked; the flow still works for this visit */
   }

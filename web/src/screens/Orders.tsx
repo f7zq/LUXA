@@ -15,17 +15,10 @@ const fill = (s: string, v: Record<string, string | number>) =>
 type Status = 'review' | 'active' | 'rejected' | 'canceled';
 type Order = { id: string; plan: string; amount: number; sent: string; status: Status; endsAt?: string; reason?: boolean };
 
-const SEED: Order[] = [
-  { id: 'LX-2401-8842', plan: 'perYear', amount: 1200, sent: '2026-12-06T12:22:00', status: 'review' },
-  { id: 'LX-2312-7719', plan: 'perYear', amount: 1200, sent: '2026-11-24T09:40:00', status: 'active', endsAt: '2027-01-18T00:00:00' },
-  { id: 'LX-2310-5521', plan: 'perTwoMonths', amount: 270, sent: '2026-11-15T18:05:00', status: 'rejected', reason: true },
-];
-
 export function Orders() {
   const { t, lang } = useI18n();
   const d = t.orders;
   const go = useNavigate();
-  const [orders, setOrders] = useState(SEED);
   const { s, setOrderStatus } = useStore();
   /* A request made on the subscription screen is the first row here, with the state the review leaves it in. */
   const mine: Order[] = s.orders.map((o) => ({
@@ -35,7 +28,8 @@ export function Orders() {
     sent: o.at,
     status: o.status === 'paid' ? 'active' : o.status === 'canceled' ? 'canceled' : 'review',
   }));
-  const all = [...mine, ...orders];
+  /* Only the orders this account really placed: the three sample rows that used to sit here were invented. */
+  const all = mine;
   const [q, setQ] = useState('');
   const [toast, setToast] = useState('');
   const say = (text: string) => {
@@ -59,7 +53,6 @@ export function Orders() {
 
   const cancel = (id: string) => {
     if (s.orders.some((o) => o.id === id)) setOrderStatus(id, 'canceled');
-    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status: 'canceled' } : o)));
     say(d.canceledToast);
   };
 

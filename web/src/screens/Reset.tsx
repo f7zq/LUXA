@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AuthLayout } from '../ui/AuthLayout';
 import { AuthBadge, EnvelopeIcon } from '../ui/AuthBits';
 import { useI18n } from '../i18n';
+import { useStore } from '../store';
 
 /* 38 · password reset (390) and 39 · password reset (1440). Nothing is sent: the button says what would happen
    and the screen keeps the address the visitor typed. */
@@ -12,6 +13,7 @@ export function Reset() {
   const { t: dict, lang } = useI18n();
   const t = dict.auth.reset;
   const navigate = useNavigate();
+  const { s } = useStore();
   const fieldAlign = lang === 'ar' ? 'text-end' : 'text-start';
   const [email, setEmail] = useState('');
   const [err, setErr] = useState('');
@@ -24,9 +26,17 @@ export function Reset() {
       setSent(false);
       return;
     }
+    /* Only the account this browser holds can be given a new password, so an unknown address is said out loud
+       here instead of walking the reader to a form that cannot finish. */
+    const typed = email.trim().toLowerCase();
+    if (!s.account || typed !== s.account.contact) {
+      setErr(t.errNoAccount);
+      setSent(false);
+      return;
+    }
     setErr('');
     setSent(true);
-    navigate('/reset/new');
+    navigate('/reset/new', { state: { contact: typed } });
   };
 
   return (

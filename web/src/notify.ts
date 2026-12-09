@@ -1,3 +1,4 @@
+import { writeLocal } from './lib/storage';
 /* إشعارات النظام الحقيقية: نوتيفيكيشن من المتصفح لما التاب مش في المقدمة، وباب-أب جوه الموقع
    لكل حدث. النوع بيحترم تفضيلات الإشعارات المحفوظة، فلو النوع مقفول مفيش باب-أب ولا نوتيفيكيشن. */
 
@@ -130,7 +131,7 @@ export function learningReminderDue(at: Date = new Date()): boolean {
 
 export function markLearningReminder(at: Date = new Date()) {
   try {
-    window.localStorage.setItem('luxa-reminder-last', at.toLocaleDateString('en-CA'));
+    writeLocal('luxa-reminder-last', at.toLocaleDateString('en-CA'));
   } catch {
     /* a browser that refuses storage simply asks again next minute */
   }

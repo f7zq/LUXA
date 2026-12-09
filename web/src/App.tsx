@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MOCKUPS } from './mockups';
-import { SEARCH_ROWS } from './lib/searchIndex';
 import { Shell } from './ui/Shell';
 import { RequireAuth } from './ui/RequireAuth';
 import { AdminGate } from './ui/AdminGate';
@@ -20,13 +19,15 @@ import { DeletedBar } from './ui/DeletedBar';
 import { Numerals } from './ui/Numerals';
 
 /* The paths the reader actually opened, kept for the search screen's list of what was opened last. Only a path the
-   search index can describe is recorded, so the list never offers a screen it cannot name. */
+   site's own sitemap lists is recorded, so the list never offers a screen the site does not name. */
 function OpenTracker() {
   const { pathname } = useLocation();
   const { rememberOpen } = useStore();
+  const { t } = useI18n();
   useEffect(() => {
-    if (SEARCH_ROWS.some((r) => r.to === pathname)) rememberOpen(pathname);
-  }, [pathname, rememberOpen]);
+    /* Only a screen the site itself lists is worth offering again, and the sitemap is that list. */
+    if (t.sitemap.groups.some((g) => g.links.some((l) => l.to === pathname))) rememberOpen(pathname);
+  }, [pathname, rememberOpen, t.sitemap.groups]);
   return null;
 }
 

@@ -3,6 +3,7 @@ import { useStore } from './store';
 import { resolveGender } from './gender';
 import { dictFor, isLang, langMeta, loadDict, type LangCode } from './locales';
 import type { Dict } from './content/strings.en';
+import { writeLocal } from './lib/storage';
 
 /* One language at a time, applied to <html lang dir> so every screen, every `start`/`end` utility and the
    browser's own text direction follow it. The choice is kept in localStorage; Arabic is the default.
@@ -46,7 +47,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    localStorage.setItem(STORAGE_KEY, lang);
+    writeLocal(STORAGE_KEY, lang);
     /* والاختيار بيتكتب في الرابط كمان، فيفضل مع اللينك بعد النسخ أو الإرسال. */
     const url = new URL(window.location.href);
     if (url.searchParams.get('lang') !== lang) {

@@ -222,7 +222,7 @@ function keepUnreadable(raw: string): void {
   if (keptAt !== null) return;
   try {
     const stamp = String(Date.now());
-    localStorage.setItem(KEEP + stamp, raw);
+    writeLocal(KEEP + stamp, raw, false);
     keptAt = stamp;
     const keys = Object.keys(localStorage)
       .filter((k) => k.startsWith(KEEP))
@@ -322,7 +322,7 @@ function normalise(stored: Record<string, unknown>): { state: State; migrated: b
   return { state, migrated };
 }
 
-import { wipeLuxaStorage } from './lib/storage';
+import { SAVE_FAIL_EVENT, wipeLuxaStorage, writeLocal } from './lib/storage';
 
 function read(): State {
   try {
@@ -456,6 +456,8 @@ export type Store = {
   newCode: () => void;
   finishProfile: (profile: Partial<State['profile']>) => void;
   signIn: (contact: string, password: string) => Promise<boolean>;
+  /** Sets a new password for the one account this browser holds; false when the address is not the account's. */
+  changePassword: (contact: string, password: string) => Promise<'ok' | 'noaccount' | 'save'>;
   signOut: () => void;
   requestVerification: () => void;
   setThemeChoice: (choice: ThemeChoice) => void;
@@ -519,6 +521,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* A refused write is the one failure this build can really have: the session keeps working, but nothing new is
      kept on the device. The flag puts that on screen, with the same write offered again. */
   const [saveError, setSaveError] = useState(false);
+  /* A setting kept by its own hook can be refused too, and it says so through this event, so one line reports every
+     refused write instead of the reader learning about it only when the store itself fails. */
+  useEffect(() => {
+    const onFail = () => setSaveError(true);
+    window.addEventListener(SAVE_FAIL_EVENT, onFail);
+    return () => window.removeEventListener(SAVE_FAIL_EVENT, onFail);
+  }, []);
   const [limitNotice, setLimitNotice] = useState<'' | 'reviews' | 'games' | 'library'>('');
   /* `read` above has already run by the time this line is evaluated, so the flag it set is the one shown. */
   const [recovered, setRecovered] = useState(() => keptAt !== null);
@@ -530,11 +539,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
      a full serialise of the whole state, hundreds of times a minute while a reader types. It now runs once per
      burst, and once more when the page is hidden so nothing is lost on a reload or a closed tab. */
   const persist = useCallback((next: State): boolean => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ ...bounded(next), version: STORAGE_VERSION }));
+    if (writeLocal(KEY, JSON.stringify({ ...bounded(next), version: STORAGE_VERSION }), false)) {
       setSaveError(false);
       return true;
-    } catch {
+    }
+    {
       /* A full quota is the real failure here. Before telling the reader their work was not kept, the oldest
          history is dropped once and the write tried again: the account, the profile and the learning progress
          are worth more than a long list of past comments. */
@@ -549,14 +558,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         recentSearches: (next.recentSearches ?? []).slice(0, 6),
         recentOpens: (next.recentOpens ?? []).slice(0, 8),
       };
-      try {
-        localStorage.setItem(KEY, JSON.stringify({ ...bounded(trimmed), version: STORAGE_VERSION }));
+      if (writeLocal(KEY, JSON.stringify({ ...bounded(trimmed), version: STORAGE_VERSION }), false)) {
         setSaveError(false);
         return true;
-      } catch {
-        setSaveError(true);
-        return false;
       }
+      setSaveError(true);
+      return false;
     }
   }, []);
 
@@ -627,7 +634,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   /* The actions never read the state they are handed a copy of, so they are built once and keep the same
      identity. That matters: a screen that calls one inside an effect would otherwise loop, because every state
      change would hand it a new function. */
-  const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification' | 'limitNotice' | 'dismissLimit' | 'recovered' | 'dismissRecovered'>>(() => {
+  const actions = useMemo<Omit<Store, 's' | 'saveError' | 'retrySave' | 'registerAccount' | 'confirmContact' | 'newCode' | 'finishProfile' | 'signIn' | 'signOut' | 'requestVerification' | 'limitNotice' | 'dismissLimit' | 'recovered' | 'dismissRecovered' | 'changePassword'>>(() => {
     /* The daily limits the owner set in the admin panel, applied where the activity is recorded: a review or a
        game that would go past the number for this plan is not counted, and the bar says why. The free row and the
        paid rows come from the same two places the admin editor writes and the subscription page reads. */
@@ -989,20 +996,38 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (!await checkCredential(password, s.account.salt, s.account.hash)) return false;
     patch((p) => ({ ...p, signedIn: true })); return true;
   }, [s.account, patch]);
+  const changePassword = useCallback(async (contact: string, password: string): Promise<'ok' | 'noaccount' | 'save'> => {
+    if (!s.account || normalizeContact(contact, s.account.kind) !== s.account.contact) return 'noaccount';
+    const credential = await makeCredential(password);
+    const current = sRef.current;
+    if (!current.account) return 'noaccount';
+    const next: State = { ...current, account: { ...current.account, ...credential } };
+    /* The new hash reaches the device before this resolves, and the stored copy is read back to prove it. A screen
+       that moved on with the password still only in memory would leave the old one on the device and lock the
+       reader out of an account they had just changed. */
+    if (!persist(next)) return 'save';
+    setS(next);
+    try {
+      const raw = localStorage.getItem(KEY);
+      return raw && (JSON.parse(raw) as State).account?.hash === credential.hash ? 'ok' : 'save';
+    } catch {
+      return 'save';
+    }
+  }, [s.account, persist]);
   const signOut = useCallback(() => patch((p) => ({ ...p, signedIn: false })), [patch]);
   const requestVerification = useCallback(() => patch((p) => p.verification.status !== 'unverified' ? p : ({ ...p, verification: { status: 'pending', requestedAt: new Date().toISOString() } })), [patch]);
   const retrySave = useCallback(() => {
     persist(s);
   }, [persist, s]);
   const value = useMemo<Store>(() => {
-    const base: Store = { s, saveError, retrySave, limitNotice, dismissLimit: () => setLimitNotice(''), recovered, dismissRecovered: () => setRecovered(false), ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification };
+    const base: Store = { s, saveError, retrySave, limitNotice, dismissLimit: () => setLimitNotice(''), recovered, dismissRecovered: () => setRecovered(false), ...actions, registerAccount, confirmContact, newCode, finishProfile, signIn, changePassword, signOut, requestVerification };
     if (!kidsMode(s)) return base;
     /* On the kids plan the refused writes are replaced by a no-op, so a control that slipped through changes
        nothing at all instead of half-working. */
     const shut: Record<string, unknown> = { ...base };
     for (const name of KIDS_REFUSED) shut[name] = () => undefined;
     return shut as unknown as Store;
-  }, [s, saveError, limitNotice, retrySave, recovered, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, signOut, requestVerification]);
+  }, [s, saveError, limitNotice, retrySave, recovered, actions, registerAccount, confirmContact, newCode, finishProfile, signIn, changePassword, signOut, requestVerification]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
