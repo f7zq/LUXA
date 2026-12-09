@@ -3837,18 +3837,18 @@ export const themeModes = {
 /* The people a comment can mention, by the key the member directory uses. Names and initials are copy, so each
    language spells them its own way; the handle lives in content/members.ts because it is the same everywhere. */
 export const members = {
-  salma: { name: 'سلوى عبد الرحمن', initials: 'سن' },
-  yousef: { name: 'يوسف كامل', initials: 'يك' },
-  mariam: { name: 'مريم الجندي', initials: 'مج' },
-  nourhan: { name: 'نورهان سعيد', initials: 'نس' },
-  karim: { name: 'كريم فؤاد', initials: 'كف' },
-  mohamed: { name: 'محمد عادل', initials: 'مع' },
-  nour: { name: 'نور حسن', initials: 'نح' },
-  ahmed: { name: 'أحمد سامي', initials: 'أس' },
-  salma_adel: { name: 'سلمى عادل', initials: 'سع' },
-  yasser_mounir: { name: 'ياسر منير', initials: 'يم' },
-  hoda_samir: { name: 'هدى سمير', initials: 'هـس' },
-  omar_zaki: { name: 'عمر زكي', initials: 'عز' },
+  salma: { name: '', initials: '' },
+  yousef: { name: '', initials: '' },
+  mariam: { name: '', initials: '' },
+  nourhan: { name: '', initials: '' },
+  karim: { name: '', initials: '' },
+  mohamed: { name: '', initials: '' },
+  nour: { name: '', initials: '' },
+  ahmed: { name: '', initials: '' },
+  salma_adel: { name: '', initials: '' },
+  yasser_mounir: { name: '', initials: '' },
+  hoda_samir: { name: '', initials: '' },
+  omar_zaki: { name: '', initials: '' },
 };
 
 export const pins = {
@@ -3861,6 +3861,7 @@ export const mentions = {
   showReplies: 'عرض الردود ({n})',
   hideReplies: 'إخفاء الردود',
   listLabel: 'اقتراحات الأعضاء',
+  empty: 'لا يوجد عضو بهذا الاسم.',
   hint: 'اكتب @ لإشارة عضو',
   reply: 'رد',
   replyTo: 'الرد على {name}',

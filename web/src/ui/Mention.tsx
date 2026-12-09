@@ -76,7 +76,7 @@ export function MentionField({
      dictionary. A handle that is not a member keeps its own text, so nothing is ever guessed. */
   const nameOf = (handle: string) => {
     const m = members.find((x) => x.handle.toLowerCase() === handle.toLowerCase());
-    return m ? t.members[m.key].name : handle;
+    return m && t.members[m.key].name.trim() ? t.members[m.key].name : handle;
   };
 
   const q = mentionQuery(body, caret);
@@ -85,12 +85,15 @@ export function MentionField({
     const needle = q.query.trim().toLowerCase();
     return members
       .map((m) => ({ handle: m.handle, name: t.members[m.key].name, initials: t.members[m.key].initials }))
+      .filter((m) => m.name.trim() !== '')
       .filter((m) => m.handle.toLowerCase() !== self.toLowerCase())
       .filter((m) => needle === '' || m.handle.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle))
       .slice(0, 6);
   }, [q, self, t]);
 
   const open = q !== null && !dismissed && rowsShown.length > 0;
+  /* Nothing to offer is said out loud: a reader who typed @ and saw no list would take it for a fault. */
+  const noMembers = q !== null && !dismissed && rowsShown.length === 0;
 
   useEffect(() => setActive(0), [q?.query]);
   useEffect(() => {
@@ -246,6 +249,15 @@ export function MentionField({
             </li>
           ))}
         </ul>
+      ) : null}
+
+      {noMembers ? (
+        <p
+          role="status"
+          className="absolute inset-x-0 top-full z-50 mt-1 rounded-[10px] border border-line bg-surface px-2 py-1.5 text-[calc(11px*var(--ui-scale,1))] text-ink3"
+        >
+          {t.mentions.empty}
+        </p>
       ) : null}
     </div>
   );
