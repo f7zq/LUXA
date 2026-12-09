@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useStored } from '../lib/useStored';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Shell } from '../ui/Shell';
 import { Icon } from '../ui/icons';
 import { Toast } from '../ui/Toast';
@@ -8,35 +8,39 @@ import { MediaCard } from './trainParts';
 import { nextExercise } from '../lib/nextExercise';
 import { useI18n } from '../i18n';
 import { num, ofCount, optMark } from '../lib/numbers';
-import { useStore, REWARD } from '../store';
+import { useStore, REWARD, wordId, type Word } from '../store';
+import { LESSONS, UNITS, links } from '../content/lessons';
+import { WORDS } from '../content/words';
+import { aheadOf, choices, indexWords, lessonWords, unitWords } from '../lib/lessonPlan';
 import { NextSteps } from '../ui/ScreenLinks';
 import { imgFailed } from '../ui/img';
 import { useSpeaker } from '../lib/speech';
 
-/* 83 · 84 — /lesson/new-word. الكلمة الجديدة: خطوات الدرس، الكلمة بمعناها ومثالها،
-   والكلمات اللي جاية في الدرس. الكلمات نفسها بيانات في الملف، مش في القاموس. */
+/* 83 · 84 — كلمة الدرس. الخطوات الست، والكلمة بمعناها ومثالها، وباقي كلمات الدرس.
+   الدرس هو اللي في المسار، وكلماته من جدول الربط، ونصها من ملف المحتوى: الشاشة مش بتخترع كلمة ولا درس. */
 
-const UNIT = { ar: 'أدوات الربط', en: 'Linking words' };
-
-type LW = { word: string; phonetic: string; ar: string; en: string; example: string; exampleAr: string; level: string; img: string; exImg: string };
-const BLANK: LW = { word: '', phonetic: '', ar: '', en: '', example: '', exampleAr: '', level: '', img: '', exImg: '' };
-const WORDS: LW[] = [];
-
-const AHEAD: { word: string; ar: string; en: string; img: string }[] = [];
+const BLANK: Word = { word: '', phonetic: '', ar: '', en: '' };
 
 const STEPS = ['word', 'meaning', 'example', 'drill', 'sound', 'review'] as const;
 type LK = keyof typeof import('../content/strings.en').en.lessonWord;
-const LESSON_ID = 'lesson-new-word';
 
 export function LessonWord() {
   const { t, lang } = useI18n();
   const l = t.lessonWord;
   const nav = useNavigate();
-  /* موضع الكلمة والخطوة محفوظان على الجهاز: إغلاق الصفحة مايرجّعش القارئ لأول خطوة. */
-  const [i, setI] = useStored('luxa-lw-i', 0);
+  /* الدرس من المسار: كل درس يفتح بكلماته هو، مش شاشة واحدة لكل الدروس. */
+  const { lessonId = '' } = useParams();
+  const byId = useMemo(() => indexWords(WORDS), []);
+  const words = useMemo(() => lessonWords(lessonId, links, byId), [lessonId, byId]);
+  const lesson = LESSONS.find((x) => x.id === lessonId);
+  const unit = UNITS.find((x) => x.id === lesson?.unitId);
+  const pool = useMemo(() => (unit ? unitWords(unit, links, byId) : words), [unit, byId, words]);
+  /* موضع الكلمة والخطوة محفوظان على الجهاز، ولكل درس موضعه: إغلاق الصفحة مايرجّعش القارئ لأول خطوة،
+     وفتح درس تاني مايستأنفش من موضع درس سابق. */
+  const [i, setI] = useStored('luxa-lw-i' + (lessonId ? ':' + lessonId : ''), 0);
   /* The six steps are real progress: the bar, the chips and the list all follow this number, and the last
      press is the one that records the lesson. */
-  const [step, setStep] = useStored('luxa-lw-step', 0);
+  const [step, setStep] = useStored('luxa-lw-step' + (lessonId ? ':' + lessonId : ''), 0);
   const [picked, setPicked] = useState<string | null>(null);
   /* اللي أخطأ فيه في التدريب يعود مرة أخيرة قبل ما الجلسة تقفل. */
   const [missed, setMissed] = useState<string[]>([]);
@@ -45,10 +49,8 @@ export function LessonWord() {
   const [finished, setFinished] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { learnWord, skipWord, addPoints, touch, completeLesson } = useStore();
-  const w = WORDS[i % Math.max(1, WORDS.length)] ?? BLANK;
-  const rec = { word: w.word, phonetic: w.phonetic, ar: w.ar, en: w.en };
-  const ahead = AHEAD.filter((a) => a.word !== w.word);
-  const unit = lang === 'ar' ? UNIT.ar : UNIT.en;
+  const w = words[i % Math.max(1, words.length)] ?? BLANK;
+  const ahead = aheadOf(lessonId, w, links, byId);
   /* نفس السمّاع المستخدم في بقية الشاشات: حالة تشغيل، وإيقاف بنفس الزر، ورسالة لو المتصفح بلا صوت. */
   const say = (text: string) => {
     setToast(text);
@@ -58,7 +60,7 @@ export function LessonWord() {
 
 
   const skip = () => {
-    skipWord(rec);
+    skipWord(w);
     touch();
     setI((v) => v + 1);
     setStep(0);
@@ -87,9 +89,9 @@ export function LessonWord() {
   };
 
   const finish = () => {
-    learnWord(rec);
+    learnWord(w);
     addPoints(REWARD.lesson, 'lesson');
-    completeLesson(LESSON_ID);
+    completeLesson(lessonId);
     touch();
     setFinished(true);
     setI(0);
@@ -101,10 +103,11 @@ export function LessonWord() {
 
   const goPractice = () => nav(nextExercise('word'), { state: { word: w.word } });
 
-  /* Three meanings to choose between: the word's own and the other two words of the lesson. */
-  const drill = [w.ar, ...WORDS.filter((x) => x.word !== w.word).map((x) => x.ar)];
-  const reWord = WORDS.find((x) => x.word === missed[0]) ?? w;
-  const reOptions = [reWord.ar, ...WORDS.filter((x) => x.word !== reWord.word).map((x) => x.ar)];
+  /* Four choices every time: the word's own meaning and three from the same week, which is what the exercise
+     shape asks for. */
+  const drill = choices(w, pool).map((x) => x.ar);
+  const reWord = words.find((x) => wordId(x) === missed[0]) ?? w;
+  const reOptions = choices(reWord, pool).map((x) => x.ar);
   const stepState = (k: number) => (finished || k < step ? 'done' : k === step ? 'now' : 'later');
 
   const aheadCard = (
@@ -116,7 +119,7 @@ export function LessonWord() {
         </span>
       </div>
       {ahead.map((a, k) => (
-        <div key={a.word} className={'flex items-center gap-2.5 px-3.5 py-2 ' + (k ? 'border-t border-line' : '')}>
+        <div key={wordId(a)} className={'flex items-center gap-2.5 px-3.5 py-2 ' + (k ? 'border-t border-line' : '')}>
           <span className="text-[calc(9px*var(--ui-scale,1))] text-ink3">{l.laterLabel}</span>
           <div className="min-w-0 flex-1 text-end">
             <b className="block text-[calc(11.5px*var(--ui-scale,1))] font-bold text-ink" dir="ltr">
@@ -124,13 +127,13 @@ export function LessonWord() {
             </b>
             <span className="mt-0.5 block text-[calc(9.5px*var(--ui-scale,1))] text-ink3">{lang === 'ar' ? a.ar : a.en}</span>
           </div>
-          <img loading="lazy" decoding="async" onError={imgFailed} src={a.img} alt="" className="h-8 w-8 flex-none rounded-[6px] object-cover" />
+          <img loading="lazy" decoding="async" onError={imgFailed} src={a.image ?? ''} alt="" className="h-8 w-8 flex-none rounded-[6px] object-cover" />
         </div>
       ))}
     </section>
   );
 
-  if (WORDS.length === 0) {
+  if (words.length === 0) {
     return (
       <Shell
         path="/lesson/new-word"
@@ -147,10 +150,10 @@ export function LessonWord() {
       head={
         <>
           <h1 className="m-0 min-w-0 text-title font-bold leading-[1.3] text-ink">
-            {unit}
+            {unit?.title ?? lesson?.title ?? ''}
           </h1>
           <span className="ms-auto flex-none text-[calc(11px*var(--ui-scale,1))] font-semibold text-ink2">
-            {l.wordLabel} {ofCount(i + 1, WORDS.length, lang, true)}
+            {l.wordLabel} {ofCount(i + 1, words.length, lang, true)}
           </span>
         </>
       }
@@ -183,10 +186,10 @@ export function LessonWord() {
             {step === 0 ? (
               <>
                 <MediaCard
-                  src={w.img}
+                  src={w.image ?? ''}
                   word={w.word}
                   phonetic={w.phonetic}
-                  level={w.level}
+                  level={w.level ?? ''}
                   onPlay={() => speaker.toggle('word', w.word)}
                   playLabel={speaker.active === 'word' ? t.failure.speakStop : l.play}
                   playing={speaker.active === 'word'}
@@ -197,7 +200,7 @@ export function LessonWord() {
 
             {step === 1 ? (
               <section className="overflow-hidden rounded-[12px] border border-line bg-surface p-0">
-                <img loading="lazy" decoding="async" onError={imgFailed} src={w.img} alt="" className="h-[150px] w-full object-cover" />
+                <img loading="lazy" decoding="async" onError={imgFailed} src={w.image ?? ''} alt="" className="h-[150px] w-full object-cover" />
                 <div className="flex flex-col gap-1.5 px-3.5 py-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[calc(10px*var(--ui-scale,1))] font-semibold text-ink3">{l.step_meaning}</span>
@@ -210,12 +213,12 @@ export function LessonWord() {
 
             {step === 2 ? (
               <section className="overflow-hidden rounded-[12px] border border-line bg-surface p-0">
-                <img loading="lazy" decoding="async" onError={imgFailed} src={w.exImg} alt="" className="h-[150px] w-full object-cover lg:h-[168px]" />
+                <img loading="lazy" decoding="async" onError={imgFailed} src={w.exampleImage ?? w.image ?? ''} alt="" className="h-[150px] w-full object-cover lg:h-[168px]" />
                 <div className="flex flex-col gap-1.5 px-3.5 py-3">
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      onClick={() => speaker.toggle('example', w.example)}
+                      onClick={() => speaker.toggle('example', w.example ?? '')}
                       aria-label={speaker.active === 'example' ? t.failure.speakStop : l.playExample}
                       aria-pressed={speaker.active === 'example'}
                       data-speak={speaker.active === 'example' ? 'on' : 'off'}
@@ -247,7 +250,7 @@ export function LessonWord() {
                       type="button"
                       onClick={() => {
                         setPicked(o);
-                        if (o !== w.ar && !missed.includes(w.word)) setMissed((m) => [...m, w.word]);
+                        if (o !== w.ar && !missed.includes(wordId(w))) setMissed((m) => [...m, wordId(w)]);
                       }}
                       className={
                         'flex h-10 items-center gap-2 rounded-[10px] border px-3 text-start text-[calc(11.5px*var(--ui-scale,1))] font-semibold ' +
@@ -289,7 +292,7 @@ export function LessonWord() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => speaker.toggle('example', w.example)}
+                    onClick={() => speaker.toggle('example', w.example ?? '')}
                     aria-pressed={speaker.active === 'example'}
                     data-speak={speaker.active === 'example' ? 'on' : 'off'}
                     className="h-11 rounded-[11px] border border-line bg-surface2 text-[calc(11.5px*var(--ui-scale,1))] font-semibold text-ink2"
