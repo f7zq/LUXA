@@ -156,9 +156,20 @@ export type Review = {
   questionIds: string[];
 };
 
-/* Five kinds ask about a word; the sixth names a letter, which is the foundation's first day and no word
-   exercise measures it. */
-export type ExerciseKind = 'meaning' | 'sentence' | 'listening' | 'order' | 'spelling' | 'letter';
+/* The five kinds a word lesson asks, and the six the foundation asks: naming a letter, isolating a sound, telling a
+   close pair apart, blending sounds, splitting a word, and reading a word the reader has not met. */
+export type ExerciseKind =
+  | 'meaning'
+  | 'sentence'
+  | 'listening'
+  | 'order'
+  | 'spelling'
+  | 'letter'
+  | 'isolation'
+  | 'pair'
+  | 'blending'
+  | 'segmenting'
+  | 'reading';
 
 /** An exercise belongs to a lesson or to a review, never to both and never to neither. */
 type ExerciseOwner = { lessonId: string; reviewId?: never } | { reviewId: string; lessonId?: never };
@@ -176,6 +187,11 @@ export type Exercise = ExerciseOwner & {
   explanationEn: string;
   /** the word the question measures; absent in the lessons that teach no words */
   wordId?: string;
+  /** the letter, sound or number it measures instead of a word. One target, never two: a question that measured a
+      word and a sound at once could not be counted in either place. */
+  itemId?: string;
+  /** the clip the question plays, when it plays one. Where the audio lives is not decided here. */
+  audioKey?: string;
   skill: string;
 };
 
@@ -185,6 +201,7 @@ export function checkExercise(exercise: Exercise): Exercise {
     throw new Error(`${exercise.id}: answer ${exercise.answerIndex} is not one of the ${CHOICES} choices`);
   }
   if (!!exercise.lessonId === !!exercise.reviewId) throw new Error(`${exercise.id} belongs to one lesson or one review, not both and not neither`);
+  if (exercise.wordId && exercise.itemId) throw new Error(`${exercise.id} measures a word and an item at once`);
   return exercise;
 }
 
