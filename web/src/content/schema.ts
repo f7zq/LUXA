@@ -176,10 +176,15 @@ type ExerciseOwner = { lessonId: string; reviewId?: never } | { reviewId: string
 
 export const CHOICES = 4;
 
+/** The kinds whose question is heard rather than read: the clip is the question, and the four written choices are
+    the answer. Nothing in the app asks a reader to speak, because nothing here measures a spoken answer yet. */
+export const HEARD_KINDS: ExerciseKind[] = ['listening', 'reading', 'blending'];
+
 /** One question. Four choices, exactly, and the index of the right one among them. */
 export type Exercise = ExerciseOwner & {
   id: string;
   kind: ExerciseKind;
+  /** what the reader is asked to do. In the heard kinds the question itself is the clip, not this line. */
   prompt: string;
   choices: [string, string, string, string];
   answerIndex: 0 | 1 | 2 | 3;
@@ -202,6 +207,7 @@ export function checkExercise(exercise: Exercise): Exercise {
   }
   if (!!exercise.lessonId === !!exercise.reviewId) throw new Error(`${exercise.id} belongs to one lesson or one review, not both and not neither`);
   if (exercise.wordId && exercise.itemId) throw new Error(`${exercise.id} measures a word and an item at once`);
+  if (HEARD_KINDS.includes(exercise.kind) && !exercise.audioKey) throw new Error(`${exercise.id} is a ${exercise.kind} question with no clip to play`);
   return exercise;
 }
 
