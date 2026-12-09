@@ -156,7 +156,9 @@ export type Review = {
   questionIds: string[];
 };
 
-export type ExerciseKind = 'meaning' | 'sentence' | 'listening' | 'order' | 'spelling';
+/* Five kinds ask about a word; the sixth names a letter, which is the foundation's first day and no word
+   exercise measures it. */
+export type ExerciseKind = 'meaning' | 'sentence' | 'listening' | 'order' | 'spelling' | 'letter';
 
 /** An exercise belongs to a lesson or to a review, never to both and never to neither. */
 type ExerciseOwner = { lessonId: string; reviewId?: never } | { reviewId: string; lessonId?: never };
@@ -186,8 +188,8 @@ export function checkExercise(exercise: Exercise): Exercise {
   return exercise;
 }
 
-/** What an answer is about. The foundation's lessons answer about a sound or a number, not a word. */
-export type AttemptItem = 'word' | 'sound' | 'number' | 'sentence' | 'lesson';
+/** What an answer is about. The foundation's lessons answer about a letter, a sound or a number, never a word. */
+export type AttemptItem = 'letter' | 'word' | 'sound' | 'number' | 'sentence' | 'lesson';
 
 /** One answer, one row. Mastery is counted from these rows and never stored: three right answers on three different
     days, which is why the day is written here instead of being read back out of the timestamp. */

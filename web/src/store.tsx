@@ -1,4 +1,5 @@
 import { makeCredential, checkCredential, normalizeContact } from './accountCrypto';
+import { wordId } from './lib/wordId';
 import { isThemeChoice, type ThemeChoice } from './theme';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { kidsMode } from './lib/kidsPlan';
@@ -38,28 +39,15 @@ export type Word = {
   level?: string;
   kind?: WordKind;
   audioKey?: string;
+  /** the picture of the word itself, and the one its example sentence is shown with */
   image?: string;
+  exampleImage?: string;
   imageAlt?: string;
   at?: string;
 };
 
-/** FNV-1a over the trimmed, lowercased text: one word gives one value on every device and in every browser, which
-    is what keeps a reader's words from splitting in two when the same store is opened somewhere else. */
-export function derivedWordId(text: string): string {
-  const s = text.trim().toLowerCase();
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return 'w' + h.toString(16).padStart(8, '0');
-}
-
-/** The one way to read a word's identity: what the content says, and the derived value only when the word came from
-    a store written before identities existed. */
-export function wordId(w: { id?: string; word: string }): string {
-  return w.id && w.id.trim() ? w.id : derivedWordId(w.word);
-}
+/* The word's identity, kept in its own module so the content files can read it without pulling the store in. */
+export { derivedWordId, wordId } from './lib/wordId';
 
 export type OwnPost = { id: string; body: string; at: string; likes: number; comments: number; liked: boolean; saved: boolean };
 export type Comment = { id: string; key: string; body: string; mentions: string[]; at: string; replyTo?: string; replyToName?: string };
