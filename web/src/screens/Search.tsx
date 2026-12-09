@@ -116,7 +116,7 @@ export function Search() {
           >
             {d.searchBtn}
           </button>
-          <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[9px] border border-line bg-surface2 px-3">
+          <div className="field-shell flex h-10 min-w-0 flex-1 items-center gap-2 rounded-[9px] border border-line bg-surface2 px-3">
             <span className="flex-none text-ink3">
               <Icon name="search" size={13} />
             </span>

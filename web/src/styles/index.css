@@ -1001,3 +1001,8 @@ textarea:not(:focus):not(.border-danger):not(.border-transparent) {
 .bg-field:not(:focus-within):not(.border-danger):not(.border-transparent) {
   border-color: rgb(var(--luxa-field-line));
 }
+
+/* A search box can draw its edge on a shell that carries neither the fill token nor a border of its own. */
+.field-shell:not(:focus-within):not(.border-danger):not(.border-transparent) {
+  border-color: rgb(var(--luxa-field-line));
+}
