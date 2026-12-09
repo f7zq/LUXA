@@ -177,8 +177,9 @@ type ExerciseOwner = { lessonId: string; reviewId?: never } | { reviewId: string
 export const CHOICES = 4;
 
 /** The kinds whose question is heard rather than read: the clip is the question, and the four written choices are
-    the answer. Nothing in the app asks a reader to speak, because nothing here measures a spoken answer yet. */
-export const HEARD_KINDS: ExerciseKind[] = ['listening', 'reading', 'blending'];
+    the answer. Spelling is dictation: the word is heard and the right spelling is picked from four. Nothing in the
+    app asks a reader to speak, because nothing here measures a spoken answer yet. */
+export const HEARD_KINDS: ExerciseKind[] = ['listening', 'reading', 'blending', 'spelling'];
 
 /** One question. Four choices, exactly, and the index of the right one among them. */
 export type Exercise = ExerciseOwner & {
