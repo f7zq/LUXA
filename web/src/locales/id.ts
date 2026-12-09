@@ -96,7 +96,6 @@ export const id = {
         "sub": "Jalur pembelajaran Anda"
       }
     ],
-    "learningText": "Anda berada di hari ke 12 dari 90. Hari ini membutuhkan waktu 15 menit di layar dan dimatikan, dan 18 kata harus ditinjau.",
     "learningTitle": "Jalur pembelajaran Anda",
     "learningKicker": "LANGKAH BELAJAR ANDA BERIKUTNYA",
     "discover": "Temukan Kalimira",
@@ -105,33 +104,7 @@ export const id = {
   },
   "home": {
     "title": "Rumah",
-    "stories": [
-      {
-        "topic": "Membaca",
-        "name": "Salma",
-        "label": "Salma · membaca",
-        "time": "2 jam yang lalu"
-      },
-      {
-        "topic": "Kata",
-        "label": "Yousef · kata",
-        "name": "Yusuf",
-        "time": "3 jam yang lalu"
-      },
-      {
-        "name": "Karim",
-        "topic": "Tinjauan",
-        "time": "5 jam yang lalu",
-        "label": "Karim · ulasan"
-      },
-      {
-        "topic": "Bengkel",
-        "time": "Kemarin",
-        "flag": "Mengikuti",
-        "label": "Mariam · bengkel",
-        "name": "Mariam"
-      }
-    ],
+    "stories": [],
     "eyebrow": "SOSIAL PERTAMA · BELAJAR DI MANA SAJA",
     "storyNow": "Sekarang",
     "storyClose": "Menutup",
@@ -192,47 +165,7 @@ export const id = {
     "postsLabel": "Kata-kata dalam postingan ini",
     "sortLabel": "Urutkan postingan",
     "copyLink": "Salin tautan ke posting",
-    "posts": [
-      {
-        "handle": "@salma.r",
-        "name": "Salma Abdelrahman",
-        "chips": [
-          {
-            "en": "konteks",
-            "ar": "pengaturan di sekitar sebuah kata"
-          },
-          {
-            "en": "kebiasaan",
-            "ar": "suatu tindakan yang berulang"
-          }
-        ],
-        "save": "Menyimpan",
-        "share": "Membagikan",
-        "menu": "Pilihan",
-        "meta": "2 jam yang lalu · Komunitas membaca",
-        "bodyStrong": "Perbedaannya adalah mempelajari sebuah kata dari konteksnya, bukan dari konteksnya sendiri.",
-        "body": "Tantangan membaca minggu pertama saya telah selesai ✦ Saya membaca artikel lengkap tanpa membuka penerjemah sekali pun."
-      },
-      {
-        "poll": [
-          {
-            "label": "meskipun"
-          },
-          {
-            "label": "melalui"
-          },
-          {
-            "label": "menyeluruh"
-          }
-        ],
-        "menu": "Pilihan",
-        "body": "Kata bahasa Inggris manakah yang paling membuat Anda tersandung saat mengucapkannya dengan lantang?",
-        "handle": "@yousef.k",
-        "name": "Yousef Kamel",
-        "meta": "4 jam yang lalu",
-        "votes": "124 suara · 2 hari tersisa"
-      }
-    ],
+    "posts": [],
     "storyNext": "Cerita selanjutnya",
     "storyPrev": "Cerita sebelumnya"
   },
@@ -337,77 +270,7 @@ export const id = {
   "legal": {
     "terms": {
       "title": "Ketentuan Penggunaan",
-      "sections": [
-        {
-          "title": "Apa itu Kalimira",
-          "body": [
-            null,
-            "Beberapa fitur mungkin bersifat eksperimental atau tidak tersedia di negara Anda; kami akan mengatakannya jika hal itu berlaku."
-          ]
-        },
-        {
-          "title": "Akun Anda",
-          "body": [
-            "Anda memerlukan akun untuk sebagian besar fitur. Nama dan email yang Anda daftarkan harus akurat, dan satu akun per orang.",
-            "Anda bertanggung jawab untuk menjaga keamanan kata sandi Anda dan segala sesuatu yang dilakukan dari akun Anda. Beritahu kami segera jika Anda melihat proses masuk yang tidak Anda kenali."
-          ]
-        },
-        {
-          "title": "Penggunaan yang dapat diterima",
-          "body": [
-            "Jangan menggunakan platform ini untuk menyalahgunakan, mengancam, atau menyamar sebagai siapa pun, atau memposting konten yang melanggar hukum, menyesatkan, atau berbahaya.",
-            "Jangan mencoba merusak layanan, melewati batasan teknisnya, atau mengumpulkan data anggota lain secara otomatis tanpa izin."
-          ]
-        },
-        {
-          "title": "Aturan komunitas",
-          "body": [
-            null,
-            "Anda dapat melaporkan konten yang melanggar aturan ini, dan kami meninjau laporan serta menindaklanjutinya. Kami dapat menghapus konten atau membatasi akun ketika pelanggaran berulang."
-          ]
-        },
-        {
-          "title": "Konten dan kepemilikan",
-          "body": [
-            "Konten Anda tetap menjadi milik Anda. Dengan mempostingnya, Anda memberi kami lisensi non-eksklusif untuk menampilkan dan mendistribusikannya di dalam platform seperti yang dilihat anggota.",
-            "Desain platform, pelajaran, materi, dan nilai adalah milik Kalimira atau pemberi lisensinya, dan tidak boleh disalin atau dijual kembali."
-          ]
-        },
-        {
-          "title": "Pelajaran dan materi",
-          "body": [
-            "Materi pembelajaran adalah untuk penggunaan pribadi. Mereka tidak boleh dipublikasikan ulang, dijual, atau digunakan untuk melatih produk lain tanpa izin tertulis.",
-            "Kami berupaya menjaga keakuratan materi, tetapi pembelajaran adalah pekerjaan Anda sendiri dan kami tidak menjanjikan hasil atau level ujian tertentu."
-          ]
-        },
-        {
-          "title": "Langganan dan pembayaran",
-          "body": [
-            "Detail, harga, dan durasi langganan muncul sebelum Anda membeli, dan tidak ada yang dikenakan biaya tanpa persetujuan tertulis dari Anda.",
-            "Pembayaran tidak diaktifkan di versi platform ini. Harga atau fitur berbayar apa pun yang ditampilkan hanyalah pratinjau antarmuka saja."
-          ]
-        },
-        {
-          "title": "Mengakhiri akun Anda",
-          "body": [
-            "Anda dapat menghapus akun Anda kapan saja dari pengaturan profil Anda. Penghapusan menghentikan akses Anda dan menghapus konten Anda sendiri.",
-            "Kami dapat menangguhkan akun yang melanggar ketentuan ini dan memberi tahu Anda alasannya jika kami bisa."
-          ]
-        },
-        {
-          "title": "Perubahan pada ketentuan ini",
-          "body": [
-            "Kami dapat memperbarui ketentuan ini seiring perubahan layanan atau peraturan. Pembaruan dipublikasikan di sini beserta tanggalnya, dan kami akan memberi tahu Anda di dalam platform jika perubahannya signifikan.",
-            "Melanjutkan menggunakan platform setelah pembaruan berarti Anda menerima versi yang berlaku."
-          ]
-        },
-        {
-          "title": "Kontak",
-          "body": [
-            "Untuk pertanyaan apa pun tentang ketentuan ini, tulislah ke support@kalimira.example dan kami akan membalasnya sesegera mungkin."
-          ]
-        }
-      ],
+      "sections": [],
       "updated": "Terakhir diperbarui: Desember 2026",
       "intro": "Selamat datang diKalimira. Ketentuan ini mencakup penggunaan platform oleh Anda: pelajaran, komunitas, permainan, dan pesan. Dengan menggunakan platform, Anda menyetujuinya. Bacalah sesuai keinginan Anda, dan kirimkan surat kepada kami jika ada yang perlu dijelaskan."
     },
@@ -421,66 +284,12 @@ export const id = {
     "privacy": {
       "title": "Kebijakan privasi",
       "updated": "Terakhir diperbarui: Desember 2026",
-      "sections": [
-        {
-          "title": "Apa yang kami simpan",
-          "body": [
-            "Detail akun yang Anda ketik sendiri: nama, nama pengguna, email, tanggal lahir dan jenis kelamin. Gender diperlukan karena bentuk alamat Arab bergantung padanya.",
-            "Konten Anda di dalam platform: postingan, komentar, pesan, hasil latihan, dan kata-kata yang Anda tambahkan untuk ditinjau."
-          ]
-        },
-        {
-          "title": "Tempat data Anda berada",
-          "body": [
-            "Dalam versi platform ini, data Anda disimpan di perangkat Anda sendiri, di tempat penyimpanan browser. Itu tidak dikirim ke server dan tidak muncul di perangkat lain.",
-            "Jika Anda menghapus data browser atau menggunakan perangkat lain, akun dan konten Anda tidak akan ada di sana, karena cadangan cloud belum diaktifkan."
-          ]
-        },
-        {
-          "title": "Apa yang tidak kami kumpulkan",
-          "body": [
-            "Kami tidak melacak lokasi Anda, kami tidak menjual data Anda, dan kami tidak membagikannya kepada pengiklan. Kami tidak meminta nomor telepon atau detail pembayaran Anda dalam versi ini."
-          ]
-        },
-        {
-          "title": "Kontrol Anda",
-          "body": [
-            "Anda memilih siapa yang melihat profil dan postingan Anda di pengaturan privasi di dalam akun Anda.",
-            "Anda dapat mengunduh salinan data Anda, atau menghapus akun Anda dan kontennya selamanya, dari halaman data Anda."
-          ]
-        },
-        {
-          "title": "Kontak",
-          "body": [
-            "Untuk pertanyaan privasi apa pun, tulis ke support@kalimira.example."
-          ]
-        }
-      ],
+      "sections": [],
       "intro": "Halaman ini menjelaskan apa yang kami simpan tentang Anda, apa yang tidak kami simpan, di mana ia berada, dan bagaimana Anda mengendalikannya. Itu ditulis dalam bahasa yang sederhana, tanpa ungkapan hukum yang samar-samar."
     },
     "support": {
       "title": "Hubungi kami",
-      "sections": [
-        {
-          "title": "E-mail",
-          "body": [
-            "support@luxa.contoh",
-            "Jika ini tentang akun Anda, sertakan nama pengguna Anda agar kami dapat menemukannya lebih cepat."
-          ]
-        },
-        {
-          "body": [
-            "Jika ada konten yang hilang, coba segarkan halaman terlebih dahulu. Jika akun tidak dapat dibuka, periksa apakah Anda menggunakan browser dan perangkat yang sama dengan tempat Anda mendaftar."
-          ],
-          "title": "Sebelum Anda menulis"
-        },
-        {
-          "body": [
-            "Jika Anda melihat postingan atau pesan yang melanggar ketentuan, kirimkan tautan dengan deskripsi singkat kepada kami dan kami akan meninjaunya."
-          ],
-          "title": "Melaporkan konten"
-        }
-      ],
+      "sections": [],
       "updated": "Kami biasanya membalas dalam satu hari kerja",
       "intro": "Jika ada yang tidak beres dengan akun Anda, pelajaran atau permainan, atau Anda mempunyai saran, kirimkan surat kepada kami. Setiap pesan sampai ke tim platform, dan kami tidak pernah meminta kata sandi Anda."
     }
@@ -498,39 +307,13 @@ export const id = {
       "titleA": "Belajar dengan orang-orang,",
       "cta": "Mulai secara gratis",
       "titleB": "dan bermain untuk maju.",
-      "cards": [
-        {
-          "title": "Masyarakat",
-          "sub": "Teman dan ide"
-        },
-        {
-          "title": "Tantangan",
-          "sub": "Mainkan dan tingkatkan"
-        },
-        {
-          "title": "Pembelajaran sehari-hari",
-          "sub": "Satu langkah sehari"
-        }
-      ],
+      "cards": [],
       "proof": "Belajar, berbagi, dan bersaing dengan lingkaran Anda",
       "eyebrow": "Komunitas · Permainan · Pembelajaran"
     },
     "section": {
       "eyebrow": "Semuanya di satu tempat",
-      "cards": [
-        {
-          "title": "Komunitas nyata",
-          "body": "Posting ide Anda, ikuti teman Anda dan bagikan pencapaian Anda."
-        },
-        {
-          "title": "Permainan pembelajaran",
-          "body": "Tantangan solo dan kelompok yang membuat belajar menjadi menyenangkan."
-        },
-        {
-          "title": "Kemajuan sesuai kecepatan Anda",
-          "body": "Pelajaran, keterampilan, dan level yang mengikuti perkembangan Anda."
-        }
-      ],
+      "cards": [],
       "title": "Bukan sekedar tempat belajar",
       "sub": "Ruang sosial kecil, dan selalu ada sesuatu yang baru untuk ditemukan."
     },
@@ -550,101 +333,25 @@ export const id = {
   },
   "admin": {
     "title": "Panel kontrol",
-    "stats": [
-      {
-        "label": "daring sekarang",
-        "note": "3+ sejak kemarin"
-      },
-      {
-        "label": "laporan terbuka",
-        "note": "2 baru"
-      },
-      {
-        "label": "anggota",
-        "note": "18+ minggu ini"
-      },
-      {
-        "note": "3 transfer",
-        "label": "pembayaran menunggu"
-      }
-    ],
+    "stats": [],
     "eyebrow": "PANEL KONTROL",
     "chart": {
       "today": "Hari ini",
-      "days": [
-        "Duduk",
-        "Jumat",
-        "Kam",
-        "Menikahi",
-        "Selasa",
-        "Senin",
-        "Matahari"
-      ],
+      "days": [],
       "title": "Pengunjung, 7 hari terakhir"
     },
     "sub": "Segala sesuatu yang terjadi di sini: review, laporan, dukungan, bot, poin, dan pengaturan situs.",
     "queues": {
-      "rows": [
-        {
-          "label": "antrian kerja"
-        },
-        {
-          "label": "laporan terbuka"
-        },
-        {
-          "label": "pembayaran menunggu"
-        },
-        {
-          "label": "pertanyaan bot hilang"
-        }
-      ],
+      "rows": [],
       "title": "Antrian kerja",
       "open": "Buka laporannya"
     },
     "events": {
-      "rows": [
-        {
-          "tag": "Baru",
-          "title": "Posting dilaporkan di klub Kairo",
-          "time": "1:58 · kemarin"
-        },
-        {
-          "tag": "Menunggu",
-          "time": "1:47 · 450 EGP",
-          "title": "Transfer · m.adel"
-        },
-        {
-          "tag": "Tertutup",
-          "title": "Pertanyaan bot hilang",
-          "time": "1:12 · berkumpul"
-        },
-        {
-          "tag": "Selesai",
-          "title": "Akun baru",
-          "time": "1:31 · belum diverifikasi"
-        }
-      ],
+      "rows": [],
       "now": "Sekarang",
       "title": "Acara terbaru"
     },
-    "tiles": [
-      {
-        "title": "Tinjauan",
-        "sub": "Kompetisi dan organisasi"
-      },
-      {
-        "title": "Laporan",
-        "sub": "Laporan dan konten"
-      },
-      {
-        "sub": "Balasan dan pertanyaan yang disarankan",
-        "title": "Bot"
-      },
-      {
-        "title": "Mendukung",
-        "sub": "Periksa transfer dan pembayaran"
-      }
-    ],
+    "tiles": [],
     "soon": "Layar ini belum termasuk dalam set yang disetujui."
   },
   "adminReports": {
@@ -660,65 +367,20 @@ export const id = {
       "log": "Sejarah",
       "ignore": "Abaikan laporannya"
     },
-    "items": [
-      {
-        "tag": "Melecehkan",
-        "body": "Postingan tersebut menyebutkan nama dan menyerang seorang siswa.",
-        "time": "3 menit yang lalu",
-        "title": "Posting dilaporkan",
-        "place": "Klub membaca"
-      },
-      {
-        "title": "Komentar dilaporkan",
-        "tag": "Penargetan",
-        "body": "Komentar tersebut menargetkan anggota lain di thread yang sama.",
-        "place": "Komunitas pembelajar",
-        "time": "22 menit yang lalu"
-      },
-      {
-        "place": "Pesan",
-        "tag": "Spam",
-        "body": "Akun tersebut mengirimkan tautan berbayar secara pribadi.",
-        "title": "Akun dilaporkan",
-        "time": "51 menit yang lalu"
-      }
-    ],
+    "items": [],
     "empty": "Tidak ada laporan dalam filter ini.",
     "logged": "Sejarahnya hanya ada di maket yang disetujui.",
     "hidden": "Konten disembunyikan",
     "ignored": "Laporan diabaikan"
   },
   "communities": {
-    "cards": [
-      {
-        "name": "Klub membaca",
-        "sub": "Kami membaca bersama"
-      },
-      {
-        "sub": "Belajar dengan mendengarkan",
-        "name": "Klub mendengarkan"
-      },
-      {
-        "sub": "Kami belajar bersama",
-        "name": "Pelajar"
-      }
-    ],
+    "cards": [],
     "create": "Buat komunitas",
     "yourTitle": "Komunitas Anda",
     "countUnit": "komunitas",
     "title": "Pusat komunitas",
     "featured": {
-      "stats": [
-        {
-          "label": "moderator"
-        },
-        {
-          "label": "anggota"
-        },
-        {
-          "label": "on line"
-        }
-      ],
+      "stats": [],
       "title": "Komunitas membaca harian",
       "badge": "Komunitas unggulan",
       "moreMembers": "dan 44 anggota lainnya",
@@ -733,15 +395,7 @@ export const id = {
         "posts": "Postingan"
       },
       "copied": "Tautan disalin",
-      "items": [
-        {
-          "term": "konsistensi",
-          "name": "Mariam Elgendy",
-          "place": "di klub Membaca",
-          "time": "35 menit yang lalu",
-          "text": "Saya menyimpan lima catatan dari artikel hari ini, dan setiap kata yang saya hentikan masuk ke dalam buku catatan saya. Haruskah kita mencoba tinjauan kelompok besok?"
-        }
-      ],
+      "items": [],
       "like": "Menyukai",
       "comment": "Komentar",
       "share": "Membagikan",
@@ -766,38 +420,7 @@ export const id = {
       "unread": "Belum dibaca",
       "groups": "Grup"
     },
-    "conversations": [
-      {
-        "preview": "Tautan klub mendengarkan yang saya kirimkan kepada Anda",
-        "time": "14:40",
-        "name": "Salwa Abdelrahman"
-      },
-      {
-        "preview": "Mengetik...",
-        "time": "14:36",
-        "name": "Youssef Kamel"
-      },
-      {
-        "name": "Komunitas membaca harian",
-        "preview": "Mariam: bisakah kita mulai jam 9 malam ini?",
-        "time": "13.58"
-      },
-      {
-        "time": "Kemarin",
-        "preview": "Terima kasih atas catatannya, saya telah memperbaiki pengucapannya",
-        "name": "Nurhan Saeed"
-      },
-      {
-        "time": "Kemarin",
-        "preview": "Saya siap untuk tantangan besok",
-        "name": "Karim Fouad"
-      },
-      {
-        "name": "Mariam Elgendy",
-        "time": "Kamis",
-        "preview": "Artikel itu sangat bermanfaat"
-      }
-    ],
+    "conversations": [],
     "note": "Pesan pribadi hanya antara dua orang.",
     "search": "Telusuri percakapan...",
     "newMessage": "Percakapan baru",
@@ -825,37 +448,7 @@ export const id = {
       "you": "Anda",
       "youInitial": "Y",
       "now": "Sekarang",
-      "messages": [
-        {
-          "name": "Salwa Abdelrahman",
-          "time": "14:28",
-          "text": "Bagaimana Anda mengingat kata-kata baru setelah Anda menyelesaikan pelajaran?"
-        },
-        {
-          "name": "Anda",
-          "text": "Saya menulis satu kalimat untuk setiap kata, lalu saya mendengarkannya dengan suara saya sendiri. Ini membuat perbedaan besar.",
-          "time": "14:31"
-        },
-        {
-          "name": "Salwa Abdelrahman",
-          "text": "Ide bagus, saya akan mencobanya mulai hari ini.",
-          "time": "14:33"
-        },
-        {
-          "name": "Salwa Abdelrahman",
-          "time": "14:40",
-          "text": "Anda juga memiliki link klub mendengarkan, ada lokakarya pengucapan setiap hari Kamis."
-        },
-        {
-          "name": "Anda",
-          "quote": {
-            "name": "Salwa Abdelrahman",
-            "text": "Anda juga memiliki link klub mendengarkan, ada lokakarya pengucapan setiap hari Kamis."
-          },
-          "text": "Saya akan melihatnya dan menghubungi Anda kembali.",
-          "time": "14:41"
-        }
-      ],
+      "messages": [],
       "menuDelete": "Hapus percakapan",
       "menuDeleted": "Percakapan dihapus",
       "menuBlock": "Blokir pengguna",
@@ -945,56 +538,7 @@ export const id = {
         "export": "Ekspor CSV",
         "password": "Setel ulang kata sandi"
       },
-      "rows": [
-        {
-          "name": "Salwa Abdelrahman",
-          "role": "anggota",
-          "status": "aktif",
-          "last": "4 menit yang lalu",
-          "joined": "12 Maret",
-          "email": "salwa@kalimira.app"
-        },
-        {
-          "name": "Mohamed Adel",
-          "role": "anggota",
-          "status": "aktif",
-          "joined": "3 Februari",
-          "email": "m.adel@kalimira.app",
-          "last": "18 menit yang lalu"
-        },
-        {
-          "name": "Mariam Elgendy",
-          "status": "aktif",
-          "last": "Satu jam yang lalu",
-          "joined": "28 Januari",
-          "email": "mariam@kalimira.app",
-          "role": "moderator"
-        },
-        {
-          "name": "Youssef Elsharif",
-          "role": "anggota",
-          "last": "Kemarin",
-          "email": "youssef@kalimira.app",
-          "status": "diblokir",
-          "joined": "9 April"
-        },
-        {
-          "role": "admin",
-          "status": "aktif",
-          "last": "Sekarang",
-          "joined": "15 Desember",
-          "email": "nour@kalimira.app",
-          "name": "Nour Hassan"
-        },
-        {
-          "email": "ahmed@kalimira.app",
-          "name": "Ahmed Samy",
-          "last": "3 hari yang lalu",
-          "joined": "20 Mei",
-          "role": "anggota",
-          "status": "aktif"
-        }
-      ],
+      "rows": [],
       "empty": "Tidak ada pengguna yang cocok dengan penelusuran.",
       "roleChanged": "Peran berubah",
       "blocked": "Akun diblokir",
@@ -1035,92 +579,7 @@ export const id = {
       "newTitle": "Barang baru",
       "editPh": "Nama barang",
       "updatedNow": "Baru saja",
-      "items": [
-        {
-          "tab": "pelajaran",
-          "updated": "2 hari yang lalu",
-          "title": "Dasar-dasar pengucapan",
-          "status": "diterbitkan"
-        },
-        {
-          "tab": "pelajaran",
-          "title": "Bentuk saat ini",
-          "status": "diterbitkan",
-          "updated": "4 hari yang lalu"
-        },
-        {
-          "tab": "pelajaran",
-          "title": "50 kata umum",
-          "status": "draf",
-          "updated": "Satu jam yang lalu"
-        },
-        {
-          "tab": "pelajaran",
-          "status": "diarsipkan",
-          "title": "Percakapan sehari-hari",
-          "updated": "Seminggu yang lalu"
-        },
-        {
-          "tab": "kata-kata",
-          "title": "konsistensi",
-          "status": "diterbitkan",
-          "updated": "Kemarin"
-        },
-        {
-          "tab": "kata-kata",
-          "status": "diterbitkan",
-          "updated": "Kemarin",
-          "title": "berkumpul"
-        },
-        {
-          "tab": "kata-kata",
-          "updated": "3 jam yang lalu",
-          "status": "draf",
-          "title": "nantikan"
-        },
-        {
-          "tab": "kata-kata",
-          "title": "perincian",
-          "status": "diarsipkan",
-          "updated": "9 hari yang lalu"
-        },
-        {
-          "status": "diterbitkan",
-          "tab": "cerita",
-          "updated": "3 hari yang lalu",
-          "title": "Kisah kota tua"
-        },
-        {
-          "status": "draf",
-          "tab": "cerita",
-          "updated": "Hari ini",
-          "title": "Surat dari Kairo"
-        },
-        {
-          "tab": "cerita",
-          "status": "diarsipkan",
-          "title": "Perjalanan terakhir",
-          "updated": "12 hari yang lalu"
-        },
-        {
-          "tab": "pertandingan",
-          "updated": "2 hari yang lalu",
-          "status": "diterbitkan",
-          "title": "Tantangan kata"
-        },
-        {
-          "tab": "pertandingan",
-          "title": "Pesanlah kalimatnya",
-          "status": "diterbitkan",
-          "updated": "5 hari yang lalu"
-        },
-        {
-          "tab": "pertandingan",
-          "status": "draf",
-          "updated": "Hari ini",
-          "title": "Dengarkan dan tulis"
-        }
-      ],
+      "items": [],
       "empty": "Tidak ada item dalam filter ini."
     },
     "billing": {
@@ -1142,89 +601,16 @@ export const id = {
       "refunded": "Dikembalikan",
       "sub": "Paket, pembayaran, pengembalian uang, dan faktur.",
       "empty": "Tidak ada pembayaran dalam filter ini.",
-      "plans": [
-        {
-          "name": "Bulanan",
-          "note": "per bulan",
-          "members": "840 anggota",
-          "price": "450 EGP"
-        },
-        {
-          "name": "Tahunan",
-          "note": "per tahun · diskon 17%.",
-          "price": "4.500 EGP",
-          "members": "2.100 anggota"
-        },
-        {
-          "name": "Sekolah",
-          "price": "Kebiasaan",
-          "members": "12 sekolah",
-          "note": "per istilah"
-        }
-      ],
+      "plans": [],
       "confirmed": "Pembayaran dikonfirmasi",
       "invoiced": "Faktur diunduh",
-      "rows": [
-        {
-          "user": "Mohamed Adel",
-          "plan": "Bulanan",
-          "amount": "450 EGP",
-          "status": "dibayar",
-          "date": "4 Desember",
-          "method": "Uang Tunai Vodafone"
-        },
-        {
-          "user": "Mariam Elgendy",
-          "plan": "Tahunan",
-          "amount": "4.500 EGP",
-          "status": "dibayar",
-          "method": "Transfer bank",
-          "date": "3 Desember"
-        },
-        {
-          "user": "Salwa Abdelrahman",
-          "plan": "Bulanan",
-          "amount": "450 EGP",
-          "status": "tertunda",
-          "method": "InstaPay",
-          "date": "3 Desember"
-        },
-        {
-          "user": "Ahmed Samy",
-          "plan": "Bulanan",
-          "amount": "450 EGP",
-          "method": "Kartu",
-          "status": "dibayar",
-          "date": "2 Desember"
-        },
-        {
-          "user": "Youssef Elsharif",
-          "plan": "Bulanan",
-          "amount": "450 EGP",
-          "method": "Uang Tunai Vodafone",
-          "status": "dikembalikan",
-          "date": "1 Desember"
-        }
-      ],
+      "rows": [],
       "gateway": "Gerbang pembayaran tidak terhubung di sini, jadi transfer dikonfirmasi secara manual."
     },
     "notify": {
       "title": "Pemberitahuan massal",
       "audience": "Hadirin",
-      "audiences": [
-        {
-          "label": "Setiap orang"
-        },
-        {
-          "label": "Anggota aktif"
-        },
-        {
-          "label": "Moderator"
-        },
-        {
-          "label": "Akun yang diblokir"
-        }
-      ],
+      "audiences": [],
       "sub": "Buat notifikasi untuk semua orang atau segmen, dan ikuti apa yang dikirimkan.",
       "titlePh": "Judul pemberitahuan",
       "bodyPh": "Badan pemberitahuan",
@@ -1244,33 +630,7 @@ export const id = {
         "when": "Kapan",
         "action": "Mengubah"
       },
-      "seed": [
-        {
-          "actor": "Nour Hassan",
-          "when": "13.58",
-          "action": "Membuka laporan pos di klub Kairo"
-        },
-        {
-          "actor": "Mariam Elgendy",
-          "action": "Menyembunyikan komentar di komunitas pelajar",
-          "when": "13.47"
-        },
-        {
-          "actor": "Nour Hassan",
-          "action": "Mengonfirmasi transfer dari m.adel · 450 EGP",
-          "when": "13.31"
-        },
-        {
-          "actor": "Sistem",
-          "when": "03.00",
-          "action": "Pencadangan otomatis"
-        },
-        {
-          "actor": "Mariam Elgendy",
-          "when": "Kemarin",
-          "action": "Menerbitkan pelajaran present tense"
-        }
-      ],
+      "seed": [],
       "sub": "Siapa yang mengubah apa dan kapan, dari setiap modul di panel.",
       "empty": "Tidak ada garis yang cocok.",
       "searchPh": "Cari lognya"
@@ -1283,26 +643,7 @@ export const id = {
         "moderator": "Moderator",
         "member": "Anggota"
       },
-      "perms": [
-        {
-          "label": "Manajemen pengguna"
-        },
-        {
-          "label": "Manajemen konten"
-        },
-        {
-          "label": "Pembayaran"
-        },
-        {
-          "label": "Laporan"
-        },
-        {
-          "label": "Pengaturan situs"
-        },
-        {
-          "label": "Catatan audit"
-        }
-      ],
+      "perms": [],
       "note": "Peran admin bersifat tetap dan tidak dapat diubah.",
       "sub": "Apa yang dapat dilakukan setiap peran di panel.",
       "saved": "Izin disimpan",
@@ -1316,10 +657,7 @@ export const id = {
         "site": "Nama situs",
         "lang": "Bahasa bawaan"
       },
-      "langs": [
-        "Arab",
-        "Bahasa inggris"
-      ],
+      "langs": [],
       "toggles": {
         "maintenance": "Modus pemeliharaan",
         "registration": "Izinkan pendaftaran"
@@ -1343,36 +681,7 @@ export const id = {
       "send": "Kirim balasannya",
       "empty": "Tidak ada tiket di filter ini.",
       "sub": "Buka tiket, balasan dan penutupan.",
-      "rows": [
-        {
-          "user": "Mohamed Adel",
-          "priority": "Tinggi",
-          "status": "membuka",
-          "subject": "Transfer saya tidak muncul di akun saya",
-          "age": "12 menit yang lalu"
-        },
-        {
-          "user": "Salwa Abdelrahman",
-          "priority": "Sedang",
-          "status": "membuka",
-          "subject": "Pelajaran tidak akan terbuka di iPhone saya",
-          "age": "40 menit yang lalu"
-        },
-        {
-          "user": "Mariam Elgendy",
-          "priority": "Rendah",
-          "age": "2 jam yang lalu",
-          "status": "menjawab",
-          "subject": "Permintaan faktur untuk paket tahunan"
-        },
-        {
-          "status": "tertutup",
-          "user": "Youssef Elsharif",
-          "priority": "Tinggi",
-          "age": "Kemarin",
-          "subject": "Ada masalah saat masuk"
-        }
-      ],
+      "rows": [],
       "closed": "Tiket ditutup",
       "replyPh": "Tulis jawabannya",
       "replied": "Balasan terkirim",
@@ -1383,28 +692,7 @@ export const id = {
         "ok": "Sehat",
         "warn": "Lambat"
       },
-      "services": [
-        {
-          "status": "Oke",
-          "name": "Bagian depan",
-          "latency": "120 ms"
-        },
-        {
-          "status": "Oke",
-          "name": "Pesan",
-          "latency": "84 ms"
-        },
-        {
-          "name": "Pembayaran",
-          "status": "memperingatkan",
-          "latency": "640 ms"
-        },
-        {
-          "name": "Mencari",
-          "status": "Oke",
-          "latency": "210 ms"
-        }
-      ],
+      "services": [],
       "storage": {
         "label": "Penyimpanan yang digunakan",
         "used": "42 GB",
@@ -1458,103 +746,21 @@ export const id = {
       "duels": "Duel sedang berlangsung",
       "count": "6 pertandingan"
     },
-    "cards": [
-      {
-        "tag": "EJAAN",
-        "sub": "Dengarkan kata itu dan eja dengan benar",
-        "last": "Kemarin",
-        "title": "Tantangan mengeja",
-        "plays": "12 drama"
-      },
-      {
-        "sub": "Pilih sinonimnya sebelum waktu habis",
-        "last": "2 hari yang lalu",
-        "tag": "PERlombaan KATA",
-        "title": "Perlombaan kata",
-        "plays": "9 drama"
-      },
-      {
-        "title": "Pesanlah kalimatnya",
-        "tag": "KALIMAT",
-        "last": "3 hari yang lalu",
-        "plays": "7 drama",
-        "sub": "Letakkan kata-kata dalam urutan yang benar"
-      },
-      {
-        "last": "Hari ini",
-        "plays": "15 drama",
-        "title": "Tebakan kata",
-        "tag": "TEBAK KATA",
-        "sub": "Tebak dari definisi dalam 6 kali percobaan"
-      },
-      {
-        "tag": "DUEL VOCAB",
-        "title": "Duel kosakata",
-        "last": "4 hari yang lalu",
-        "sub": "Duel pemain dengan kata-kata pelajaran Anda",
-        "plays": "4 drama"
-      },
-      {
-        "tag": "MENDENGARKAN",
-        "last": "Kemarin",
-        "sub": "Dengarkan klipnya dan pilih kata",
-        "title": "Tantangan mendengarkan",
-        "plays": "11 drama"
-      }
-    ],
+    "cards": [],
     "played": "Giliran Anda sudah masuk, menunggu lawan",
-    "duels": [
-      {
-        "name": "Tarek Mansur"
-      },
-      {
-        "name": "Sami Abdelrahman"
-      },
-      {
-        "name": "Youssef Kamel"
-      }
-    ],
+    "duels": [],
     "states": {
       "waiting": "Menunggu lawan",
       "turn": "Giliranmu"
     },
-    "board": [
-      {
-        "name": "Sami Abdelrahman",
-        "detail": "Akurasi 92% · 24 duel"
-      },
-      {
-        "name": "Youssef Kamel",
-        "detail": "Akurasi 88% · 19 duel"
-      },
-      {
-        "name": "Karim Elgendy",
-        "detail": "Akurasi 85% · 21 duel"
-      },
-      {
-        "name": "Mustafa Elgohary",
-        "detail": "Akurasi 81% · 16 duel"
-      },
-      {
-        "name": "Karim Fouad",
-        "detail": "Akurasi 79% · 14 duel"
-      }
-    ],
+    "board": [],
     "me": "Anda"
   },
   "learn": {
     "title": "Mempelajari",
     "streak": {
       "week": "Minggu ini",
-      "days": [
-        "ج",
-        "خ",
-        "ر",
-        "ث",
-        "ن",
-        "ح",
-        "س"
-      ],
+      "days": [],
       "label": "5 hari berturut-turut",
       "units": {
         "many": "hari berturut-turut",
@@ -1566,17 +772,7 @@ export const id = {
       }
     },
     "eyebrow": "JALAN 90 HARI ANDA",
-    "stats": [
-      {
-        "label": "Hari berturut-turut"
-      },
-      {
-        "label": "Target hari ini"
-      },
-      {
-        "label": "Kata-kata untuk ditinjau"
-      }
-    ],
+    "stats": [],
     "lesson": {
       "start": "Mulailah pelajaran",
       "review": "Tinjau hari ini",
@@ -1589,49 +785,12 @@ export const id = {
       "day": "HARI 12/90",
       "sheetNote": "Layar pelajaran penuh (/ pelajaran) muncul di babak berikutnya."
     },
-    "steps": [
-      {
-        "label": "Pengantar pelajaran"
-      },
-      {
-        "label": "6 kata baru"
-      },
-      {
-        "label": "Dengarkan dulu"
-      },
-      {
-        "label": "Isi celahnya"
-      },
-      {
-        "label": "Dengarkan kedua"
-      },
-      {
-        "label": "Ucapkan kata-katanya"
-      },
-      {
-        "label": "Terjemahan singkat"
-      },
-      {
-        "label": "Gunakan dalam sebuah kalimat"
-      },
-      {
-        "label": "Tinjauan cepat"
-      },
-      {
-        "label": "Kuis pelajaran"
-      },
-      {
-        "label": "Ringkasan dan poin"
-      }
-    ],
+    "steps": [],
     "word": {
       "kicker": "KATA HARI INI",
       "saved": "Disimpan",
       "less": "Lebih sedikit",
-      "examples": [
-        "Real estat di sini lebih murah dibandingkan dengan ibu kota.",
-        "Dia menawar selama sepuluh menit dan menurunkan harganya."
-      ],
+      "examples": [],
       "listen": "Dengarkan itu",
       "save": "Simpan kata-katanya",
       "more": "Lebih banyak contoh",
@@ -1639,51 +798,15 @@ export const id = {
     },
     "skills": {
       "sub": "Minggu ini",
-      "items": [
-        {
-          "label": "Kosakata"
-        },
-        {
-          "label": "Tata bahasa"
-        },
-        {
-          "label": "Mendengarkan"
-        },
-        {
-          "label": "Berbicara"
-        },
-        {
-          "label": "Membaca"
-        },
-        {
-          "label": "Menulis"
-        },
-        {
-          "label": "Percakapan"
-        }
-      ],
+      "items": [],
       "title": "Keterampilan Anda"
     },
     "review": {
       "title": "Tinjauan jatuh tempo",
-      "sub": "18 kata dari 3 hari terakhir",
       "cta": "Tinjau sekarang"
     },
     "upcoming": {
-      "rows": [
-        {
-          "title": "Kosakata dalam percakapan",
-          "meta": "Pelajaran 15 · 7 menit"
-        },
-        {
-          "meta": "Pelajaran 8 · 12 menit",
-          "title": "Mendengarkan: di pasar"
-        },
-        {
-          "meta": "Ulasan cepat · 4 menit",
-          "title": "Kata hari ini"
-        }
-      ],
+      "rows": [],
       "title": "Pelajaran Anda selanjutnya"
     },
     "speakFail": "Browser ini tidak dapat memutar pengucapannya.",
@@ -1702,59 +825,18 @@ export const id = {
       "shared": "Lembar berbagi dibuka"
     },
     "edit": "Sunting profil",
-    "stats": [
-      {
-        "label": "posting"
-      },
-      {
-        "label": "pengikut"
-      },
-      {
-        "label": "mengikuti"
-      },
-      {
-        "label": "tingkat"
-      }
-    ],
+    "stats": [],
     "tabs": {
       "posts": "Postingan",
       "achievements": "Prestasi",
       "stories": "Cerita"
     },
-    "posts": [
-      {
-        "name": "Mustafa Elgohary",
-        "wordLabel": "janji temu",
-        "body": "Saya menyelesaikan 15 menit mendengarkan hari ini tanpa terjemahan. Kata janji temu jauh lebih mudah di dalam kalimat lengkap.",
-        "wordsChip": "Kata-kata di postingan",
-        "time": "3 jam yang lalu · publik"
-      },
-      {
-        "name": "Mustafa Elgohary",
-        "wordLabel": "konteks",
-        "wordsChip": "Kata-kata di postingan",
-        "body": "Artikel lengkap pertama yang saya baca tanpa kamus. Yang membedakannya adalah kata-katanya berada dalam konteks yang jelas.",
-        "time": "Kemarin · di kelompok membaca"
-      }
-    ],
+    "posts": [],
     "bio": "Saya belajar bahasa Inggris setiap hari dan membagikan apa yang saya pelajari. Saya peduli dengan desain dan komunitas, dan saya menyukai tantangan kosakata sebelum tidur.",
     "commentPh": "Tulis komentar",
     "send": "Mengirim",
     "ach": {
-      "items": [
-        {
-          "sub": "Kosakata",
-          "title": "100 kata pertama"
-        },
-        {
-          "title": "7 hari berturut-turut",
-          "sub": "Garis"
-        },
-        {
-          "sub": "Pertandingan",
-          "title": "Duel pertama"
-        }
-      ],
+      "items": [],
       "title": "Prestasi terbaru"
     },
     "saved": "Postingan disimpan",
@@ -1763,53 +845,9 @@ export const id = {
       "showAll": "Tunjukkan semuanya",
       "showLess": "Tampilkan lebih sedikit",
       "medalsTitle": "Medali mingguan",
-      "medals": [
-        {
-          "label": "100 kata",
-          "note": "Tulis 100 kata dalam latihan minggu ini."
-        },
-        {
-          "label": "7 hari mendengarkan",
-          "note": "Dengarkan satu pelajaran setiap hari selama tujuh hari."
-        },
-        {
-          "label": "Kata dalam konteks",
-          "note": "Gunakan kata baru dalam kalimat lengkap."
-        }
-      ],
+      "medals": [],
       "badgesUnit": "lencana",
-      "badges": [
-        {
-          "label": "Pelajaran pertama"
-        },
-        {
-          "label": "10 pelajaran"
-        },
-        {
-          "label": "Satuan pertama"
-        },
-        {
-          "label": "50 pelajaran"
-        },
-        {
-          "label": "20 kata dikuasai"
-        },
-        {
-          "label": "10 unit"
-        },
-        {
-          "label": "3 hari berturut-turut"
-        },
-        {
-          "label": "Minggu berturut-turut"
-        },
-        {
-          "label": "500 poin"
-        },
-        {
-          "label": "Burung hantu malam"
-        }
-      ],
+      "badges": [],
       "badgesTitle": "Lencana"
     },
     "stories": {
@@ -1840,20 +878,7 @@ export const id = {
         "out": "Keluar",
         "outDone": "Keluar dari perangkat itu",
         "last": "terakhir aktif di komputer, hari ini",
-        "list": [
-          {
-            "meta": "Kairo · hari ini 21:41",
-            "name": "Krom · Jendela"
-          },
-          {
-            "name": "Safari · iPhone",
-            "meta": "Kairo · kemarin 23:02"
-          },
-          {
-            "name": "Chrome · MacBook",
-            "meta": "Alexandria · Kamis 18.20"
-          }
-        ],
+        "list": [],
         "unit": "perangkat"
       },
       "data": {
@@ -1921,28 +946,7 @@ export const id = {
         "denied": "Diblokir oleh browser. Buka pengaturan situs di browser Anda, izinkan notifikasi, lalu kembali ke sini."
       },
       "notifPrefs": {
-        "rows": [
-          {
-            "label": "Komentar",
-            "sub": "ketika seseorang mengomentari kiriman Anda"
-          },
-          {
-            "label": "Pengikut",
-            "sub": "ketika seseorang mulai mengikuti Anda"
-          },
-          {
-            "label": "Suka",
-            "sub": "ketika seseorang menyukai postingan Anda"
-          },
-          {
-            "label": "Pesan",
-            "sub": "pesan baru dari komunitas"
-          },
-          {
-            "sub": "pengumuman platform dan lokakarya",
-            "label": "Pengumuman"
-          }
-        ],
+        "rows": [],
         "title": "Jenis pemberitahuan",
         "note": "Pilihan ini disimpan di perangkat ini saja, dan menentukan apa yang ditampilkan di halaman notifikasi."
       },
@@ -2000,40 +1004,7 @@ export const id = {
       "activity": "Aktivitas",
       "prefs": "Preferensi"
     },
-    "items": [
-      {
-        "time": "12 menit yang lalu",
-        "sub": "postingan Anda tentang mempelajari kata-kata dari konteks",
-        "text": "mengomentari postingan Anda",
-        "name": "Salwa Abdel Rahman"
-      },
-      {
-        "name": "Youssef Kamel",
-        "text": "mulai mengikutimu",
-        "time": "satu jam yang lalu"
-      },
-      {
-        "name": "Komunitas Membaca",
-        "text": "menyebutmu dalam sebuah postingan",
-        "time": "dua jam yang lalu"
-      },
-      {
-        "time": "Kemarin",
-        "name": "Karim Fathy",
-        "text": "membalas komentar Anda",
-        "sub": "posting yang sama"
-      },
-      {
-        "name": "Hari berturut-turut",
-        "time": "Kemarin",
-        "text": "kamu akan kehilangan pukulanmu jika kamu tidak menyelesaikan pelajaran hari ini"
-      },
-      {
-        "time": "dua hari yang lalu",
-        "name": "Pengumuman",
-        "text": "lokakarya pengucapan pada hari Kamis jam 8 malam"
-      }
-    ],
+    "items": [],
     "markedAll": "Semua notifikasi ditandai telah dibaca",
     "markedOne": "Notifikasi ditandai telah dibaca",
     "quiet": {
@@ -2057,57 +1028,12 @@ export const id = {
     "hero": {
       "kicker": "LANJUTKAN DI MANA ANDA TINGGAL",
       "unit": "Unit 3 · Belanja dan pembelian",
-      "resume": "Lanjutkan pelajarannya",
-      "step": "Pelajaran 6 dari 12",
-      "review": "Tinjau 18 kata",
-      "sub": "Pelajaran hari ini adalah 15 menit tentang berbelanja dan membeli, dan Anda memiliki 18 kata untuk ditinjau."
+      "resume": "Lanjutkan pelajarannya"
     },
     "levelsTitle": "Tingkat",
-    "levels": [
-      {
-        "name": "Dasar",
-        "note": "Menyelesaikan"
-      },
-      {
-        "note": "Menyelesaikan",
-        "name": "tingkat A1"
-      },
-      {
-        "name": "tingkat A2",
-        "note": "6 dari 12 unit"
-      },
-      {
-        "note": "Terkunci",
-        "name": "Tingkat B1"
-      },
-      {
-        "note": "Terkunci",
-        "name": "Tingkat B2"
-      }
-    ],
+    "levels": [],
     "unitsTitle": "Satuan",
-    "units": [
-      {
-        "label": "Menyelesaikan",
-        "sub": "Perkenalan dan salam · 12 pelajaran · tes unit",
-        "name": "Satuan 1"
-      },
-      {
-        "label": "Menyelesaikan",
-        "name": "Satuan 2",
-        "sub": "Kehidupan sehari-hari · 12 pelajaran · tes unit"
-      },
-      {
-        "name": "Satuan 3",
-        "label": "Sedang berlangsung",
-        "sub": "Belanja dan membeli · 6 dari 12 pelajaran"
-      },
-      {
-        "label": "Terkunci",
-        "sub": "Perjalanan dan transportasi · 12 pelajaran · tes unit",
-        "name": "Satuan 4"
-      }
-    ],
+    "units": [],
     "stepsTitle": "Langkah-langkah pelajaran",
     "stepWord": "Pelajaran",
     "stepDone": "Selesai",
@@ -2116,28 +1042,7 @@ export const id = {
     "lockedNote": "Unit ini terbuka setelah pengujian unit sebelumnya."
   },
   "unit": {
-    "lessons": [
-      {
-        "chip": "Menyelesaikan",
-        "title": "Penjelasan · Kata penghubung",
-        "meta": "Inti · penjelasan"
-      },
-      {
-        "meta": "Inti · latihan",
-        "chip": "Mulailah pelajaran",
-        "title": "Latihan · Pilih kata penghubung"
-      },
-      {
-        "chip": "Terkunci",
-        "title": "Periksa · Lengkapi kalimatnya",
-        "meta": "Inti · periksa"
-      },
-      {
-        "chip": "Terkunci",
-        "title": "Dengarkan · Dialog di pasar",
-        "meta": "Opsional · mendengarkan"
-      }
-    ],
+    "lessons": [],
     "title": "Unit 3 · Kehidupan sehari-hari",
     "kicker": "SATUAN 3 · A2",
     "test": {
@@ -2154,17 +1059,7 @@ export const id = {
     "lockedToast": "Pelajaran ini dibuka setelah pelajaran sebelumnya."
   },
   "review": {
-    "rows": [
-      {
-        "label": "Terakhir ditinjau"
-      },
-      {
-        "label": "Waktu terlewatkan"
-      },
-      {
-        "label": "Jatuh tempo"
-      }
-    ],
+    "rows": [],
     "kicker": "TINJAUAN",
     "question": "Mengapa itu muncul hari ini?",
     "note": "Jika Anda melupakannya, ia akan muncul kembali besok; jika Anda mengetahuinya, itu akan berkurang 4 hari.",
@@ -2177,17 +1072,7 @@ export const id = {
   },
   "flashcards": {
     "title": "Kartu flash",
-    "rows": [
-      {
-        "label": "Usia"
-      },
-      {
-        "label": "Tidak yakin"
-      },
-      {
-        "label": "Kiri"
-      }
-    ],
+    "rows": [],
     "unsure": "Tidak yakin",
     "flip": "Membalik",
     "knowToast": "Disimpan",
@@ -2214,7 +1099,6 @@ export const id = {
   },
   "practice": {
     "suggest": {
-      "note": "18 kata harus ditinjau",
       "title": "Saran hari ini",
       "cta": "Mulai ulasannya"
     },
@@ -2239,20 +1123,7 @@ export const id = {
       "cta": "Latihlah mereka"
     },
     "extra": {
-      "rows": [
-        {
-          "label": "Kartu flash"
-        },
-        {
-          "label": "Tantangan kecepatan"
-        },
-        {
-          "label": "Latihan latihan"
-        },
-        {
-          "label": "kesalahan saya"
-        }
-      ],
+      "rows": [],
       "title": "Lebih banyak tantangan"
     },
     "skill": {
@@ -2280,86 +1151,7 @@ export const id = {
     "helpful": "membantu {h}",
     "title": "pertanyaan siswa",
     "noAnswers": "Belum ada jawaban",
-    "list": [
-      {
-        "answers": [
-          {
-            "text": "untuk berjalan dengan jangka waktu, karena dengan titik awal.",
-            "name": "Mariam El Gendy",
-            "member": "mariam"
-          },
-          {
-            "name": "Karim Fouad",
-            "text": "selama tiga tahun, sejak tahun 2020.",
-            "member": "karim"
-          },
-          {
-            "name": "Salma Adel",
-            "text": "Jika Anda boleh bertanya \"berapa lama?\", gunakan untuk.",
-            "member": "salma_adel"
-          },
-          {
-            "name": "Yasser Mounir",
-            "text": "sejak duduk dengan present perfect.",
-            "member": "yasser_mounir"
-          }
-        ],
-        "text": "Bagaimana cara mengetahui sejak dan kapan?"
-      },
-      {
-        "answers": [
-          {
-            "name": "Hoda Samir",
-            "text": "mengumpulkan artinya menyatukan sesuatu dari tempat yang berbeda.",
-            "member": "hoda_samir"
-          },
-          {
-            "name": "Umar Zaki",
-            "text": "Ini juga bisa berarti mengerjakan sesuatu dari apa yang dikatakan.",
-            "member": "omar_zaki"
-          }
-        ],
-        "text": "Apa arti berkumpul dalam kalimat ini?"
-      },
-      {
-        "answers": [
-          {
-            "name": "Nour Hassan",
-            "text": "Masukkan kata tersebut ke dalam kalimat dari kehidupan Anda sendiri.",
-            "member": "kami"
-          },
-          {
-            "name": "Mariam El Gendy",
-            "text": "Tinjaulah setelah satu hari, setelah tiga hari, dan setelah seminggu.",
-            "member": "mariam"
-          },
-          {
-            "name": "Karim Fouad",
-            "text": "Dengarkan dalam video singkat.",
-            "member": "karim"
-          },
-          {
-            "name": "Salma Adel",
-            "text": "Gunakan kartu, bukan daftar.",
-            "member": "salma_adel"
-          },
-          {
-            "name": "Yasser Mounir",
-            "text": "Tautkan ke kata yang sudah Anda ketahui.",
-            "member": "yasser_mounir"
-          },
-          {
-            "name": "Hoda Samir",
-            "text": "Ajarkan pada teman, jelaskan agar melekat.",
-            "member": "hoda_samir"
-          }
-        ],
-        "text": "Apa cara terbaik untuk mengingat kata-kata baru?"
-      },
-      {
-        "text": "Kapan saya menggunakan present perfect dan bukan past simple?"
-      }
-    ],
+    "list": [],
     "kicker": "PERTANYAAN SISWA",
     "replySend": "Mengirim",
     "replyPlaceholder": "Tulis balasannya…",
@@ -2370,17 +1162,7 @@ export const id = {
     "title": "kesalahan saya",
     "insteadOf": "alih-alih:",
     "summary": {
-      "rows": [
-        {
-          "label": "Kata-kata yang perlu ditinjau"
-        },
-        {
-          "label": "7 hari terakhir"
-        },
-        {
-          "label": "Dikoreksi"
-        }
-      ],
+      "rows": [],
       "title": "Ringkasan kesalahan"
     },
     "cards": {
@@ -2392,26 +1174,7 @@ export const id = {
     },
     "count": "{n} kata perlu ditinjau",
     "kicker": "KESALAHAN SAYA",
-    "words": [
-      {
-        "unit": "Satuan 3",
-        "instead": "untuk mencari",
-        "topic": "Kehidupan sehari-hari",
-        "sentence": "Kami jarang makan di luar selama seminggu."
-      },
-      {
-        "topic": "Bekerja",
-        "unit": "Satuan 4",
-        "instead": "untuk berusaha keras",
-        "sentence": "Dia mencapai tujuannya sebelum musim panas."
-      },
-      {
-        "unit": "Satuan 4",
-        "topic": "Bekerja",
-        "instead": "untuk membawa",
-        "sentence": "Mereka mengumpulkan kertas-kertas dari meja."
-      }
-    ],
+    "words": [],
     "start": "Mulai peninjauan kesalahan",
     "lead": "Setiap kata yang Anda salah, beserta maknanya, bunyinya, dan jawaban yang benar.",
     "meaningLabel": "Arti",
@@ -2945,50 +1708,12 @@ export const id = {
     "hideReplies": "Sembunyikan balasan"
   },
   "sampleComments": {
-    "post-1": [
-      {
-        "member": "kamusef",
-        "text": "Ide bagus. Cobalah juga membaca dengan suara keras seminggu sekali."
-      },
-      {
-        "text": "Membaca tanpa terjemahan pada awalnya sulit, kemudian menjadi lebih mudah.",
-        "member": "mariam"
-      }
-    ],
-    "post-2": [
-      {
-        "text": "meskipun itu yang tersulit bagiku juga.",
-        "member": "karim"
-      },
-      {
-        "member": "salma",
-        "text": "Saya merasa lebih mudah setelah Anda melatih bunyinya."
-      }
-    ],
-    "p2": [
-      {
-        "member": "ahmed",
-        "text": "Catatan yang sama di sini tentang pengucapan, terutama dengan kata kerja."
-      }
-    ],
-    "p1": [
-      {
-        "member": "nourhan",
-        "text": "Deskripsi eksperimen Anda jelas dan langsung. Saya menyukainya."
-      }
-    ],
-    "c0": [
-      {
-        "member": "salma",
-        "text": "Saya menggunakan metode yang sama dengan kata-kata baru."
-      }
-    ],
-    "c1": [
-      {
-        "member": "karim",
-        "text": "Terima kasih telah berbagi, saya akan mencobanya minggu ini."
-      }
-    ]
+    "post-1": [],
+    "post-2": [],
+    "p2": [],
+    "p1": [],
+    "c0": [],
+    "c1": []
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -3144,50 +1869,7 @@ export const id = {
     "listeners": "Pendengar",
     "empty": "Tidak ada ruangan yang buka saat ini.",
     "title": "Ruang suara",
-    "list": [
-      {
-        "speakers": [
-          "salma",
-          "kamusef",
-          "mariam"
-        ],
-        "listeners": [
-          "nourhan",
-          "karim",
-          "Muhammad",
-          "kami",
-          "ahmed"
-        ],
-        "topic": "Menyimpan dan meninjau alat untuk setiap hari",
-        "name": "Minggu ini: membuat kata baru melekat",
-        "when": "Kamis 20:00"
-      },
-      {
-        "speakers": [
-          "hoda_samir",
-          "omar_zaki",
-          "Anda"
-        ],
-        "listeners": [
-          "salma_adel",
-          "yasser_mounir"
-        ],
-        "topic": "300 kata pertama Anda: mulai dari mana",
-        "name": "Kamar pemula"
-      },
-      {
-        "speakers": [
-          "kami"
-        ],
-        "listeners": [
-          "salma",
-          "kamusef"
-        ],
-        "topic": "Suara-suara yang tercampur aduk",
-        "name": "Pengucapan bahasa Inggris: lokakarya singkat",
-        "when": "Sabtu pukul 19.00"
-      }
-    ],
+    "list": [],
     "sub": "Ruang suara: beberapa orang berbicara, semua orang mendengarkan dan bergabung dalam obrolan.",
     "createNote": "Dalam versi ini ruangan baru terbuka di perangkat Anda sendiri dan tidak terlihat oleh orang lain hingga server terhubung."
   },
@@ -3203,23 +1885,7 @@ export const id = {
     "you": "Anda",
     "cameraOn": "Kamera menyala",
     "cameraOff": "Kamera mati",
-    "chat": [
-      {
-        "from": "mariam",
-        "text": "Selamat datang, kita mulai sebentar lagi.",
-        "time": "21:00"
-      },
-      {
-        "from": "kamusef",
-        "text": "Saya memiliki 18 kata yang harus ditinjau hari ini.",
-        "time": "21:01"
-      },
-      {
-        "from": "salma",
-        "text": "Apa yang berhasil bagi saya: ulasan sepuluh menit sebelum tidur.",
-        "time": "21:02"
-      }
-    ],
+    "chat": [],
     "sendPlaceholder": "Tulis pesan",
     "chatEmpty": "Belum ada pesan. Mulailah.",
     "micOn": "Mikrofon aktif",
@@ -3232,19 +1898,8 @@ export const id = {
     "speakersLabel": "Di atas panggung"
   },
   "onboarding": {
-    "levels": [
-      "Pemula",
-      "Intermediat",
-      "Canggih"
-    ],
-    "interests": [
-      "Membaca",
-      "Mendengarkan",
-      "Berbicara",
-      "Kosakata",
-      "Pertandingan",
-      "Masyarakat"
-    ],
+    "levels": [],
+    "interests": [],
     "langTitle": "Bahasa antarmuka",
     "start": "Mari kita mulai",
     "skip": "Melewati",
@@ -3275,12 +1930,7 @@ export const id = {
     "plansTitle": "Rencana",
     "signin": "Masuk",
     "stepsTitle": "Cara kerja berlangganan",
-    "steps": [
-      "Buat akun dari halaman pendaftaran.",
-      "Pilih paket di halaman berlangganan di dalam akun.",
-      "Kirim sejumlah uang ke nomor dompet yang tertera di sana, lalu kirimkan bukti transfer.",
-      "Transfer ditinjau secara manual dan paket diaktifkan setelah itu."
-    ],
+    "steps": [],
     "intro": "Paket yang Anda lihat di dalam akun, ditampilkan di sini sebelum mendaftar. Pembayaran dilakukan melalui dompet Vodafone Cash, dan aktivasi ditinjau secara manual."
   },
   "kidsLock": {
@@ -3289,11 +1939,7 @@ export const id = {
     "per": "per bulan",
     "signout": "Keluar",
     "consent": "Persetujuan wali yang dicatat saat pendaftaran adalah yang terpenting, dan transfer dikonfirmasi dengan tangan.",
-    "rows": [
-      "Setiap pelajaran, perpustakaan dan permainan di situs.",
-      "Akun diaktifkan setelah langganan dikonfirmasi.",
-      "Langganan diambil dengan persetujuan wali."
-    ],
+    "rows": [],
     "lead": "Tanggal lahir di akun ini tertulis di bawah 18 tahun, sehingga akun tetap tidak aktif hingga paket anak berlangganan dan dikonfirmasi. Situs lainnya tetap ditutup sampai saat itu.",
     "title": "Akun ini belum aktif",
     "cta": "Berlangganan paket anak-anak",

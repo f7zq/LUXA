@@ -100,38 +100,11 @@ export const it = {
     "learningTitle": "Il tuo percorso di apprendimento",
     "learningCta": "Apri il tuo cammino",
     "discover": "Scopri Kalimira",
-    "note": "Impara al tuo ritmo, goditi il ​​processo e rimani vicino alla tua comunità.",
-    "learningText": "Sei al giorno 12 di 90. Oggi sono necessari 15 minuti sullo schermo e sullo schermo spento e sono necessarie 18 parole per la revisione."
+    "note": "Impara al tuo ritmo, goditi il ​​processo e rimani vicino alla tua comunità."
   },
   "home": {
     "title": "Casa",
-    "stories": [
-      {
-        "topic": "Lettura",
-        "name": "Salma",
-        "label": "Salma · lettura",
-        "time": "2 ore fa"
-      },
-      {
-        "topic": "Parola",
-        "time": "3 ore fa",
-        "label": "Yousef · parola",
-        "name": "Yousef"
-      },
-      {
-        "name": "Karim",
-        "topic": "Revisione",
-        "time": "5 ore fa",
-        "label": "Karim · recensione"
-      },
-      {
-        "label": "Mariam · laboratorio",
-        "topic": "Officina",
-        "time": "Ieri",
-        "flag": "Seguente",
-        "name": "Mariam"
-      }
-    ],
+    "stories": [],
     "eyebrow": "IL SOCIAL FIRST · IMPARARE OVUNQUE",
     "storyClose": "Vicino",
     "storySend": "Inviare",
@@ -190,47 +163,7 @@ export const it = {
       "edit": "Modifica messaggio"
     },
     "postsLabel": "Parole in questo post",
-    "posts": [
-      {
-        "chips": [
-          {
-            "en": "contesto",
-            "ar": "l'impostazione attorno ad una parola"
-          },
-          {
-            "en": "abitudine",
-            "ar": "un'azione ripetuta"
-          }
-        ],
-        "handle": "@salma.r",
-        "name": "Salma Abdelrahman",
-        "meta": "2 ore fa · Comunità di lettura",
-        "share": "Condividere",
-        "save": "Salva",
-        "menu": "Opzioni",
-        "body": "La mia prima settimana di sfida di lettura è terminata ✦ Ho letto un articolo completo senza aprire nemmeno una volta il traduttore.",
-        "bodyStrong": "La differenza sta nell'imparare una parola dal suo contesto, non da sola."
-      },
-      {
-        "meta": "4 ore fa",
-        "poll": [
-          {
-            "label": "Anche se"
-          },
-          {
-            "label": "Attraverso"
-          },
-          {
-            "label": "completo"
-          }
-        ],
-        "menu": "Opzioni",
-        "body": "Quale parola inglese ti fa inciampare di più quando la dici ad alta voce?",
-        "name": "Youssef Kamel",
-        "votes": "124 voti · 2 giorni rimasti",
-        "handle": "@yousef.k"
-      }
-    ],
+    "posts": [],
     "copyLink": "Copia il collegamento per pubblicare",
     "sortLabel": "Ordina i post",
     "storyNext": "Storia successiva",
@@ -344,142 +277,18 @@ export const it = {
     },
     "terms": {
       "title": "Termini di utilizzo",
-      "sections": [
-        {
-          "title": "Cos'è Kalimira",
-          "body": [
-            null,
-            "Alcune funzionalità potrebbero essere sperimentali o non disponibili nel tuo Paese; lo diremo laddove ciò si applica."
-          ]
-        },
-        {
-          "title": "Il tuo conto",
-          "body": [
-            "Per la maggior parte delle funzionalità è necessario un account. Il nome e l'e-mail registrati devono essere accurati e un account per persona.",
-            "Sei responsabile di mantenere la tua password sicura e di tutto ciò che viene fatto dal tuo account. Avvisateci subito se notate un accesso che non riconoscete."
-          ]
-        },
-        {
-          "title": "Uso accettabile",
-          "body": [
-            "Non utilizzare la piattaforma per abusare, minacciare o impersonare qualcuno o per pubblicare contenuti illegali, fuorvianti o dannosi.",
-            "Non tentare di interrompere il servizio, aggirare i suoi limiti tecnici o raccogliere automaticamente i dati di altri membri senza autorizzazione."
-          ]
-        },
-        {
-          "body": [
-            null,
-            "Puoi segnalare contenuti che infrangono queste regole e noi esamineremo le segnalazioni e agiremo di conseguenza. Potremmo rimuovere contenuti o limitare un account quando una violazione si ripete."
-          ],
-          "title": "Regole comunitarie"
-        },
-        {
-          "title": "Contenuto e proprietà",
-          "body": [
-            "I tuoi contenuti rimangono tuoi. Pubblicandolo ci concedi una licenza non esclusiva per mostrarlo e distribuirlo all'interno della piattaforma così come lo vedono i membri.",
-            "Il design della piattaforma, le lezioni, i materiali e i marchi appartengono a Kalimira o ai suoi concessori di licenza e non possono essere copiati o rivenduti."
-          ]
-        },
-        {
-          "title": "Lezioni e materiali",
-          "body": [
-            "I materiali didattici sono per uso personale. Non possono essere ripubblicati, venduti o utilizzati per addestrare un altro prodotto senza autorizzazione scritta.",
-            "Lavoriamo per mantenere il materiale accurato, ma l'apprendimento è il tuo lavoro e non promettiamo un risultato o un livello particolare dell'esame."
-          ]
-        },
-        {
-          "title": "Abbonamenti e pagamenti",
-          "body": [
-            "I dettagli, il prezzo e la durata di qualsiasi abbonamento vengono visualizzati prima dell'acquisto e non viene addebitato nulla senza il tuo esplicito consenso.",
-            "I pagamenti non sono abilitati in questa versione della piattaforma. Qualsiasi prezzo o funzionalità a pagamento mostrata è solo un'anteprima dell'interfaccia."
-          ]
-        },
-        {
-          "body": [
-            "Puoi eliminare il tuo account in qualsiasi momento dalle impostazioni del tuo profilo. L'eliminazione interrompe l'accesso e rimuove i tuoi contenuti.",
-            "Potremmo sospendere un account che infrange questi termini, spiegandoti il ​​motivo dove possiamo."
-          ],
-          "title": "Chiusura del tuo account"
-        },
-        {
-          "title": "Modifiche a questi termini",
-          "body": [
-            "Potremmo aggiornare questi termini man mano che il servizio o le regole cambiano. L'aggiornamento è pubblicato qui con la sua data, e vi diremo all'interno della piattaforma se il cambiamento è significativo.",
-            "Continuare ad utilizzare la piattaforma dopo un aggiornamento significa accettare la versione in vigore."
-          ]
-        },
-        {
-          "title": "Contatto",
-          "body": [
-            "Per qualsiasi domanda su questi termini scrivi a support@kalimira.example e ti risponderemo il prima possibile."
-          ]
-        }
-      ],
+      "sections": [],
       "updated": "Ultimo aggiornamento: dicembre 2026",
       "intro": "Benvenuti in Kalimira. Questi termini coprono il tuo utilizzo della piattaforma: le lezioni, la community, i giochi e i messaggi. Utilizzando la piattaforma li accetti. Leggili al tuo ritmo e scrivici se c'è bisogno di spiegazioni."
     },
     "privacy": {
       "updated": "Ultimo aggiornamento: dicembre 2026",
       "title": "Politica sulla riservatezza",
-      "sections": [
-        {
-          "body": [
-            "I dettagli dell'account che digiti tu stesso: nome, nome utente, email, data di nascita e sesso. Il genere è obbligatorio perché i moduli dell'indirizzo arabo dipendono da esso.",
-            "I tuoi contenuti all'interno della piattaforma: post, commenti, messaggi, risultati degli esercizi e le parole che hai aggiunto per la revisione."
-          ],
-          "title": "Ciò che conserviamo"
-        },
-        {
-          "body": [
-            "In questa versione della piattaforma i tuoi dati sono archiviati sul tuo dispositivo, nell'area di archiviazione del browser. Non viene inviato a un server e non viene visualizzato su un altro dispositivo.",
-            "Se cancelli i dati del browser o utilizzi un altro dispositivo, il tuo account e i tuoi contenuti non saranno più presenti, perché il backup sul cloud non è ancora attivato."
-          ],
-          "title": "Dove risiedono i tuoi dati"
-        },
-        {
-          "title": "Ciò che non raccogliamo",
-          "body": [
-            "Non tracciamo la tua posizione, non vendiamo i tuoi dati e non li condividiamo con gli inserzionisti. In questa versione non chiediamo il tuo numero di telefono o i dettagli di pagamento."
-          ]
-        },
-        {
-          "body": [
-            "Scegli chi può vedere il tuo profilo e i tuoi post nelle impostazioni sulla privacy all'interno del tuo account.",
-            "Puoi scaricare una copia dei tuoi dati o eliminare definitivamente il tuo account e i suoi contenuti dalla pagina dei tuoi dati."
-          ],
-          "title": "I tuoi controlli"
-        },
-        {
-          "title": "Contatto",
-          "body": [
-            "Per qualsiasi domanda sulla privacy, scrivi a support@kalimira.example."
-          ]
-        }
-      ],
+      "sections": [],
       "intro": "Questa pagina spiega cosa conserviamo di te, cosa non conserviamo, dove vive e come lo controlli. È scritto in un linguaggio semplice, senza vaghe frasi giuridiche."
     },
     "support": {
-      "sections": [
-        {
-          "title": "E-mail",
-          "body": [
-            "support@luxa.esempio",
-            "Se riguarda il tuo account, includi il tuo nome utente in modo che possiamo trovarlo più velocemente."
-          ]
-        },
-        {
-          "title": "Prima di scrivere",
-          "body": [
-            "Se manca del contenuto, prova prima ad aggiornare la pagina. Se un account non si apre, controlla di utilizzare lo stesso browser e dispositivo da cui ti sei registrato."
-          ]
-        },
-        {
-          "title": "Segnalazione di contenuti",
-          "body": [
-            "Se vedi un post o un messaggio che non rispetta i termini, inviaci il collegamento con una breve descrizione e lo esamineremo."
-          ]
-        }
-      ],
+      "sections": [],
       "title": "Contattaci",
       "updated": "Solitamente rispondiamo entro un giorno lavorativo",
       "intro": "Se qualcosa va storto con il tuo account, una lezione o un gioco, oppure hai un suggerimento, scrivici. Ogni messaggio raggiunge il team della piattaforma e non chiediamo mai la tua password."
@@ -497,40 +306,14 @@ export const it = {
       "titleB": "e gioca per andare avanti.",
       "signIn": "Registrazione",
       "haveAccount": "Hai già un account?",
-      "cards": [
-        {
-          "title": "Comunità",
-          "sub": "Amici e idee"
-        },
-        {
-          "title": "Sfide",
-          "sub": "Gioca e migliora"
-        },
-        {
-          "sub": "Un passo al giorno",
-          "title": "Apprendimento quotidiano"
-        }
-      ],
+      "cards": [],
       "proof": "Impara, condividi e competi con la tua cerchia",
       "eyebrow": "Comunità · Giochi · Apprendimento",
       "orbit": "IMPARA · GIOCA · CONNETTITI"
     },
     "section": {
       "eyebrow": "Tutto in un unico posto",
-      "cards": [
-        {
-          "title": "Una vera comunità",
-          "body": "Pubblica le tue idee, segui i tuoi amici e condividi ciò che ottieni."
-        },
-        {
-          "title": "Giochi di apprendimento",
-          "body": "Sfide individuali e di gruppo che rendono divertente l'apprendimento."
-        },
-        {
-          "body": "Lezioni, abilità e livelli che seguono il tuo rendimento.",
-          "title": "Progredisci al tuo ritmo"
-        }
-      ],
+      "cards": [],
       "title": "Non solo un sito di apprendimento",
       "sub": "Un piccolo spazio sociale e sempre qualcosa di nuovo da trovare."
     },
@@ -552,99 +335,23 @@ export const it = {
     "title": "Pannello di controllo",
     "eyebrow": "PANNELLO DI CONTROLLO",
     "sub": "Tutto ciò che accade qui: revisione, report, supporto, bot, punti e impostazioni del sito.",
-    "stats": [
-      {
-        "label": "in linea adesso",
-        "note": "3+ da ieri"
-      },
-      {
-        "note": "2 nuovi",
-        "label": "rapporti aperti"
-      },
-      {
-        "label": "membri",
-        "note": "18+ questa settimana"
-      },
-      {
-        "note": "3 trasferimenti",
-        "label": "pagamenti in attesa"
-      }
-    ],
+    "stats": [],
     "chart": {
       "today": "Oggi",
-      "days": [
-        "Sab",
-        "Ven",
-        "Gio",
-        "Mercoledì",
-        "Mar",
-        "Lun",
-        "Sole"
-      ],
+      "days": [],
       "title": "Visitatori, ultimi 7 giorni"
     },
     "queues": {
-      "rows": [
-        {
-          "label": "code di lavoro"
-        },
-        {
-          "label": "rapporti aperti"
-        },
-        {
-          "label": "pagamenti in attesa"
-        },
-        {
-          "label": "domande sul bot mancanti"
-        }
-      ],
+      "rows": [],
       "title": "Code di lavoro",
       "open": "Apri i resoconti"
     },
     "events": {
       "now": "Ora",
-      "rows": [
-        {
-          "tag": "Nuovo",
-          "time": "1:58 · ieri",
-          "title": "Post segnalato nel club del Cairo"
-        },
-        {
-          "tag": "In attesa",
-          "title": "Trasferimento · m.adel",
-          "time": "1:47 · 450 EGP"
-        },
-        {
-          "tag": "Chiuso",
-          "title": "Manca la domanda sul bot",
-          "time": "1:12 · raccogliere"
-        },
-        {
-          "tag": "Fatto",
-          "title": "Nuovo conto",
-          "time": "1:31 · non verificato"
-        }
-      ],
+      "rows": [],
       "title": "Ultimi eventi"
     },
-    "tiles": [
-      {
-        "title": "Revisione",
-        "sub": "Concorrenza e organizzazione"
-      },
-      {
-        "sub": "Rapporti e contenuti",
-        "title": "Rapporti"
-      },
-      {
-        "title": "Bot",
-        "sub": "Risposte e domande suggerite"
-      },
-      {
-        "title": "Supporto",
-        "sub": "Controlla trasferimenti e pagamenti"
-      }
-    ],
+    "tiles": [],
     "soon": "Questa schermata non è ancora nel set approvato."
   },
   "adminReports": {
@@ -662,64 +369,19 @@ export const it = {
     "hidden": "Contenuto nascosto",
     "eyebrow": "AMMINISTRAZIONE · MODERAZIONE",
     "ignored": "Rapporto ignorato",
-    "items": [
-      {
-        "title": "Posto segnalato",
-        "tag": "Abuso",
-        "body": "Il post nomina e attacca uno studente.",
-        "place": "Circolo di lettura",
-        "time": "3 minuti fa"
-      },
-      {
-        "body": "Il commento prende di mira un altro membro nello stesso thread.",
-        "title": "Commento segnalato",
-        "place": "Comunità di studenti",
-        "time": "22 minuti fa",
-        "tag": "Targeting"
-      },
-      {
-        "tag": "Spam",
-        "place": "Messaggi",
-        "title": "Conto segnalato",
-        "time": "51 minuti fa",
-        "body": "L'account invia collegamenti a pagamento in privato."
-      }
-    ],
+    "items": [],
     "logged": "La cronologia è solo nel mockup approvato.",
     "empty": "Nessun rapporto in questo filtro."
   },
   "communities": {
     "title": "Centro comunitario",
-    "cards": [
-      {
-        "name": "Circolo di lettura",
-        "sub": "Leggiamo insieme"
-      },
-      {
-        "sub": "Impara ascoltando",
-        "name": "Circolo d'ascolto"
-      },
-      {
-        "sub": "Impariamo insieme",
-        "name": "Studenti"
-      }
-    ],
+    "cards": [],
     "create": "Crea una comunità",
     "yourTitle": "Le tue comunità",
     "featured": {
       "title": "Comunità di lettura quotidiana",
       "badge": "Comunità in primo piano",
-      "stats": [
-        {
-          "label": "moderatori"
-        },
-        {
-          "label": "membri"
-        },
-        {
-          "label": "in linea"
-        }
-      ],
+      "stats": [],
       "joined": "Partecipato",
       "join": "Giuntura",
       "moreMembers": "e altri 44 membri",
@@ -732,15 +394,7 @@ export const it = {
         "all": "Tutto",
         "posts": "Messaggi"
       },
-      "items": [
-        {
-          "place": "nel Circolo di lettura",
-          "time": "35 minuti fa",
-          "name": "Mariam Elgendy",
-          "term": "coerenza",
-          "text": "Ho tenuto cinque appunti dall'articolo di oggi e ogni parola su cui mi sono fermato è finita nel mio taccuino. Dovremmo provare una revisione di gruppo domani?"
-        }
-      ],
+      "items": [],
       "like": "Come",
       "share": "Condividere",
       "comment": "Commento",
@@ -768,38 +422,7 @@ export const it = {
       "groups": "Gruppi"
     },
     "search": "Cerca conversazioni...",
-    "conversations": [
-      {
-        "name": "Salwa Abdelrahman",
-        "preview": "Il link del club di ascolto che ti ho inviato",
-        "time": "14:40"
-      },
-      {
-        "time": "14:36",
-        "preview": "Digitando...",
-        "name": "Youssef Kamel"
-      },
-      {
-        "name": "Comunità di lettura quotidiana",
-        "time": "13:58",
-        "preview": "Mariam: stasera cominciamo alle 9?"
-      },
-      {
-        "time": "Ieri",
-        "name": "Nourhan Saeed",
-        "preview": "Grazie per la nota, ho corretto la pronuncia"
-      },
-      {
-        "name": "Karim Fouad",
-        "time": "Ieri",
-        "preview": "Sono pronto per la sfida di domani"
-      },
-      {
-        "name": "Mariam Elgendy",
-        "time": "Giovedì",
-        "preview": "Quell'articolo è stato davvero utile"
-      }
-    ],
+    "conversations": [],
     "eyebrow": "MESSAGGI",
     "note": "Messaggi privati ​​solo tra due persone.",
     "thread": {
@@ -831,37 +454,7 @@ export const it = {
       "badgeMuted": "Disattivato",
       "emoji": "Emoji",
       "badgeBlocked": "Bloccato",
-      "messages": [
-        {
-          "name": "Salwa Abdelrahman",
-          "time": "14:28",
-          "text": "Come ricordi le nuove parole dopo aver finito una lezione?"
-        },
-        {
-          "name": "Voi",
-          "time": "14:31",
-          "text": "Scrivo una frase con ogni parola, poi la ascolto con la mia voce. Fa una grande differenza."
-        },
-        {
-          "name": "Salwa Abdelrahman",
-          "time": "14:33",
-          "text": "Bella idea, la proverò da oggi."
-        },
-        {
-          "name": "Salwa Abdelrahman",
-          "time": "14:40",
-          "text": "Hai anche il link del club di ascolto, ogni giovedì c'è un seminario sulla pronuncia."
-        },
-        {
-          "name": "Voi",
-          "time": "14:41",
-          "quote": {
-            "name": "Salwa Abdelrahman",
-            "text": "Hai anche il link del club di ascolto, ogni giovedì c'è un seminario sulla pronuncia."
-          },
-          "text": "Lo guarderò e ti ricontatterò."
-        }
-      ],
+      "messages": [],
       "youInitial": "Y",
       "menuDeleted": "Conversazione eliminata",
       "newMessages": "Nuovi messaggi"
@@ -947,56 +540,7 @@ export const it = {
       "blocked": "Conto bloccato",
       "roleChanged": "Il ruolo è cambiato",
       "unblocked": "Conto sbloccato",
-      "rows": [
-        {
-          "name": "Salwa Abdelrahman",
-          "role": "membro",
-          "status": "attivo",
-          "last": "4 minuti fa",
-          "email": "salwa@kalimira.app",
-          "joined": "12 marzo"
-        },
-        {
-          "status": "attivo",
-          "role": "membro",
-          "name": "Mohammed Adel",
-          "joined": "3 febbraio",
-          "last": "18 minuti fa",
-          "email": "m.adel@kalimira.app"
-        },
-        {
-          "name": "Mariam Elgendy",
-          "role": "moderatore",
-          "status": "attivo",
-          "last": "Un'ora fa",
-          "email": "mariam@kalimira.app",
-          "joined": "28 gennaio"
-        },
-        {
-          "role": "membro",
-          "last": "Ieri",
-          "status": "bloccato",
-          "joined": "9 aprile",
-          "name": "Youssef Elsharif",
-          "email": "youssef@kalimira.app"
-        },
-        {
-          "role": "amministratore",
-          "email": "nour@kalimira.app",
-          "name": "Nour Hassan",
-          "status": "attivo",
-          "last": "Ora",
-          "joined": "15 dicembre"
-        },
-        {
-          "role": "membro",
-          "status": "attivo",
-          "last": "3 giorni fa",
-          "joined": "20 maggio",
-          "email": "ahmed@kalimira.app",
-          "name": "Ahmed Samy"
-        }
-      ],
+      "rows": [],
       "sub": "Cerca e filtra, blocca e sblocca, modifica il ruolo e l'ultima attività su ogni account.",
       "passwordNote": "La reimpostazione della password è un segnaposto: necessita di una casella di posta funzionante.",
       "empty": "Nessun utente corrisponde alla ricerca."
@@ -1031,92 +575,7 @@ export const it = {
       "unpublished": "Inedito",
       "editPh": "Nome dell'articolo",
       "updatedNow": "Proprio adesso",
-      "items": [
-        {
-          "status": "pubblicato",
-          "title": "Nozioni di base sulla pronuncia",
-          "updated": "2 giorni fa",
-          "tab": "lezioni"
-        },
-        {
-          "tab": "lezioni",
-          "status": "pubblicato",
-          "updated": "4 giorni fa",
-          "title": "Il tempo presente"
-        },
-        {
-          "tab": "lezioni",
-          "updated": "Un'ora fa",
-          "status": "bozza",
-          "title": "50 parole comuni"
-        },
-        {
-          "tab": "lezioni",
-          "status": "archiviato",
-          "updated": "Una settimana fa",
-          "title": "Conversazione quotidiana"
-        },
-        {
-          "tab": "parole",
-          "title": "coerenza",
-          "status": "pubblicato",
-          "updated": "Ieri"
-        },
-        {
-          "tab": "parole",
-          "status": "pubblicato",
-          "updated": "Ieri",
-          "title": "raccogliere"
-        },
-        {
-          "tab": "parole",
-          "status": "bozza",
-          "updated": "3 ore fa",
-          "title": "attendo con ansia"
-        },
-        {
-          "tab": "parole",
-          "title": "guasto",
-          "status": "archiviato",
-          "updated": "9 giorni fa"
-        },
-        {
-          "updated": "3 giorni fa",
-          "status": "pubblicato",
-          "title": "La storia della città vecchia",
-          "tab": "storie"
-        },
-        {
-          "status": "bozza",
-          "updated": "Oggi",
-          "tab": "storie",
-          "title": "Una lettera dal Cairo"
-        },
-        {
-          "tab": "storie",
-          "status": "archiviato",
-          "title": "L'ultimo viaggio",
-          "updated": "12 giorni fa"
-        },
-        {
-          "updated": "2 giorni fa",
-          "status": "pubblicato",
-          "tab": "giochi",
-          "title": "Sfida di parole"
-        },
-        {
-          "tab": "giochi",
-          "status": "pubblicato",
-          "title": "Ordina la frase",
-          "updated": "5 giorni fa"
-        },
-        {
-          "tab": "giochi",
-          "status": "bozza",
-          "updated": "Oggi",
-          "title": "Ascolta e scrivi"
-        }
-      ],
+      "items": [],
       "sub": "Lezioni, parole, storie e giochi: aggiungi, modifica, pubblica e archivia.",
       "newTitle": "Nuovo oggetto",
       "edited": "Modifica salvata",
@@ -1141,90 +600,17 @@ export const it = {
         "confirm": "Conferma il pagamento"
       },
       "refunded": "Rimborsato",
-      "plans": [
-        {
-          "name": "Mensile",
-          "note": "al mese",
-          "members": "840 membri",
-          "price": "450 EGP"
-        },
-        {
-          "name": "Annuale",
-          "price": "4.500 EGP",
-          "note": "all'anno · 17% di sconto",
-          "members": "2.100 membri"
-        },
-        {
-          "price": "Costume",
-          "name": "Scuole",
-          "members": "12 scuole",
-          "note": "per termine"
-        }
-      ],
+      "plans": [],
       "empty": "Nessun pagamento in questo filtro.",
       "confirmed": "Pagamento confermato",
       "invoiced": "Fattura scaricata",
       "gateway": "Il gateway di pagamento non è collegato qui, quindi i trasferimenti vengono confermati manualmente.",
-      "rows": [
-        {
-          "user": "Mohammed Adel",
-          "amount": "450 EGP",
-          "plan": "Mensile",
-          "status": "pagato",
-          "date": "4 dicembre",
-          "method": "Vodafone Contanti"
-        },
-        {
-          "plan": "Annuale",
-          "user": "Mariam Elgendy",
-          "amount": "4.500 EGP",
-          "status": "pagato",
-          "method": "Bonifico bancario",
-          "date": "3 dicembre"
-        },
-        {
-          "user": "Salwa Abdelrahman",
-          "plan": "Mensile",
-          "amount": "450 EGP",
-          "status": "in attesa di",
-          "method": "InstaPay",
-          "date": "3 dicembre"
-        },
-        {
-          "user": "Ahmed Samy",
-          "status": "pagato",
-          "amount": "450 EGP",
-          "plan": "Mensile",
-          "method": "Carta",
-          "date": "2 dicembre"
-        },
-        {
-          "amount": "450 EGP",
-          "user": "Youssef Elsharif",
-          "plan": "Mensile",
-          "method": "Vodafone Contanti",
-          "date": "1 dicembre",
-          "status": "rimborsato"
-        }
-      ]
+      "rows": []
     },
     "notify": {
       "title": "Notifiche collettive",
       "audience": "Pubblico",
-      "audiences": [
-        {
-          "label": "Tutti"
-        },
-        {
-          "label": "Membri attivi"
-        },
-        {
-          "label": "Moderatori"
-        },
-        {
-          "label": "Conti bloccati"
-        }
-      ],
+      "audiences": [],
       "send": "Inviare",
       "sent": "Inviato",
       "bodyPh": "Organismo di notifica",
@@ -1245,33 +631,7 @@ export const it = {
         "actor": "Attore",
         "when": "Quando"
       },
-      "seed": [
-        {
-          "actor": "Nour Hassan",
-          "when": "13:58",
-          "action": "Aperto un post report nel club del Cairo"
-        },
-        {
-          "actor": "Mariam Elgendy",
-          "when": "13:47",
-          "action": "Nascosto un commento nella comunità degli studenti"
-        },
-        {
-          "actor": "Nour Hassan",
-          "when": "13:31",
-          "action": "Confermato un trasferimento da m.adel · 450 EGP"
-        },
-        {
-          "actor": "Sistema",
-          "action": "Backup automatico",
-          "when": "3:00"
-        },
-        {
-          "actor": "Mariam Elgendy",
-          "when": "Ieri",
-          "action": "Pubblicata la lezione al presente"
-        }
-      ],
+      "seed": [],
       "sub": "Chi ha cambiato cosa e quando, da ogni modulo del pannello.",
       "empty": "Nessuna linea corrispondente."
     },
@@ -1284,26 +644,7 @@ export const it = {
         "moderator": "Moderatore",
         "member": "Membro"
       },
-      "perms": [
-        {
-          "label": "Gestione utenti"
-        },
-        {
-          "label": "Gestione dei contenuti"
-        },
-        {
-          "label": "Pagamenti"
-        },
-        {
-          "label": "Rapporti"
-        },
-        {
-          "label": "Impostazioni del sito"
-        },
-        {
-          "label": "Registro di controllo"
-        }
-      ],
+      "perms": [],
       "title": "Autorizzazioni e ruoli",
       "note": "Il ruolo di amministratore è fisso e non può essere modificato.",
       "sub": "Cosa può fare ciascun ruolo nel pannello."
@@ -1320,10 +661,7 @@ export const it = {
         "maintenance": "Modalità di manutenzione",
         "registration": "Consenti la registrazione"
       },
-      "langs": [
-        "arabo",
-        "Inglese"
-      ],
+      "langs": [],
       "defaults": {
         "lang": "arabo",
         "email": "support@kalimira.app"
@@ -1343,36 +681,7 @@ export const it = {
       "send": "Invia la risposta",
       "sub": "Ticket aperti, risposte e chiusura.",
       "empty": "Nessun biglietto in questo filtro.",
-      "rows": [
-        {
-          "user": "Mohammed Adel",
-          "status": "aprire",
-          "priority": "Alto",
-          "age": "12 minuti fa",
-          "subject": "Il mio trasferimento non viene visualizzato nel mio account"
-        },
-        {
-          "status": "aprire",
-          "priority": "Medio",
-          "user": "Salwa Abdelrahman",
-          "age": "40 minuti fa",
-          "subject": "Le lezioni non si aprono sul mio iPhone"
-        },
-        {
-          "status": "rispose",
-          "user": "Mariam Elgendy",
-          "priority": "Basso",
-          "age": "2 ore fa",
-          "subject": "Richiesta fattura per il piano annuale"
-        },
-        {
-          "priority": "Alto",
-          "user": "Youssef Elsharif",
-          "age": "Ieri",
-          "status": "Chiuso",
-          "subject": "Problema di accesso"
-        }
-      ],
+      "rows": [],
       "replied": "Risposta inviata",
       "close": "Chiudi il biglietto",
       "closed": "Biglietto chiuso",
@@ -1383,28 +692,7 @@ export const it = {
         "ok": "Salutare",
         "warn": "Lento"
       },
-      "services": [
-        {
-          "name": "Fine frontale",
-          "status": "OK",
-          "latency": "120 ms"
-        },
-        {
-          "name": "Messaggi",
-          "status": "OK",
-          "latency": "84 ms"
-        },
-        {
-          "name": "Pagamenti",
-          "status": "avvisare",
-          "latency": "640 ms"
-        },
-        {
-          "name": "Ricerca",
-          "status": "OK",
-          "latency": "210 ms"
-        }
-      ],
+      "services": [],
       "backups": {
         "title": "Backup",
         "now": "Ora",
@@ -1458,84 +746,10 @@ export const it = {
       "sub": "450 punti su 600 al livello successivo"
     },
     "eyebrow": "GIOCA E COMPETI",
-    "cards": [
-      {
-        "tag": "ORTOGRAFIA",
-        "last": "Ieri",
-        "plays": "12 spettacoli",
-        "title": "Sfida di ortografia",
-        "sub": "Ascolta la parola e scrivila correttamente"
-      },
-      {
-        "tag": "CORSA DI PAROLE",
-        "title": "Gara di parole",
-        "last": "2 giorni fa",
-        "sub": "Scegli il sinonimo prima che scada il tempo",
-        "plays": "9 spettacoli"
-      },
-      {
-        "tag": "FRASE",
-        "title": "Ordina la frase",
-        "last": "3 giorni fa",
-        "sub": "Metti le parole nell'ordine giusto",
-        "plays": "7 giochi"
-      },
-      {
-        "sub": "Indovina dalla definizione in 6 tentativi",
-        "last": "Oggi",
-        "title": "Parola indovinata",
-        "plays": "15 spettacoli",
-        "tag": "PAROLA INDOVINA"
-      },
-      {
-        "last": "4 giorni fa",
-        "tag": "DUELLO VOCAB",
-        "title": "Duello vocabolario",
-        "plays": "4 giochi",
-        "sub": "Duella con un giocatore sulle parole della tua lezione"
-      },
-      {
-        "tag": "ASCOLTO",
-        "title": "Sfida di ascolto",
-        "last": "Ieri",
-        "sub": "Ascolta la clip e scegli la parola",
-        "plays": "11 spettacoli"
-      }
-    ],
+    "cards": [],
     "played": "Il tuo turno è arrivato, aspettando l'avversario",
-    "duels": [
-      {
-        "name": "Tarek Mansur"
-      },
-      {
-        "name": "Sami Abdelrahman"
-      },
-      {
-        "name": "Youssef Kamel"
-      }
-    ],
-    "board": [
-      {
-        "detail": "Precisione del 92% · 24 duelli",
-        "name": "Sami Abdelrahman"
-      },
-      {
-        "name": "Youssef Kamel",
-        "detail": "Precisione dell'88% · 19 duelli"
-      },
-      {
-        "detail": "Precisione dell'85% · 21 duelli",
-        "name": "Karim Elgendy"
-      },
-      {
-        "name": "Mostafa Elgohary",
-        "detail": "Precisione dell'81% · 16 duelli"
-      },
-      {
-        "name": "Karim Fouad",
-        "detail": "Precisione del 79% · 14 duelli"
-      }
-    ],
+    "duels": [],
+    "board": [],
     "states": {
       "turn": "Il tuo turno",
       "waiting": "Aspettando l'avversario"
@@ -1546,15 +760,7 @@ export const it = {
     "title": "Imparare",
     "streak": {
       "label": "5 giorni di fila",
-      "days": [
-        "ج",
-        "خ",
-        "ر",
-        "Ë",
-        "ن",
-        "ح",
-        "س"
-      ],
+      "days": [],
       "week": "Questa settimana",
       "units": {
         "few": "giorni di fila",
@@ -1566,17 +772,7 @@ export const it = {
       }
     },
     "eyebrow": "IL TUO PERCORSO DI 90 GIORNI",
-    "stats": [
-      {
-        "label": "Giorni di fila"
-      },
-      {
-        "label": "Obiettivo di oggi"
-      },
-      {
-        "label": "Parole da rivedere"
-      }
-    ],
+    "stats": [],
     "lesson": {
       "path": "Traccia: streaming 2",
       "steps": "4 di 11 passaggi",
@@ -1589,48 +785,11 @@ export const it = {
       "meta": "15 minuti · vocabolario + ascolto",
       "title": "Oggi: fare shopping e comprare"
     },
-    "steps": [
-      {
-        "label": "Introduzione alla lezione"
-      },
-      {
-        "label": "6 nuove parole"
-      },
-      {
-        "label": "Prima ascolta"
-      },
-      {
-        "label": "Colma il divario"
-      },
-      {
-        "label": "Secondo ascolto"
-      },
-      {
-        "label": "Di' le parole"
-      },
-      {
-        "label": "Breve traduzione"
-      },
-      {
-        "label": "Usalo in una frase"
-      },
-      {
-        "label": "Recensione rapida"
-      },
-      {
-        "label": "Quiz sulla lezione"
-      },
-      {
-        "label": "Riepilogo e punti"
-      }
-    ],
+    "steps": [],
     "word": {
       "saved": "Salvato",
       "less": "Meno",
-      "examples": [
-        "Il settore immobiliare qui è un affare rispetto alla capitale.",
-        "Ha contrattato per dieci minuti e ha abbassato il prezzo."
-      ],
+      "examples": [],
       "save": "Risparmia la parola",
       "more": "Altri esempi",
       "listen": "Ascoltalo",
@@ -1639,52 +798,16 @@ export const it = {
     },
     "skills": {
       "sub": "Questa settimana",
-      "items": [
-        {
-          "label": "Vocabolario"
-        },
-        {
-          "label": "Grammatica"
-        },
-        {
-          "label": "Ascolto"
-        },
-        {
-          "label": "A proposito di"
-        },
-        {
-          "label": "Lettura"
-        },
-        {
-          "label": "Scrivere"
-        },
-        {
-          "label": "Conversazione"
-        }
-      ],
+      "items": [],
       "title": "Le tue abilità"
     },
     "upcoming": {
-      "rows": [
-        {
-          "meta": "Lezione 15 · 7 minuti",
-          "title": "Vocabolario nella conversazione"
-        },
-        {
-          "title": "Ascolto: al mercato",
-          "meta": "Lezione 8 · 12 minuti"
-        },
-        {
-          "meta": "Revisione rapida · 4 minuti",
-          "title": "Parola del giorno"
-        }
-      ],
+      "rows": [],
       "title": "Le tue prossime lezioni"
     },
     "review": {
       "title": "Revisione dovuta",
-      "cta": "Rivedi ora",
-      "sub": "18 parole degli ultimi 3 giorni"
+      "cta": "Rivedi ora"
     },
     "reviewNote": "La revisione stessa si trova nella schermata di formazione.",
     "speakFail": "Questo browser non può riprodurre la pronuncia."
@@ -1703,112 +826,27 @@ export const it = {
     },
     "bio": "Imparo l'inglese ogni giorno e condivido ciò che imparo. Mi interessano il design e le comunità e mi piacciono le sfide di vocabolario prima di dormire.",
     "handle": "@mostafa · si è unito al 2025",
-    "stats": [
-      {
-        "label": "post"
-      },
-      {
-        "label": "seguaci"
-      },
-      {
-        "label": "seguente"
-      },
-      {
-        "label": "livello"
-      }
-    ],
+    "stats": [],
     "tabs": {
       "posts": "Messaggi",
       "stories": "Storie",
       "achievements": "Risultati"
     },
-    "posts": [
-      {
-        "name": "Mostafa Elgohary",
-        "wordLabel": "appuntamento",
-        "body": "Ho finito di ascoltare 15 minuti oggi senza traduzione. La parola appuntamento era molto più semplice all'interno di una frase intera.",
-        "wordsChip": "Le parole nel post",
-        "time": "3 ore fa · pubblico"
-      },
-      {
-        "name": "Mostafa Elgohary",
-        "wordLabel": "contesto",
-        "body": "Il primo articolo completo che leggo senza dizionario. Ciò che ha fatto la differenza è che le parole si trovavano in un contesto chiaro.",
-        "wordsChip": "Le parole nel post",
-        "time": "Ieri · nel gruppo di lettura"
-      }
-    ],
+    "posts": [],
     "commentPh": "Scrivi un commento",
     "liked": "Mi è piaciuto",
     "ach": {
-      "items": [
-        {
-          "sub": "Vocabolario",
-          "title": "Prime 100 parole"
-        },
-        {
-          "sub": "Strisciante",
-          "title": "7 giorni di fila"
-        },
-        {
-          "sub": "Giochi",
-          "title": "Primo duello"
-        }
-      ],
+      "items": [],
       "title": "Ultimi successi"
     },
     "send": "Inviare",
     "achPage": {
       "showAll": "Mostra tutto",
       "showLess": "Mostra meno",
-      "medals": [
-        {
-          "note": "Scrivi 100 parole negli esercizi di questa settimana.",
-          "label": "100 parole"
-        },
-        {
-          "note": "Ascolta una lezione ogni giorno per sette giorni.",
-          "label": "7 giorni di ascolto"
-        },
-        {
-          "note": "Usa una nuova parola in una frase completa.",
-          "label": "Parola nel contesto"
-        }
-      ],
+      "medals": [],
       "medalsTitle": "Medaglie settimanali",
       "badgesTitle": "Distintivi",
-      "badges": [
-        {
-          "label": "Prima lezione"
-        },
-        {
-          "label": "10 lezioni"
-        },
-        {
-          "label": "Prima unità"
-        },
-        {
-          "label": "50 lezioni"
-        },
-        {
-          "label": "20 parole padroneggiate"
-        },
-        {
-          "label": "10 unità"
-        },
-        {
-          "label": "Serie di 3 giorni"
-        },
-        {
-          "label": "Serie di settimane"
-        },
-        {
-          "label": "500 punti"
-        },
-        {
-          "label": "Nottambulo"
-        }
-      ],
+      "badges": [],
       "badgesUnit": "distintivi"
     },
     "stories": {
@@ -1839,20 +877,7 @@ export const it = {
         "title": "Dispositivi su cui è stato effettuato l'accesso",
         "unit": "dispositivi",
         "out": "disconnessione",
-        "list": [
-          {
-            "meta": "Il Cairo · oggi 21:41",
-            "name": "Cromo · Windows"
-          },
-          {
-            "meta": "Il Cairo · ieri 23:02",
-            "name": "Safari · iPhone"
-          },
-          {
-            "meta": "Alessandria · giovedì 18:20",
-            "name": "Cromo · MacBook"
-          }
-        ],
+        "list": [],
         "last": "ultimo attivo sul computer, oggi",
         "outDone": "Disconnesso da quel dispositivo"
       },
@@ -1921,28 +946,7 @@ export const it = {
         "deniedToast": "Il browser ha rifiutato l'autorizzazione alla notifica"
       },
       "notifPrefs": {
-        "rows": [
-          {
-            "label": "Commenti",
-            "sub": "quando qualcuno commenta il tuo post"
-          },
-          {
-            "label": "Seguaci",
-            "sub": "quando qualcuno inizia a seguirti"
-          },
-          {
-            "label": "Mi piace",
-            "sub": "quando a qualcuno piace il tuo post"
-          },
-          {
-            "label": "Messaggi",
-            "sub": "nuovi messaggi dalla comunità"
-          },
-          {
-            "label": "Annunci",
-            "sub": "annunci sulla piattaforma e sui workshop"
-          }
-        ],
+        "rows": [],
         "title": "Tipi di notifica",
         "note": "Queste scelte vengono mantenute solo su questo dispositivo e decidono cosa mostrare nella pagina delle notifiche."
       },
@@ -2001,40 +1005,7 @@ export const it = {
     },
     "markAll": "Segna tutto letto",
     "markedOne": "Notifica contrassegnata come letta",
-    "items": [
-      {
-        "time": "12 minuti fa",
-        "text": "ha commentato il tuo post",
-        "name": "Salwa Abdel Rahman",
-        "sub": "il tuo post sull'apprendimento delle parole dal contesto"
-      },
-      {
-        "name": "Youssef Kamel",
-        "text": "ha iniziato a seguirti",
-        "time": "un'ora fa"
-      },
-      {
-        "time": "due ore fa",
-        "text": "ti ho menzionato in un post",
-        "name": "Comunità di lettura"
-      },
-      {
-        "time": "Ieri",
-        "name": "Karim Fathy",
-        "text": "risposto al tuo commento",
-        "sub": "stesso articolo"
-      },
-      {
-        "name": "Serie di giorni",
-        "time": "Ieri",
-        "text": "perdi la serie di vittorie consecutive se non finisci la lezione di oggi"
-      },
-      {
-        "name": "Annuncio",
-        "text": "laboratorio di pronuncia giovedì alle 20:00",
-        "time": "due giorni fa"
-      }
-    ],
+    "items": [],
     "markedAll": "Tutte le notifiche contrassegnate come lette",
     "quiet": {
       "title": "Ore tranquille",
@@ -2055,59 +1026,14 @@ export const it = {
   "lesson": {
     "title": "Il tuo percorso di apprendimento",
     "hero": {
-      "sub": "La lezione di oggi dura 15 minuti sullo shopping e sugli acquisti e hai 18 parole da rivedere.",
       "kicker": "CONTINUA DA DOVE AVEVI INTERROMTO",
       "unit": "Unità 3 · Fare la spesa e comprare",
-      "step": "Lezione 6 di 12",
-      "resume": "Continua la lezione",
-      "review": "Ripassa 18 parole"
+      "resume": "Continua la lezione"
     },
     "levelsTitle": "Livelli",
-    "levels": [
-      {
-        "name": "Fondazione",
-        "note": "Completare"
-      },
-      {
-        "note": "Completare",
-        "name": "Livello A1"
-      },
-      {
-        "note": "6 di 12 unità",
-        "name": "Livello A2"
-      },
-      {
-        "note": "Bloccato",
-        "name": "Livello B1"
-      },
-      {
-        "note": "Bloccato",
-        "name": "Livello B2"
-      }
-    ],
+    "levels": [],
     "unitsTitle": "Unità",
-    "units": [
-      {
-        "label": "Completare",
-        "name": "Unità 1",
-        "sub": "Introduzioni e saluti · 12 lezioni · test unitario"
-      },
-      {
-        "name": "Unità 2",
-        "label": "Completare",
-        "sub": "Vita quotidiana · 12 lezioni · test unitario"
-      },
-      {
-        "label": "In corso",
-        "name": "Unità 3",
-        "sub": "Shopping e acquisto · 6 di 12 lezioni"
-      },
-      {
-        "label": "Bloccato",
-        "name": "Unità 4",
-        "sub": "Viaggi e trasporti · 12 lezioni · test unitario"
-      }
-    ],
+    "units": [],
     "stepWord": "Lezione",
     "stepsTitle": "Passi della lezione",
     "stepNext": "Prossimo",
@@ -2116,28 +1042,7 @@ export const it = {
     "lockedNote": "Questa unità si apre dopo il precedente test dell'unità."
   },
   "unit": {
-    "lessons": [
-      {
-        "chip": "Completare",
-        "meta": "Fondamento · spiegazione",
-        "title": "Spiegazione · Collegare le parole"
-      },
-      {
-        "chip": "Inizia la lezione",
-        "title": "Esercizio · Scegli la parola di collegamento",
-        "meta": "· Pratica fondamentale"
-      },
-      {
-        "chip": "Bloccato",
-        "title": "Controlla · Completa le frasi",
-        "meta": "Nucleo · controlla"
-      },
-      {
-        "chip": "Bloccato",
-        "title": "Ascolta · Un dialogo al mercato",
-        "meta": "Facoltativo · ascolto"
-      }
-    ],
+    "lessons": [],
     "title": "Unità 3 · Vita quotidiana",
     "kicker": "UNITÀ 3 · A2",
     "test": {
@@ -2154,17 +1059,7 @@ export const it = {
     "open": "Lezione aperta"
   },
   "review": {
-    "rows": [
-      {
-        "label": "Ultima revisione"
-      },
-      {
-        "label": "Tempi mancati"
-      },
-      {
-        "label": "Dovuto"
-      }
-    ],
+    "rows": [],
     "kicker": "REVISIONE",
     "keep": "Tienilo indietro",
     "title": "La recensione di oggi",
@@ -2177,17 +1072,7 @@ export const it = {
   },
   "flashcards": {
     "title": "Flashcard",
-    "rows": [
-      {
-        "label": "Età"
-      },
-      {
-        "label": "Non è sicuro"
-      },
-      {
-        "label": "Sinistra"
-      }
-    ],
+    "rows": [],
     "unsure": "Non è sicuro",
     "know": "Lo so",
     "note": "Gira la carta per vederne il significato.",
@@ -2236,20 +1121,7 @@ export const it = {
       "note": "La pratica è aperta nella prossima lezione."
     },
     "extra": {
-      "rows": [
-        {
-          "label": "Flashcard"
-        },
-        {
-          "label": "Sfida di velocità"
-        },
-        {
-          "label": "Esercitazioni pratiche"
-        },
-        {
-          "label": "I miei errori"
-        }
-      ],
+      "rows": [],
       "title": "Altre sfide"
     },
     "words": {
@@ -2258,8 +1130,7 @@ export const it = {
     },
     "suggest": {
       "cta": "Inizia la revisione",
-      "title": "Il suggerimento di oggi",
-      "note": "Sono necessarie 18 parole per la revisione"
+      "title": "Il suggerimento di oggi"
     }
   },
   "questions": {
@@ -2281,103 +1152,14 @@ export const it = {
     "cta": "Fai una domanda",
     "kicker": "DOMANDE DEGLI STUDENTI",
     "noAnswers": "Nessuna risposta ancora",
-    "list": [
-      {
-        "answers": [
-          {
-            "text": "poiché va con un periodo di tempo, poiché con un punto di partenza.",
-            "name": "Mariam El Gendy",
-            "member": "Mariam"
-          },
-          {
-            "name": "Karim Fouad",
-            "text": "per tre anni, dal 2020.",
-            "member": "Karim"
-          },
-          {
-            "text": "Se puoi chiedere \"per quanto tempo?\", usa per.",
-            "name": "Salma Adel",
-            "member": "salma_adel"
-          },
-          {
-            "text": "poiché si trova con il presente perfetto.",
-            "name": "Yasser Mounir",
-            "member": "yasser_mounir"
-          }
-        ],
-        "text": "Come faccio a sapere da e per a parte?"
-      },
-      {
-        "text": "Cosa significa riunirsi in questa frase?",
-        "answers": [
-          {
-            "name": "Hoda Samir",
-            "text": "raccogliere significa riunire cose provenienti da luoghi diversi.",
-            "member": "hoda_samir"
-          },
-          {
-            "text": "Può anche significare ricavare qualcosa da ciò che è stato detto.",
-            "name": "Omar Zaki",
-            "member": "omar_zaki"
-          }
-        ]
-      },
-      {
-        "answers": [
-          {
-            "name": "Nour Hassan",
-            "text": "Metti la parola in una frase della tua vita.",
-            "member": "nour"
-          },
-          {
-            "name": "Mariam El Gendy",
-            "text": "Rivedilo dopo un giorno, dopo tre giorni e dopo una settimana.",
-            "member": "Mariam"
-          },
-          {
-            "name": "Karim Fouad",
-            "text": "Ascoltalo in un breve video.",
-            "member": "Karim"
-          },
-          {
-            "name": "Salma Adel",
-            "text": "Usa le carte invece degli elenchi.",
-            "member": "salma_adel"
-          },
-          {
-            "name": "Yasser Mounir",
-            "text": "Collegalo a una parola che già conosci.",
-            "member": "yasser_mounir"
-          },
-          {
-            "name": "Hoda Samir",
-            "text": "Insegnalo a un amico, spiegare lo fa restare.",
-            "member": "hoda_samir"
-          }
-        ],
-        "text": "Qual è il modo migliore per ricordare nuove parole?"
-      },
-      {
-        "text": "Quando utilizzo il presente perfetto invece del passato semplice?"
-      }
-    ],
+    "list": [],
     "replySend": "Inviare",
     "replySent": "La tua risposta è stata aggiunta.",
     "replyPlaceholder": "Scrivi la risposta..."
   },
   "mistakes": {
     "summary": {
-      "rows": [
-        {
-          "label": "Parole che necessitano di revisione"
-        },
-        {
-          "label": "Ultimi 7 giorni"
-        },
-        {
-          "label": "Corretto"
-        }
-      ],
+      "rows": [],
       "title": "Riepilogo degli errori"
     },
     "insteadOf": "invece di:",
@@ -2393,26 +1175,7 @@ export const it = {
     "count": "{n} parole necessitano di revisione",
     "kicker": "I MIEI ERRORI",
     "start": "Inizia la revisione degli errori",
-    "words": [
-      {
-        "unit": "Unità 3",
-        "sentence": "Raramente mangiamo fuori durante la settimana.",
-        "topic": "Vita quotidiana",
-        "instead": "cercare"
-      },
-      {
-        "unit": "Unità 4",
-        "topic": "Lavoro",
-        "sentence": "Ha raggiunto il suo obiettivo prima dell'estate.",
-        "instead": "sforzarsi"
-      },
-      {
-        "unit": "Unità 4",
-        "topic": "Lavoro",
-        "sentence": "Raccolsero le carte dalla scrivania.",
-        "instead": "portare"
-      }
-    ],
+    "words": [],
     "lead": "Ogni parola che hai sbagliato, con il suo significato, il suo suono e la risposta giusta.",
     "meaningLabel": "Senso",
     "masteredToast": "Spostato dai tuoi errori",
@@ -2945,50 +1708,12 @@ export const it = {
     "showReplies": "Mostra {n} risposte"
   },
   "sampleComments": {
-    "post-2": [
-      {
-        "member": "Karim",
-        "text": "anche se è quello più difficile anche per me."
-      },
-      {
-        "member": "Salma",
-        "text": "Trovo più facile una volta che ti eserciti con il suono."
-      }
-    ],
-    "post-1": [
-      {
-        "member": "Yousef",
-        "text": "Buona idea. Prova a leggere ad alta voce anche una volta alla settimana."
-      },
-      {
-        "member": "Mariam",
-        "text": "Leggere senza traduzione all'inizio è difficile, poi diventa molto più facile."
-      }
-    ],
-    "p1": [
-      {
-        "member": "Nourhan",
-        "text": "La tua descrizione dell'esperimento è chiara e diretta. Mi è piaciuto."
-      }
-    ],
-    "c1": [
-      {
-        "member": "Karim",
-        "text": "Grazie per la condivisione, la proverò questa settimana."
-      }
-    ],
-    "c0": [
-      {
-        "member": "Salma",
-        "text": "Io uso lo stesso metodo con nuove parole."
-      }
-    ],
-    "p2": [
-      {
-        "member": "ahmed",
-        "text": "Stessa nota qui sulla pronuncia, specialmente con i verbi."
-      }
-    ]
+    "post-2": [],
+    "post-1": [],
+    "p1": [],
+    "c1": [],
+    "c0": [],
+    "p2": []
   },
   "notFound": {
     "title": "Pagina non trovata",
@@ -3138,50 +1863,7 @@ export const it = {
     "speakers": "Altoparlanti",
     "join": "Giuntura",
     "scheduled": "Programmato",
-    "list": [
-      {
-        "speakers": [
-          "Salma",
-          "Yousef",
-          "Mariam"
-        ],
-        "listeners": [
-          "Nourhan",
-          "Karim",
-          "Mohamed",
-          "nour",
-          "ahmed"
-        ],
-        "when": "Giovedì 20:00",
-        "topic": "Strumenti di salvataggio e revisione per tutti i giorni",
-        "name": "Questa settimana: creare una nuova parola stick"
-      },
-      {
-        "speakers": [
-          "hoda_samir",
-          "omar_zaki",
-          "Voi"
-        ],
-        "listeners": [
-          "salma_adel",
-          "yasser_mounir"
-        ],
-        "topic": "Le tue prime 300 parole: da dove cominciare",
-        "name": "Sala principianti"
-      },
-      {
-        "speakers": [
-          "nour"
-        ],
-        "listeners": [
-          "Salma",
-          "Yousef"
-        ],
-        "name": "Pronuncia inglese: breve workshop",
-        "topic": "I suoni che si confondono",
-        "when": "Sabato 19:00"
-      }
-    ],
+    "list": [],
     "create": "Crea una stanza",
     "open": "Apri la stanza",
     "empty": "Nessuna stanza aperta al momento.",
@@ -3203,23 +1885,7 @@ export const it = {
     "you": "Voi",
     "leave": "Partire",
     "cameraOn": "Fotocamera accesa",
-    "chat": [
-      {
-        "from": "Mariam",
-        "text": "Benvenuti, iniziamo tra un minuto.",
-        "time": "21:00"
-      },
-      {
-        "from": "Yousef",
-        "text": "Ho 18 parole da rivedere oggi.",
-        "time": "21:01"
-      },
-      {
-        "from": "Salma",
-        "text": "Cosa ha funzionato per me: dieci minuti di ripasso prima di andare a letto.",
-        "time": "21:02"
-      }
-    ],
+    "chat": [],
     "cameraOff": "Fotocamera spenta",
     "micOff": "Microfono spento",
     "micOn": "Microfono acceso",
@@ -3232,19 +1898,8 @@ export const it = {
     "speakersLabel": "Sul palco"
   },
   "onboarding": {
-    "levels": [
-      "Principiante",
-      "Intermedio",
-      "Avanzato"
-    ],
-    "interests": [
-      "Lettura",
-      "Ascolto",
-      "A proposito di",
-      "Vocabolario",
-      "Giochi",
-      "Comunità"
-    ],
+    "levels": [],
+    "interests": [],
     "langTitle": "Linguaggio dell'interfaccia",
     "start": "Cominciamo",
     "skip": "Saltare",
@@ -3275,12 +1930,7 @@ export const it = {
     "cta": "Creare un account",
     "title": "Prezzi",
     "stepsTitle": "Come funziona l'abbonamento",
-    "steps": [
-      "Crea un account dalla pagina di registrazione.",
-      "Scegli un piano nella pagina di abbonamento all'interno dell'account.",
-      "Invia l'importo al numero di portafoglio indicato lì, quindi invia la ricevuta del trasferimento.",
-      "Il trasferimento viene rivisto manualmente e successivamente il piano viene attivato."
-    ],
+    "steps": [],
     "intro": "I piani che vedi all'interno dell'account, mostrati qui prima di registrarti. Il pagamento avviene tramite il portafoglio Vodafone Cash e l'attivazione viene controllata manualmente."
   },
   "kidsLock": {
@@ -3291,11 +1941,7 @@ export const it = {
     "planName": "Piano per bambini",
     "cta": "Abbonati al piano bambini",
     "title": "Questo account non è ancora attivo",
-    "rows": [
-      "Ogni lezione, la biblioteca e i giochi sul sito.",
-      "L'account si attiva una volta confermata l'iscrizione.",
-      "L'abbonamento viene effettuato con il consenso di un tutore."
-    ],
+    "rows": [],
     "review": "La richiesta del piano per bambini viene registrata ed è in fase di revisione. L'account si attiva una volta confermato il trasferimento.",
     "consent": "Quello che conta è il consenso del tutore registrato al momento dell'iscrizione e il trasferimento viene confermato manualmente.",
     "lead": "La data di nascita su questo account indica minore di 18 anni, quindi l'account rimane inattivo finché il piano per bambini non viene sottoscritto e confermato. Il resto del sito rimarrà chiuso fino ad allora.",
