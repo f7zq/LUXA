@@ -18,8 +18,48 @@ export type Account = { contact: string; kind: 'email' | 'phone'; salt: string; 
 
 export type Plan = 'free' | 'plus' | 'teen';
 
+/* A word's identity is written in the content, never derived from its spelling: correcting a letter later must not
+   move the identity and take the reader's progress with it. The derived form below exists for one job only, the
+   migration of the words already on a device, where the text is all there is to go on. */
+export type WordKind = 'noun' | 'verb' | 'adjective' | 'particle';
+
 /** A word the reader met, kept with its meaning so every screen can show it again without asking a server. */
-export type Word = { word: string; phonetic: string; ar: string; en: string; at?: string };
+export type Word = {
+  /** the stable identity the content carries; absent only on a word written before identities existed */
+  id?: string;
+  word: string;
+  phonetic: string;
+  ar: string;
+  en: string;
+  /** a short definition in English */
+  definition?: string;
+  example?: string;
+  exampleAr?: string;
+  level?: string;
+  kind?: WordKind;
+  audioKey?: string;
+  image?: string;
+  imageAlt?: string;
+  at?: string;
+};
+
+/** FNV-1a over the trimmed, lowercased text: one word gives one value on every device and in every browser, which
+    is what keeps a reader's words from splitting in two when the same store is opened somewhere else. */
+export function derivedWordId(text: string): string {
+  const s = text.trim().toLowerCase();
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return 'w' + h.toString(16).padStart(8, '0');
+}
+
+/** The one way to read a word's identity: what the content says, and the derived value only when the word came from
+    a store written before identities existed. */
+export function wordId(w: { id?: string; word: string }): string {
+  return w.id && w.id.trim() ? w.id : derivedWordId(w.word);
+}
 
 export type OwnPost = { id: string; body: string; at: string; likes: number; comments: number; liked: boolean; saved: boolean };
 export type Comment = { id: string; key: string; body: string; mentions: string[]; at: string; replyTo?: string; replyToName?: string };
@@ -245,7 +285,7 @@ export function unreadableKey(): string | null {
 }
 
 /** The shape this build writes. A value from an older build is migrated field by field on read, never dropped. */
-export const STORAGE_VERSION = 2;
+export const STORAGE_VERSION = 3;
 
 /* Ceilings on the lists that grow with use. They are high enough that a person never meets one in normal use and
    low enough that the stored value cannot creep towards the browser's quota. The live state keeps everything for
@@ -265,6 +305,9 @@ const CEILING: Partial<Record<keyof State, number>> = {
   lessonsDone: 500,
   orders: 100,
 };
+
+/* The four lists that hold a word the reader met, in the order a screen reads them. */
+const WORD_LISTS = ['wordsLearned', 'wordsSaved', 'wordsSkipped', 'mistakes'] as const;
 
 function bounded(state: State): State {
   let out = state;
@@ -310,6 +353,34 @@ function normalise(stored: Record<string, unknown>): { state: State; migrated: b
     if (typeof value === typeof want) bag[key] = value;
     else migrated = true;
   }
+  /* Words kept before identities existed take the derived one here, so the same word carries one identity in every
+     list it appears in and the reader's progress does not split when the store moves to version 3. Nothing is
+     dropped: a literal repeat of one word inside one list is that same word twice, and it collapses to one row. */
+  for (const key of WORD_LISTS) {
+    const list = (state as unknown as Record<string, unknown>)[key];
+    if (!Array.isArray(list) || list.length === 0) continue;
+    const seen = new Set<string>();
+    const next: Word[] = [];
+    for (const item of list as Word[]) {
+      if (!item || typeof item.word !== 'string') {
+        next.push(item);
+        continue;
+      }
+      const id = wordId(item);
+      if (seen.has(id)) {
+        migrated = true;
+        continue;
+      }
+      seen.add(id);
+      if (item.id === id) next.push(item);
+      else {
+        next.push({ ...item, id });
+        migrated = true;
+      }
+    }
+    (state as unknown as Record<string, unknown>)[key] = next;
+  }
+
   /* A message whose conversation no longer exists belongs to nothing: it is dropped once here rather than drawn
      inside whatever thread is open. */
   {
@@ -619,6 +690,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     };
   }, [flush]);
 
+  /* A store that arrived in an older shape is written back once, in the current one, on this first load: the
+     identities the migration gave the words then live on the device and not only in this session. */
+  useEffect(() => {
+    if (upgradedOnLoad()) persist(sRef.current);
+  }, [persist]);
+
   const patch = useCallback((fn: (prev: State) => State) => setS(fn), []);
 
   const touch = useCallback(
@@ -717,7 +794,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             ? p
             : {
                 ...p,
-                wordsLearned: [w, ...p.wordsLearned],
+                wordsLearned: [{ ...w, id: wordId(w) }, ...p.wordsLearned],
                 wordsSkipped: p.wordsSkipped.filter((x) => x.word !== w.word),
                 stepLog: [{ id: uid('step'), kind: 'word' as const, at: new Date().toISOString() }, ...(p.stepLog ?? [])].slice(0, 400),
               },
@@ -726,20 +803,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         patch((p) =>
           p.wordsSkipped.some((x) => x.word === w.word)
             ? p
-            : { ...p, wordsSkipped: [w, ...p.wordsSkipped], wordsLearned: p.wordsLearned.filter((x) => x.word !== w.word) },
+            : { ...p, wordsSkipped: [{ ...w, id: wordId(w) }, ...p.wordsSkipped], wordsLearned: p.wordsLearned.filter((x) => x.word !== w.word) },
         ),
       toggleSavedWord: (w) =>
         patch((p) => ({
           ...p,
           wordsSaved: p.wordsSaved.some((x) => x.word === w.word)
             ? p.wordsSaved.filter((x) => x.word !== w.word)
-            : [w, ...p.wordsSaved],
+            : [{ ...w, id: wordId(w) }, ...p.wordsSaved],
         })),
       missWord: (w) =>
         patch((p) =>
           p.mistakes.some((x) => x.word === w.word)
             ? p
-            : { ...p, mistakes: [{ ...w, at: new Date().toISOString() }, ...p.mistakes] },
+            : { ...p, mistakes: [{ ...w, id: wordId(w), at: new Date().toISOString() }, ...p.mistakes] },
         ),
       masterWord: (word) => patch((p) => ({ ...p, mistakes: p.mistakes.filter((x) => x.word !== word) })),
       completeLesson: (id) =>
